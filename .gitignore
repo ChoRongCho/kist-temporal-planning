@@ -1,0 +1,27 @@
+# Shared assets are managed locally outside this repository.
+/asset
+/asset/**
+/00_ASSET/
+
+# Local caches, environments and generated results.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+.env
+.env.*
+!.env.example
+/results/raw/
+/build/
+/dist/
+
+# Downloaded third-party papers and large artifacts stay in 00_ASSET.
+*.pdf
+*.ppt
+*.pptx
+*.zip
+*.tar.gz
