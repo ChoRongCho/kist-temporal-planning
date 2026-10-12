@@ -28,15 +28,8 @@
 ├── 00_ASSET/05_TemporalPlanning/   # 원문 PDF·수집 기록
 ├── 01_NUMERIC/                   # 기존 numeric 저장소
 └── 02_TEMPORAL/                  # 이 저장소
-    └── asset -> ../00_ASSET
 ```
 
 `docs/literature/`는 초기 문헌 모음의 스냅샷이다. 원문 PDF는 공통 자료 폴더에 보관하고, Git에는 자체 문서와 서지 기록을 포함한다. 서지 JSON·CSV의 원문 경로는 `00_ASSET/05_TemporalPlanning/`을 기준으로 한다. GitHub에서 로컬 PDF 링크를 열 수 없을 때는 SOURCES의 공개 원문 URL을 사용한다.
 
-Clone한 저장소에서 공통 자료를 연결하려면 다음 명령을 실행한다.
-
-```bash
-ln -s ../00_ASSET asset
-```
-
-공통 자료 폴더는 저장소와 같은 상위 디렉터리에 있어야 한다.
+공통 자료는 `../00_ASSET/` 경로로 직접 접근한다. 두 저장소와 공통 자료 폴더를 같은 상위 디렉터리에 배치한다.
