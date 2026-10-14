@@ -14,11 +14,13 @@
 | [07_Household_and_Robot_Applications](07_Household_and_Robot_Applications/README.md) | 온라인 요리 스케줄링, 가정 내 멀티로봇 탐색 | 2 |
 | [08_Recent_Temporal_Numeric_Work](08_Recent_Temporal_Numeric_Work/README.md) | 2024·2026 temporal-numeric pattern planning | 2 |
 
+**현재 체크아웃(2026-10-13):** PDF 43개를 `docs/literature/`에 저장했다. T07은 서버 HTTP 530 오류, T08은 TLS 연결 오류로 미확보다. 위 표의 확보 수는 초기 수집 기록이다.
+
 ## 여기서 시작
 
-1. **[T03 · ICAPS 2020 Temporal Planning 강의](../../../00_ASSET/05_TemporalPlanning/00_Textbooks_and_Tutorials/T03_2020_BitMonnot_Micheli_Temporal_Planning.pdf)** — 전체 지도.
-2. **[T01 · Automated Planning and Acting](../../../00_ASSET/05_TemporalPlanning/00_Textbooks_and_Tutorials/T01_2016_Ghallab_Automated_Planning_and_Acting.pdf)** — 4장 *Deliberation with Temporal Models*를 주교재로 읽기.
-3. **[F01 · Temporal Constraint Networks](../../../00_ASSET/05_TemporalPlanning/01_Foundations_and_Formalisms/F01_1991_Dechter_Temporal_Constraint_Networks.pdf)** + **[F02 · PDDL2.1](../../../00_ASSET/05_TemporalPlanning/01_Foundations_and_Formalisms/F02_2003_Fox_Long_PDDL2_1.pdf)** — 시간 제약과 행동 모델을 각각 이해하기.
+1. **[T03 · ICAPS 2020 Temporal Planning 강의](00_Textbooks_and_Tutorials/T03_2020_BitMonnot_Micheli_Temporal_Planning.pdf)** — 전체 지도.
+2. **[T01 · Automated Planning and Acting](00_Textbooks_and_Tutorials/T01_2016_Ghallab_Automated_Planning_and_Acting.pdf)** — 4장 *Deliberation with Temporal Models*를 주교재로 읽기.
+3. **[F01 · Temporal Constraint Networks](01_Foundations_and_Formalisms/F01_1991_Dechter_Temporal_Constraint_Networks.pdf)** + **[F02 · PDDL2.1](01_Foundations_and_Formalisms/F02_2003_Fox_Long_PDDL2_1.pdf)** — 시간 제약과 행동 모델을 각각 이해하기.
 4. 이후 **[읽기 안내](READING_GUIDE.md)**에서 온라인 실행 / 불확실성·belief / 멀티로봇 경로를 선택.
 
 ## 목록과 관리
@@ -29,12 +31,12 @@
 - [catalog.csv](catalog.csv): 정렬·필터용 목록. [references.bib](references.bib): UTF-8 BibLaTeX용 기본 서지.
 - [_metadata/sources.json](_metadata/sources.json): 수집 대상과 출처. [_metadata/downloads.json](_metadata/downloads.json): 실제 다운로드 URL, 파일 크기, PDF쪽 수, SHA-256, 실패 기록.
 
-**미확보 1개:** T07, William Cushing의 2012년 학위논문. 공개 서버의 접속 실패로 링크만 남겼다. 같은 제목의 2007년 IJCAI 논문 F04는 저장했다.
+**현재 미확보 2개:** T07, William Cushing의 2012년 학위논문과 T08, *Algorithms for Decision Making*. 공개 서버·TLS 접속 실패로 출처 링크를 남겼다. T07과 같은 제목의 2007년 IJCAI 논문 F04는 저장했다.
 
-**판본 특이사항:** U01은 학회에서 제공하는 Planning 절 합본 원본이다. 해당 Morris 논문은 [PDF 76–81쪽](../../../00_ASSET/05_TemporalPlanning/04_Temporal_Uncertainty/U01_2001_Morris_Dynamic_Control_Proceedings_Section.pdf#page=76)에 있다. F01은 스캔 PDF여서 텍스트 검색이 되지 않는다. T02는 인쇄용 2-up 배치다. arXiv 업로드 연도와 출판 연도는 같지 않을 수 있다.
+**판본 특이사항:** U01은 학회에서 제공하는 Planning 절 합본 원본이다. 해당 Morris 논문은 [PDF 76–81쪽](04_Temporal_Uncertainty/U01_2001_Morris_Dynamic_Control_Proceedings_Section.pdf#page=76)에 있다. F01은 스캔 PDF여서 텍스트 검색이 되지 않는다. T02는 인쇄용 2-up 배치다. arXiv 업로드 연도와 출판 연도는 같지 않을 수 있다.
 
-이 목록은 초기 문헌 모음의 스냅샷이다. 원문 PDF는 공통 `00_ASSET/05_TemporalPlanning`에 로컬로 보관한다. 특히 T01은 저자가 개인 열람만 허용하고 재배포를 금지한 공개 원고다. 출처 사이트의 다운로드 허용이 재배포 허용을 뜻하지 않는다.
+이 목록은 초기 문헌 모음의 스냅샷이다. 이 체크아웃의 원문 PDF는 `docs/literature/`에 로컬로 보관한다. 특히 T01은 저자가 개인 열람만 허용하고 재배포를 금지한 공개 원고다. 출처 사이트의 다운로드 허용이 재배포 허용을 뜻하지 않는다.
 
-워크스페이스 최상위에서 재수집은 `python3 00_ASSET/05_TemporalPlanning/_tools/download.py`, 목록 재생성은 `python3 00_ASSET/05_TemporalPlanning/_tools/build_catalog.py`로 실행한다. 다운로드에는 네트워크, `requests`, Poppler의 `pdfinfo`·`pdftotext`가 필요하다. 유효한 기존 PDF는 재다운로드하지 않는다.
+프로젝트 루트에서 `python3 tools/download_literature.py`로 재수집한다. Python 3, `curl`, 네트워크가 필요하며, 기본 형식을 확인한 기존 PDF는 재다운로드하지 않는다. 특정 항목은 `--only T07 T08`로 재시도할 수 있다.
 
-이 문서와 서지 기록은 temporal 저장소에서 버전 관리한다. 다운로드 도구는 공통 자료 폴더에 있으며, 위 재수집 명령은 두 저장소의 상위 워크스페이스에서 실행한다.
+현재 체크아웃의 실제 결과는 [`_metadata/downloads.json`](_metadata/downloads.json)에 저장한다. 이 문서의 초기 확보 수와 `catalog.csv`는 2026-10-12 수집 기록이다. 당시 다운로드 기록은 [`_metadata/downloads_2026-10-12.json`](_metadata/downloads_2026-10-12.json)에 보관한다. 현재 로컬 파일의 확보 여부와 실패 원인은 `downloads.json`을 확인한다.

@@ -4,7 +4,7 @@
 
 ## 읽기 자료
 
-- [문헌 모음](docs/literature/README.md): 교재·강의·논문 45개 항목, 공개 PDF 44개.
+- [문헌 모음](docs/literature/README.md): 교재·강의·논문 45개 항목, 현재 로컬 PDF 43개.
 - [읽는 순서](docs/literature/READING_GUIDE.md): 기초 → 온라인 실행 → 불확실성·부분 관측 → 멀티로봇.
 - [출처·판본 목록](docs/literature/SOURCES.md): 제목, 저자, 연도와 원문 출처.
 - [추가 교재·구현 링크](docs/literature/LINKS.md).
@@ -21,15 +21,20 @@
 
 가사 사례는 세탁 중 요리, 가열 중 감시, 정해진 하교 시각, 재료 부패 발견 후 작업 변경 등을 포함한다. 사람에게 묻는 질의는 현재 범위에서 제외하며, 로봇의 작업 중 지각·관측은 고려한다. 문제 정의와 관련 연구를 확인하면서 연구 범위를 구체화한다.
 
-## 로컬 공통 자료
+## 로컬 PDF
 
-```text
-53_KIST_Research/
-├── 00_ASSET/05_TemporalPlanning/   # 원문 PDF·수집 기록
-├── 01_NUMERIC/                   # 기존 numeric 저장소
-└── 02_TEMPORAL/                  # 이 저장소
+이 체크아웃의 원문 PDF는 [`docs/literature/`](docs/literature/)에 분야별로 저장한다. 문헌 목록과 BibLaTeX의 PDF 링크도 이 위치를 가리킨다. PDF는 Git에서 제외한다.
+
+**2026-10-13 재수집:** 45개 중 43개 PDF(약 101 MiB)를 저장하고 PDFKit으로 열림과 쪽 수를 확인했다. T07(Cushing 학위논문)은 서버 HTTP 530 오류, T08(*Algorithms for Decision Making*)은 TLS 연결 오류로 미확보다.
+
+프로젝트 루트에서 재다운로드:
+
+```bash
+python3 tools/download_literature.py
 ```
 
-`docs/literature/`는 초기 문헌 모음의 스냅샷이다. 원문 PDF는 공통 자료 폴더에 보관하고, Git에는 자체 문서와 서지 기록을 포함한다. 서지 JSON·CSV의 원문 경로는 `00_ASSET/05_TemporalPlanning/`을 기준으로 한다. GitHub에서 로컬 PDF 링크를 열 수 없을 때는 SOURCES의 공개 원문 URL을 사용한다.
+Python 3, `curl`, 네트워크 접근이 필요하다. 기존 PDF는 기본 형식을 확인한 뒤 건너뛴다. 특정 항목만 재시도하려면 `--only T07 T08`을 사용한다.
 
-공통 자료는 `../00_ASSET/` 경로로 직접 접근한다. 두 저장소와 공통 자료 폴더를 같은 상위 디렉터리에 배치한다.
+실제 다운로드 결과·오류·SHA-256은 `docs/literature/_metadata/downloads.json`에 기록한다. 초기 수집 기록은 `_metadata/downloads_2026-10-12.json`에 보관하며, `catalog.csv`도 2026-10-12 기준이다. 현재 확보 여부는 `downloads.json`을 기준으로 한다. 서지 JSON·CSV의 원문 경로는 `docs/literature/` 기준이다. GitHub에서는 [SOURCES.md](docs/literature/SOURCES.md)의 공개 원문 URL을 사용한다.
+
+초기 문헌 모음은 `53_KIST_Research/00_ASSET/05_TemporalPlanning/` 공통 자료에서 가져온 스냅샷이다. 이 체크아웃에서는 프로젝트 내부에 PDF를 보관하므로 같은 상위 폴더에 다른 저장소를 둘 필요가 없다.
