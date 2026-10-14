@@ -1,10 +1,10 @@
 # 자료 목록과 출처
 
-수집·확인일: 2026-10-12. **45개 항목 중 44개 PDF 확보, 1개 링크만 보관.** DOI/출판 정보가 없는 필드는 추정해서 채우지 않았다. 출판사 최종본, 저자 원고, preprint, 강의자료가 섞여 있으므로 인용 시 각 항목의 판본을 확인한다.
+초기 수집: 2026-10-12. 로컬 파일 확인: 2026-10-14. **45개 항목 중 44개 PDF 확보, 1개 링크만 보관.** DOI/출판 정보가 없는 필드는 추정해서 채우지 않았다. 출판사 최종본, 저자 원고, preprint, 강의자료가 섞여 있으므로 인용 시 각 항목의 판본을 확인한다.
 
 PDF 제목·저자와 파일 형식을 확인했다. 모든 논문을 정독하거나 실험을 재현한 문헌 리뷰는 아니다. 아래 메모는 초록·도입부와 일부 관련 절을 바탕으로 한 읽기 안내다.
 
-[읽는 순서](READING_GUIDE.md) · [BibLaTeX](references.bib) · [CSV](catalog.csv) · [초기 다운로드·해시 기록](_metadata/downloads_2026-10-12.json) · [현재 다운로드 기록](_metadata/downloads.json)
+[읽는 순서](READING_GUIDE.md) · [BibLaTeX](references.bib) · [CSV](catalog.csv) · [다운로드·해시 기록](_metadata/downloads.json)
 
 ## 교재·강의·학위논문
 
@@ -15,7 +15,7 @@ PDF 제목·저자와 파일 형식을 확인했다. 모든 논문을 정독하�
 - 자료 유형: book
 - 읽기 메모: 주교재. temporal models와 planning/acting 연결부터 읽기. 저자 공개 원고이며 개인 열람용, 재배포 금지.
 - 출처 페이지: [공식/저자/학술 저장소](https://projects.laas.fr/planning/apa/index.html)
-- 로컬 원문: [T01_2016_Ghallab_Automated_Planning_and_Acting.pdf](00_Textbooks_and_Tutorials/T01_2016_Ghallab_Automated_Planning_and_Acting.pdf) · 321 PDF쪽 · 7,992,217 bytes
+- 로컬 원문: [T01_2016_Ghallab_Automated_Planning_and_Acting.pdf](00_Textbooks_and_Tutorials/T01_2016_Ghallab_Automated_Planning_and_Acting.pdf) · 321 PDF쪽 · 7,993,047 bytes
 - 실제 다운로드: [원문 URL](https://projects.laas.fr/planning/apa/APAbook.pdf)
 - 판본 주의: 저자 공개 원고, 표지 개정일 2024-09-16; 책 출판 연도 2016.
 
@@ -86,7 +86,7 @@ PDF 제목·저자와 파일 형식을 확인했다. 모든 논문을 정독하�
 - 자료 유형: book
 - 읽기 메모: 보조교재. state uncertainty/POMDP 및 multiagent systems를 formulation 관점에서 읽기.
 - 출처 페이지: [공식/저자/학술 저장소](https://algorithmsbook.com/)
-- 현재 로컬 원문: 미확보(2026-10-13 TLS 연결 오류). 초기 수집 기록과 공개 다운로드 URL은 아래에 유지한다.
+- 로컬 원문: [T08_2022_Kochenderfer_Algorithms_for_Decision_Making.pdf](00_Textbooks_and_Tutorials/T08_2022_Kochenderfer_Algorithms_for_Decision_Making.pdf) · 700 PDF쪽 · 12,110,527 bytes
 - 실제 다운로드: [원문 URL](https://drive.google.com/uc?export=download&id=1drcYW3iJz4wnnCqjuVwQyc5a6eC7i6cu)
 - 판본 주의: CC BY-NC-ND 공개본. 저장본 본문 개정 시각 2026-09-20; 책 출판 연도 2022.
 

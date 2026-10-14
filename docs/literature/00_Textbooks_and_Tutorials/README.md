@@ -11,4 +11,4 @@
 | T05 | 2017 | [Deliberation in Planning and Acting: Nondeterministic Models](T05_2017_APA_Nondeterministic_Models.pdf) | 시간 불확실성과 상태/행동 결과 불확실성의 차이를 이해하는 보조 자료. |
 | T06 | 2016 | [Temporal and Hierarchical Models for Planning and Acting in Robotics](T06_2016_BitMonnot_Thesis.pdf) | 시간과 계층적 모델을 통해 로봇 planning/acting을 연결하는 심화 학위논문. |
 | T07 | 2012 | [When is Temporal Planning Really Temporal?](https://rakaposhi.eas.asu.edu/cushing-dissertation.pdf) — PDF 미확보 | 동시성이 본질적으로 필요한 문제와 scheduling으로 분리 가능한 문제의 구별. |
-| T08 | 2022 | [Algorithms for Decision Making](https://algorithmsbook.com/decisionmaking/) — PDF 미확보 | 보조교재. state uncertainty/POMDP 및 multiagent systems를 formulation 관점에서 읽기. |
+| T08 | 2022 | [Algorithms for Decision Making](T08_2022_Kochenderfer_Algorithms_for_Decision_Making.pdf) | 보조교재. state uncertainty/POMDP 및 multiagent systems를 formulation 관점에서 읽기. |
