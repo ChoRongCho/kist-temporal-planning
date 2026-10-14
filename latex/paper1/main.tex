@@ -1,0 +1,85 @@
+\documentclass{article}
+
+% ---------- 기본 세팅 ----------
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{comment}
+\usepackage{subcaption}
+\usepackage{booktabs}
+
+% ---------- 수학 관련 패키지 ----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{algorithm}
+% \usepackage{algorithmic}
+\usepackage{algpseudocode}
+
+
+% ---------- 글자색 설정 ----------
+\newcommand{\qedm}{\hfill $\square$}
+\newcommand\cp[1]{{\color{blue}{#1}}}
+
+% ---------- theorem / definition 환경 설정 ----------
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+
+\theoremstyle{plain}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{corollary}[definition]{Corollary}
+\newtheorem{proposition}[definition]{Proposition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[definition]{Remark}
+\newtheorem{example}[definition]{Example}
+
+% ---------- 참조용 ----------
+\usepackage{cleveref}
+\crefname{definition}{Definition}{Definitions}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{proposition}{Proposition}{Propositions}
+
+% ---------- 링크 스타일 ----------
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!70!black
+}
+
+\onehalfspacing
+
+% ---------- 문서 시작 ----------
+\begin{document}
+
+\title{\textbf{Paper Title}}
+\author{Changmin Park, Changjoo Nam}
+\date{}
+\maketitle
+
+\begin{abstract}
+
+\end{abstract}
+
+\input{section/01_intro.tex}
+\input{section/02_related.tex}
+
+
+\section*{Acknowledgement}
+% \vspace{-5pt}
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{IEEEabrv, ref}
+
+\end{document}
+
