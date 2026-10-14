@@ -1,0 +1,9 @@
+services:
+  tp-mcts:
+    image: tp-mcts:local
+    build:
+      context: .
+    init: true
+    working_dir: /app
+    volumes:
+      - .:/app

@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+DIR="unified_planning"               # Domain directory
+LOG=/dev/stdout             # Log file output
+REWIND=false
+
+
+while getopts 'd:l:r' OPTION; do
+	case $OPTION in
+	d)
+		DIR=$OPTARG
+		;;
+	r)
+		REWIND=true
+		;;
+	l)
+		LOG=$OPTARG
+		;;
+
+    ?)
+		echo "Usage: $(basename $0) [-d DIR] [-r] experiment command line ..."
+		;;
+	esac
+done
+
+shift $((OPTIND-1))
+
+
+mkdir -p "$(dirname "$LOG")"
+if [ ! -e "$LOG" ]; then
+    # If the log file does not exist, initialize with a header
+    echo "model,solver,domain_type,selection_type,search_time,depth,runs,deadline,exploration_constant,object_amount,garbage_amount,k_random_actions,success,stmean,ststd" > "$LOG"
+fi
+
+export PYTHONUNBUFFERED=1
+#set -x  # Enable debugging mode
+
+
+if [ "$#" -eq 0 ]; then
+    echo "Usage: bash runexp [-l LOG] run_domain.py [options]" >&2
+    exit 2
+fi
+
+python3 "$DIR/$1" "${@:2}" | awk \
+'/^Model/ {model=$3}
+ /^Solver/ {solver=$3}
+ /^Selection Type/ {selection_type=$4}
+ /^Exploration Constant/ {exploration_constant=$4}
+ /^Search time/ {search_time=$4}
+ /^Search depth/ {depth=$4}
+ /^Deadline/ {deadline=$3}
+ /^Domain Type/ {domain_type=$4}
+ /^Object Amount/ {object_amount=$4}
+ /^Garbage Action Amount/ {garbage_amount=$5}
+ /^K Random Actions/ {k_random_actions=$5}
+ /^Completed/ {runs=$3}
+ /^Amount of success/ {success=$5}
+ /^Average success time/ {stmean=$5}
+ /^STD success time/ {ststd=$5}
+ END {if (runs != "") printf "%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s\n",
+             model,solver,domain_type,selection_type,search_time,depth,runs,deadline,exploration_constant,object_amount,garbage_amount,k_random_actions,success,stmean,ststd}
+' >> "$LOG"
