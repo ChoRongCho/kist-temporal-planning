@@ -1,8 +1,8 @@
 # 자료 목록과 출처
 
-초기 수집: 2026-10-12. 로컬 파일 확인: 2026-10-14. **45개 항목 중 44개 PDF 확보, 1개 링크만 보관.** DOI/출판 정보가 없는 필드는 추정해서 채우지 않았다. 출판사 최종본, 저자 원고, preprint, 강의자료가 섞여 있으므로 인용 시 각 항목의 판본을 확인한다.
+초기 수집: 2026-10-12. 최근 로컬 확인: 2026-10-20. **62개 항목 중 59개 PDF 확보, 3개 링크만 보관.** DOI/출판 정보가 없는 필드는 추정해서 채우지 않았다. 출판사 최종본, 저자 원고, preprint, 강의자료가 섞여 있으므로 인용 시 각 항목의 판본을 확인한다.
 
-PDF 제목·저자와 파일 형식을 확인했다. 모든 논문을 정독하거나 실험을 재현한 문헌 리뷰는 아니다. 아래 메모는 초록·도입부와 일부 관련 절을 바탕으로 한 읽기 안내다.
+모든 논문을 정독하거나 실험을 재현한 문헌 리뷰는 아니다. 아래 메모는 초록·도입부와 일부 관련 절을 바탕으로 한 읽기 안내다. Q 계열의 검토 범위와 비교 근거는 [집중 문헌 리뷰](09_Bounded_Continual_Robot_Planning/REVIEW.md), 기존 파일의 중복·누락은 [자료집 점검](../review/07_문헌_자료집_점검_기록.md)에 기록했다.
 
 [읽는 순서](READING_GUIDE.md) · [BibLaTeX](references.bib) · [CSV](catalog.csv) · [다운로드·해시 기록](_metadata/downloads.json)
 
@@ -15,7 +15,7 @@ PDF 제목·저자와 파일 형식을 확인했다. 모든 논문을 정독하�
 - 자료 유형: book
 - 읽기 메모: 주교재. temporal models와 planning/acting 연결부터 읽기. 저자 공개 원고이며 개인 열람용, 재배포 금지.
 - 출처 페이지: [공식/저자/학술 저장소](https://projects.laas.fr/planning/apa/index.html)
-- 로컬 원문: [T01_2016_Ghallab_Automated_Planning_and_Acting.pdf](00_Textbooks_and_Tutorials/T01_2016_Ghallab_Automated_Planning_and_Acting.pdf) · 321 PDF쪽 · 7,993,047 bytes
+- 로컬 원문: [T01_2016_Ghallab_Automated_Planning_and_Acting.pdf](00_Textbooks_and_Tutorials/T01_2016_Ghallab_Automated_Planning_and_Acting.pdf) · 321 PDF쪽 · 7,992,217 bytes
 - 실제 다운로드: [원문 URL](https://projects.laas.fr/planning/apa/APAbook.pdf)
 - 판본 주의: 저자 공개 원고, 표지 개정일 2024-09-16; 책 출판 연도 2016.
 
@@ -77,7 +77,8 @@ PDF 제목·저자와 파일 형식을 확인했다. 모든 논문을 정독하�
 - 자료 유형: thesis
 - 읽기 메모: 동시성이 본질적으로 필요한 문제와 scheduling으로 분리 가능한 문제의 구별.
 - 출처 페이지: [공식/저자/학술 저장소](https://rakaposhi.eas.asu.edu/cushing-dissertation.pdf)
-- **PDF 미확보**: 원 서버의 HTTP 530/접속 실패. 출처에서 서지와 원문 존재를 확인했으나 파일은 저장하지 못했다. 같은 제목의 2007년 논문 F04는 확보했다.
+- **PDF 미확보**: curl: (56) The requested URL returned error: 530; curl: (6) Could not resolve host: rakaposhi.asu.edu
+- 같은 제목의 2007년 논문 F04는 확보했다.
 
 ### T08 · Algorithms for Decision Making
 
@@ -300,6 +301,17 @@ PDF 제목·저자와 파일 형식을 확인했다. 모든 논문을 정독하�
 - 로컬 원문: [U06_2019_Combi_CSTNU_Resources.pdf](04_Temporal_Uncertainty/U06_2019_Combi_CSTNU_Resources.pdf) · 55 PDF쪽 · 1,589,648 bytes
 - 실제 다운로드: [원문 URL](https://jair.org/index.php/jair/article/download/11453/26491)
 
+### U07 · Planning with Durative Actions in Stochastic Domains
+
+- 저자: Mausam; Daniel S. Weld
+- 연도·출처: 2008 · Journal of Artificial Intelligence Research 31, 33–82
+- 자료 유형: paper
+- 읽기 메모: 동시 실행·확률적 duration/effects를 확장 상태·행동 공간에서 다루는 MDP. U02(2006)와 별도 논문이며 일반 POMDP는 아님.
+- 출처 페이지: [공식/저자/학술 저장소](https://jair.org/index.php/jair/article/view/10527)
+- 로컬 원문: [U07_2008_Mausam_Weld_Durative_Stochastic.pdf](04_Temporal_Uncertainty/U07_2008_Mausam_Weld_Durative_Stochastic.pdf) · 50 PDF쪽 · 453,185 bytes
+- 실제 다운로드: [원문 URL](https://jair.org/index.php/jair/article/download/10527/25211)
+- 판본 주의: JAIR 2008 논문, 50 PDF쪽. 초록·모델·주요 접근과 SMDP 비교 절을 중심으로 확인.
+
 ## 부분 관측과 belief
 
 ### B01 · Planning and acting in partially observable stochastic domains
@@ -341,6 +353,49 @@ PDF 제목·저자와 파일 형식을 확인했다. 모든 논문을 정독하�
 - 출처 페이지: [공식/저자/학술 저장소](https://ntrs.nasa.gov/citations/20200003134)
 - 로컬 원문: [B04_2020_BitMonnot_Morris_PO_Temporal_Plans.pdf](05_Partial_Observability/B04_2020_BitMonnot_Morris_PO_Temporal_Plans.pdf) · 34 PDF쪽 · 360,434 bytes
 - 실제 다운로드: [원문 URL](https://ntrs.nasa.gov/api/citations/20200003134/downloads/20200003134.pdf)
+
+### B05 · Heuristic Search in Dual Space for Constrained Fixed-Horizon POMDPs with Durative Actions
+
+- 저자: Majid Khonji; Duoaa Khalifa
+- 연도·출처: 2023 · AAAI 37(12), 14927–14936
+- 자료 유형: paper
+- 읽기 메모: 부분 관측·durative model·비용/위험 제약을 함께 다루는 정책 탐색. HILP가 history And-Or tree와 partial ILP를 결합. 일반 concurrent PDDL planner나 online 실행기는 아님.
+- 출처 페이지: [공식/저자/학술 저장소](https://ojs.aaai.org/index.php/AAAI/article/view/26743)
+- 로컬 원문: [B05_2023_Khonji_Khalifa_Durative_POMDP.pdf](05_Partial_Observability/B05_2023_Khonji_Khalifa_Durative_POMDP.pdf) · 10 PDF쪽 · 313,662 bytes
+- 실제 다운로드: [원문 URL](https://ojs.aaai.org/index.php/AAAI/article/download/26743/26515)
+- 판본 주의: AAAI 2023 공식 10쪽 PDF. §2의 history별 τ와 horizon 종료 조건을 개별 task deadline과 구별. §3–5의 smoothing·HILP·실험 범위를 확인.
+
+### B06 · PUMA: Planning Under Uncertainty with Macro-Actions
+
+- 저자: Ruijie He; Emma Brunskill; Nicholas Roy
+- 연도·출처: 2010 · AAAI 24(1), 1089–1095
+- 자료 유형: paper
+- 읽기 메모: POMDP의 open-loop macro-action 생성과 observation-trajectory sampling, anytime refinement. 탐색상의 macro 경계 분기와 primitive action 실행 후 재계획을 구분.
+- 출처 페이지: [공식/저자/학술 저장소](https://ojs.aaai.org/index.php/AAAI/article/view/7749)
+- 로컬 원문: [B06_2010_He_Brunskill_Roy_PUMA.pdf](05_Partial_Observability/B06_2010_He_Brunskill_Roy_PUMA.pdf) · 7 PDF쪽 · 252,820 bytes
+- 실제 다운로드: [원문 URL](https://ojs.aaai.org/index.php/AAAI/article/download/7749/7609)
+- 판본 주의: AAAI 2010 공식 7쪽 PDF. §Forward Search Using Macro-Actions에서 첫 primitive action 실행 후 관측·재계획을 확인. Anytime 수렴 정리는 관측 분기 커버리지 가정 포함.
+
+### B07 · Strong planning under partial observability
+
+- 저자: Piergiorgio Bertoli; Alessandro Cimatti; Marco Roveri; Paolo Traverso
+- 연도·출처: 2006 · Artificial Intelligence 170(4–5), 337–384
+- 자료 유형: paper
+- 읽기 메모: 비결정적 부분 관측에서 모든 가능한 실행의 유한 종료와 목표 도달을 보장하는 strong conditional planning. Belief 집합의 AND/OR 탐색과 BDD.
+- 출처 페이지: [공식/저자/학술 저장소](https://doi.org/10.1016/j.artint.2006.01.004)
+- **PDF 미확보**: curl: (56) The requested URL returned error: 406; curl: (56) The requested URL returned error: 403
+- 판본 주의: 2006년 AIJ 논문. 같은 해의 Towards Strong Cyclic Planning under Partial Observability와 다른 논문.
+
+### B08 · Online Replanning in Belief Space for Partially Observable Task and Motion Problems
+
+- 저자: Caelan Reed Garrett; Chris Paxton; Tomás Lozano-Pérez; Leslie Pack Kaelbling; Dieter Fox
+- 연도·출처: 2020 · IEEE ICRA 2020, 5678–5684
+- 자료 유형: paper
+- 읽기 메모: Hybrid belief의 deterministic cost-sensitive task/motion planning과 관측 후 온라인 재계획. 미실행 plan skeleton 재사용과 실패 시 fallback을 읽는다.
+- 출처 페이지: [공식/저자/학술 저장소](https://dspace.mit.edu/entities/publication/185f37a7-34f9-46c1-a5f6-c684c04cb034)
+- 로컬 원문: [B08_2020_Garrett_Belief_Space_Replanning.pdf](05_Partial_Observability/B08_2020_Garrett_Belief_Space_Replanning.pdf) · 8 PDF쪽 · 812,471 bytes
+- 실제 다운로드: [원문 URL](https://arxiv.org/pdf/1911.04577v2)
+- 판본 주의: MIT 기관 저장소의 공개 원고, arXiv:1911.04577v2(2020-03-23), 8 PDF쪽. 학회 최종본의 인쇄쪽수와 구별. MIT 게시 MD5와 일치.
 
 ## 멀티로봇 할당·스케줄링·능력
 
@@ -477,3 +532,127 @@ PDF 제목·저자와 파일 형식을 확인했다. 모든 논문을 정독하�
 - 출처 페이지: [공식/저자/학술 저장소](https://arxiv.org/abs/2602.09798)
 - 로컬 원문: [N02_2026_Intermediate_Conditions_Effects.pdf](08_Recent_Temporal_Numeric_Work/N02_2026_Intermediate_Conditions_Effects.pdf) · 54 PDF쪽 · 1,578,100 bytes
 - 실제 다운로드: [원문 URL](https://arxiv.org/pdf/2602.09798)
+
+## 운영시간·동적 업무·확률적 실행의 로봇 계획
+
+### Q01 · Online Planning in MDPs with Stochastic Durative Actions
+
+- 저자: Tal Berman; Ronen I. Brafman; Erez Karpas
+- 연도·출처: 2025 · IJCAI 2025, 8465–8473
+- 자료 유형: paper
+- 읽기 메모: Symbolic concurrent durative actions와 online MCTS. duration은 deterministic, effects는 stochastic. TIL 지원도 확인.
+- 출처 페이지: [공식/저자/학술 저장소](https://www.ijcai.org/proceedings/2025/941)
+- 로컬 원문: [Q01_2025_Berman_TP_MCTS.pdf](09_Bounded_Continual_Robot_Planning/Q01_2025_Berman_TP_MCTS.pdf) · 9 PDF쪽 · 177,312 bytes
+- 공식 원문(기존 로컬 파일 등록): [원문 URL](https://www.ijcai.org/proceedings/2025/0941.pdf)
+- 판본 주의: 학회 공식 9쪽 PDF. 기존 04 폴더의 같은 제목 PDF와 동일본. PDF 첫 저자는 Tali, 공식 학회 서지는 Tal로 표기.
+
+### Q02 · Time-bounded planning with uncertain task duration distributions
+
+- 저자: Michal Staniaszek; Lara Brudermüller; Yang You; Raunak Bhattacharyya; Bruno Lacerda; Nick Hawes
+- 연도·출처: 2025 · Robotics and Autonomous Systems 186, 104926
+- 자료 유형: paper
+- 읽기 메모: 근무시간에 가까운 time budget, context별 stochastic duration, task reward. 고정된 위치 집합과 동적 goal 유입을 구분.
+- 출처 페이지: [공식/저자/학술 저장소](https://ora.ox.ac.uk/objects/uuid%3A756ee734-6d39-40bf-b017-884bcf0f313d)
+- 로컬 원문: [Q02_2025_Staniaszek_Time_Bounded.pdf](09_Bounded_Continual_Robot_Planning/Q02_2025_Staniaszek_Time_Bounded.pdf) · 14 PDF쪽 · 3,470,682 bytes
+- 실제 다운로드: [원문 URL](https://ora.ox.ac.uk/objects/uuid:756ee734-6d39-40bf-b017-884bcf0f313d/files/rrf55z923m)
+
+### Q03 · Time-Bounded Mission Planning in Time-Varying Domains with Semi-MDPs and Gaussian Processes
+
+- 저자: Paul Duckworth; Bruno Lacerda; Nick Hawes
+- 연도·출처: 2021 · CoRL 2020; PMLR 155 (2021), 1654–1668
+- 자료 유형: paper
+- 읽기 메모: Time-varying dynamics 아래 duration/outcome belief와 online time-bounded mission planning. 일반 symbolic concurrency와 구분.
+- 출처 페이지: [공식/저자/학술 저장소](https://proceedings.mlr.press/v155/duckworth21a.html)
+- 로컬 원문: [Q03_2021_Duckworth_SMDP_GP.pdf](09_Bounded_Continual_Robot_Planning/Q03_2021_Duckworth_SMDP_GP.pdf) · 15 PDF쪽 · 1,577,657 bytes
+- 실제 다운로드: [원문 URL](https://proceedings.mlr.press/v155/duckworth21a/duckworth21a.pdf)
+
+### Q04 · Multi-Objective Policy Generation for Mobile Robots under Probabilistic Time-Bounded Guarantees
+
+- 저자: Bruno Lacerda; David Parker; Nick Hawes
+- 연도·출처: 2017 · ICAPS 2017, 504–512
+- 자료 유형: paper
+- 읽기 메모: Care-home delivery, stochastic execution time, soft goals와 제한시간 내 성공 확률. 적용 환경과 보장 정의의 직접 비교.
+- 출처 페이지: [공식/저자/학술 저장소](https://ojs.aaai.org/index.php/ICAPS/article/view/13865)
+- 로컬 원문: [Q04_2017_Lacerda_Care_Home.pdf](09_Bounded_Continual_Robot_Planning/Q04_2017_Lacerda_Care_Home.pdf) · 9 PDF쪽 · 952,459 bytes
+- 실제 다운로드: [원문 URL](https://ojs.aaai.org/index.php/ICAPS/article/download/13865/13714)
+
+### Q05 · Replanning for Situated Robots
+
+- 저자: Michael Cashmore; Andrew Coles; Bence Cserna; Erez Karpas; Daniele Magazzeni; Wheeler Ruml
+- 연도·출처: 2019 · ICAPS 2019, 665–673
+- 자료 유형: paper
+- 읽기 메모: 이미 실행 중인 action의 보존, TIL, 안전한 중단을 위한 bail-out action. 확률적 duration과는 다른 time-dependent duration.
+- 출처 페이지: [공식/저자/학술 저장소](https://ojs.aaai.org/index.php/ICAPS/article/view/3534)
+- 로컬 원문: [Q05_2019_Cashmore_Situated_Replanning.pdf](09_Bounded_Continual_Robot_Planning/Q05_2019_Cashmore_Situated_Replanning.pdf) · 9 PDF쪽 · 3,091,143 bytes
+- 실제 다운로드: [원문 URL](https://ojs.aaai.org/index.php/ICAPS/article/download/3534/3402)
+
+### Q06 · Choosing the Initial State for Online Replanning
+
+- 저자: Maximilian Fickert; Ivan Gavran; Ivan Fedotov; Jörg Hoffmann; Rupak Majumdar; Wheeler Ruml
+- 연도·출처: 2021 · AAAI 2021, 12311–12319
+- 자료 유형: paper
+- 읽기 메모: 계획을 계산하는 동안 실행이 진행될 때 새 계획이 시작될 상태를 탐색 중 선택. 계산시간을 환경시간에 반영.
+- 출처 페이지: [공식/저자/학술 저장소](https://ojs.aaai.org/index.php/AAAI/article/view/17461)
+- 로컬 원문: [Q06_2021_Fickert_Online_Replanning.pdf](09_Bounded_Continual_Robot_Planning/Q06_2021_Fickert_Online_Replanning.pdf) · 9 PDF쪽 · 177,613 bytes
+- 실제 다운로드: [원문 URL](https://ojs.aaai.org/index.php/AAAI/article/download/17461/17268)
+
+### Q07 · Anticipation of goals in automated planning
+
+- 저자: Raquel Fuentetaja; Daniel Borrajo; Tomás de la Rosa
+- 연도·출처: 2018 · AI Communications 31(2), 117–135
+- 자료 유형: paper
+- 읽기 메모: Continual planning and anticipation of future goal arrivals. Publisher abstract verified; durative action and concurrency support unverified because full text is unavailable.
+- 출처 페이지: [공식/저자/학술 저장소](https://doi.org/10.3233/AIC-180753)
+- **PDF 미확보**: curl: (56) The requested URL returned error: 404; curl: (6) Could not resolve host: www.plg.inf.uc3m.es; curl: (6) Could not resolve host: www.ia.uc3m.es; curl: (56) The requested URL returned error: 403
+
+### Q08 · Continuous Mission Execution over Infinite Time Horizon
+
+- 저자: Ian Lee
+- 연도·출처: 2026 · MIT, Master of Engineering in EECS thesis, February 2026
+- 자료 유형: mastersthesis
+- 읽기 메모: CRTE*: 새 plan으로 전환하면서 execution history 보존. Rubato용 conflict extraction은 별도 기여. 새 symbolic goal로부터의 plan 생성과 구분.
+- 출처 페이지: [공식/저자/학술 저장소](https://dspace.mit.edu/entities/publication/05033d17-e1eb-4088-a33d-55d77992d110)
+- 로컬 원문: [Q08_2026_Lee_Continuous_Mission.pdf](09_Bounded_Continual_Robot_Planning/Q08_2026_Lee_Continuous_Mission.pdf) · 66 PDF쪽 · 10,616,258 bytes
+- 실제 다운로드: [원문 URL](https://dspace.mit.edu/server/api/core/bitstreams/9f7e1139-8861-4ffb-9f7c-79804efa28a4/content)
+- 판본 주의: MIT MEng 학위논문(석사), 66 PDF쪽. 원문 표지에서 학위와 2026년 2월 확인. CRTE*와 Rubato conflict extraction은 별도 기여.
+
+### Q09 · Robust Execution of Probabilistic Temporal Plans
+
+- 저자: Kyle Lund; Sam Dietrich; Scott Chow; James C. Boerkoel Jr.
+- 연도·출처: 2017 · AAAI 2017, 3597–3604
+- 자료 유형: paper
+- 읽기 메모: 주어진 probabilistic temporal network에서 static/dynamic dispatch의 실행 성공률. task action synthesis와 구분.
+- 출처 페이지: [공식/저자/학술 저장소](https://ojs.aaai.org/index.php/AAAI/article/view/11019)
+- 로컬 원문: [Q09_2017_Lund_Robust_Execution.pdf](09_Bounded_Continual_Robot_Planning/Q09_2017_Lund_Robust_Execution.pdf) · 8 PDF쪽 · 934,860 bytes
+- 실제 다운로드: [원문 URL](https://ojs.aaai.org/index.php/AAAI/article/download/11019/10878)
+
+### Q10 · Robust Execution of Probabilistic STNs
+
+- 저자: Luke Hunsberger; Roberto Posenato
+- 연도·출처: 2024 · TIME 2024, LIPIcs 318, 12:1–12:19
+- 자료 유형: paper
+- 읽기 메모: PSTN을 STNU로 근사하고 실행 중 관측과 interval 밖 duration에 대응. 미완료라는 관측의 활용도 비교.
+- 출처 페이지: [공식/저자/학술 저장소](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.TIME.2024.12)
+- 로컬 원문: [Q10_2024_Hunsberger_Robust_PSTN.pdf](09_Bounded_Continual_Robot_Planning/Q10_2024_Hunsberger_Robust_PSTN.pdf) · 19 PDF쪽 · 935,023 bytes
+- 실제 다운로드: [원문 URL](https://drops.dagstuhl.de/storage/00lipics/lipics-vol318-time2024/LIPIcs.TIME.2024.12/LIPIcs.TIME.2024.12.pdf)
+
+### Q11 · An Approach to Temporal Planning and Scheduling in Domains with Predictable Exogenous Events
+
+- 저자: Alfonso Gerevini; Alessandro Saetti; Ivan Serina
+- 연도·출처: 2006 · Journal of Artificial Intelligence Research 25, 187–231
+- 자료 유형: paper
+- 읽기 메모: 예정된 외생 이벤트가 만드는 action time windows와 temporal planning. 갑작스러운 미지의 event arrival와 구분.
+- 출처 페이지: [공식/저자/학술 저장소](https://arxiv.org/abs/1110.2728)
+- 로컬 원문: [Q11_2006_Gerevini_Exogenous_Events.pdf](09_Bounded_Continual_Robot_Planning/Q11_2006_Gerevini_Exogenous_Events.pdf) · 45 PDF쪽 · 697,852 bytes
+- 실제 다운로드: [원문 URL](https://arxiv.org/pdf/1110.2728)
+- 판본 주의: 논문 출판 2006; arXiv 업로드 2011. 연도를 혼동하지 않음.
+
+### Q12 · Proactive and Reactive Constraint Programming for Stochastic Project Scheduling with Maximal Time-Lags
+
+- 저자: Kim van den Houten; Léon Planken; Esteban Freydell; David M. J. Tax; Mathijs de Weerdt
+- 연도·출처: 2025 · AAAI 2025, 26534–26541
+- 자료 유형: paper
+- 읽기 메모: Stochastic duration, resource constraints, maximal time lags 아래 proactive CP, online rescheduling, STNU 비교. scheduling baseline 후보.
+- 출처 페이지: [공식/저자/학술 저장소](https://ojs.aaai.org/index.php/AAAI/article/view/34854)
+- 로컬 원문: [Q12_2025_Houten_Stochastic_Project_Scheduling.pdf](09_Bounded_Continual_Robot_Planning/Q12_2025_Houten_Stochastic_Project_Scheduling.pdf) · 8 PDF쪽 · 161,620 bytes
+- 실제 다운로드: [원문 URL](https://ojs.aaai.org/index.php/AAAI/article/download/34854/37009)

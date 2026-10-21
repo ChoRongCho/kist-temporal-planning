@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1040" viewBox="0 0 1440 1040" role="img" aria-labelledby="beliefTitle beliefDesc">
+<title id="beliefTitle">부분 관측과 stochastic duration의 연결</title>
+<desc id="beliefDesc">시간 표현과 정보의 불확실성을 구별하고 관측, 정보 갱신, 후속 정책 탐색, 실행을 반복한다. 세 논문은 서로 다른 부분을 해결한다.</desc>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}</style>
+<rect width="1440" height="1040" fill="#f5f7fb"/>
+<text x="40" y="55" font-size="34" fill="#26334b" font-weight="750">부분 관측 × 확률적 시간 × 온라인 결정</text>
+<text x="40" y="94" font-size="22" fill="#26334b" font-weight="400">전체 계보의 ‘불확실성 × 실행’을 확대하기 · 세 연구가 동일한 문제를 푸는 것은 아니다</text>
+<rect x="40" y="125" width="420" height="130" rx="15" fill="#fff" stroke="#2756ad"/>
+<text x="60" y="160" font-size="22" fill="#2756ad" font-weight="650">표현의 관점</text>
+<text x="60" y="194" font-size="20" fill="#33425b" font-weight="400">Action / Timeline</text>
+<text x="60" y="228" font-size="20" fill="#33425b" font-weight="400">필요한 행동·구간·시간 관계</text>
+<rect x="510" y="125" width="420" height="130" rx="15" fill="#fff" stroke="#76509c"/>
+<text x="530" y="160" font-size="22" fill="#76509c" font-weight="650">정보와 불확실성</text>
+<text x="530" y="194" font-size="20" fill="#33425b" font-weight="400">현재 상태를 모름 ≠ 미래 시간 변동</text>
+<text x="530" y="228" font-size="20" fill="#33425b" font-weight="400">Belief · duration · 관측 모델</text>
+<rect x="980" y="125" width="420" height="130" rx="15" fill="#fff" stroke="#9d6321"/>
+<text x="1000" y="160" font-size="22" fill="#9d6321" font-weight="650">시간 추론 도구</text>
+<text x="1000" y="194" font-size="20" fill="#33425b" font-weight="400">STN / STNU / probabilistic constraints</text>
+<text x="1000" y="228" font-size="20" fill="#33425b" font-weight="400">일관성 · controllability · 성공률</text>
+<text x="40" y="300" font-size="24" fill="#24416c" font-weight="650">실행하며 얻는 정보에 따라 후속 결정을 바꾸는 루프</text>
+<rect x="40" y="330" width="310" height="150" rx="15" fill="#fff" stroke="#147969"/>
+<text x="60" y="365" font-size="22" fill="#147969" font-weight="650">관측 + 시간 경과</text>
+<text x="60" y="399" font-size="20" fill="#33425b" font-weight="400">완료·미완료·센서·요청</text>
+<text x="60" y="433" font-size="20" fill="#33425b" font-weight="400">관측 지연도 모델링</text>
+<rect x="390" y="330" width="310" height="150" rx="15" fill="#fff" stroke="#76509c"/>
+<text x="410" y="365" font-size="22" fill="#76509c" font-weight="650">정보·의무 갱신</text>
+<text x="410" y="399" font-size="20" fill="#33425b" font-weight="400">Belief + running actions</text>
+<text x="410" y="433" font-size="20" fill="#33425b" font-weight="400">목표·deadline·잔여 시간</text>
+<rect x="740" y="330" width="310" height="150" rx="15" fill="#fff" stroke="#2756ad"/>
+<text x="760" y="365" font-size="22" fill="#2756ad" font-weight="650">후속 결정 탐색</text>
+<text x="760" y="399" font-size="20" fill="#33425b" font-weight="400">관측별 대안·시간 제약</text>
+<text x="760" y="433" font-size="20" fill="#33425b" font-weight="400">단일 행동열과 정책 구분</text>
+<rect x="1090" y="330" width="310" height="150" rx="15" fill="#fff" stroke="#147969"/>
+<text x="1110" y="365" font-size="22" fill="#147969" font-weight="650">실행할 결정 선택</text>
+<text x="1110" y="399" font-size="20" fill="#33425b" font-weight="400">Start / wait / sense 등</text>
+<text x="1110" y="433" font-size="20" fill="#33425b" font-weight="400">계산 중에도 시간 경과</text>
+<path d="M350 405h21" stroke="#9aaec9" stroke-width="2" fill="none"/><path d="M371 399L380 405L371 411Z" fill="#9aaec9"/>
+<path d="M700 405h21" stroke="#9aaec9" stroke-width="2" fill="none"/><path d="M721 399L730 405L721 411Z" fill="#9aaec9"/>
+<path d="M1050 405h21" stroke="#9aaec9" stroke-width="2" fill="none"/><path d="M1071 399L1080 405L1071 411Z" fill="#9aaec9"/>
+<path d="M1245 480V535H195V490" stroke="#9aaec9" stroke-width="2" fill="none"/><path d="M189 490L195 480L201 490Z" fill="#9aaec9"/>
+<text x="440" y="523" font-size="20" fill="#53647e" font-weight="400">현재 관측에 맞춰 반복 · 실행 이력과 위험 조건을 이어 간다</text>
+<rect x="40" y="585" width="420" height="220" rx="15" fill="#fff" stroke="#2756ad"/>
+<text x="60" y="620" font-size="22" fill="#2756ad" font-weight="650">U07 | Mausam–Weld (2008)</text>
+<text x="60" y="654" font-size="20" fill="#33425b" font-weight="400">중첩·확률적 duration/effects</text>
+<text x="60" y="688" font-size="20" fill="#33425b" font-weight="400">확장 MDP 상태·행동 공간</text>
+<text x="60" y="722" font-size="20" fill="#33425b" font-weight="400">Pruning · sampling · 휴리스틱</text>
+<text x="60" y="756" font-size="20" fill="#33425b" font-weight="400">일반 hidden-state POMDP 아님</text>
+<rect x="510" y="585" width="420" height="220" rx="15" fill="#fff" stroke="#76509c"/>
+<text x="530" y="620" font-size="22" fill="#76509c" font-weight="650">B05 | Khonji–Khalifa (2023)</text>
+<text x="530" y="654" font-size="20" fill="#33425b" font-weight="400">부분 관측·duration·위험/비용</text>
+<text x="530" y="688" font-size="20" fill="#33425b" font-weight="400">History별 조건부 정책</text>
+<text x="530" y="722" font-size="20" fill="#33425b" font-weight="400">HILP · And-Or tree · partial ILP</text>
+<text x="530" y="756" font-size="20" fill="#33425b" font-weight="400">일반 concurrent 실행기는 아님</text>
+<rect x="980" y="585" width="420" height="220" rx="15" fill="#fff" stroke="#9d6321"/>
+<text x="1000" y="620" font-size="22" fill="#9d6321" font-weight="650">Q01 | TP-MCTS (2025)</text>
+<text x="1000" y="654" font-size="20" fill="#33425b" font-weight="400">동시 행동·시점의 online 선택</text>
+<text x="1000" y="688" font-size="20" fill="#33425b" font-weight="400">Start/end + temporal reasoning</text>
+<text x="1000" y="722" font-size="20" fill="#33425b" font-weight="400">MCTS와 시간 제약 관리</text>
+<text x="1000" y="756" font-size="20" fill="#33425b" font-weight="400">구현 duration 고정 / effects 확률적</text>
+<rect x="40" y="850" width="1360" height="120" rx="15" fill="#e7edf9" stroke="#2756ad"/>
+<text x="62" y="887" font-size="26" fill="#24416c" font-weight="700">사용자 문제에 더할 조건 | 무엇을 모르고, 무엇을 관측하며, 무엇을 바꾸는가?</text>
+<text x="62" y="923" font-size="22" fill="#24416c" font-weight="400">근무 종료·필수 업무·안전 조건을 유지하면서, 부분 관측을 필요한 환경 조건으로 명시한다.</text>
+<text x="40" y="1010" font-size="20" fill="#53647e" font-weight="400">전체 정책을 미리 구할 필요는 없다. 온라인 재계획만으로 관측별 정책 탐색과 같아지지도 않는다.</text>
+</svg>

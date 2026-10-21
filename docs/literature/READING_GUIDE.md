@@ -2,7 +2,15 @@
 
 이 안내의 목적은 기존 연구의 확장안을 미리 정하는 것이 아니라, temporal planning의 문제 설정과 해법을 구분해서 공부하는 것이다. ID별 원문·출처는 [SOURCES.md](SOURCES.md)에 있다. 아래의 적용 질문과 비교는 읽기 방향을 잡기 위한 해석이며, 새로운 연구 공백이 입증됐다는 뜻은 아니다.
 
+**처음 읽으며 연구 사이의 관계가 보이지 않는다면:** [Temporal Planning의 계보와 네 축](../review/03_시간_계획의_계보와_연구_지도.md)에서 Action-based·Timeline-based와 공통 시간 추론 도구를 먼저 구분한다. [클릭형 지도](../../asset/review/html/temporal_research_map.html)에서는 큰 계보, 표현·탐색·불확실성·실행의 비교표, 같은 커피 업무의 세 표현, 읽기 순서를 볼 수 있다. 이후 [로봇 업무의 여섯 질문](../review/04_로봇_업무의_여섯_질문.md)으로 현재 연구 환경에 적용한다.
+
+**2026-10-18 추가:** 정해진 근무시간 안에서 동적 업무·외생 이벤트·stochastic duration을 다루는 현재 목표는 [문제 정의](../review/02_연구_문제와_환경_정의.md)와 [집중 리뷰](09_Bounded_Continual_Robot_Planning/REVIEW.md)를 먼저 본다. 직접 비교 순서는 Q02/Q04 → M03/M05 → Q01/U02 → Q08/Q09/Q10이다. 아래는 기존의 기초 학습 경로로 유지한다.
+
+부분 관측과 stochastic duration을 함께 읽을 때는 [연결 설명](../review/05_부분_관측과_확률적_실행시간.md)을 참고한다. **U02 → U07(2008) ↔ Q01**은 concurrent 행동 선택과 시간 추론, **B01 → B05(2023)**는 belief·관측별 정책과 제약을 연결한다. B05를 일반 concurrent online 실행기나 고정 행동열 생성으로 읽지 않는다.
+
 ## 1. 기본 어휘와 formulation
+
+요청한 U07·B06(PUMA)·B05·Q01·B07·B08(Garrett)의 비교는 [논문 6편 리뷰](10_Temporal_and_Belief_Planning/REVIEW.md)에 모았다. PUMA의 탐색 경계와 실제 primitive action 실행, HILP의 horizon과 task deadline, TP-MCTS의 고정 duration과 최적성 가정을 특히 구분한다. B07은 본문 미확보 상태다.
 
 **T03 → T01 4장 → F01·F02 → F04** 순서로 읽는다. T04는 교재 복습에, T06은 timeline·hierarchical 모델을 더 깊게 공부할 때 쓴다.
 

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="820" viewBox="0 0 1240 820" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">근무 중인 로봇을 이해하는 여섯 질문</title>
+<desc id="map-desc">요청과 수행 의무가 행동 선택으로, 행동 선택이 시간과 자원 배분으로 연결된다. 실행과 관측은 다시 계획을 갱신한다. 운영시간과 성공 기준은 전체에 적용된다. 논문의 역사적 계보도가 아닌 학습용 문제 지도다.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#506479"/></marker><marker id="greenarrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#357748"/></marker></defs>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}.edge{fill:none;stroke:#506479;stroke-width:2.5}.edge-label{font-size:19px;fill:#32475a;stroke:none}.topic-card:focus rect,.topic-card:hover rect{stroke-width:4}.topic-card{cursor:pointer}.topic-card text{pointer-events:none}</style>
+<rect width="1240" height="820" rx="20" fill="#f5f8fc"/>
+<text x="40" y="51" font-size="30" font-weight="750" fill="#152a40">내 문제: 근무시간 동안 필수 업무와 안전을 지키는 로봇</text>
+<text x="40" y="88" font-size="21" fill="#47596d">정기 업무 + 예정 일정 + 갑작스러운 요청·변화 + 불확실한 실행시간</text>
+<text x="40" y="124" font-size="19" fill="#47596d">각 상자를 눌러 질문 · 사전지식 · 연결 논문을 확인하세요.</text>
+<path class="edge" d="M380,257 L440,257"/><text class="edge-label" x="390" y="235">의무</text>
+<path class="edge" d="M780,257 L840,257"/><text class="edge-label" x="788" y="235">행동</text>
+<path class="edge" d="M1010,360 L1010,412 Q1010,425 990,425 L630,425 Q610,425 610,443 L610,470"/><text class="edge-label" x="702" y="413">가능한 시점·자원</text>
+<path class="edge" d="M440,555 L380,555"/><text class="edge-label" x="386" y="531">실행</text>
+<path class="edge" d="M210,470 L210,360"/><text class="edge-label" x="50" y="414">새 요청·상태 변화</text>
+<path class="edge" d="M380,493 Q410,490 410,445 L410,399 Q410,383 455,360"/><text class="edge-label" x="420" y="394">계획 갱신</text>
+<path d="M1010,470 L1010,360" fill="none" stroke="#357748" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text class="edge-label" x="1042" y="414">평가</text>
+<path d="M840,555 L780,555" fill="none" stroke="#357748" stroke-width="2.5" stroke-dasharray="8 6"/>
+<path d="M438 257 L426 250 L426 264 Z M838 257 L826 250 L826 264 Z M610 468 L603 456 L617 456 Z M382 555 L394 548 L394 562 Z M210 362 L203 374 L217 374 Z M454 362 L440 362 L447 375 Z" fill="#506479"/>
+<path d="M1010 362 L1003 374 L1017 374 Z M782 555 L794 548 L794 562 Z" fill="#357748"/>
+<g class="topic-card" role="button" data-topic="goals" tabindex="0" aria-label="무엇을 해야 하나?: 설명과 관련 논문">
+<rect x="40" y="180" width="340" height="180" rx="15" fill="white" stroke="#8253bc" stroke-width="2"/>
+<rect x="41" y="181" width="338" height="39" rx="14" fill="#8253bc"/>
+<text x="58" y="207" font-size="18" font-weight="650" fill="white">01 · 요청과 수행 의무</text>
+<text x="58" y="258" font-size="25" font-weight="750" fill="#152a40">무엇을 해야 하나?</text>
+<text x="58" y="297" font-size="19" fill="#43566c">정기 업무 + 새 요청</text>
+<text x="58" y="327" font-size="19" fill="#43566c">목표·기한·우선순위의 변경</text>
+<a href="../html/temporal_operational_questions.html#goals" tabindex="-1"><rect x="40" y="180" width="340" height="180" rx="15" fill="transparent"/></a>
+</g>
+<g class="topic-card" role="button" data-topic="actions" tabindex="0" aria-label="어떤 행동이 필요한가?: 설명과 관련 논문">
+<rect x="440" y="180" width="340" height="180" rx="15" fill="white" stroke="#245fc6" stroke-width="2"/>
+<rect x="441" y="181" width="338" height="39" rx="14" fill="#245fc6"/>
+<text x="458" y="207" font-size="18" font-weight="650" fill="white">02 · 목표를 달성할 행동</text>
+<text x="458" y="258" font-size="25" font-weight="750" fill="#152a40">어떤 행동이 필요한가?</text>
+<text x="458" y="297" font-size="19" fill="#43566c">행동의 조건·효과와 대체 방법</text>
+<text x="458" y="327" font-size="19" fill="#43566c">동시 수행할 행동의 선택</text>
+<a href="../html/temporal_operational_questions.html#actions" tabindex="-1"><rect x="440" y="180" width="340" height="180" rx="15" fill="transparent"/></a>
+</g>
+<g class="topic-card" role="button" data-topic="schedule" tabindex="0" aria-label="누가, 언제 수행하나?: 설명과 관련 논문">
+<rect x="840" y="180" width="340" height="180" rx="15" fill="white" stroke="#bb6b12" stroke-width="2"/>
+<rect x="841" y="181" width="338" height="39" rx="14" fill="#bb6b12"/>
+<text x="858" y="207" font-size="18" font-weight="650" fill="white">03 · 시간과 자원 배분</text>
+<text x="858" y="258" font-size="25" font-weight="750" fill="#152a40">누가, 언제 수행하나?</text>
+<text x="858" y="297" font-size="19" fill="#43566c">시작 시점·순서·자원 점유</text>
+<text x="858" y="327" font-size="19" fill="#43566c">기한과 실행 가능성 확인</text>
+<a href="../html/temporal_operational_questions.html#schedule" tabindex="-1"><rect x="840" y="180" width="340" height="180" rx="15" fill="transparent"/></a>
+</g>
+<g class="topic-card" role="button" data-topic="execution" tabindex="0" aria-label="지금 시작할까, 기다릴까?: 설명과 관련 논문">
+<rect x="440" y="470" width="340" height="180" rx="15" fill="white" stroke="#167c80" stroke-width="2"/>
+<rect x="441" y="471" width="338" height="39" rx="14" fill="#167c80"/>
+<text x="458" y="497" font-size="18" font-weight="650" fill="white">04 · 실행 중의 결정</text>
+<text x="458" y="548" font-size="25" font-weight="750" fill="#152a40">지금 시작할까, 기다릴까?</text>
+<text x="458" y="587" font-size="19" fill="#43566c">진행 중 행동과 실행 이력</text>
+<text x="458" y="617" font-size="19" fill="#43566c">계획 수정·전환·안전한 중단</text>
+<a href="../html/temporal_operational_questions.html#execution" tabindex="-1"><rect x="440" y="470" width="340" height="180" rx="15" fill="transparent"/></a>
+</g>
+<g class="topic-card" role="button" data-topic="observation" tabindex="0" aria-label="실제로 무엇을 알 수 있나?: 설명과 관련 논문">
+<rect x="40" y="470" width="340" height="180" rx="15" fill="white" stroke="#ae3d6a" stroke-width="2"/>
+<rect x="41" y="471" width="338" height="39" rx="14" fill="#ae3d6a"/>
+<text x="58" y="497" font-size="18" font-weight="650" fill="white">05 · 상태와 진행의 관측</text>
+<text x="58" y="548" font-size="25" font-weight="750" fill="#152a40">실제로 무엇을 알 수 있나?</text>
+<text x="58" y="587" font-size="19" fill="#43566c">완료·미완료·진행률·환경 상태</text>
+<text x="58" y="617" font-size="19" fill="#43566c">그 정보로 판단을 갱신</text>
+<a href="../html/temporal_operational_questions.html#observation" tabindex="-1"><rect x="40" y="470" width="340" height="180" rx="15" fill="transparent"/></a>
+</g>
+<g class="topic-card" role="button" data-topic="reliability" tabindex="0" aria-label="끝까지 지킬 수 있나?: 설명과 관련 논문">
+<rect x="840" y="470" width="340" height="180" rx="15" fill="white" stroke="#357748" stroke-width="2"/>
+<rect x="841" y="471" width="338" height="39" rx="14" fill="#357748"/>
+<text x="858" y="497" font-size="18" font-weight="650" fill="white">06 · 운영시간과 성공 기준</text>
+<text x="858" y="548" font-size="25" font-weight="750" fill="#152a40">끝까지 지킬 수 있나?</text>
+<text x="858" y="587" font-size="19" fill="#43566c">근무 종료·필수 업무·안전 조건</text>
+<text x="858" y="617" font-size="19" fill="#43566c">기대 성능과 신뢰성의 구분</text>
+<a href="../html/temporal_operational_questions.html#reliability" tabindex="-1"><rect x="840" y="470" width="340" height="180" rx="15" fill="transparent"/></a>
+</g>
+<text x="40" y="718" font-size="21" font-weight="650" fill="#234033">06은 마지막 단계가 아니라, 전체 결정에 적용하는 운영 조건·성공 기준입니다.</text>
+<text x="40" y="755" font-size="19" fill="#47596d">실선: 서로 주고받는 정보의 대표 예  ·  점선: 성공 기준에 따른 평가</text>
+<text x="40" y="788" font-size="18" fill="#47596d">학습용 지도: 논문들의 인용 계보나 고정된 구현 아키텍처를 뜻하지 않습니다.</text>
+</svg>

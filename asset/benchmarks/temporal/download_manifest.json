@@ -1,0 +1,62 @@
+{
+  "downloaded_on": "2026-10-20",
+  "repository": "https://github.com/potassco/pddl-instances",
+  "download_url": "https://codeload.github.com/potassco/pddl-instances/zip/refs/heads/master",
+  "commit": "cf19edf7c53d1540ddbb396c642595e0926ee552",
+  "upstream_archive_sha256": "71576a9f1f0830aca576003bc98a065ab3356f236ae7b5f5a91eaab43ae592bf",
+  "upstream_archive_bytes": 119698242,
+  "selection": "All variants whose domain PDDL contains an uncommented :durative-action; original files retained byte-for-byte with indexed short directory names.",
+  "selected_archive": "archives/ipc-temporal-selected.zip",
+  "selected_archive_sha256": "f6171794905414488d60ff885fb3a71bf2ed17069262078a6c130720413b4faf",
+  "selected_archive_bytes": 32712985,
+  "variants": 100,
+  "tasks": 2800,
+  "by_year": {
+    "2002": {
+      "variants": 22,
+      "tasks": 436
+    },
+    "2004": {
+      "variants": 22,
+      "tasks": 976
+    },
+    "2006": {
+      "variants": 21,
+      "tasks": 558
+    },
+    "2008": {
+      "variants": 13,
+      "tasks": 390
+    },
+    "2011": {
+      "variants": 12,
+      "tasks": 240
+    },
+    "2014": {
+      "variants": 10,
+      "tasks": 200
+    }
+  },
+  "suites": {
+    "baseline": 440,
+    "baseline_unique": 430,
+    "starter": 100
+  },
+  "deduplication": "baseline_unique removes only byte-identical domain/problem SHA-256 pairs, preferring the newer IPC year; semantic duplicates may remain.",
+  "validation": {
+    "source_zip_crc": "passed",
+    "selected_zip_crc": "passed",
+    "original_file_bytes": "matched",
+    "task_paths": "all exist",
+    "domain_problem_identifiers": "matched",
+    "durative_action_in_every_task_domain": true,
+    "planner_execution": "not run",
+    "pddl_semantic_validation": "not run"
+  },
+  "directory_naming": {
+    "format": "NN_short-name",
+    "index_scope": "per IPC year, sorted by original variant name",
+    "mapping": "benchmark_names.csv",
+    "original_variant_and_task_ids": "preserved"
+  }
+}

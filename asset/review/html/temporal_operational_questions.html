@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temporal 연구 지도 — 문제에서 논문으로</title>
+<style>
+:root{font-size:19px;color-scheme:light;--ink:#142a40;--muted:#4e6075;--line:#d9e2ec;--bg:#f5f8fc;--accent:#245fc6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.75}button,a,input{font:inherit}a{color:#1e58ad;text-underline-offset:3px}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #dd9700;outline-offset:4px}header,main,footer{max-width:1320px;margin:auto;padding:26px 28px}header{padding-bottom:12px}h1{font-size:1.85rem;line-height:1.3;margin:0 0 16px}h2{font-size:1.45rem;line-height:1.4;margin:0 0 16px}h3{font-size:1.12rem;margin:0 0 10px}p{margin:0 0 14px}.muted,.meta{color:var(--muted)}.meta{font-size:.88rem}.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.bar button,.tab,.pill,.topic-choice{border:1px solid #c9d5e2;border-radius:9px;background:white;color:var(--ink);padding:9px 15px}.bar button:hover,.pill:hover,.topic-choice:hover{background:#eef3fb}.tools{margin:18px 0}.tabs{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:22px}.tab[aria-selected=true]{background:#203e66;border-color:#203e66;color:white}.note{background:#eaf2ff;border-left:4px solid var(--accent);padding:18px 22px;border-radius:8px;margin:20px 0}.scene{padding:20px 24px;background:white;border:1px solid var(--line);border-radius:12px;margin-bottom:22px}.scene-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.scene-grid>div{border-left:3px solid #c9d7e8;padding-left:14px}.diagram{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--bg);margin:16px 0}.diagram svg{display:block;width:100%;min-width:1000px;height:auto}.topic-menu{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.topic-choice[aria-pressed=true]{color:white;background:var(--topic-color);border-color:var(--topic-color)}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:26px;margin:18px 0}.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}.fact{padding:15px 18px;background:#f3f6fa;border-radius:9px;margin-bottom:14px}.fact h3{color:#345472}.paper-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.paper{background:#fff;border:1px solid var(--line);border-top:4px solid #6081aa;border-radius:9px;padding:18px}.paper .tag{font-weight:750;color:#224d85}.paper h3{font-size:1rem;line-height:1.5;margin:8px 0}.paper p{font-size:.96rem}.links{display:flex;gap:14px;flex-wrap:wrap}.connections{display:grid;gap:18px}.bridge{background:white;border:1px solid var(--line);border-radius:12px;padding:22px}.pair{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:12px 0}.paperchip{background:#edf3fc;border:1px solid #c5d5ed;border-radius:8px;padding:5px 12px;color:#214e88;cursor:pointer}.arrow{font-size:1.5rem;color:#526f91}.paper-dialog{max-width:880px;width:calc(100% - 40px);border:1px solid #c7d5e3;border-radius:14px;padding:28px;color:var(--ink);background:white}.paper-dialog::backdrop{background:#142c4677}.dialog-close{float:right;background:#edf2f8;border:0;border-radius:8px;padding:6px 16px}.route{display:grid;grid-template-columns:50px 1fr;gap:17px;background:white;border:1px solid var(--line);border-radius:12px;padding:22px;margin:15px 0}.step{width:43px;height:43px;display:grid;place-items:center;border-radius:50%;background:#203e66;color:white;font-weight:bold}.glossary{display:grid;grid-template-columns:1fr 1fr;gap:14px}.term{border:1px solid var(--line);border-radius:9px;padding:18px;background:white}.term .kind{font-size:.85rem;color:#6d417f;font-weight:650}.term strong{display:block}.reading{border-top:1px solid var(--line);padding-top:14px}.legend{display:flex;gap:10px;flex-wrap:wrap}[hidden]{display:none!important}footer{color:var(--muted);font-size:.86rem;padding-top:8px;padding-bottom:35px}ul{margin:0 0 14px;padding-left:24px}.warning{background:#fff5e7;border-left:4px solid #b97718;padding:16px 18px;border-radius:8px}.tiny{font-size:.9rem}@media(max-width:760px){header,main,footer{padding-left:16px;padding-right:16px}.cols,.paper-grid,.scene-grid,.glossary{grid-template-columns:1fr}h1{font-size:1.5rem}.panel{padding:19px}.route{grid-template-columns:35px 1fr}.step{width:32px;height:32px}}@media print{header .tools,.tabs,.topic-menu,.dialog-close{display:none!important}[role=tabpanel]{display:block!important}body{background:white}.diagram svg{min-width:0}.panel,.paper,.bridge,.term,.route{break-inside:avoid}header,main,footer{max-width:none;padding:12px}.paper-dialog{display:none}}
+</style></head><body>
+<header><p class="meta">2026-10-20 · 학습용 문제 지도 · 외부 라이브러리·서버 없이 열리는 파일</p>
+<h1>Temporal 연구가 연결되지 않을 때,<br>로봇의 하루에서 출발하기</h1>
+<p>먼저 여섯 질문을 구분하고, 논문이 그중 어디를 해결하는지 봅니다. 지도는 기존 논문의 역사적 계보나 새 알고리즘의 설계도가 아닙니다.</p>
+<div class="bar tools"><strong>읽기 크기</strong><button id="font-minus" aria-label="글씨 줄이기">A−</button><button id="font-plus" aria-label="글씨 키우기">A+</button><button id="font-reset">기본 크기</button><span class="meta" id="font-value" aria-live="polite">19px</span><a href="../images/temporal_operational_questions.svg">그림 크게 열기</a><a href="../../../docs/review/04_로봇_업무의_여섯_질문.md">설명 문서</a><a href="temporal_research_map.html">분야의 큰 계보</a></div>
+</header><main>
+<div class="tabs" role="tablist" aria-label="지도 보기 방식">
+<button class="tab" id="tab-overview" role="tab" aria-selected="true" aria-controls="view-overview" data-view="overview">1. 문제 전체 지도</button>
+<button class="tab" id="tab-bridges" role="tab" aria-selected="false" aria-controls="view-bridges" data-view="bridges">2. 논문끼리 연결</button>
+<button class="tab" id="tab-route" role="tab" aria-selected="false" aria-controls="view-route" data-view="route">3. 사전지식과 읽기 순서</button>
+</div>
+<section id="view-overview" role="tabpanel" aria-labelledby="tab-overview">
+<div class="scene"><h2>같은 장면을 여섯 질문으로 보기</h2><div class="scene-grid">
+<div><h3>처음 알고 있던 것</h3><p>09–17시 근무. 청소와 점심 준비가 있다. 로봇 한 대와 독립 작동하는 식기세척기를 사용한다.</p></div>
+<div><h3>실행 중 생긴 것</h3><p>09:10에 물 전달 요청이 도착했다. 청소는 아직 끝나지 않았고 종료시점은 불확실하다.</p></div>
+<div><h3>계획기가 결정할 것</h3><p>새 의무를 반영하고, 진행 중 작업을 보존하면서, 전달·대기·전환 중 가능한 선택을 판단한다.</p></div>
+</div></div>
+<div class="note"><strong>먼저 기억할 구분:</strong> 어떤 업무인가 → 어떤 행동이 필요한가 → 누가 언제 하는가 → 지금 실행할 수 있는가. 관측은 이 결정을 다시 바꾸며, 근무 전체의 성공 기준은 모든 단계에 적용됩니다.</div>
+<div class="diagram" aria-label="문제 관계 지도"><svg xmlns="http://www.w3.org/2000/svg" width="1240" height="820" viewBox="0 0 1240 820" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">근무 중인 로봇을 이해하는 여섯 질문</title>
+<desc id="map-desc">요청과 수행 의무가 행동 선택으로, 행동 선택이 시간과 자원 배분으로 연결된다. 실행과 관측은 다시 계획을 갱신한다. 운영시간과 성공 기준은 전체에 적용된다. 논문의 역사적 계보도가 아닌 학습용 문제 지도다.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#506479"/></marker><marker id="greenarrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#357748"/></marker></defs>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}.edge{fill:none;stroke:#506479;stroke-width:2.5}.edge-label{font-size:19px;fill:#32475a;stroke:none}.topic-card:focus rect,.topic-card:hover rect{stroke-width:4}.topic-card{cursor:pointer}.topic-card text{pointer-events:none}</style>
+<rect width="1240" height="820" rx="20" fill="#f5f8fc"/>
+<text x="40" y="51" font-size="30" font-weight="750" fill="#152a40">내 문제: 근무시간 동안 필수 업무와 안전을 지키는 로봇</text>
+<text x="40" y="88" font-size="21" fill="#47596d">정기 업무 + 예정 일정 + 갑작스러운 요청·변화 + 불확실한 실행시간</text>
+<text x="40" y="124" font-size="19" fill="#47596d">각 상자를 눌러 질문 · 사전지식 · 연결 논문을 확인하세요.</text>
+<path class="edge" d="M380,257 L440,257"/><text class="edge-label" x="390" y="235">의무</text>
+<path class="edge" d="M780,257 L840,257"/><text class="edge-label" x="788" y="235">행동</text>
+<path class="edge" d="M1010,360 L1010,412 Q1010,425 990,425 L630,425 Q610,425 610,443 L610,470"/><text class="edge-label" x="702" y="413">가능한 시점·자원</text>
+<path class="edge" d="M440,555 L380,555"/><text class="edge-label" x="386" y="531">실행</text>
+<path class="edge" d="M210,470 L210,360"/><text class="edge-label" x="50" y="414">새 요청·상태 변화</text>
+<path class="edge" d="M380,493 Q410,490 410,445 L410,399 Q410,383 455,360"/><text class="edge-label" x="420" y="394">계획 갱신</text>
+<path d="M1010,470 L1010,360" fill="none" stroke="#357748" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text class="edge-label" x="1042" y="414">평가</text>
+<path d="M840,555 L780,555" fill="none" stroke="#357748" stroke-width="2.5" stroke-dasharray="8 6"/>
+<path d="M438 257 L426 250 L426 264 Z M838 257 L826 250 L826 264 Z M610 468 L603 456 L617 456 Z M382 555 L394 548 L394 562 Z M210 362 L203 374 L217 374 Z M454 362 L440 362 L447 375 Z" fill="#506479"/>
+<path d="M1010 362 L1003 374 L1017 374 Z M782 555 L794 548 L794 562 Z" fill="#357748"/>
+<g class="topic-card" role="button" data-topic="goals" tabindex="0" aria-label="무엇을 해야 하나?: 설명과 관련 논문">
+<rect x="40" y="180" width="340" height="180" rx="15" fill="white" stroke="#8253bc" stroke-width="2"/>
+<rect x="41" y="181" width="338" height="39" rx="14" fill="#8253bc"/>
+<text x="58" y="207" font-size="18" font-weight="650" fill="white">01 · 요청과 수행 의무</text>
+<text x="58" y="258" font-size="25" font-weight="750" fill="#152a40">무엇을 해야 하나?</text>
+<text x="58" y="297" font-size="19" fill="#43566c">정기 업무 + 새 요청</text>
+<text x="58" y="327" font-size="19" fill="#43566c">목표·기한·우선순위의 변경</text>
+<a href="temporal_operational_questions.html#goals" tabindex="-1"><rect x="40" y="180" width="340" height="180" rx="15" fill="transparent"/></a>
+</g>
+<g class="topic-card" role="button" data-topic="actions" tabindex="0" aria-label="어떤 행동이 필요한가?: 설명과 관련 논문">
+<rect x="440" y="180" width="340" height="180" rx="15" fill="white" stroke="#245fc6" stroke-width="2"/>
+<rect x="441" y="181" width="338" height="39" rx="14" fill="#245fc6"/>
+<text x="458" y="207" font-size="18" font-weight="650" fill="white">02 · 목표를 달성할 행동</text>
+<text x="458" y="258" font-size="25" font-weight="750" fill="#152a40">어떤 행동이 필요한가?</text>
+<text x="458" y="297" font-size="19" fill="#43566c">행동의 조건·효과와 대체 방법</text>
+<text x="458" y="327" font-size="19" fill="#43566c">동시 수행할 행동의 선택</text>
+<a href="temporal_operational_questions.html#actions" tabindex="-1"><rect x="440" y="180" width="340" height="180" rx="15" fill="transparent"/></a>
+</g>
+<g class="topic-card" role="button" data-topic="schedule" tabindex="0" aria-label="누가, 언제 수행하나?: 설명과 관련 논문">
+<rect x="840" y="180" width="340" height="180" rx="15" fill="white" stroke="#bb6b12" stroke-width="2"/>
+<rect x="841" y="181" width="338" height="39" rx="14" fill="#bb6b12"/>
+<text x="858" y="207" font-size="18" font-weight="650" fill="white">03 · 시간과 자원 배분</text>
+<text x="858" y="258" font-size="25" font-weight="750" fill="#152a40">누가, 언제 수행하나?</text>
+<text x="858" y="297" font-size="19" fill="#43566c">시작 시점·순서·자원 점유</text>
+<text x="858" y="327" font-size="19" fill="#43566c">기한과 실행 가능성 확인</text>
+<a href="temporal_operational_questions.html#schedule" tabindex="-1"><rect x="840" y="180" width="340" height="180" rx="15" fill="transparent"/></a>
+</g>
+<g class="topic-card" role="button" data-topic="execution" tabindex="0" aria-label="지금 시작할까, 기다릴까?: 설명과 관련 논문">
+<rect x="440" y="470" width="340" height="180" rx="15" fill="white" stroke="#167c80" stroke-width="2"/>
+<rect x="441" y="471" width="338" height="39" rx="14" fill="#167c80"/>
+<text x="458" y="497" font-size="18" font-weight="650" fill="white">04 · 실행 중의 결정</text>
+<text x="458" y="548" font-size="25" font-weight="750" fill="#152a40">지금 시작할까, 기다릴까?</text>
+<text x="458" y="587" font-size="19" fill="#43566c">진행 중 행동과 실행 이력</text>
+<text x="458" y="617" font-size="19" fill="#43566c">계획 수정·전환·안전한 중단</text>
+<a href="temporal_operational_questions.html#execution" tabindex="-1"><rect x="440" y="470" width="340" height="180" rx="15" fill="transparent"/></a>
+</g>
+<g class="topic-card" role="button" data-topic="observation" tabindex="0" aria-label="실제로 무엇을 알 수 있나?: 설명과 관련 논문">
+<rect x="40" y="470" width="340" height="180" rx="15" fill="white" stroke="#ae3d6a" stroke-width="2"/>
+<rect x="41" y="471" width="338" height="39" rx="14" fill="#ae3d6a"/>
+<text x="58" y="497" font-size="18" font-weight="650" fill="white">05 · 상태와 진행의 관측</text>
+<text x="58" y="548" font-size="25" font-weight="750" fill="#152a40">실제로 무엇을 알 수 있나?</text>
+<text x="58" y="587" font-size="19" fill="#43566c">완료·미완료·진행률·환경 상태</text>
+<text x="58" y="617" font-size="19" fill="#43566c">그 정보로 판단을 갱신</text>
+<a href="temporal_operational_questions.html#observation" tabindex="-1"><rect x="40" y="470" width="340" height="180" rx="15" fill="transparent"/></a>
+</g>
+<g class="topic-card" role="button" data-topic="reliability" tabindex="0" aria-label="끝까지 지킬 수 있나?: 설명과 관련 논문">
+<rect x="840" y="470" width="340" height="180" rx="15" fill="white" stroke="#357748" stroke-width="2"/>
+<rect x="841" y="471" width="338" height="39" rx="14" fill="#357748"/>
+<text x="858" y="497" font-size="18" font-weight="650" fill="white">06 · 운영시간과 성공 기준</text>
+<text x="858" y="548" font-size="25" font-weight="750" fill="#152a40">끝까지 지킬 수 있나?</text>
+<text x="858" y="587" font-size="19" fill="#43566c">근무 종료·필수 업무·안전 조건</text>
+<text x="858" y="617" font-size="19" fill="#43566c">기대 성능과 신뢰성의 구분</text>
+<a href="temporal_operational_questions.html#reliability" tabindex="-1"><rect x="840" y="470" width="340" height="180" rx="15" fill="transparent"/></a>
+</g>
+<text x="40" y="718" font-size="21" font-weight="650" fill="#234033">06은 마지막 단계가 아니라, 전체 결정에 적용하는 운영 조건·성공 기준입니다.</text>
+<text x="40" y="755" font-size="19" fill="#47596d">실선: 서로 주고받는 정보의 대표 예  ·  점선: 성공 기준에 따른 평가</text>
+<text x="40" y="788" font-size="18" fill="#47596d">학습용 지도: 논문들의 인용 계보나 고정된 구현 아키텍처를 뜻하지 않습니다.</text>
+</svg></div>
+<div class="topic-menu" id="topic-menu" aria-label="질문별 설명 선택"></div>
+<section class="panel" id="topic-panel" aria-live="polite"></section>
+</section>
+<section id="view-bridges" role="tabpanel" aria-labelledby="tab-bridges" hidden>
+<h2>논문 두 편 사이의 연결 문장부터 읽기</h2><p>양방향 화살표는 <strong>비교하면 이해가 이어진다</strong>는 의미입니다. 서로 인용했다거나 한 논문이 다른 논문을 확장했다는 뜻이 아닙니다. 논문 버튼을 누르면 해결한 문제와 범위를 볼 수 있습니다.</p>
+<p><a href="../images/temporal_paper_connections.svg">논문 연결 그림 크게 열기</a></p><div class="diagram"><svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1370" viewBox="0 0 1240 1370" role="img" aria-labelledby="studies-title studies-desc">
+<title id="studies-title">문제 차이로 잇는 논문 연결 지도</title><desc id="studies-desc">열두 연구 묶음을 같은 시간 예산, 다른 불확실성, 다른 결정 수준, 실행과 관측이라는 비교 관계로 연결한 학습 지도다. 숫자 순서는 독서·연구의 역사적 순서가 아니다.</desc>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}.study-card{cursor:pointer}.study-card:hover rect,.study-card:focus rect{stroke-width:4}.study-card text{pointer-events:none}</style>
+<rect width="1240" height="1370" rx="20" fill="#f5f8fc"/>
+<text x="40" y="50" font-size="30" font-weight="750" fill="#152a40">논문 연결 지도: 같은 질문과 다른 가정을 함께 보기</text>
+<text x="40" y="88" font-size="21" fill="#47596d">선 번호의 설명은 아래에 있습니다. 각 상자를 누르면 해당 논문의 범위를 볼 수 있습니다.</text>
+<text x="40" y="122" font-size="19" fill="#47596d">연결선은 비교 관계입니다. 인용·확장 계보나 성능의 우열을 뜻하지 않습니다.</text>
+<path d="M380 220 L440 220" stroke="#71879f" stroke-width="2.5"/>
+<path d="M382 220 L391 215 L391 225 Z M438 220 L429 215 L429 225 Z" fill="#71879f"/>
+<circle cx="410.0" cy="220.0" r="17" fill="white" stroke="#a6b7ca"/><text x="410.0" y="227.0" text-anchor="middle" font-size="19" font-weight="700" fill="#28476a">1</text>
+<path d="M780 220 L840 220" stroke="#71879f" stroke-width="2.5"/>
+<path d="M782 220 L791 215 L791 225 Z M838 220 L829 215 L829 225 Z" fill="#71879f"/>
+<circle cx="810.0" cy="220.0" r="17" fill="white" stroke="#a6b7ca"/><text x="810.0" y="227.0" text-anchor="middle" font-size="19" font-weight="700" fill="#28476a">2</text>
+<path d="M380 460 L440 460" stroke="#71879f" stroke-width="2.5"/>
+<path d="M382 460 L391 455 L391 465 Z M438 460 L429 455 L429 465 Z" fill="#71879f"/>
+<circle cx="410.0" cy="460.0" r="17" fill="white" stroke="#a6b7ca"/><text x="410.0" y="467.0" text-anchor="middle" font-size="19" font-weight="700" fill="#28476a">3</text>
+<path d="M780 460 L840 460" stroke="#71879f" stroke-width="2.5"/>
+<path d="M782 460 L791 455 L791 465 Z M838 460 L829 455 L829 465 Z" fill="#71879f"/>
+<circle cx="810.0" cy="460.0" r="17" fill="white" stroke="#a6b7ca"/><text x="810.0" y="467.0" text-anchor="middle" font-size="19" font-weight="700" fill="#28476a">4</text>
+<path d="M210 530 L210 630" stroke="#71879f" stroke-width="2.5"/>
+<path d="M210 532 L205 541 L215 541 Z M210 628 L205 619 L215 619 Z" fill="#71879f"/>
+<circle cx="210.0" cy="580.0" r="17" fill="white" stroke="#a6b7ca"/><text x="210.0" y="587.0" text-anchor="middle" font-size="19" font-weight="700" fill="#28476a">5</text>
+<path d="M210 770 L210 870" stroke="#71879f" stroke-width="2.5"/>
+<path d="M210 772 L205 781 L215 781 Z M210 868 L205 859 L215 859 Z" fill="#71879f"/>
+<circle cx="210.0" cy="820.0" r="17" fill="white" stroke="#a6b7ca"/><text x="210.0" y="827.0" text-anchor="middle" font-size="19" font-weight="700" fill="#28476a">6</text>
+<path d="M610 530 L610 630" stroke="#71879f" stroke-width="2.5"/>
+<path d="M610 532 L605 541 L615 541 Z M610 628 L605 619 L615 619 Z" fill="#71879f"/>
+<circle cx="610.0" cy="580.0" r="17" fill="white" stroke="#a6b7ca"/><text x="610.0" y="587.0" text-anchor="middle" font-size="19" font-weight="700" fill="#28476a">7</text>
+<path d="M780 700 L840 700" stroke="#71879f" stroke-width="2.5"/>
+<path d="M782 700 L791 695 L791 705 Z M838 700 L829 695 L829 705 Z" fill="#71879f"/>
+<circle cx="810.0" cy="700.0" r="17" fill="white" stroke="#a6b7ca"/><text x="810.0" y="707.0" text-anchor="middle" font-size="19" font-weight="700" fill="#28476a">8</text>
+<path d="M1010 770 L1010 870" stroke="#71879f" stroke-width="2.5"/>
+<path d="M1010 772 L1005 781 L1015 781 Z M1010 868 L1005 859 L1015 859 Z" fill="#71879f"/>
+<circle cx="1010.0" cy="820.0" r="17" fill="white" stroke="#a6b7ca"/><text x="1010.0" y="827.0" text-anchor="middle" font-size="19" font-weight="700" fill="#28476a">9</text>
+<path d="M210 290 L210 390" stroke="#71879f" stroke-width="2.5"/>
+<path d="M210 292 L205 301 L215 301 Z M210 388 L205 379 L215 379 Z" fill="#71879f"/>
+<circle cx="210.0" cy="340.0" r="17" fill="white" stroke="#a6b7ca"/><text x="210.0" y="347.0" text-anchor="middle" font-size="19" font-weight="700" fill="#28476a">10</text>
+<path d="M610 290 L610 390" stroke="#71879f" stroke-width="2.5"/>
+<path d="M610 292 L605 301 L615 301 Z M610 388 L605 379 L615 379 Z" fill="#71879f"/>
+<circle cx="610.0" cy="340.0" r="17" fill="white" stroke="#a6b7ca"/><text x="610.0" y="347.0" text-anchor="middle" font-size="19" font-weight="700" fill="#28476a">11</text>
+<path d="M610 770 L610 870" stroke="#71879f" stroke-width="2.5"/>
+<path d="M610 772 L605 781 L615 781 Z M610 868 L605 859 L615 859 Z" fill="#71879f"/>
+<circle cx="610.0" cy="820.0" r="17" fill="white" stroke="#a6b7ca"/><text x="610.0" y="827.0" text-anchor="middle" font-size="19" font-weight="700" fill="#28476a">12</text>
+<g class="study-card" role="button" tabindex="0" data-paper="Q04" aria-label="Q04 · 2017: Lacerda">
+<rect x="40" y="150" width="340" height="140" rx="13" fill="white" stroke="#357748" stroke-width="2"/>
+<text x="56" y="178" font-size="18" font-weight="650" fill="#357748">Q04 · 2017</text>
+<text x="56" y="211" font-size="23" font-weight="750" fill="#152a40">Lacerda</text>
+<text x="56" y="244" font-size="19" fill="#43566c">요양원 배송과 부가 활동</text>
+<text x="56" y="271" font-size="19" fill="#43566c">시간 내 주 임무의 성공</text>
+<a href="temporal_operational_questions.html?paper=Q04" tabindex="-1"><rect x="40" y="150" width="340" height="140" rx="13" fill="transparent"/></a>
+</g>
+<g class="study-card" role="button" tabindex="0" data-paper="Q02" aria-label="Q02 · 2025: Staniaszek">
+<rect x="440" y="150" width="340" height="140" rx="13" fill="white" stroke="#357748" stroke-width="2"/>
+<text x="456" y="178" font-size="18" font-weight="650" fill="#357748">Q02 · 2025</text>
+<text x="456" y="211" font-size="23" font-weight="750" fill="#152a40">Staniaszek</text>
+<text x="456" y="244" font-size="19" fill="#43566c">현장 context와 작업시간</text>
+<text x="456" y="271" font-size="19" fill="#43566c">시간 예산 안의 reward</text>
+<a href="temporal_operational_questions.html?paper=Q02" tabindex="-1"><rect x="440" y="150" width="340" height="140" rx="13" fill="transparent"/></a>
+</g>
+<g class="study-card" role="button" tabindex="0" data-paper="Q03" aria-label="Q03 · 2021: Duckworth">
+<rect x="840" y="150" width="340" height="140" rx="13" fill="white" stroke="#ae3d6a" stroke-width="2"/>
+<text x="856" y="178" font-size="18" font-weight="650" fill="#ae3d6a">Q03 · 2021</text>
+<text x="856" y="211" font-size="23" font-weight="750" fill="#152a40">Duckworth</text>
+<text x="856" y="244" font-size="19" fill="#43566c">시간에 따라 변하는 환경</text>
+<text x="856" y="271" font-size="19" fill="#43566c">관측으로 시간 예측 갱신</text>
+<a href="temporal_operational_questions.html?paper=Q03" tabindex="-1"><rect x="840" y="150" width="340" height="140" rx="13" fill="transparent"/></a>
+</g>
+<g class="study-card" role="button" tabindex="0" data-paper="M03" aria-label="M03 · 2022: SCoBA">
+<rect x="40" y="390" width="340" height="140" rx="13" fill="white" stroke="#8253bc" stroke-width="2"/>
+<text x="56" y="418" font-size="18" font-weight="650" fill="#8253bc">M03 · 2022</text>
+<text x="56" y="451" font-size="23" font-weight="750" fill="#152a40">SCoBA</text>
+<text x="56" y="484" font-size="19" fill="#43566c">동적으로 도착하는 task</text>
+<text x="56" y="511" font-size="19" fill="#43566c">운영시간 내 미완료 감소</text>
+<a href="temporal_operational_questions.html?paper=M03" tabindex="-1"><rect x="40" y="390" width="340" height="140" rx="13" fill="transparent"/></a>
+</g>
+<g class="study-card" role="button" tabindex="0" data-paper="Q01" aria-label="Q01 · 2025: Berman / TP-MCTS">
+<rect x="440" y="390" width="340" height="140" rx="13" fill="white" stroke="#245fc6" stroke-width="2"/>
+<text x="456" y="418" font-size="18" font-weight="650" fill="#245fc6">Q01 · 2025</text>
+<text x="456" y="451" font-size="23" font-weight="750" fill="#152a40">Berman / TP-MCTS</text>
+<text x="456" y="484" font-size="19" fill="#43566c">동시 행동과 확률적 효과</text>
+<text x="456" y="511" font-size="19" fill="#43566c">행동 선택과 시작시점</text>
+<a href="temporal_operational_questions.html?paper=Q01" tabindex="-1"><rect x="440" y="390" width="340" height="140" rx="13" fill="transparent"/></a>
+</g>
+<g class="study-card" role="button" tabindex="0" data-paper="U02" aria-label="U02 · 2006: Mausam–Weld">
+<rect x="840" y="390" width="340" height="140" rx="13" fill="white" stroke="#245fc6" stroke-width="2"/>
+<text x="856" y="418" font-size="18" font-weight="650" fill="#245fc6">U02 · 2006</text>
+<text x="856" y="451" font-size="23" font-weight="750" fill="#152a40">Mausam–Weld</text>
+<text x="856" y="484" font-size="19" fill="#43566c">동시 행동과 확률적 시간</text>
+<text x="856" y="511" font-size="19" fill="#43566c">실행 결과별 후속 선택</text>
+<a href="temporal_operational_questions.html?paper=U02" tabindex="-1"><rect x="840" y="390" width="340" height="140" rx="13" fill="transparent"/></a>
+</g>
+<g class="study-card" role="button" tabindex="0" data-paper="M05" aria-label="M05 · 2024: Street">
+<rect x="40" y="630" width="340" height="140" rx="13" fill="white" stroke="#8253bc" stroke-width="2"/>
+<text x="56" y="658" font-size="18" font-weight="650" fill="#8253bc">M05 · 2024</text>
+<text x="56" y="691" font-size="23" font-weight="750" fill="#152a40">Street</text>
+<text x="56" y="724" font-size="19" fill="#43566c">요청 시각·위치의 불확실성</text>
+<text x="56" y="751" font-size="19" fill="#43566c">도착 전 배치로 대기 감소</text>
+<a href="temporal_operational_questions.html?paper=M05" tabindex="-1"><rect x="40" y="630" width="340" height="140" rx="13" fill="transparent"/></a>
+</g>
+<g class="study-card" role="button" tabindex="0" data-paper="Q05" aria-label="Q05 · 2019 / Q06 · 2021: Cashmore / Fickert">
+<rect x="440" y="630" width="340" height="140" rx="13" fill="white" stroke="#167c80" stroke-width="2"/>
+<text x="456" y="658" font-size="18" font-weight="650" fill="#167c80">Q05 · 2019 / Q06 · 2021</text>
+<text x="456" y="691" font-size="23" font-weight="750" fill="#152a40">Cashmore / Fickert</text>
+<text x="456" y="724" font-size="19" fill="#43566c">진행 중 행동과 계산 지연</text>
+<text x="456" y="751" font-size="19" fill="#43566c">새 계획의 시작 상태</text>
+<a href="temporal_operational_questions.html?paper=Q05" tabindex="-1"><rect x="440" y="630" width="340" height="140" rx="13" fill="transparent"/></a>
+</g>
+<g class="study-card" role="button" tabindex="0" data-paper="Q08" aria-label="Q08 · 2026: Lee / CRTE*">
+<rect x="840" y="630" width="340" height="140" rx="13" fill="white" stroke="#167c80" stroke-width="2"/>
+<text x="856" y="658" font-size="18" font-weight="650" fill="#167c80">Q08 · 2026</text>
+<text x="856" y="691" font-size="23" font-weight="750" fill="#152a40">Lee / CRTE*</text>
+<text x="856" y="724" font-size="19" fill="#43566c">새 계획으로의 전환</text>
+<text x="856" y="751" font-size="19" fill="#43566c">이미 실행한 시점 보존</text>
+<a href="temporal_operational_questions.html?paper=Q08" tabindex="-1"><rect x="840" y="630" width="340" height="140" rx="13" fill="transparent"/></a>
+</g>
+<g class="study-card" role="button" tabindex="0" data-paper="Q07" aria-label="Q07 · 2018: Fuentetaja">
+<rect x="40" y="870" width="340" height="140" rx="13" fill="white" stroke="#8253bc" stroke-width="2"/>
+<text x="56" y="898" font-size="18" font-weight="650" fill="#8253bc">Q07 · 2018</text>
+<text x="56" y="931" font-size="23" font-weight="750" fill="#152a40">Fuentetaja</text>
+<text x="56" y="964" font-size="19" fill="#43566c">미래 goal의 도착</text>
+<text x="56" y="991" font-size="19" fill="#43566c">미리 유리한 행동 선택</text>
+<a href="temporal_operational_questions.html?paper=Q07" tabindex="-1"><rect x="40" y="870" width="340" height="140" rx="13" fill="transparent"/></a>
+</g>
+<g class="study-card" role="button" tabindex="0" data-paper="B02" aria-label="B02 · 2022 / B04 · 2020: TraCE / Bit-Monnot–Morris">
+<rect x="440" y="870" width="340" height="140" rx="13" fill="white" stroke="#ae3d6a" stroke-width="2"/>
+<text x="456" y="898" font-size="18" font-weight="650" fill="#ae3d6a">B02 · 2022 / B04 · 2020</text>
+<text x="456" y="931" font-size="23" font-weight="750" fill="#152a40">TraCE / Bit-Monnot–Morris</text>
+<text x="456" y="964" font-size="19" fill="#43566c">상태 관측 / 사건시간 관측</text>
+<text x="456" y="991" font-size="19" fill="#43566c">모르는 정보의 종류 구분</text>
+<a href="temporal_operational_questions.html?paper=B02" tabindex="-1"><rect x="440" y="870" width="340" height="140" rx="13" fill="transparent"/></a>
+</g>
+<g class="study-card" role="button" tabindex="0" data-paper="Q09" aria-label="Q09 · 2017 / Q10 · 2024: Lund / Hunsberger–Posenato">
+<rect x="840" y="870" width="340" height="140" rx="13" fill="white" stroke="#bb6b12" stroke-width="2"/>
+<text x="856" y="898" font-size="18" font-weight="650" fill="#bb6b12">Q09 · 2017 / Q10 · 2024</text>
+<text x="856" y="931" font-size="23" font-weight="750" fill="#152a40">Lund / Hunsberger–Posenato</text>
+<text x="856" y="964" font-size="19" fill="#43566c">주어진 확률적 시간 계획</text>
+<text x="856" y="991" font-size="19" fill="#43566c">관측에 적응하는 실행</text>
+<a href="temporal_operational_questions.html?paper=Q09" tabindex="-1"><rect x="840" y="870" width="340" height="140" rx="13" fill="transparent"/></a>
+</g>
+<text x="40" y="1060" font-size="23" font-weight="750" fill="#152a40">연결선의 의미</text>
+<text x="40" y="1097" font-size="19" fill="#43566c">1. 같은 시간 예산: 주 임무 성공 ↔ reward</text>
+<text x="650" y="1097" font-size="19" fill="#43566c">2. 관측 정보: 현장 context ↔ 환경 변화</text>
+<text x="40" y="1135" font-size="19" fill="#43566c">3. 결정 수준: task 할당 ↔ action 구성</text>
+<text x="650" y="1135" font-size="19" fill="#43566c">4. 불확실성: effects ↔ duration</text>
+<text x="40" y="1173" font-size="19" fill="#43566c">5. 요청 후 대응 ↔ 도착 전 준비</text>
+<text x="650" y="1173" font-size="19" fill="#43566c">6. 미래 goal 고려 ↔ 요청 시각·위치 예측</text>
+<text x="40" y="1211" font-size="19" fill="#43566c">7. 탐색 중 시간 가정 ↔ 실제 실행 중 재계획</text>
+<text x="650" y="1211" font-size="19" fill="#43566c">8. 진행 중 행동 반영 ↔ 계획 전환의 이력</text>
+<text x="40" y="1249" font-size="19" fill="#43566c">9. 새 plan 수신 ↔ 현재 시간 계획의 실행</text>
+<text x="650" y="1249" font-size="19" fill="#43566c">10. 주어진 임무 ↔ 동적으로 도착하는 요청</text>
+<text x="40" y="1287" font-size="19" fill="#43566c">11. 시간 예산 배분 ↔ 행동 시작시점 선택</text>
+<text x="650" y="1287" font-size="19" fill="#43566c">12. 상태·사건 관측 ↔ 실행 중 판단</text>
+<text x="40" y="1350" font-size="18" fill="#47596d">Q07은 초록·서지만 확인. Q08은 MEng 학위논문. 묶인 상자의 개별 논문은 아래 비교 설명에서 선택할 수 있습니다.</text>
+</svg></div><div id="bridges" class="connections"></div></section>
+<section id="view-route" role="tabpanel" aria-labelledby="tab-route" hidden>
+<h2>지금 필요한 사전지식과 읽기 경로</h2><p>원문을 전부 정독하기 전에 각 논문의 동기와 문제 정의를 읽습니다. 비교표를 채울 수 있게 된 다음 알고리즘 상세로 내려갑니다.</p>
+<div class="note">우선 붙잡을 직접 문헌은 <strong>Q04 → Q02 → M03 → Q01·U02 → Q08</strong>입니다. F01/F02와 T03은 막히는 개념을 보충하는 자료로 사용하세요. 이 순서는 이 프로젝트를 위한 독서 제안이며 논문 간 선후·우열을 뜻하지 않습니다.</div>
+<div id="routes"></div><h2 style="margin-top:30px">다른 층위의 용어를 한 줄에 놓지 않기</h2><div id="glossary" class="glossary"></div>
+<div class="warning" style="margin-top:22px"><strong>내 문제의 범위를 정할 때</strong><p>확정한 환경은 bounded 근무시간, 동적 의무·외생 이벤트, stochastic duration, 관측 반영입니다. 능동 관측, 일반 hidden-state belief, action 중단·재개, 멀티로봇은 필요성을 확인해 범위를 정합니다. 방법론은 그다음에 선택합니다.</p></div>
+</section></main>
+<footer><p>출처는 기존 자료집의 원문·선별 검토에 연결했습니다. Q07은 초록·서지만 확인했고 Q08은 MEng 학위논문입니다. 이 지도에서 요소를 연결했다는 사실은 기존 연구의 부재나 새로운 보장을 입증하지 않습니다.</p>
+<p class="links"><a href="../../../docs/review/02_연구_문제와_환경_정의.md">문제 정의</a><a href="../../../docs/review/06_관련_연구_한글_정리.md">관련 연구 한글 초안</a><a href="../../../docs/literature/09_Bounded_Continual_Robot_Planning/REVIEW.md">논문별 검토 근거</a><a href="../../../docs/literature/SOURCES.md">전체 원문 출처</a></p></footer>
+<dialog class="paper-dialog" id="paper-dialog"><button class="dialog-close" id="close-dialog">닫기</button><div id="dialog-content"></div></dialog>
+<script id="map-data" type="application/json">{"topics": [{"id": "goals", "number": "01", "color": "#8253bc", "short": "요청과 수행 의무", "title": "무엇을 해야 하나?", "lines": ["정기 업무 + 새 요청", "목표·기한·우선순위의 변경"], "question": "근무 도중 요청이 들어오면, 기존 업무와 합쳐 무엇을 해야 하는가?", "why": "처음 받은 업무 목록만 계속 실행하면 새 요청이나 취소·변경된 업무를 반영할 수 없다.", "example": "09:10에 물 전달 요청이 들어왔다. 청소와 점심 준비 의무를 유지하면서 전달 업무를 추가한다.", "inputs": "현재 의무, 도착한 요청, release time, deadline, 중요도, 미래 요청에 대해 아는 정보", "outputs": "갱신된 수행 의무와 우선순위, 필요한 경우의 수락·보류 결정", "prerequisites": [["Goal / task", "목표는 만족시킬 조건이고, task는 그 조건을 달성하라는 업무 요구다. Task 하나에 여러 행동이 필요할 수 있다."], ["Dynamic goals", "실행 중 수행 의무가 추가·취소·변경되는 상황이다. 상태 변화만 일으키는 외생 이벤트와 구분한다."]], "caution": "새 요청을 처리한다는 것과 미래 요청까지 예상한다는 것은 다르다. 수락한 요청만 보장하는 것과 들어온 필수 요청 전체를 보장하는 것도 다르다.", "papers": ["Q11", "Q07", "M03", "M05", "O02"], "neighbors": [["actions", "새 의무를 달성할 행동이 필요해진다."], ["reliability", "요청을 추가한 뒤에도 근무시간 내 처리 가능한지 평가한다."]]}, {"id": "actions", "number": "02", "color": "#245fc6", "short": "목표를 달성할 행동", "title": "어떤 행동이 필요한가?", "lines": ["행동의 조건·효과와 대체 방법", "동시 수행할 행동의 선택"], "question": "주어진 목표를 이루려면 어떤 행동들을 어떤 관계로 수행해야 하는가?", "why": "업무 이름만 정해져 있어도 실제로 어떤 준비·이동·조작이 필요한지, 어느 대안이 가능한지는 아직 정해지지 않을 수 있다.", "example": "물을 전달하려면 물 확보 → 운반 → 건네기가 필요하다. 비축분을 쓰는 방법과 새로 가져오는 방법의 전제조건이 다르다.", "inputs": "현재 상태, 목표 조건, 사용할 수 있는 행동의 전제조건·효과·자원 요구", "outputs": "필요한 행동과 달성 방법, 행동 간 인과·선후관계와 허용된 중첩", "prerequisites": [["Precondition / effect", "행동을 할 수 있는 조건과 행동이 바꾸는 상태다. 물을 집으려면 손이 비어 있어야 하고, 집은 뒤에는 물을 들고 있다."], ["Durative action / concurrency", "시작과 종료 사이에 시간이 흐르는 행동이다. 중첩 가능한지는 조건 충돌과 자원 점유로 결정된다."]], "caution": "행동 구성이 입력으로 주어진 경우와, 목표로부터 행동 구성 자체를 찾아야 하는 경우를 구분한다. 시간 계획은 행동 선택과 시작 시점 결정을 함께 수행하기도 한다.", "papers": ["F02", "P02", "Q01", "U02", "B02"], "neighbors": [["schedule", "선택한 행동의 자원과 시간 관계를 전달한다."], ["execution", "진행 중 행동이 있으면 새 계획의 선택 범위가 제한된다."]]}, {"id": "schedule", "number": "03", "color": "#bb6b12", "short": "시간과 자원 배분", "title": "누가, 언제 수행하나?", "lines": ["시작 시점·순서·자원 점유", "기한과 실행 가능성 확인"], "question": "필요한 행동들이 공유 자원과 시간 제약을 지키도록 실행시점을 어떻게 정하는가?", "why": "필요한 작업을 알아도 로봇·설비가 겹쳐 사용되거나 다음 업무의 시작 기한을 놓치면 실행할 수 없다.", "example": "청소가 로봇을 점유하는 동안 전달을 할 수 없다. 반면 식기세척기는 로봇이 전달하는 동안 독립적으로 작동할 수 있다.", "inputs": "행동·작업, 수행자와 자원, duration 정보, 선후관계, 시간 창과 deadline", "outputs": "일정 또는 실행 가능한 시간 창·부분 순서·자원 배정", "prerequisites": [["Schedule / temporal network", "Schedule은 실행시점의 배정이다. 시간 네트워크는 시작·종료 사건 사이의 시간 차이 제약을 모아 표현한다."], ["Controllable / uncontrollable duration", "로봇이 결정할 수 있는 시간과, 시작 후 실제 종료를 기다려야 하는 시간을 구분한다."]], "caution": "모든 일정이 미리 고정되는 것은 아니다. 관측에 따라 시작 시점을 달리하는 실행 전략도 가능하다. STNU가 행동 구성 자체를 생성해 주는 것은 아니다.", "papers": ["F01", "U01", "Q09", "Q10", "Q12", "R01", "M03"], "neighbors": [["execution", "가능한 실행 시간과 자원 배정을 실행기에 전달한다."], ["observation", "완료 지연을 관측하면 남은 시간 창을 다시 평가해야 한다."]]}, {"id": "execution", "number": "04", "color": "#167c80", "short": "실행 중의 결정", "title": "지금 시작할까, 기다릴까?", "lines": ["진행 중 행동과 실행 이력", "계획 수정·전환·안전한 중단"], "question": "이미 일부를 실행한 상태에서, 다음 행동을 언제 시작하고 언제 계획을 바꾸는가?", "why": "새 계획을 만들었다고 이미 실행한 행동을 취소하거나 과거의 상태로 돌아갈 수는 없다. 계획을 계산하는 동안에도 시간은 흐른다.", "example": "로봇이 이동 중인데 통로 폐쇄를 알았다. 현재 위치와 완료한 이동을 보존하고, 전환 가능한 시점과 경로를 다시 판단한다.", "inputs": "실행 이력, 진행 중 행동, 실제 경과시간, 새 계획·관측, 계산시간", "outputs": "실행·대기·계획 전환 결정과 다음 dispatch 시점", "prerequisites": [["Dispatch / replan", "Dispatch는 계획에서 지금 실행할 사건을 고르는 것이고, replan은 필요한 행동이나 방법을 다시 선택하는 것이다."], ["Execution commitment", "이미 실행한 시작·종료와 지켜야 하는 진행 중 조건이다. 새 계획이 이것들과 모순되면 안 된다."]], "caution": "Online이라는 말만으로 새 목표 대응, 실행 관측 적응, 계산 중 실행 지속을 모두 지원한다고 볼 수 없다.", "papers": ["O01", "Q05", "Q06", "Q08", "Q01"], "neighbors": [["observation", "실제 완료·진행·실패에 관한 정보를 얻는다."], ["actions", "새 계획에도 진행 중 행동의 영향을 보존한다."]]}, {"id": "observation", "number": "05", "color": "#ae3d6a", "short": "상태와 진행의 관측", "title": "실제로 무엇을 알 수 있나?", "lines": ["완료·미완료·진행률·환경 상태", "그 정보로 판단을 갱신"], "question": "무엇을 언제 관측할 수 있고, 관측이 남은 시간과 가능한 행동에 어떤 정보를 주는가?", "why": "앞으로 얼마나 걸릴지 모르는 것과, 이미 무슨 일이 일어났는지 모르는 것은 다른 문제다. 필요한 대응도 다르다.", "example": "청소가 아직 끝나지 않았다는 신호, 오염도 센서의 진행률, 통로가 막혔다는 관측은 서로 다른 정보를 준다.", "inputs": "종료 신호, 센서 정보, 관측 시각·지연·비용, 현재의 지식과 예측", "outputs": "갱신된 상태·지식 또는 belief, 조건부 잔여 시간 예측", "prerequisites": [["Future uncertainty / hidden state", "미래 소요시간의 변동은 현재 상태를 모두 알아도 남을 수 있다. Hidden state는 현재 상태의 일부를 모른다는 뜻이다."], ["Observation / active sensing", "완료 신호를 받는 것과 시간을 들여 확인 행동을 선택하는 것은 다르다. 능동 관측은 추가 의사결정이다."]], "caution": "Stochastic duration이 있다는 이유만으로 일반 POMDP가 필수인 것은 아니다. 반대로 sensing을 지원해도 stochastic duration까지 지원하는 것은 아니다.", "papers": ["Q02", "Q03", "B02", "B04"], "neighbors": [["actions", "상태와 전제조건이 바뀌면 행동 선택을 다시 판단한다."], ["schedule", "경과시간과 관측을 사용해 잔여 시간·시간 창을 갱신한다."], ["goals", "요청이나 외생 이벤트의 발생을 인지한다."]]}, {"id": "reliability", "number": "06", "color": "#357748", "short": "운영시간과 성공 기준", "title": "끝까지 지킬 수 있나?", "lines": ["근무 종료·필수 업무·안전 조건", "기대 성능과 신뢰성의 구분"], "question": "근무시간 전체에서 무엇을 반드시 지키고, 어떤 위험까지 허용할 것인가?", "why": "평균적으로 많은 업무를 수행해도 필수 배송을 한 번 놓치면 운영 목적을 달성하지 못할 수 있다.", "example": "17시에 위험한 설비를 켜 둔 채 끝내면 안 된다. 필수 업무 전체의 기한 준수와 선택 업무의 보상은 따로 평가한다.", "inputs": "근무 종료 시각, 필수·선택 의무, 안전·인계 조건, 허용 환경과 불확실성 가정", "outputs": "완료 가능성·위험 평가와 정책의 성공 기준", "prerequisites": [["Operational horizon / deadline", "근무 종료 시각과 각 업무의 완료 기한은 다르다. 탐색을 몇 단계 할지 정하는 horizon도 별개다."], ["Expected reward / reliability", "평균 보상, 개별 업무 성공확률, 근무 전체의 필수 업무 전부 성공확률은 서로 다르다."]], "caution": "요청이 무제한이거나 필수 작업의 시간이 기한을 넘을 수 있다면 무실패는 일반적으로 보장되지 않는다. 환경 가정과 보장 대상을 함께 정의해야 한다.", "papers": ["Q04", "Q02", "Q03", "U01", "Q09", "Q10"], "neighbors": [["goals", "어떤 의무를 반드시 처리할지 정한다."], ["schedule", "시간·자원 선택이 성공 기준을 지키는지 평가한다."], ["execution", "실행·대기·전환의 결과를 근무 전체 기준으로 평가한다."]]}], "papers": {"F01": {"id": "F01", "title": "Temporal Constraint Networks", "year": 1991, "authors": "Rina Dechter; Itay Meiri; Judea Pearl", "venue": "Artificial Intelligence 49, 61–95", "role": "시간 차이 제약을 모아 실행시점의 일관성을 판단한다.", "limit": "어떤 행동을 새로 수행할지의 선택은 별도다.", "source": "https://ics.uci.edu/~dechter/new_site/publications.html", "pdf": "../../../docs/literature/01_Foundations_and_Formalisms/F01_1991_Dechter_Temporal_Constraint_Networks.pdf"}, "F02": {"id": "F02", "title": "PDDL2.1: An Extension to PDDL for Expressing Temporal Planning Domains", "year": 2003, "authors": "Maria Fox; Derek Long", "venue": "JAIR 20, 61–124", "role": "행동의 시작·종료 조건과 효과, 수행 중 유지 조건을 표현한다.", "limit": "표현 언어이며 online 알고리즘이나 확률적 보장 자체가 아니다.", "source": "https://arxiv.org/abs/1106.4561", "pdf": "../../../docs/literature/01_Foundations_and_Formalisms/F02_2003_Fox_Long_PDDL2_1.pdf"}, "P02": {"id": "P02", "title": "Forward-Chaining Partial-Order Planning", "year": 2010, "authors": "Amanda J. Coles; Andrew I. Coles; Maria Fox; Derek Long", "venue": "ICAPS 2010", "role": "행동을 선택하면서 필요한 시간·수치 제약을 관리한다.", "limit": "해당 결정적 모델의 계획과 동적 의무의 신뢰성은 구분한다.", "source": "https://kclpure.kcl.ac.uk/portal/en/publications/forward-chaining-partial-order-planning/", "pdf": "../../../docs/literature/02_Temporal_Planners/P02_2010_Coles_POPF.pdf"}, "U01": {"id": "U01", "title": "Dynamic Control Of Plans With Temporal Uncertainty", "year": 2001, "authors": "Paul Morris; Nicola Muscettola; Thierry Vidal", "venue": "IJCAI 2001, 494–499 (original proceedings)", "role": "종료시점의 허용 범위 안에서 관측에 적응해 시간 제약을 지킬 수 있는지 판단한다.", "limit": "주어진 temporal network의 보장이며 새 행동 생성까지 해결하지 않는다.", "source": "https://www.ijcai.org/Proceedings/01/IJCAI-2001-e.pdf", "pdf": "../../../docs/literature/04_Temporal_Uncertainty/U01_2001_Morris_Dynamic_Control_Proceedings_Section.pdf"}, "U02": {"id": "U02", "title": "Probabilistic Temporal Planning with Uncertain Durations", "year": 2006, "authors": "Mausam; Daniel S. Weld", "venue": "AAAI 2006", "role": "확률적 지속시간·효과와 동시 실행을 고려해 후속 행동 정책을 구한다.", "limit": "주어진 목표의 기대 비용·완료시간이 중심이다.", "source": "https://homes.cs.washington.edu/~weld/papers/mausam-aaai06.pdf", "pdf": "../../../docs/literature/04_Temporal_Uncertainty/U02_2006_Mausam_Weld_Uncertain_Durations.pdf"}, "Q01": {"id": "Q01", "title": "Online Planning in MDPs with Stochastic Durative Actions", "year": 2025, "authors": "Tal Berman; Ronen I. Brafman; Erez Karpas", "venue": "IJCAI 2025, 8465–8473", "role": "동시 행동의 선택과 시작 시점을 온라인으로 결정한다.", "limit": "구현의 duration은 결정적이고 effects가 확률적이다.", "source": "https://www.ijcai.org/proceedings/2025/941", "pdf": "../../../docs/literature/09_Bounded_Continual_Robot_Planning/Q01_2025_Berman_TP_MCTS.pdf"}, "Q02": {"id": "Q02", "title": "Time-bounded planning with uncertain task duration distributions", "year": 2025, "authors": "Michal Staniaszek; Lara Brudermüller; Yang You; Raunak Bhattacharyya; Bruno Lacerda; Nick Hawes", "venue": "Robotics and Autonomous Systems 186, 104926", "role": "현장 context에 따라 시간이 달라지는 작업에 운영시간을 배분한다.", "limit": "제한시간 내 reward가 중심이며 새 필수 의무 전체에 대한 보장은 별도다.", "source": "https://ora.ox.ac.uk/objects/uuid%3A756ee734-6d39-40bf-b017-884bcf0f313d", "pdf": "../../../docs/literature/09_Bounded_Continual_Robot_Planning/Q02_2025_Staniaszek_Time_Bounded.pdf"}, "Q03": {"id": "Q03", "title": "Time-Bounded Mission Planning in Time-Varying Domains with Semi-MDPs and Gaussian Processes", "year": 2021, "authors": "Paul Duckworth; Bruno Lacerda; Nick Hawes", "venue": "CoRL 2020; PMLR 155 (2021), 1654–1668", "role": "관측으로 시간에 따라 변하는 환경 예측을 갱신하여 기한 내 임무 수행을 돕는다.", "limit": "순차적 행동 전이와 일반 concurrent symbolic action의 구분이 필요하다.", "source": "https://proceedings.mlr.press/v155/duckworth21a.html", "pdf": "../../../docs/literature/09_Bounded_Continual_Robot_Planning/Q03_2021_Duckworth_SMDP_GP.pdf"}, "Q04": {"id": "Q04", "title": "Multi-Objective Policy Generation for Mobile Robots under Probabilistic Time-Bounded Guarantees", "year": 2017, "authors": "Bruno Lacerda; David Parker; Nick Hawes", "venue": "ICAPS 2017, 504–512", "role": "요양원 배송의 시간 내 성공 가능성과 부가 활동을 함께 고려한다.", "limit": "주어진 임무 안의 분기와 독립적인 새 업무 도착을 구분한다.", "source": "https://ojs.aaai.org/index.php/ICAPS/article/view/13865", "pdf": "../../../docs/literature/09_Bounded_Continual_Robot_Planning/Q04_2017_Lacerda_Care_Home.pdf"}, "Q05": {"id": "Q05", "title": "Replanning for Situated Robots", "year": 2019, "authors": "Michael Cashmore; Andrew Coles; Bence Cserna; Erez Karpas; Daniele Magazzeni; Wheeler Ruml", "venue": "ICAPS 2019, 665–673", "role": "진행 중 행동의 영향을 보존하고 필요한 경우 중단 경로를 고려해 재계획한다.", "limit": "중단 가능성과 time-dependent duration 가정이 있으며 stochastic duration과 다르다.", "source": "https://ojs.aaai.org/index.php/ICAPS/article/view/3534", "pdf": "../../../docs/literature/09_Bounded_Continual_Robot_Planning/Q05_2019_Cashmore_Situated_Replanning.pdf"}, "Q06": {"id": "Q06", "title": "Choosing the Initial State for Online Replanning", "year": 2021, "authors": "Maximilian Fickert; Ivan Gavran; Ivan Fedotov; Jörg Hoffmann; Rupak Majumdar; Wheeler Ruml", "venue": "AAAI 2021, 12311–12319", "role": "계산 중 실행이 계속될 때 새 계획으로 전환할 초기 상태를 함께 고른다.", "limit": "확률적 skill duration과 필수 요청 전체의 보장은 별도다.", "source": "https://ojs.aaai.org/index.php/AAAI/article/view/17461", "pdf": "../../../docs/literature/09_Bounded_Continual_Robot_Planning/Q06_2021_Fickert_Online_Replanning.pdf"}, "Q07": {"id": "Q07", "title": "Anticipation of goals in automated planning", "year": 2018, "authors": "Raquel Fuentetaja; Daniel Borrajo; Tomás de la Rosa", "venue": "AI Communications 31(2), 117–135", "role": "미래 goal 도착 정보를 사용해 미리 유리한 행동을 선택한다.", "limit": "출판사 초록·서지만 확인. duration·concurrency의 세부 범위는 미확인이다.", "source": "https://doi.org/10.3233/AIC-180753", "pdf": null}, "Q08": {"id": "Q08", "title": "Continuous Mission Execution over Infinite Time Horizon", "year": 2026, "authors": "Ian Lee", "venue": "MIT, Master of Engineering in EECS thesis, February 2026", "role": "새 plan을 받아도 이전 실행 이력을 유지하며 실행을 이어 간다.", "limit": "MEng 학위논문. 누적 임무 위험의 관리 전체를 해결했다고 해석하지 않는다.", "source": "https://dspace.mit.edu/entities/publication/05033d17-e1eb-4088-a33d-55d77992d110", "pdf": "../../../docs/literature/09_Bounded_Continual_Robot_Planning/Q08_2026_Lee_Continuous_Mission.pdf"}, "Q09": {"id": "Q09", "title": "Robust Execution of Probabilistic Temporal Plans", "year": 2017, "authors": "Kyle Lund; Sam Dietrich; Scott Chow; James C. Boerkoel Jr.", "venue": "AAAI 2017, 3597–3604", "role": "주어진 확률적 시간 계획의 시작 시점을 조정해 실행 성공률을 높인다.", "limit": "동적 dispatch와 새 목표에 대한 행동 생성은 다르다.", "source": "https://ojs.aaai.org/index.php/AAAI/article/view/11019", "pdf": "../../../docs/literature/09_Bounded_Continual_Robot_Planning/Q09_2017_Lund_Robust_Execution.pdf"}, "Q10": {"id": "Q10", "title": "Robust Execution of Probabilistic STNs", "year": 2024, "authors": "Luke Hunsberger; Roberto Posenato", "venue": "TIME 2024, LIPIcs 318, 12:1–12:19", "role": "확률적 duration의 시간 범위를 만들고 유연한 실행으로 관측에 대응한다.", "limit": "근사에서 실패 위험이 남을 수 있다.", "source": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.TIME.2024.12", "pdf": "../../../docs/literature/09_Bounded_Continual_Robot_Planning/Q10_2024_Hunsberger_Robust_PSTN.pdf"}, "Q11": {"id": "Q11", "title": "An Approach to Temporal Planning and Scheduling in Domains with Predictable Exogenous Events", "year": 2006, "authors": "Alfonso Gerevini; Alessandro Saetti; Ivan Serina", "venue": "Journal of Artificial Intelligence Research 25, 187–231", "role": "예정된 외생 이벤트가 만드는 시간 창 안에서 행동을 계획한다.", "limit": "발생 시각이 알려진 이벤트를 다룬다.", "source": "https://arxiv.org/abs/1110.2728", "pdf": "../../../docs/literature/09_Bounded_Continual_Robot_Planning/Q11_2006_Gerevini_Exogenous_Events.pdf"}, "Q12": {"id": "Q12", "title": "Proactive and Reactive Constraint Programming for Stochastic Project Scheduling with Maximal Time-Lags", "year": 2025, "authors": "Kim van den Houten; Léon Planken; Esteban Freydell; David M. J. Tax; Mathijs de Weerdt", "venue": "AAAI 2025, 26534–26541", "role": "확률적 duration·공유 자원·시간 간격 제약 아래 사전 대비와 실행 중 재조정을 비교한다.", "limit": "주어진 activity 집합의 scheduling 결과다.", "source": "https://ojs.aaai.org/index.php/AAAI/article/view/34854", "pdf": "../../../docs/literature/09_Bounded_Continual_Robot_Planning/Q12_2025_Houten_Stochastic_Project_Scheduling.pdf"}, "M03": {"id": "M03", "title": "Dynamic Multi-Robot Task Allocation under Uncertainty and Temporal Constraints", "year": 2022, "authors": "Shushman Choudhury; Jayesh K. Gupta; Mykel J. Kochenderfer; Dorsa Sadigh; Jeannette Bohg", "venue": "Autonomous Robots (2022); arXiv preprint 2020", "role": "운영시간 안의 동적 task와 수행 불확실성을 고려해 미완료 작업을 줄인다.", "limit": "Task allocation 중심. 온라인 도착이 없는 등의 조건에서 최적성 정리가 성립한다.", "source": "https://arxiv.org/abs/2005.13109", "pdf": "../../../docs/literature/06_Multi_Robot_Allocation_and_Scheduling/M03_2022_Choudhury_SCoBA.pdf"}, "M05": {"id": "M05", "title": "Right Place, Right Time: Proactive Multi-Robot Task Allocation Under Spatiotemporal Uncertainty", "year": 2024, "authors": "Charlie Street; Bruno Lacerda; Manuel Mühlig; Nick Hawes", "venue": "JAIR 79, 137–171", "role": "언제 어디서 요청할지 예측해 로봇을 미리 배치하고 대기시간을 줄인다.", "limit": "Task identity가 알려져 있고 결국 발표된다는 가정을 사용한다.", "source": "https://www.robots.ox.ac.uk/~nickh/papers/street24jair.pdf", "pdf": "../../../docs/literature/06_Multi_Robot_Allocation_and_Scheduling/M05_2024_Street_Proactive_MRTA.pdf"}, "B02": {"id": "B02", "title": "Temporal Planning with Incomplete Knowledge and Perceptual Information", "year": 2022, "authors": "Yaniel Carreno; Yvan Petillot; Ronald P. A. Petrick", "venue": "EPTCS 362 (AREA 2022), 37–53", "role": "숨겨진 상태를 관측한 결과에 따라 행동을 달리하면서 시간 제약도 고려한다.", "limit": "행동 duration은 알려져 있고 controllable하다.", "source": "https://arxiv.org/abs/2207.09709", "pdf": "../../../docs/literature/05_Partial_Observability/B02_2022_Carreno_TraCE.pdf"}, "B04": {"id": "B04", "title": "Dynamic Controllability of Partially Observable Temporal Plans", "year": 2020, "authors": "Arthur Bit-Monnot; Paul H. Morris", "venue": "NASA/TM–2020–220480; ARC-E-DAA-TN77329", "role": "관측 가능한 시간 사건과 관측 불가능한 시간 사건이 섞일 때 실행 가능성을 판단한다.", "limit": "일반 hidden world-state belief와는 범위가 다르다.", "source": "https://ntrs.nasa.gov/citations/20200003134", "pdf": "../../../docs/literature/05_Partial_Observability/B04_2020_BitMonnot_Morris_PO_Temporal_Plans.pdf"}, "O01": {"id": "O01", "title": "Interleaving Temporal Planning and Execution in Robotics Domains", "year": 2004, "authors": "Solange Lemai; Félix Ingrand", "venue": "AAAI 2004", "role": "계획·복구·실행을 교차시켜 변화하는 로봇 환경에 대응한다.", "limit": "아키텍처의 통합과 확률적 무실패 보장은 구분한다.", "source": "https://aaai.org/Papers/AAAI/2004/AAAI04-098.pdf", "pdf": "../../../docs/literature/03_Online_Planning_and_Execution/O01_2004_Lemai_Ingrand_Interleaving.pdf"}, "O02": {"id": "O02", "title": "Implementing BDI Continual Temporal Planning for Robotic Agents", "year": 2023, "authors": "Alex Zanetti; Devis Dal Moro; Redi Vreto; Marco Robol; Marco Roveri; Paolo Giorgini", "venue": "arXiv:2309.00327", "role": "목표·환경 변화에 대응하는 지속적 계획을 로봇 제어 루프에 연결한다.", "limit": "수집 판본은 2023 preprint이며 전체 근무의 신뢰성 보장과는 별개다.", "source": "https://arxiv.org/abs/2309.00327", "pdf": "../../../docs/literature/03_Online_Planning_and_Execution/O02_2023_Zanetti_BDI_Continual_Planning.pdf"}, "R01": {"id": "R01", "title": "An Online Task-Planning Framework Using Mixed Integer Programming for Multiple Cooking Tasks Using a Dual-Arm Robot", "year": 2022, "authors": "June-sup Yi; Tuan Anh Luong; Hosik Chae; Min Sung Ahn; Donghun Noh; Huy Nguyen Tran; Myeongyun Doh; Eugene Auh; Nabih Pico; Francisco Yumbla; Dennis Hong; Hyungpil Moon", "venue": "Applied Sciences 12(8), 4018", "role": "여러 조리 작업의 팔 사용·순서·시작 시점을 계산 가능한 크기로 나누어 정한다.", "limit": "주어진 처리시간과 task 관계 아래의 scheduling이 중심이다.", "source": "https://www.mdpi.com/2076-3417/12/8/4018", "pdf": "../../../docs/literature/07_Household_and_Robot_Applications/R01_2022_Yi_Online_Multiple_Cooking.pdf"}}, "bridges": [{"left": ["Q01"], "right": ["U02"], "name": "같은 행동 선택 문제, 다른 불확실성", "text": "둘 다 concurrent durative action의 선택을 다룬다. TP-MCTS는 duration이 고정이고 effects가 확률적이다. Mausam–Weld는 duration도 확률적이다. 실행시간의 불확실성이 어떤 결정을 추가로 요구하는지 비교한다."}, {"left": ["Q04"], "right": ["Q02"], "name": "같은 시간 예산, 다른 성공 기준", "text": "요양원 배송의 주 임무 성공확률과 위치별 작업의 시간 내 reward를 비교한다. 내 문제에서 반드시 지킬 의무와 선택적 보상을 어떻게 나눌지 이해하는 연결이다."}, {"left": ["Q02"], "right": ["Q03"], "name": "관측이 시간 예측에 주는 정보", "text": "현장 context를 관측하는 문제와 시간에 따라 변하는 환경을 관측해 예측을 갱신하는 문제를 비교한다. 두 연구가 동일한 duration model을 쓰는 것은 아니다."}, {"left": ["Q07"], "right": ["M05"], "name": "요청 이후 대응에서, 요청 이전 준비로", "text": "미래 goal을 고려하는 행동과 요청 시각·위치를 예측하는 사전 배치를 연결해 본다. Q07은 초록만 확인했으며 M05는 알려진 task identity라는 가정이 있다."}, {"left": ["M03"], "right": ["Q01"], "name": "업무 배정과 행동 생성의 경계", "text": "어떤 로봇에게 어느 task를 맡길지 정하는 것과, 목표를 이루기 위한 행동 및 시작시점을 찾는 것이 어떻게 다른지 비교한다. 다중 로봇인지 단일 로봇인지보다 결정 수준을 먼저 본다."}, {"left": ["Q05"], "right": ["Q06"], "name": "진행 중 행동과 계산 지연을 함께 보기", "text": "이미 수행 중인 행동을 계획에 반영하는 문제와, 계산이 끝날 때 새 계획이 어느 상태에서 시작할지 정하는 문제를 연결한다."}, {"left": ["Q09", "Q10"], "right": ["Q08"], "name": "실행 중 적응과 새 계획으로의 전환", "text": "하나의 시간 계획에서 종료 결과에 반응하는 일과, 다음 계획을 받아 과거 실행 이력을 유지하는 일을 비교한다. 이 연결 자체가 근무 전체 risk budget을 해결하는 것은 아니다."}, {"left": ["B02"], "right": ["B04"], "name": "현재 상태를 모름과 사건 시간을 못 봄", "text": "밸브가 열렸는지 모르는 상황과 어떤 종료 사건의 발생시점을 못 보는 상황을 구분한다. 둘 다 부분 관측이라는 말을 쓰지만 필요한 정보와 정책이 다르다."}], "routes": [{"step": "0", "title": "한 가지 업무를 끝까지 따라가기", "ids": [], "text": "아래 09:10 사례에서 목표, 행동, 시간, 실행, 관측, 성공 기준을 구별한다. 아직 논문을 정독할 필요는 없다."}, {"step": "1", "title": "상태·행동·목표와 시간 제약", "ids": ["F02", "F01"], "text": "행동 전제조건/효과와 시작/종료 사건의 시간 차이를 이해한다. 먼저 T03 강의에서 이 개념을 보고, 두 원문은 필요한 부분을 찾아본다."}, {"step": "2", "title": "근무시간과 성공 조건", "ids": ["Q04", "Q02"], "text": "왜 주 업무를 놓치지 않는 정책과 평균 reward를 늘리는 정책이 다른지 비교한다. 요양원 사례인 Q04의 동기부터 읽는다."}, {"step": "3", "title": "새 요청을 기존 업무와 합치기", "ids": ["M03"], "text": "Operation horizon, task time window, completion uncertainty를 읽는다. Task 하나의 내부 행동이 이미 정해졌는지 확인한다."}, {"step": "4", "title": "행동 선택과 stochastic duration", "ids": ["Q01", "U02"], "text": "현재 상태에서 무슨 행동을 언제 시작할지 읽고, 고정 duration과 확률 duration의 차이를 비교한다. 알고리즘 상세보다 문제 정의를 먼저 읽는다."}, {"step": "5", "title": "계획이 달라져도 실행 이어 가기", "ids": ["Q08"], "text": "입력으로 새 plan이 주어질 때 무엇을 보존하는지 읽는다. 필요한 배경인 STNU/RTE 개념은 U01에서 보충한다."}, {"step": "+", "title": "관측과 계산 지연은 필요할 때 확장", "ids": ["B02", "B04", "Q05", "Q06", "Q03"], "text": "내 실험에서 무엇을 실제로 볼 수 있는지, 계획 계산 중 세계가 움직이는지에 따라 추가한다. 모든 기능을 처음부터 구현할 필요는 없다."}], "glossary": [["Task planning", "결정할 문제", "목표를 이루려면 어떤 행동과 방법이 필요한가?"], ["Scheduling / allocation", "결정할 문제", "작업·행동을 누가 언제, 어떤 자원으로 수행하는가? 행동 선택과 결합되기도 한다."], ["Dispatching", "실행 중 결정", "현재 시간과 관측을 보고 다음 실행 사건을 실제로 시작할지 정한다."], ["PDDL2.1 / PDDL+", "표현 언어", "행동·조건·효과·시간·이벤트를 어떻게 기록할지 정한다. 해법 자체는 아니다."], ["STN / STNU", "시간 제약 모델", "사건 사이의 시간 제약을 표현한다. STNU는 제어할 수 없는 duration 범위를 포함한다."], ["MDP / SMDP", "확률적 의사결정 모델", "확률적인 결과를 고려해 행동을 고르는 틀이다. SMDP는 전이 사이 시간이 달라질 수 있다."], ["POMDP", "부분 관측 의사결정 모델", "현재 상태를 다 알 수 없을 때 관측 이력으로 판단한다. 시간 제약·concurrency는 별도 모델링이 필요하다."], ["Online / continual", "운영 방식", "실행 중에도 결정·계획을 이어 간다는 뜻이다. 새 goal 처리와 동의어는 아니다."], ["MCTS / constraint programming", "해결 방법", "정의한 문제를 계산하는 도구다. 이 도구를 선택하기 전에 입력·결정·성공 기준을 정한다."], ["Bounded horizon / reliability", "문제의 조건·평가 기준", "언제까지 운영하고 무엇을 어느 수준으로 만족해야 하는지 정한다."]]}</script>
+<script>
+'use strict';
+const DATA = JSON.parse(document.getElementById('map-data').textContent);
+const $ = id => document.getElementById(id);
+const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paperName = id => `${id} · ${DATA.papers[id].year}`;
+function chips(ids){return ids.map(id=>`<button class="paperchip" data-paper="${esc(id)}">${esc(paperName(id))}</button>`).join(' ');}
+function paperHTML(id){const p=DATA.papers[id];return `<article class="paper"><span class="tag">${esc(id)} · ${esc(p.year)}</span><h3>${esc(p.title)}</h3><p class="meta">${esc(p.authors)}<br>${esc(p.venue)}</p><p><strong>무엇을 해결했나</strong><br>${esc(p.role)}</p><p><strong>어디까지 읽어야 하나</strong><br>${esc(p.limit)}</p><div class="links"><a href="${esc(p.source)}" target="_blank" rel="noopener">원문 출처 ↗</a>${p.pdf?`<a href="${esc(p.pdf)}" target="_blank" rel="noopener">로컬 PDF ↗</a>`:'<span class="meta">PDF 미확보</span>'}</div></article>`;}
+function selectTopic(id){const t=DATA.topics.find(x=>x.id===id)||DATA.topics[0];
+ $('topic-menu').innerHTML=DATA.topics.map(x=>`<button class="topic-choice" style="--topic-color:${x.color}" aria-pressed="${x.id===t.id}" data-topic="${x.id}">${x.number} ${esc(x.short)}</button>`).join('');
+ $('topic-panel').style.borderTop=`5px solid ${t.color}`;
+ $('topic-panel').innerHTML=`<p class="meta">질문 ${t.number} · ${esc(t.short)}</p><h2>${esc(t.question)}</h2><p>${esc(t.why)}</p><div class="fact"><h3>같은 업무에서의 예</h3><p>${esc(t.example)}</p></div><div class="cols"><div><h3>알고 들어가는 것</h3><p>${esc(t.inputs)}</p></div><div><h3>결정해서 내보내는 것</h3><p>${esc(t.outputs)}</p></div></div><h3>먼저 알아둘 개념 두 개</h3><div class="cols">${t.prerequisites.map(a=>`<div class="fact"><strong>${esc(a[0])}</strong><p>${esc(a[1])}</p></div>`).join('')}</div><div class="warning">${esc(t.caution)}</div><h3 style="margin-top:24px">다른 질문과 어떻게 연결되나</h3><ul>${t.neighbors.map(a=>`<li><button class="paperchip" data-topic="${a[0]}">${esc(DATA.topics.find(x=>x.id===a[0]).short)}</button> ${esc(a[1])}</li>`).join('')}</ul><h3>이 질문을 중심으로 볼 논문</h3><div class="paper-grid">${t.papers.map(paperHTML).join('')}</div>`;
+ history.replaceState(null,'',`#${t.id}`);}
+function selectView(id){document.querySelectorAll('[role="tabpanel"]').forEach(e=>e.hidden=e.id!==`view-${id}`);document.querySelectorAll('[role="tab"]').forEach(e=>e.setAttribute('aria-selected',String(e.dataset.view===id)));}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-topic]');if(t){e.preventDefault();selectTopic(t.dataset.topic);}const v=e.target.closest('[data-view]');if(v)selectView(v.dataset.view);const p=e.target.closest('[data-paper]');if(p){e.preventDefault();$('dialog-content').innerHTML=paperHTML(p.dataset.paper);$('paper-dialog').showModal();}});
+document.addEventListener('keydown',e=>{const t=e.target.closest('.topic-card[data-topic]');if(t&&[' ','Enter'].includes(e.key)){e.preventDefault();selectTopic(t.dataset.topic);}const p=e.target.closest('.study-card[data-paper]');if(p&&[' ','Enter'].includes(e.key)){e.preventDefault();$('dialog-content').innerHTML=paperHTML(p.dataset.paper);$('paper-dialog').showModal();}if(e.target.matches('[role="tab"]')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const tabs=[...document.querySelectorAll('[role="tab"]')];const next=tabs[(tabs.indexOf(e.target)+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];selectView(next.dataset.view);next.focus();}});
+let font=19;function setFont(v){font=Math.min(28,Math.max(16,v));document.documentElement.style.fontSize=`${font}px`;$('font-value').textContent=`${font}px`;document.querySelectorAll('.diagram svg').forEach(svg=>svg.style.minWidth=`${Math.round(1000*font/19)}px`);}
+$('font-minus').onclick=()=>setFont(font-1);$('font-plus').onclick=()=>setFont(font+1);$('font-reset').onclick=()=>setFont(19);$('close-dialog').onclick=()=>$('paper-dialog').close();
+$('bridges').innerHTML=DATA.bridges.map(b=>`<article class="bridge"><h3>${esc(b.name)}</h3><div class="pair"><div>${chips(b.left)}</div><span class="arrow" aria-label="비교">↔</span><div>${chips(b.right)}</div></div><p>${esc(b.text)}</p></article>`).join('');
+$('routes').innerHTML=DATA.routes.map(r=>`<article class="route"><div class="step">${esc(r.step)}</div><div><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p><div>${chips(r.ids)}</div></div></article>`).join('');
+$('glossary').innerHTML=DATA.glossary.map(g=>`<article class="term"><span class="kind">${esc(g[1])}</span><strong>${esc(g[0])}</strong><p>${esc(g[2])}</p></article>`).join('');
+selectTopic(location.hash.slice(1)||'goals');const initialPaper=new URLSearchParams(location.search).get('paper');if(DATA.papers[initialPaper]){$('dialog-content').innerHTML=paperHTML(initialPaper);$('paper-dialog').showModal();}
+</script></body></html>
