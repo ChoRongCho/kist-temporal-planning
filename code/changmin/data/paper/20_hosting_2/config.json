@@ -1,0 +1,96 @@
+{
+  "format": "tp-mcts-extensions-2",
+  "deadline": 10,
+  "experiment": {
+    "search_times": [
+      1,
+      10
+    ],
+    "search_depth": 30,
+    "runs": 100,
+    "exploration_constant": 10
+  },
+  "groundings": [
+    {
+      "action": "turn_on_light",
+      "arguments": [],
+      "name": "turn_on_light"
+    },
+    {
+      "action": "find_broom",
+      "arguments": [],
+      "name": "find_broom"
+    },
+    {
+      "action": "clean",
+      "arguments": [],
+      "name": "clean"
+    },
+    {
+      "action": "cook",
+      "arguments": [],
+      "name": "cook"
+    }
+  ],
+  "actions": {
+    "find_broom": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "found_broom"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "found_broom"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.30000000000000004,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "types": {
+      "Broom": "type-broom"
+    },
+    "objects": {
+      "b0": "b0"
+    },
+    "fluents": {
+      "lightOn": "lighton",
+      "found_broom": "found_broom",
+      "houseClean": "houseclean",
+      "foodReady": "foodready"
+    },
+    "templates": {
+      "turn_on_light": "turn_on_light",
+      "find_broom": "find_broom",
+      "clean": "clean",
+      "cook": "cook"
+    },
+    "actions": {
+      "turn_on_light": "turn_on_light",
+      "find_broom": "find_broom",
+      "clean": "clean",
+      "cook": "cook"
+    }
+  }
+}

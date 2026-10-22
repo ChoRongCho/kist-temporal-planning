@@ -5,6 +5,7 @@ combines them into an internal definition consumed here. This module does not
 serialize Python callbacks; standalone JSON definitions are test fixtures only.
 """
 
+import itertools
 import json
 import math
 import sys
@@ -106,40 +107,26 @@ def build_problem(spec):
         initial_seen.add(fluent)
         problem.set_initial_value(fluent, value)
 
-    timings = {"start": StartPreconditionTiming, "overall": OverallPreconditionTiming,
-               "end": EndPreconditionTiming}
-    names = set()
-    for definition in spec["actions"]:
-        keys(definition, {"name", "duration", "conditions", "effects", "outcomes"}, {"name", "duration"})
-        name = definition["name"]
-        if name in names:
-            raise InputError(f"Duplicate action: {name}")
-        names.add(name)
-        action = up.model.DurativeAction(name)
-        action.set_fixed_duration(positive_integer(definition["duration"], "duration"))
-        conditions = definition.get("conditions", {})
-        keys(conditions, timings)
-        for timing, items in conditions.items():
-            for item in items:
-                fluent, value = literal(item)
-                action.add_precondition(timings[timing](), fluent, value)
-        effects = definition.get("effects", {})
-        keys(effects, {"start", "end"})
-        for timing, items in effects.items():
-            for item in items:
-                fluent, value = literal(item)
-                method = action.add_start_effect if timing == "start" else action.add_effect
-                method(fluent, value)
-        if "outcomes" in definition:
+    def add_probability_group(action, group, allow_zero=True):
+        keys(group, {"fluents", "cases"}, {"fluents", "cases"})
+        declared = [atom(tokens) for tokens in group["fluents"]]
+        if not declared or not group["cases"]:
+            raise InputError("Probability group needs affected fluents and cases")
+        cases = []
+        for case in group["cases"]:
+            keys(case, {"when", "outcomes"}, {"when", "outcomes"})
+            guard = [literal(item) for item in case["when"]]
+            if len({f for f, _ in guard}) != len(guard):
+                raise InputError("Duplicate guard literal")
             distribution = {}
-            for outcome in definition["outcomes"]:
+            for outcome in case["outcomes"]:
                 keys(outcome, {"probability", "effects"}, {"probability", "effects"})
                 probability = outcome["probability"]
-                if type(probability) not in (int, float) or not math.isfinite(probability) or not 0 < probability <= 1:
-                    raise InputError("Probability must be finite and in (0, 1]")
-                # The upstream callback API uses probabilities as dictionary keys.
+                if (type(probability) not in (int, float) or not math.isfinite(probability)
+                        or not (0 <= probability <= 1 if allow_zero else 0 < probability <= 1)):
+                    raise InputError("Invalid probability")
                 if probability in distribution:
-                    raise InputError("Equal outcome probabilities need an upstream API change; refusing to overwrite")
+                    raise InputError("Equal outcome probabilities cannot be separate upstream dictionary keys")
                 changes = {}
                 for item in outcome["effects"]:
                     fluent, value = literal(item)
@@ -149,14 +136,75 @@ def build_problem(spec):
                 distribution[probability] = changes
             if not math.isclose(sum(distribution), 1.0, abs_tol=1e-9, rel_tol=0):
                 raise InputError("Outcome probabilities must sum to 1")
-            affected = set().union(*(set(changes) for changes in distribution.values()))
-            if not affected:
-                raise InputError("Probabilistic effect must change at least one fluent")
+            cases.append((guard, distribution))
+        variables = sorted({f for guard, _ in cases for f, _ in guard}, key=str)
+        if len(variables) > 16:
+            raise InputError("Probability guards exceed this adapter's validation limit (16 facts)")
+        for bits in itertools.product((False, True), repeat=len(variables)):
+            assignment = dict(zip(variables, bits))
+            matches = sum(all(assignment[f] == value for f, value in guard) for guard, _ in cases)
+            if matches != 1:
+                raise InputError("Probability cases must be mutually exclusive and exhaustive")
 
-            def probability_function(state, actual_params, outcomes=distribution):
-                return {p: changes.copy() for p, changes in outcomes.items()}
+        def probability_function(state, actual_params, rules=cases):
+            for guard, outcomes in rules:
+                if all((fluent in state.predicates) == value for fluent, value in guard):
+                    return {p: changes.copy() for p, changes in outcomes.items()}
+            raise InputError("No probability case matches state")
 
-            action.add_probabilistic_effect(list(affected), probability_function)
+        action.add_probabilistic_effect(declared, probability_function)
+
+    timings = {"start": StartPreconditionTiming, "overall": OverallPreconditionTiming,
+               "end": EndPreconditionTiming}
+    names = set()
+    for definition in spec["actions"]:
+        keys(definition, {"name", "kind", "duration", "conditions", "effects", "outcomes", "probabilistic_effects"}, {"name"})
+        name = definition["name"]
+        if name in names:
+            raise InputError(f"Duplicate action: {name}")
+        names.add(name)
+        kind = definition.get("kind", "durative")
+        if kind == "durative":
+            action = up.model.DurativeAction(name)
+            action.set_fixed_duration(positive_integer(definition.get("duration"), "duration"))
+        elif kind == "instantaneous":
+            if "duration" in definition:
+                raise InputError("Instantaneous action must not have a duration")
+            action = up.model.InstantaneousAction(name)
+        else:
+            raise InputError(f"Unsupported action kind: {kind}")
+        conditions = definition.get("conditions", {})
+        keys(conditions, timings)
+        for timing, items in conditions.items():
+            for item in items:
+                fluent, value = literal(item)
+                if kind == "instantaneous":
+                    if timing != "start":
+                        raise InputError("Instantaneous conditions must use start")
+                    action.add_precondition(fluent, value)
+                else:
+                    action.add_precondition(timings[timing](), fluent, value)
+        effects = definition.get("effects", {})
+        keys(effects, {"start", "end"})
+        for timing, items in effects.items():
+            for item in items:
+                fluent, value = literal(item)
+                if kind == "instantaneous" and timing == "start":
+                    raise InputError("Instantaneous effects must use end")
+                method = action.add_start_effect if timing == "start" else action.add_effect
+                method(fluent, value)
+        if "outcomes" in definition:
+            if "probabilistic_effects" in definition:
+                raise InputError("Use one probability representation per action")
+            affected = []
+            for outcome in definition["outcomes"]:
+                for item in outcome["effects"]:
+                    if item["atom"] not in affected:
+                        affected.append(item["atom"])
+            add_probability_group(action, {"fluents": affected,
+                "cases": [{"when": [], "outcomes": definition["outcomes"]}]}, allow_zero=False)
+        for group in definition.get("probabilistic_effects", []):
+            add_probability_group(action, group)
         problem.add_action(action)
     if not spec["goals"]:
         raise InputError("At least one positive goal is required")

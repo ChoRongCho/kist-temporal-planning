@@ -1,7 +1,7 @@
-"""Experimental PDDL2.1 reader: flat types, Boolean literals, fixed integer durations.
+"""PDDL reader for exported TP-MCTS problems, with JSON probability extensions.
 
-Only conjunctions, typed objects/parameters, timed conditions and deterministic
-timed effects are supported. No numeric fluents, TILs, quantifiers, or PPDDL.
+Supports flat types, Boolean conjunctions, object equality, instantaneous actions,
+and fixed integer durative actions. No numeric fluents, TILs, or quantifiers.
 Unsupported constructs raise InputError instead of being silently dropped.
 """
 
@@ -66,7 +66,7 @@ def sections(root, header, allowed):
     for item in root[2:]:
         if not isinstance(item, list) or not item or item[0] not in allowed:
             raise InputError(f"Unsupported PDDL section: {item}")
-        if item[0] == ":durative-action":
+        if item[0] in {":durative-action", ":action"}:
             actions.append(item)
         else:
             if item[0] in result:
@@ -107,14 +107,14 @@ def timed(expr, substitutions, condition):
     return result
 
 
-def pddl_spec(domain_path, problem_path, deadline):
+def pddl_spec(domain_path, problem_path, deadline, groundings=None):
     domain_name, domain, actions = sections(sexpr(Path(domain_path).read_text()), "domain",
-        {":requirements", ":types", ":constants", ":predicates", ":durative-action"})
+        {":requirements", ":types", ":constants", ":predicates", ":durative-action", ":action"})
     problem_name, problem, _ = sections(sexpr(Path(problem_path).read_text()), "problem",
         {":domain", ":objects", ":init", ":goal"})
     if problem.get(":domain") != [domain_name]:
         raise InputError("PDDL domain name does not match problem")
-    supported = {":strips", ":typing", ":durative-actions", ":negative-preconditions"}
+    supported = {":strips", ":typing", ":durative-actions", ":negative-preconditions", ":equality"}
     if set(domain.get(":requirements", [])) - supported:
         raise InputError("Unsupported PDDL requirements")
     type_defs = typed(domain.get(":types", []))
@@ -146,31 +146,78 @@ def pddl_spec(domain_path, problem_path, deadline):
         if not item["value"]:
             raise InputError("This TP-MCTS adapter requires positive goals")
         spec["goals"].append(item["atom"])
+    templates = {template[1] for template in actions}
+    allowed = None
+    if groundings is not None:
+        if not isinstance(groundings, list):
+            raise InputError("groundings must be a list")
+        allowed = {name: [] for name in templates}
+        for entry in groundings:
+            keys(entry, {"action", "arguments", "name"}, {"action", "arguments", "name"})
+            if entry["action"] not in allowed:
+                raise InputError("Grounding refers to unknown action template")
+            allowed[entry["action"]].append(entry)
     for template in actions:
         if len(template) < 2 or len(template[2:]) % 2:
-            raise InputError("Malformed durative action")
+            raise InputError("Malformed action")
+        durative = template[0] == ":durative-action"
+        required = {":parameters", ":duration", ":condition", ":effect"} if durative else {":parameters", ":precondition", ":effect"}
         fields = {}
         for i in range(2, len(template), 2):
             key = template[i]
-            if key not in {":parameters", ":duration", ":condition", ":effect"} or key in fields:
+            if key not in required or key in fields:
                 raise InputError(f"Unsupported or duplicate action field: {key}")
             fields[key] = template[i + 1]
-        if set(fields) != {":parameters", ":duration", ":condition", ":effect"}:
-            raise InputError("Action requires parameters, duration, condition and effect")
-        duration = fields[":duration"]
-        if len(duration) != 3 or duration[:2] != ["=", "?duration"] or not re.fullmatch(r"[0-9]+", duration[2]):
-            raise InputError("Only fixed positive integer durations are supported")
+        if set(fields) != required:
+            raise InputError(f"Action requires {sorted(required)}")
+        duration = None
+        if durative:
+            duration = fields[":duration"]
+            if len(duration) != 3 or duration[:2] != ["=", "?duration"] or not re.fullmatch(r"[0-9]+", duration[2]):
+                raise InputError("Only fixed positive integer durations are supported")
         parameters = typed(fields[":parameters"])
         if any(t not in types for t in parameters.values()):
             raise InputError("Unknown action parameter type")
-        choices = [[obj for obj, t in objects.items() if expected == "object" or t == expected]
-                   for expected in parameters.values()]
-        for combination in itertools.product(*choices):
+        if allowed is None:
+            choices = [[obj for obj, t in objects.items() if expected == "object" or t == expected]
+                       for expected in parameters.values()]
+            combinations = [(tuple(args), "_".join([template[1], *args])) for args in itertools.product(*choices)]
+        else:
+            combinations = [(entry["arguments"], entry["name"]) for entry in allowed[template[1]]]
+        for combination, name in combinations:
+            if len(combination) != len(parameters) or any(
+                obj not in objects or (expected != "object" and objects[obj] != expected)
+                for obj, expected in zip(combination, parameters.values())):
+                raise InputError("Invalid objects/types in grounding")
             substitutions = dict(zip(parameters, combination))
-            name = "_".join([template[1], *combination])
-            spec["actions"].append({"name": name, "duration": int(duration[2]),
-                "conditions": timed(fields[":condition"], substitutions, True),
-                "effects": timed(fields[":effect"], substitutions, False)})
+            if durative:
+                conditions = timed(fields[":condition"], substitutions, True)
+                effects = timed(fields[":effect"], substitutions, False)
+            else:
+                conditions = {"start": [literal(expr, substitutions) for expr in conjunction(fields[":precondition"])]}
+                effects = {"end": [literal(expr, substitutions) for expr in conjunction(fields[":effect"])]}
+            valid = True
+            for timing, items in conditions.items():
+                kept = []
+                for item in items:
+                    tokens = item["atom"]
+                    if tokens[0] == "=":
+                        if len(tokens) != 3 or tokens[1] not in objects or tokens[2] not in objects:
+                            raise InputError("Only equality between grounded objects is supported")
+                        if (tokens[1] == tokens[2]) != item["value"]:
+                            valid = False
+                    else:
+                        kept.append(item)
+                conditions[timing] = kept
+            if not valid:
+                if allowed is not None:
+                    raise InputError("Explicit grounding violates an equality constraint")
+                continue
+            action = {"name": name, "kind": "durative" if durative else "instantaneous",
+                      "conditions": conditions, "effects": effects}
+            if durative:
+                action["duration"] = int(duration[2])
+            spec["actions"].append(action)
     return spec
 
 
@@ -182,15 +229,18 @@ def load_pddl(domain_path, problem_path, deadline):
 def load_bundle(domain_path, problem_path, config_path):
     """Build one problem from domain.pddl + problem.pddl + config.json.
 
-    An action's end_outcomes replaces its complete deterministic END effects.
-    START effects and all conditions/durations remain defined in PDDL.
+    Version 1 end_outcomes replaces complete deterministic END effects.
+    Version 2 probabilistic_effects preserves deterministic effects and adds
+    independent state-conditional groups, including instantaneous actions.
     Action keys refer to grounded action names (e.g. work_a).
     """
     config = read_json(config_path)
-    keys(config, {"format", "deadline", "actions"}, {"format", "deadline"})
-    if config["format"] != "tp-mcts-extensions-1":
-        raise InputError("Expected format tp-mcts-extensions-1")
-    spec = pddl_spec(domain_path, problem_path, config["deadline"])
+    keys(config, {"format", "deadline", "actions", "groundings", "symbols", "experiment"}, {"format", "deadline"})
+    if config["format"] not in {"tp-mcts-extensions-1", "tp-mcts-extensions-2"}:
+        raise InputError("Unsupported extensions format")
+    if config["format"] == "tp-mcts-extensions-1" and ("groundings" in config or "symbols" in config):
+        raise InputError("groundings and symbols require extensions-2")
+    spec = pddl_spec(domain_path, problem_path, config["deadline"], config.get("groundings"))
     overrides = config.get("actions", {})
     if not isinstance(overrides, dict):
         raise InputError("Config actions must be an object keyed by grounded action name")
@@ -199,8 +249,12 @@ def load_bundle(domain_path, problem_path, config_path):
     if unknown:
         raise InputError(f"Config references unknown actions: {sorted(unknown)}")
     for name, extension in overrides.items():
-        keys(extension, {"end_outcomes"}, {"end_outcomes"})
         action = actions[name]
-        action["effects"]["end"] = []
-        action["outcomes"] = extension["end_outcomes"]
+        if config["format"] == "tp-mcts-extensions-1":
+            keys(extension, {"end_outcomes"}, {"end_outcomes"})
+            action["effects"]["end"] = []
+            action["outcomes"] = extension["end_outcomes"]
+        else:
+            keys(extension, {"probabilistic_effects"}, {"probabilistic_effects"})
+            action["probabilistic_effects"] = extension["probabilistic_effects"]
     return build_problem(spec)

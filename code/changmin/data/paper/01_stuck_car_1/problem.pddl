@@ -1,0 +1,5 @@
+(define (problem instance-01_stuck_car_1)
+  (:domain stuck_car_1o)
+  (:objects car - type-car gaspedal - type-gaspedal bad - type-rock good - type-rock)
+  (:init (free hands) (free legs))
+  (:goal (and (car_out))))

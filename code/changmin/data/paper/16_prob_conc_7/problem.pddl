@@ -1,0 +1,5 @@
+(define (problem instance-16_prob_conc_7)
+  (:domain prob_conc)
+  (:objects b - type-part c - type-part d - type-part)
+  (:init )
+  (:goal (and (got a) (got b) (got c) (got d))))

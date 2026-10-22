@@ -1,0 +1,512 @@
+{
+  "paper": "https://www.ijcai.org/proceedings/2025/0941.pdf",
+  "table": 1,
+  "deadline_basis": "Released runexpMain constants, not independently recovered historical per-run configs",
+  "known_discrepancies": [
+    "Conc: paper narrative describes a 9-second deadline; released runexpMain uses C_DEADLINE=15.",
+    "Machine Shop(3) is in Table 1, but its loop entry is commented out in runexpMain. Use the shared MS_DEADLINE=27."
+  ],
+  "experiment": {
+    "search_times": [
+      1,
+      10
+    ],
+    "search_depth": 30,
+    "runs": 100,
+    "exploration_constant": 10,
+    "machine_shop_exploration_constant": 30
+  },
+  "source_sha256": {
+    "runexpMain": "ef381cedcc2147bae4cb568ae88a2891d2adcd8213588707e3a0b1d3560a8874",
+    "unified_planning/domains/__init__.py": "5849a157730e0bca1e229a739ed50f616eeed66ffb99896cef1110f84cee21b3",
+    "unified_planning/domains/best_no_parallel.py": "e7495ee0aaa215a99fd5848a79ea93a59531ad212708a8a51d7f46f62d6f60ea",
+    "unified_planning/domains/conc.py": "beea805a2c796a3cda53fdc7e5541823fc3117aa15635d54ffb188b7263453d0",
+    "unified_planning/domains/domain.py": "4b4de4c1853debc9db43a301895df44f139f798c2c3a5ecea06509b728a3fb6a",
+    "unified_planning/domains/full_conc.py": "be22c4aea10464a5ad61adb7a314722bbdf31e30c7f8a0dc8ca5599f3134ce0d",
+    "unified_planning/domains/hosting.py": "54062d66d9d5787e10fd27042cdc2b94b60a32643ae48d16904132a7dfd93b1a",
+    "unified_planning/domains/machine_shop.py": "e7abac283e52bb66560d035e68c51da0c2beab490318239755bbecfe30a11908",
+    "unified_planning/domains/nasa_rover.py": "5a28a8c0f4a128f78f325e5417f8fe2ad60107447728702e85998fbb9df84229",
+    "unified_planning/domains/prob_match_cellar.py": "9f75204428b69d6fbf4cd301cf50a7f3c1caced06acf6d6478df4df60b9c4362",
+    "unified_planning/domains/probabilistic_conc.py": "8531dbcc7571b3d9b71b2481e2890d160450f2c0adf523c786954656647e5ccf",
+    "unified_planning/domains/simple.py": "15e6b2250a465455c8caa962cb5d08fe84c9d12eeec81bb43a6bb82f68b3e5ca",
+    "unified_planning/domains/stuck_car.py": "d81a5e96a43bac750f0226116350c28cfaee620c4819f71b53d42e54b52d7501",
+    "unified_planning/domains/stuck_car_1o.py": "2774c928060cca625d01dacbc3cd5d6450dcdd735004453b7d73b9d231f9a0c9"
+  },
+  "instances": [
+    {
+      "id": "01_stuck_car_1",
+      "label": "Stuck Car(1)",
+      "domain": "stuck_car_1o",
+      "object_amount": 1,
+      "garbage_amount": 0,
+      "deadline": 15,
+      "paper_actions": 7,
+      "paper_propositions": 9,
+      "source_actions": 7,
+      "source_propositions": 9,
+      "instantaneous_actions": 0,
+      "probability_groups": 8,
+      "files": {
+        "config.json": "eecb769477be010c8524e1a6986f5a3d4c159abde95d05fae9edc2e2e3d4a414",
+        "domain.pddl": "4778a782da4029c3e775b078b12010289ccad469413e41aeccc4ea3834630cb2",
+        "problem.pddl": "f1d8710883c7cbc0028f371acd989999321978a07f1a6494f48ff02b5e2bfdd1"
+      }
+    },
+    {
+      "id": "02_stuck_car_2",
+      "label": "Stuck Car(2)",
+      "domain": "stuck_car",
+      "object_amount": 2,
+      "garbage_amount": 0,
+      "deadline": 20,
+      "paper_actions": 24,
+      "paper_propositions": 18,
+      "source_actions": 24,
+      "source_propositions": 18,
+      "instantaneous_actions": 0,
+      "probability_groups": 30,
+      "files": {
+        "config.json": "37878860d64c7d46d577bd429e31802d152454539f718d0a1f713d0c55ebae43",
+        "domain.pddl": "57dc03d31d87cb1ffe77d20f0d55a0cda60c06a22f527021bc7e7fe4a1560080",
+        "problem.pddl": "4013541dff20a10282a2a19018b27257d89491f5f6221d74c98f3a587eb69927"
+      }
+    },
+    {
+      "id": "03_hosting_1",
+      "label": "Hosting-1",
+      "domain": "hosting",
+      "object_amount": 1,
+      "garbage_amount": 1,
+      "deadline": 10,
+      "paper_actions": 2,
+      "paper_propositions": 3,
+      "source_actions": 2,
+      "source_propositions": 3,
+      "instantaneous_actions": 0,
+      "probability_groups": 0,
+      "files": {
+        "config.json": "ff69156f1da54e4c8825a72a3588d796ffc1ee31157fa44d4882b2c3cbbf23eb",
+        "domain.pddl": "48df5e7d7b71655f48fbf3c1ac9d9c5fec027d35c1a47dc067a4b6c4af802f69",
+        "problem.pddl": "afd22742f16b0b2c126224b93c363b1f10c3036c1102991d197ad31b87eab3c1"
+      }
+    },
+    {
+      "id": "04_nasa_rover_1",
+      "label": "Nasa Rover(1)",
+      "domain": "nasa_rover",
+      "object_amount": 1,
+      "garbage_amount": 0,
+      "deadline": 35,
+      "paper_actions": 33,
+      "paper_propositions": 27,
+      "source_actions": 33,
+      "source_propositions": 27,
+      "instantaneous_actions": 4,
+      "probability_groups": 24,
+      "files": {
+        "config.json": "4b68fcefbb08d2f294a0b44c53956f257706cc736c91f096918a7a5c8245ac63",
+        "domain.pddl": "28717ace1f1741349a4b104d5951ae4189bf0a669f82c11316e1c143384f9895",
+        "problem.pddl": "fe09a07b51ca4c8105aefa0b44949834295b5c313a0166f40f68e2458724e6ef"
+      }
+    },
+    {
+      "id": "05_nasa_rover_2",
+      "label": "Nasa Rover(2)",
+      "domain": "nasa_rover",
+      "object_amount": 2,
+      "garbage_amount": 0,
+      "deadline": 35,
+      "paper_actions": 66,
+      "paper_propositions": 80,
+      "source_actions": 66,
+      "source_propositions": 80,
+      "instantaneous_actions": 8,
+      "probability_groups": 48,
+      "files": {
+        "config.json": "04daaa27c187387c87189350a3eebf61b1e798086439d884eb8430080971587d",
+        "domain.pddl": "28717ace1f1741349a4b104d5951ae4189bf0a669f82c11316e1c143384f9895",
+        "problem.pddl": "733138140b8b3d6628fb607e8d6d662f347b6179cf1b31bc352c43bab68c6be1"
+      }
+    },
+    {
+      "id": "06_nasa_rover_3",
+      "label": "Nasa Rover(3)",
+      "domain": "nasa_rover",
+      "object_amount": 3,
+      "garbage_amount": 0,
+      "deadline": 35,
+      "paper_actions": 99,
+      "paper_propositions": 159,
+      "source_actions": 99,
+      "source_propositions": 159,
+      "instantaneous_actions": 12,
+      "probability_groups": 72,
+      "files": {
+        "config.json": "42cea4aba20d4a5397a465fa403ece50f035d4a0c701cc2a19928645b8e43361",
+        "domain.pddl": "28717ace1f1741349a4b104d5951ae4189bf0a669f82c11316e1c143384f9895",
+        "problem.pddl": "0d4acce6eafefed54787395c1c567251471356d77ffa112f5811305c452b525d"
+      }
+    },
+    {
+      "id": "07_machine_shop_2",
+      "label": "Machine Shop(2)",
+      "domain": "machine_shop",
+      "object_amount": 2,
+      "garbage_amount": 0,
+      "deadline": 27,
+      "paper_actions": 30,
+      "paper_propositions": 26,
+      "source_actions": 30,
+      "source_propositions": 26,
+      "instantaneous_actions": 0,
+      "probability_groups": 24,
+      "files": {
+        "config.json": "b8c30cad8412d898d4f8a8711a941768c69428b0dcd811d24c71a615a53d0820",
+        "domain.pddl": "904730b1c6dc6a03705b215f4ed0ae96f96aebe75442a0fd1dea20a2fd1f972c",
+        "problem.pddl": "d7813f8f92533020a6d0fbaddaa8164cd3cafe80cab413e40c07749166f397c0"
+      }
+    },
+    {
+      "id": "08_machine_shop_3",
+      "label": "Machine Shop(3)",
+      "domain": "machine_shop",
+      "object_amount": 3,
+      "garbage_amount": 0,
+      "deadline": 27,
+      "paper_actions": 75,
+      "paper_propositions": 45,
+      "source_actions": 75,
+      "source_propositions": 45,
+      "instantaneous_actions": 0,
+      "probability_groups": 63,
+      "files": {
+        "config.json": "eb21395c9a87110ec641032949dc01362b81350fcf963e330743fb2edc155248",
+        "domain.pddl": "904730b1c6dc6a03705b215f4ed0ae96f96aebe75442a0fd1dea20a2fd1f972c",
+        "problem.pddl": "8f2d2efb00f73b9aeb8d7a5d19157a483e2e510898e75bcbca05235dfc7d6970"
+      }
+    },
+    {
+      "id": "09_machine_shop_4",
+      "label": "Machine Shop(4)",
+      "domain": "machine_shop",
+      "object_amount": 4,
+      "garbage_amount": 0,
+      "deadline": 27,
+      "paper_actions": 148,
+      "paper_propositions": 68,
+      "source_actions": 148,
+      "source_propositions": 68,
+      "instantaneous_actions": 0,
+      "probability_groups": 128,
+      "files": {
+        "config.json": "ded284a9ae4119f60e596fdc2b04cd11af14ffb7d509d88b3906cd6764f9aebe",
+        "domain.pddl": "904730b1c6dc6a03705b215f4ed0ae96f96aebe75442a0fd1dea20a2fd1f972c",
+        "problem.pddl": "d944eca827db95d7e3ae930dc128b34ca4ea0b7cd5bff6c2f2b5c976fcc752fa"
+      }
+    },
+    {
+      "id": "10_simple_10",
+      "label": "Simple-10",
+      "domain": "simple",
+      "object_amount": 1,
+      "garbage_amount": 10,
+      "deadline": 15,
+      "paper_actions": 10,
+      "paper_propositions": 10,
+      "source_actions": 10,
+      "source_propositions": 10,
+      "instantaneous_actions": 0,
+      "probability_groups": 0,
+      "files": {
+        "config.json": "30ee92b97881bfaefc1c1d491795308f65d021e2b8e67531d236398e64a6e72c",
+        "domain.pddl": "39618a938776892224f6a580a35bea6fdac1fb150f67adc448c8f2fb434f43fd",
+        "problem.pddl": "98b36fc4f21aa444e02fc9af1f418c3140dd0811f7003ccb21b0c2fe187a2a69"
+      }
+    },
+    {
+      "id": "11_simple_11",
+      "label": "Simple-11",
+      "domain": "simple",
+      "object_amount": 1,
+      "garbage_amount": 11,
+      "deadline": 15,
+      "paper_actions": 11,
+      "paper_propositions": 11,
+      "source_actions": 11,
+      "source_propositions": 11,
+      "instantaneous_actions": 0,
+      "probability_groups": 0,
+      "files": {
+        "config.json": "d309e6cb202761f8bd9660def3b74c81deb5b6d82f690fd0cd7cbc9b75131cb0",
+        "domain.pddl": "e738543889118eb7b326bfe56cd75f795be4a609315b342772830667d725bcc6",
+        "problem.pddl": "e38dfc01c6b20d3508e3d158cec8911c433a8283e8157fee9606b716998aba49"
+      }
+    },
+    {
+      "id": "12_simple_12",
+      "label": "Simple-12",
+      "domain": "simple",
+      "object_amount": 1,
+      "garbage_amount": 12,
+      "deadline": 15,
+      "paper_actions": 12,
+      "paper_propositions": 12,
+      "source_actions": 12,
+      "source_propositions": 12,
+      "instantaneous_actions": 0,
+      "probability_groups": 0,
+      "files": {
+        "config.json": "5fe2af09544aed48cfdc050b94a2382f496ccae35648ae697c61a8588041e9b5",
+        "domain.pddl": "046afbb6ba54b36eb3b72f23ccda03adce8687fe8faafc5af6b0caf410e06607",
+        "problem.pddl": "f164ca2506608f9eab8e9995cf571fd979bc96c65b8861d61b3a4e95edfa17a2"
+      }
+    },
+    {
+      "id": "13_simple_13",
+      "label": "Simple-13",
+      "domain": "simple",
+      "object_amount": 1,
+      "garbage_amount": 13,
+      "deadline": 15,
+      "paper_actions": 13,
+      "paper_propositions": 13,
+      "source_actions": 13,
+      "source_propositions": 13,
+      "instantaneous_actions": 0,
+      "probability_groups": 0,
+      "files": {
+        "config.json": "ba12ccfc9db0bcdaf5435170f276c8ea9cd9b674461ffa4014bfce2993fcdc1f",
+        "domain.pddl": "081bd9d288bdcbcae3ef767eb2476a2ee71d448935f8ef483cd2faa71d4d879e",
+        "problem.pddl": "2fac522f225a0f8744331fd937ea5254f9a11e2f9f7df3b5d36fa08a5f5a48c7"
+      }
+    },
+    {
+      "id": "14_simple_15",
+      "label": "Simple-15",
+      "domain": "simple",
+      "object_amount": 1,
+      "garbage_amount": 15,
+      "deadline": 15,
+      "paper_actions": 15,
+      "paper_propositions": 15,
+      "source_actions": 15,
+      "source_propositions": 15,
+      "instantaneous_actions": 0,
+      "probability_groups": 0,
+      "files": {
+        "config.json": "cb0622a9c6364bf7b59306f4e8011e2947b07a047e4e3b911f4c2e4ce92582ae",
+        "domain.pddl": "c04039d728ba8a21217b98efd097c133065ce3d269c45a81e1d32128a25bda77",
+        "problem.pddl": "7f3f9f509bb5e1d7965ef3a2b32e3dea8f2ab45b4bd626aee0657e4af60cc03c"
+      }
+    },
+    {
+      "id": "15_conc",
+      "label": "Conc",
+      "domain": "conc",
+      "object_amount": 1,
+      "garbage_amount": 0,
+      "deadline": 15,
+      "paper_actions": 9,
+      "paper_propositions": 9,
+      "source_actions": 9,
+      "source_propositions": 9,
+      "instantaneous_actions": 0,
+      "probability_groups": 0,
+      "files": {
+        "config.json": "fc2cd2fee9b96fe9d7bbefe22af5f171be337f0c41b51becd4097468a589a2f5",
+        "domain.pddl": "df9d4cf224e26de3d0a866d6591f02b58d50b278f481ef751e61c09daaa4523f",
+        "problem.pddl": "8a1b962d22909f3ac88e0cf88e88cc3e62b0c30a88d86921afe1094ebc0c83cf"
+      }
+    },
+    {
+      "id": "16_prob_conc_7",
+      "label": "Prob Conc+7",
+      "domain": "prob_conc",
+      "object_amount": 1,
+      "garbage_amount": 7,
+      "deadline": 15,
+      "paper_actions": 11,
+      "paper_propositions": 5,
+      "source_actions": 11,
+      "source_propositions": 5,
+      "instantaneous_actions": 0,
+      "probability_groups": 3,
+      "files": {
+        "config.json": "8e5b077c6bed48f0dc0c678ef9d25270552ce4947a6603a0a6a212be871f4f9d",
+        "domain.pddl": "7c8f67b906458e97e4a2b97223ae1b8c3b515c7399d52ab4a0f67d76d57196d6",
+        "problem.pddl": "596f1e909bff2343e5607ccbf6e739cc6d7fc6d3e38c3358518cd8acab1e7ebd"
+      }
+    },
+    {
+      "id": "17_prob_conc_8",
+      "label": "Prob Conc+8",
+      "domain": "prob_conc",
+      "object_amount": 1,
+      "garbage_amount": 8,
+      "deadline": 15,
+      "paper_actions": 12,
+      "paper_propositions": 5,
+      "source_actions": 12,
+      "source_propositions": 5,
+      "instantaneous_actions": 0,
+      "probability_groups": 3,
+      "files": {
+        "config.json": "f86291cf93f93ee388c40eb1c3b401498e65bac863e9964bc7dab83eaed78e56",
+        "domain.pddl": "bc9340ceb033ffa5871e384f2325cef0b27bbcb02317b62e1ed0d0ea86948b82",
+        "problem.pddl": "ebb39821aa35b0b7d53719093cb0e0c4137d52680a716d632d265dd7a8827a91"
+      }
+    },
+    {
+      "id": "18_prob_conc_9",
+      "label": "Prob Conc+9",
+      "domain": "prob_conc",
+      "object_amount": 1,
+      "garbage_amount": 9,
+      "deadline": 15,
+      "paper_actions": 13,
+      "paper_propositions": 5,
+      "source_actions": 13,
+      "source_propositions": 5,
+      "instantaneous_actions": 0,
+      "probability_groups": 3,
+      "files": {
+        "config.json": "9cfdad51354d7469d1ccdbed4d83ac58f6f8e61ee93657faa3e1886cbfc10a3e",
+        "domain.pddl": "647b75d0c8903bc7703ffa4ec72e1a520bf4ef2e75a6a7660f871ce3e759ff71",
+        "problem.pddl": "e830dd9a7b687385b25ba94b84cd19f1c108011701371fd96f7b29b794b34538"
+      }
+    },
+    {
+      "id": "19_prob_conc_10",
+      "label": "Prob Conc+10",
+      "domain": "prob_conc",
+      "object_amount": 1,
+      "garbage_amount": 10,
+      "deadline": 15,
+      "paper_actions": 14,
+      "paper_propositions": 5,
+      "source_actions": 14,
+      "source_propositions": 5,
+      "instantaneous_actions": 0,
+      "probability_groups": 3,
+      "files": {
+        "config.json": "f8c9347af4f0dd6d3afc6cf2a5e3f6a878bb0334a0bcc33f28e6b56a590c6a73",
+        "domain.pddl": "021d9f48bcf33b3c8217e8d2afe93673b7b8f51ad333900e1931641c707bbea4",
+        "problem.pddl": "2a97333f58edc4496ba2346bd3e6713b5846aba775168b2029be89d3497eef61"
+      }
+    },
+    {
+      "id": "20_hosting_2",
+      "label": "Hosting-2",
+      "domain": "hosting",
+      "object_amount": 1,
+      "garbage_amount": 2,
+      "deadline": 10,
+      "paper_actions": 4,
+      "paper_propositions": 4,
+      "source_actions": 4,
+      "source_propositions": 4,
+      "instantaneous_actions": 0,
+      "probability_groups": 1,
+      "files": {
+        "config.json": "b4df52994c816d67d4487e62bc49a23ca2dbacc81b7f2e87f54f1a3f3cfd2887",
+        "domain.pddl": "5ba2508f82026be1c7f9cf23c2e449cf9196baf1e390f4fd0ea39d22ee5e98ac",
+        "problem.pddl": "21640758cec1362bff963d60039095c67c3f747cda6ff50cf81142107dc2689c"
+      }
+    },
+    {
+      "id": "21_prob_match_cellar_1",
+      "label": "P. Match Cell.(1)",
+      "domain": "prob_match_cellar",
+      "object_amount": 1,
+      "garbage_amount": 0,
+      "deadline": 10,
+      "paper_actions": 2,
+      "paper_propositions": 4,
+      "source_actions": 2,
+      "source_propositions": 4,
+      "instantaneous_actions": 0,
+      "probability_groups": 1,
+      "files": {
+        "config.json": "8417c8b0593e2186f66309786f85c58932231660aef6bc6d55c8a989176f4604",
+        "domain.pddl": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+        "problem.pddl": "cc06d6c6250c8ed1b4da501232448a439d8374a4841c3d48ca55d74cd7f7c380"
+      }
+    },
+    {
+      "id": "22_prob_match_cellar_2",
+      "label": "P. Match Cell.(2)",
+      "domain": "prob_match_cellar",
+      "object_amount": 2,
+      "garbage_amount": 0,
+      "deadline": 10,
+      "paper_actions": 6,
+      "paper_propositions": 8,
+      "source_actions": 6,
+      "source_propositions": 8,
+      "instantaneous_actions": 0,
+      "probability_groups": 4,
+      "files": {
+        "config.json": "738ded62b89d01a0cd80d3002027ff2e99b01f8456ae39c741872298a4254958",
+        "domain.pddl": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+        "problem.pddl": "43b8a336a13924908e85a495712e5570aa095dda7bfe92203bf7823051a0985d"
+      }
+    },
+    {
+      "id": "23_prob_match_cellar_3",
+      "label": "P. Match Cell.(3)",
+      "domain": "prob_match_cellar",
+      "object_amount": 3,
+      "garbage_amount": 0,
+      "deadline": 10,
+      "paper_actions": 12,
+      "paper_propositions": 12,
+      "source_actions": 12,
+      "source_propositions": 12,
+      "instantaneous_actions": 0,
+      "probability_groups": 9,
+      "files": {
+        "config.json": "f9c23b6a08875374fe4f892088089d302fb95df736ae960dd85d9f2153ad4e12",
+        "domain.pddl": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+        "problem.pddl": "453f1fe832bd8ae2cd7ca640816c0c8f3257a6dbe50466305f8affce8417ba65"
+      }
+    },
+    {
+      "id": "24_prob_match_cellar_4",
+      "label": "P. Match Cell.(4)",
+      "domain": "prob_match_cellar",
+      "object_amount": 4,
+      "garbage_amount": 0,
+      "deadline": 10,
+      "paper_actions": 20,
+      "paper_propositions": 16,
+      "source_actions": 20,
+      "source_propositions": 16,
+      "instantaneous_actions": 0,
+      "probability_groups": 16,
+      "files": {
+        "config.json": "ff6066e94b5c993bad2487522be445d2c004cb02601a48191b3377b6e128ba19",
+        "domain.pddl": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+        "problem.pddl": "df7996bd3e2487b1bf11bc4577a1d7afaf968b844d8787fecb817f1ebea2997b"
+      }
+    },
+    {
+      "id": "25_prob_match_cellar_5",
+      "label": "P. Match Cell.(5)",
+      "domain": "prob_match_cellar",
+      "object_amount": 5,
+      "garbage_amount": 0,
+      "deadline": 10,
+      "paper_actions": 30,
+      "paper_propositions": 20,
+      "source_actions": 30,
+      "source_propositions": 20,
+      "instantaneous_actions": 0,
+      "probability_groups": 25,
+      "files": {
+        "config.json": "af765510778a47f88ee54c6a5da0fab32e654d8fce66bc4c5af24140c8273fa3",
+        "domain.pddl": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+        "problem.pddl": "82c74594e64207b562e0f569e8193ac2cd8de23685f2f08d93870d303e88ade7"
+      }
+    }
+  ]
+}

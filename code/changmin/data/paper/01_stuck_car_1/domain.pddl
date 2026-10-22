@@ -1,0 +1,43 @@
+(define (domain stuck_car_1o)
+  (:requirements :strips :typing :durative-actions :negative-preconditions :equality)
+  (:types type-car type-gaspedal type-rock type-bodypart)
+  (:constants hands - type-bodypart legs - type-bodypart)
+  (:predicates
+    (car_out)
+    (tired)
+    (got_rock ?r - type-rock)
+    (free ?b - type-bodypart)
+    (rock_under_car ?r - type-rock)
+    (gas_pressed)
+  )
+  (:durative-action rest
+    :parameters ()
+    :duration (= ?duration 1)
+    :condition (and (over all (free hands)) (over all (free legs)))
+    :effect (and (at end (not (tired)))))
+  (:durative-action place_rock
+    :parameters (?rock - type-rock)
+    :duration (= ?duration 2)
+    :condition (and (over all (got_rock ?rock)) (at start (not (tired))) (at start (free hands)) (at start (free legs)))
+    :effect (and (at start (not (free hands))) (at start (not (free legs))) (at end (free hands)) (at end (free legs)) (at end (rock_under_car ?rock)) (at end (not (got_rock ?rock)))))
+  (:durative-action search
+    :parameters ()
+    :duration (= ?duration 2)
+    :condition (and (at start (not (tired))) (at start (free hands)))
+    :effect (and (at start (not (free hands))) (at end (free hands))))
+  (:durative-action push_car
+    :parameters ()
+    :duration (= ?duration 2)
+    :condition (and (at start (not (tired))) (at start (free hands)))
+    :effect (and (at start (not (free hands))) (at end (free hands))))
+  (:durative-action push_gas
+    :parameters ()
+    :duration (= ?duration 2)
+    :condition (and (at start (not (tired))) (at start (free legs)))
+    :effect (and (at start (not (free legs))) (at end (free legs))))
+  (:durative-action push_car_gas
+    :parameters ()
+    :duration (= ?duration 4)
+    :condition (and (at start (not (tired))) (at start (free hands)) (at start (free legs)))
+    :effect (and (at start (not (free hands))) (at start (not (free legs))) (at end (free hands)) (at end (free legs))))
+)

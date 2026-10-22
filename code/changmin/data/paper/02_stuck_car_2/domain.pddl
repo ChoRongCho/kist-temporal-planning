@@ -1,0 +1,43 @@
+(define (domain stuck_car)
+  (:requirements :strips :typing :durative-actions :negative-preconditions :equality)
+  (:types type-robot type-car type-gaspedal type-rock type-bodypart)
+  (:constants hands - type-bodypart legs - type-bodypart)
+  (:predicates
+    (car_out ?c - type-car)
+    (tired ?ro - type-robot)
+    (got_rock ?ro - type-robot ?r - type-rock)
+    (free ?ro - type-robot ?b - type-bodypart)
+    (rock_under_car ?c - type-car ?r - type-rock)
+    (gas_pressed ?c - type-car)
+  )
+  (:durative-action rest
+    :parameters (?robot - type-robot)
+    :duration (= ?duration 1)
+    :condition (and (over all (free ?robot hands)) (over all (free ?robot legs)))
+    :effect (and (at end (not (tired ?robot)))))
+  (:durative-action place_rock
+    :parameters (?robot - type-robot ?car - type-car ?rock - type-rock)
+    :duration (= ?duration 2)
+    :condition (and (over all (got_rock ?robot ?rock)) (at start (not (tired ?robot))) (at start (free ?robot hands)) (at start (free ?robot legs)))
+    :effect (and (at start (not (free ?robot hands))) (at start (not (free ?robot legs))) (at end (free ?robot hands)) (at end (free ?robot legs)) (at end (rock_under_car ?car ?rock)) (at end (not (got_rock ?robot ?rock)))))
+  (:durative-action search
+    :parameters (?robot - type-robot)
+    :duration (= ?duration 2)
+    :condition (and (at start (not (tired ?robot))) (at start (free ?robot hands)))
+    :effect (and (at start (not (free ?robot hands))) (at end (free ?robot hands))))
+  (:durative-action push_car
+    :parameters (?robot - type-robot ?car - type-car)
+    :duration (= ?duration 2)
+    :condition (and (at start (not (tired ?robot))) (at start (free ?robot hands)))
+    :effect (and (at start (not (free ?robot hands))) (at end (free ?robot hands))))
+  (:durative-action push_gas
+    :parameters (?robot - type-robot ?car - type-car)
+    :duration (= ?duration 2)
+    :condition (and (at start (not (tired ?robot))) (at start (free ?robot legs)))
+    :effect (and (at start (not (free ?robot legs))) (at end (free ?robot legs))))
+  (:durative-action push_car_gas
+    :parameters (?robot - type-robot ?car - type-car)
+    :duration (= ?duration 4)
+    :condition (and (at start (not (tired ?robot))) (at start (free ?robot hands)) (at start (free ?robot legs)))
+    :effect (and (at start (not (free ?robot hands))) (at start (not (free ?robot legs))) (at end (free ?robot hands)) (at end (free ?robot legs))))
+)

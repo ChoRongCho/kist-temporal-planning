@@ -1,0 +1,30 @@
+(define (domain hosting)
+  (:requirements :strips :typing :durative-actions :negative-preconditions :equality)
+  (:types type-broom)
+  (:predicates
+    (lighton)
+    (found_broom)
+    (houseclean)
+    (foodready)
+  )
+  (:durative-action turn_on_light
+    :parameters ()
+    :duration (= ?duration 8)
+    :condition (and )
+    :effect (and (at start (lighton)) (at end (not (lighton)))))
+  (:durative-action find_broom
+    :parameters ()
+    :duration (= ?duration 2)
+    :condition (and (over all (lighton)))
+    :effect (and ))
+  (:durative-action clean
+    :parameters ()
+    :duration (= ?duration 5)
+    :condition (and (at start (found_broom)))
+    :effect (and (at end (houseclean))))
+  (:durative-action cook
+    :parameters ()
+    :duration (= ?duration 10)
+    :condition (and (over all (not (houseclean))))
+    :effect (and (at end (foodready))))
+)
