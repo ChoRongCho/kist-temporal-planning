@@ -1,0 +1,156 @@
+{
+  "format": "tp-mcts-1",
+  "name": "prob_conc",
+  "types": [
+    "Part"
+  ],
+  "objects": {
+    "a": "Part",
+    "b": "Part",
+    "c": "Part",
+    "d": "Part",
+    "e": "Part"
+  },
+  "fluents": [
+    {
+      "name": "got",
+      "parameters": {
+        "p": "Part"
+      },
+      "default": false
+    }
+  ],
+  "initial": [],
+  "actions": [
+    {
+      "name": "eight",
+      "duration": 8,
+      "effects": {
+        "end": [
+          {
+            "atom": [
+              "got",
+              "a"
+            ],
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "four",
+      "duration": 4,
+      "outcomes": [
+        {
+          "probability": 0.7,
+          "effects": [
+            {
+              "atom": [
+                "got",
+                "b"
+              ],
+              "value": true
+            }
+          ]
+        },
+        {
+          "probability": 0.3,
+          "effects": []
+        }
+      ]
+    },
+    {
+      "name": "two",
+      "duration": 2,
+      "outcomes": [
+        {
+          "probability": 0.49,
+          "effects": [
+            {
+              "atom": [
+                "got",
+                "c"
+              ],
+              "value": true
+            }
+          ]
+        },
+        {
+          "probability": 0.51,
+          "effects": []
+        }
+      ]
+    },
+    {
+      "name": "one",
+      "duration": 1,
+      "outcomes": [
+        {
+          "probability": 0.3,
+          "effects": [
+            {
+              "atom": [
+                "got",
+                "d"
+              ],
+              "value": true
+            }
+          ]
+        },
+        {
+          "probability": 0.7,
+          "effects": []
+        }
+      ]
+    },
+    {
+      "name": "garbage0",
+      "duration": 1,
+      "effects": {
+        "end": [
+          {
+            "atom": [
+              "got",
+              "e"
+            ],
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "garbage1",
+      "duration": 1,
+      "effects": {
+        "end": [
+          {
+            "atom": [
+              "got",
+              "e"
+            ],
+            "value": true
+          }
+        ]
+      }
+    }
+  ],
+  "goals": [
+    [
+      "got",
+      "a"
+    ],
+    [
+      "got",
+      "b"
+    ],
+    [
+      "got",
+      "c"
+    ],
+    [
+      "got",
+      "d"
+    ]
+  ],
+  "deadline": 12
+}

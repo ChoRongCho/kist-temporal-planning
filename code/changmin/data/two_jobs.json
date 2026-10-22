@@ -1,0 +1,183 @@
+{
+  "format": "tp-mcts-1",
+  "name": "two_jobs",
+  "types": [
+    "part"
+  ],
+  "objects": {
+    "a": "part",
+    "b": "part"
+  },
+  "fluents": [
+    {
+      "name": "done",
+      "parameters": {
+        "p": "part"
+      },
+      "default": false
+    },
+    {
+      "name": "active",
+      "parameters": {
+        "p": "part"
+      },
+      "default": false
+    },
+    {
+      "name": "enabled",
+      "parameters": {
+        "p": "part"
+      },
+      "default": false
+    }
+  ],
+  "initial": [
+    {
+      "atom": [
+        "enabled",
+        "a"
+      ],
+      "value": true
+    },
+    {
+      "atom": [
+        "enabled",
+        "b"
+      ],
+      "value": true
+    }
+  ],
+  "actions": [
+    {
+      "name": "work_a",
+      "duration": 4,
+      "conditions": {
+        "start": [
+          {
+            "atom": [
+              "done",
+              "a"
+            ],
+            "value": false
+          }
+        ],
+        "overall": [
+          {
+            "atom": [
+              "enabled",
+              "a"
+            ],
+            "value": true
+          }
+        ],
+        "end": [
+          {
+            "atom": [
+              "active",
+              "a"
+            ],
+            "value": true
+          }
+        ]
+      },
+      "effects": {
+        "start": [
+          {
+            "atom": [
+              "active",
+              "a"
+            ],
+            "value": true
+          }
+        ],
+        "end": [
+          {
+            "atom": [
+              "active",
+              "a"
+            ],
+            "value": false
+          },
+          {
+            "atom": [
+              "done",
+              "a"
+            ],
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "work_b",
+      "duration": 4,
+      "conditions": {
+        "start": [
+          {
+            "atom": [
+              "done",
+              "b"
+            ],
+            "value": false
+          }
+        ],
+        "overall": [
+          {
+            "atom": [
+              "enabled",
+              "b"
+            ],
+            "value": true
+          }
+        ],
+        "end": [
+          {
+            "atom": [
+              "active",
+              "b"
+            ],
+            "value": true
+          }
+        ]
+      },
+      "effects": {
+        "start": [
+          {
+            "atom": [
+              "active",
+              "b"
+            ],
+            "value": true
+          }
+        ],
+        "end": [
+          {
+            "atom": [
+              "active",
+              "b"
+            ],
+            "value": false
+          },
+          {
+            "atom": [
+              "done",
+              "b"
+            ],
+            "value": true
+          }
+        ]
+      }
+    }
+  ],
+  "goals": [
+    [
+      "done",
+      "a"
+    ],
+    [
+      "done",
+      "b"
+    ]
+  ],
+  "deadline": 12
+}

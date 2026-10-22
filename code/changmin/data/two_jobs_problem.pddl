@@ -1,0 +1,5 @@
+(define (problem two_jobs)
+  (:domain two_jobs_domain)
+  (:objects a b - part)
+  (:init (enabled a) (enabled b))
+  (:goal (and (done a) (done b))))
