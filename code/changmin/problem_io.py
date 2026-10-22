@@ -1,7 +1,8 @@
 """Small declarative input adapter for the repository's modified UP classes.
 
-JSON is the canonical experiment format. pddl_subset.py translates a deliberately
-limited PDDL2.1 subset into it. This module does not serialize Python callbacks.
+The public input is domain.pddl + problem.pddl + config.json. pddl_subset.py
+combines them into an internal definition consumed here. This module does not
+serialize Python callbacks; standalone JSON definitions are test fixtures only.
 """
 
 import json
@@ -166,7 +167,7 @@ def build_problem(spec):
     return problem
 
 
-def load_json(path):
+def read_json(path):
     def unique_pairs(pairs):
         result = {}
         for key, value in pairs:
@@ -174,7 +175,12 @@ def load_json(path):
                 raise InputError(f"Duplicate JSON key: {key}")
             result[key] = value
         return result
-    return build_problem(json.loads(Path(path).read_text(), object_pairs_hook=unique_pairs))
+    return json.loads(Path(path).read_text(), object_pairs_hook=unique_pairs)
+
+
+def load_json(path):
+    """Internal reference fixture loader, used by differential tests."""
+    return build_problem(read_json(path))
 
 
 def compile_mdp(problem):

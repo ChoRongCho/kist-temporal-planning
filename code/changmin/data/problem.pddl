@@ -1,0 +1,5 @@
+(define (problem prob_conc)
+  (:domain prob_conc)
+  (:objects)
+  (:init)
+  (:goal (and (got a) (got b) (got c) (got d))))

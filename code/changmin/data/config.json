@@ -1,0 +1,66 @@
+{
+  "format": "tp-mcts-extensions-1",
+  "deadline": 12,
+  "actions": {
+    "four": {
+      "end_outcomes": [
+        {
+          "probability": 0.7,
+          "effects": [
+            {
+              "atom": [
+                "got",
+                "b"
+              ],
+              "value": true
+            }
+          ]
+        },
+        {
+          "probability": 0.3,
+          "effects": []
+        }
+      ]
+    },
+    "two": {
+      "end_outcomes": [
+        {
+          "probability": 0.49,
+          "effects": [
+            {
+              "atom": [
+                "got",
+                "c"
+              ],
+              "value": true
+            }
+          ]
+        },
+        {
+          "probability": 0.51,
+          "effects": []
+        }
+      ]
+    },
+    "one": {
+      "end_outcomes": [
+        {
+          "probability": 0.3,
+          "effects": [
+            {
+              "atom": [
+                "got",
+                "d"
+              ],
+              "value": true
+            }
+          ]
+        },
+        {
+          "probability": 0.7,
+          "effects": []
+        }
+      ]
+    }
+  }
+}

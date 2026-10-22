@@ -9,7 +9,7 @@ import itertools
 import re
 from pathlib import Path
 
-from problem_io import InputError, build_problem, positive_integer
+from problem_io import InputError, build_problem, keys, positive_integer, read_json
 
 
 def sexpr(text):
@@ -107,9 +107,9 @@ def timed(expr, substitutions, condition):
     return result
 
 
-def load_pddl(domain_path, problem_path, deadline):
+def pddl_spec(domain_path, problem_path, deadline):
     domain_name, domain, actions = sections(sexpr(Path(domain_path).read_text()), "domain",
-        {":requirements", ":types", ":predicates", ":durative-action"})
+        {":requirements", ":types", ":constants", ":predicates", ":durative-action"})
     problem_name, problem, _ = sections(sexpr(Path(problem_path).read_text()), "problem",
         {":domain", ":objects", ":init", ":goal"})
     if problem.get(":domain") != [domain_name]:
@@ -120,7 +120,11 @@ def load_pddl(domain_path, problem_path, deadline):
     type_defs = typed(domain.get(":types", []))
     if any(parent != "object" for parent in type_defs.values()):
         raise InputError("Type inheritance is outside this reader's subset")
+    constants = typed(domain.get(":constants", []))
     objects = typed(problem.get(":objects", []))
+    if set(constants) & set(objects):
+        raise InputError("Domain constants must not be redeclared as problem objects")
+    objects = {**constants, **objects}
     types = list(type_defs)
     if "object" not in types:
         types.append("object")
@@ -167,4 +171,36 @@ def load_pddl(domain_path, problem_path, deadline):
             spec["actions"].append({"name": name, "duration": int(duration[2]),
                 "conditions": timed(fields[":condition"], substitutions, True),
                 "effects": timed(fields[":effect"], substitutions, False)})
+    return spec
+
+
+def load_pddl(domain_path, problem_path, deadline):
+    """Internal deterministic fixture loader, used by differential tests."""
+    return build_problem(pddl_spec(domain_path, problem_path, deadline))
+
+
+def load_bundle(domain_path, problem_path, config_path):
+    """Build one problem from domain.pddl + problem.pddl + config.json.
+
+    An action's end_outcomes replaces its complete deterministic END effects.
+    START effects and all conditions/durations remain defined in PDDL.
+    Action keys refer to grounded action names (e.g. work_a).
+    """
+    config = read_json(config_path)
+    keys(config, {"format", "deadline", "actions"}, {"format", "deadline"})
+    if config["format"] != "tp-mcts-extensions-1":
+        raise InputError("Expected format tp-mcts-extensions-1")
+    spec = pddl_spec(domain_path, problem_path, config["deadline"])
+    overrides = config.get("actions", {})
+    if not isinstance(overrides, dict):
+        raise InputError("Config actions must be an object keyed by grounded action name")
+    actions = {action["name"]: action for action in spec["actions"]}
+    unknown = set(overrides) - set(actions)
+    if unknown:
+        raise InputError(f"Config references unknown actions: {sorted(unknown)}")
+    for name, extension in overrides.items():
+        keys(extension, {"end_outcomes"}, {"end_outcomes"})
+        action = actions[name]
+        action["effects"]["end"] = []
+        action["outcomes"] = extension["end_outcomes"]
     return build_problem(spec)

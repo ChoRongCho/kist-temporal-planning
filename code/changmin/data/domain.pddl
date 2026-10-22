@@ -1,0 +1,36 @@
+(define (domain prob_conc)
+  (:requirements :strips :typing :durative-actions)
+  (:types part)
+  (:constants a b c d e - part)
+  (:predicates (got ?p - part))
+  (:durative-action eight
+    :parameters ()
+    :duration (= ?duration 8)
+    :condition (and)
+    :effect (and (at end (got a))))
+  (:durative-action four
+    :parameters ()
+    :duration (= ?duration 4)
+    :condition (and)
+    :effect (and (at end (got b))))
+  (:durative-action two
+    :parameters ()
+    :duration (= ?duration 2)
+    :condition (and)
+    :effect (and (at end (got c))))
+  (:durative-action one
+    :parameters ()
+    :duration (= ?duration 1)
+    :condition (and)
+    :effect (and (at end (got d))))
+  (:durative-action garbage0
+    :parameters ()
+    :duration (= ?duration 1)
+    :condition (and)
+    :effect (and (at end (got e))))
+  (:durative-action garbage1
+    :parameters ()
+    :duration (= ?duration 1)
+    :condition (and)
+    :effect (and (at end (got e))))
+)
