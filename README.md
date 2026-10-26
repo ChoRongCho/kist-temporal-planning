@@ -8,7 +8,7 @@
 - [Temporal Planning의 계보와 네 축](docs/review/03_시간_계획의_계보와_연구_지도.md): Action·Timeline·시간 네트워크의 연결부터 보기. [클릭형 지도](asset/review/html/temporal_research_map.html).
 - [현재 문제 정의](docs/review/02_연구_문제와_환경_정의.md): 정해진 근무시간, 동적 업무·외생 이벤트, 확률적 실행시간과 관측.
 - [직접 관련 문헌 비교](docs/literature/09_Bounded_Continual_Robot_Planning/REVIEW.md): 연구별 가정과 보장의 경계.
-- [문헌 모음](docs/literature/README.md): 교재·강의·논문 59개 항목, 정식 PDF 57개.
+- [문헌 모음](docs/literature/README.md): 2026-10-26 기준 교재·강의·논문 69개 항목, 정식 PDF 66개.
 - [읽는 순서](docs/literature/READING_GUIDE.md): 기초 → 온라인 실행 → 불확실성·부분 관측 → 멀티로봇.
 - [출처·판본 목록](docs/literature/SOURCES.md): 제목, 저자, 연도와 원문 출처.
 - [추가 교재·구현 링크](docs/literature/LINKS.md).

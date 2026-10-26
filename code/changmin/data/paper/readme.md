@@ -44,7 +44,7 @@
 
 ## 제약값의 출처와 확인할 차이
 
-마감시한은 공개 코드의 [runexpMain](../../../TP_MCTS/runexpMain) 상수값을 사용했다. 모든 생성 인자와 소스 파일 SHA-256은 [manifest.json](manifest.json)에 기록했다.
+마감시한은 공개 코드의 [runexpMain](../../vendor/runexpMain) 상수값을 사용했다. 모든 생성 인자와 소스 파일 SHA-256은 [manifest.json](manifest.json)에 기록했다.
 
 - Stuck Car(1): 15초, Stuck Car(2): 20초.
 - NASA Rover: 35초, Machine Shop: 27초.
@@ -97,25 +97,26 @@ bash code/changmin/scripts/run_in_docker.sh \
   --solve --search-time 1
 ```
 
-다른 인스턴스는 세 경로의 폴더 이름을 같이 바꾼다. `--solve`를 빼면 초기화만 검사한다. 원본 TP-MCTS의 root-interval을 기본으로 사용하며, earliest 설정은 `--selection-type max`다. 현재 구현도 모델에서 결과를 샘플링하는 완전 관측 온라인 계획이다.
+다른 인스턴스는 세 경로의 폴더 이름을 같이 바꾼다. `--solve`를 빼면 초기화만 검사한다. 원본 TP-MCTS의 root-interval을 기본으로 사용하며, earliest 설정은 `--selection-type max`다. 현재는 `scripts/execution/planner.py`와 `scripts/search/mcts.py`의 이식한 구현을 사용하며, 모델에서 결과를 샘플링하는 완전 관측 온라인 계획이다.
 
 파일의 실험 메타데이터는 탐색 깊이 30, 탐색 시간 1초/10초, 반복 횟수 100회, 탐색 상수 10(Machine Shop은 30)을 기록한다. 실행기는 깊이와 탐색 상수를 파일에서 읽고, `--search-depth`, `--exploration-constant`로 바꿀 수 있다. **위 명령은 한 번 실행한다.** 100회는 원본 실험의 메타데이터이며 자동으로 100회 실행하지 않는다.
 
 ## 생성·검증
 
-- [생성 스크립트](../../scripts/export_paper_instances.py): 원본 생성자와 Grounder로 만든 문제를 세 파일로 내보낸다.
-- [인스턴스 정의](../../scripts/paper_instances.py): 표의 25개 행, 원본 생성 인자와 마감시한.
-- [검증 스크립트](../../scripts/verify_paper_instances.py): 파일을 다시 읽어 원본과 비교한다.
-- [검증 결과 JSON](verification.json): 인스턴스별 검사 수와 결과.
+- [생성 스크립트](../../scripts/tools/export_instances.py): 원본 생성자와 Grounder로 만든 문제를 세 파일로 내보낸다.
+- [인스턴스 정의](../../scripts/tools/paper_instances.py): 표의 25개 행, 원본 생성 인자와 마감시한.
+- [검증 스크립트](../../scripts/tools/verify_instances.py): 파일을 다시 읽어 원본과 비교한다.
+- [입력 변환 검증 결과](verification.json) · [모듈화 후 원본 비교 결과](modular_verification.json): 인스턴스별 검사 수와 결과.
 
 기존 Docker 이미지에서 읽기 전용으로 검증을 다시 실행할 수 있다.
 
 ```bash
 bash code/changmin/scripts/run_in_docker.sh \
-  python3 /work/scripts/verify_paper_instances.py
+  python3 -m scripts.tools.verify_instances
 ```
 
-생성 스크립트는 `--output` 경로에 쓴다. 기본 실행 스크립트는 읽기 전용 마운트이므로 재생성할 때는 별도의 쓰기 가능한 출력 경로를 마운트하거나, 의존성이 준비된 Python 환경에서 `python3 code/changmin/scripts/export_paper_instances.py`를 실행한다.
+생성 스크립트는 `--output` 경로에 쓴다. 기본 실행 스크립트는 읽기 전용 마운트이므로 재생성할 때는 별도의 쓰기 가능한 출력 경로를 마운트하거나, 의존성이 준비된 Python 환경에서 `cd code/changmin
+python3 -m scripts.tools.export_instances`를 실행한다.
 
 실제 검증 결과: **25/25 통과**. 행동·명제 수가 모두 표와 같았고, 초기값·목표·행동 종류·지속시간·조건·결정적 효과·확률 효과의 선언·컴파일 후 이벤트를 비교했다. 확률 조건의 전체 참·거짓 조합에 배경 상태 4종을 적용한 비교 **2,560건**, STN 후보 구간 비교 **2,322건**, 같은 난수로 진행한 쌍별 실행 단계 **266건**도 통과했다.
 

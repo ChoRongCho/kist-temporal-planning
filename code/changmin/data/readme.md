@@ -92,7 +92,7 @@ Problem 객체 구성 → 행동을 start/end로 분할 → MDP 구성
 
 예를 들어 `two`가 종료되어도 `got(c)`가 여전히 False일 수 있다. 다음 탐색은 그 결과를 반영한 현재 상태에서 다시 시작하며, 남은 시간 안에 `two`를 재시도할지 등을 고른다. 처음에 완성된 행동 순서 하나를 고정해 두고 그대로 끝까지 실행하는 방식과 차이가 나는 부분이다.
 
-현재 [실행 코드](../main.py)는 원본의 [plan()](../../TP_MCTS/unified_planning/engines/solvers/mcts.py#L500)을 호출한다. 이 루프에서 실행 결과는 `mdp.step()`이 확률 모델로 샘플링한다. 즉, **현재 연결된 것은 모델 안에서 실행 결과를 생성하는 시뮬레이션 환경**이다. 실제 로봇이나 외부 시스템의 결과를 받는 실행 인터페이스는 아직 연결하지 않았다. 상태는 완전 관측으로 취급한다.
+현재 [실행 코드](../main.py)는 이식한 [execution/planner.py](../scripts/execution/planner.py)의 `plan()`을 호출한다. [environment.py](../scripts/execution/environment.py)가 실제 실행 상태와 STN을 관리하고, [search/mcts.py](../scripts/search/mcts.py)가 다음 이벤트를 탐색한다. 이 루프에서 실행 결과는 `mdp.step()`이 확률 모델로 샘플링한다. 즉, **현재 연결된 것은 모델 안에서 실행 결과를 생성하는 시뮬레이션 환경**이다. 실제 로봇이나 외부 시스템의 결과를 받는 실행 인터페이스는 아직 연결하지 않았다. 상태는 완전 관측으로 취급한다.
 
 ## 3. 생성만 할 때와 온라인 계획까지 실행할 때
 
@@ -122,3 +122,5 @@ bash code/changmin/scripts/run_in_docker.sh \
 현재 입력의 초기 State에는 참인 명제가 없고, 변환 후 이벤트는 12개다. 초기 STN에는 계획 시작·끝 노드와 `0 ≤ t_end − t_start ≤ 12`가 들어간다. 행동별 지속시간 제약은 탐색에서 해당 행동을 추가할 때 들어간다.
 
 입력 형식의 지원 범위와 테스트 실행 방법은 [상위 README](../README.md)에 있다.
+
+실행 결과는 `code/changmin/logs` 아래에 실행별 폴더로 자동 저장한다. 메타데이터·탐색 통계·상태 변화와 결과 파일의 설명은 [로그 README](../logs/README.md)에 있다.

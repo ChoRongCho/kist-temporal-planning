@@ -16,7 +16,8 @@
 
 ## 문헌과 지도
 
-- [전체 자료집](literature/README.md): 2026-10-20 기준 62개 항목, 정식 PDF 59개.
+- [전체 자료집](literature/README.md): 2026-10-26 기준 69개 항목, 정식 PDF 66개.
+- [온라인 확률 계획과 외생 이벤트 7편](literature/11_Online_Stochastic_Exogenous_Planning/README.md): PROST·OnPlan·관계형 학습·ROSPlan·RAE 계열. [문제·입출력·방법 정리](연구노트/20261026.md#9-확률적-행동-결과온라인-탐색외생-이벤트-논문-모음).
 - [확률적 시간 계획과 부분 관측 논문 6편 리뷰](literature/10_Temporal_and_Belief_Planning/REVIEW.md): 모델·해결 방식·보장·벤치마크 적용 비교. PDF 5편 확보, Bertoli 2006은 초록 검토.
 - [직접 관련 문헌 비교](literature/09_Bounded_Continual_Robot_Planning/REVIEW.md): 가까운 논문의 모델·가정과 첨부 글의 검증.
 - [집중 문헌 PDF·서지](literature/09_Bounded_Continual_Robot_Planning/README.md): Q01–Q12.

@@ -1,6 +1,6 @@
 # 자료 목록과 출처
 
-초기 수집: 2026-10-12. 최근 로컬 확인: 2026-10-20. **62개 항목 중 59개 PDF 확보, 3개 링크만 보관.** DOI/출판 정보가 없는 필드는 추정해서 채우지 않았다. 출판사 최종본, 저자 원고, preprint, 강의자료가 섞여 있으므로 인용 시 각 항목의 판본을 확인한다.
+초기 수집: 2026-10-12. 최근 로컬 확인: 2026-10-26. **69개 항목 중 66개 PDF 확보, 3개 링크만 보관.** DOI/출판 정보가 없는 필드는 추정해서 채우지 않았다. 출판사 최종본, 저자 원고, preprint, 강의자료가 섞여 있으므로 인용 시 각 항목의 판본을 확인한다.
 
 모든 논문을 정독하거나 실험을 재현한 문헌 리뷰는 아니다. 아래 메모는 초록·도입부와 일부 관련 절을 바탕으로 한 읽기 안내다. Q 계열의 검토 범위와 비교 근거는 [집중 문헌 리뷰](09_Bounded_Continual_Robot_Planning/REVIEW.md), 기존 파일의 중복·누락은 [자료집 점검](../review/07_문헌_자료집_점검_기록.md)에 기록했다.
 
@@ -237,6 +237,17 @@
 - 출처 페이지: [공식/저자/학술 저장소](https://kbsg.rwth-aachen.de/papers/ijcai21-ta-transformation.pdf)
 - 로컬 원문: [O03_2021_Timed_Automata_Platform_Constraints.pdf](03_Online_Planning_and_Execution/O03_2021_Timed_Automata_Platform_Constraints.pdf) · 7 PDF쪽 · 189,399 bytes
 - 실제 다운로드: [원문 URL](https://kbsg.rwth-aachen.de/papers/ijcai21-ta-transformation.pdf)
+
+### O04 · Deliberative Acting, Planning and Learning with Hierarchical Operational Models
+
+- 저자: Sunandita Patra; James Mason; Malik Ghallab; Dana Nau; Paolo Traverso
+- 연도·출처: 2021 · Artificial Intelligence 299, 103523
+- 자료 유형: paper
+- 읽기 메모: RAE와 UCT 기반 anytime UPOM의 계층적 online task refinement. 실행 중 외생 이벤트와 확률적 행동 결과를 다루나 시간 모델은 다루지 않는다고 명시. 외생 변화는 rollout 중 예측하지 않고 실행 계층에서 처리.
+- 출처 페이지: [공식/저자/학술 저장소](https://arxiv.org/abs/2010.01909v3)
+- 로컬 원문: [O04_2021_Patra_RAE_UPOM.pdf](03_Online_Planning_and_Execution/O04_2021_Patra_RAE_UPOM.pdf) · 68 PDF쪽 · 4,467,171 bytes
+- 실제 다운로드: [원문 URL](https://arxiv.org/pdf/2010.01909v3)
+- 판본 주의: 저자 공개 원고 arXiv:2010.01909v3(2021-11-15). 원고 제목에는 Online이 포함되며, 학술지 인용 제목에는 없음. 학술지 출판사 조판본과 구분.
 
 ## 시간 불확실성과 실행 가능성
 
@@ -656,3 +667,67 @@
 - 출처 페이지: [공식/저자/학술 저장소](https://ojs.aaai.org/index.php/AAAI/article/view/34854)
 - 로컬 원문: [Q12_2025_Houten_Stochastic_Project_Scheduling.pdf](09_Bounded_Continual_Robot_Planning/Q12_2025_Houten_Stochastic_Project_Scheduling.pdf) · 8 PDF쪽 · 161,620 bytes
 - 실제 다운로드: [원문 URL](https://ojs.aaai.org/index.php/AAAI/article/download/34854/37009)
+
+## 확률적 행동 결과·온라인 탐색·외생 이벤트
+
+### E01 · PROST: Probabilistic Planning Based on UCT
+
+- 저자: Thomas Keller; Patrick Eyerich
+- 연도·출처: 2012 · ICAPS 2012, 119–127
+- 자료 유형: paper
+- 읽기 메모: RDDL factored MDP의 온라인 UCT. 모델 안의 확률적 외생 효과를 예측하며, 비모델링 교란의 회복과 구분.
+- 출처 페이지: [공식/저자/학술 저장소](https://ojs.aaai.org/index.php/ICAPS/article/view/13518)
+- 로컬 원문: [E01_2012_Keller_PROST.pdf](11_Online_Stochastic_Exogenous_Planning/E01_2012_Keller_PROST.pdf) · 9 PDF쪽 · 495,783 bytes
+- 실제 다운로드: [원문 URL](https://ojs.aaai.org/index.php/ICAPS/article/download/13518/13367)
+
+### E02 · OnPlan: A Framework for Simulation-Based Online Planning
+
+- 저자: Lenz Belzner; Rolf Hennicker; Martin Wirsing
+- 연도·출처: 2016 · FACS 2015 revised selected papers, LNCS 9539 (2016), 1–30
+- 자료 유형: paper
+- 읽기 메모: 온라인 시뮬레이션 기반 MCTS/CE planning. 모델의 확률적 전이와 모델 밖 교란을 구분해 원문 확인.
+- 출처 페이지: [공식/저자/학술 저장소](https://link.springer.com/chapter/10.1007/978-3-319-28934-2_1)
+- 로컬 원문: [E02_2016_Belzner_OnPlan.pdf](11_Online_Stochastic_Exogenous_Planning/E02_2016_Belzner_OnPlan.pdf) · 30 PDF쪽 · 1,542,925 bytes
+- 실제 다운로드: [원문 URL](https://link.springer.com/content/pdf/10.1007/978-3-319-28934-2_1.pdf)
+- 판본 주의: Springer 출판사 PDF, 30쪽. 행사명 FACS 2015와 출판연도 2016을 구분.
+
+### E03 · Relational Reinforcement Learning for Planning with Exogenous Effects
+
+- 저자: David Martínez; Guillem Alenyà; Tony Ribeiro; Katsumi Inoue; Carme Torras
+- 연도·출처: 2017 · Journal of Machine Learning Research 18(78), 1–44
+- 자료 유형: paper
+- 읽기 메모: 관계형 확률적 행동 효과와 외생 효과를 분리 학습하고 model-based RL·온라인 계획에 사용. 로봇 식기 정리 사례.
+- 출처 페이지: [공식/저자/학술 저장소](https://www.jmlr.org/papers/v18/16-326.html)
+- 로컬 원문: [E03_2017_Martinez_Exogenous_Effects.pdf](11_Online_Stochastic_Exogenous_Planning/E03_2017_Martinez_Exogenous_Effects.pdf) · 44 PDF쪽 · 2,343,953 bytes
+- 실제 다운로드: [원문 URL](https://www.jmlr.org/papers/volume18/16-326/16-326.pdf)
+
+### E04 · Probabilistic Planning for Robotics with ROSPlan
+
+- 저자: Gerard Canal; Michael Cashmore; Senka Krivić; Guillem Alenyà; Daniele Magazzeni; Carme Torras
+- 연도·출처: 2019 · TAROS 2019, LNCS 11649, 236–250
+- 자료 유형: paper
+- 읽기 메모: ROSPlan에 RDDL·PROST의 매 결정 온라인 계획과 관측을 연결. 일반 확률 효과 지원과 프린터 실험의 외생 불확실성 범위를 구분.
+- 출처 페이지: [공식/저자/학술 저장소](https://upcommons.upc.edu/entities/publication/8713fe6f-85c3-4524-a6b2-fa71a68c9bee)
+- 로컬 원문: [E04_2019_Canal_Probabilistic_ROSPlan.pdf](11_Online_Stochastic_Exogenous_Planning/E04_2019_Canal_Probabilistic_ROSPlan.pdf) · 12 PDF쪽 · 1,250,383 bytes
+- 실제 다운로드: [원문 URL](https://upcommons.upc.edu/bitstream/handle/2117/180760/2190-Probabilistic-Planning-for-Robotics-with-ROSPlan.pdf)
+- 판본 주의: UPC 기관 저장소 저자 공개 원고, 12 PDF쪽. 학회 조판본 236–250쪽과 구분.
+
+### E05 · Acting and Planning Using Operational Models
+
+- 저자: Sunandita Patra; Malik Ghallab; Dana Nau; Paolo Traverso
+- 연도·출처: 2019 · AAAI 2019, 7691–7698
+- 자료 유형: paper
+- 읽기 메모: RAEplan: operational methods와 확률적 command 결과의 Monte Carlo rollout. 이벤트 대응은 실행 RAE와 결합. UPOM의 선행 연구.
+- 출처 페이지: [공식/저자/학술 저장소](https://ojs.aaai.org/index.php/AAAI/article/view/4764)
+- 로컬 원문: [E05_2019_Patra_RAEplan.pdf](11_Online_Stochastic_Exogenous_Planning/E05_2019_Patra_RAEplan.pdf) · 8 PDF쪽 · 925,578 bytes
+- 실제 다운로드: [원문 URL](https://ojs.aaai.org/index.php/AAAI/article/download/4764/4642)
+
+### E06 · Integrating Acting, Planning, and Learning in Hierarchical Operational Models
+
+- 저자: Sunandita Patra; James Mason; Amit Kumar; Malik Ghallab; Paolo Traverso; Dana Nau
+- 연도·출처: 2020 · ICAPS 2020, 478–487
+- 자료 유형: paper
+- 읽기 메모: UPOM의 UCT 기반 anytime search와 학습. RAEplan 2019·AIJ 2021과 같은 연구 계열로 비교.
+- 출처 페이지: [공식/저자/학술 저장소](https://ojs.aaai.org/index.php/ICAPS/article/view/6743)
+- 로컬 원문: [E06_2020_Patra_UPOM.pdf](11_Online_Stochastic_Exogenous_Planning/E06_2020_Patra_UPOM.pdf) · 10 PDF쪽 · 1,537,355 bytes
+- 실제 다운로드: [원문 URL](https://ojs.aaai.org/index.php/ICAPS/article/download/6743/6597)

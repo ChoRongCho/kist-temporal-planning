@@ -1,6 +1,10 @@
 # Temporal Planning 문헌 자료집
 
-2026-10-20 기준 **62개 항목, 정식 PDF 59개, 미확보 3개(T07·Q07·B07)**. 교재·강의·학위논문·연구논문이 섞인 선별 모음이다. 전체 분야의 전수조사나 실험 재현을 완료한 목록은 아니다. 기존 별도 원고·중복 PDF는 정식 확보 수에 추가하지 않는다.
+2026-10-26 기준 **69개 항목, 정식 PDF 66개, 미확보 3개(T07·Q07·B07)**. 교재·강의·학위논문·연구논문이 섞인 선별 모음이다. 전체 분야의 전수조사나 실험 재현을 완료한 목록은 아니다. 기존 별도 원고·중복 PDF는 정식 확보 수에 추가하지 않는다.
+
+2026-10-26에는 RAE+UPOM의 저자 공개 원고(O04, arXiv v3, 68쪽)를 추가하고, IxTeT-EXEC(O01, 6쪽)의 기존 PDF를 재검증했다. [저자 설명의 페이지별 확인](../연구노트/20261026.md#8-온라인-task-planning-관련-원문-확인)은 연구노트에, 파일·해시·PDFKit 검증은 [_metadata/online_task_planning_validation_2026-10-26.json](_metadata/online_task_planning_validation_2026-10-26.json)에 기록했다.
+
+같은 날 [확률적 행동 결과·온라인 탐색·외생 이벤트 모음](11_Online_Stochastic_Exogenous_Planning/README.md)에 PROST·OnPlan·관계형 모델 학습·ROSPlan·RAE 계열의 새 PDF 6편을 추가하고 기존 O04를 연결했다. [연구노트 §9](../연구노트/20261026.md#9-확률적-행동-결과온라인-탐색외생-이벤트-논문-모음)에 논문별 문제·입력·출력·방법·원문 근거를 정리했다. 같은 연구 계열과 재사용한 플래너를 구분한다.
 
 ## 이번 연구 문제부터 읽기
 
@@ -20,7 +24,7 @@
 | [00_Textbooks_and_Tutorials](00_Textbooks_and_Tutorials/README.md) | 교재·강의·학위논문 | 7 |
 | [01_Foundations_and_Formalisms](01_Foundations_and_Formalisms/README.md) | STN, PDDL2.1, PDDL+, required concurrency | 4 |
 | [02_Temporal_Planners](02_Temporal_Planners/README.md) | SAPA, POPF, COLIN, OPTIC, FAPE, TFD, LPG | 7 |
-| [03_Online_Planning_and_Execution](03_Online_Planning_and_Execution/README.md) | 계획·실행 교차, continual planning, 플랫폼 시간 제약 | 3 |
+| [03_Online_Planning_and_Execution](03_Online_Planning_and_Execution/README.md) | 계획·실행 교차, continual planning, 플랫폼 시간 제약, RAE+UPOM | 4 |
 | [04_Temporal_Uncertainty](04_Temporal_Uncertainty/README.md) | STNU, CSTNU, controllability, dispatchability, 확률적 시간 행동 | 7 |
 | [05_Partial_Observability](05_Partial_Observability/README.md) | POMDP, TraCE, Dec-POSMDP, durative 제약 정책, PUMA, belief 재계획 | 7 |
 | [06_Multi_Robot_Allocation_and_Scheduling](06_Multi_Robot_Allocation_and_Scheduling/README.md) | 시간 제약 할당, 확률적 실행, 미래 task 대비 | 9 |
@@ -28,6 +32,7 @@
 | [08_Recent_Temporal_Numeric_Work](08_Recent_Temporal_Numeric_Work/README.md) | 최근 temporal-numeric planning | 2 |
 | [09_Bounded_Continual_Robot_Planning](09_Bounded_Continual_Robot_Planning/README.md) | 운영시간·동적 의무·확률적 duration·실행 신뢰성 | 11 |
 | [10_Temporal_and_Belief_Planning](10_Temporal_and_Belief_Planning/README.md) | 논문 6편의 비교 리뷰와 원문 바로가기 | 5개 링크, 중복 집계 제외 |
+| [11_Online_Stochastic_Exogenous_Planning](11_Online_Stochastic_Exogenous_Planning/README.md) | 확률적 행동 결과·온라인 탐색·외생 이벤트의 처리 방식 | 새 PDF 6개 + 기존 O04 링크 |
 
 기초부터 공부하려면 T03(Temporal Planning 강의) → T01 4장(Automated Planning and Acting) → F01·F02 순서로 읽고 [기존 읽기 안내](READING_GUIDE.md)를 따른다. 현재 문제의 직접 비교는 Q02/Q04 → M03/M05 → U02/U07/Q01 → B01/B05 → Q08/Q09/Q10 순서를 권한다. 이는 이 프로젝트에서의 독서 제안이다.
 

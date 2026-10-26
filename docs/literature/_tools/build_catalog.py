@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 items=json.loads((ROOT/'_metadata/sources.json').read_text())
 records={x['id']:x for x in json.loads((ROOT/'_metadata/downloads.json').read_text())}
-labels={'00_Textbooks_and_Tutorials':'교재·강의·학위논문','01_Foundations_and_Formalisms':'기초와 형식화','02_Temporal_Planners':'대표 temporal planner','03_Online_Planning_and_Execution':'온라인 계획과 실행','04_Temporal_Uncertainty':'시간 불확실성과 실행 가능성','05_Partial_Observability':'부분 관측과 belief','06_Multi_Robot_Allocation_and_Scheduling':'멀티로봇 할당·스케줄링·능력','07_Household_and_Robot_Applications':'가사·로봇 적용 사례','08_Recent_Temporal_Numeric_Work':'최근 temporal-numeric 연구','09_Bounded_Continual_Robot_Planning':'운영시간·동적 업무·확률적 실행의 로봇 계획'}
+labels={'00_Textbooks_and_Tutorials':'교재·강의·학위논문','01_Foundations_and_Formalisms':'기초와 형식화','02_Temporal_Planners':'대표 temporal planner','03_Online_Planning_and_Execution':'온라인 계획과 실행','04_Temporal_Uncertainty':'시간 불확실성과 실행 가능성','05_Partial_Observability':'부분 관측과 belief','06_Multi_Robot_Allocation_and_Scheduling':'멀티로봇 할당·스케줄링·능력','07_Household_and_Robot_Applications':'가사·로봇 적용 사례','08_Recent_Temporal_Numeric_Work':'최근 temporal-numeric 연구','09_Bounded_Continual_Robot_Planning':'운영시간·동적 업무·확률적 실행의 로봇 계획','11_Online_Stochastic_Exogenous_Planning':'확률적 행동 결과·온라인 탐색·외생 이벤트'}
 available=sum(records.get(x['id'],{}).get('status')=='downloaded' for x in items)
 checked=max((x.get('verified_on',x.get('checked_at',''))[:10] for x in records.values()),default='미확인')
 lines=['# 자료 목록과 출처','', f'초기 수집: 2026-10-12. 최근 로컬 확인: {checked}. **{len(items)}개 항목 중 {available}개 PDF 확보, {len(items)-available}개 링크만 보관.** DOI/출판 정보가 없는 필드는 추정해서 채우지 않았다. 출판사 최종본, 저자 원고, preprint, 강의자료가 섞여 있으므로 인용 시 각 항목의 판본을 확인한다.','', '모든 논문을 정독하거나 실험을 재현한 문헌 리뷰는 아니다. 아래 메모는 초록·도입부와 일부 관련 절을 바탕으로 한 읽기 안내다. Q 계열의 검토 범위와 비교 근거는 [집중 문헌 리뷰](09_Bounded_Continual_Robot_Planning/REVIEW.md), 기존 파일의 중복·누락은 [자료집 점검](../review/07_문헌_자료집_점검_기록.md)에 기록했다.','', '[읽는 순서](READING_GUIDE.md) · [BibLaTeX](references.bib) · [CSV](catalog.csv) · [다운로드·해시 기록](_metadata/downloads.json)','']
@@ -18,6 +18,8 @@ for group,label in labels.items():
   selected=[x for x in items if x['group']==group]
   count=sum(records[x['id']]['status']=='downloaded' for x in selected)
   group_lines+=['[논문별 비교·검증 범위·읽기 순서](REVIEW.md) · [연구 문제 정의](../../review/02_연구_문제와_환경_정의.md)','',f'{len(selected)}개 집중 항목 중 PDF {count}개 확보. 검토 범위와 미확보 항목은 리뷰와 아래 목록을 확인한다.','']
+ if group=='11_Online_Stochastic_Exogenous_Planning':
+  group_lines+=['[문제·입력·출력·방법과 원문 근거](../../연구노트/20261026.md#9-확률적-행동-결과온라인-탐색외생-이벤트-논문-모음)','', '새 PDF 6편과 기존 [RAE+UPOM 2021, O04](O04_2021_Patra_RAE_UPOM.pdf)를 함께 읽는다. O04는 기존 파일의 상대 심볼릭 링크이며 중복 집계하지 않는다. RAE 계열 2019·2020·2021은 같은 연구 계열이다. Martínez와 ROSPlan은 PROST를 사용하므로 논문 수를 독립 알고리즘 수로 해석하지 않는다.','', '[수집·검증 기록](../_metadata/stochastic_exogenous_review_2026-10-26.json)','']
  group_lines+=['| ID | 연도 | 자료 | 읽을 이유 |','|---|---|---|---|']
  for x in [x for x in items if x['group']==group]:
   r=records[x['id']];ok=r['status']=='downloaded'

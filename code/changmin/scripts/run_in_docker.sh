@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-task_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../.." && pwd)"
+task_project="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+mkdir -p "$task_project/logs"
 if [[ "$#" -eq 0 ]]; then
-  set -- python3 /work/scripts/test_problem_io.py
+  set -- python3 -m unittest discover -s tests -v
 fi
-exec docker run --rm --network none --read-only \
-  --mount "type=bind,source=$task_root/code/TP_MCTS,target=/app,readonly" \
-  --mount "type=bind,source=$task_root/code/changmin,target=/work,readonly" \
+exec docker run --rm --network none --read-only --tmpfs /tmp --workdir /work \
+  --mount "type=bind,source=$task_project,target=/work,readonly" \
+  --mount "type=bind,source=$task_project/logs,target=/work/logs" \
   tp-mcts:local "$@"
