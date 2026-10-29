@@ -1,6 +1,6 @@
 # 자료 목록과 출처
 
-초기 수집: 2026-10-12. 최근 로컬 확인: 2026-10-26. **69개 항목 중 66개 PDF 확보, 3개 링크만 보관.** DOI/출판 정보가 없는 필드는 추정해서 채우지 않았다. 출판사 최종본, 저자 원고, preprint, 강의자료가 섞여 있으므로 인용 시 각 항목의 판본을 확인한다.
+초기 수집: 2026-10-12. 최근 로컬 확인: 2026-10-26. **75개 항목 중 72개 PDF 확보, 3개 링크만 보관.** DOI/출판 정보가 없는 필드는 추정해서 채우지 않았다. 출판사 최종본, 저자 원고, preprint, 강의자료가 섞여 있으므로 인용 시 각 항목의 판본을 확인한다.
 
 모든 논문을 정독하거나 실험을 재현한 문헌 리뷰는 아니다. 아래 메모는 초록·도입부와 일부 관련 절을 바탕으로 한 읽기 안내다. Q 계열의 검토 범위와 비교 근거는 [집중 문헌 리뷰](09_Bounded_Continual_Robot_Planning/REVIEW.md), 기존 파일의 중복·누락은 [자료집 점검](../review/07_문헌_자료집_점검_기록.md)에 기록했다.
 
@@ -731,3 +731,69 @@
 - 출처 페이지: [공식/저자/학술 저장소](https://ojs.aaai.org/index.php/ICAPS/article/view/6743)
 - 로컬 원문: [E06_2020_Patra_UPOM.pdf](11_Online_Stochastic_Exogenous_Planning/E06_2020_Patra_UPOM.pdf) · 10 PDF쪽 · 1,537,355 bytes
 - 실제 다운로드: [원문 URL](https://ojs.aaai.org/index.php/ICAPS/article/download/6743/6597)
+
+### E07 · Enhancing Operational Deliberation in a Refinement Acting Engine with Continuous Planning
+
+- 저자: Jérémy Turi; Arthur Bit-Monnot; Félix Ingrand
+- 연도·출처: 2023 · ICAPS 2023 IntEx workshop
+- 자료 유형: paper
+- 읽기 메모: 시간·자원·병렬 refinement의 OMPAS 후속 연구. §6의 실험은 Plan-Exec 구현이며 continuous planning은 미완성. 확률적 탐색·외생 교란 실험으로 세지 않음.
+- 출처 페이지: [공식/저자/학술 저장소](https://icaps23.icaps-conference.org/program/workshops/intex/)
+- 로컬 원문: [E07_2023_Turi_OMPAS.pdf](11_Online_Stochastic_Exogenous_Planning/E07_2023_Turi_OMPAS.pdf) · 9 PDF쪽 · 199,371 bytes
+- 실제 다운로드: [원문 URL](https://icaps23.icaps-conference.org/papers/intex/IntEx2023_paper_1.pdf)
+
+### E08 · Towards Plug’n Play Task-Level Autonomy for Robotics Using POMDPs and Generative Models
+
+- 저자: Or Wertheim; Dan R. Suissa; Ronen I. Brafman
+- 연도·출처: 2022 · AREA 2022 / EPTCS 362, 98–111
+- 자료 유형: paper
+- 읽기 메모: AOS 공개 선행판: POMCP 온라인 탐색, 확률적 skill 결과, 별도 외생 전이를 한 모델에서 지원. 2024 RA-L 후속판과 판본을 구분.
+- 출처 페이지: [공식/저자/학술 저장소](https://arxiv.org/abs/2207.09713)
+- 로컬 원문: [E08_2022_Wertheim_AOS.pdf](11_Online_Stochastic_Exogenous_Planning/E08_2022_Wertheim_AOS.pdf) · 14 PDF쪽 · 1,388,571 bytes
+- 실제 다운로드: [원문 URL](https://arxiv.org/pdf/2207.09713)
+- 판본 주의: 2022 워크숍 선행판. 제목이 다른 RA-L 9(1), 587–594 (2024), DOI 10.1109/LRA.2023.3334682의 최종본으로 취급하지 않는다.
+
+### E09 · Acting and Planning with Hierarchical Operational Models on a Mobile Robot: A Study with RAE+UPOM
+
+- 저자: Oscar Lima; Marc Vinci; Sunandita Patra; Sebastian Stock; Joachim Hertzberg; Martin Atzmüller; Malik Ghallab; Dana Nau; Paolo Traverso
+- 연도·출처: 2025 · ECMR 2025; arXiv:2507.11345
+- 자료 유형: paper
+- 읽기 메모: 2025 실제 모바일 로봇 RAE+UPOM. 100 rollouts/선택 약 1초, 확률적 행동 실패 대응. 별도의 외생 상태 교란 실험까지 입증한 것으로 세지 않음.
+- 출처 페이지: [공식/저자/학술 저장소](https://arxiv.org/abs/2507.11345)
+- 로컬 원문: [E09_2025_Lima_RAE_Mobile_Robot.pdf](11_Online_Stochastic_Exogenous_Planning/E09_2025_Lima_RAE_Mobile_Robot.pdf) · 6 PDF쪽 · 3,065,186 bytes
+- 실제 다운로드: [원문 URL](https://www.cs.umd.edu/~nau/papers/lima2025acting.pdf)
+- 사용자 제공 동일 해시 사본: [E09_2025_Lima_RAE_Mobile_Robot_arXiv_v1.pdf](11_Online_Stochastic_Exogenous_Planning/E09_2025_Lima_RAE_Mobile_Robot_arXiv_v1.pdf) · 6 PDF쪽
+
+### E10 · ExoPredicator: Learning Abstract Models of Dynamic Worlds for Robot Planning
+
+- 저자: Yichao Liang; Dat Nguyen; Cambridge Yang; Tianyang Li; Joshua B. Tenenbaum; Carl Edward Rasmussen; Adrian Weller; Zenna Tavares; Tom Silver; Kevin Ellis
+- 연도·출처: 2026 · ICLR 2026; arXiv:2509.26255v3, revised 2026-03-15
+- 자료 유형: paper
+- 읽기 메모: ICLR 2026. 지연이 확률적인 행동·외생 causal process를 학습하고 A*로 계획. Online learning과 실행 도중 매 결정 재탐색을 구분.
+- 출처 페이지: [공식/저자/학술 저장소](https://arxiv.org/abs/2509.26255v3)
+- 로컬 원문: [E10_2026_Liang_ExoPredicator.pdf](11_Online_Stochastic_Exogenous_Planning/E10_2026_Liang_ExoPredicator.pdf) · 41 PDF쪽 · 10,523,525 bytes
+- 실제 다운로드: [원문 URL](https://arxiv.org/pdf/2509.26255v3)
+- 사용자 제공 별도 판본: [E10_2026_Liang_ExoPredicator_ICLR.pdf](11_Online_Stochastic_Exogenous_Planning/E10_2026_Liang_ExoPredicator_ICLR.pdf) · 41 PDF쪽
+- 판본 주의: 기존 arXiv v3(2026-03-15, 41쪽)와 사용자 제공 ICLR 2026 PDF(41쪽)를 함께 보관. SHA-256은 다르며 추출 텍스트 차이는 표지 arXiv 표기와 Section→Appendix 참조 표기 5개 쪽에서 확인.
+
+### E11 · Hierarchical online automated planning for a flexible manufacturing system
+
+- 저자: Xiaoting Dong; Guangxi Wan; Peng Zeng; Chunhe Song; Shijie Cui; Yiyang Liu
+- 연도·출처: 2024 · Robotics and Computer-Integrated Manufacturing 90, 102807
+- 자료 유형: paper
+- 읽기 메모: HOPS: 확률적 pick 결과의 MAP 학습·single-outcome compilation + FF 온라인 재탐색 + 외생 사건 대응. 이벤트는 예측 탐색 대상이 아닌 재탐색 trigger. ARIAC 12개 시나리오 검증.
+- 출처 페이지: [공식/저자/학술 저장소](https://www.sciencedirect.com/science/article/pii/S0736584524000942)
+- 로컬 원문: [E11_2024_Dong_Flexible_Manufacturing.pdf](11_Online_Stochastic_Exogenous_Planning/E11_2024_Dong_Flexible_Manufacturing.pdf) · 9 PDF쪽 · 2,276,147 bytes
+- 입수 경로: 사용자 제공 로컬 PDF.
+- 판본 주의: 사용자 제공 출판사 조판본 9쪽. 이전 네트워크 403 실패 이력은 downloads.json에 보존하고 로컬 확보로 갱신.
+
+### E12 · FLAP: Fireworks algorithm based probabilistic planning
+
+- 저자: Dongning Rao; Shanzhen Yi; Zhihua Jiang
+- 연도·출처: 2025 · Applied Soft Computing 171, 112808
+- 자료 유형: paper
+- 읽기 메모: RDDL 확률적 전이·외생 효과와 병렬 look-ahead MCTS. §4.1은 best-median 상태를 서버에 update_state하는 구조. 표준 실제 관측 기반 온라인 실행과 같은 전제로 단정하지 않음.
+- 출처 페이지: [공식/저자/학술 저장소](https://www.sciencedirect.com/science/article/abs/pii/S156849462500119X)
+- 로컬 원문: [E12_2025_Rao_FLAP.pdf](11_Online_Stochastic_Exogenous_Planning/E12_2025_Rao_FLAP.pdf) · 19 PDF쪽 · 2,021,969 bytes
+- 입수 경로: 사용자 제공 로컬 PDF.
+- 판본 주의: 사용자 제공 2025 학술지 조판본 19쪽. 이전 SSRN 선행판 대신 최종 학술지판으로 본문 검토.

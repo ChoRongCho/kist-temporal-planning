@@ -1,0 +1,300 @@
+{
+  "date": "2026-10-26",
+  "scope": "Research baseline adaptations, not original-paper reproduction",
+  "tests": {
+    "modular_tp_mcts": 21,
+    "original_tp_trace": 19,
+    "baselines": 18
+  },
+  "inputs": {
+    "continue_better.json": "6cb95bee9f7a218b99e6c510d271e13dbedc60a1bf42b96199fc30953ae2face",
+    "stochastic_retry.json": "15801c5f569c987b2234d103ef25429c1e2b85d3f3d522d9061f153aa6f83b91",
+    "interrupt_restart.json": "c11df10111a152b9609051d74e0419e7210e52a1885aec79dbae7cf2caaa8429"
+  },
+  "smoke_runs": [
+    {
+      "scenario": "interrupt_restart.json",
+      "parameters": {
+        "search_time": 1,
+        "iterations": 1000,
+        "depth": 60
+      },
+      "runs": [
+        {
+          "algorithm": "HOPS-temporal-adaptation",
+          "scenario": "interrupt_restart",
+          "seed": 0,
+          "success": true,
+          "failure": "",
+          "time": 14.0,
+          "decisions": 19,
+          "interruptions": 1,
+          "search_seconds": 0.003252791000000012
+        },
+        {
+          "algorithm": "OnPlan-UCT-temporal-adaptation",
+          "scenario": "interrupt_restart",
+          "seed": 0,
+          "success": true,
+          "failure": "",
+          "time": 14.0,
+          "decisions": 19,
+          "interruptions": 1,
+          "search_seconds": 2.491997624
+        },
+        {
+          "algorithm": "RAE-UPOM-temporal-adaptation",
+          "scenario": "interrupt_restart",
+          "seed": 0,
+          "success": true,
+          "failure": "",
+          "time": 14.0,
+          "decisions": 19,
+          "interruptions": 1,
+          "search_seconds": 0.23070912400000015
+        }
+      ]
+    },
+    {
+      "scenario": "continue_better.json",
+      "parameters": {
+        "search_time": 1,
+        "iterations": 1000,
+        "depth": 60
+      },
+      "runs": [
+        {
+          "algorithm": "HOPS-temporal-adaptation",
+          "scenario": "continue_better",
+          "seed": 0,
+          "success": true,
+          "failure": "",
+          "time": 12.0,
+          "decisions": 14,
+          "interruptions": 0,
+          "search_seconds": 0.002083248999999992
+        },
+        {
+          "algorithm": "OnPlan-UCT-temporal-adaptation",
+          "scenario": "continue_better",
+          "seed": 0,
+          "success": true,
+          "failure": "",
+          "time": 12.0,
+          "decisions": 14,
+          "interruptions": 0,
+          "search_seconds": 1.8180606670000001
+        },
+        {
+          "algorithm": "RAE-UPOM-temporal-adaptation",
+          "scenario": "continue_better",
+          "seed": 0,
+          "success": true,
+          "failure": "",
+          "time": 12.0,
+          "decisions": 14,
+          "interruptions": 0,
+          "search_seconds": 0.15112266900000002
+        }
+      ]
+    }
+  ],
+  "pddl_smoke_runs": [
+    {
+      "algorithm": "HOPS-temporal-adaptation",
+      "scenario": "two_jobs",
+      "seed": 0,
+      "success": true,
+      "time": 4.0,
+      "interruptions": 0
+    },
+    {
+      "algorithm": "OnPlan-UCT-temporal-adaptation",
+      "scenario": "two_jobs",
+      "seed": 0,
+      "success": true,
+      "time": 4.0,
+      "interruptions": 0
+    },
+    {
+      "algorithm": "RAE-UPOM-temporal-adaptation",
+      "scenario": "two_jobs",
+      "seed": 0,
+      "success": true,
+      "time": 8.0,
+      "interruptions": 0
+    }
+  ],
+  "shared_data_migration": {
+    "date": "2026-10-26",
+    "root": "code/data",
+    "original_data_files_unchanged": 81,
+    "tests_rerun": {
+      "modular_tp_mcts": 21,
+      "baselines": 18
+    },
+    "shared_input_run": {
+      "instance": "paper/03_hosting_1",
+      "scenario": null,
+      "inputs": {
+        "domain": "/code/data/paper/03_hosting_1/domain.pddl",
+        "problem": "/code/data/paper/03_hosting_1/problem.pddl",
+        "config": "/code/data/paper/03_hosting_1/config.json"
+      },
+      "input_sha256": {
+        "domain": "48df5e7d7b71655f48fbf3c1ac9d9c5fec027d35c1a47dc067a4b6c4af802f69",
+        "problem": "afd22742f16b0b2c126224b93c363b1f10c3036c1102991d197ad31b87eab3c1",
+        "config": "ff69156f1da54e4c8825a72a3588d796ffc1ee31157fa44d4882b2c3cbbf23eb"
+      },
+      "search_time": 0.05,
+      "iterations": 200,
+      "depth": 30,
+      "runs": [
+        {
+          "algorithm": "TP-MCTS-modular",
+          "scenario": "03_hosting_1",
+          "seed": 0,
+          "success": true,
+          "failure": "",
+          "time": 10,
+          "decisions": 4,
+          "interruptions": 0,
+          "search_seconds": 0.20054845899999996,
+          "execution_model": "native-STN",
+          "input_sha256": {
+            "domain": "48df5e7d7b71655f48fbf3c1ac9d9c5fec027d35c1a47dc067a4b6c4af802f69",
+            "problem": "afd22742f16b0b2c126224b93c363b1f10c3036c1102991d197ad31b87eab3c1",
+            "config": "ff69156f1da54e4c8825a72a3588d796ffc1ee31157fa44d4882b2c3cbbf23eb"
+          }
+        },
+        {
+          "algorithm": "TP-MCTS-reference",
+          "scenario": "03_hosting_1",
+          "seed": 0,
+          "success": true,
+          "failure": "",
+          "time": 10,
+          "decisions": 4,
+          "interruptions": 0,
+          "search_seconds": 0.20013645900000032,
+          "execution_model": "native-STN",
+          "input_sha256": {
+            "domain": "48df5e7d7b71655f48fbf3c1ac9d9c5fec027d35c1a47dc067a4b6c4af802f69",
+            "problem": "afd22742f16b0b2c126224b93c363b1f10c3036c1102991d197ad31b87eab3c1",
+            "config": "ff69156f1da54e4c8825a72a3588d796ffc1ee31157fa44d4882b2c3cbbf23eb"
+          }
+        },
+        {
+          "algorithm": "HOPS-temporal-adaptation",
+          "scenario": "instance-03_hosting_1",
+          "seed": 0,
+          "success": true,
+          "failure": "",
+          "time": 10.0,
+          "decisions": 12,
+          "interruptions": 0,
+          "search_seconds": 0.0015366239999998754,
+          "execution_model": "explicit-event",
+          "input_sha256": {
+            "domain": "48df5e7d7b71655f48fbf3c1ac9d9c5fec027d35c1a47dc067a4b6c4af802f69",
+            "problem": "afd22742f16b0b2c126224b93c363b1f10c3036c1102991d197ad31b87eab3c1",
+            "config": "ff69156f1da54e4c8825a72a3588d796ffc1ee31157fa44d4882b2c3cbbf23eb"
+          }
+        },
+        {
+          "algorithm": "OnPlan-UCT-temporal-adaptation",
+          "scenario": "instance-03_hosting_1",
+          "seed": 0,
+          "success": true,
+          "failure": "",
+          "time": 10.0,
+          "decisions": 12,
+          "interruptions": 0,
+          "search_seconds": 0.1596357079999997,
+          "execution_model": "explicit-event",
+          "input_sha256": {
+            "domain": "48df5e7d7b71655f48fbf3c1ac9d9c5fec027d35c1a47dc067a4b6c4af802f69",
+            "problem": "afd22742f16b0b2c126224b93c363b1f10c3036c1102991d197ad31b87eab3c1",
+            "config": "ff69156f1da54e4c8825a72a3588d796ffc1ee31157fa44d4882b2c3cbbf23eb"
+          }
+        },
+        {
+          "algorithm": "RAE-UPOM-temporal-adaptation",
+          "scenario": "instance-03_hosting_1",
+          "seed": 0,
+          "success": false,
+          "failure": "goal_deadline:houseclean",
+          "time": 10.0,
+          "decisions": 11,
+          "interruptions": 0,
+          "search_seconds": 5.441400000005814e-05,
+          "execution_model": "explicit-event",
+          "input_sha256": {
+            "domain": "48df5e7d7b71655f48fbf3c1ac9d9c5fec027d35c1a47dc067a4b6c4af802f69",
+            "problem": "afd22742f16b0b2c126224b93c363b1f10c3036c1102991d197ad31b87eab3c1",
+            "config": "ff69156f1da54e4c8825a72a3588d796ffc1ee31157fa44d4882b2c3cbbf23eb"
+          }
+        }
+      ]
+    }
+  },
+  "common_input_20261028": {
+    "checked_on": "2026-10-28",
+    "unchanged_00_changmin": {
+      "files_hashed": 164,
+      "changed_files": []
+    },
+    "readme_renames": [
+      "code/data/readme.md -> code/data/README.md",
+      "code/data/paper/readme.md -> code/data/paper/README.md"
+    ],
+    "tests": {
+      "shared_and_adapters": 31,
+      "mrta_bridge": 14,
+      "native_pdts_ipdts": 28,
+      "total": 73
+    },
+    "mrta_native_executed": false,
+    "support_audit": "support_audit.json",
+    "smoke_runs": [
+      "hosting/summary.json",
+      "hosting_docker/summary.json",
+      "independent/summary.json",
+      "independent_docker/summary.json",
+      "interrupt_restart/summary.json",
+      "stochastic_retry/summary.json"
+    ]
+  },
+  "mrta_python_20261028": {
+    "date": "2026-10-28",
+    "runtime": "Python standard library; MATLAB/Octave/Docker not required",
+    "source_commit": "c69509e8d2370f55824519dda0a13252e1817415",
+    "upstream_files_verified": 25,
+    "tests": {
+      "mrta_python_and_bridge": 38,
+      "shared_regressions": 31
+    },
+    "python_algorithm_executed": true,
+    "matlab_numerical_equivalence_verified": false,
+    "default_variants": [
+      4,
+      6,
+      9,
+      12
+    ],
+    "repair_and_v13_reallocation": true,
+    "source_file_sha256": {
+      "mrta_python/__init__.py": "e1d7945ee8a7bd50b201f02ea07103e6b226a957026eed70fcadd1b0e434d9e0",
+      "mrta_python/allocator.py": "0f5ac1d31d4da1ae6ec38a7bc48030549070443e57d1f01f7b8e4a2061b4846e",
+      "mrta_python/api.py": "bb374e681e761ba4a704bd85f3f89e83ad9f768f1d9679a03979471a340fc76c",
+      "mrta_python/cli.py": "264dc02dca54e8670ad3518ea463d2f496ca81377e42bc5649ee4c4d6613a786",
+      "mrta_python/execution.py": "3a8e7d23de12acd2476d34f338b3716ecff07ba21bde33a38133502e0135a344",
+      "mrta_python/repair.py": "416fcd108ea0c5e9f66e19a167b6983d7a29a407cb565cfd933c025da5ddbf25"
+    },
+    "unchanged_00_changmin_files": 164,
+    "smoke_results": "../results/mrta_python_20261028/summary.json",
+    "common_comparison": "../results/mrta_python_20261028/comparison/summary.json",
+    "paper_projection_runs": "../results/mrta_python_20261028/paper_projection_runs.json",
+    "port_notes": "PYTHON_PORT.md"
+  }
+}

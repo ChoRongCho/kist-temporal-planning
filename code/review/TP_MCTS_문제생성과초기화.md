@@ -2,11 +2,11 @@
 
 앞의 [A·B 탐색 예제](TP_MCTS_방법론_코드리뷰.md)는 이미 행동, 초기 상태, 목표가 준비되어 있다고 놓고 시작했다. 이번에는 **탐색에 들어가기 전에 그 입력을 어디서 만들고, 초기 제약을 언제 STN에 넣는지** 따라간다.
 
-실제 저장소의 작은 도메인 `prob_conc`를 예제로 사용한다. 도메인 이름은 `Prob_Conc`이고, 소스 파일은 [probabilistic_conc.py](../TP_MCTS/unified_planning/domains/probabilistic_conc.py)다.
+실제 저장소의 작은 도메인 `prob_conc`를 예제로 사용한다. 도메인 이름은 `Prob_Conc`이고, 소스 파일은 [probabilistic_conc.py](../01_TP_MCTS/unified_planning/domains/probabilistic_conc.py)다.
 
 ## 1. 먼저 만들고 싶은 문제를 인자로 고른다
 
-이 저장소의 `regular` 실행 경로는 Python 도메인 클래스로 문제를 직접 만든다. 아래 명령은 `code/TP_MCTS`에서 의존성이 준비된 환경으로 실행하는 예다.
+이 저장소의 `regular` 실행 경로는 Python 도메인 클래스로 문제를 직접 만든다. 아래 명령은 `code/01_TP_MCTS`에서 의존성이 준비된 환경으로 실행하는 예다.
 
 ```bash
 python3 unified_planning/run_domain.py \
@@ -26,7 +26,7 @@ python3 unified_planning/run_domain.py \
 
 `--search_time 1`은 탐색 계산에 쓰는 실제 시간이다. 문제의 12초 마감과는 다른 값이다. `--runs 1`은 이 문제에서 계획 실행을 몇 번 반복할지다.
 
-[parser.py](../TP_MCTS/unified_planning/parser.py#L3)가 인자를 읽고, [run_regular()](../TP_MCTS/unified_planning/run_domain.py#L57)이 다음 생성자를 부른다.
+[parser.py](../01_TP_MCTS/unified_planning/parser.py#L3)가 인자를 읽고, [run_regular()](../01_TP_MCTS/unified_planning/run_domain.py#L57)이 다음 생성자를 부른다.
 
 ```python
 model = domains[domain](
@@ -35,11 +35,11 @@ model = domains[domain](
 )
 ```
 
-`domains`는 문자열 이름과 클래스를 연결한 [사전](../TP_MCTS/unified_planning/run_domain.py#L20)이다. 이번에는 `Prob_Conc(...)`가 실행된다. 이 경로에서는 `asset/benchmarks`의 PDDL 파일을 읽어서 문제를 구성하지 않는다.
+`domains`는 문자열 이름과 클래스를 연결한 [사전](../01_TP_MCTS/unified_planning/run_domain.py#L20)이다. 이번에는 `Prob_Conc(...)`가 실행된다. 이 경로에서는 `asset/benchmarks`의 PDDL 파일을 읽어서 문제를 구성하지 않는다.
 
 ## 2. 생성자는 객체 → 상태 변수 → 행동 → 목표 순서로 채운다
 
-[Prob_Conc.__init__()](../TP_MCTS/unified_planning/domains/probabilistic_conc.py#L7)의 중요한 부분은 다음과 같다.
+[Prob_Conc.__init__()](../01_TP_MCTS/unified_planning/domains/probabilistic_conc.py#L7)의 중요한 부분은 다음과 같다.
 
 ```python
 Domain.__init__(self, 'prob_conc', kind)
@@ -51,7 +51,7 @@ self.actions()
 self.add_goal(deadline)
 ```
 
-첫 줄은 [Domain.__init__()](../TP_MCTS/unified_planning/domains/domain.py#L5)을 통해 비어 있는 `up.model.Problem('prob_conc')`를 만든다. 나머지 함수가 그 `self.problem`을 채운다.
+첫 줄은 [Domain.__init__()](../01_TP_MCTS/unified_planning/domains/domain.py#L5)을 통해 비어 있는 `up.model.Problem('prob_conc')`를 만든다. 나머지 함수가 그 `self.problem`을 채운다.
 
 ```text
 빈 Problem
@@ -78,7 +78,7 @@ self.add_goal(deadline)
 
 ## 3. 초기 상태는 fluents()의 기본값에서 시작한다
 
-[fluents()](../TP_MCTS/unified_planning/domains/probabilistic_conc.py#L28)를 보면 두 줄이다.
+[fluents()](../01_TP_MCTS/unified_planning/domains/probabilistic_conc.py#L28)를 보면 두 줄이다.
 
 ```python
 got = unified_planning.model.Fluent('got', BoolType(), p=self.userTypes['Part'])
@@ -106,13 +106,13 @@ self.problem.set_initial_value(got(b), True)
 
 이것은 수정 방법을 설명하는 예시이며, 원래 `Prob_Conc`는 이 예외를 넣지 않는다.
 
-[InitialStateMixin.initial_value()](../TP_MCTS/unified_planning/model/mixins/initial_state.py#L69)는 **객체별 명시 값이 있으면 그것을 사용하고, 없으면 fluent의 기본값을 사용**한다. [initial_values](../TP_MCTS/unified_planning/model/mixins/initial_state.py#L78)가 모든 객체에 대해 이 규칙을 적용하여 구체적인 초기값을 만든다. 기본값도 명시 값도 없다면 초기값이 없다는 오류를 낸다.
+[InitialStateMixin.initial_value()](../01_TP_MCTS/unified_planning/model/mixins/initial_state.py#L69)는 **객체별 명시 값이 있으면 그것을 사용하고, 없으면 fluent의 기본값을 사용**한다. [initial_values](../01_TP_MCTS/unified_planning/model/mixins/initial_state.py#L78)가 모든 객체에 대해 이 규칙을 적용하여 구체적인 초기값을 만든다. 기본값도 명시 값도 없다면 초기값이 없다는 오류를 낸다.
 
 따라서 ‘초기 상태가 어디 있지?’를 찾을 때는 `set_initial_state()`라는 함수 이름만 검색하면 안 된다. 먼저 `add_fluent(..., default_initial_value=...)`를 보고, 그 다음 `set_initial_value(...)`로 덮어쓴 부분을 봐야 한다.
 
 ## 4. 행동에는 지속시간·조건·효과·결과 확률을 넣는다
 
-이번 도메인의 [actions()](../TP_MCTS/unified_planning/domains/probabilistic_conc.py#L45)는 여러 행동 생성 함수를 부른다. 이 시점에는 어떤 행동을 실행할지 정하지 않는다. **플래너가 나중에 선택할 행동 목록을 정의**한다.
+이번 도메인의 [actions()](../01_TP_MCTS/unified_planning/domains/probabilistic_conc.py#L45)는 여러 행동 생성 함수를 부른다. 이 시점에는 어떤 행동을 실행할지 정하지 않는다. **플래너가 나중에 선택할 행동 목록을 정의**한다.
 
 | 행동 | 지속시간 | 종료 시 효과 |
 |---|---:|---|
@@ -122,7 +122,7 @@ self.problem.set_initial_value(got(b), True)
 | `one` | 1초 | 확률 0.3으로 `got(d)=True`, 확률 0.7로 변화 없음 |
 | `garbage0`, `garbage1` | 각각 1초 | `got(e)=True` |
 
-예를 들어 [eight_action()](../TP_MCTS/unified_planning/domains/probabilistic_conc.py#L58)의 핵심은 다음과 같다.
+예를 들어 [eight_action()](../01_TP_MCTS/unified_planning/domains/probabilistic_conc.py#L58)의 핵심은 다음과 같다.
 
 ```python
 eight = unified_planning.model.action.DurativeAction('eight')
@@ -133,7 +133,7 @@ self.problem.add_action(eight)
 
 `add_effect()`는 이 코드의 durative action에서 종료 효과다. 시작 효과가 필요하면 `add_start_effect()`를 사용한다.
 
-확률적 효과는 [four_action()](../TP_MCTS/unified_planning/domains/probabilistic_conc.py#L68)에서 `add_probabilistic_effect(...)`로 등록한다. 그때 넘기는 함수는 다음 결과들을 정의한다.
+확률적 효과는 [four_action()](../01_TP_MCTS/unified_planning/domains/probabilistic_conc.py#L68)에서 `add_probabilistic_effect(...)`로 등록한다. 그때 넘기는 함수는 다음 결과들을 정의한다.
 
 ```python
 {0.7: {got(b): True}, 0.3: {}}
@@ -145,7 +145,7 @@ self.problem.add_action(eight)
 
 `Prob_Conc`의 이 행동들은 별도 사전조건을 두지 않는다. 더 복잡한 도메인에서는 `add_precondition(...)`으로 START/OVERALL/END 조건을 넣는다.
 
-예를 들어 [NASA Rover의 자원 사용](../TP_MCTS/unified_planning/domains/nasa_rover.py#L382)은 다음과 같다.
+예를 들어 [NASA Rover의 자원 사용](../01_TP_MCTS/unified_planning/domains/nasa_rover.py#L382)은 다음과 같다.
 
 ```python
 turn_on_good_hand.add_precondition(StartPreconditionTiming(), free_h(hand), True)
@@ -156,7 +156,7 @@ turn_on_good_hand.add_start_effect(free_h(hand), False)
 
 ## 5. 목표와 마감시한을 Problem에 넣는다
 
-[Prob_Conc.add_goal()](../TP_MCTS/unified_planning/domains/probabilistic_conc.py#L32)은 다음과 같이 목표들을 추가한다.
+[Prob_Conc.add_goal()](../01_TP_MCTS/unified_planning/domains/probabilistic_conc.py#L32)은 다음과 같이 목표들을 추가한다.
 
 ```python
 self.problem.add_goal(got(a))
@@ -174,11 +174,11 @@ deadline_timing = Timing(delay=deadline, timepoint=Timepoint(TimepointKind.START
 self.problem.set_deadline(deadline_timing)
 ```
 
-이번에는 `deadline=12`다. [Problem.set_deadline()](../TP_MCTS/unified_planning/model/problem.py#L308)은 그 값을 `problem._deadline`에 보관한다. **여기서는 아직 STN을 만들지 않는다.**
+이번에는 `deadline=12`다. [Problem.set_deadline()](../01_TP_MCTS/unified_planning/model/problem.py#L308)은 그 값을 `problem._deadline`에 보관한다. **여기서는 아직 STN을 만들지 않는다.**
 
 ## 6. 완성된 문제를 탐색이 사용할 입력으로 바꾼다
 
-[run_regular()](../TP_MCTS/unified_planning/run_domain.py#L60)은 완성된 문제에 두 가지 변환을 적용한다.
+[run_regular()](../01_TP_MCTS/unified_planning/run_domain.py#L60)은 완성된 문제에 두 가지 변환을 적용한다.
 
 ```python
 ground_problem = grounder._compile(model.problem).problem
@@ -186,7 +186,7 @@ converted_problem = Convert_problem(ground_problem).converted_problem
 mdp = MDP(converted_problem, discount_factor=0.95)
 ```
 
-첫 번째는 **grounding**, 즉 행동의 매개변수에 구체적인 객체를 넣는 작업이다. 예를 들어 `sample(rover, rock)` 같은 행동 형태가 있으면 `sample(r0, x0)`처럼 구체화한다. NASA Rover는 [grounding_map()](../TP_MCTS/unified_planning/domains/nasa_rover.py#L115)으로 사용할 객체 조합도 제공한다. 이번 `Prob_Conc`의 행동들은 이미 특정 객체를 사용하므로 행동 수는 그대로 6개다.
+첫 번째는 **grounding**, 즉 행동의 매개변수에 구체적인 객체를 넣는 작업이다. 예를 들어 `sample(rover, rock)` 같은 행동 형태가 있으면 `sample(r0, x0)`처럼 구체화한다. NASA Rover는 [grounding_map()](../01_TP_MCTS/unified_planning/domains/nasa_rover.py#L115)으로 사용할 객체 조합도 제공한다. 이번 `Prob_Conc`의 행동들은 이미 특정 객체를 사용하므로 행동 수는 그대로 6개다.
 
 두 번째는 앞의 리뷰에서 본 **지속 행동을 시작·종료 이벤트로 분할하는 작업**이다.
 
@@ -197,7 +197,7 @@ four  → start_four,  end_four
 garbage1 → start_garbage1, end_garbage1
 ```
 
-행동 6개가 이벤트 12개로 바뀐다. 동시에 [Convert_problem._add_inExecution_fluent()](../TP_MCTS/unified_planning/engines/convert_problem.py#L51)이 실행 여부를 나타내는 상태 변수를 추가한다.
+행동 6개가 이벤트 12개로 바뀐다. 동시에 [Convert_problem._add_inExecution_fluent()](../01_TP_MCTS/unified_planning/engines/convert_problem.py#L51)이 실행 여부를 나타내는 상태 변수를 추가한다.
 
 ```python
 self._converted_problem.add_fluent(self._inExecution, default_initial_value=False)
@@ -215,13 +215,13 @@ self._converted_problem.add_fluent(self._inExecution, default_initial_value=Fals
 
 ### MDP의 초기 State에는 참인 명제만 담는다
 
-탐색 루프의 [plan()](../TP_MCTS/unified_planning/engines/solvers/mcts.py#L500)이 초기 상태를 요청한다.
+탐색 루프의 [plan()](../01_TP_MCTS/unified_planning/engines/solvers/mcts.py#L500)이 초기 상태를 요청한다.
 
 ```python
 root_state = mdp.initial_state()
 ```
 
-[MDP.initial_state()](../TP_MCTS/unified_planning/engines/mdp.py#L25)의 핵심은 다음과 같다.
+[MDP.initial_state()](../01_TP_MCTS/unified_planning/engines/mdp.py#L25)의 핵심은 다음과 같다.
 
 ```python
 predicates = self.problem.initial_values
@@ -235,14 +235,14 @@ return up.engines.State(pos_predicates)
 
 ## 7. 초기 STN에는 무엇이 들어가는가?
 
-같은 [plan()의 첫 두 줄](../TP_MCTS/unified_planning/engines/solvers/mcts.py#L502)에서 초기 STN과 초기 State를 각각 만든다.
+같은 [plan()의 첫 두 줄](../01_TP_MCTS/unified_planning/engines/solvers/mcts.py#L502)에서 초기 STN과 초기 State를 각각 만든다.
 
 ```python
 stn = create_init_stn(mdp)
 root_state = mdp.initial_state()
 ```
 
-[create_init_stn()](../TP_MCTS/unified_planning/engines/utils.py#L3)의 핵심은 다음과 같다.
+[create_init_stn()](../01_TP_MCTS/unified_planning/engines/utils.py#L3)의 핵심은 다음과 같다.
 
 ```python
 stn = up.plans.stn.STNPlan([])
@@ -251,7 +251,7 @@ if mdp.problem.deadline:
 return stn
 ```
 
-`STNPlan([])`이라고 해도 완전히 빈 그래프는 아니다. [STNPlan 생성자](../TP_MCTS/unified_planning/plans/stn/stn_plan.py#L208)가 계획 시작·끝 노드를 만들고, 끝이 시작보다 빠를 수 없다는 제약을 넣는다. 이어 [add_deadline()](../TP_MCTS/unified_planning/plans/stn/stn_plan.py#L590)이 마감 상한을 넣는다.
+`STNPlan([])`이라고 해도 완전히 빈 그래프는 아니다. [STNPlan 생성자](../01_TP_MCTS/unified_planning/plans/stn/stn_plan.py#L208)가 계획 시작·끝 노드를 만들고, 끝이 시작보다 빠를 수 없다는 제약을 넣는다. 이어 [add_deadline()](../01_TP_MCTS/unified_planning/plans/stn/stn_plan.py#L590)이 마감 상한을 넣는다.
 
 이번 초기 STN의 전체 내용은 다음과 같다. 계획 시작을 시간 0의 기준으로 읽으면 된다.
 
@@ -264,7 +264,7 @@ return stn
 실행 중이라 종료를 기다리는 행동: 없음
 ```
 
-**`eight`의 시작·끝 노드나 ‘두 노드 간 8초’ 제약은 아직 없다.** 지속시간 8은 행동 정의에 보관되어 있다가, 탐색에서 `start_eight`를 후보로 넣을 때 [update_stn()](../TP_MCTS/unified_planning/engines/utils.py#L42)을 통해 해당 분기의 STN에 들어간다.
+**`eight`의 시작·끝 노드나 ‘두 노드 간 8초’ 제약은 아직 없다.** 지속시간 8은 행동 정의에 보관되어 있다가, 탐색에서 `start_eight`를 후보로 넣을 때 [update_stn()](../01_TP_MCTS/unified_planning/engines/utils.py#L42)을 통해 해당 분기의 STN에 들어간다.
 
 ```text
 초기 STN
@@ -292,9 +292,9 @@ return stn
 
 ## 8. NASA Rover는 초기 상태를 어떻게 다르게 만드는가?
 
-`Prob_Conc`는 기본값만으로 시작한다. 반면 [Nasa_Rover 생성자](../TP_MCTS/unified_planning/domains/nasa_rover.py#L8)는 `fluents()`와 `actions()` 뒤에 **`set_initial_state()`를 직접 호출**한다.
+`Prob_Conc`는 기본값만으로 시작한다. 반면 [Nasa_Rover 생성자](../01_TP_MCTS/unified_planning/domains/nasa_rover.py#L8)는 `fluents()`와 `actions()` 뒤에 **`set_initial_state()`를 직접 호출**한다.
 
-예를 들어 [set_initial_state()](../TP_MCTS/unified_planning/domains/nasa_rover.py#L165)는 다음 사실들을 True로 지정한다.
+예를 들어 [set_initial_state()](../01_TP_MCTS/unified_planning/domains/nasa_rover.py#L165)는 다음 사실들을 True로 지정한다.
 
 ```python
 self.problem.set_initial_value(store_of(store_list[i], rover), True)
@@ -314,7 +314,7 @@ self.problem.set_initial_value(free_h(hand), True)
 | 저장소 `s0`, `s1`이 사용 가능 | `free_s`의 기본값 True |
 | 분석·촬영·전송 등 나머지 미달성 사실 | 해당 fluent의 기본값 False |
 
-명시적인 True 지정은 9개다. 여기에 [free_s의 기본값](../TP_MCTS/unified_planning/domains/nasa_rover.py#L102)으로 참이 되는 두 개까지 포함하여, 최종 초기 State에는 참인 명제 11개가 들어간다.
+명시적인 True 지정은 9개다. 여기에 [free_s의 기본값](../01_TP_MCTS/unified_planning/domains/nasa_rover.py#L102)으로 참이 되는 두 개까지 포함하여, 최종 초기 State에는 참인 명제 11개가 들어간다.
 
 이 경우에도 초기 STN은 `0 ≤ t_end_plan − t_start_plan ≤ 35`로 시작한다. **자원의 소유·사용 가능 여부는 초기 State에, 마감시한은 초기 STN에 들어간다.** 둘은 이후 행동의 실행 가능성을 검사할 때 함께 사용된다.
 
@@ -333,11 +333,11 @@ self.problem.set_initial_value(free_h(hand), True)
 
 작은 새 문제를 만드는 예는 [trace_tp_mcts.py의 build_problem()](trace_tp_mcts.py#L41)에 있다. `Problem`을 만들고, 상태 변수 두 개·행동 두 개·목표·마감을 직접 추가한다. 이 예제는 매개변수 없는 행동들이므로 별도 grounding 없이 변환한다.
 
-기존 실험 명령으로 새 도메인을 선택하고 싶다면 `domains/` 아래에 클래스를 추가하고, `domains/__init__.py`에서 노출한 뒤 [run_domain.py의 domains 사전](../TP_MCTS/unified_planning/run_domain.py#L20)에 이름을 등록하면 된다. 생성자는 실행 코드가 넘기는 `kind`, `deadline`, `object_amount`, `garbage_amount`를 받을 수 있어야 한다.
+기존 실험 명령으로 새 도메인을 선택하고 싶다면 `domains/` 아래에 클래스를 추가하고, `domains/__init__.py`에서 노출한 뒤 [run_domain.py의 domains 사전](../01_TP_MCTS/unified_planning/run_domain.py#L20)에 이름을 등록하면 된다. 생성자는 실행 코드가 넘기는 `kind`, `deadline`, `object_amount`, `garbage_amount`를 받을 수 있어야 한다.
 
 ### ‘문제 생성 수’와 ‘같은 문제의 실행 횟수’는 다르다
 
-여기서 확인한 `Prob_Conc`, `Simple`, `Nasa_Rover`는 인자를 받아 정해진 구성 규칙으로 문제를 만든다. `--runs`를 늘려도 매번 새로운 객체 배치나 초기 상태를 무작위 생성하지 않는다. [run_regular()](../TP_MCTS/unified_planning/run_domain.py#L57)에서 모델과 MDP를 한 번 만들고, [evaluation_loop()](../TP_MCTS/unified_planning/engines/solvers/evaluate.py#L15)가 같은 문제를 반복 실행한다. 각 `plan()` 호출은 초기 State와 STN을 새로 만든다. 행동의 확률적 결과는 실행마다 달라질 수 있다.
+여기서 확인한 `Prob_Conc`, `Simple`, `Nasa_Rover`는 인자를 받아 정해진 구성 규칙으로 문제를 만든다. `--runs`를 늘려도 매번 새로운 객체 배치나 초기 상태를 무작위 생성하지 않는다. [run_regular()](../01_TP_MCTS/unified_planning/run_domain.py#L57)에서 모델과 MDP를 한 번 만들고, [evaluation_loop()](../01_TP_MCTS/unified_planning/engines/solvers/evaluate.py#L15)가 같은 문제를 반복 실행한다. 각 `plan()` 호출은 초기 State와 STN을 새로 만든다. 행동의 확률적 결과는 실행마다 달라질 수 있다.
 
 크기 인자의 뜻도 도메인마다 다르다.
 
@@ -345,9 +345,9 @@ self.problem.set_initial_value(free_h(hand), True)
 |---|---|
 | `prob_conc` | `garbage_amount`: 불필요한 행동 수; `object_amount`는 사용하지 않음 |
 | `nasa_rover` | `object_amount`: rover 수; 다른 객체와 목표 수도 이에 맞춰 증가 |
-| `simple` | `garbage_amount`: [객체 수·행동 수·목표 수](../TP_MCTS/unified_planning/domains/simple.py#L22)를 정함 |
+| `simple` | `garbage_amount`: [객체 수·행동 수·목표 수](../01_TP_MCTS/unified_planning/domains/simple.py#L22)를 정함 |
 
-또한 저장소의 `pickle_domains/*.pkl`은 [run_combination()](../TP_MCTS/unified_planning/run_domain.py#L108)이 읽는 비교 방법의 입력 캐시다. 지금 따라간 `regular` 경로는 그 파일을 읽지 않고 Python 생성자로부터 시작한다.
+또한 저장소의 `pickle_domains/*.pkl`은 [run_combination()](../01_TP_MCTS/unified_planning/run_domain.py#L108)이 읽는 비교 방법의 입력 캐시다. 지금 따라간 `regular` 경로는 그 파일을 읽지 않고 Python 생성자로부터 시작한다.
 
 ## 10. 초기 입력만 직접 출력해 보기
 
@@ -355,7 +355,7 @@ self.problem.set_initial_value(free_h(hand), True)
 
 ```bash
 docker run --rm --network none --read-only \
-  --mount "type=bind,source=$PWD/code/TP_MCTS,target=/app,readonly" \
+  --mount "type=bind,source=$PWD/code/01_TP_MCTS,target=/app,readonly" \
   --mount "type=bind,source=$PWD/code/review,target=/review,readonly" \
   tp-mcts:local python3 /review/inspect_problem.py \
   --domain prob_conc --garbage_amount 2 --deadline 12

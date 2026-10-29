@@ -1,0 +1,218 @@
+{
+  "format": "temporal-baseline-1",
+  "name": "interrupt_restart",
+  "deadline": 14,
+  "finish_at_deadline": true,
+  "tick": 1,
+  "initial": [],
+  "goals": [
+    {
+      "name": "meal",
+      "conditions": [
+        "meal"
+      ],
+      "deadline": 14
+    }
+  ],
+  "actions": [
+    {
+      "name": "cook",
+      "duration": 8,
+      "resources": [
+        "chef"
+      ],
+      "conditions": {
+        "start": [
+          "!meal",
+          "!cooking"
+        ],
+        "overall": [
+          "heat_on"
+        ]
+      },
+      "effects": {
+        "start": [
+          "heat_on",
+          "cooking",
+          "holding_knife"
+        ],
+        "end": [
+          "meal",
+          "!heat_on",
+          "!cooking",
+          "!holding_knife"
+        ]
+      },
+      "interrupt": {
+        "conditions": [
+          "!holding_knife"
+        ],
+        "duration": 1,
+        "effects": [
+          "!heat_on",
+          "!cooking"
+        ]
+      }
+    },
+    {
+      "name": "place_knife",
+      "duration": 0,
+      "conditions": {
+        "start": [
+          "holding_knife"
+        ]
+      },
+      "effects": {
+        "end": [
+          "!holding_knife"
+        ]
+      },
+      "interrupt": {
+        "duration": 0
+      }
+    },
+    {
+      "name": "serve",
+      "duration": 2,
+      "resources": [
+        "chef"
+      ],
+      "conditions": {
+        "start": [
+          "urgent",
+          "!served"
+        ]
+      },
+      "effects": {
+        "end": [
+          "served"
+        ]
+      },
+      "interrupt": {
+        "duration": 0
+      }
+    }
+  ],
+  "events": [
+    {
+      "time": 2,
+      "name": "urgent_order",
+      "effects": [
+        "urgent"
+      ],
+      "goals": [
+        {
+          "name": "urgent_service",
+          "conditions": [
+            "served"
+          ],
+          "deadline": 6
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "regular",
+      "task": "mission",
+      "when": [
+        "!urgent"
+      ],
+      "body": [
+        {
+          "start": "cook"
+        },
+        {
+          "wait_for": "cook"
+        },
+        {
+          "check": [
+            "meal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "urgent_interrupt",
+      "task": "mission",
+      "when": [
+        "urgent",
+        "!served"
+      ],
+      "body": [
+        {
+          "task": "release_chef"
+        },
+        {
+          "start": "serve"
+        },
+        {
+          "wait_for": "serve"
+        },
+        {
+          "start": "cook"
+        },
+        {
+          "wait_for": "cook"
+        },
+        {
+          "check": [
+            "meal",
+            "served"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "urgent_continue",
+      "task": "mission",
+      "when": [
+        "urgent",
+        "!served"
+      ],
+      "body": [
+        {
+          "wait_for": "cook"
+        },
+        {
+          "start": "serve"
+        },
+        {
+          "wait_for": "serve"
+        },
+        {
+          "check": [
+            "meal",
+            "served"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stop_cooking",
+      "task": "release_chef",
+      "when": [
+        "cooking"
+      ],
+      "body": [
+        {
+          "start": "place_knife"
+        },
+        {
+          "interrupt": "cook"
+        },
+        {
+          "wait_for": "cook"
+        }
+      ]
+    },
+    {
+      "name": "already_free",
+      "task": "release_chef",
+      "when": [
+        "!cooking"
+      ],
+      "body": []
+    }
+  ]
+}

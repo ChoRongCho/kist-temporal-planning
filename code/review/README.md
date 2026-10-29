@@ -19,12 +19,12 @@
 
 ```bash
 docker run --rm --network none --read-only \
-  --mount "type=bind,source=$PWD/code/TP_MCTS,target=/app,readonly" \
+  --mount "type=bind,source=$PWD/code/01_TP_MCTS,target=/app,readonly" \
   --mount "type=bind,source=$PWD/code/review,target=/review,readonly" \
   tp-mcts:local python3 /review/trace_tp_mcts.py --tests
 ```
 
-원본 코드를 `/app`에서 import하고, 리뷰 스크립트만 `/review`에서 실행한다. 의존성은 원본 저장소의 [requirements-docker.txt](../TP_MCTS/requirements-docker.txt)에 정리되어 있다. Python에서 직접 실행하려면 이 의존성들이 준비된 환경에서 `python3 code/review/trace_tp_mcts.py --tests`를 사용한다.
+원본 코드를 `/app`에서 import하고, 리뷰 스크립트만 `/review`에서 실행한다. 의존성은 원본 저장소의 [requirements-docker.txt](../01_TP_MCTS/requirements-docker.txt)에 정리되어 있다. Python에서 직접 실행하려면 이 의존성들이 준비된 환경에서 `python3 code/review/trace_tp_mcts.py --tests`를 사용한다.
 
 초기 문제만 확인하려면 위 명령의 `python3 /review/trace_tp_mcts.py --tests`를 `python3 /review/inspect_problem.py --domain prob_conc --garbage_amount 2 --deadline 12`로 바꾼다. NASA Rover 점검 인자와 실제 출력 값은 [문제 생성 문서](TP_MCTS_문제생성과초기화.md)에 있다.
 

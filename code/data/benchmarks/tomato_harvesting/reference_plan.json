@@ -1,0 +1,26 @@
+{
+  "format": "sensing-reference-controller-1",
+  "target_order": [
+    "t1",
+    "t2",
+    "t3"
+  ],
+  "rules": [
+    "discard observed rotten held tomato into the onboard trash, or place fresh held tomato in the harvest crate",
+    "scan only the held tomato",
+    "navigate to depot only for fresh produce or after work is resolved",
+    "detect the whole stem once",
+    "pick the first observed ripe unresolved tomato in target_order",
+    "return to depot after all tomatoes are resolved",
+    "otherwise wait"
+  ],
+  "default_fixture_makespan": 26,
+  "single_fresh_fixture_makespans": {
+    "t1": 26,
+    "t2": 26,
+    "t3": 20
+  },
+  "time_unit": "seconds",
+  "trash_bin_location": "onboard_robot",
+  "discard_duration": 1
+}

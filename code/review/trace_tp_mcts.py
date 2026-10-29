@@ -1,6 +1,6 @@
 """Trace the original TP-MCTS components without changing their implementation.
 
-Run inside code/TP_MCTS's existing Docker image; see README.md.
+Run inside code/01_TP_MCTS's existing Docker image; see README.md.
 """
 
 import json
@@ -13,7 +13,7 @@ run_tests = "--tests" in sys.argv[1:]
 # unified_planning/__init__.py imports its experiment CLI parser.
 # Do not let it consume this helper's arguments or unittest's module names.
 sys.argv = [sys.argv[0]]
-source = Path(__file__).resolve().parent.parent / "TP_MCTS"
+source = Path(__file__).resolve().parent.parent / "01_TP_MCTS"
 if source.exists():
     sys.path.insert(0, str(source))
 

@@ -8,7 +8,7 @@ import json
 import sys
 from pathlib import Path
 
-source = Path(__file__).resolve().parent.parent / "TP_MCTS"
+source = Path(__file__).resolve().parent.parent / "01_TP_MCTS"
 if source.exists():
     sys.path.insert(0, str(source))
 

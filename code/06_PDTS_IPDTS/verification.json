@@ -1,0 +1,148 @@
+{
+  "checked_on": "2026-10-28",
+  "implementation": "Paper-based Python reconstruction; explicit automata and ATS",
+  "source_pdf_sha256": "a91dca01e003affae14f77d5b096f837a885b9810a1757aaf6b967b9bf5da809",
+  "tests": {
+    "command": "python3 -m unittest discover -s code/06_PDTS_IPDTS/tests -v",
+    "passed": 28
+  },
+  "runtime": "Host CPython; no MATLAB, Docker or third-party Python dependencies",
+  "cases": [
+    {
+      "name": "nominal",
+      "input_sha256": "b4afb0a2ed3c3c826f2c248136f7ad1fe96866e3ee6b3db0a80ccfd1287436b9",
+      "status": "success",
+      "success": true,
+      "expected_success": true,
+      "wall_seconds_observed": 0.00027116600000000324,
+      "trace_tasks": [],
+      "local_requests": [],
+      "all_returned_global_cycles_verified": true,
+      "results_file": "code/results/pdts_ipdts_20261027/nominal.json"
+    },
+    {
+      "name": "coupled_request",
+      "input_sha256": "4e8d35ff411aa2a827041405e22eb62d6a76f13279f1f33581dc4e7b601b912f",
+      "status": "success",
+      "success": true,
+      "expected_success": true,
+      "wall_seconds_observed": 0.0012112919999999888,
+      "trace_tasks": [
+        "ap1",
+        "ap2",
+        "ap3",
+        "ap4",
+        "ap1",
+        "ap2",
+        "ap3",
+        "ap1",
+        "ap2",
+        "ap3",
+        "ap1",
+        "ap2",
+        "ap3",
+        "ap1"
+      ],
+      "local_requests": [
+        {
+          "name": "urgent_local_service",
+          "received_after_steps": 1,
+          "completed_after_steps": 7
+        }
+      ],
+      "all_returned_global_cycles_verified": true,
+      "results_file": "code/results/pdts_ipdts_20261027/coupled_request.json"
+    },
+    {
+      "name": "robot_failure",
+      "input_sha256": "6d8d110bb6a25bc64e45a30ef3dd6b8ae59ef99f8a82e4cbca812f906efd976f",
+      "status": "success",
+      "success": true,
+      "expected_success": true,
+      "wall_seconds_observed": 0.0006229580000000068,
+      "trace_tasks": [
+        "ap1",
+        "ap2",
+        "ap3",
+        "ap1",
+        "ap2",
+        "ap3",
+        "ap1",
+        "ap2",
+        "ap3",
+        "ap1",
+        "ap2",
+        "ap3",
+        "ap1",
+        "ap2"
+      ],
+      "local_requests": [],
+      "all_returned_global_cycles_verified": true,
+      "results_file": "code/results/pdts_ipdts_20261027/robot_failure.json"
+    },
+    {
+      "name": "requirement_change",
+      "input_sha256": "d676cf4338473b74ec697ee7d9dde50b232ef382c38733cda49806be56e02c10",
+      "status": "success",
+      "success": true,
+      "expected_success": true,
+      "wall_seconds_observed": 0.0004938749999999908,
+      "trace_tasks": [
+        "ap1",
+        "ap2",
+        "ap3",
+        "ap1",
+        "ap2",
+        "ap3",
+        "ap1",
+        "ap2",
+        "ap3",
+        "ap1",
+        "ap2",
+        "ap3",
+        "ap1",
+        "ap2"
+      ],
+      "local_requests": [],
+      "all_returned_global_cycles_verified": true,
+      "results_file": "code/results/pdts_ipdts_20261027/requirement_change.json"
+    },
+    {
+      "name": "blocked_region",
+      "input_sha256": "a475af2f0fe562abe7fae4620a1f61c155b076a5141582b8225360b2b3df55e0",
+      "status": "no_plan",
+      "success": false,
+      "expected_success": false,
+      "wall_seconds_observed": 0.00028129200000000243,
+      "trace_tasks": [
+        "ap1"
+      ],
+      "local_requests": [],
+      "all_returned_global_cycles_verified": true,
+      "results_file": "code/results/pdts_ipdts_20261027/blocked_region.json"
+    }
+  ],
+  "claims_excluded": [
+    "Identical reproduction of authors code",
+    "General LTL compilation",
+    "Original paper experimental numbers",
+    "Performance superiority against other baselines",
+    "Full integration with stochastic temporal cleanup/restart problem"
+  ],
+  "common_temporal_adapter": {
+    "implementation": "Bounded deterministic temporal-state graph -> NBA -> existing PDTS; no modification to native search or task model",
+    "source": "pdts_ipdts/temporal_adapter.py",
+    "cost_included": "Compilation and PDTS wall time measured in each choose call",
+    "future_events": "Not compiled; only observed state/goals trigger replanning",
+    "ipdts_used_for_pddl": false,
+    "stochastic_effects_supported": false,
+    "existing_inputs_supported": 7,
+    "existing_inputs_unsupported": 18,
+    "executed_cases": [
+      "paper/03_hosting_1",
+      "baselines/common_independent",
+      "baselines/interrupt_restart.json"
+    ],
+    "report": "../COMMON_INPUT_STATUS.md"
+  }
+}

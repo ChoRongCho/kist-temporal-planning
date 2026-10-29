@@ -1,0 +1,46 @@
+{
+  "format": "temporal-baseline-1",
+  "name": "stochastic_retry",
+  "deadline": 8,
+  "initial": [],
+  "goals": [
+    "done"
+  ],
+  "actions": [
+    {
+      "name": "work",
+      "duration": 2,
+      "conditions": {
+        "start": [
+          "!done"
+        ]
+      },
+      "probabilistic_effects": {
+        "end": [
+          {
+            "cases": [
+              {
+                "when": [],
+                "outcomes": [
+                  {
+                    "probability": 0.8,
+                    "effects": [
+                      "done"
+                    ]
+                  },
+                  {
+                    "probability": 0.2,
+                    "effects": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "interrupt": {
+        "duration": 1
+      }
+    }
+  ]
+}

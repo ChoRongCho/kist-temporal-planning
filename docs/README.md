@@ -13,11 +13,14 @@
 7. [문헌 자료집 점검 기록](review/07_문헌_자료집_점검_기록.md): 누락 복구, 중복·판본, 2026-10-18 점검 기록.
 8. [초기 연구 구상 기록](review/08_초기_연구_구상_기록.md): 2026-10-14 브레인스토밍.
 9. [온라인 부분 관측 계획 연구 노트](review/09_온라인_부분_관측_계획_연구_노트.md): 부분 관측을 전면에 둔 심화 구상.
+10. [온라인 계획 baseline 7편 통합 리뷰](review/10_온라인_계획_baseline_7편_통합_리뷰.md): 7편의 서지·문제·입출력·방법·한계와 공통 기준의 비교, 구현 상태.
 
 ## 문헌과 지도
 
-- [전체 자료집](literature/README.md): 2026-10-26 기준 69개 항목, 정식 PDF 66개.
-- [온라인 확률 계획과 외생 이벤트 7편](literature/11_Online_Stochastic_Exogenous_Planning/README.md): PROST·OnPlan·관계형 학습·ROSPlan·RAE 계열. [문제·입출력·방법 정리](연구노트/20261026.md#9-확률적-행동-결과온라인-탐색외생-이벤트-논문-모음).
+- [2026-10-27 도메인별 benchmark 연결·실행 plan 보고서](연구노트/20261027_benchmark.md): 25개 인스턴스와 다섯 구현의 125회 실행 결과, 실제 행동·시각, 실패·시간 초과 기록.
+- [전체 자료집](literature/README.md): 2026-10-26 기준 75개 항목, 정식 PDF 72개.
+- [온라인 확률 계획과 외생 이벤트 모음](literature/11_Online_Stochastic_Exogenous_Planning/README.md): 기존 O04 링크를 포함해 PDF 13편. 제조 시스템·FLAP은 사용자 제공 원문으로 검토를 갱신했다. [문제·입출력·방법 정리](연구노트/20261026.md#9-확률적-행동-결과온라인-탐색외생-이벤트-논문-모음) · [최근 2022–2026 연구 보완](연구노트/20261026.md#10-최근-연구-보완-20222026).
+- [13편 통합 문헌 리뷰](literature/11_Online_Stochastic_Exogenous_Planning/review.md): 논문별 한 줄 설명과 문제·방법·결과·한계, 방법론 비교를 한 문서에 수록한다.
 - [확률적 시간 계획과 부분 관측 논문 6편 리뷰](literature/10_Temporal_and_Belief_Planning/REVIEW.md): 모델·해결 방식·보장·벤치마크 적용 비교. PDF 5편 확보, Bertoli 2006은 초록 검토.
 - [직접 관련 문헌 비교](literature/09_Bounded_Continual_Robot_Planning/REVIEW.md): 가까운 논문의 모델·가정과 첨부 글의 검증.
 - [집중 문헌 PDF·서지](literature/09_Bounded_Continual_Robot_Planning/README.md): Q01–Q12.

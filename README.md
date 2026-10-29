@@ -2,13 +2,15 @@
 
 실제 시간, 동시 작업, 실행 중 관측과 불확실성, 멀티로봇 작업 할당·스케줄링을 다루는 연구 공간이다. 현재는 temporal planning의 기본 모델과 기존 연구를 공부하고, 가사·로봇 환경에 적용할 때의 가정과 한계를 비교하는 단계다.
 
+[구현·실행 안내](code/README.md): `00_changmin`은 유지하고, 01–07은 공통 `code/data` 입력·지원 여부를 확인한다. 실행 가능한 변형과 미지원·미구현 상태를 분리한다. [공통 입력 검증 결과](code/COMMON_INPUT_STATUS.md).
+
 ## 읽기 자료
 
 - [리뷰 읽기 안내](docs/review/01_읽기_안내.md): 번호순으로 정리한 한글 리뷰 문서와 그림·지도 안내.
 - [Temporal Planning의 계보와 네 축](docs/review/03_시간_계획의_계보와_연구_지도.md): Action·Timeline·시간 네트워크의 연결부터 보기. [클릭형 지도](asset/review/html/temporal_research_map.html).
 - [현재 문제 정의](docs/review/02_연구_문제와_환경_정의.md): 정해진 근무시간, 동적 업무·외생 이벤트, 확률적 실행시간과 관측.
 - [직접 관련 문헌 비교](docs/literature/09_Bounded_Continual_Robot_Planning/REVIEW.md): 연구별 가정과 보장의 경계.
-- [문헌 모음](docs/literature/README.md): 2026-10-26 기준 교재·강의·논문 69개 항목, 정식 PDF 66개.
+- [문헌 모음](docs/literature/README.md): 2026-10-26 기준 교재·강의·논문 75개 항목, 정식 PDF 72개.
 - [읽는 순서](docs/literature/READING_GUIDE.md): 기초 → 온라인 실행 → 불확실성·부분 관측 → 멀티로봇.
 - [출처·판본 목록](docs/literature/SOURCES.md): 제목, 저자, 연도와 원문 출처.
 - [추가 교재·구현 링크](docs/literature/LINKS.md).

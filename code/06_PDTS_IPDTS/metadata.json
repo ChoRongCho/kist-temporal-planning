@@ -1,0 +1,69 @@
+{
+  "folder": "06_PDTS_IPDTS",
+  "short_name": "PDTS/IPDTS",
+  "title": "Real-time reactive task allocation and planning of large heterogeneous multi-robot systems with temporal logic specifications",
+  "authors": [
+    "Ziyang Chen",
+    "Zhen Kan"
+  ],
+  "year": 2025,
+  "online_first_year": 2024,
+  "venue": "The International Journal of Robotics Research",
+  "volume": "44",
+  "issue": "4",
+  "pages": "640–664",
+  "doi": "10.1177/02783649241278372",
+  "pdf_file": "PDTS_IPDTS.pdf",
+  "pdf_pages": 25,
+  "version": "2024 OnlineFirst article, Vol. 0(0), pp. 1–25; final journal issue 2025",
+  "download_url": "https://ustc-icr.github.io/Papers/Journals/%5B0%5D_IJRR.pdf",
+  "upstream_repository": null,
+  "source_code_status": "Original GitHub source not confirmed; local Python implementation reconstructed from the paper, not an upstream port",
+  "model": "Heterogeneous robot capabilities and global LTL tasks with local co-safe LTL reactive tasks",
+  "method": "Planning decision tree, PDTS, IPDTS",
+  "limits": "LTL task ordering is distinct from quantitative durative deadlines; general stochastic effects and cleanup/restart integration not established",
+  "schema_version": 1,
+  "added_at": "2026-10-27",
+  "timezone": "Asia/Seoul",
+  "status": "python_reconstruction_verified",
+  "common_benchmark_adapter": false,
+  "implementation_status": "Paper-based Python PDTS/IPDTS reconstruction with explicit Buchi/NFA input; 28 tests and 5 actual functional scenarios checked",
+  "pdf_bytes": 3163499,
+  "pdf_sha256": "a91dca01e003affae14f77d5b096f837a885b9810a1757aaf6b967b9bf5da809",
+  "validation": {
+    "pdf_header_and_eof": true,
+    "pdfkit_opened": true,
+    "text_extracted_from_all_pages": true,
+    "first_page_title_checked": true
+  },
+  "source_checked_on": "2026-10-27",
+  "python_ats_adapter": true,
+  "python_requirement": ">=3.9; standard library only",
+  "matlab_required": false,
+  "docker_required": false,
+  "implemented_components": [
+    "PDT node state and predicted positions/timestamps",
+    "Request_Response per-type earliest-arrival allocation",
+    "PDTS prefix-transition-suffix synthesis with accepting-cycle checks",
+    "Bound by automaton state and stage; within-stage traversal control",
+    "IPDTS local/global conflict handling and PDTS continuation",
+    "Observed robot failure, region block and changed requirements",
+    "Bounded search distinguishing search_limit from no_plan"
+  ],
+  "implementation_differences": [
+    "Explicit automata supplied in JSON; no general LTL-to-automaton compiler",
+    "Cost-first traversal and stable first-branch ties; not an identical MATLAB traversal trace",
+    "Singleton ATS propositions as automaton labels",
+    "Straight-line navigation harness; no collision/obstacle avoidance",
+    "Events at completed-task boundaries; at most one active local request in harness",
+    "No stochastic primitive action effects, numeric deadlines, cleanup or full restart",
+    "Existing symbolic PDDL comparison runner is not connected"
+  ],
+  "execution_verification": {
+    "checked_on": "2026-10-27",
+    "runtime": "CPython on host; no MATLAB or Docker",
+    "tests_passed": 28,
+    "functional_scenarios": 5,
+    "paper_benchmark_reproduced": false
+  }
+}

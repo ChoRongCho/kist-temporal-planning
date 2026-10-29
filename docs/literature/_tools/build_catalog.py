@@ -19,18 +19,30 @@ for group,label in labels.items():
   count=sum(records[x['id']]['status']=='downloaded' for x in selected)
   group_lines+=['[논문별 비교·검증 범위·읽기 순서](REVIEW.md) · [연구 문제 정의](../../review/02_연구_문제와_환경_정의.md)','',f'{len(selected)}개 집중 항목 중 PDF {count}개 확보. 검토 범위와 미확보 항목은 리뷰와 아래 목록을 확인한다.','']
  if group=='11_Online_Stochastic_Exogenous_Planning':
-  group_lines+=['[문제·입력·출력·방법과 원문 근거](../../연구노트/20261026.md#9-확률적-행동-결과온라인-탐색외생-이벤트-논문-모음)','', '새 PDF 6편과 기존 [RAE+UPOM 2021, O04](O04_2021_Patra_RAE_UPOM.pdf)를 함께 읽는다. O04는 기존 파일의 상대 심볼릭 링크이며 중복 집계하지 않는다. RAE 계열 2019·2020·2021은 같은 연구 계열이다. Martínez와 ROSPlan은 PROST를 사용하므로 논문 수를 독립 알고리즘 수로 해석하지 않는다.','', '[수집·검증 기록](../_metadata/stochastic_exogenous_review_2026-10-26.json)','']
+  group_lines+=['[13편 통합 리뷰·비교표·읽는 순서](review.md) · [TP-MCTS와 비교](review.md#tp-mcts-comparison) · [RAE+UPOM 2021 리뷰](review.md#paper-o04)','']
+  selected=[x for x in items if x['group']==group]
+  count=sum(records[x['id']]['status']=='downloaded' for x in selected)
+  group_lines+=['[문제·입력·출력·방법과 원문 근거](../../연구노트/20261026.md#9-확률적-행동-결과온라인-탐색외생-이벤트-논문-모음) · [최근 2022–2026 연구 보완](../../연구노트/20261026.md#10-최근-연구-보완-20222026)','', f'{len(selected)}개 항목 중 PDF {count}편을 확보했고 기존 [RAE+UPOM 2021, O04](O04_2021_Patra_RAE_UPOM.pdf)를 연결했다. O04는 기존 파일의 상대 심볼릭 링크이며 중복 집계하지 않는다. 최근 연구 중 세 조건의 직접 비교·관련 후속·실행 전제 검토 대상을 연구노트 §10에서 구분한다. RAE 계열 2019·2020·2021·2025는 같은 연구 계열이다. Martínez와 ROSPlan은 PROST를 사용하므로 논문 수를 독립 알고리즘 수로 해석하지 않는다.','', '사용자가 제공한 제조 시스템·FLAP 출판사 PDF를 E11·E12로 등록했다. [RAE 제공 파일](E09_2025_Lima_RAE_Mobile_Robot_arXiv_v1.pdf)은 E09와 해시가 같고, [ExoPredicator 학회판](E10_2026_Liang_ExoPredicator_ICLR.pdf)은 E10 arXiv 판과 별도 판본으로 보관한다. 같은 논문의 사본·판본은 확보 편수에 중복 집계하지 않는다.','', '[초기 수집·검증 기록](../_metadata/stochastic_exogenous_review_2026-10-26.json) · [최근 연구 수집·검증 기록](../_metadata/recent_stochastic_exogenous_review_2026-10-26.json)','']
  group_lines+=['| ID | 연도 | 자료 | 읽을 이유 |','|---|---|---|---|']
  for x in [x for x in items if x['group']==group]:
   r=records[x['id']];ok=r['status']=='downloaded'
   link=f"[{x['title']}]({Path(x['path']).name})" if ok else f"[{x['title']}]({x['landing_url']}) — PDF 미확보"
-  group_lines.append(f"| {x['id']} | {x['year']} | {link} | {x['reading_note']} |")
+  has_review=group=='11_Online_Stochastic_Exogenous_Planning' and (ROOT/group/'review.md').exists()
+  review_link=f" [논문 리뷰](review.md#paper-{x['id'].lower()})" if has_review else ''
+  group_lines.append(f"| {x['id']} | {x['year']} | {link} | {x['reading_note']}{review_link} |")
   lines += [f"### {x['id']} · {x['title']}",'',f"- 저자: {x['authors']}",f"- 연도·출처: {x['year']} · {x['venue']}",f"- 자료 유형: {x['kind']}",f"- 읽기 메모: {x['reading_note']}",f"- 출처 페이지: [공식/저자/학술 저장소]({x['landing_url']})"]
   if ok:
    frag='#page=76' if x['id']=='U01' else ''
    url=r.get('download_url',x['pdf_urls'][0])
    origin='공식 원문(기존 로컬 파일 등록)' if r.get('acquisition_method')=='existing_local_copy' else '실제 다운로드'
-   lines += [f"- 로컬 원문: [{Path(x['path']).name}]({x['path']}{frag}) · {r['pages']} PDF쪽 · {r['bytes']:,} bytes",f"- {origin}: [원문 URL]({url})"]
+   lines += [f"- 로컬 원문: [{Path(x['path']).name}]({x['path']}{frag}) · {r['pages']} PDF쪽 · {r['bytes']:,} bytes"]
+   if r.get('acquisition_method')=='user_provided_local_copy':
+    lines += ['- 입수 경로: 사용자 제공 로컬 PDF.']
+   else:
+    lines += [f"- {origin}: [원문 URL]({url})"]
+   for copy in r.get('local_copies',[]):
+    note='동일 해시 사본' if copy['identical_to_canonical'] else '별도 판본'
+    lines += [f"- 사용자 제공 {note}: [{Path(copy['path']).name}]({copy['path']}) · {copy['pages']} PDF쪽"]
   else:
    errors='; '.join(dict.fromkeys(a.get('error','') for a in r.get('attempts',[]) if a.get('error')))
    lines += ['- **PDF 미확보**: '+(errors or '공개 원문 접속/다운로드 실패. 출처 링크를 보관한다.')]

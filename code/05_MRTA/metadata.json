@@ -1,0 +1,66 @@
+{
+  "folder": "05_MRTA",
+  "short_name": "MRTA",
+  "title": "Heterogeneous Multirobot Task Allocation for Long-Endurance Missions in Dynamic Scenarios",
+  "authors": [
+    "Álvaro Calvo",
+    "Jesús Capitán"
+  ],
+  "year": 2025,
+  "venue": "IEEE Transactions on Robotics",
+  "volume": "41",
+  "issue": null,
+  "pages": "6494–6513",
+  "doi": "10.1109/TRO.2025.3626651",
+  "pdf_file": "MRTA.pdf",
+  "pdf_pages": 20,
+  "version": "Author-hosted manuscript; title uses Multi-robot, publisher title uses Multirobot",
+  "download_url": "https://personal.us.es/jcapitan/preprint/calvo_tro25_web.pdf",
+  "upstream_repository": "https://github.com/multirobot-use/mrta_heuristic_planner",
+  "source_code_status": "25 original files vendored byte-for-byte; MIT license retained; pinned Git blob hashes and SHA-256 verified",
+  "model": "Heterogeneous task allocation and scheduling with fixed task durations, deadlines, battery and coalition constraints",
+  "method": "MILP, heuristic task allocation, schedule repair and online replanning",
+  "limits": "Task fragmentation and relays differ from conditional cleanup followed by full restart; ongoing tasks normally retained",
+  "schema_version": 1,
+  "added_at": "2026-10-27",
+  "timezone": "Asia/Seoul",
+  "status": "python_port_implemented_and_executed",
+  "common_benchmark_adapter": true,
+  "implementation_status": "Default backend is the source-interpreted Python v9/v4/v6/v12 allocator, repair and internal v13 replanning; MATLAB/Octave bridge retained only as explicit --reference",
+  "pdf_bytes": 411241,
+  "pdf_sha256": "4070b1cd5e94117db46a81f6a74bcebdc92046b821f91f4e6ff6243d23f7c00d",
+  "validation": {
+    "pdf_header_and_eof": true,
+    "pdfkit_opened": true,
+    "text_extracted_from_all_pages": true,
+    "first_page_title_checked": true
+  },
+  "upstream_commit": "c69509e8d2370f55824519dda0a13252e1817415",
+  "native_json_adapter": true,
+  "execution_verification": {
+    "status": "not_run_permission_rejected",
+    "reason": "The host sandbox denied the Python launcher Docker socket access; the escalation request was rejected by the user. No successful algorithm execution is claimed.",
+    "docker_image_prepared": "mrta:local (GNU Octave 9.4.0, linux/amd64)",
+    "checked_on": "2026-10-27"
+  },
+  "source_checked_on": "2026-10-27",
+  "python_port": {
+    "status": "implemented_and_executed",
+    "date": "2026-10-28",
+    "source_commit": "c69509e8d2370f55824519dda0a13252e1817415",
+    "implementation": "mrta_python/",
+    "runtime": "Python standard library",
+    "variants": [
+      4,
+      6,
+      9,
+      12
+    ],
+    "replanning_variant": 13,
+    "matlab_required": false,
+    "numerical_equivalence_to_matlab_verified": false,
+    "report": "PYTHON_PORT.md"
+  },
+  "default_runtime": "Python standard library",
+  "common_benchmark_scope": "Restricted independent mandatory PDDL jobs"
+}

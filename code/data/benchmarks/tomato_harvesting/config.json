@@ -1,0 +1,225 @@
+{
+  "format": "temporal-sensing-1",
+  "deadline": 28,
+  "groundings": [
+    {
+      "action": "navigate",
+      "arguments": [
+        "depot",
+        "row"
+      ],
+      "name": "navigate_depot_row"
+    },
+    {
+      "action": "navigate",
+      "arguments": [
+        "row",
+        "depot"
+      ],
+      "name": "navigate_row_depot"
+    },
+    {
+      "action": "detect",
+      "arguments": [
+        "stem1",
+        "row"
+      ],
+      "name": "detect_stem1"
+    },
+    {
+      "action": "pick",
+      "arguments": [
+        "t1",
+        "row"
+      ],
+      "name": "pick_t1"
+    },
+    {
+      "action": "pick",
+      "arguments": [
+        "t2",
+        "row"
+      ],
+      "name": "pick_t2"
+    },
+    {
+      "action": "pick",
+      "arguments": [
+        "t3",
+        "row"
+      ],
+      "name": "pick_t3"
+    },
+    {
+      "action": "scan",
+      "arguments": [
+        "t1",
+        "row"
+      ],
+      "name": "scan_t1"
+    },
+    {
+      "action": "scan",
+      "arguments": [
+        "t2",
+        "row"
+      ],
+      "name": "scan_t2"
+    },
+    {
+      "action": "scan",
+      "arguments": [
+        "t3",
+        "row"
+      ],
+      "name": "scan_t3"
+    },
+    {
+      "action": "place",
+      "arguments": [
+        "t1",
+        "fresh-bin",
+        "depot"
+      ],
+      "name": "place_t1_fresh"
+    },
+    {
+      "action": "place",
+      "arguments": [
+        "t2",
+        "fresh-bin",
+        "depot"
+      ],
+      "name": "place_t2_fresh"
+    },
+    {
+      "action": "place",
+      "arguments": [
+        "t3",
+        "fresh-bin",
+        "depot"
+      ],
+      "name": "place_t3_fresh"
+    },
+    {
+      "action": "discard",
+      "arguments": [
+        "t1",
+        "internal-trash"
+      ],
+      "name": "discard_t1"
+    },
+    {
+      "action": "discard",
+      "arguments": [
+        "t2",
+        "internal-trash"
+      ],
+      "name": "discard_t2"
+    },
+    {
+      "action": "discard",
+      "arguments": [
+        "t3",
+        "internal-trash"
+      ],
+      "name": "discard_t3"
+    }
+  ],
+  "sensing": {
+    "detect": {
+      "outcomes": {
+        "ripe": [
+          {
+            "atom": [
+              "detected",
+              "?t"
+            ],
+            "value": true
+          },
+          {
+            "atom": [
+              "observed-ripe",
+              "?t"
+            ],
+            "value": true
+          },
+          {
+            "atom": [
+              "observed-unripe",
+              "?t"
+            ],
+            "value": false
+          }
+        ],
+        "unripe": [
+          {
+            "atom": [
+              "detected",
+              "?t"
+            ],
+            "value": true
+          },
+          {
+            "atom": [
+              "observed-ripe",
+              "?t"
+            ],
+            "value": false
+          },
+          {
+            "atom": [
+              "observed-unripe",
+              "?t"
+            ],
+            "value": true
+          },
+          {
+            "atom": [
+              "resolved",
+              "?t"
+            ],
+            "value": true
+          }
+        ]
+      },
+      "members_from": "on-stem"
+    },
+    "scan": {
+      "outcomes": {
+        "fresh": [
+          {
+            "atom": [
+              "observed-fresh",
+              "?t"
+            ],
+            "value": true
+          },
+          {
+            "atom": [
+              "observed-rotten",
+              "?t"
+            ],
+            "value": false
+          }
+        ],
+        "rotten": [
+          {
+            "atom": [
+              "observed-fresh",
+              "?t"
+            ],
+            "value": false
+          },
+          {
+            "atom": [
+              "observed-rotten",
+              "?t"
+            ],
+            "value": true
+          }
+        ]
+      }
+    }
+  }
+}

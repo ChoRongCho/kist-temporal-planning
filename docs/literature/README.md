@@ -1,13 +1,18 @@
 # Temporal Planning 문헌 자료집
 
-2026-10-26 기준 **69개 항목, 정식 PDF 66개, 미확보 3개(T07·Q07·B07)**. 교재·강의·학위논문·연구논문이 섞인 선별 모음이다. 전체 분야의 전수조사나 실험 재현을 완료한 목록은 아니다. 기존 별도 원고·중복 PDF는 정식 확보 수에 추가하지 않는다.
+2026-10-26 기준 **75개 항목, 정식 PDF 72개, 미확보 3개(T07·Q07·B07)**. 교재·강의·학위논문·연구논문이 섞인 선별 모음이다. 전체 분야의 전수조사나 실험 재현을 완료한 목록은 아니다. 기존 별도 원고·중복 PDF는 정식 확보 수에 추가하지 않는다.
 
 2026-10-26에는 RAE+UPOM의 저자 공개 원고(O04, arXiv v3, 68쪽)를 추가하고, IxTeT-EXEC(O01, 6쪽)의 기존 PDF를 재검증했다. [저자 설명의 페이지별 확인](../연구노트/20261026.md#8-온라인-task-planning-관련-원문-확인)은 연구노트에, 파일·해시·PDFKit 검증은 [_metadata/online_task_planning_validation_2026-10-26.json](_metadata/online_task_planning_validation_2026-10-26.json)에 기록했다.
 
 같은 날 [확률적 행동 결과·온라인 탐색·외생 이벤트 모음](11_Online_Stochastic_Exogenous_Planning/README.md)에 PROST·OnPlan·관계형 모델 학습·ROSPlan·RAE 계열의 새 PDF 6편을 추가하고 기존 O04를 연결했다. [연구노트 §9](../연구노트/20261026.md#9-확률적-행동-결과온라인-탐색외생-이벤트-논문-모음)에 논문별 문제·입력·출력·방법·원문 근거를 정리했다. 같은 연구 계열과 재사용한 플래너를 구분한다.
 
+이어 [연구노트 §10](../연구노트/20261026.md#10-최근-연구-보완-20222026)에 2022–2026 연구를 보완했다. AOS 2022·OMPAS 2023·RAE 실제 로봇 2025·ExoPredicator ICLR 2026의 PDF 4편에 더해, 사용자가 제공한 제조 시스템 2024·FLAP 2025의 출판사 PDF를 등록하고 본문 검토를 갱신했다. HOPS의 온라인 symbolic 재탐색과 외생 대응, FLAP의 서버 대표 상태 선택 전제를 구분한다. 함께 제공된 RAE 사본과 ExoPredicator 학회판은 중복 논문으로 세지 않는다.
+
+이 모음의 [13편 통합 문헌 리뷰](11_Online_Stochastic_Exogenous_Planning/review.md)는 전체 비교와 논문별 상세 리뷰를 한 문서에 담았다. 문제·입력·출력·방법, 외생 이벤트 처리 위치, 실험의 검증 범위와 우리 문제와의 관계를 비교한다.
+
 ## 이번 연구 문제부터 읽기
 
+- [부분관측 temporal planning 여섯 편](12_Partially_Observable_Temporal_Planning/README.md): TraCE·durative POMDP(AIJ·AAAI 2023)·POSTNU·Dec-POSMDP·Garrett의 [통합 리뷰](12_Partially_Observable_Temporal_Planning/review.md). AIJ는 사용자 제공 24쪽 PDF로 확인했고 AAAI와 공통 HILP·이론 분석 차이를 기록했다. IJRR 2017은 원문 미확보다.
 - [확률적 시간 계획과 부분 관측 논문 6편](10_Temporal_and_Belief_Planning/README.md): 요청한 논문 묶음과 [본문 기반 한글 리뷰](10_Temporal_and_Belief_Planning/REVIEW.md). PDF 5편 확보, Bertoli 2006은 원문 미확보로 초록 검토만 포함.
 - [부분 관측과 stochastic duration 연결](../review/05_부분_관측과_확률적_실행시간.md): 확장 상태 MDP·제약 POMDP·online temporal search 비교.
 - [Temporal Planning의 계보와 네 축](../review/03_시간_계획의_계보와_연구_지도.md): Action·Timeline·시간 네트워크를 연결하고 논문을 비교하는 입문 안내. [클릭형 지도](../../asset/review/html/temporal_research_map.html).
@@ -32,7 +37,8 @@
 | [08_Recent_Temporal_Numeric_Work](08_Recent_Temporal_Numeric_Work/README.md) | 최근 temporal-numeric planning | 2 |
 | [09_Bounded_Continual_Robot_Planning](09_Bounded_Continual_Robot_Planning/README.md) | 운영시간·동적 의무·확률적 duration·실행 신뢰성 | 11 |
 | [10_Temporal_and_Belief_Planning](10_Temporal_and_Belief_Planning/README.md) | 논문 6편의 비교 리뷰와 원문 바로가기 | 5개 링크, 중복 집계 제외 |
-| [11_Online_Stochastic_Exogenous_Planning](11_Online_Stochastic_Exogenous_Planning/README.md) | 확률적 행동 결과·온라인 탐색·외생 이벤트의 처리 방식 | 새 PDF 6개 + 기존 O04 링크 |
+| [11_Online_Stochastic_Exogenous_Planning](11_Online_Stochastic_Exogenous_Planning/README.md) | 확률적 행동 결과·온라인 탐색·외생 이벤트, 최근 2022–2026 원문 검토 | PDF 12개 + 기존 O04 링크 |
+| [12_Partially_Observable_Temporal_Planning](12_Partially_Observable_Temporal_Planning/README.md) | 부분관측·belief·시간·온라인 계획의 여섯 편 비교 | 요청 PDF 5편 확보 + 2015 보충, IJRR 2017 미확보; 기존 링크·AAAI 사본은 중복 집계 제외 |
 
 기초부터 공부하려면 T03(Temporal Planning 강의) → T01 4장(Automated Planning and Acting) → F01·F02 순서로 읽고 [기존 읽기 안내](READING_GUIDE.md)를 따른다. 현재 문제의 직접 비교는 Q02/Q04 → M03/M05 → U02/U07/Q01 → B01/B05 → Q08/Q09/Q10 순서를 권한다. 이는 이 프로젝트에서의 독서 제안이다.
 

@@ -1,0 +1,70 @@
+{
+  "checked_on": "2026-10-28",
+  "upstream_files": 25,
+  "upstream_integrity": "Git blob SHA-1 and SHA-256 match pinned source",
+  "bridge_tests": {
+    "passed": 14,
+    "command": "python3 -m unittest discover -s code/05_MRTA/tests -v",
+    "native_algorithm_executed": false,
+    "fixtures": "Hand-constructed native plans and mocked process failures only"
+  },
+  "native_execution": {
+    "status": "unverified_permission_rejected",
+    "initial_attempt": "Python launcher could not access Docker socket in sandbox",
+    "escalation": "Rejected by user",
+    "docker_image": "mrta:local",
+    "runtime": "GNU Octave 9.4.0 / linux-amd64"
+  },
+  "common_pddl_adapter": true,
+  "supported_native_calls": [
+    "heuristicTaskAllocator versions 9/12/6/4",
+    "planRepair",
+    "heuristicTaskAllocator v13 optionally after failed repair"
+  ],
+  "baseline_07": "deferred_no_verified_github_implementation",
+  "regression_tests": {
+    "passed": 18,
+    "command": "python3 -m unittest discover -s code/tests -v"
+  },
+  "common_pddl_scope": "Independent mandatory positive end-effect jobs only; static conditions; no stochastic groups, release, interruptions, precedence or exogenous events",
+  "common_projection_validation": {
+    "existing_inputs": 25,
+    "supported_inputs": 5,
+    "all_5_native_json_projections_validated": true,
+    "native_algorithm_executed": false
+  },
+  "python_port": {
+    "date": "2026-10-28",
+    "runtime": "Python standard library; MATLAB/Octave/Docker not required",
+    "source_commit": "c69509e8d2370f55824519dda0a13252e1817415",
+    "upstream_files_verified": 25,
+    "tests": {
+      "mrta_python_and_bridge": 38,
+      "shared_regressions": 31
+    },
+    "python_algorithm_executed": true,
+    "matlab_numerical_equivalence_verified": false,
+    "default_variants": [
+      4,
+      6,
+      9,
+      12
+    ],
+    "repair_and_v13_reallocation": true,
+    "source_file_sha256": {
+      "mrta_python/__init__.py": "e1d7945ee8a7bd50b201f02ea07103e6b226a957026eed70fcadd1b0e434d9e0",
+      "mrta_python/allocator.py": "0f5ac1d31d4da1ae6ec38a7bc48030549070443e57d1f01f7b8e4a2061b4846e",
+      "mrta_python/api.py": "bb374e681e761ba4a704bd85f3f89e83ad9f768f1d9679a03979471a340fc76c",
+      "mrta_python/cli.py": "264dc02dca54e8670ad3518ea463d2f496ca81377e42bc5649ee4c4d6613a786",
+      "mrta_python/execution.py": "3a8e7d23de12acd2476d34f338b3716ecff07ba21bde33a38133502e0135a344",
+      "mrta_python/repair.py": "416fcd108ea0c5e9f66e19a167b6983d7a29a407cb565cfd933c025da5ddbf25"
+    },
+    "unchanged_00_changmin_files": 164,
+    "smoke_results": "../results/mrta_python_20261028/summary.json",
+    "common_comparison": "../results/mrta_python_20261028/comparison/summary.json",
+    "paper_projection_runs": "../results/mrta_python_20261028/paper_projection_runs.json",
+    "port_notes": "PYTHON_PORT.md"
+  },
+  "default_backend": "python",
+  "default_execution_verified": true
+}

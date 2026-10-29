@@ -1,0 +1,143 @@
+{
+  "format": "pdts-ipdts-1",
+  "name": "blocked_region",
+  "robots": [
+    {
+      "name": "r1",
+      "type": "A",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "r2",
+      "type": "A",
+      "position": [
+        8,
+        0
+      ]
+    },
+    {
+      "name": "r3",
+      "type": "B",
+      "position": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "r4",
+      "type": "B",
+      "position": [
+        8,
+        1
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "proposition": "ap1",
+      "position": [
+        0,
+        2
+      ],
+      "requirements": {
+        "A": 1,
+        "B": 1
+      }
+    },
+    {
+      "proposition": "ap2",
+      "position": [
+        4,
+        2
+      ],
+      "requirements": {
+        "A": 1,
+        "B": 1
+      }
+    },
+    {
+      "proposition": "ap3",
+      "position": [
+        8,
+        2
+      ],
+      "requirements": {
+        "A": 1,
+        "B": 1
+      }
+    },
+    {
+      "proposition": "ap4",
+      "position": [
+        3,
+        5
+      ],
+      "requirements": {
+        "A": 1
+      }
+    }
+  ],
+  "global": {
+    "kind": "buchi",
+    "description": "Visit ap1, ap2, ap3 in strict cyclic order; s3 is visited once per cycle. Explicit automaton, not an implicit LTL translation.",
+    "states": [
+      "s0",
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "initial": [
+      "s0"
+    ],
+    "accepting": [
+      "s3"
+    ],
+    "alphabet": [
+      "ap1",
+      "ap2",
+      "ap3"
+    ],
+    "transitions": [
+      {
+        "from": "s0",
+        "to": "s1",
+        "on": [
+          "ap1"
+        ]
+      },
+      {
+        "from": "s1",
+        "to": "s2",
+        "on": [
+          "ap2"
+        ]
+      },
+      {
+        "from": "s2",
+        "to": "s3",
+        "on": [
+          "ap3"
+        ]
+      },
+      {
+        "from": "s3",
+        "to": "s1",
+        "on": [
+          "ap1"
+        ]
+      }
+    ]
+  },
+  "execution_steps": 14,
+  "events": [
+    {
+      "kind": "region_blocked",
+      "name": "mandatory_ap2_blocked",
+      "after_steps": 1,
+      "task": "ap2"
+    }
+  ]
+}

@@ -17,7 +17,7 @@
 
 문제 입력에는 ‘A를 실행하면 10초 뒤 끝난다’는 행동 하나가 있다. 그런데 탐색이 A를 하나의 완료된 덩어리로 처리하면, A가 진행되는 중간에 B를 넣기 어렵다.
 
-그래서 [Convert_problem](../TP_MCTS/unified_planning/engines/convert_problem.py#L68)이 다음처럼 바꾼다.
+그래서 [Convert_problem](../01_TP_MCTS/unified_planning/engines/convert_problem.py#L68)이 다음처럼 바꾼다.
 
 ```text
 A → start_a, end_a
@@ -52,7 +52,7 @@ State: A가 실행 중이다. done_a와 done_b는 아직 거짓이다.
 STN:   A 시작=0, A 종료=A 시작+10.
 ```
 
-실제 [State](../TP_MCTS/unified_planning/engines/state.py#L7)의 `predicates`에는 참인 명제만 들어간다. 이때 출력은 다음과 같다.
+실제 [State](../01_TP_MCTS/unified_planning/engines/state.py#L7)의 `predicates`에는 참인 명제만 들어간다. 이때 출력은 다음과 같다.
 
 ```text
 {inExecution(start-a)}
@@ -64,7 +64,7 @@ STN:   A 시작=0, A 종료=A 시작+10.
 
 ## 3. 이제 ‘다음에 할 수 있는 이벤트’를 만든다
 
-현재는 A만 실행 중이다. 먼저 [MDP.legal_actions()](../TP_MCTS/unified_planning/engines/mdp.py#L44)가 명제 상태를 검사한다.
+현재는 A만 실행 중이다. 먼저 [MDP.legal_actions()](../01_TP_MCTS/unified_planning/engines/mdp.py#L44)가 명제 상태를 검사한다.
 
 ```text
 start_a: A가 이미 실행 중이므로 제외
@@ -81,7 +81,7 @@ legal_actions = [end_a, start_b]
 
 여기서 `end_a`가 후보라는 말은 ‘A를 지금 마음대로 끝낼 수 있다’는 뜻이 아니다. **다음으로 A의 종료를 처리하는 경로도 탐색하겠다**는 뜻이다. A의 종료 시각 자체는 STN이 10으로 제한한다.
 
-이후 [C_SNode._add_children()](../TP_MCTS/unified_planning/engines/node.py#L174)이 각 후보에 시간 조건을 붙인다.
+이후 [C_SNode._add_children()](../01_TP_MCTS/unified_planning/engines/node.py#L174)이 각 후보에 시간 조건을 붙인다.
 
 ```python
 child = C_ANode(action, stn.clone(), self,
@@ -96,7 +96,7 @@ if child.is_consistent():
 
 ## 4. B를 시작하는 후보의 STN에는 무엇이 추가될까?
 
-`start_b` 후보를 만드는 [update_stn()](../TP_MCTS/unified_planning/engines/utils.py#L42)은 B의 시작과 종료를 연결한다.
+`start_b` 후보를 만드는 [update_stn()](../01_TP_MCTS/unified_planning/engines/utils.py#L42)은 B의 시작과 종료를 연결한다.
 
 ```text
 B 종료 = B 시작 + 4
@@ -156,7 +156,7 @@ $$
 
 이것이 **미래의 행동 순서를 보고, 지금 선택할 행동의 시작 가능 시간을 알아낸다**는 말의 구체적인 의미다.
 
-코드에서는 [selection_root_interval()](../TP_MCTS/unified_planning/engines/solvers/mcts.py#L423)이 이번 탐색의 첫 행동 이벤트를 `root_STNnode`에 보관한다. 깊은 노드에서도 같은 이벤트를 넘겨받아 다음을 계산한다.
+코드에서는 [selection_root_interval()](../01_TP_MCTS/unified_planning/engines/solvers/mcts.py#L423)이 이번 탐색의 첫 행동 이벤트를 `root_STNnode`에 보관한다. 깊은 노드에서도 같은 이벤트를 넘겨받아 다음을 계산한다.
 
 ```python
 lower, upper = anode.stn.get_legal_interval(root_STNnode)
@@ -200,7 +200,7 @@ STN 검사 후 남은 탐색 후보: [end_b]
 
 이제 후보가 시간적으로 가능하다는 것은 확인했다. 다음은 후보들의 전망을 비교할 차례다. 예를 들어 A를 끝낸 뒤 B를 시작하면 끝까지 14초가 걸리고, B를 A와 겹치게 시작하면 더 일찍 목표를 달성할 수 있다. 이 결정적 예제에서는 둘 다 마감 20초 안에 성공할 수 있다. 실제 확률적 문제에서는 남은 여유가 실패 후 재시도 기회와 연결되며, PTRPG는 이 시간 차이를 평가값에 반영한다.
 
-[selection_root_interval()](../TP_MCTS/unified_planning/engines/solvers/mcts.py#L419)은 다음을 수행한다.
+[selection_root_interval()](../01_TP_MCTS/unified_planning/engines/solvers/mcts.py#L419)은 다음을 수행한다.
 
 ```python
 action = self.uct(snode, explore_constant)
@@ -217,7 +217,7 @@ anode = snode.children[action]
 후: {A 실행 중, B 실행 중}
 ```
 
-[MDP.step()](../TP_MCTS/unified_planning/engines/mdp.py#L76)의 시작은 다음과 같다.
+[MDP.step()](../01_TP_MCTS/unified_planning/engines/mdp.py#L76)의 시작은 다음과 같다.
 
 ```python
 new_preds = set(state.predicates)
@@ -229,7 +229,7 @@ next_state = State(new_preds)
 
 ### 확률적 결과는 여기서 들어간다
 
-앞의 A·B 예제는 결과가 고정되어 있지만 실제 도메인에서는 종료 효과가 실패할 수 있다. [apply_probabilistic_effects()](../TP_MCTS/unified_planning/engines/mdp.py#L141)는 다음처럼 결과를 하나 뽑는다.
+앞의 A·B 예제는 결과가 고정되어 있지만 실제 도메인에서는 종료 효과가 실패할 수 있다. [apply_probabilistic_effects()](../01_TP_MCTS/unified_planning/engines/mdp.py#L141)는 다음처럼 결과를 하나 뽑는다.
 
 ```python
 prob_outcomes = pe.probability_function(state, None)
@@ -250,7 +250,7 @@ end_b
 
 새 상태에서 목표를 아직 달성하지 못했다면, 남은 모든 미래를 끝까지 펼칠 수는 없다. 그래서 **‘여기서부터 목표까지 얼마나 빨리 갈 수 있을까?’를 단순한 문제로 바꾸어 추정**한다.
 
-이 저장소에서는 이름이 `PTRPG`가 아니라 [TRPG](../TP_MCTS/unified_planning/engines/heuristics/trpg.py#L8)다. 하지만 내부에 확률 효과 샘플링과 성공 가능성 점수 변환이 들어 있어서, 논문의 PTRPG에 해당한다.
+이 저장소에서는 이름이 `PTRPG`가 아니라 [TRPG](../01_TP_MCTS/unified_planning/engines/heuristics/trpg.py#L8)다. 하지만 내부에 확률 효과 샘플링과 성공 가능성 점수 변환이 들어 있어서, 논문의 PTRPG에 해당한다.
 
 휴리스틱은 현재 경로의 STN에서 시간 정보를 먼저 받는다.
 
@@ -267,7 +267,7 @@ return h.get_heuristic(lower_bounds)
 
 실제 상태에서는 어떤 명제를 참으로 만들면 그 부정은 더 이상 성립하지 않는다. 휴리스틱에서는 유리한 사실들을 누적하면서 도달 가능성을 빠르게 계산한다.
 
-[효과 추가 코드](../TP_MCTS/unified_planning/engines/heuristics/trpg.py#L113)는 다음과 같다.
+[효과 추가 코드](../01_TP_MCTS/unified_planning/engines/heuristics/trpg.py#L113)는 다음과 같다.
 
 ```python
 negative_eps.update(action.del_effects)
@@ -276,7 +276,7 @@ positive_eps.update(action.add_effects)
 
 긍정 사실을 추가하면서 기존 부정 사실을 지우지 않고, 부정 사실을 추가하면서 기존 긍정 사실을 지우지도 않는다. 실제로는 동시에 유지할 수 없는 조건들도 완화 계산에서는 양쪽 다 사용할 수 있다. 그래서 원래 문제보다 쉽게 목표를 달성하는 계산이 된다.
 
-다만 행동 지속시간은 반영한다. [start를 사용했을 때](../TP_MCTS/unified_planning/engines/heuristics/trpg.py#L53) 대응 end가 사용 가능한 시각을 `t + duration`으로 제한한다.
+다만 행동 지속시간은 반영한다. [start를 사용했을 때](../01_TP_MCTS/unified_planning/engines/heuristics/trpg.py#L53) 대응 end가 사용 가능한 시각을 `t + duration`으로 제한한다.
 
 A·B 예제의 초기 상태를 평가하면 다음처럼 이해할 수 있다.
 
@@ -287,7 +287,7 @@ A·B 예제의 초기 상태를 평가하면 다음처럼 이해할 수 있다.
       → 두 목표를 모두 얻은 예상 시각 t_g=10
 ```
 
-실제 추적에서도 이 경우의 평가값은 `0.7403243579133316`이었다. [logistic_evaluate()](../TP_MCTS/unified_planning/engines/heuristics/trpg.py#L90)가 `t_g=10`, 마감 20을 입력받아 만든 값이다. 이 코드에는 ‘완화된 도달시간을 점수로 바꾸는 식’이 들어 있다.
+실제 추적에서도 이 경우의 평가값은 `0.7403243579133316`이었다. [logistic_evaluate()](../01_TP_MCTS/unified_planning/engines/heuristics/trpg.py#L90)가 `t_g=10`, 마감 20을 입력받아 만든 값이다. 이 코드에는 ‘완화된 도달시간을 점수로 바꾸는 식’이 들어 있다.
 
 **이 값이 0.74라고 실제 성공률이 정확히 74%라는 뜻은 아니다.** 위 예제의 행동 결과는 결정적이다. 이 숫자는 목표까지의 예상 시간과 마감 여유를 이용해 후보를 비교하려는 휴리스틱 점수다.
 
@@ -303,7 +303,7 @@ A·B 예제의 초기 상태를 평가하면 다음처럼 이해할 수 있다.
 
 따라서 루트의 B 후보에 **6~10초 구간에 대해서만** 이 점수를 더해야 한다.
 
-[재귀 함수의 끝](../TP_MCTS/unified_planning/engines/solvers/mcts.py#L444)이 바로 이 일을 한다.
+[재귀 함수의 끝](../01_TP_MCTS/unified_planning/engines/solvers/mcts.py#L444)이 바로 이 일을 한다.
 
 ```python
 anode.update(reward, lower, upper)
@@ -313,7 +313,7 @@ return reward, lower, upper
 
 아래의 말단에서 `(점수, 6, 10)`을 반환하면 위의 조상들도 그 구간에 점수를 더한다. 다른 미래에서 `(다른 점수, 0, 6)`이 올라오면 그 범위에 더한다. 한 번의 `search()`에서 이런 탐색을 반복하므로, **B를 언제 시작하느냐에 따라 다른 누적 평가가 생긴다.**
 
-이 점수를 저장하는 것이 [LinkedList](../TP_MCTS/unified_planning/engines/linked_list.py#L119)다. 각 구간의 누적값을 저장하며, 겹치는 구간은 나누어서 더한다. 예를 들어 자료구조에 `[3,5]`의 점수 0.8과 `[4,6]`의 점수 0.6을 넣으면 겹치는 `[4,5]`에는 1.4가 쌓인다. 이 숫자는 구간 합산을 확인하기 위해 넣은 설명용 입력이다.
+이 점수를 저장하는 것이 [LinkedList](../01_TP_MCTS/unified_planning/engines/linked_list.py#L119)다. 각 구간의 누적값을 저장하며, 겹치는 구간은 나누어서 더한다. 예를 들어 자료구조에 `[3,5]`의 점수 0.8과 `[4,6]`의 점수 0.6을 넣으면 겹치는 `[4,5]`에는 1.4가 쌓인다. 이 숫자는 구간 합산을 확인하기 위해 넣은 설명용 입력이다.
 
 **PTRPG는 점수를 만들고, STN은 그 점수가 적용될 시간 범위를 만들며, 역전파는 둘을 함께 전달한다.**
 
@@ -323,9 +323,9 @@ return reward, lower, upper
 
 지금까지는 여러 미래를 시험했다. 하지만 실행 결정으로는 하나를 선택해야 한다.
 
-[search()](../TP_MCTS/unified_planning/engines/solvers/mcts.py#L93)는 주어진 계산 시간 동안 앞의 과정을 반복한 후, [best_action()](../TP_MCTS/unified_planning/engines/solvers/mcts.py#L73)으로 가장 높은 평가를 가진 행동을 반환한다. 이 반환값은 행동 객체 하나다.
+[search()](../01_TP_MCTS/unified_planning/engines/solvers/mcts.py#L93)는 주어진 계산 시간 동안 앞의 과정을 반복한 후, [best_action()](../01_TP_MCTS/unified_planning/engines/solvers/mcts.py#L73)으로 가장 높은 평가를 가진 행동을 반환한다. 이 반환값은 행동 객체 하나다.
 
-그러면 시각은 어디서 얻을까? [plan()](../TP_MCTS/unified_planning/engines/solvers/mcts.py#L530)이 선택한 행동 노드를 가져가고, [check_fix_time()](../TP_MCTS/unified_planning/engines/utils.py#L101)에서 다음을 수행한다.
+그러면 시각은 어디서 얻을까? [plan()](../01_TP_MCTS/unified_planning/engines/solvers/mcts.py#L530)이 선택한 행동 노드를 가져가고, [check_fix_time()](../01_TP_MCTS/unified_planning/engines/utils.py#L101)에서 다음을 수행한다.
 
 ```python
 fix_time = action_node.max_interval()[0]
@@ -391,11 +391,11 @@ B          |=======|
 
 | 소스 | 읽으면서 확인할 것 |
 |---|---|
-| [plan()](../TP_MCTS/unified_planning/engines/solvers/mcts.py#L500) | 여러 미래 중 하나를 실행 이력으로 확정하고 반복하는 바깥 루프 |
-| [C_SNode._add_children()](../TP_MCTS/unified_planning/engines/node.py#L163) | `[end_a, end_b]`가 왜 `[end_b]`로 줄어드는가 |
-| [selection_root_interval()](../TP_MCTS/unified_planning/engines/solvers/mcts.py#L400) | 미래 결과를 샘플링하고, 말단 점수와 루트의 시각 구간을 같이 반환하는 과정 |
-| [TRPG.get_heuristic()](../TP_MCTS/unified_planning/engines/heuristics/trpg.py#L19) | `t_g=10`을 어떻게 얻고, 왜 약 0.74로 변환하는가 |
-| [check_fix_time()](../TP_MCTS/unified_planning/engines/utils.py#L91) | 최고 구간의 하한이 어떻게 실제 선택 시각이 되는가 |
+| [plan()](../01_TP_MCTS/unified_planning/engines/solvers/mcts.py#L500) | 여러 미래 중 하나를 실행 이력으로 확정하고 반복하는 바깥 루프 |
+| [C_SNode._add_children()](../01_TP_MCTS/unified_planning/engines/node.py#L163) | `[end_a, end_b]`가 왜 `[end_b]`로 줄어드는가 |
+| [selection_root_interval()](../01_TP_MCTS/unified_planning/engines/solvers/mcts.py#L400) | 미래 결과를 샘플링하고, 말단 점수와 루트의 시각 구간을 같이 반환하는 과정 |
+| [TRPG.get_heuristic()](../01_TP_MCTS/unified_planning/engines/heuristics/trpg.py#L19) | `t_g=10`을 어떻게 얻고, 왜 약 0.74로 변환하는가 |
+| [check_fix_time()](../01_TP_MCTS/unified_planning/engines/utils.py#L91) | 최고 구간의 하한이 어떻게 실제 선택 시각이 되는가 |
 
 처음 두 파일의 역할이 혼동되면, **`plan()`은 선택한 결과를 현재 실행 이력으로 받아들이는 곳**, **`selection_root_interval()`은 그 선택을 위해 여러 가상 미래를 시험하는 곳**이라는 구분으로 돌아오면 된다. 두 곳 모두 같은 `MDP.step()`을 쓰지만, 만들어진 상태를 사용하는 목적이 다르다.
 
@@ -405,4 +405,4 @@ B          |=======|
 - [추적 스크립트](trace_tp_mcts.py): 위의 STN 구간 변화와 pruning, PTRPG 평가, 실제 계획 루프를 원본 클래스로 재현한다.
 - [실행 방법](README.md#추적-실행): Docker에서 예제와 기존 관련 테스트를 실행하는 명령.
 
-이 문서의 숫자 예제는 2026-10-22에 확인한 원본 코드와 기존 추적 결과를 기준으로 한다. 기준 저장소 커밋은 `c3a0e77`이며, 원본 `code/TP_MCTS`는 변경하지 않았다.
+이 문서의 숫자 예제는 2026-10-22에 확인한 원본 코드와 기존 추적 결과를 기준으로 한다. 기준 저장소 커밋은 `c3a0e77`이며, 원본 `code/01_TP_MCTS`는 변경하지 않았다.

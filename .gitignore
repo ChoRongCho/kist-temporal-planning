@@ -16,7 +16,7 @@ venv/
 /results/raw/
 /build/
 /dist/
-/code/changmin/logs/*/
+/code/00_changmin/logs/*/
 
 # Downloaded third-party papers in docs/literature and other large artifacts.
 *.pdf
@@ -24,3 +24,11 @@ venv/
 *.pptx
 *.zip
 *.tar.gz
+
+# Per-baseline runtime outputs.
+/code/02_HOPS/logs/
+/code/03_OnPlan/logs/
+/code/04_RAE_UPOM/logs/
+/code/results/
+
+/code/01_TP_MCTS/logs/
