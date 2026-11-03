@@ -25,7 +25,7 @@ def choose(model, state, order):
     """Uses public facts only: whole-stem detect, then pick/scan/place or discard one fruit."""
     legal = set(model.legal(state))
     for target in order:
-        for name in ('discard_'+target,'place_'+target+'_fresh'):
+        for name in ('discard_'+target,'place_'+target):
             choice = Decision('start',name)
             if choice in legal:
                 return choice
@@ -34,9 +34,8 @@ def choose(model, state, order):
         if choice in legal:
             return choice
     resolved = all('resolved '+t in state.facts for t in order)
-    holding = any('holding '+t in state.facts for t in order)
     returning = Decision('start','navigate_row_depot')
-    if (holding or resolved) and returning in legal:
+    if resolved and returning in legal:
         return returning
     detect = Decision('start','detect_stem1')
     if detect in legal:
@@ -63,6 +62,7 @@ def run_reference(model, environment, reference):
         transition = world.apply(choice)
         trace.append(dict(step=step,time_before=before.time,time_after=world.state.time,
                           choice=choice.label,holding_before=sorted(f for f in before.facts if f.startswith('holding ')),observations=[asdict(o) for o in transition.observations],
+                          running=[r.action for r in world.state.running],
                           facts=sorted(world.state.facts),failure=world.state.failure))
     return world,trace
 
@@ -86,9 +86,9 @@ def validate(environment_path, reference_path):
         require(condition,message)
         checks.append(message)
     check(not events,'No exogenous events')
-    check('onboard-bin internal-trash' in model.initial.facts,'Trash is carried onboard the robot')
-    check(not any(f.startswith('container-at internal-trash ') for f in model.initial.facts),
-          'Onboard trash has no fixed row/depot location')
+    check('robot-idle' in model.initial.facts,'One robot executes the symbolic skills')
+    check(not any(f in model.initial.facts for f in ('camera-free','scanner-free','arm-free')),
+          'No separate camera, scanner or arm resource assumptions')
     check(not any('truth-' in fact or 'observed-' in fact for fact in model.initial.facts),
           'Planner initial state contains neither hidden truth nor classification results')
     detect_names = [a for a in model.actions if a.startswith('detect_')]
@@ -130,12 +130,14 @@ def validate(environment_path, reference_path):
           'Scan must wait for pick completion, not merely pick start')
     wait_until(world,7)
     check('holding '+target in world.state.facts,'Pick completion establishes the held tomato')
+    check(Decision('start','navigate_row_depot') not in model.legal(world.state),
+          'BRL navigation requires an empty hand even when no skill is running')
     check(Decision('start','scan_'+target) in model.legal(world.state),'Held tomato may now be scanned')
     check(all(Decision('start','scan_'+other) not in model.legal(world.state) for other in targets if other != target),
           'Only the one held tomato can be scanned')
     world.apply(Decision('start','scan_'+target))
     check(Decision('start','navigate_row_depot') not in model.legal(world.state),'Robot remains stationary while scanning')
-    check(all(Decision('start',a) not in model.legal(world.state) for a in ('place_'+target+'_fresh','discard_'+target)),
+    check(all(Decision('start',a) not in model.legal(world.state) for a in ('place_'+target,'discard_'+target)),
           'Both place and discard wait for scan completion')
     wait_until(world,9)
     check(len(world.observations) == 3,'No scan observation arrives before its end')
@@ -154,11 +156,11 @@ def validate(environment_path, reference_path):
         check(model.success(actual.state),'Reference succeeds with fresh target '+fresh)
         check(actual.state.time == reference['single_fresh_fixture_makespans'][fresh],
               'Expected completion time with fresh target '+fresh)
-        fresh_bin = [t for t in targets if 'in-bin '+t+' fresh-bin' in actual.state.facts]
-        trash_bin = [t for t in targets if 'in-bin '+t+' internal-trash' in actual.state.facts]
-        check(fresh_bin == [fresh],'Fresh tomato goes only to the harvest crate: '+fresh)
+        loaded = [t for t in targets if 'loaded '+t in actual.state.facts]
+        discarded = [t for t in targets if 'discarded '+t in actual.state.facts]
+        check(loaded == [fresh],'Fresh tomato is loaded onto the robot: '+fresh)
         expected_rotten = [t for t in targets if alternate['tomatoes'][t] == dict(detect='ripe',scan='rotten')]
-        check(trash_bin == expected_rotten,'Picked rotten tomatoes are discarded into onboard trash: '+fresh)
+        check(discarded == expected_rotten,'Picked rotten tomatoes are discarded into onboard trash: '+fresh)
         check(sum(t['choice'].startswith('start:discard_') for t in trace) == len(expected_rotten),
               'Rotten fruit uses the dedicated discard action: '+fresh)
         unripe = [t for t in targets if alternate['tomatoes'][t]['detect'] == 'unripe']
@@ -166,6 +168,9 @@ def validate(environment_path, reference_path):
         check(all('scanned '+t not in actual.state.facts for t in unripe),'Unpicked unripe tomatoes are not scanned: '+fresh)
         check(len(actual.observations) == 5,'Three ripeness observations and two held-fruit scans: '+fresh)
         check(sum(t['choice']=='start:detect_stem1' for t in trace) == 1,'Only one detect invocation: '+fresh)
+        check(all(len(t['running']) <= 1 for t in trace),'One symbolic skill runs at a time: '+fresh)
+        check(all(not t['holding_before'] for t in trace if t['choice'].startswith('start:navigate_')),
+              'Robot navigates only with an empty hand: '+fresh)
         for item in trace:
             if item['choice'].startswith('start:scan_'):
                 t = item['choice'].removeprefix('start:scan_')
@@ -177,7 +182,7 @@ def validate(environment_path, reference_path):
                 t = item['choice'].removeprefix('start:discard_')
                 require(item['holding_before'] == ['holding '+t] and 'observed-rotten '+t in item['facts'],
                         'Discard requires the held tomato to have a rotten observation')
-        runs.append(dict(fresh=fresh,makespan=actual.state.time,fresh_bin=fresh_bin,trash_bin=trash_bin,
+        runs.append(dict(fresh=fresh,makespan=actual.state.time,loaded=loaded,discarded=discarded,
                          observations=[asdict(o) for o in actual.observations],trace=trace))
     prefix = [[(t['time_before'],t['choice']) for t in r['trace'] if t['time_before'] < 5] for r in runs]
     check(prefix[0] == prefix[1] == prefix[2],'Before bulk detect finishes, private labels cannot affect the policy')
@@ -185,6 +190,7 @@ def validate(environment_path, reference_path):
     return dict(instance=name,status='validated',events=0,grounded_actions=len(model.actions),
                 observation_model=model.observation_model,duration_model='fixed',sensor_noise=False,
                 deadline=model.deadline,detect_scope='whole stem',scan_scope='one held tomato after pick completion',
+                harvest_storage=reference['harvest_storage'],robot_execution=reference['robot_execution'],
                 trash_bin_location=reference['trash_bin_location'],discard_duration=reference['discard_duration'],
                 default_fixture_fresh=original_fresh,
                 default_fixture_makespan=next(r['makespan'] for r in runs if r['fresh']==original_fresh),

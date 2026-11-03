@@ -3,20 +3,15 @@
   (:objects
     t1 t2 t3 - tomato
     stem1 - stem
-    depot row - location
-    fresh-bin internal-trash - container)
+    depot row - location)
   (:init
     (at depot)
     (stationary)
-    (camera-free)
-    (scanner-free)
-    (arm-free)
+    (robot-idle)
     (hand-empty)
     (connected depot row)
     (connected row depot)
     (stem-at stem1 row)
-    (container-at fresh-bin depot)
-    (onboard-bin internal-trash)
     (on-stem t1 stem1)
     (on-stem t2 stem1)
     (on-stem t3 stem1)
@@ -36,8 +31,6 @@
     (resolved t3)
     (at depot)
     (stationary)
-    (hand-empty)
-    (camera-free)
-    (scanner-free)
-    (arm-free)))
+    (robot-idle)
+    (hand-empty)))
 )

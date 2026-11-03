@@ -110,10 +110,10 @@ class SensingTests(unittest.TestCase):
         world.apply(Decision('start','discard_t3'))
         world.apply(Decision('wait'))
         self.assertIn('resolved t3',world.state.facts)
-        self.assertIn('in-bin t3 internal-trash',world.state.facts)
+        self.assertIn('discarded t3',world.state.facts)
         self.assertIn('hand-empty',world.state.facts)
 
-    def test_onboard_discard_is_available_at_depot_without_a_fixed_trash_location(self):
+    def test_brl_navigation_requires_discarding_the_held_rotten_tomato_first(self):
         model = public()[0][0]
         world = SensingWorld(model,load_environment(FOLDER/'environment.json',model))
         world.apply(Decision('start','navigate_depot_row'))
@@ -128,18 +128,18 @@ class SensingTests(unittest.TestCase):
         world.apply(Decision('start','scan_t3'))
         while world.state.time < 10:
             world.apply(Decision('wait'))
-        world.apply(Decision('start','navigate_row_depot'))
-        while world.state.time < 13:
-            world.apply(Decision('wait'))
-        self.assertNotIn(Decision('start','place_t3_fresh'),model.legal(world.state))
+        self.assertNotIn(Decision('start','navigate_row_depot'),model.legal(world.state))
+        self.assertNotIn(Decision('start','place_t3'),model.legal(world.state))
         self.assertIn(Decision('start','discard_t3'),model.legal(world.state))
         self.assertFalse(any(f.startswith('container-at internal-trash ') for f in world.state.facts))
         world.apply(Decision('start','discard_t3'))
-        self.assertNotIn(Decision('start','navigate_depot_row'),model.legal(world.state))
-        self.assertNotIn('arm-free',world.state.facts)
+        self.assertNotIn(Decision('start','navigate_row_depot'),model.legal(world.state))
+        self.assertNotIn('robot-idle',world.state.facts)
         world.apply(Decision('wait'))
         self.assertIn('hand-empty',world.state.facts)
-        self.assertIn('in-bin t3 internal-trash',world.state.facts)
+        self.assertIn('discarded t3',world.state.facts)
+        self.assertIn('robot-idle',world.state.facts)
+        self.assertIn(Decision('start','navigate_row_depot'),model.legal(world.state))
 
     def test_unknown_and_fresh_fruit_cannot_be_discarded(self):
         model = public()[0][0]
@@ -159,6 +159,14 @@ class SensingTests(unittest.TestCase):
             world.apply(Decision('wait'))
         self.assertIn('observed-fresh t1',world.state.facts)
         self.assertNotIn(Decision('start','discard_t1'),model.legal(world.state))
+        self.assertNotIn(Decision('start','navigate_row_depot'),model.legal(world.state))
+        self.assertIn(Decision('start','place_t1'),model.legal(world.state))
+        world.apply(Decision('start','place_t1'))
+        world.apply(Decision('wait'))
+        self.assertIn('at row',world.state.facts)
+        self.assertIn('loaded t1',world.state.facts)
+        self.assertIn('hand-empty',world.state.facts)
+        self.assertIn(Decision('start','navigate_row_depot'),model.legal(world.state))
 
     def test_existing_adapters_do_not_silently_run_a_deterministic_projection(self):
         parsed,files,hashes = public()

@@ -17,7 +17,7 @@
 
 ## 같은 입력으로 실행
 
-[Tomato harvesting 관측 benchmark](data/benchmarks/tomato_harvesting/README.md)는 줄기 전체를 `detect`하고, pick을 완료해 손에 든 토마토 하나만 `scan`한다. 고정된 실제 분류는 해당 동작 종료 후 관측한다. Fresh이면 `place`로 수확 상자에 넣고 rotten이면 `discard`로 로봇 내부 쓰레기통에 버린다. `--instance benchmarks/tomato_harvesting`으로 입력을 점검한다. 기본 reference는 26초, 마감은 28초다. 관측 분기를 처리하는 baseline 연결은 추가 구현이 필요하며 현재는 `unsupported`로 표시한다.
+[Tomato harvesting 관측 benchmark](data/benchmarks/tomato_harvesting/README.md)는 BRL의 행동 의미에 맞춰 줄기 전체를 `detect`하고, pick을 완료해 손에 든 토마토 하나만 `scan`한다. 고정된 실제 분류는 해당 동작 종료 후 관측한다. Fresh이면 `place`로 로봇에 적재하고 rotten이면 `discard`로 로봇 내부 쓰레기통에 버린다. 이동은 빈손일 때만 가능하며 장비별 camera·scanner 자원은 구분하지 않는다. `--instance benchmarks/tomato_harvesting`으로 입력을 점검한다. 기본 reference는 20초, 마감은 28초다. 관측 분기를 처리하는 baseline 연결은 추가 구현이 필요하며 현재는 `unsupported`로 표시한다.
 
 ```bash
 # 01–07 전체의 입력과 지원 범위 확인. 외부 패키지 불필요
