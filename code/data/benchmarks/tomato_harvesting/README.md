@@ -1,5 +1,7 @@
 # Tomato harvesting — 줄기 단위 detect와 pick 후 scan
 
+줄기 4개·바구니·포장·급수·벌통·낙과를 논의하는 별도 [근무 환경 확장 초안](../tomato_shift_draft/scenario.robot.json)이 있다. 해당 폴더는 domain.pddl·problem.pddl·scenario.robot.json·scenarion.private.json 네 파일로 구성되며 아직 실행 adapter가 없다. 아래 기본 검증 환경과 구분한다.
+
 로봇 1대가 줄기 `stem1`의 토마토 `t1·t2·t3`를 처리한다. 실제 ripe/unripe·fresh/rotten 상태는 환경에 고정돼 있고, 해당 관측 행동이 끝나야 결과를 알 수 있다. 외생 이벤트와 센서 오류는 없다.
 
 행동 의미는 BRL의 [robot_skill.yaml](../../../../../08_BRL-CF/scripts/domain/tomato/robot_skill.yaml)을 기준으로 한다. BRL에서는 Sensing and Perception이 센서 입력을 symbolic observation으로 바꾸고, Planning Manager가 이를 이용해 symbolic action을 선택하고 robot skill을 호출한다. `detect`와 `scan`은 관측 대상과 반환 정보가 다른 행동이다. 별도 camera·scanner 장비나 장비별 자원 잠금을 가정하지 않는다. BRL의 질의·피드백 모듈과 관측 오류 모델은 이 기본 예제에 포함하지 않는다.

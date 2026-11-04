@@ -2,6 +2,39 @@
 
 실제 시간, 동시 작업, 실행 중 관측과 불확실성, 멀티로봇 작업 할당·스케줄링을 다루는 연구 공간이다. 현재는 temporal planning의 기본 모델과 기존 연구를 공부하고, 가사·로봇 환경에 적용할 때의 가정과 한계를 비교하는 단계다.
 
+## 프로젝트 공통 Docker 환경
+
+[Docker 설정·오류 해결 레시피](docs/DOCKER_RECIPE.md): 수정 파일, 최종 구성, 실행·재빌드 방법과 작업 중 발생한 오류 기록.
+
+호스트에 Docker를 설치하고 daemon을 실행한 뒤, 프로젝트 루트에서 실행한다.
+
+```bash
+./run_docker.sh
+```
+
+Docker 소켓의 `permission denied` 오류가 나면 스크립트가 `sudo docker`로 재시도한다. 요청되면 호스트 사용자 비밀번호를 입력한다. 컨테이너 실행 UID/GID는 원래 사용자를 유지한다. Daemon 중지 등 다른 연결 오류는 실제 오류 메시지를 출력하고 종료한다.
+
+컨테이너 전체의 기본 자원 한도는 **CPU 2코어 상당·메모리 12GiB·추가 swap 없음**이다. 이미지 재빌드 없이 다음 컨테이너 실행부터 적용한다. `TEMPORAL_DOCKER_CPUS=1 ./run_docker.sh`로 CPU 한도를 1코어 상당으로 바꿀 수 있고, 메모리는 `TEMPORAL_DOCKER_MEMORY`로 지정한다. 이미 실행 중인 컨테이너는 별도로 `docker update`하거나 종료 후 재접속해야 한다. 자세한 확인·변경 명령은 [Docker 레시피](docs/DOCKER_RECIPE.md#자원-제한과-현재-실행에-적용하기)에 있다.
+
+프로젝트 전체가 사용하는 `kist-temporal:local` 이미지가 없을 때만 빌드하고 Bash로 들어간다. 이후에는 기존 이미지로 바로 진입한다. 처음에는 이미지·패키지 다운로드에 네트워크가 필요하다. Dockerfile·의존성 또는 호스트 UID/GID가 바뀌면 `./run_docker.sh --rebuild`로 갱신한다. 일반 코드·데이터 수정에는 재빌드가 필요 없다. 컨테이너의 `/workspace`가 프로젝트 루트이며 코드·데이터·문서·planner·실험 결과를 모두 같은 경로에서 사용한다. 파일 변경과 결과는 호스트에 유지되고, Linux에서는 실행한 사용자의 UID/GID로 파일을 생성한다. `exit`으로 나오면 컨테이너를 제거한다.
+
+```bash
+# 컨테이너 안에서, 프로젝트 루트 기준으로 실행
+python3 code/00_changmin/main.py --instance paper/03_hosting_1 --solve
+python3 code/compare_baselines.py --instance paper/03_hosting_1 --search-time 1
+python3 -m unittest discover -s code/tests -v
+
+# 호스트에서 명령 하나만 실행한 뒤 종료할 수도 있다
+./run_docker.sh python3 code/compare_baselines.py --check-input
+./run_docker.sh python3 -m unittest discover -s code/05_MRTA/tests -v
+```
+
+컨테이너 안에서는 각 Python 진입점을 직접 실행한다. `compare_baselines.py --docker`나 baseline별 Docker 도우미는 기존 개별 이미지용 경로이므로 공통 환경에서는 사용하지 않는다. Docker socket을 컨테이너에 연결할 필요도 없다.
+
+공통 의존성은 루트 `requirements.txt`에서 관리한다. Python 3.10, TP-MCTS의 NumPy·NetworkX·dill, 문헌 도구의 requests를 포함하고 기본 Bash로 진입한다. 수정된 Unified Planning은 저장소에 포함된 버전을 사용한다. 현재 MRTA Python 구현은 MATLAB·Octave 없이 실행한다. Debian 저장소 통신 오류가 baseline 실행을 막지 않도록 APT 설치 단계는 사용하지 않는다. Git·curl·Poppler가 필요한 문헌 수집·PDF 도구는 해당 도구가 설치된 호스트에서 실행한다. 별도 원본 MATLAB 실행 환경과 LaTeX 조판 환경은 포함하지 않는다. 각 baseline의 `unsupported`·`unimplemented` 범위는 [코드 설명](code/README.md)을 따른다.
+
+스크립트는 다른 디렉터리에서 호출해도 이 프로젝트를 마운트한다. 필요하면 `TEMPORAL_DOCKER_IMAGE` 환경변수로 이미지 이름을 바꿀 수 있다.
+
 [구현·실행 안내](code/README.md): `00_changmin`은 유지하고, 01–07은 공통 `code/data` 입력·지원 여부를 확인한다. 실행 가능한 변형과 미지원·미구현 상태를 분리한다. [공통 입력 검증 결과](code/COMMON_INPUT_STATUS.md).
 
 ## 읽기 자료

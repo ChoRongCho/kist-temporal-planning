@@ -1,0 +1,217 @@
+{
+  "format": "tomato-shift-private-draft-1",
+  "status": "specification-only; no execution adapter",
+  "purpose": "Ground-truth initial hidden state and environment transition/observation rules; environment-only input.",
+  "time_unit": "second",
+  "hidden_state": {
+    "tomatoes": {
+      "t01": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t02": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t03": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t04": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t05": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t06": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t07": {
+        "ripeness": "unripe",
+        "quality": "fresh"
+      },
+      "t08": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t09": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t10": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t11": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t12": {
+        "ripeness": "unripe",
+        "quality": "fresh"
+      },
+      "t13": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t14": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t15": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t16": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t17": {
+        "ripeness": "ripe",
+        "quality": "rotten"
+      },
+      "t18": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t19": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t20": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t21": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t22": {
+        "ripeness": "ripe",
+        "quality": "rotten"
+      },
+      "t23": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t24": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      }
+    }
+  },
+  "transition_rules": {
+    "physical_actions": {
+      "source": "domain.pddl",
+      "semantics": "Use declared fixed durations, conditions and effects. No stochastic physical action failure is currently specified."
+    },
+    "automatic_processes": {
+      "water": {
+        "start": "immediately after press_water_switch ends",
+        "action": "automatic-water",
+        "duration_seconds": 60,
+        "credit": "water-dose added at shutoff only"
+      },
+      "cooldown": {
+        "start": "immediately after automatic-water ends",
+        "action": "automatic-cooldown",
+        "duration_seconds": 1800
+      },
+      "ownership": "environment-only; planner cannot omit, accelerate or delay these processes",
+      "implementation_note": "PDDL strict start/end separation epsilon and same-time boundary dispatch must be specified by adapter"
+    },
+    "hidden_labels": {
+      "initialization": "fixed per episode",
+      "evolution": "No ripening, decay or classification change is currently modeled. Falling changes physical status and obligations, not the stored classification."
+    },
+    "event_instances": [
+      {
+        "id": "fall-example",
+        "at": 900,
+        "tomato": "t07",
+        "preconditions": [
+          "on-vine(t07)",
+          "not currently targeted by a running pick"
+        ],
+        "if_preconditions_fail": "reject scenario during validation; do not silently drop the event",
+        "state_updates": [
+          "remove on-vine(t07)",
+          "add fallen(t07)",
+          "remove resolved(t07)"
+        ],
+        "new_obligation": {
+          "goal": "discarded(t07)",
+          "release": 900,
+          "deadline": 960
+        }
+      }
+    ]
+  },
+  "observation_rules": {
+    "detect": {
+      "scope": "all tomatoes linked to the stem by on-stem",
+      "when": "at action end",
+      "results": {
+        "ripe": [
+          "add observed-ripe(t)",
+          "remove observed-unripe(t)"
+        ],
+        "unripe": [
+          "add observed-unripe(t)",
+          "remove observed-ripe(t)",
+          "add resolved(t) only if on-vine(t); fallen fruit still needs disposal"
+        ]
+      }
+    },
+    "scan": {
+      "scope": "the held tomato only",
+      "when": "at action end",
+      "results": {
+        "fresh": [
+          "add observed-fresh(t)",
+          "remove observed-rotten(t)"
+        ],
+        "rotten": [
+          "add observed-rotten(t)",
+          "remove observed-fresh(t)"
+        ]
+      }
+    },
+    "prior": null,
+    "noise": false,
+    "external_events": {
+      "fall": {
+        "when": "at event occurrence",
+        "delivery": "immediate notification independent of robot location (draft assumption)",
+        "reveals": [
+          "tomato identity",
+          "known location",
+          "fallen status",
+          "new disposal obligation"
+        ],
+        "does_not_reveal": [
+          "ripeness",
+          "quality",
+          "future events"
+        ]
+      }
+    }
+  },
+  "information_boundary": {
+    "robot_inputs": [
+      "domain.pddl",
+      "problem.pddl",
+      "scenario.robot.json"
+    ],
+    "private_values_not_given_to_robot": [
+      "actual ripeness and quality",
+      "number of ripe/fresh fruit",
+      "future unexpected event instances"
+    ],
+    "exposure": "Publish only observations and newly arrived obligations at their defined delivery times.",
+    "model_vs_realization": "Environment truth is not automatically a planner belief model. Which transition/observation model descriptions are known to the planner remains to be specified; realized hidden labels and future unexpected events remain private."
+  }
+}
