@@ -1,0 +1,506 @@
+{
+  "date": "2026-11-05",
+  "status": "p3 restored to identical solved 2-garment, 3-dirty-room input; current meal plating deadlines retained; old OPTIC plan replayed successfully.",
+  "records": [
+    {
+      "instance": "p1",
+      "plan_source": "OPTIC search",
+      "planner_status": "solved",
+      "planner_reported_seconds": [
+        "7.77"
+      ],
+      "garments": 1,
+      "rooms": 3,
+      "initial_dirty_rooms": [
+        "kitchen"
+      ],
+      "action_count": 84,
+      "goal_count": 36,
+      "makespan_seconds": 33275.026,
+      "breakfast_cooked": 2490.011,
+      "dinner_cooked": 30330.004,
+      "dinner_preparation_start": 28800.001,
+      "meal_completion": {
+        "breakfast": {
+          "plating_start": 3145.019,
+          "plated_at": 3265.019,
+          "deadline": 3600
+        },
+        "dinner": {
+          "plating_start": 30985.012,
+          "plated_at": 31105.012,
+          "deadline": 32400
+        }
+      },
+      "all_user_intent_checks": "passed",
+      "input_sha256": {
+        "code/data/benchmarks/02_butler_fo/domain.pddl": "2cbeaf74c22f4a88a9c6c1be4e710eea6b9060b98e37c736cab925e27fd5e3c3",
+        "code/data/benchmarks/02_butler_fo/instance/p1.pddl": "2d066eaf0bba5cd069160cc94641e6b9da2ff411cbf07ecdb93128bde4d0535f"
+      },
+      "plan": "code/results/optic_fo/butler_fo_ybrwwpbm/p1.plan"
+    },
+    {
+      "instance": "p2",
+      "plan_source": "OPTIC search",
+      "planner_status": "solved",
+      "planner_reported_seconds": [
+        "26.77"
+      ],
+      "garments": 2,
+      "rooms": 3,
+      "initial_dirty_rooms": [
+        "kitchen",
+        "bedroom"
+      ],
+      "action_count": 92,
+      "goal_count": 38,
+      "makespan_seconds": 33290.035,
+      "breakfast_cooked": 1830.004,
+      "dinner_cooked": 30330.004,
+      "dinner_preparation_start": 28800.001,
+      "meal_completion": {
+        "breakfast": {
+          "plating_start": 3220.032,
+          "plated_at": 3340.032,
+          "deadline": 3600
+        },
+        "dinner": {
+          "plating_start": 31000.021,
+          "plated_at": 31120.021,
+          "deadline": 32400
+        }
+      },
+      "all_user_intent_checks": "passed",
+      "input_sha256": {
+        "code/data/benchmarks/02_butler_fo/domain.pddl": "2cbeaf74c22f4a88a9c6c1be4e710eea6b9060b98e37c736cab925e27fd5e3c3",
+        "code/data/benchmarks/02_butler_fo/instance/p2.pddl": "3b7e9b3c84a991d3dd56dd2641bf76c1153caf7b69af7e1ea5471f2f48d920ac"
+      },
+      "plan": "code/results/optic_fo/butler_fo_ybrwwpbm/p2.plan"
+    },
+    {
+      "instance": "p3",
+      "plan_source": "OPTIC search from identical restored 2-garment input; replayed again after restoration",
+      "planner_status": "solved",
+      "planner_reported_seconds": [
+        "11.13"
+      ],
+      "garments": 2,
+      "rooms": 3,
+      "initial_dirty_rooms": [
+        "kitchen",
+        "bedroom",
+        "laundry_room"
+      ],
+      "action_count": 101,
+      "goal_count": 38,
+      "makespan_seconds": 33290.035,
+      "breakfast_cooked": 1830.004,
+      "dinner_cooked": 30330.004,
+      "dinner_preparation_start": 28800.001,
+      "meal_completion": {
+        "breakfast": {
+          "plating_start": 3220.032,
+          "plated_at": 3340.032,
+          "deadline": 3600
+        },
+        "dinner": {
+          "plating_start": 31000.021,
+          "plated_at": 31120.021,
+          "deadline": 32400
+        }
+      },
+      "all_user_intent_checks": "passed",
+      "input_sha256": {
+        "code/data/benchmarks/02_butler_fo/domain.pddl": "2cbeaf74c22f4a88a9c6c1be4e710eea6b9060b98e37c736cab925e27fd5e3c3",
+        "code/data/benchmarks/02_butler_fo/instance/p3.pddl": "207cfec79edd4dbc6251c486713e91ca961f42ae2db052725cd98ce9069c8a2c"
+      },
+      "plan": "code/results/optic_fo/butler_fo_2y0ycpuz/p3.plan"
+    },
+    {
+      "instance": "p4",
+      "plan_source": "constructed reference for current domain; OPTIC search not rerun after meal deadline fix",
+      "planner_status": "not_run_for_current_domain",
+      "planner_reported_seconds": [],
+      "garments": 3,
+      "rooms": 4,
+      "initial_dirty_rooms": [
+        "kitchen",
+        "bedroom",
+        "laundry_room",
+        "living_room"
+      ],
+      "action_count": 123,
+      "goal_count": 43,
+      "makespan_seconds": 33890.045,
+      "breakfast_cooked": 1530.0030000000002,
+      "dinner_cooked": 30330.004,
+      "dinner_preparation_start": 28800.001,
+      "meal_completion": {
+        "breakfast": {
+          "plating_start": 1540.013,
+          "plated_at": 1660.013,
+          "deadline": 3600
+        },
+        "dinner": {
+          "plating_start": 30340.014,
+          "plated_at": 30460.014,
+          "deadline": 32400
+        }
+      },
+      "all_user_intent_checks": "passed",
+      "input_sha256": {
+        "code/data/benchmarks/02_butler_fo/domain.pddl": "2cbeaf74c22f4a88a9c6c1be4e710eea6b9060b98e37c736cab925e27fd5e3c3",
+        "code/data/benchmarks/02_butler_fo/instance/p4.pddl": "c82bc55d527fc33d3af1f912831e06b6a02cd7a1d8e50f04972e6c60c42260b3"
+      },
+      "plan": "code/results/butler_meal_deadline_fix_20261105_y4ea1qq_/references/p4.reference.plan"
+    },
+    {
+      "instance": "p5",
+      "plan_source": "constructed reference for current domain; OPTIC search not rerun after meal deadline fix",
+      "planner_status": "not_run_for_current_domain",
+      "planner_reported_seconds": [],
+      "garments": 3,
+      "rooms": 5,
+      "initial_dirty_rooms": [
+        "kitchen",
+        "bedroom",
+        "laundry_room",
+        "living_room",
+        "dining_room"
+      ],
+      "action_count": 138,
+      "goal_count": 46,
+      "makespan_seconds": 33890.045,
+      "breakfast_cooked": 1530.0030000000002,
+      "dinner_cooked": 30330.004,
+      "dinner_preparation_start": 28800.001,
+      "meal_completion": {
+        "breakfast": {
+          "plating_start": 1540.013,
+          "plated_at": 1660.013,
+          "deadline": 3600
+        },
+        "dinner": {
+          "plating_start": 30340.014,
+          "plated_at": 30460.014,
+          "deadline": 32400
+        }
+      },
+      "all_user_intent_checks": "passed",
+      "input_sha256": {
+        "code/data/benchmarks/02_butler_fo/domain.pddl": "2cbeaf74c22f4a88a9c6c1be4e710eea6b9060b98e37c736cab925e27fd5e3c3",
+        "code/data/benchmarks/02_butler_fo/instance/p5.pddl": "5b9e6e1b5092e2dff8a72016ca4b3ce897c609249316364022f934ae85728b1a"
+      },
+      "plan": "code/results/butler_meal_deadline_fix_20261105_y4ea1qq_/references/p5.reference.plan"
+    }
+  ],
+  "limits": {
+    "cpu_ids": [
+      0,
+      1
+    ],
+    "requested_cpu_cores": 2,
+    "memory_gib": 12,
+    "memory_limit_kind": "RLIMIT_AS",
+    "wall_seconds": 300,
+    "cpu_seconds": 300
+  },
+  "superseded_round": {
+    "path": "code/results/optic_fo/butler_fo_ckwj4m7w",
+    "reason": "Some final clean goals were missing when changing initial dirt; fixed before this final run."
+  },
+  "limitations": [
+    "focused custom replay, not VAL certification",
+    "do not label reference plans as OPTIC search success",
+    "offline FO tests do not establish a 5-second online guarantee"
+  ],
+  "final_result_counts": {
+    "optic_search_solutions": 3,
+    "constructed_reference_plans": 2,
+    "current_input_search_not_run": 2,
+    "current_input_search_time_limits": 0
+  },
+  "encoding_fix": {
+    "issue": "Changing initial dirty room state accidentally removed final clean goals in the first generated p2-p5.",
+    "correction": "Restored every room clean goal and reran all five instances.",
+    "regression": "Validator independently requires one final clean goal for every room; old weaker round is superseded."
+  },
+  "historical_records": [
+    {
+      "instance": "p3",
+      "plan_source": "constructed reference; OPTIC did not find a plan within the configured limit",
+      "planner_status": "wall_time_limit",
+      "planner_reported_seconds": [],
+      "garments": 3,
+      "rooms": 3,
+      "action_count": 102,
+      "goal_count": 40,
+      "makespan_seconds": 33890.045,
+      "breakfast_cooked": 1530.003,
+      "dinner_preparation_start": 28800.001,
+      "dinner_cooked": 30330.004,
+      "all_user_intent_checks": "passed",
+      "input_sha256": {
+        "code/data/benchmarks/butler_fo/domain.pddl": "6b349bba6eda84a64723606fa96d12b9fd63bb6eebea7d02bb0d78660b4a35a0",
+        "code/data/benchmarks/butler_fo/instance/p3.pddl": "c3f7b2d0a67109b6046a1e55eef2c57081191d088a101d08d12dd69d72396968"
+      },
+      "plan": "code/results/butler_reference_all_1793783271529109807/p3.reference.plan",
+      "superseded_on": "2026-11-05",
+      "reason": "p3 now starts with a clean laundry room; previous search result belongs to the old input"
+    },
+    {
+      "instance": "p3",
+      "plan_source": "OPTIC search; user run validated before changing p3 again",
+      "planner_status": "solved",
+      "planner_reported_seconds": [
+        "42.35"
+      ],
+      "garments": 3,
+      "rooms": 3,
+      "action_count": 93,
+      "goal_count": 40,
+      "makespan_seconds": 33290.035,
+      "breakfast_cooked": 1830.004,
+      "dinner_preparation_start": 28800.001,
+      "dinner_cooked": 30330.004,
+      "all_user_intent_checks": "passed",
+      "input_sha256": {
+        "code/data/benchmarks/butler_fo/domain.pddl": "6b349bba6eda84a64723606fa96d12b9fd63bb6eebea7d02bb0d78660b4a35a0",
+        "code/data/benchmarks/butler_fo/instance/p3.pddl": "593e676160b936eccd07f07d66593096cee5eeb50decd4e7d5f365c26dac9222"
+      },
+      "plan": "code/results/optic_fo/butler_fo_stcjxi40/p3.plan",
+      "initial_dirty_rooms": [
+        "kitchen",
+        "bedroom"
+      ],
+      "verification": "code/results/butler_p3_garments_only_review_20261105/verification.json",
+      "input_snapshot": "code/results/butler_p3_garments_only_review_20261105",
+      "superseded_on": "2026-11-05",
+      "reason": "p3 changed to 2 garments plus laundry-room cleaning after this successful 3-garment run"
+    },
+    {
+      "instance": "p1",
+      "plan_source": "OPTIC search",
+      "planner_status": "solved",
+      "planner_reported_seconds": [
+        "2.83"
+      ],
+      "garments": 1,
+      "rooms": 3,
+      "action_count": 82,
+      "goal_count": 36,
+      "makespan_seconds": 33275.026,
+      "breakfast_cooked": 2490.018,
+      "dinner_preparation_start": 28800.001,
+      "dinner_cooked": 30330.004,
+      "all_user_intent_checks": "passed",
+      "input_sha256": {
+        "code/data/benchmarks/butler_fo/domain.pddl": "6b349bba6eda84a64723606fa96d12b9fd63bb6eebea7d02bb0d78660b4a35a0",
+        "code/data/benchmarks/butler_fo/instance/p1.pddl": "2d066eaf0bba5cd069160cc94641e6b9da2ff411cbf07ecdb93128bde4d0535f"
+      },
+      "plan": "code/results/optic_fo/butler_fo_er7u1dwi/p1.plan",
+      "superseded_on": "2026-11-05",
+      "reason": "Meal deadline now includes plate_meal completion; old-domain results are historical and not current-contract evidence",
+      "valid_for_current_contract": false,
+      "archived_domain": "code/results/butler_meal_deadline_fix_20261105_y4ea1qq_/before/code/data/benchmarks/butler_fo/domain.pddl"
+    },
+    {
+      "instance": "p2",
+      "plan_source": "OPTIC search",
+      "planner_status": "solved",
+      "planner_reported_seconds": [
+        "37.90"
+      ],
+      "garments": 2,
+      "rooms": 3,
+      "action_count": 90,
+      "goal_count": 38,
+      "makespan_seconds": 33290.035,
+      "breakfast_cooked": 1830.004,
+      "dinner_preparation_start": 28800.001,
+      "dinner_cooked": 30330.004,
+      "all_user_intent_checks": "passed",
+      "input_sha256": {
+        "code/data/benchmarks/butler_fo/domain.pddl": "6b349bba6eda84a64723606fa96d12b9fd63bb6eebea7d02bb0d78660b4a35a0",
+        "code/data/benchmarks/butler_fo/instance/p2.pddl": "3b7e9b3c84a991d3dd56dd2641bf76c1153caf7b69af7e1ea5471f2f48d920ac"
+      },
+      "plan": "code/results/optic_fo/butler_fo_er7u1dwi/p2.plan",
+      "superseded_on": "2026-11-05",
+      "reason": "Meal deadline now includes plate_meal completion; old-domain results are historical and not current-contract evidence",
+      "valid_for_current_contract": false,
+      "archived_domain": "code/results/butler_meal_deadline_fix_20261105_y4ea1qq_/before/code/data/benchmarks/butler_fo/domain.pddl"
+    },
+    {
+      "instance": "p3",
+      "plan_source": "constructed reference for 2 garments and laundry-room cleaning; OPTIC not yet rerun",
+      "planner_status": "not_run_for_current_input",
+      "planner_reported_seconds": [],
+      "garments": 2,
+      "rooms": 3,
+      "action_count": 99,
+      "goal_count": 38,
+      "makespan_seconds": 33890.045,
+      "breakfast_cooked": 1530.003,
+      "dinner_preparation_start": 28800.001,
+      "dinner_cooked": 30330.004,
+      "all_user_intent_checks": "passed",
+      "input_sha256": {
+        "code/data/benchmarks/butler_fo/domain.pddl": "6b349bba6eda84a64723606fa96d12b9fd63bb6eebea7d02bb0d78660b4a35a0",
+        "code/data/benchmarks/butler_fo/instance/p3.pddl": "207cfec79edd4dbc6251c486713e91ca961f42ae2db052725cd98ce9069c8a2c"
+      },
+      "plan": "code/results/butler_p3_two_garments_cleaning_20261105/p3.reference.plan",
+      "initial_dirty_rooms": [
+        "kitchen",
+        "bedroom",
+        "laundry_room"
+      ],
+      "superseded_on": "2026-11-05",
+      "reason": "Meal deadline now includes plate_meal completion; old-domain results are historical and not current-contract evidence",
+      "valid_for_current_contract": false,
+      "archived_domain": "code/results/butler_meal_deadline_fix_20261105_y4ea1qq_/before/code/data/benchmarks/butler_fo/domain.pddl"
+    },
+    {
+      "instance": "p4",
+      "plan_source": "constructed reference; OPTIC did not find a plan within the configured limit",
+      "planner_status": "wall_time_limit",
+      "planner_reported_seconds": [],
+      "garments": 3,
+      "rooms": 4,
+      "action_count": 123,
+      "goal_count": 43,
+      "makespan_seconds": 33890.045,
+      "breakfast_cooked": 1530.003,
+      "dinner_preparation_start": 28800.001,
+      "dinner_cooked": 30330.004,
+      "all_user_intent_checks": "passed",
+      "input_sha256": {
+        "code/data/benchmarks/butler_fo/domain.pddl": "6b349bba6eda84a64723606fa96d12b9fd63bb6eebea7d02bb0d78660b4a35a0",
+        "code/data/benchmarks/butler_fo/instance/p4.pddl": "c82bc55d527fc33d3af1f912831e06b6a02cd7a1d8e50f04972e6c60c42260b3"
+      },
+      "plan": "code/results/butler_reference_all_1793783271529109807/p4.reference.plan",
+      "superseded_on": "2026-11-05",
+      "reason": "Meal deadline now includes plate_meal completion; old-domain results are historical and not current-contract evidence",
+      "valid_for_current_contract": false,
+      "archived_domain": "code/results/butler_meal_deadline_fix_20261105_y4ea1qq_/before/code/data/benchmarks/butler_fo/domain.pddl"
+    },
+    {
+      "instance": "p5",
+      "plan_source": "constructed reference; OPTIC did not find a plan within the configured limit",
+      "planner_status": "wall_time_limit",
+      "planner_reported_seconds": [],
+      "garments": 3,
+      "rooms": 5,
+      "action_count": 138,
+      "goal_count": 46,
+      "makespan_seconds": 33890.045,
+      "breakfast_cooked": 1530.003,
+      "dinner_preparation_start": 28800.001,
+      "dinner_cooked": 30330.004,
+      "all_user_intent_checks": "passed",
+      "input_sha256": {
+        "code/data/benchmarks/butler_fo/domain.pddl": "6b349bba6eda84a64723606fa96d12b9fd63bb6eebea7d02bb0d78660b4a35a0",
+        "code/data/benchmarks/butler_fo/instance/p5.pddl": "5b9e6e1b5092e2dff8a72016ca4b3ce897c609249316364022f934ae85728b1a"
+      },
+      "plan": "code/results/butler_reference_all_1793783271529109807/p5.reference.plan",
+      "superseded_on": "2026-11-05",
+      "reason": "Meal deadline now includes plate_meal completion; old-domain results are historical and not current-contract evidence",
+      "valid_for_current_contract": false,
+      "archived_domain": "code/results/butler_meal_deadline_fix_20261105_y4ea1qq_/before/code/data/benchmarks/butler_fo/domain.pddl"
+    },
+    {
+      "instance": "p3",
+      "plan_source": "OPTIC search",
+      "planner_status": "solved",
+      "planner_reported_seconds": [
+        "11.51"
+      ],
+      "garments": 2,
+      "rooms": 3,
+      "initial_dirty_rooms": [
+        "kitchen",
+        "bedroom",
+        "laundry_room"
+      ],
+      "action_count": 101,
+      "goal_count": 38,
+      "makespan_seconds": 33290.035,
+      "breakfast_cooked": 1830.004,
+      "dinner_cooked": 30330.004,
+      "dinner_preparation_start": 28800.001,
+      "meal_completion": {
+        "breakfast": {
+          "plating_start": 3220.032,
+          "plated_at": 3340.032,
+          "deadline": 3600
+        },
+        "dinner": {
+          "plating_start": 31000.021,
+          "plated_at": 31120.021,
+          "deadline": 32400
+        }
+      },
+      "all_user_intent_checks": "passed",
+      "input_sha256": {
+        "code/data/benchmarks/butler_fo/domain.pddl": "2cbeaf74c22f4a88a9c6c1be4e710eea6b9060b98e37c736cab925e27fd5e3c3",
+        "code/data/benchmarks/butler_fo/instance/p3.pddl": "207cfec79edd4dbc6251c486713e91ca961f42ae2db052725cd98ce9069c8a2c"
+      },
+      "plan": "code/results/optic_fo/butler_fo_ybrwwpbm/p3.plan",
+      "superseded_on": "2026-11-05",
+      "reason": "User restored original p3 workload: 3 garments with all 3 rooms initially dirty. This solved record uses 2 garments.",
+      "valid_for_current_input": false
+    },
+    {
+      "instance": "p3",
+      "plan_source": "constructed reference for restored original p3 workload with current plating deadlines; OPTIC search pending",
+      "planner_status": "not_run_for_current_input",
+      "planner_reported_seconds": [],
+      "garments": 3,
+      "rooms": 3,
+      "initial_dirty_rooms": [
+        "kitchen",
+        "bedroom",
+        "laundry_room"
+      ],
+      "action_count": 102,
+      "goal_count": 40,
+      "makespan_seconds": 33890.045,
+      "breakfast_cooked": 1530.003,
+      "dinner_cooked": 30330.004,
+      "dinner_preparation_start": 28800.001,
+      "meal_completion": {
+        "breakfast": {
+          "plating_start": 1540.013,
+          "plated_at": 1660.013,
+          "deadline": 3600
+        },
+        "dinner": {
+          "plating_start": 30340.014,
+          "plated_at": 30460.014,
+          "deadline": 32400
+        }
+      },
+      "all_user_intent_checks": "passed",
+      "input_sha256": {
+        "code/data/benchmarks/butler_fo/domain.pddl": "2cbeaf74c22f4a88a9c6c1be4e710eea6b9060b98e37c736cab925e27fd5e3c3",
+        "code/data/benchmarks/butler_fo/instance/p3.pddl": "c3f7b2d0a67109b6046a1e55eef2c57081191d088a101d08d12dd69d72396968"
+      },
+      "plan": "code/results/butler_p3_original_workload_20261105/p3.reference.plan",
+      "superseded_on": "2026-11-05",
+      "reason": "User reduced p3 garments back to 2; original 3-garment input is historical"
+    }
+  ],
+  "last_updated": "2026-11-05",
+  "meal_contract": {
+    "breakfast_plated_before_seconds": 3600,
+    "dinner_release_seconds": 28800,
+    "dinner_plated_before_seconds": 32400,
+    "origin": "08:00",
+    "boundary": "Half-open original TIL windows retained; completion must precede window closure."
+  },
+  "path_migration": {
+    "date": "2026-11-09",
+    "from": "butler_fo",
+    "to": "02_butler_fo",
+    "historical_records": "Original path labels preserved; PDDL bytes unchanged."
+  }
+}

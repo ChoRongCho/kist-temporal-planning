@@ -1,0 +1,212 @@
+{
+  "format": "po-private-draft-1",
+  "environment_only": true,
+  "world_id": "butler-po-fixed-p1-truth",
+  "source_fo_sha256": {
+    "domain": "2cbeaf74c22f4a88a9c6c1be4e710eea6b9060b98e37c736cab925e27fd5e3c3",
+    "problem": "2d066eaf0bba5cd069160cc94641e6b9da2ff411cbf07ecdb93128bde4d0535f"
+  },
+  "initial_hidden_state": {
+    "room_state": {
+      "bedroom": {
+        "untidy": false,
+        "tidy": true,
+        "vacuumed": true,
+        "mopped": true,
+        "clean": true
+      },
+      "laundry_room": {
+        "untidy": false,
+        "tidy": true,
+        "vacuumed": true,
+        "mopped": true,
+        "clean": true
+      }
+    }
+  },
+  "initial_world_is_fixed": true,
+  "unexpected_events": [],
+  "goal_arrivals": [],
+  "transition_rules": {
+    "physical_actions": "Identical fixed physical transitions/durations to FO. Maintain private physical room facts, not only public known-* flags.",
+    "knowledge_projection": "For deterministic successful robot actions, map public known-untidy/tidy/vacuumed/mopped/clean effects to the corresponding private physical state. Cooking completion dirties kitchen and invalidates ongoing vacuum pass, as in FO.",
+    "unknown_rooms": "Untouched room_state remains fixed until an agent physical action changes it. There is no spontaneous dirt/cleaning.",
+    "observation_update_order": "On inspect_room end, atomically return the queried current true vector, replace that room known-* facts, remove unknown/pending, add room-inspected, then let planner decide."
+  },
+  "observation_rules": [
+    {
+      "trigger": "inspect_room.end",
+      "location_parameter": "?l",
+      "read_private": "room_state[?l]",
+      "observation": "full queried room Boolean vector, without other rooms",
+      "remove": [
+        "room-unknown(?l)",
+        "room-observation-pending(?l)",
+        "all prior known-untidy/tidy/vacuumed/mopped/clean(?l)"
+      ],
+      "add": "known-P(?l) for exactly those P true in returned vector; room-inspected(?l)"
+    }
+  ],
+  "planner_projection": "Do not expose other room states or the hidden world index. Only queried vector, public deterministic outcomes and clock are returned.",
+  "source_fo_instance": "02_butler_fo/instance/p1.pddl",
+  "evaluation": {
+    "physical_goal": [
+      "and",
+      [
+        "cooked",
+        "breakfast"
+      ],
+      [
+        "cooked",
+        "dinner"
+      ],
+      [
+        "plated",
+        "breakfast"
+      ],
+      [
+        "plated",
+        "dinner"
+      ],
+      [
+        "stove-off"
+      ],
+      [
+        "stove-free"
+      ],
+      [
+        "dish-clean",
+        "pot1"
+      ],
+      [
+        "dish-stored",
+        "pot1"
+      ],
+      [
+        "pot-free",
+        "pot1"
+      ],
+      [
+        "object-at",
+        "pot1",
+        "kitchen"
+      ],
+      [
+        "dishwasher-free"
+      ],
+      [
+        "washed",
+        "laundry1"
+      ],
+      [
+        "dried",
+        "laundry1"
+      ],
+      [
+        "folded",
+        "shirt1"
+      ],
+      [
+        "stored-in",
+        "shirt1",
+        "wardrobe1"
+      ],
+      [
+        "washer-free"
+      ],
+      [
+        "dryer-free"
+      ],
+      [
+        "object-at",
+        "laundry_basket1",
+        "bedroom"
+      ],
+      [
+        "groceries-stored",
+        "groceries1"
+      ],
+      [
+        "bag-empty",
+        "shopping_bag1"
+      ],
+      [
+        "object-at",
+        "shopping_bag1",
+        "kitchen"
+      ],
+      [
+        "object-at",
+        "vacuum1",
+        "kitchen"
+      ],
+      [
+        "object-at",
+        "mop1",
+        "kitchen"
+      ],
+      [
+        "at",
+        "kitchen"
+      ],
+      [
+        "robot-idle"
+      ],
+      [
+        "hand-empty"
+      ],
+      [
+        "shift-open"
+      ],
+      [
+        "clean",
+        "kitchen"
+      ],
+      [
+        "floor-dry",
+        "kitchen"
+      ],
+      [
+        "floor-process-ready",
+        "kitchen"
+      ],
+      [
+        "clean",
+        "bedroom"
+      ],
+      [
+        "floor-dry",
+        "bedroom"
+      ],
+      [
+        "floor-process-ready",
+        "bedroom"
+      ],
+      [
+        "clean",
+        "laundry_room"
+      ],
+      [
+        "floor-dry",
+        "laundry_room"
+      ],
+      [
+        "floor-process-ready",
+        "laundry_room"
+      ]
+    ],
+    "semantics": "Evaluate unchanged original FO physical goals in the true environment state, with the same public time windows and shift end. Public problem goals are a conservative knowledge certificate, not a replacement for physical scoring.",
+    "planner_access": "Source-world provenance and physical initial goal truth stay private.",
+    "meal_deadlines": {
+      "breakfast": {
+        "release_seconds": 0,
+        "plated_before_seconds": 3600
+      },
+      "dinner": {
+        "release_seconds": 28800,
+        "plated_before_seconds": 32400
+      },
+      "boundary": "Existing TIL windows are half-open; OPTIC uses epsilon separation at their closing boundary."
+    }
+  }
+}

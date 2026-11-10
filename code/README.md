@@ -6,6 +6,7 @@
 |---|---|
 | [00_changmin](00_changmin/README.md) | 기존 구현 유지. 요청할 때만 비교 실행기에 포함 |
 | [01_TP_MCTS](01_TP_MCTS/README.md) | 원본 compiler·MDP·STN·MCTS. PDDL/config 입력, 실행은 `--solve` 필요 |
+| [01_TP_MCTS_CPP](01_TP_MCTS_CPP/README.md) | 독립 C++ Boolean/STN 경로 및 별도 `--online` 숫자·event-clock MCTS 확장. 번호가 붙은 tomato/butler FO 입력 지원 |
 | [02_HOPS](02_HOPS/README.md) | 논문에 착안한 single-outcome compilation·학습·temporal 재계획 변형 |
 | [03_OnPlan](03_OnPlan/README.md) | 논문에 착안한 primitive UCT·확률 rollout·temporal 변형 |
 | [04_RAE_UPOM](04_RAE_UPOM/README.md) | Operational method 실행·UPOM 선택·temporal 변형. PDDL에서는 제한된 자동 method 생성 |
@@ -17,7 +18,9 @@
 
 ## 같은 입력으로 실행
 
-[Tomato harvesting 관측 benchmark](data/benchmarks/tomato_harvesting/README.md)는 BRL의 행동 의미에 맞춰 줄기 전체를 `detect`하고, pick을 완료해 손에 든 토마토 하나만 `scan`한다. 고정된 실제 분류는 해당 동작 종료 후 관측한다. Fresh이면 `place`로 로봇에 적재하고 rotten이면 `discard`로 로봇 내부 쓰레기통에 버린다. 이동은 빈손일 때만 가능하며 장비별 camera·scanner 자원은 구분하지 않는다. `--instance benchmarks/tomato_harvesting`으로 입력을 점검한다. 기본 reference는 20초, 마감은 28초다. 관측 분기를 처리하는 baseline 연결은 추가 구현이 필요하며 현재는 `unsupported`로 표시한다.
+두 FO 도메인은 `./run/run_tp_mcts_fo.sh`로 별도 실행한다. 원본 Boolean TP-MCTS와 구분되는 UCT·도메인 휴리스틱 C++ 확장이며, 숫자 상태·고정 종료 queue·공개 달력·dispatch 전 계산시간과 5초 외부 응답 제한을 사용한다. 아래 공통 baseline 비교에는 아직 연결하지 않았다. [실행·범위 안내](01_TP_MCTS_CPP/README.md)를 따른다.
+
+[Tomato harvesting 관측 benchmark](data/benchmarks/fixtures/01_tomato_harvesting/README.md)는 BRL의 행동 의미에 맞춰 줄기 전체를 `detect`하고, pick을 완료해 손에 든 토마토 하나만 `scan`한다. 고정된 실제 분류는 해당 동작 종료 후 관측한다. Fresh이면 `place`로 로봇에 적재하고 rotten이면 `discard`로 로봇 내부 쓰레기통에 버린다. 이동은 빈손일 때만 가능하며 장비별 camera·scanner 자원은 구분하지 않는다. `--instance benchmarks/fixtures/01_tomato_harvesting`으로 입력을 점검한다. 기본 reference는 20초, 마감은 28초다. 관측 분기를 처리하는 baseline 연결은 추가 구현이 필요하며 현재는 `unsupported`로 표시한다.
 
 ```bash
 # 01–07 전체의 입력과 지원 범위 확인. 외부 패키지 불필요

@@ -15,11 +15,11 @@ from baseline_common.inputs import load, record
 from baseline_common.sensing import ObservationRequired, SensingWorld, load_environment
 from baseline_runtime.model import Decision
 
-FOLDER = CODE/'data/benchmarks/tomato_harvesting'
+FOLDER = CODE/'data/benchmarks/fixtures/01_tomato_harvesting'
 
 
 def public():
-    return load(argparse.Namespace(instance='benchmarks/tomato_harvesting',domain=None,
+    return load(argparse.Namespace(instance='benchmarks/fixtures/01_tomato_harvesting',domain=None,
                                    problem=None,config=None,scenario=None))
 
 

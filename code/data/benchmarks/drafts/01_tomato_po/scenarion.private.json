@@ -1,0 +1,228 @@
+{
+  "format": "po-private-draft-1",
+  "environment_only": true,
+  "world_id": "tomato-po-fixed-p2-truth",
+  "source_fo_sha256": {
+    "domain": "92dcad0cfb2e774112e05b9ebb6a73fd48ac2d95d0a10962e9ac04d7e04cd640",
+    "problem": "0fc29a63ee2d1819fec8bee1e3599c703d45dd84a26ba7fb34c7128b1d1822e0"
+  },
+  "initial_hidden_state": {
+    "tomato_labels": {
+      "t01": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t02": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t03": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t04": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t05": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t06": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t07": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t08": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t09": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t10": {
+        "ripeness": "ripe",
+        "quality": "fresh"
+      },
+      "t11": {
+        "ripeness": "unripe",
+        "quality": "not_applicable"
+      },
+      "t12": {
+        "ripeness": "ripe",
+        "quality": "rotten"
+      }
+    },
+    "initial_physical_resolved": [
+      "t11"
+    ]
+  },
+  "unexpected_events": [],
+  "goal_arrivals": [],
+  "transition_rules": {
+    "physical_actions": "Use public action conditions/effects plus actual hidden ripeness/quality consistency checks. All updates deterministic, all durations fixed. Known classifications must imply their true physical labels.",
+    "hidden_labels": "Fixed for whole episode; no ripening, spoilage, falling or random failures.",
+    "known_processes": "Dispatch appliance/cooldown ends at scheduled times; calendar windows are public. Do not let planner postpone end effects.",
+    "observation_update_order": "At sensor end, apply sensor physical end effects, evaluate hidden truth for queried object, apply one observation branch, consume pending, then expose observation to planner.",
+    "unripe_certificate": "Actual unripe-on-vine fruit is physically already resolved as in FO. Keep that initial truth hidden; inspection adds only its public resolved certificate, not a new physical task."
+  },
+  "observation_rules": [
+    {
+      "trigger": "inspect_ripeness.end",
+      "object_parameter": "?t",
+      "read_private": "tomato_labels[?t].ripeness",
+      "remove": [
+        "ripeness-observation-pending(?t)",
+        "unknown-ripeness(?t)"
+      ],
+      "branches": {
+        "ripe": {
+          "observation": "ripe",
+          "add": [
+            "known-ripe(?t)"
+          ]
+        },
+        "unripe": {
+          "observation": "unripe",
+          "add": [
+            "known-unripe(?t)",
+            "resolved(?t)"
+          ],
+          "requires_actual": "on-vine(?t)"
+        }
+      }
+    },
+    {
+      "trigger": "scan_quality.end",
+      "object_parameter": "?t",
+      "read_private": "tomato_labels[?t].quality",
+      "remove": [
+        "quality-observation-pending(?t)",
+        "unknown-quality(?t)"
+      ],
+      "branches": {
+        "fresh": {
+          "observation": "fresh",
+          "add": [
+            "known-fresh(?t)"
+          ]
+        },
+        "rotten": {
+          "observation": "rotten",
+          "add": [
+            "known-rotten(?t)"
+          ]
+        }
+      }
+    }
+  ],
+  "planner_projection": "Return only queried observation, public clock and known deterministic action outcomes. Never return the tomato_labels dictionary.",
+  "source_fo_instance": "01_tomato_fo/instance/p2.pddl",
+  "evaluation": {
+    "physical_goal": [
+      "and",
+      [
+        "resolved",
+        "t01"
+      ],
+      [
+        "resolved",
+        "t02"
+      ],
+      [
+        "resolved",
+        "t03"
+      ],
+      [
+        "resolved",
+        "t04"
+      ],
+      [
+        "resolved",
+        "t05"
+      ],
+      [
+        "resolved",
+        "t06"
+      ],
+      [
+        "resolved",
+        "t07"
+      ],
+      [
+        "resolved",
+        "t08"
+      ],
+      [
+        "resolved",
+        "t09"
+      ],
+      [
+        "resolved",
+        "t10"
+      ],
+      [
+        "resolved",
+        "t11"
+      ],
+      [
+        "resolved",
+        "t12"
+      ],
+      [
+        "at",
+        "depot"
+      ],
+      [
+        "stationary"
+      ],
+      [
+        "robot-idle"
+      ],
+      [
+        "hand-empty"
+      ],
+      [
+        "carrier-empty"
+      ],
+      [
+        "hive-closed",
+        "hive1"
+      ],
+      [
+        "hive-serviced",
+        "hive1"
+      ],
+      [
+        "basket-at",
+        "basket1",
+        "packing"
+      ],
+      [
+        "shift-open"
+      ],
+      [
+        "water-complete",
+        "stem1"
+      ],
+      [
+        "water-complete",
+        "stem2"
+      ],
+      [
+        "box-on-conveyor",
+        "box1"
+      ],
+      [
+        "box-on-conveyor",
+        "box2"
+      ]
+    ],
+    "semantics": "Evaluate unchanged original FO physical goals in the true environment state, with the same public time windows and shift end. Public problem goals are a conservative knowledge certificate, not a replacement for physical scoring.",
+    "planner_access": "Source-world provenance and physical initial goal truth stay private."
+  }
+}

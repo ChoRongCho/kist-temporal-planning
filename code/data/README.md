@@ -130,6 +130,6 @@ bash code/00_changmin/scripts/run_in_docker.sh \
 
 ## 공통 baseline 입력（2026-10-28）
 
-[Tomato harvesting 관측 benchmark](benchmarks/tomato_harvesting/README.md): BRL의 pick·place·discard·detect·scan·navigate 의미를 사용한다. Fresh 토마토는 로봇에 적재하고 rotten 토마토는 내부 쓰레기통에 버린 뒤 빈손으로 이동한다. Detect는 줄기 전체의 ripe/unripe를 한 번에 관측하고, scan은 pick 완료 후 손에 든 하나의 fresh/rotten만 관측한다. 외생 이벤트 없음, 고정 duration·선후관계·로봇의 단일 동작 실행·28초 마감. 장비별 camera·scanner 자원은 구분하지 않는다. `--instance benchmarks/tomato_harvesting`으로 선택하고 20초 reference 일정으로 입력과 시간 제약을 확인할 수 있다.
+[Tomato harvesting 관측 benchmark](benchmarks/fixtures/01_tomato_harvesting/README.md): BRL의 pick·place·discard·detect·scan·navigate 의미를 사용한다. Fresh 토마토는 로봇에 적재하고 rotten 토마토는 내부 쓰레기통에 버린 뒤 빈손으로 이동한다. Detect는 줄기 전체의 ripe/unripe를 한 번에 관측하고, scan은 pick 완료 후 손에 든 하나의 fresh/rotten만 관측한다. 외생 이벤트 없음, 고정 duration·선후관계·로봇의 단일 동작 실행·28초 마감. 장비별 camera·scanner 자원은 구분하지 않는다. `--instance benchmarks/fixtures/01_tomato_harvesting`으로 선택하고 20초 reference 일정으로 입력과 시간 제약을 확인할 수 있다.
 
 01–07의 공통 입력·지원 범위는 [code README](../README.md)와 [검증 보고서](../COMMON_INPUT_STATUS.md)에 정리했다. [독립 작업 2개](baselines/common_independent/README.md)는 05의 제한된 입력 변환도 검사할 수 있는 추가 예제다. 기존 25개 논문 입력은 변경하지 않았다.

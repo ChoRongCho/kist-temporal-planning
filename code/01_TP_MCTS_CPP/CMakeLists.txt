@@ -1,0 +1,38 @@
+cmake_minimum_required(VERSION 3.21)
+
+# Prefer a system compiler; requirements-build.txt supplies Zig when needed.
+if(NOT CMAKE_CXX_COMPILER AND NOT CMAKE_TOOLCHAIN_FILE AND "$ENV{CXX}" STREQUAL "")
+    find_program(TP_MCTS_SYSTEM_CXX NAMES c++ g++ clang++)
+    if(NOT TP_MCTS_SYSTEM_CXX)
+        set(CMAKE_TOOLCHAIN_FILE "${CMAKE_CURRENT_LIST_DIR}/cmake/zig-toolchain.cmake"
+            CACHE FILEPATH "Portable C++ compiler")
+    endif()
+endif()
+
+project(tp_mcts VERSION 1.0 LANGUAGES CXX)
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+add_library(tp_mcts_core OBJECT
+    src/model.cc
+    src/stn.cc
+    src/heuristic.cc
+    src/values.cc
+    src/search.cc
+    src/c_api.cc
+    src/online_model.cc
+    src/online_search.cc
+    src/online_protocol.cc
+)
+target_include_directories(tp_mcts_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_compile_features(tp_mcts_core PUBLIC cxx_std_17)
+set_target_properties(tp_mcts_core PROPERTIES CXX_EXTENSIONS OFF)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(tp_mcts_core PRIVATE -ffp-contract=off)
+endif()
+
+add_executable(tp_mcts src/main.cc)
+target_link_libraries(tp_mcts PRIVATE tp_mcts_core)
+install(TARGETS tp_mcts RUNTIME DESTINATION bin)

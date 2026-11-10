@@ -37,7 +37,23 @@ python3 -m unittest discover -s code/tests -v
 
 [구현·실행 안내](code/README.md): `00_changmin`은 유지하고, 01–07은 공통 `code/data` 입력·지원 여부를 확인한다. 실행 가능한 변형과 미지원·미구현 상태를 분리한다. [공통 입력 검증 결과](code/COMMON_INPUT_STATUS.md).
 
+## FO 벤치마크 OPTIC 실행
+
+[run/run_optic_fo.sh](run/run_optic_fo.sh) 맨 위의 변수만 수정한 뒤 실행한다.
+
+```bash
+./run/run_optic_fo.sh
+```
+
+현재 선택은 `02_butler_fo`의 `p3`, OPTIC 옵션 `-N`, CPU 최대 2개, 프로세스 가상 메모리 12GiB, 인스턴스당 경과시간·CPU 시간 300초다. `BENCHMARK="01_tomato_fo"`, `INSTANCES=("p1" "p2")`처럼 바꾸면 순서대로 실행한다. `INSTANCES=("all")`은 해당 도메인의 `instance/*.pddl` 전체를 실행한다. 여러 인스턴스를 병렬로 실행하지 않는다.
+
+다른 디렉터리나 프로젝트 Docker 안에서도 호출할 수 있다. Python 3 표준 라이브러리로 planner 프로세스의 CPU affinity·가상 메모리·시간을 제한하며, Docker에서는 컨테이너 자원 한도도 함께 적용된다. 결과는 `code/results/optic_fo/`의 실행별 폴더에 `.log`·성공한 `.plan`·입력 해시와 상태를 담은 `summary.json`으로 저장한다. 종료 코드만으로 성공을 판정하지 않고 OPTIC의 `Solution Found` 출력도 확인한다. 이 스크립트는 계획 탐색과 기록을 수행하며 별도의 계획 유효성 검사기는 아니다.
+
+[벤치마크 목록·PO 초안·승격 입력](code/data/benchmarks/README.md): 집사/토마토 FO, PO 설계 상태, 검증 명령과 원본 TP-MCTS 입력을 구분한다.
+
 ## 읽기 자료
+
+두 FO 도메인의 C++ 온라인 실행은 `./run/run_tp_mcts_fo.sh`를 사용한다. 상단 변수에서 도메인·인스턴스·한도를 수정한다. 기본값은 두 도메인의 p1–p5를 순서대로 실행하며, CPU 2개·메모리 12GiB·결정 5초·인스턴스 60초 한도를 적용한다. `./run/run_tp_mcts_fo.sh --benchmarks 02_butler_fo --instances p1`로 하나만 실행할 수도 있다. [C++ 온라인 확장 안내](code/01_TP_MCTS_CPP/README.md)에 빌드·검증과 원본 TP-MCTS와의 차이를 정리했다.
 
 - [리뷰 읽기 안내](docs/review/01_읽기_안내.md): 번호순으로 정리한 한글 리뷰 문서와 그림·지도 안내.
 - [Temporal Planning의 계보와 네 축](docs/review/03_시간_계획의_계보와_연구_지도.md): Action·Timeline·시간 네트워크의 연결부터 보기. [클릭형 지도](asset/review/html/temporal_research_map.html).
