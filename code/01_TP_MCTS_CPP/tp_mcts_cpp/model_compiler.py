@@ -24,5 +24,6 @@ def fact_index(problem):
     facts = set(problem.initial_values) | set(problem.goals)
     for action in problem.actions:
         facts.update(action.pos_preconditions | action.neg_preconditions | action.add_effects | action.del_effects)
+        for effect in action.probabilistic_effects:facts.update(effect.fluents)
     ordered = sorted(facts, key=str)
     return ordered, {fact: index for index, fact in enumerate(ordered)}

@@ -26,5 +26,5 @@ ninja_binary="$("$PYTHON" -c 'import pathlib,ninja; candidates=[pathlib.Path(nin
   -DPython3_EXECUTABLE="$(command -v "$PYTHON")" \
   -DCMAKE_MAKE_PROGRAM="$ninja_binary" -DTP_MCTS_PORTABLE=ON
 "$cmake_binary" --build "$BUILD_DIR" --parallel "$BUILD_JOBS"
-printf 'CLOSE\n' | "$BUILD_DIR/tp_mcts" --online-server
+printf 'CLOSE\n' | "$BUILD_DIR/tp_mcts" --server
 echo "완료: $BUILD_DIR/tp_mcts (호스트·Docker 공통 정적 바이너리)"

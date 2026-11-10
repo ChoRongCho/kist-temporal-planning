@@ -13,7 +13,7 @@ def load_reference():
 
 
 class PythonPlanner:
-    def __init__(self, problem, reference):
+    def __init__(self, problem, reference, k=10):
         self.reference = reference
         self.mdp = reference[2](problem, discount_factor=.95)
         self.state, self.stn, self.previous = self.mdp.initial_state(), reference[4](self.mdp), None
@@ -22,6 +22,7 @@ class PythonPlanner:
         self.facts, self.fact_ids = fact_index(problem)
         self.search = None
         self.selection = "rootInterval"
+        self.k=k
 
     def snapshot(self, probe=False):
         result = {"state": sorted(self.fact_ids[f] for f in self.state.predicates),
@@ -41,9 +42,9 @@ class PythonPlanner:
 
     def decide(self, depth=40, constant=10, selection="rootInterval", iterations=None, seconds=.1, details=False):
         began = time.perf_counter()
-        solver = self.reference[3](self.mdp, None, self.state, depth, constant, self.stn, selection, 10, self.previous)
+        solver = self.reference[3](self.mdp, None, self.state, depth, constant, self.stn, selection, self.k, self.previous)
         self.search, self.selection = solver, selection
-        choose = solver.selection_root_interval if selection == "rootInterval" else solver.selection
+        choose = solver.selection_root_interval if selection == "rootInterval" else solver.selection_max if selection=='max' else solver.selection
         count = 0
         if iterations is not None:
             for _ in range(iterations):
@@ -66,7 +67,8 @@ class PythonPlanner:
                 result["actions"].append({"id": self.action_ids[action.name], "visits": int(node.count),
                     "value": node.value if node.count else None,
                     "lower": node.max_interval()[0] if node.count and selection == "rootInterval" else None,
-                    "upper": node.max_interval()[1] if node.count and selection == "rootInterval" else None})
+                    "upper": node.max_interval()[1] if node.count and selection == "rootInterval" else None,
+                    "outcome_states": [sorted(self.fact_ids[f] for f in state.predicates) for state in node.children]})
         return result
 
     def apply(self, action, native_time=None):

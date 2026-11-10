@@ -8,6 +8,7 @@
 #include <ostream>
 #include <sstream>
 #include <string>
+#include <stdexcept>
 
 namespace tp {
 void number(std::ostream& out, double value) {
@@ -39,7 +40,7 @@ void tp_destroy(void* handle) { delete static_cast<tp::Session*>(handle); }
 const char* tp_decide(void* handle, int depth, double constant, int interval, int iterations, double seconds, int details) {
     return tp::respond([&](std::ostream& out) {
         auto& s = *static_cast<tp::Session*>(handle);
-        auto decision = s.decide(depth, constant, interval != 0, iterations, seconds);
+        auto decision = s.decide(depth, constant, interval, iterations, seconds);
         int chosen = decision.action, count = decision.iterations;
         double elapsed = decision.seconds;
         out << "{\"action\":" << chosen << ",\"iterations\":" << count << ",\"root_visits\":" << s.root->stats.count
@@ -53,6 +54,9 @@ const char* tp_decide(void* handle, int depth, double constant, int interval, in
                 if (a->stats.count) tp::number(out, a->stats.value(s.interval_mode)); else out << "null";
                 out << ",\"lower\":"; if (a->stats.count && s.interval_mode) tp::number(out, a->stats.best_lower); else out << "null";
                 out << ",\"upper\":"; if (a->stats.count && s.interval_mode) tp::number(out, a->stats.best_upper); else out << "null";
+                out << ",\"outcome_states\":[";bool first_child=true;
+                for(const auto& child:a->children){if(!first_child)out<<',';first_child=false;tp::bits(out,child->state,s.model.facts);}
+                out << ']';
                 out << '}';
             }
             out << ']';
@@ -85,7 +89,7 @@ const char* tp_snapshot(void* handle, int probe) {
             out << ",\"candidates\":["; first = true;
             for (const auto& a : root->actions) {
                 if (!first) out << ','; first = false;
-                auto child = s.node(s.model.step(s.state, a->action), 1, &a->stn, a->event, true);
+                auto child = s.node(s.model.step(s.state, a->action,s.random), 1, &a->stn, a->event, true);
                 auto bounds = a->stn.interval(a->event);
                 out << "{\"id\":" << a->action << ",\"heuristic\":"; tp::number(out, s.estimate(*child));
                 out << ",\"lower\":"; tp::number(out, bounds.first);
@@ -94,6 +98,13 @@ const char* tp_snapshot(void* handle, int probe) {
             out << ']';
         }
         out << '}';
+    });
+}
+const char* tp_configure(void* handle,unsigned long long seed,int k) {
+    return tp::respond([&](std::ostream& out){
+        if(k<=0)throw std::runtime_error("k must be positive");
+        auto& s=*static_cast<tp::Session*>(handle);
+        s.random.seed(seed);s.k=k;out<<"{\"configured\":true}";
     });
 }
 } // extern C

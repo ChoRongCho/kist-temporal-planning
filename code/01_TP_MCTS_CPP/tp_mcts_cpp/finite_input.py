@@ -1,0 +1,222 @@
+"""Finite numeric PDDL -> Boolean input for the unchanged reference algorithm.
+
+Quantities are enumerated exactly within explicit capacities/targets. No
+domain agenda, progress reward or relaxed numeric heuristic is introduced.
+Durations use integer milliseconds only while passing the upstream compiler;
+the native export converts them back to seconds before PTRPG/STN evaluation.
+"""
+from dataclasses import dataclass
+from itertools import product
+from fractions import Fraction
+
+from .pddl_adapter import InputError
+from .online_model import OnlineModel
+from .model_compiler import load_model_compiler, fact_index
+from .cpp_backend import export_model
+
+
+@dataclass
+class Variant:
+    name: str
+    original: int
+    duration: int
+    conditions: dict
+    effects: dict
+    calendar: bool = False
+
+
+class FiniteInput:
+    def __init__(self, domain, problem, max_groundings=200000):
+        self.physical = m = OnlineModel(domain, problem, max_groundings)
+        self.scale = 1000
+        self.bounds = {}
+        changed = {tuple(e[1]) for a in m.actions for effects in a.effects.values()
+                   for e in effects if e[0] in ('increase', 'decrease')}
+        def number_reads(x):
+            if not isinstance(x,list): return set()
+            if all(isinstance(y,str) for y in x) and tuple(x) in changed: return {tuple(x)}
+            return set().union(*(number_reads(y) for y in x))
+        read = set()
+        for a in m.actions:
+            read.update(number_reads(a.duration))
+            for terms in a.conditions.values():
+                for term in terms: read.update(number_reads(term))
+            for terms in a.effects.values():
+                for term in terms:
+                    if term[0] in ('increase','decrease'): read.update(number_reads(term[2]))
+        for goal in m.goals: read.update(number_reads(goal))
+        # A write-only counter such as loaded-count cannot affect any future
+        # guard/effect/duration/goal. Project it out of planning instead of
+        # inventing a capacity bound not present in PDDL. Replay retains it.
+        self.bookkeeping = changed - read
+        changed = read
+        for key in sorted(changed):
+            initial = m.initial_numbers[key]
+            if key[0] in ('basket-count', 'box-count'):
+                upper = m.initial_numbers[(key[0].replace('count', 'capacity'), *key[1:])]
+            elif key[0] == 'water-delivered':
+                upper = m.initial_numbers[('water-target', *key[1:])]
+            elif key == ('ingredient-portions',):
+                upper = initial + sum(v for k,v in m.initial_numbers.items() if k[0] == 'grocery-portions')
+            else:
+                raise InputError(f'No finite bound registered for numeric fluent {key}')
+            if initial != int(initial) or upper != int(upper) or not 0 <= initial <= upper <= 1000:
+                raise InputError(f'Expected bounded nonnegative integer quantity: {key}')
+            self.bounds[key] = range(int(upper)+1)
+        self.initial = set(m.initial_facts)
+        self.initial.update(self.number_fact(k, int(m.initial_numbers[k])) for k in self.bounds)
+        self.goals = {tuple(g) for g in m.goals if g[0] not in ('not', '=', '<', '<=', '>', '>=')}
+        if len(self.goals) != len(m.goals):
+            raise InputError('Reference adapter currently requires positive Boolean final goals')
+        self.variants = []
+        for gid, a in enumerate(m.actions):
+            refs = set()
+            def collect(x):
+                if isinstance(x, list):
+                    if x and all(isinstance(v,str) for v in x) and tuple(x) in changed:
+                        refs.add(tuple(x))
+                    else:
+                        for child in x: collect(child)
+            for terms in a.conditions.values():
+                for term in terms: collect(term)
+            for effects in a.effects.values():
+                for term in effects:
+                    if term[0] in ('increase', 'decrease'):
+                        if tuple(term[1]) not in self.bookkeeping:
+                            refs.add(tuple(term[1])); collect(term[2])
+            keys = sorted(refs)
+            idle = ('@idle', str(gid))
+            self.initial.add(idle); self.goals.add(idle)
+            for values in product(*(self.bounds[k] for k in keys)):
+                binding = dict(zip(keys, values))
+                conditions = {s: [] for s in ('start', 'overall', 'end')}
+                effects = {s: [] for s in ('start', 'end')}
+                valid = True
+                stages = dict(binding)
+                for stage in ('start', 'overall', 'end'):
+                    for term in a.conditions[stage]:
+                        if term[0] in ('=', '<', '<=', '>', '>='):
+                            valid &= self.compare(term, stages)
+                            read = self.references(term)
+                            conditions[stage].extend((self.number_fact(k, stages[k]), True) for k in read)
+                        else:
+                            conditions[stage].append((tuple(term[1]), False) if term[0]=='not' else (tuple(term), True))
+                    if stage in effects:
+                        before = dict(stages)
+                        updates = {}
+                        for term in a.effects[stage]:
+                            if term[0] in ('increase', 'decrease'):
+                                k = tuple(term[1]); delta = self.value(term[2], before) * (1 if term[0]=='increase' else -1)
+                                if k in self.bookkeeping: continue
+                                updates[k] = updates.get(k, before[k]) + delta
+                            else:
+                                effects[stage].append((tuple(term[1]), False) if term[0]=='not' else (tuple(term), True))
+                        for key, value in updates.items():
+                            if value != int(value):
+                                raise InputError(f'Finite quantity adapter requires integral updates: {key}')
+                            valid &= value in self.bounds[key]
+                            effects[stage].extend([(self.number_fact(key, before[key]), False),
+                                                   (self.number_fact(key, int(value)), True)])
+                            stages[key] = int(value)
+                        # Fix the old value for numeric writes, even if the
+                        # source condition only tests an inequality or no number.
+                        conditions[stage].extend((self.number_fact(k, before[k]), True) for k in updates)
+                if not valid: continue
+                conditions['start'].append((idle, True))
+                effects['start'].append((idle, False)); effects['end'].append((idle, True))
+                name = f'g{gid}v{len(self.variants)}'
+                duration = Fraction(str(self.value(a.duration, binding))) * self.scale
+                if duration.denominator != 1:
+                    raise InputError('Reference adapter requires durations with millisecond precision')
+                self.variants.append(Variant(name, gid, int(duration), conditions, effects))
+                if len(self.variants) > max_groundings:
+                    raise InputError('Finite numeric expansion budget exceeded')
+        calendar = {}
+        for t, terms in m.calendar: calendar.setdefault(t, []).extend(terms)
+        for i, (t, terms) in enumerate(sorted(calendar.items())):
+            marker = ('@calendar-started', str(i))
+            effects = [(tuple(e[1]), False) if e[0]=='not' else (tuple(e), True) for e in terms]
+            duration = Fraction(str(t)) * self.scale
+            if duration.denominator != 1: raise InputError('Calendar requires millisecond precision')
+            self.variants.append(Variant(f'calendar{i}', -1, int(duration),
+                {'start':[(marker,False)],'overall':[],'end':[]},
+                {'start':[(marker,True)],'end':effects}, True))
+        self.by_name = {v.name:v for v in self.variants}
+
+    @staticmethod
+    def number_fact(key, value):
+        return ('@quantity', *key, str(value))
+
+    def references(self, x):
+        if not isinstance(x, list): return set()
+        if all(isinstance(y,str) for y in x) and tuple(x) in self.bounds: return {tuple(x)}
+        return set().union(*(self.references(y) for y in x))
+
+    def value(self, x, binding):
+        if not isinstance(x, list): return float(x)
+        if x[0]=='+': return self.value(x[1],binding)+self.value(x[2],binding)
+        if x[0]=='-': return self.value(x[1],binding)-self.value(x[2],binding)
+        key = tuple(x)
+        return binding[key] if key in binding else self.physical.initial_numbers[key]
+
+    def compare(self, x, binding):
+        a,b = self.value(x[1],binding),self.value(x[2],binding)
+        return {'=':a==b,'<':a<b,'<=':a<=b,'>':a>b,'>=':a>=b}[x[0]]
+
+    def compile(self, package=None):
+        if package is None:
+            up, converter = load_model_compiler()
+        else:
+            up, converter = package
+        sh = up.shortcuts
+        problem = up.model.Problem('finite_'+self.physical.name)
+        facts = set(self.initial) | self.goals
+        for v in self.variants:
+            for stages in (v.conditions, v.effects):
+                for terms in stages.values(): facts.update(f for f,_ in terms)
+        self.fluents = {f: up.model.Fluent(f'fact{i}', sh.BoolType()) for i,f in enumerate(sorted(facts))}
+        for f,fluent in self.fluents.items():
+            problem.add_fluent(fluent, default_initial_value=False)
+            if f in self.initial: problem.set_initial_value(fluent,True)
+        timings={'start':sh.StartPreconditionTiming,'overall':sh.OverallPreconditionTiming,'end':sh.EndPreconditionTiming}
+        for v in self.variants:
+            a=up.model.DurativeAction(v.name);a.set_fixed_duration(v.duration)
+            for stage, terms in v.conditions.items():
+                for f,value in dict(terms).items():
+                    # The upstream model rejects redundant endpoint + overall
+                    # entries. Overall already implies both required endpoints
+                    # here because the truth is not changed by this action.
+                    if stage != 'overall' and (f,value) in v.conditions['overall']:
+                        continue
+                    a.add_precondition(timings[stage](),self.fluents[f],value)
+            for stage,terms in v.effects.items():
+                add = a.add_start_effect if stage=='start' else a.add_effect
+                for f,value in terms: add(self.fluents[f],value)
+            problem.add_action(a)
+        for f in self.goals: problem.add_goal(self.fluents[f])
+        problem.set_deadline(sh.Timing(delay=int(self.physical.horizon*self.scale),timepoint=sh.Timepoint(sh.TimepointKind.START)))
+        self.converted=converter(problem).converted_problem
+        self.actions=list(self.converted.actions)
+        calendar_names={v.name for v in self.variants if v.calendar}
+        calendar_snaps=[a for a in self.actions if a.name.split('_',1)[1] in calendar_names]
+        calendar_execution={f for a in calendar_snaps for f in a.add_effects if f.fluent().name=='inExecution'}
+        # TIL dummy intervals share time zero. Their endpoint effects may
+        # deliberately flip the same window at distinct fixed times. They are
+        # not conflicting physical activities: STN fixes their endpoint order.
+        # Retain every calendar-vs-physical mutex and only remove dummy-vs-dummy.
+        for a in calendar_snaps: a._neg_preconditions.difference_update(calendar_execution)
+        self.fact_order,self.fact_ids=fact_index(self.converted)
+        self.decode_ids={self.fact_ids[fluent()]:f for f,fluent in self.fluents.items()}
+        return self.converted
+
+    def serialize(self):
+        if not hasattr(self,'converted'): self.compile()
+        return export_model(self.converted, time_scale=self.scale, epsilon=.001,
+            initial_starts=[f'start_{v.name}' for v in self.variants if v.calendar])
+
+    def decode(self, state):
+        fs={self.decode_ids[i] for i in state if i in self.decode_ids}
+        numbers=dict(self.physical.initial_numbers)
+        for f in fs:
+            if f[0]=='@quantity': numbers[f[1:-1]]=int(f[-1])
+        return sorted(f for f in fs if not f[0].startswith('@')),numbers

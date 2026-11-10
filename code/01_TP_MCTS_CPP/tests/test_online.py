@@ -225,7 +225,7 @@ class NativeTests(unittest.TestCase):
 
     def test_full_online_p1_and_independent_invalid_trace_rejection(self):
         with tempfile.TemporaryDirectory(prefix='tomato-online-test-') as out:
-            r = subprocess.run([sys.executable, '-B', str(PLANNER/'main.py'), '--online',
+            r = subprocess.run([sys.executable, '-B', str(PLANNER/'main.py'), '--experimental-online',
                 '--domain', str(FOLDER/'domain.pddl'), '--problem', str(FOLDER/'instance/p1.pddl'),
                 '--search-time', '0.5', '--search-iterations', '16', '--max-steps', '120', '--output', out],
                 capture_output=True, text=True, timeout=65)

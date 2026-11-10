@@ -27,7 +27,8 @@ class EpisodeTimeout(TimeoutError):
 
 
 class NativeOnline:
-    def __init__(self, model, seed=0, memory_gb=12, cpu_cores=2):
+    def __init__(self, model, seed=0, memory_gb=12, cpu_cores=2,
+                 server='--online-server', protocol='TPMCTS_ONLINE1'):
         self.binary = online_binary()
         self.buffer = b''
         self.selector = selectors.DefaultSelector()
@@ -41,15 +42,16 @@ class NativeOnline:
         import tempfile
         self.stderr = tempfile.TemporaryFile()
         try:
-            self.process = subprocess.Popen([str(self.binary), '--online-server'], stdin=subprocess.PIPE,
+            self.process = subprocess.Popen([str(self.binary), server], stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE, stderr=self.stderr, preexec_fn=limits)
             self.selector.register(self.process.stdout, selectors.EVENT_READ)
             hello = self.read(time.monotonic() + 5)
-            if hello != {'protocol': 'TPMCTS_ONLINE1', 'abi': 1}:
+            if hello != {'protocol': protocol, 'abi': 1}:
                 raise InputError('Rebuild the native executable: online protocol unavailable')
             payload = model.serialize()
             self.request(f'MODEL {len(payload.encode())}\n' + payload, time.monotonic() + 5)
-            self.request(f'SEED {seed}\n', time.monotonic() + 5)
+            if protocol == 'TPMCTS_ONLINE1':
+                self.request(f'SEED {seed}\n', time.monotonic() + 5)
         except BaseException:
             self.close()
             raise
@@ -62,7 +64,7 @@ class NativeOnline:
             data = os.read(self.process.stdout.fileno(), 65536)
             if not data:
                 self.stderr.seek(0)
-                raise RuntimeError('Native online executable exited: ' + self.stderr.read()[-2000:].decode(errors='replace'))
+                raise RuntimeError(f'Native executable exited (code {self.process.poll()}): ' + self.stderr.read()[-2000:].decode(errors='replace'))
             self.buffer += data
         line, self.buffer = self.buffer.split(b'\n', 1)
         result = json.loads(line)

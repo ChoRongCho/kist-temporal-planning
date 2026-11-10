@@ -13,7 +13,7 @@ struct ActionNode {
     int action, event;
     STN stn;
     Values stats;
-    std::unique_ptr<StateNode> child;
+    std::vector<std::unique_ptr<StateNode>> children;
 
     ActionNode(int action, int event, STN stn);
     ~ActionNode();
@@ -25,6 +25,7 @@ struct StateNode {
     const STN* incoming;
     bool has_parent;
     Values stats;
+    double initial_reward=0;
     std::vector<std::unique_ptr<ActionNode>> actions;
 
     StateNode(Bits state, int depth, const STN* stn, bool has_parent);
@@ -40,13 +41,16 @@ struct Session {
     int previous = -1, depth_limit = 40;
     double exploration = 10;
     bool interval_mode = true;
+    bool max_mode = false;
+    int k=10;
+    Random random;
     std::unique_ptr<StateNode> root;
     uint64_t nodes = 0, evaluations = 0;
 
     explicit Session(const char* data);
-    Decision decide(int depth, double constant, bool interval, int iterations, double seconds);
+    Decision decide(int depth, double constant, int mode, int iterations, double seconds);
     void apply(int action, bool use_override, double override_time);
-    std::unique_ptr<StateNode> node(Bits state, int depth, const STN* incoming, int previous, bool has_parent);
+    std::unique_ptr<StateNode> node(Bits state, int depth, const STN* incoming, int previous, bool has_parent, bool initialize_max=false);
     double estimate(const StateNode& node);
 
 private:

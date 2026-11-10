@@ -6,7 +6,7 @@
 
 namespace tp {
 
-STN::STN(double deadline) : adjacency(2), distances(2, 0) {
+STN::STN(double deadline, double gap) : adjacency(2), distances(2, 0), epsilon(gap) {
     add(0, 1, 0); // global end >= global start
     add(1, 0, deadline);
 }
@@ -44,12 +44,18 @@ void STN::remove_end(int node) {
 
 void STN::chosen_after(int previous, int node) {
     remove_end(previous);
-    add(node, 1, 0); add(previous, node, 0);
-    for (const auto& p : pending) add(node, p.end, 0);
+    add(node, 1, 0); add(previous, node, -epsilon);
+    for (const auto& p : pending) add(node, p.end, -epsilon);
 }
 
 int STN::update(const Model& model, int id, int previous) {
     const auto& a = model.actions[id];
+    if(a.kind==0 || a.kind==3) {
+        int instant=vertex();
+        if(previous>=0)chosen_after(previous,instant);
+        else{remove_end(0);add(0,instant,0);add(instant,1,0);}
+        return instant;
+    }
     if (a.kind == 1) {
         int start = vertex();
         if (previous >= 0) chosen_after(previous, start);
@@ -64,7 +70,7 @@ int STN::update(const Model& model, int id, int previous) {
     int start = found->start, end = found->end;
     pending.erase(found);
     add(end, 1, 0);
-    for (const auto& p : pending) add(end, p.end, 0);
+    for (const auto& p : pending) add(end, p.end, -epsilon);
     if (start != previous) chosen_after(previous, end);
     return end;
 }
@@ -74,7 +80,7 @@ double STN::time(int node) const { return -distances.at(node); }
 void STN::fix(int node, double value) {
     double whole;
     double fraction = std::modf(value, &whole);
-    if (fraction < .002) value = whole;
+    if (epsilon == 0 && fraction < .002) value = whole;
     add(0, node, -value); add(node, 0, value);
 }
 

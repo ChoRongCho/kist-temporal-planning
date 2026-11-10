@@ -53,7 +53,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 읽기 자료
 
-두 FO 도메인의 C++ 온라인 실행은 `./run/run_tp_mcts_fo.sh`를 사용한다. 상단 변수에서 도메인·인스턴스·한도를 수정한다. 기본값은 두 도메인의 p1–p5를 순서대로 실행하며, CPU 2개·메모리 12GiB·결정 5초·인스턴스 60초 한도를 적용한다. `./run/run_tp_mcts_fo.sh --benchmarks 02_butler_fo --instances p1`로 하나만 실행할 수도 있다. [C++ 온라인 확장 안내](code/01_TP_MCTS_CPP/README.md)에 빌드·검증과 원본 TP-MCTS와의 차이를 정리했다.
+두 FO 도메인의 C++ 온라인 실행은 `./run/run_tp_mcts_fo.sh`를 사용한다. 2026-11-10부터 GitHub 원본 기준의 start/end·STN·PTRPG·root-interval 코어가 기본이다. 기본값은 두 도메인의 p1–p5 순차 실행, CPU 2개·메모리 12GiB·탐색 1초·결정 응답 5초·인스턴스 실행 300초다. `./run/run_tp_mcts_fo.sh --benchmarks 02_butler_fo --instances p1`로 하나만 실행할 수 있다. 원본 가정대로 탐색 중 모델 시간은 정지한다. [원본 비교·지원 범위·빌드](code/01_TP_MCTS_CPP/README.md)를 확인한다. 이전 맞춤 UCT 결과는 새 기준 결과와 구분한다.
 
 - [리뷰 읽기 안내](docs/review/01_읽기_안내.md): 번호순으로 정리한 한글 리뷰 문서와 그림·지도 안내.
 - [Temporal Planning의 계보와 네 축](docs/review/03_시간_계획의_계보와_연구_지도.md): Action·Timeline·시간 네트워크의 연결부터 보기. [클릭형 지도](asset/review/html/temporal_research_map.html).

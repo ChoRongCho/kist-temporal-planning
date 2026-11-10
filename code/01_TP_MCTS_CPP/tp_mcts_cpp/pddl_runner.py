@@ -17,9 +17,9 @@ def arguments(argv):
     parser.add_argument("--problem", type=Path, required=True)
     parser.add_argument("--domain", type=Path, help="Defaults to domain.pddl beside the problem")
     parser.add_argument("--deadline", type=int, default=200, help="Plan time limit, synthetic benchmark units")
-    parser.add_argument("--search-time", "--search_time", type=float, default=0.1, help="Seconds per MCTS decision")
+    parser.add_argument("--search-time", "--search_time", type=float, default=1, help="Seconds per MCTS decision")
     parser.add_argument("--search-depth", "--search_depth", type=int, default=40)
-    parser.add_argument("--selection-type", "--selection_type", choices=("avg", "rootInterval"), default="rootInterval")
+    parser.add_argument("--selection-type", "--selection_type", choices=("avg", "rootInterval", "max"), default="rootInterval")
     parser.add_argument("--backend", choices=("cpp",), default="cpp", help="Prebuilt C++ executable")
     parser.add_argument("--search-iterations", type=int, help="Fixed MCTS iterations per decision; overrides --search-time for parity/speed comparisons")
     parser.add_argument("--trace-search", action="store_true", help="Save candidate visits and values for each decision")
@@ -29,7 +29,9 @@ def arguments(argv):
     parser.add_argument("--time-limit", type=float, default=60, help="Wall-clock solver limit in seconds")
     parser.add_argument("--max-groundings", type=int, default=200000)
     parser.add_argument("--check-input", action="store_true", help="Parse, ground and compile without planning")
-    parser.add_argument("--online", action="store_true", help="FO numeric event-clock online extension; no post-hoc retiming")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--online", action="store_true", help="Reference TP-MCTS start/end + STN + PTRPG, with finite numeric input adapter")
+    mode.add_argument("--experimental-online", action="store_true", help="Historical custom UCT/progress-reward prototype; not reference TP-MCTS")
     parser.add_argument("--decision-limit", type=float, default=5, help="Online: hard whole-call response limit in seconds")
     parser.add_argument("--memory-gb", type=int, default=12, help="Online: native virtual address-space limit in GiB")
     parser.add_argument("--cpu-cores", type=int, default=2, help="Online: native CPU affinity count")
@@ -64,7 +66,7 @@ def solve(benchmark, converted, args, reference=None):
             "fixed_iterations_per_decision": getattr(args, "search_iterations", None)}
         return result
 
-    with CppPlanner(converted) as planner:
+    with CppPlanner(converted,seed=args.seed) as planner:
         # Process initialization is setup, outside the solver time budget.
         started = time.monotonic()
         for step in range(args.max_steps + 1):
@@ -109,8 +111,11 @@ def solve(benchmark, converted, args, reference=None):
 
 def main(argv=None):
     args = arguments(sys.argv[1:] if argv is None else argv)
-    if args.online:
+    if args.experimental_online:
         from .online_runner import run
+        return run(args)
+    if args.online:
+        from .reference_runner import run
         return run(args)
     args.problem = args.problem.resolve()
     args.domain = (args.domain or args.problem.with_name("domain.pddl")).resolve()

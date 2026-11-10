@@ -20,17 +20,24 @@ def online_binary():
                      '또는 TP_MCTS_CPP_BINARY에 실행 파일을 지정하세요.')
 
 
-def probe_online_binary():
+def probe_online_binary(reference=True):
     path = online_binary()
+    # Reject older deterministic-only executables with the same transport ABI.
+    payload = ('TPMCTS3 1 1 10 0.95 0 0\n1 0\n0\n1 0\n'
+               '0 -1 0 -1\n0\n0\n0\n0\n0\n1\n1 0\n1\n0\n0\n2\n'
+               '0.7\n1 0\n0\n0.3\n0\n0\n')
+    command = f'MODEL {len(payload.encode())}\n{payload}CONFIG 0 10\nCLOSE\n' if reference else 'CLOSE\n'
     try:
-        result = subprocess.run([str(path), '--online-server'], input='CLOSE\n',
+        result = subprocess.run([str(path), '--server' if reference else '--online-server'], input=command,
                                 text=True, capture_output=True, timeout=5)
     except (OSError, subprocess.TimeoutExpired) as error:
         raise InputError(f'C++ 실행기 사전 검사 실패: {path}\n{error}') from error
     try:
         messages = [json.loads(line) for line in result.stdout.splitlines()]
-        valid = result.returncode == 0 and messages == [
-            {'protocol': 'TPMCTS_ONLINE1', 'abi': 1}, {'closed': True}]
+        expected=[{'protocol':'TPMCTS_PROCESS1' if reference else 'TPMCTS_ONLINE1','abi':1}]
+        if reference: expected.extend([{'ready':True},{'configured':True}])
+        expected.append({'closed':True})
+        valid = result.returncode == 0 and messages == expected
     except ValueError:
         valid = False
     if not valid:

@@ -22,8 +22,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--benchmarks', nargs='+', default=['01_tomato_fo', '02_butler_fo'])
     p.add_argument('--instances', nargs='+', default=['p1'])
-    p.add_argument('--search-time', type=float, default=.5)
-    p.add_argument('--search-iterations', type=int, default=16)
+    p.add_argument('--search-time', type=float, default=1)
+    p.add_argument('--search-iterations', type=int, default=0)
     p.add_argument('--search-depth', type=int, default=40)
     p.add_argument('--decision-limit', type=float, default=5)
     p.add_argument('--cpu-cores', type=int, default=2)
@@ -36,7 +36,7 @@ def main():
     if any(x not in ('01_tomato_fo', '02_butler_fo') for x in args.benchmarks):
         p.error('Choose the two registered FO domains: 01_tomato_fo / 02_butler_fo')
     if min(args.search_time, args.decision_limit, args.time_limit, args.cpu_cores,
-           args.memory_gb, args.max_steps, args.search_iterations, args.search_depth) <= 0:
+           args.memory_gb, args.max_steps, args.search_depth) <= 0 or args.search_iterations < 0:
         p.error('All resource/search limits must be positive')
     inputs = []
     for benchmark in args.benchmarks:
@@ -60,7 +60,7 @@ def main():
     results = ROOT / args.results_dir
     results.mkdir(parents=True, exist_ok=True)
     output = Path(tempfile.mkdtemp(prefix='fo_online_', dir=results))
-    summary = dict(backend='C++ online UCT extension with domain heuristics',
+    summary = dict(backend='C++ reference TP-MCTS: snap actions, STN, PTRPG, root-interval',
                    observability='full', unexpected_events=False, durations='fixed',
                    settings=vars(args), runs=[])
     print(f'결과: {output}', flush=True)
@@ -75,6 +75,8 @@ def main():
                    '--output', str(destination)]
         for option in ('search_time', 'search_iterations', 'search_depth', 'decision_limit',
                        'cpu_cores', 'memory_gb', 'time_limit', 'max_steps', 'seed'):
+            if option == 'search_iterations' and args.search_iterations == 0:
+                continue
             command.extend(['--' + option.replace('_', '-'), str(getattr(args, option))])
         print(f'[{benchmark}/{name}] 시작', flush=True)
         begin = time.monotonic()

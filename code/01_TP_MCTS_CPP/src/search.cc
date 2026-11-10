@@ -17,21 +17,49 @@ ActionNode::~ActionNode() = default;
 StateNode::StateNode(Bits s, int d, const STN* stn, bool parent)
     : state(std::move(s)), depth(d), incoming(stn), has_parent(parent) {}
 
-Session::Session(const char* data) : model(data), state(model.initial), stn(model.deadline) {}
+Session::Session(const char* data) : model(data), state(model.initial), stn(model.deadline, model.epsilon) {
+    // TIL compilation: fixed-time dummy durative actions start at time zero.
+    // This is input initialization, not a replacement search/backup policy.
+    for (int id : model.initial_starts) {
+        if (model.actions[id].kind != 1 || !model.legal(state, id))
+            throw std::runtime_error("Illegal initial calendar action");
+        int event = stn.update(model, id, -1);
+        stn.fix(event, 0);
+        state = model.step(state, id, random);
+    }
+    if (!model.initial_starts.empty()) previous = 0; // initial event is the global time origin
+}
 
-std::unique_ptr<StateNode> Session::node(Bits s, int depth, const STN* incoming, int prev, bool parent) {
+std::unique_ptr<StateNode> Session::node(Bits s, int depth, const STN* incoming, int prev, bool parent, bool initialize_max) {
     auto result = std::make_unique<StateNode>(std::move(s), depth, incoming, parent); ++nodes;
     for (int i = 0; i < int(model.actions.size()); ++i) if (model.legal(result->state, i)) {
         STN next = *incoming;
         int event = next.update(model, i, prev);
         if (next.consistent) result->actions.push_back(std::make_unique<ActionNode>(i, event, std::move(next)));
     }
+    if(initialize_max) {
+        std::vector<int> indices;
+        int size=int(result->actions.size());
+        if(k<size)indices=random.python.sample(size,k);
+        else for(int i=0;i<size;++i)indices.push_back(i);
+        double best=-INF;
+        for(int i:indices) {
+            auto& a=*result->actions[i];
+            Bits next=model.step(result->state,a.action,random);
+            ++evaluations;
+            double reward=(model.terminal(next)?1:0)+model.discount*heuristic(model,next,a.stn,true,random,false);
+            a.stats.update(reward,false);best=std::max(best,reward);
+        }
+        if(best==-INF)best=estimate(*result);
+        result->initial_reward=best;
+        result->stats.update(best,false);
+    }
     return result;
 }
 
 double Session::estimate(const StateNode& n) {
     ++evaluations;
-    return heuristic(model, n.state, *n.incoming, n.has_parent);
+    return heuristic(model, n.state, *n.incoming, n.has_parent, random);
 }
 
 ActionNode& Session::uct(StateNode& n) {
@@ -61,29 +89,39 @@ Return Session::selection(StateNode& n, int root_event) {
         return {estimate(n), bounds.first, bounds.second};
     }
     ActionNode& a = uct(n);
-    Bits next_state = model.step(n.state, a.action);
+    Bits next_state = model.step(n.state, a.action, random);
     bool terminal = model.terminal(next_state);
     double reward = terminal ? 1 : 0, lower = 0, upper = 0;
     if (root_event < 0) root_event = a.event;
     if (!terminal) {
-        if (a.child) {
-            Return next = selection(*a.child, root_event);
+        StateNode* child=nullptr;
+        for(auto& candidate:a.children)if(candidate->state==next_state){child=candidate.get();break;}
+        if (child) {
+            Return next = selection(*child, root_event);
             reward += next.reward * model.discount;
             lower = next.lower; upper = next.upper;
         } else {
-            a.child = node(std::move(next_state), n.depth + 1, &a.stn, a.event, true);
+            auto next_child = node(std::move(next_state), n.depth + 1, &a.stn, a.event, true, max_mode);
             if (interval_mode) {
                 auto bounds = a.stn.interval(root_event); lower = bounds.first; upper = bounds.second;
             }
-            reward += estimate(*a.child) * model.discount;
-            if (interval_mode) a.child->stats.update(reward, true, lower, upper);
-            else a.child->stats.update(reward, false);
+            if(max_mode)reward+=next_child->initial_reward;
+            else {
+                reward += estimate(*next_child) * model.discount;
+                next_child->stats.update(reward,interval_mode,lower,upper);
+            }
+            a.children.push_back(std::move(next_child));
         }
     } else if (interval_mode) {
         auto bounds = a.stn.interval(root_event); lower = bounds.first; upper = bounds.second;
     }
-    n.stats.update(reward, interval_mode, lower, upper);
     a.stats.update(reward, interval_mode, lower, upper);
+    if(max_mode) {
+        ++n.stats.count;n.stats.mean=-INF;
+        for(const auto& candidate:n.actions)if(candidate->stats.count)
+            n.stats.mean=std::max(n.stats.mean,candidate->stats.value(false));
+        reward=n.stats.mean;
+    } else n.stats.update(reward, interval_mode, lower, upper);
     return {reward, lower, upper};
 }
 
@@ -95,11 +133,11 @@ int Session::best() const {
     return result;
 }
 
-Decision Session::decide(int depth, double constant, bool interval, int iterations, double seconds) {
-    depth_limit = depth; exploration = constant; interval_mode = interval;
+Decision Session::decide(int depth, double constant, int mode, int iterations, double seconds) {
+    depth_limit = depth; exploration = constant; interval_mode = mode==1; max_mode=mode==2;
     nodes = 0; evaluations = 0;
     auto began = Clock::now();
-    root = node(state, 0, &stn, previous, false);
+    root = node(state, 0, &stn, previous, false, max_mode);
     auto search_start = Clock::now();
     int count = 0;
     if (iterations >= 0) {
@@ -128,7 +166,7 @@ void Session::apply(int action, bool use_override, double override_time) {
     }
     next.fix(event, chosen_time);
     if (!next.consistent) throw std::runtime_error("Selected action makes the STN inconsistent");
-    root.reset(); state = model.step(state, action); stn = std::move(next); previous = event;
+    root.reset(); state = model.step(state, action, random); stn = std::move(next); previous = event;
 }
 
 } // namespace tp

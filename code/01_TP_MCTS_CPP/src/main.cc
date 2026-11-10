@@ -72,7 +72,10 @@ int main(int argc, char** argv) {
                 return 0;
             } else {
                 if (!session) throw std::runtime_error("Model not initialized");
-                if (command == "SNAPSHOT") {
+                if (command == "CONFIG") {
+                    unsigned long long seed=0;int k=0;input>>seed>>k;end_of_command(input);
+                    response(tp_configure(session.get(),seed,k));
+                } else if (command == "SNAPSHOT") {
                     int probe = 0;
                     input >> probe;
                     end_of_command(input);
@@ -83,7 +86,7 @@ int main(int argc, char** argv) {
                     input >> depth >> constant >> interval >> iterations >> seconds >> details;
                     end_of_command(input);
                     if (depth <= 0 || !std::isfinite(constant) || !std::isfinite(seconds)
-                        || constant < 0 || seconds < 0 || iterations < -1)
+                        || constant < 0 || seconds < 0 || iterations < -1 || interval<0 || interval>2)
                         throw std::runtime_error("Invalid search configuration");
                     response(tp_decide(session.get(), depth, constant, interval, iterations, seconds, details));
                 } else if (command == "APPLY") {

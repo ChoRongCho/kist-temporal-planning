@@ -14,8 +14,9 @@ struct STN {
     std::vector<double> distances;
     std::vector<Pending> pending;
     bool consistent = true;
+    double epsilon = 0;
 
-    explicit STN(double deadline);
+    explicit STN(double deadline, double epsilon = 0);
     int update(const Model& model, int id, int previous);
     double time(int node) const;
     void fix(int node, double value);

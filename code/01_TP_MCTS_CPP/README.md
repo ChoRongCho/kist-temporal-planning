@@ -1,117 +1,110 @@
-# TP-MCTS C++ 실행기와 FO 온라인 확장
+# TP-MCTS C++ — 저자 원본 기준
 
-이 폴더는 자체 Python 입력 처리와 미리 빌드한 C++ 프로세스를 사용한다. `01_TP_MCTS`를 import하지 않는다. 원본 변환기 지원 코드는 `tp_mcts_cpp.vendor_model` namespace에 보존했으며 출처는 [provenance.json](tp_mcts_cpp/vendor_model/provenance.json)에 있다.
+저자 원본 `C_MCTS`를 C++로 옮긴다. **확률 상태 전이·확률 결과별 트리 분기·샘플링 PTRPG·순간 행동·start/end·STN·earliest/root-interval/max**를 C++ 프로세스에서 실행한다. Python은 입력 생성·grounding·모델 컴파일과 프로세스 제어를 맡는다. 원본 확률 함수를 매 검색 단계 Python으로 호출하거나 Python 검색기로 대체하지 않는다. 이전 맞춤 UCT는 `--experimental-online`에 남아 있다.
 
-## 두 실행 모드
+## 원본과 비교 근거
 
-| 모드 | 지원 범위 | 실행 의미 |
-|---|---|---|
-| 기존 기본 모드 | 결정적 Boolean temporal PDDL, 양의 정수 duration | 보존된 TP-MCTS/STN/TRPG 경로. 마지막에 전체 일정 retiming·검증 |
-| `--online` | `01_tomato_fo`·`02_butler_fo` p1–p5 입력, 완전관측·고정 duration·돌발 이벤트 없음 | C++ 숫자 상태·고정 종료 event queue, 현재 상태에서 다음 행동/대기 선택·실행. 사후 retiming 없음. 입력 지원과 탐색 성공은 구분 |
+- 저장소: [taliBerman5/TP_MCTS](https://github.com/taliBerman5/TP_MCTS)
+- 고정 커밋: `b47cf68e2bc1a4ca5a2761f985a9fbfe3630f239`
+- 직접 받은 원본 코드: `code/01_TP_MCTS_UPSTREAM/` — 101개 파일의 Git blob 해시 검증. Git clone이 아니라 GitHub 연결 도구를 통한 커밋 고정 스냅샷이다. 생성 pickle·실험 로그·논문 PDF는 제외했다.
+- [파일별 원본 해시](upstream_source.json), [원본 대조와 변경 설명](UPSTREAM_ALIGNMENT.md), [차등 검사 결과](../results/tp_mcts_alignment_20261110/comparison.json)
 
-**온라인 모드는 새 연구용 확장이다.** UCT, 할인된 진행도 보상과 결정적 rollout을 사용한다. 토마토는 공개 과실 상태·단일 바구니·여러 상자·급수·벌통의 진행도를 사용한다. 집사는 아침·보충 장보기·냄비 재사용·빨래·주방 이외 청소·저녁·마지막 설거지/주방 청소 순의 공개 milestone agenda와 relaxed-distance를 휴리스틱으로 사용한다. 이 순서는 추가한 도메인 지식이며 일반 TP-MCTS의 성능이라고 주장하지 않는다. 미리 만든 행동열이나 OPTIC 계획을 읽지 않으며, 행동의 실제 시간·조건·효과와 최종 성공은 원본 PDDL로 검사한다. 기존 Boolean/STN 기본 모드와 구분해서 비교해야 한다.
+런타임의 Python 모델 변환 지원 코드는 원본에서 패키지 namespace만 바꾼 `vendor_model`을 사용한다. 포함된 73개 Python 파일 전체가 GitHub 원본과 namespace를 제외하고 일치하는지도 검사한다. 탐색 자체는 C++ 프로세스에서 수행한다.
 
-## 두 FO 도메인 온라인 실행
+처음 구현은 결정적 7개만 지원했고 나머지 18개를 거부해 사용자 요청을 충족하지 못했다. 그 제한을 보완해 원본 25개 입력의 확률 함수와 NASA Rover의 순간 행동을 지원한다. [확률 마이그레이션 설명](MIGRATION.md), [25개 × 세 선택 방식 대조](../results/tp_mcts_upstream/audit_3o4566dm/REPORT.md). 이전의 [18개 미지원 감사 결과](../results/tp_mcts_upstream/audit_jpn5l43x/REPORT.md)는 수정 전 기록이다.
 
-프로젝트 루트에서 실행한다. 빌드된 온라인 바이너리가 있으면 Python 표준 라이브러리만으로 동작한다.
+[C++ 75개 전체 실행과 원본 MDP/STN 재생](../results/tp_mcts_upstream/native_replay_734pxgoo/REPORT.md)은 목표 도달 62개·탐색 실패 13개이며, 모든 실행의 선택·확률 결과·시각·목표 상태 검사가 통과했다. 고정 16회 검색의 결과이며 1초 예산 성공률과 구분한다.
+
+확률 함수는 입력 컴파일 시 Boolean 상태 조건별 결과 분포로 변환한다. 원본의 상태 조회·결과 순서·독립 효과 그룹·동시 add/delete 우선순위를 보존한다. NumPy `RandomState`와 CPython `Random`의 서로 다른 MT19937 스트림도 C++에서 구현한다. 원본 입력에 쓰이지 않는 임의의 Python callback 문법 전체를 지원하는 것은 아니다. PO belief 검색, 확률 duration, 다른 baseline인 combination/RTDP는 이 TP-MCTS 마이그레이션의 대상이 아니다.
+
+원본 생성기를 다시 실행해 Python/C++를 비교하려면 다음을 사용한다. 토마토·집사 PDDL이나 확률을 지운 변환본을 입력하지 않는다.
 
 ```bash
-./run/run_tp_mcts_fo.sh
-# 집사 p1만 확인
+./run/compare_tp_mcts_upstream.sh
+
+# C++ 전체 실행을 원본의 합법 행동·확률 결과 support·STN으로 재생 검사
+python3 -B run/validate_tp_mcts_native.py
+```
+
+[비교 스크립트](../../run/compare_tp_mcts_upstream.sh) 상단의 예산·깊이·seed·고정 반복 수를 수정할 수 있다. 기본은 25개 × 세 선택 방식의 고정 반복 비교와, 결정당 1초·깊이 30·seed 0의 Python/C++ 실행 비교다. `--parity-only`는 차등 검사만, `--execution-only`는 시간 예산 실행만 수행한다. 논문의 100회 반복·10초 예산 결과는 아직 재현하지 않았다.
+
+## 실행
+
+프로젝트 루트 또는 공통 Docker에서 실행한다.
+
+```bash
+./run/run_tp_mcts_fo.sh --benchmarks 01_tomato_fo --instances p1
 ./run/run_tp_mcts_fo.sh --benchmarks 02_butler_fo --instances p1
 ```
 
-[스크립트](../../run/run_tp_mcts_fo.sh) 상단에서 도메인·인스턴스·탐색량·자원 제한을 바꾼다. 기본값은 두 도메인의 p1–p5, 탐색 soft budget 0.5초·최대 16회, 깊이 40, 전체 결정 응답 제한 5초, CPU affinity 2개·native 가상 주소 공간 12GiB, 에피소드 계산시간 60초다. 인스턴스는 순서대로 실행한다. 최대 반복 수와 soft 시간 제한을 모두 적용한다. 기존 `run_tomato_online.sh`도 같은 `01_tomato_fo`를 읽는 편의 실행기로 유지한다.
+[배치 스크립트](../../run/run_tp_mcts_fo.sh) 상단에서 도메인·인스턴스·한도를 바꾼다. 기본은 두 도메인의 p1–p5 순차 실행, root-interval, 결정당 탐색 1초, 실제 결정 응답 제한 5초, CPU 2개·native 가상 메모리 12GiB, 인스턴스 실행 300초·최대 snap 1000개다. `SEARCH_ITERATIONS=0`은 시간 기반 탐색이고 양수는 고정 반복 차등 비교용이다. 고정 반복은 탐색 soft 시간 대신 반복 수를 사용하지만 외부 5초 watchdog은 유지한다.
 
-직접 호출하거나 입력만 확인할 수도 있다.
+직접 호출:
 
 ```bash
-python3 code/01_TP_MCTS_CPP/main.py --online \
+python3 -B code/01_TP_MCTS_CPP/main.py --online \
   --domain code/data/benchmarks/01_tomato_fo/domain.pddl \
   --problem code/data/benchmarks/01_tomato_fo/instance/p1.pddl \
-  --search-time 0.5 --search-iterations 16 --decision-limit 5
+  --selection-type rootInterval --search-time 1 --decision-limit 5
 
-python3 code/01_TP_MCTS_CPP/main.py --online \
-  --problem code/data/benchmarks/01_tomato_fo/instance/p1.pddl --check-input
+# 입력·유한 수량 변환·원본 컴파일러 연결만 검사
+python3 -B code/01_TP_MCTS_CPP/main.py --online \
+  --problem code/data/benchmarks/02_butler_fo/instance/p1.pddl --check-input
 ```
 
-단순 입력 검사는 온라인 성공을 뜻하지 않는다. OPTIC과 같은 FO 입력을 읽으므로 모든 과실 상태와 집 안의 상태를 공개한다. PO·센서·belief·외생 목표·확률 duration은 아직 추가하지 않았다.
+기존 `run_tomato_online.sh`도 같은 원본 기준 경로를 사용한다. `--selection-type avg`는 원본 earliest, `--selection-type max`는 원본 max 방식이다. `--online` 없이 호출하는 기존 Boolean PDDL 경로도 같은 C++ 코어를 사용하지만, 그 경로의 사후 retiming과 현재 FO 실행기는 구분한다.
 
-## C++ 빌드
+## 입력과 실행 의미
 
-호스트와 Docker에서 함께 사용할 때는 **정적 musl 빌드**를 사용한다. 호스트의 최신 glibc로 빌드한 실행 파일은 Debian bookworm 기반 컨테이너에서 `GLIBC_2.38 not found`로 종료될 수 있다. 아래 빌드는 Zig·CMake·Ninja wheel을 사용하며 APT가 필요 없다. 이미 `build/portable/tp_mcts`가 있으면 패키지 설치나 재빌드 없이 실행한다.
+`finite_input.py`가 공개 PDDL을 읽고 용량·급수 목표로 제한된 정수 수량을 one-hot 명제로 변환한다. 조건·효과·목표·행동 duration은 완화하지 않는다. 어떤 조건·효과식·duration·목표에도 읽히지 않는 `loaded-count` 같은 기록용 숫자는 탐색 상태에서만 투영하며 실제 trace 재생에는 유지한다. PDDL에 없는 가짜 수량 상한을 추가하지 않는다.
+
+원본 컴파일러를 통과할 때만 시간을 정수 밀리초로 표현하고, C++에 전달하기 전에 초로 되돌린다. PTRPG 시간 점수의 단위도 초다. 공개 TIL은 시각 0에 시작하고 지정 시각에 끝나는 dummy action으로 초기화한다. 달력 dummy끼리는 실제 활동의 mutex로 취급하지 않고 STN 고정 종료 순서로 처리한다. 달력과 실제 행동 사이의 조건 보호는 유지한다.
+
+PDDL의 끝점 간섭 규칙을 위해 STN 이벤트 사이에 0.001초 간격을 적용한다. 기존 원본 비교 모드의 간격 0과 별도 입력 옵션이다. 모든 실제 행동 종료를 요구하는 idle 명제도 추가한다. 이 세부 입력·실행 어댑터는 원본 알고리즘 자체와 구분한다.
+
+**원본 가정대로 탐색 중 모델 시간은 정지한다.** 실제 결정시간은 측정하고 5초를 넘으면 실패하지만, 계산시간을 모델 시계에 더하지 않는다. 이미 확정한 snap 시각과 duration은 STN에 고정하며 마지막에 플랜을 재배치하지 않는다. 따라서 이전 실험 확장의 계산시간 차감 결과와 같은 실험 조건으로 묶지 않는다.
+
+## 빌드
+
+이미 정적 바이너리가 있으면 바로 실행한다. C++를 수정하거나 새 체크아웃에서는 다음을 실행한다. APT나 Docker 이미지 재빌드는 필요 없다.
 
 ```bash
-# 빌드 도구가 없을 때 한 번만 설치. 프로젝트 Docker 안에서도 실행 가능
 python3 -m pip install --target asset/cache/tp_mcts_cpp/build-tools \
   -r code/01_TP_MCTS_CPP/requirements-build.txt
 ./run/build_tp_mcts_cpp.sh
-./run/run_tp_mcts_fo.sh --benchmarks 01_tomato_fo --instances p1
 ```
 
-빌드 도구는 `asset/cache/tp_mcts_cpp/build-tools`, 결과는 `build/portable`에 저장한다. 스크립트가 해당 Python 도구 경로를 연결하고 CMake 절대 경로 캐시를 갱신한다. Linux x86_64/aarch64 중 빌드한 CPU 아키텍처에서 사용한다. 런타임에는 자동으로 컴파일하거나 다운로드하지 않는다. Docker 이미지 변경·재빌드는 이 호환성 수정에 필요 없다.
+도구는 `asset/cache/tp_mcts_cpp/build-tools`, 결과는 `build/portable/tp_mcts`에 둔다. Zig의 정적 Linux musl 바이너리여서 같은 CPU 아키텍처의 호스트·Docker에서 사용할 수 있다. 실행 중 자동 컴파일·다운로드는 하지 않는다. `TP_MCTS_CPP_BINARY` 지정이 우선이고, 미지정 시 `build/portable/tp_mcts` → `build/online/tp_mcts` → `build/tp_mcts`를 찾는다. 배치는 시작 전에 원본 코어의 `TPMCTS_PROCESS1` 프로토콜을 검사한다.
 
-온라인 모드는 `TP_MCTS_CPP_BINARY`를 우선하며, 미지정 시 `build/portable/tp_mcts` → `build/online/tp_mcts` → `build/tp_mcts` 순서로 선택한다. 배치 시작 전에 실제 프로세스의 온라인 프로토콜을 검사한다. 호환성 오류가 있으면 원인을 출력하고 인스턴스를 실행하기 전에 종료한다. 다른 빌드 결과를 쓸 때는 다음처럼 명시한다.
-
-```bash
-TP_MCTS_CPP_BINARY="$PWD/code/01_TP_MCTS_CPP/build/docker-online/tp_mcts" \
-  ./run/run_tomato_online.sh
-```
-
-C++ 소스 변경 후에는 `./run/build_tp_mcts_cpp.sh`를 다시 실행한다. Python 코드만 바꾸면 재빌드가 필요 없다.
-
-## 온라인 실행 시계와 검증
-
-1. C++ 프로세스가 숫자·Boolean 상태, 공개 달력, 진행 중 자동 과정의 고정 종료 시각을 소유한다.
-2. Python은 현재 FO 상태를 받아 C++ MCTS에 다음 로봇 행동 또는 알려진 다음 이벤트까지 대기를 요청한다.
-3. 상태 전달·탐색·IPC를 거쳐 **dispatch 전까지 측정한 계산시간**을 환경 시계에 더한다. 그 사이 달력 변화와 자동 종료를 먼저 반영하고 실제 applicability를 다시 검사한다.
-4. 다음 행동만 확정한다. 시작할 때 정한 duration과 종료 시각을 이후 탐색으로 옮기지 않는다. 전체 결정 호출 응답은 dispatch 후의 짧은 응답 처리까지 포함해 별도로 5초 제한을 검사한다. C++ 응답이 막히면 외부 watchdog이 실패 처리하고 자식 프로세스를 종료한다.
-5. 로봇 행동 종료까지 시뮬레이션을 진행하고 새 상태에서 반복한다. 자동 설비·달력은 로봇 행동과 독립적으로 진행한다.
-
-물리 시간은 event simulation으로 전진한다. 실제 벽시계로 3시간 30분을 기다리는 로봇 하드웨어 연동은 아니다. 초기 파싱·grounding·프로세스 시작은 `preprocessing_seconds`로 별도 기록하며 첫 행동 결정부터 응답 제한을 적용한다.
-
-토마토의 `water-cycle-final/repeat`·`automatic-cooldown`은 기존 PDDL의 timing envelope다. 버튼 dispatch와 연계해 실행기가 자동 배치한다. 반복 급수는 버튼 종료 뒤 1800초가 지나야 한다. 집사의 조리·식기세척·세탁·건조·바닥 건조도 대응하는 setup·envelope·자동 cycle을 등록했다. 자동 cycle은 setup 종료 0.001초 뒤 시작하며 기존 duration으로 끝난다. 로봇이 0.010초 내부 경계 사이에서 새 결정을 계산하게 하지 않는다. 모든 실제 시작은 출력 PDDL trace에 남긴다. 임의 도메인의 자동 과정은 등록되어 있지 않으면 입력을 거부한다.
-
-`online_model.py`는 무타입 종류 predicate로 grounding을 줄이고, 합성 AND Boolean 조건·`+/-` 숫자 비교와 증감·고정 실수 duration·timed initial literal을 처리한다. 임의 PDDL 전체나 PDDL+ event/process의 일반 구현은 아니다. 두 도메인의 휴리스틱은 공개 metadata에서 구성하며, 추정치를 물리 전이 규칙으로 사용하지 않는다. 집사 agenda는 현재 두 끼·단일 냄비/장바구니/수납장인 벤치마크 구조에 맞춘다. 탐색 경로 안의 동일 상태 순환은 가지치기하지만, 실제 실행에서 이전 상태로 돌아가 복구하는 행동은 막지 않는다.
-
-## 결과 파일
-
-배치 스크립트는 매번 `code/results/tp_mcts_fo/` 아래 새 폴더를 만들고 `summary.json`에 모든 실행 상태를 기록한다. 토마토 전용 편의 스크립트는 기존 `code/results/tp_mcts_cpp_online/`을 사용한다.
-
-- `plan.txt`: 실제로 확정한 PDDL 행동과 고정 시각. 실행 중 append하며 최종 retiming을 하지 않는다.
-- `decisions.jsonl`: 결정 전후 전체 상태, 고정 pending ends, 후보별 방문/가치, 실제 결정시간·시계 반영 시간.
-- `result.json`: 성공/실패, native 바이너리·입력 해시, 설정·자원 제한, 전처리·최대 결정시간, 전체 목표와 독립 재생 검증 결과.
-- `fo_replay.json`: 성공 시 별도 `run/validate_fo_plan.py`가 원본 PDDL과 실제 행동 시각을 대조한 결과.
-
-성공은 C++가 현재 물리 목표를 만족하고 진행 중 행동이 없는 것과, 별도 Python numeric trace replay가 시작·끝·유지 조건·동시 충돌·용량·급수 간격·최종 목표를 통과하는 것을 함께 요구한다. 자체 검사이며 VAL 인증은 아니다. 탐색이 실패하거나 기한을 넘기면 실패로 기록한다. 성공률 보장은 하지 않는다.
-
-## 구현 구조
-
-| 파일 | 역할 |
-|---|---|
-| `src/model.cc`, `stn.cc`, `heuristic.cc`, `search.cc`, `values.cc` | 기존 Boolean/STN TP-MCTS 경로 |
-| `src/online_model.cc` | 숫자·Boolean 물리 상태, 고정 종료 queue, 달력·동시 조건·효과 |
-| `src/online_search.cc` | 다음 행동을 위한 UCT·진행도 rollout·순환 처리 |
-| `src/online_protocol.cc` | 별도 `--online-server` 프로세스 프로토콜 |
-| `tp_mcts_cpp/online_model.py` | 원본 numeric PDDL grounding·직렬화·공개 heuristic metadata |
-| `tp_mcts_cpp/online_runner.py` | 외부 watchdog·시계·자원·결정·즉시 기록 |
-| `tp_mcts_cpp/online_validation.py` | 독립 Python 실행 기록 재생 |
-
-기존 기본 모드는 `TPMCTS_PROCESS1` 프로토콜의 `snapshot/decide/apply`를 그대로 유지한다. 온라인 모드는 `TPMCTS_ONLINE1`이며 상태를 매 결정마다 native 프로세스에 유지한다. 두 모드 모두 같은 실행 바이너리 안에 있다.
-
-## 확인된 결과와 검사
-
-2026-11-09 두 FO 도메인의 p1–p5를 각각 실행했다. 토마토 p1은 성공·독립 재생 검사를 통과했고, p2는 300단계 한도, p3–p5는 탐색 실패였다. 집사 p1–p5는 각각 에피소드 60초 한도에 도달했다. 10개 모두 개별 결정 5초 timeout은 없었다. 입력 지원을 전체 탐색 성공으로 해석하지 않는다. [현재 실행 표·진단·검사](../../docs/연구노트/20261109.md), [실행 원본](../results/tp_mcts_fo/fo_online_sz01q10_/summary.json).
-
-2026-11-05 실행 `tomato_p1_seed0_ZQJaipfe`에서 전체 목표 18개를 만족했다. 31번 결정, PDDL 행동 30개(로봇 행동 28개+급수 envelope 2개), 최대 전체 결정 호출 0.229초 미만, 환경 종료 13420.267144초다. 원본 PDDL을 읽는 프로젝트 FO 검증기로도 재생 검사했다. 이 수치는 한 실행의 기록이며 모든 실행의 5초 성공을 보장하는 수치는 아니다.
+## 검사와 기록
 
 ```bash
+# 새로 받은 GitHub 원본과 직접 대조하는 회귀 검사 7개
+python3 -B -m unittest discover -s code/01_TP_MCTS_CPP/tests -p test_upstream_alignment.py -v
+
+# 원본 25개 입력·확률 분기·독립 그룹·두 난수 스트림·확률 트리 검사 6개
+python3 -B -m unittest discover -s code/01_TP_MCTS_CPP/tests -p test_stochastic_migration.py -v
+
+# 이전 실험 모드의 회귀 검사는 별도임
 python3 -B -m unittest discover -s code/01_TP_MCTS_CPP/tests -p test_online.py -v
-
-python3 run/validate_fo_plan.py \
-  code/data/benchmarks/01_tomato_fo/domain.pddl \
-  code/data/benchmarks/01_tomato_fo/instance/p1.pddl \
-  code/results/tp_mcts_cpp_online/<실행폴더>/plan.txt
 ```
 
-온라인 검사 17개는 외부 `benchmark/` 없이 실행된다. 두 도메인의 입력 10개, 토마토 p1 전체 실행, 고정 duration·계산시간 반영, 달력 자동 반영, 미래 시간창 위반 거부, 실제 상태 복귀 허용, 쿨다운, 집사 자동 cycle·조리 중 이동·미래 재오염 거부, 잘못된 trace 거부, watchdog, 기존 프로토콜, 호환되지 않는 바이너리의 배치 사전 거부와 정적 바이너리 선택을 검사한다. 2026-11-09 프로젝트 Docker 이미지에서도 17개를 통과했다. 기존 Boolean/STN CLI도 이전에 재빌드한 바이너리로 2초 소형 문제를 풀고 재생 검사했다. 과거 전체 회귀 테스트는 현재 체크아웃에 없는 루트 `benchmark/`의 원본 입력을 요구하므로 전체 통과를 새로 주장하지 않는다.
+배치 결과는 `code/results/tp_mcts_fo/<새 실행폴더>/`에 저장한다. `summary.json`의 전체 결과와 각 인스턴스의 `result.json`, `decisions.jsonl`, `plan.txt`을 확인한다. 선택한 snap·원본 행동 대응표·후보별 방문/가치·현재 물리 상태·시각을 남긴다. 성공은 원본 PDDL로 별도 재생 검사를 통과해야 한다. 이는 자체 검사이며 VAL 인증은 아니다.
+
+2026-11-10의 짧은 연결 검사에서 토마토 p1은 탐색 실패, 집사 p1은 실행시간 한도였다. 새 경로로 실행됐다는 것과 모든 벤치마크를 풀었다는 것은 다르다. 2026-11-09의 토마토 성공 및 다른 실패 기록은 **이전 맞춤 UCT**의 결과다. [오늘 기록](../../docs/연구노트/20261110.md)에서 설정·범위를 구분한다.
+
+## 소스 대응
+
+| 원본 부분 | C++ 대응 |
+|---|---|
+| `engines/solvers/mcts.py::C_MCTS` | `src/search.cc` |
+| `engines/heuristics/trpg.py` | `src/heuristic.cc` — 확률 결과 샘플링·반복 적용 포함 |
+| `engines/node.py`, `linked_list.py` | `src/values.cc` |
+| `plans/stn/`, `engines/utils.py` | `src/stn.cc` |
+| `engines/mdp.py` | `src/model.cc` — 조건별 확률 결과·독립 그룹 결합 |
+| NumPy `choice`, Python `sample` | `include/random.h` — 별도 MT19937 스트림 |
+| 확률 callback 입력 | `tp_mcts_cpp/probability_compiler.py` — 조건별 결과 분포 컴파일 |
+| 원본에 바로 없는 숫자·달력 입력 | `tp_mcts_cpp/finite_input.py` |
+| 외부 응답 제한·snap 실행·기록 | `tp_mcts_cpp/reference_runner.py` |
+
+이전 `src/online_search.cc`, `online_model.cc`, `online_protocol.cc`, `tp_mcts_cpp/online_runner.py`는 `--experimental-online` 전용이다. 기본 FO 실행에서는 해당 탐색·휴리스틱을 호출하지 않는다.
