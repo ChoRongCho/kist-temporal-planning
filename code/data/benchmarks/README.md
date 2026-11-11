@@ -41,11 +41,20 @@ benchmarks/
 
 # 토마토 한 인스턴스만 사용하는 기존 편의 실행기
 ./run/run_tomato_online.sh
+
+# 같은 FO PDDL에서 원본 Python C_MCTS와 C++ 비교
+./run/compare_tp_mcts_fo.sh
 ```
 
 C++ 바이너리는 먼저 빌드해야 한다. [빌드·원본 비교·실행 계약](../../01_TP_MCTS_CPP/README.md)을 따른다. 2026-11-10부터 `--online`은 원본 TP-MCTS의 start/end·STN·PTRPG·root-interval을 사용한다. 숫자는 유한 Boolean 상태로, 공개 TIL은 고정 시각 dummy action으로 변환한다. 원본 가정대로 탐색 중 모델 시간은 정지하며 실제 결정 응답 5초 제한은 유지한다. 기존 PDDL의 목표·시간창·행동시간을 완화하지 않는다. 이전 UCT·도메인 휴리스틱은 명시적 `--experimental-online`이며 과거 결과와 구분한다. 아직 PO 실행기는 아니다.
 
 온라인 배치는 인스턴스를 순서대로 실행하고 `code/results/tp_mcts_fo/<실행폴더>/`에 입력 해시·설정·상태 표, 개별 로그·계획·전체 결정 기록을 남긴다. 성공 시 두 실행 기록 재생 검사를 수행한다. 시간/단계 한도 내 실패는 해 없음의 증명이 아니다. 검사는 프로젝트 PDDL 부분집합에 대한 자체 검사이며 VAL 인증은 아니다.
+
+원본/C++ FO 비교는 `code/results/tp_mcts_fo_comparison/<실행폴더>/`에 따로 저장한다. 원본은 현재 수량·TIL PDDL을 직접 읽지 못하므로 공통 Boolean 입력과 초 단위 PTRPG·달력/STN 실행 어댑터를 사용한다. 원본의 MCTS·MDP·PTRPG 소스는 수정하지 않는다. 입력 준비 한도와 에피소드 검색 한도는 별도이며, 준비 한도 초과는 `preprocessing_timeout`으로 기록한다. [비교 스크립트](../../../run/compare_tp_mcts_fo.sh) 상단의 도메인·인스턴스·예산을 수정할 수 있다. `--resume --output <기존폴더>`는 입력·설정이 같고, C++의 경우 바이너리 SHA-256까지 같은 완료 결과만 보존한다. 바이너리 해시가 없는 예전 C++ 결과는 다시 실행한다.
+
+[2026-11-11 두 FO 도메인 비교 기록](../../results/tp_mcts_fo_comparison/compare_a9ue430p/REPORT.md)은 양쪽의 동일 입력 해시, 준비/검색 시간, 결정 횟수와 중단 이유를 기록한다. PO 실행 실험이나 논문의 반복 성공률 재현과 구분한다.
+
+이 비교에서 발견한 집사 p1의 STN 정지에 대해 직후 적용했던 밀리초 격자·범위 제한 수정은 철회했다. 현재는 [원본 Fraction 수 연산을 이식한 구현](../../results/tp_mcts_fraction_port_20261111/REPORT.md)을 사용한다. 임의 시간 정밀도 제한이나 조건 완화는 없다. 기존 표는 당시 바이너리의 결과로 유지하며 전체 FO 목표 완주 검증과 구분한다.
 
 ```bash
 # 원본 PDDL과 계획을 직접 대조

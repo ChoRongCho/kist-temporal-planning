@@ -31,7 +31,7 @@ struct StateNode {
     StateNode(Bits state, int depth, const STN* stn, bool has_parent);
 };
 
-struct Return { double reward, lower, upper; };
+struct Return { double reward; TimeBound lower, upper; };
 struct Decision { int action, iterations; double seconds; };
 
 struct Session {

@@ -17,7 +17,7 @@ ActionNode::~ActionNode() = default;
 StateNode::StateNode(Bits s, int d, const STN* stn, bool parent)
     : state(std::move(s)), depth(d), incoming(stn), has_parent(parent) {}
 
-Session::Session(const char* data) : model(data), state(model.initial), stn(model.deadline, model.epsilon) {
+Session::Session(const char* data) : model(data), state(model.initial), stn(model.stn_deadline, model.stn_gap, model.stn_scale) {
     // TIL compilation: fixed-time dummy durative actions start at time zero.
     // This is input initialization, not a replacement search/backup policy.
     for (int id : model.initial_starts) {
@@ -85,13 +85,14 @@ Return Session::selection(StateNode& n, int root_event) {
         return {0, bounds.first, bounds.second};
     }
     if (n.depth > depth_limit) {
-        auto bounds = interval_mode ? n.incoming->interval(root_event) : std::make_pair(0., 0.);
+        auto bounds = interval_mode ? n.incoming->interval(root_event) : std::make_pair(TimeBound(0), TimeBound(0));
         return {estimate(n), bounds.first, bounds.second};
     }
     ActionNode& a = uct(n);
     Bits next_state = model.step(n.state, a.action, random);
     bool terminal = model.terminal(next_state);
-    double reward = terminal ? 1 : 0, lower = 0, upper = 0;
+    double reward = terminal ? 1 : 0;
+    TimeBound lower = 0, upper = 0;
     if (root_event < 0) root_event = a.event;
     if (!terminal) {
         StateNode* child=nullptr;
@@ -157,7 +158,7 @@ void Session::apply(int action, bool use_override, double override_time) {
         throw std::runtime_error("Applying an illegal native action");
     STN next = stn;
     int event = next.update(model, action, previous);
-    double chosen_time = next.time(event);
+    TimeBound chosen_time = next.current_bound(event);
     if (use_override) chosen_time = override_time;
     else if (interval_mode && root) {
         auto found = std::find_if(root->actions.begin(), root->actions.end(), [action](const auto& a) { return a->action == action; });

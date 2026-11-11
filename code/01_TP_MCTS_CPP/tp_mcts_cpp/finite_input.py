@@ -2,8 +2,8 @@
 
 Quantities are enumerated exactly within explicit capacities/targets. No
 domain agenda, progress reward or relaxed numeric heuristic is introduced.
-Durations use integer milliseconds only while passing the upstream compiler;
-the native export converts them back to seconds before PTRPG/STN evaluation.
+Durations use an exact common integer unit while passing the upstream compiler.
+Native transfer preserves the Fraction values; PTRPG still evaluates seconds.
 """
 from dataclasses import dataclass
 from itertools import product
@@ -60,7 +60,7 @@ class FiniteInput:
                 upper = initial + sum(v for k,v in m.initial_numbers.items() if k[0] == 'grocery-portions')
             else:
                 raise InputError(f'No finite bound registered for numeric fluent {key}')
-            if initial != int(initial) or upper != int(upper) or not 0 <= initial <= upper <= 1000:
+            if initial != int(initial) or upper != int(upper) or not 0 <= initial <= upper:
                 raise InputError(f'Expected bounded nonnegative integer quantity: {key}')
             self.bounds[key] = range(int(upper)+1)
         self.initial = set(m.initial_facts)
@@ -127,7 +127,9 @@ class FiniteInput:
                 name = f'g{gid}v{len(self.variants)}'
                 duration = Fraction(str(self.value(a.duration, binding))) * self.scale
                 if duration.denominator != 1:
-                    raise InputError('Reference adapter requires durations with millisecond precision')
+                    factor=duration.denominator
+                    for previous in self.variants:previous.duration*=factor
+                    self.scale*=factor;duration*=factor
                 self.variants.append(Variant(name, gid, int(duration), conditions, effects))
                 if len(self.variants) > max_groundings:
                     raise InputError('Finite numeric expansion budget exceeded')
@@ -137,11 +139,20 @@ class FiniteInput:
             marker = ('@calendar-started', str(i))
             effects = [(tuple(e[1]), False) if e[0]=='not' else (tuple(e), True) for e in terms]
             duration = Fraction(str(t)) * self.scale
-            if duration.denominator != 1: raise InputError('Calendar requires millisecond precision')
+            if duration.denominator != 1:
+                factor=duration.denominator
+                for previous in self.variants:previous.duration*=factor
+                self.scale*=factor;duration*=factor
             self.variants.append(Variant(f'calendar{i}', -1, int(duration),
                 {'start':[(marker,False)],'overall':[],'end':[]},
                 {'start':[(marker,True)],'end':effects}, True))
         self.by_name = {v.name:v for v in self.variants}
+        deadline=Fraction(str(m.horizon))*self.scale
+        if deadline.denominator != 1:
+            factor=deadline.denominator
+            for previous in self.variants:previous.duration*=factor
+            self.scale*=factor;deadline*=factor
+        self.exact_deadline=int(deadline)
 
     @staticmethod
     def number_fact(key, value):
@@ -194,7 +205,7 @@ class FiniteInput:
                 for f,value in terms: add(self.fluents[f],value)
             problem.add_action(a)
         for f in self.goals: problem.add_goal(self.fluents[f])
-        problem.set_deadline(sh.Timing(delay=int(self.physical.horizon*self.scale),timepoint=sh.Timepoint(sh.TimepointKind.START)))
+        problem.set_deadline(sh.Timing(delay=self.exact_deadline,timepoint=sh.Timepoint(sh.TimepointKind.START)))
         self.converted=converter(problem).converted_problem
         self.actions=list(self.converted.actions)
         calendar_names={v.name for v in self.variants if v.calendar}
@@ -211,7 +222,7 @@ class FiniteInput:
 
     def serialize(self):
         if not hasattr(self,'converted'): self.compile()
-        return export_model(self.converted, time_scale=self.scale, epsilon=.001,
+        return export_model(self.converted, time_scale=self.scale, epsilon=Fraction(1,1000),
             initial_starts=[f'start_{v.name}' for v in self.variants if v.calendar])
 
     def decode(self, state):

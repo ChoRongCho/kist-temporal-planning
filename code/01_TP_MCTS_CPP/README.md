@@ -2,6 +2,8 @@
 
 저자 원본 `C_MCTS`를 C++로 옮긴다. **확률 상태 전이·확률 결과별 트리 분기·샘플링 PTRPG·순간 행동·start/end·STN·earliest/root-interval/max**를 C++ 프로세스에서 실행한다. Python은 입력 생성·grounding·모델 컴파일과 프로세스 제어를 맡는다. 원본 확률 함수를 매 검색 단계 Python으로 호출하거나 Python 검색기로 대체하지 않는다. 이전 맞춤 UCT는 `--experimental-online`에 남아 있다.
 
+2026-11-11 원본 `Fraction`과 수 연산을 기준으로 다시 이식했다. 직전 수정에 임의로 넣었던 시간 격자·범위 제한·반올림은 제거했다. STN은 임의 정밀도 유리수로, 구간 경계는 원본의 Fraction/float 구분을 보존해 계산한다. [현재 구현·검사](../results/tp_mcts_fraction_port_20261111/REPORT.md). 이전의 밀리초 격자 수정은 철회된 구현 기록이며 현재 동작이 아니다.
+
 ## 원본과 비교 근거
 
 - 저장소: [taliBerman5/TP_MCTS](https://github.com/taliBerman5/TP_MCTS)
@@ -29,6 +31,19 @@ python3 -B run/validate_tp_mcts_native.py
 [비교 스크립트](../../run/compare_tp_mcts_upstream.sh) 상단의 예산·깊이·seed·고정 반복 수를 수정할 수 있다. 기본은 25개 × 세 선택 방식의 고정 반복 비교와, 결정당 1초·깊이 30·seed 0의 Python/C++ 실행 비교다. `--parity-only`는 차등 검사만, `--execution-only`는 시간 예산 실행만 수행한다. 논문의 100회 반복·10초 예산 결과는 아직 재현하지 않았다.
 
 ## 실행
+
+현재 토마토·집사 FO 입력을 **원본 Python C_MCTS와 C++ 양쪽**에서 비교하는 별도 배치도 제공한다.
+
+```bash
+./run/compare_tp_mcts_fo.sh
+./run/compare_tp_mcts_fo.sh --domains 02_butler_fo --instances p1
+```
+
+이 비교는 원본 `C_MCTS`·MDP·PTRPG를 직접 import하고 공통 FO 수량·TIL 입력을 사용한다. 입력 컴파일의 공통 시간 단위와 검색기의 초 단위를 정확한 분수로 변환한다. 휴리스틱·UCT·backup 규칙은 변경하지 않는다. 같은 1초 예산이라도 구현 속도에 따라 반복 수와 선택은 달라질 수 있다. `--parity-only`는 같은 고정 반복 수로 초기 상태·가치·전이 일치를 별도 검사한다. 결과는 `code/results/tp_mcts_fo_comparison/`에 저장하며, 공통 입력 준비 시간·검색 시간·미완료 이유를 구분한다. 이는 PO 정책 실행 검사가 아니다.
+
+[2026-11-11 FO 비교 결과](../results/tp_mcts_fo_comparison/compare_a9ue430p/REPORT.md)에 두 도메인의 p1–p5 및 소스/어댑터 검사 근거를 모았다. 실패한 실행의 계획 파일은 부분 기록이다. 원본 컴파일러의 이름 조회·효과 목록 재계산을 캐시하여 준비 비용을 줄였으며, 원본 mutex 규칙과 출력 바이트는 별도로 대조했다.
+
+수정 전 집사 p1은 고정 8회 검색의 6결정까지 원본과 일치한 뒤 `STN::upper`에서 응답하지 않았다. 현재는 원본 Fraction 및 NetworkX Bellman–Ford의 판정을 이식하고, 시간 경계를 double로 잘라 버리던 부분을 제거했다. 판정을 우회하는 새 예외·허용 오차는 없다. `--resume`은 C++ 바이너리 SHA-256이 다른 과거 결과를 재사용하지 않는다.
 
 프로젝트 루트 또는 공통 Docker에서 실행한다.
 
@@ -58,7 +73,7 @@ python3 -B code/01_TP_MCTS_CPP/main.py --online \
 
 `finite_input.py`가 공개 PDDL을 읽고 용량·급수 목표로 제한된 정수 수량을 one-hot 명제로 변환한다. 조건·효과·목표·행동 duration은 완화하지 않는다. 어떤 조건·효과식·duration·목표에도 읽히지 않는 `loaded-count` 같은 기록용 숫자는 탐색 상태에서만 투영하며 실제 trace 재생에는 유지한다. PDDL에 없는 가짜 수량 상한을 추가하지 않는다.
 
-원본 컴파일러를 통과할 때만 시간을 정수 밀리초로 표현하고, C++에 전달하기 전에 초로 되돌린다. PTRPG 시간 점수의 단위도 초다. 공개 TIL은 시각 0에 시작하고 지정 시각에 끝나는 dummy action으로 초기화한다. 달력 dummy끼리는 실제 활동의 mutex로 취급하지 않고 STN 고정 종료 순서로 처리한다. 달력과 실제 행동 사이의 조건 보호는 유지한다.
+원본 컴파일러에는 모든 duration·달력 시각을 정확히 나타내는 공통 단위를 사용한다. 밀리초보다 세밀한 값은 공통 분모를 확대해서 표현하며 거부하거나 반올림하지 않는다. `TPMCTS4` 전송은 원본 STN의 분자/분모·duration 양끝을 보존한다. PTRPG 시간 점수는 계속 초 단위다. 공개 TIL은 시각 0에 시작하고 지정 시각에 끝나는 dummy action으로 초기화한다. 달력 dummy끼리는 실제 활동의 mutex로 취급하지 않고 STN 고정 종료 순서로 처리한다. 달력과 실제 행동 사이의 조건 보호는 유지한다.
 
 PDDL의 끝점 간섭 규칙을 위해 STN 이벤트 사이에 0.001초 간격을 적용한다. 기존 원본 비교 모드의 간격 0과 별도 입력 옵션이다. 모든 실제 행동 종료를 요구하는 idle 명제도 추가한다. 이 세부 입력·실행 어댑터는 원본 알고리즘 자체와 구분한다.
 
@@ -84,6 +99,14 @@ python3 -B -m unittest discover -s code/01_TP_MCTS_CPP/tests -p test_upstream_al
 
 # 원본 25개 입력·확률 분기·독립 그룹·두 난수 스트림·확률 트리 검사 6개
 python3 -B -m unittest discover -s code/01_TP_MCTS_CPP/tests -p test_stochastic_migration.py -v
+
+# STN 수치 회귀: 빌드한 환경 안에서 실행
+asset/cache/tp_mcts_cpp/build-tools/cmake/data/bin/ctest \
+  --test-dir code/01_TP_MCTS_CPP/build/portable --output-on-failure
+
+# FO 원본 대조 및 바이너리 변경 후 결과 재사용 방지
+python3 -B -m unittest discover -s code/01_TP_MCTS_CPP/tests -p test_fo_comparison_adapter.py -v
+python3 -B -m unittest discover -s code/01_TP_MCTS_CPP/tests -p test_fo_resume.py -v
 
 # 이전 실험 모드의 회귀 검사는 별도임
 python3 -B -m unittest discover -s code/01_TP_MCTS_CPP/tests -p test_online.py -v

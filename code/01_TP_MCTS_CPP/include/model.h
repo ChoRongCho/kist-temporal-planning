@@ -6,6 +6,7 @@
 #include <limits>
 #include <vector>
 #include "random.h"
+#include "exact_time.h"
 
 namespace tp {
 inline constexpr double INF = std::numeric_limits<double>::infinity();
@@ -20,6 +21,7 @@ struct ProbabilityEffect { Bits affected; std::vector<ProbabilityCase> cases; };
 struct Action {
     int kind = 0, pair = -1, execution = -1;
     double duration = 0;
+    ExactTime stn_duration = 0, stn_duration_upper = 0;
     Bits pos, neg, add, del, relevant_add;
     std::vector<ProbabilityEffect> probabilistic;
 };
@@ -28,6 +30,7 @@ struct Model {
     int facts = 0, words = 0;
     double deadline = 0, discount = .95;
     double epsilon = 0;
+    ExactTime stn_deadline = 0, stn_scale = 1, stn_gap = 0;
     std::vector<int> initial_starts;
     Bits initial_keys, initial, goals;
     std::vector<Action> actions;

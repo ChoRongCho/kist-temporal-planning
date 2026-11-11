@@ -30,11 +30,13 @@ Bits Model::read_bits(std::istream& input) const {
 
 Model::Model(const char* data) {
     std::istringstream input(data);
-    std::string version;
+    std::string version, deadline_token;
     int count;
-    if (!(input >> version >> facts >> count >> deadline >> discount) || (version != "TPMCTS1" && version != "TPMCTS2" && version != "TPMCTS3")
-        || facts <= 0 || facts > 1000000 || count <= 0 || count > 1000000 || deadline <= 0)
+    if (!(input >> version >> facts >> count >> deadline_token >> discount) || (version != "TPMCTS1" && version != "TPMCTS2" && version != "TPMCTS3" && version != "TPMCTS4")
+        || facts < 0 || count < 0)
         throw std::runtime_error("Invalid native model header");
+    deadline=std::stod(deadline_token);
+    stn_deadline=fraction_token(deadline_token);
     if (version != "TPMCTS1") {
         int starts;
         if (!(input >> epsilon >> starts) || epsilon < 0 || starts < 0 || starts > count)
@@ -43,27 +45,44 @@ Model::Model(const char* data) {
             if (!(input >> id) || id < 0 || id >= count) throw std::runtime_error("Invalid calendar start");
             initial_starts.push_back(id);
         }
+        stn_gap=ExactTime(epsilon);
+    }
+    if(version=="TPMCTS4") {
+        std::string exact_deadline,scale,gap;
+        if(!(input>>exact_deadline>>scale>>gap))throw std::runtime_error("Invalid exact time transfer");
+        stn_deadline=fraction_token(exact_deadline);
+        stn_scale=fraction_token(scale);
+        stn_gap=fraction_token(gap);
     }
     words = (facts + 63) / 64;
     initial_keys = read_bits(input); initial = read_bits(input); goals = read_bits(input);
     actions.resize(count);
     for (auto& a : actions) {
-        if (!(input >> a.kind >> a.pair >> a.duration >> a.execution)
+        std::string duration_token;
+        if (!(input >> a.kind >> a.pair >> duration_token >> a.execution)
             || a.kind < 0 || a.kind > 3
             || ((a.kind==1||a.kind==2) && (a.pair < 0 || a.pair >= count
-                || a.execution < 0 || a.execution >= facts || a.duration <= 0)))
+                || a.execution < 0 || a.execution >= facts)))
             throw std::runtime_error("Invalid action header");
+        a.duration=std::stod(duration_token);
+        a.stn_duration=a.stn_duration_upper=fraction_token(duration_token);
+        if(version=="TPMCTS4") {
+            std::string exact_duration,exact_upper;
+            if(!(input>>exact_duration>>exact_upper))throw std::runtime_error("Invalid exact duration transfer");
+            a.stn_duration=fraction_token(exact_duration);
+            a.stn_duration_upper=fraction_token(exact_upper);
+        }
         a.pos = read_bits(input); a.neg = read_bits(input);
         a.add = read_bits(input); a.del = read_bits(input); a.relevant_add = read_bits(input);
-        if(version=="TPMCTS3") {
+        if(version=="TPMCTS3" || version=="TPMCTS4") {
             int groups;
-            if(!(input>>groups)||groups<0||groups>1000000)throw std::runtime_error("Invalid probability group count");
+            if(!(input>>groups)||groups<0)throw std::runtime_error("Invalid probability group count");
             for(int g=0;g<groups;++g) {
                 ProbabilityEffect pe;pe.affected=read_bits(input);
-                int cases;if(!(input>>cases)||cases<=0||cases>1000000)throw std::runtime_error("Invalid probability cases");
+                int cases;if(!(input>>cases)||cases<=0)throw std::runtime_error("Invalid probability cases");
                 for(int c=0;c<cases;++c) {
                     ProbabilityCase row;row.pos=read_bits(input);row.neg=read_bits(input);
-                    int outcomes;if(!(input>>outcomes)||outcomes<0||outcomes>1000000)throw std::runtime_error("Invalid outcome count");
+                    int outcomes;if(!(input>>outcomes)||outcomes<0)throw std::runtime_error("Invalid outcome count");
                     double sum=0;
                     for(int j=0;j<outcomes;++j) {
                         Outcome outcome;

@@ -23,8 +23,8 @@ def online_binary():
 def probe_online_binary(reference=True):
     path = online_binary()
     # Reject older deterministic-only executables with the same transport ABI.
-    payload = ('TPMCTS3 1 1 10 0.95 0 0\n1 0\n0\n1 0\n'
-               '0 -1 0 -1\n0\n0\n0\n0\n0\n1\n1 0\n1\n0\n0\n2\n'
+    payload = ('TPMCTS4 1 1 10 0.95 0 0 10/1 1/1 0/1\n1 0\n0\n1 0\n'
+               '0 -1 0 -1 0/1 0/1\n0\n0\n0\n0\n0\n1\n1 0\n1\n0\n0\n2\n'
                '0.7\n1 0\n0\n0.3\n0\n0\n')
     command = f'MODEL {len(payload.encode())}\n{payload}CONFIG 0 10\nCLOSE\n' if reference else 'CLOSE\n'
     try:

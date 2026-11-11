@@ -24,17 +24,18 @@ def run(args):
     output.mkdir(parents=True,exist_ok=True)
     plan=output/'plan.txt';plan.write_text('')
     trace=output/'decisions.jsonl';trace.write_text('')
-    report=dict(backend='C++ reference TP-MCTS (deterministic subset)', online=True,
+    report=dict(backend='C++ reference TP-MCTS core with deterministic FO input adapter', online=True,
         algorithm='C_MCTS start/end + STN + PTRPG + '+args.selection_type,
         observability='full',durations='fixed seconds',unexpected_events=False,
-        retiming=False,rollout_heuristic='upstream deterministic PTRPG; no rollouts',
+        retiming=False,rollout_heuristic='upstream PTRPG with deterministic FO input; no rollouts',
         upstream_commit='b47cf68e2bc1a4ca5a2761f985a9fbfe3630f239',
         clock_policy='Upstream assumption: model clock stops during search; measured whole-call decision limit still enforced.',
         numeric_adapter='exact finite one-hot quantities; existing PDDL capacities/targets unchanged',
         input_adapter_notes=['0.001 second endpoint separation for PDDL replay',
             'fixed-time dummy actions initialized at zero encode public TILs',
             'Boolean idle goals require all non-calendar actions to finish'],
-        limitations=['deterministic FO subset; stochastic transitions not yet implemented in native backend'],
+        limitations=['This FO adapter supplies deterministic fixed-duration inputs; the native core also supports stochastic outcomes',
+            'No observation model, belief update, or observation-history branching in this FO runner'],
         decision_limit_seconds=args.decision_limit,decisions=[],started_actions=[])
     begin=time.monotonic()
     try:

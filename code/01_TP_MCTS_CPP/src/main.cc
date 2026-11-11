@@ -58,7 +58,7 @@ int main(int argc, char** argv) {
                 long long size = 0;
                 input >> size;
                 end_of_command(input);
-                if (session || size <= 0 || size > 512LL * 1024 * 1024)
+                if (session || size <= 0)
                     throw std::runtime_error("Invalid model transfer");
                 std::string model(static_cast<std::size_t>(size), '\0');
                 if (!std::cin.read(model.data(), size)) throw std::runtime_error("Truncated model transfer");

@@ -6,11 +6,11 @@ namespace tp {
 
 double Values::value(bool interval) const { return interval ? maximum / count : mean; }
 
-void Values::candidate(double lower, double upper, double reward) {
+void Values::candidate(TimeBound lower, TimeBound upper, double reward) {
     if (maximum < reward) { maximum = reward; best_lower = lower; best_upper = upper; }
 }
 
-void Values::update(double reward, bool interval, double lower, double upper) {
+void Values::update(double reward, bool interval, TimeBound lower, TimeBound upper) {
     ++count;
     if (!interval) {
         // Intentionally preserve Node.update's reference arithmetic.
@@ -28,7 +28,7 @@ void Values::update(double reward, bool interval, double lower, double upper) {
         if (current.lower == lower && current.upper == upper) {
             intervals[i].value += reward; candidate(lower, upper, intervals[i].value); return;
         }
-        double lo = std::max(lower, current.lower), hi = std::min(upper, current.upper);
+        TimeBound lo = std::max(lower, current.lower), hi = std::min(upper, current.upper);
         Interval common{lo, hi, current.value + reward}; candidate(lo, hi, common.value);
         std::vector<Interval> replacement;
         if (current.lower < lo || lower < lo)

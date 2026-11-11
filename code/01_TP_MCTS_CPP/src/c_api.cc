@@ -14,6 +14,11 @@ namespace tp {
 void number(std::ostream& out, double value) {
     if (std::isfinite(value)) out << std::setprecision(17) << value; else out << "null";
 }
+void number(std::ostream& out, const TimeBound& value) {
+    if (!value.is_float() && denominator(value.as_fraction()) == 1)
+        out << numerator(value.as_fraction());
+    else number(out, value.as_double());
+}
 void bits(std::ostream& out, const Bits& state, int facts) {
     out << '['; bool first = true;
     for (int i = 0; i < facts; ++i) if (state[i / 64] & (uint64_t(1) << (i % 64))) {
@@ -102,7 +107,6 @@ const char* tp_snapshot(void* handle, int probe) {
 }
 const char* tp_configure(void* handle,unsigned long long seed,int k) {
     return tp::respond([&](std::ostream& out){
-        if(k<=0)throw std::runtime_error("k must be positive");
         auto& s=*static_cast<tp::Session*>(handle);
         s.random.seed(seed);s.k=k;out<<"{\"configured\":true}";
     });
