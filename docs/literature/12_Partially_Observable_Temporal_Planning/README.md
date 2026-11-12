@@ -1,8 +1,24 @@
-# 부분관측 temporal planning: 여섯 편 비교
+# 부분관측 temporal planning 문헌
 
 2026-10-27 정리. [통합 리뷰](review.md) · [방법론 비교표](review.md#method-comparison) · [전체 문헌 안내](../README.md) · [파일·검토 상태](metadata.json)
 
 부분관측 대상을 중심으로 세계 상태의 불완전 지식, 확률적 상태 추론, 사건 시각의 부분관측을 비교한다. 각 논문의 문제·입력·출력·방법·belief·시간 모델·우리 문제와의 관계는 `review.md` 한 문서에 정리했다. 앞서 제안한 네 편은 **PT01·PT04·PT05·PT06**이며, 기존 세 편과 TraCE가 겹쳐 총 여섯 편이다.
+
+## 2026-11-10: 온라인 목표 달성 계획 관련 논문
+
+이번 요청의 세 편과 함께 언급한 AIJ 논문·TP-MCTS를 아래에서 열 수 있다. 기존 PDF는 재사용하며, OPCPS만 새로 수집했다. 이 목록의 추가가 기존 여섯 편 `review.md`·`review.pdf`의 갱신이나 OPCPS 전체 리뷰 완료를 뜻하지는 않는다. [이번 파일 확인 기록](online_goal_papers_20261110.json).
+
+| 논문 | 로컬 PDF | 확보·확인 |
+|---|---|---|
+| TraCE — Temporal Planning with Incomplete Knowledge and Perceptual Information | [PDF](Temporal_Planning_with_Incomplete_Knowledge_and_Perceptual_Information.pdf) | 기존 파일 재사용, 17쪽 |
+| OPCPS — Online Partial Conditional Plan Synthesis for POMDPs With Safe-Reachability Objectives: Methods and Experiments | [PDF](Online_Partial_Conditional_Plan_Synthesis_for_POMDPs_With_Safe-Reachability_Objectives_Methods_and_Experiments.pdf) | 저자 공개본 신규 다운로드, 14쪽 |
+| HILP — Heuristic Search in Dual Space for Constrained Fixed-Horizon POMDPs with Durative Actions | [PDF](Heuristic_Search_in_Dual_Space_for_Constrained_Fixed-Horizon_POMDPs_with_Durative_Actions.pdf) | 기존 AAAI 2023 파일 재사용, 10쪽 |
+| Approximability and efficient algorithms for constrained fixed-horizon POMDPs with durative actions | [PDF](Approximability_and_Efficient_Algorithms_for_Constrained_Fixed-Horizon_POMDPs_with_Durative_Actions.pdf) | 기존 AIJ 2023 파일 재사용, 24쪽 |
+| TP-MCTS — Online Planning in MDPs with Stochastic Durative Actions | [PDF](Online_Planning_in_MDPs_with_Stochastic_Durative_Actions.pdf) | 기존 `code/01_TP_MCTS/TP_MCTS.pdf`로 연결, 15쪽 |
+
+OPCPS는 명시적 목표 도달·안전 조건을 다루는 온라인 부분 조건부 계획 방법이다. 일반적인 durative action과 concurrent execution을 직접 지원하는 temporal planner로 분류하지 않는다. [저자 논문 안내](https://www.kavrakilab.org/publications/wang2021-online-partial-conditional-plan-synthesis.html) · [저자 공개 PDF](https://www.cs.utexas.edu/~swarat/pubs/tase21-pomdp.pdf) · DOI [10.1109/TASE.2021.3057111](https://doi.org/10.1109/TASE.2021.3057111).
+
+## 기존 여섯 편 비교 — 2026-10-27
 
 | ID | 논문 | 저자 | 연도 | 학회·학술지 / 자료 유형 | 로컬 자료·검토 상태 |
 |---|---|---|---|---|---|

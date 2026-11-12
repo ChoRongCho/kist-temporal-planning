@@ -32,6 +32,42 @@ python3 -B run/validate_tp_mcts_native.py
 
 ## 실행
 
+### 원본 벤치마크의 PDDL 변환본
+
+`code/data/paper/`의 입력은 **`domain.pddl` + `problem.pddl` + `config.json` 세 파일**이다. C++ 실행기도 이 묶음을 지원한다. `--config`를 생략하면 `problem.pddl` 옆의 파일을 자동으로 읽는다.
+
+```bash
+TEMPORAL_DOCKER_IMAGE=tp-mcts:local ./run_docker.sh python3 -B code/01_TP_MCTS_CPP/main.py \
+  --problem code/data/paper/16_prob_conc_7/problem.pddl \
+  --search-iterations 8 --seed 0
+
+# 원본 Python 생성기와 PDDL/config를 각각 입력해 같은 작업량으로 비교
+TEMPORAL_DOCKER_IMAGE=tp-mcts:local ./run_docker.sh python3 -B run/verify_tp_mcts_pddl.py
+
+# 같은 C++ 코어에 원본 모델/파일 입력 모델을 각각 넣는 전체 실행 비교
+TEMPORAL_DOCKER_IMAGE=tp-mcts:local ./run_docker.sh python3 -B run/verify_tp_mcts_pddl.py \
+  --oracle native --max-steps 500
+```
+
+이 경로는 PDDL의 조건·효과와 JSON의 확률 효과·허용 grounding을 합친다. 원본 생성기를 다시 호출하여 입력 파일을 대신하지 않는다. 이름 대응표로 원본 이름과 행동 순서를 복원하며 NASA Rover의 순간 행동도 보존한다. 마감·깊이·탐색 상수는 파일의 설정을 기본으로 사용하고 CLI로 덮어쓸 수 있다.
+
+목표가 참이면 실행 중인 행동이 있어도 종료하는 원본 규칙과 STN 실행 시각을 사용한다. 사후 retiming은 하지 않는다. `plan.txt`는 시작·종료·순간 행동의 이벤트 기록이며 실패하면 부분 기록이다. 벽시계 `--time-limit`는 결정 사이에서 확인한다. 아래 FO 경로의 `--decision-limit` watchdog과 구분한다.
+
+기존 PDDL 경로는 JSON을 읽지 않아 확률 효과가 누락되었다. 이전의 생성기 직접 비교는 이 파일 입력 경로를 검증한 결과가 아니었다. [PDDL 왕복 변환 검증](../results/tp_mcts_pddl_roundtrip_20261111/REPORT.md)은 두 모델을 독립적으로 만들고 상태·확률 분포·검색 값·행동·실행 시각을 대조한다. 같은 seed·고정 반복 수에서도 탐색 실패가 양쪽에 일치할 수 있으며, 성공률 실험과 구분한다.
+
+2026-11-11 검증 결과는 다음과 같다. 결정당 8회, 깊이 20, seed 0으로 비교했다.
+
+| 비교 | 결과 |
+|---|---|
+| 25개 파일 입력과 원본 모델 | 25/25 일치. 확률 조건·결과 순서 비교 2,560건 통과 |
+| [원본 모델/C++ ↔ 파일 입력/C++](../results/tp_mcts_pddl_native_roundtrip_20261111/REPORT.md) | 75/75 종료까지 일치, 전이 2,531개. 목표 도달 54개·같은 탐색 실패 21개 |
+| [원본 Python ↔ 파일 입력/C++](../results/tp_mcts_pddl_roundtrip_20261111/REPORT.md) | 71개 종료까지 일치, 전이 1,915개. 나머지 4개는 원본 Python 비교의 60초 한도 초과 |
+| [큰 입력의 Python 추가 비교](../results/tp_mcts_pddl_python_prefix_20261111/REPORT.md) | 시간 초과했던 NASA Rover(3)의 세 방식·Machine Shop(4)의 max는 각각 첫 10단계 일치. 전체 종료 검증으로 세지 않음 |
+
+75개는 25개 입력 × root-interval/earliest/max다. CLI에서 Hosting·Prob Conc·Prob Match Cellar를 직접 실행해 원본 Python의 검색 값·행동·시각을 비교하는 회귀 검사도 통과했다. 파일 입력 회귀 7개와 기존 원본 정합성 회귀 7개가 통과했다. 원본 소스·벤치마크 파일·C++ 검색 알고리즘은 수정하지 않았다.
+
+### 토마토·집사 FO 입력
+
 현재 토마토·집사 FO 입력을 **원본 Python C_MCTS와 C++ 양쪽**에서 비교하는 별도 배치도 제공한다.
 
 ```bash
@@ -99,6 +135,9 @@ python3 -B -m unittest discover -s code/01_TP_MCTS_CPP/tests -p test_upstream_al
 
 # 원본 25개 입력·확률 분기·독립 그룹·두 난수 스트림·확률 트리 검사 6개
 python3 -B -m unittest discover -s code/01_TP_MCTS_CPP/tests -p test_stochastic_migration.py -v
+
+# PDDL/config 왕복 변환·확률표·실제 CLI·원본 계획 대조 7개
+python3 -B -m unittest discover -s code/01_TP_MCTS_CPP/tests -p test_pddl_bundle.py -v
 
 # STN 수치 회귀: 빌드한 환경 안에서 실행
 asset/cache/tp_mcts_cpp/build-tools/cmake/data/bin/ctest \

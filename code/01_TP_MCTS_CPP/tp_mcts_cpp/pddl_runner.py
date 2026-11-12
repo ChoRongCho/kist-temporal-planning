@@ -16,14 +16,15 @@ def arguments(argv):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--problem", type=Path, required=True)
     parser.add_argument("--domain", type=Path, help="Defaults to domain.pddl beside the problem")
-    parser.add_argument("--deadline", type=int, default=200, help="Plan time limit, synthetic benchmark units")
+    parser.add_argument("--config", type=Path, help="extensions-2 metadata; auto-detected beside problem.pddl")
+    parser.add_argument("--deadline", type=int, help="Override bundle deadline; otherwise defaults to 200 for standalone PDDL")
     parser.add_argument("--search-time", "--search_time", type=float, default=1, help="Seconds per MCTS decision")
-    parser.add_argument("--search-depth", "--search_depth", type=int, default=40)
+    parser.add_argument("--search-depth", "--search_depth", type=int, help="Bundle experiment depth; otherwise 40")
     parser.add_argument("--selection-type", "--selection_type", choices=("avg", "rootInterval", "max"), default="rootInterval")
     parser.add_argument("--backend", choices=("cpp",), default="cpp", help="Prebuilt C++ executable")
     parser.add_argument("--search-iterations", type=int, help="Fixed MCTS iterations per decision; overrides --search-time for parity/speed comparisons")
     parser.add_argument("--trace-search", action="store_true", help="Save candidate visits and values for each decision")
-    parser.add_argument("--exploration-constant", type=float, default=10)
+    parser.add_argument("--exploration-constant", type=float, help="Bundle experiment constant; otherwise 10")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--max-steps", type=int, default=200)
     parser.add_argument("--time-limit", type=float, default=60, help="Wall-clock solver limit in seconds")
@@ -37,12 +38,25 @@ def arguments(argv):
     parser.add_argument("--cpu-cores", type=int, default=2, help="Online: native CPU affinity count")
     parser.add_argument("--output", type=Path, help="Result directory; existing files are replaced")
     args = parser.parse_args(argv)
-    if min(args.deadline, args.search_time, args.search_depth, args.max_steps, args.time_limit, args.max_groundings) <= 0:
+    if any(v is not None and v <= 0 for v in (args.deadline, args.search_time, args.search_depth,
+            args.exploration_constant, args.max_steps, args.time_limit, args.max_groundings)):
         parser.error("Time, depth, grounding and step limits must be positive")
     if args.search_iterations is not None and args.search_iterations <= 0:
         parser.error("--search-iterations must be positive")
     if min(args.decision_limit, args.memory_gb, args.cpu_cores) <= 0:
         parser.error("Online decision/memory/CPU limits must be positive")
+    if args.seed < 0:
+        parser.error("--seed must be nonnegative")
+    if args.config is None and args.problem.name == 'problem.pddl':
+        candidate = args.problem.with_name('config.json')
+        if candidate.is_file():
+            args.config = candidate
+    if args.config and (args.online or args.experimental_online):
+        parser.error("Use bundle input without --online/--experimental-online")
+    if args.config is None:
+        args.deadline = args.deadline if args.deadline is not None else 200
+        args.search_depth = args.search_depth if args.search_depth is not None else 40
+        args.exploration_constant = args.exploration_constant if args.exploration_constant is not None else 10
     return args
 
 
@@ -111,6 +125,9 @@ def solve(benchmark, converted, args, reference=None):
 
 def main(argv=None):
     args = arguments(sys.argv[1:] if argv is None else argv)
+    if args.config is not None:
+        from .bundle_runner import run
+        return run(args)
     if args.experimental_online:
         from .online_runner import run
         return run(args)

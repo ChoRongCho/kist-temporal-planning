@@ -1,0 +1,12 @@
+Method: built-in image_gen tool; image edit.
+Reference: day_scale_problem_deadline_v3.png
+
+Edit Image 1 precisely; preserve its existing composition, illustrations, Korean typography, row labels, axes, and scheduling geometry. This is a small cleanup of an academic robotics slide figure, not a redesign.
+Required changes:
+1. Remove the large red X, the large teal checkmark, and ALL result labels to their right: remove '2분 초과' and '기한 준수'. Leave these areas plain white.
+2. In the top-right pictogram, keep the plate of food but replace the entire label '식사 마감 12분' with exactly '서빙 2분'. It denotes the duration of the robot's serving action, NOT a deadline. Remove the small clock attached to the plate if it suggests a deadline; keep a simple plate/serving pictogram.
+3. Remove BOTH red dashed vertical deadline markers at time 12. There is no deadline marker in this version.
+4. Change the upper robot-row serving bar from red to the SAME muted teal as the lower serving bar. Keep the label '서빙' inside BOTH bars.
+5. Preserve exact time positions: upper cooking starts at 2 and finishes at 12, upper serving starts at 12 and finishes at 14. Lower cooking starts at 0 and finishes at 10, lower serving starts at 10 and finishes at 12. Thus the upper schedule visibly takes longer overall (ends at 14), while the lower ends at 12. Both serving bars have equal width corresponding to 2 minutes. Keep the common time-axis scales and the ticks '0', '2', '10', '12', '14 (분)' for both alternatives.
+6. Completely delete the bottom question '무엇을 먼저 확인하고, 무엇을 병행할까?' and leave the bottom margin clean white. No footer or replacement text.
+Keep everything else: top cooker labelled '자동조리 10분', robot speech bubble '확인 2분', unknown door '방 상태 ?', the two comparison labels '확인 후 조리' and '조리하며 확인', all four lane labels, observation bars '확인', and dashed conditional-cleaning bars '필요시 청소'. Clean white background. Do not add any success/failure icon or verdict. Communicate only the difference in the two schedules and total time through the positions and lengths of the bars.

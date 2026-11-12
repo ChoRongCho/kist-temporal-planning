@@ -1,0 +1,23 @@
+Method: built-in image_gen tool; new image generation.
+
+Use case: scientific-educational.
+Asset type: a single VERY SIMPLE landscape pictorial research-problem figure, about 2:1 aspect ratio, to occupy a 770 by 370 pixel area in a Korean robotics academic slide. It must make a genuine scheduling conflict obvious, not merely show a robot cleaning. White background, crisp flat illustration, navy and pale gray, muted teal for success and muted red for lateness. Very few objects, strong hierarchy, legible Korean. No gradients, no shadows, no textures, no decorative cards or flowchart boxes.
+
+The concrete example is a hypothetical fixed-duration household mission with ONE robot: meal must be served within 12 minutes; an automatic cooker runs unattended for 10 minutes; serving takes the robot 2 minutes. Room cleanliness is initially unknown; inspecting takes the robot 2 minutes; if dirty, cleaning takes the robot 5 minutes. Cooking and robot inspection/cleaning can overlap. The robot cannot inspect, clean, and serve simultaneously. No exogenous events, no new requests.
+
+COMPOSITION:
+A compact pictorial strip at the top, only about 25 percent of the height: left an automatic cooker, center a small simple service robot, right a closed room door with a big question mark. The door represents unknown cleanliness, not a sudden event. Include a small plate-and-clock deadline icon. Exact short labels only: '자동조리 10분', '방 상태 ?', '식사 마감 12분'. Above or beside robot a small '확인 2분' label. Do not add a large title.
+
+The main 65 percent of the picture contains TWO alternative schedules stacked vertically, each with TWO horizontal lanes: '조리' and '로봇'. Both schedules MUST use exactly the same x-coordinate mapping for time, from 0 to 14 minutes, with a common vertical dashed RED deadline at time 12 through ALL FOUR lanes. A few shared ticks 0, 2, 10, 12, 14 are sufficient. The two alternatives are not consecutive stages, they are a comparison of choices from the same initial state.
+
+Upper alternative label: '확인 후 조리'.
+- Upper '조리' lane: blank time 0 to 2; one navy bar from 2 to 12 labeled '조리 10분'.
+- Upper '로봇' lane: teal bar 0 to 2 labeled '확인'; pale dashed-outline bar 2 to 7 labeled '필요시 청소'; blank 7 to 12; RED bar 12 to 14 labeled '서빙'.
+- At the end a conspicuous RED X and '2분 초과'. The red serving segment MUST be entirely to the RIGHT of the deadline.
+Lower alternative label: '조리하며 확인'.
+- Lower '조리' lane: navy bar 0 to 10 labeled '조리 10분'.
+- Lower '로봇' lane: teal bar 0 to 2 labeled '확인'; pale dashed-outline bar 2 to 7 labeled '필요시 청소'; blank 7 to 10; TEAL bar 10 to 12 labeled '서빙'.
+- At the end a clear TEAL checkmark and '기한 준수'. The serving bar MUST finish exactly AT the common deadline.
+
+Bottom one short research question in navy: '무엇을 먼저 확인하고, 무엇을 병행할까?'
+The contrast in times and the single common deadline must be visually exact and immediately understandable. Maintain lots of whitespace. Use friendly tiny robot/cooker/door illustrations only in the top strip. Make the scheduling comparison the focal point. All text must be exactly the specified Korean; no invented extra labels or English text. This is a problem-setting example, not a decorative illustration.

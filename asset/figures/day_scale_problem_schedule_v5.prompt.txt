@@ -1,0 +1,30 @@
+Method: built-in image_gen tool; image edit.
+Reference: day_scale_problem_schedule_v4.png
+
+Use Image 1 as the EDIT TARGET. Redesign this specific diagram to remove ambiguity about who is performing each task. Preserve its clean Korean academic-slide visual style, navy/teal palette, pure white background, simple cooker/robot/door drawings, and hypothetical durations. Improve visual clarity, do not merely erase labels and leave awkward holes.
+
+The meaning must be explicit: there is ONE service robot and ONE ordinary rice cooker. The rice cooker automatically cooks while the SAME robot can inspect the room or clean it. Cooking is an activity, not a second robot. Therefore both schedules must use ACTOR rows, with a small rice-cooker icon + label '밥솥' for the automatic-appliance lane, and a small matching robot icon + label '로봇' for the robot lane. NEVER label an actor lane '조리'. This change of visual organization is central.
+
+TOP:
+Remove the plate/serving pictogram, its vertical separator, and the entire top-right '서빙 2분' label.
+Recenter the three remaining drawings as one compact, evenly spaced group around the horizontal center: rice cooker with exact label '자동조리 10분'; robot with exact speech bubble '확인 2분'; room door with question mark and exact label '방 상태 ?'. Leave ample white space around this group.
+There is no deadline, no clock, no plate icon.
+Use a light horizontal separator below the group.
+
+BOTTOM:
+Remove the dark blue badges '확인 후 조리' and '조리하며 확인' entirely. Do not replace them with titles, verdicts, A/B labels, or sentences.
+Show the two possible schedules as compact groups, each with an ACTOR lane '밥솥' and an ACTOR lane '로봇', with tiny cooker and robot icons matching the top scene. A faint horizontal separator between the two groups is enough.
+
+Both groups must share the EXACT SAME horizontal coordinate for time 0 and the EXACT SAME length per minute. The difference is where the actual timelines END, not a rescaling:
+UPPER group:
+- Time axis: 0, 2, 10, 12, 14 (분), ending at 14.
+- 밥솥: automatic cooking navy bar from 2 to 12, labelled '자동조리'.
+- 로봇: teal inspection bar from 0 to 2 labelled '확인'; pale dashed outline cleaning bar from 2 to 7 labelled '필요시 청소'; WHITE gap from 7 to 12; teal serving bar from 12 to 14 labelled '서빙'.
+LOWER group:
+- Axis: 0, 2, 10, 12 (분), ENDING at 12. Absolutely no 14 tick or 12-to-14 extension in the lower group.
+- 밥솥: navy automatic cooking bar 0 to 10 labelled '자동조리'.
+- 로봇: teal inspection bar 0 to 2 labelled '확인'; pale dashed outline cleaning bar 2 to 7 labelled '필요시 청소'; WHITE gap 7 to 10; teal serving bar 10 to 12 labelled '서빙'.
+Keep the real actions at those positions and both serving bars equal width. Empty times should remain WHITE rather than being filled by long gray background tracks, so no gray trailing space reads as another action.
+The upper schedule visibly ends 2 minutes later than the lower one; the lower axis and all lower tracks stop at its actual end at 12.
+
+No success/failure icons, no X, no checkmark, no deadline line, no '식사 마감', no '2분 초과', no '기한 준수', no footer text or bottom question. No unexplained extra symbols, no dense explanatory prose. Keep only the specified labels, actors, and bars. Give the revised actor icons/labels and the aligned temporal overlaps enough visual weight to explain the difference immediately. Landscape about 2:1, large legible Korean typography, polished simple figure.

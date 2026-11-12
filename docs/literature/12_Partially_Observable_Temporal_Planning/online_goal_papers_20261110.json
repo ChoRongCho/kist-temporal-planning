@@ -1,0 +1,82 @@
+{
+  "checked_on": "2026-11-10",
+  "timezone": "Asia/Seoul",
+  "scope": "Three papers from the preceding response plus the AIJ paper and TP-MCTS mentioned there",
+  "newly_downloaded_pdfs": 1,
+  "reused_pdfs": 4,
+  "papers": [
+    {
+      "id": "TraCE",
+      "title": "Temporal Planning with Incomplete Knowledge and Perceptual Information",
+      "file": "Temporal_Planning_with_Incomplete_Knowledge_and_Perceptual_Information.pdf",
+      "pages": 17,
+      "bytes": 481116,
+      "sha256": "61d9c6f5679c3053354e86546a7a5098448c123ada7621ef49da519e7b12d9a4",
+      "status": "existing_verified",
+      "source": "https://arxiv.org/pdf/2207.09709",
+      "verification": "PDFKit opened document, counted pages, and extracted matching title from first page",
+      "relative_symlink_target": "../05_Partial_Observability/B02_2022_Carreno_TraCE.pdf"
+    },
+    {
+      "id": "OPCPS",
+      "title": "Online Partial Conditional Plan Synthesis for POMDPs With Safe-Reachability Objectives: Methods and Experiments",
+      "file": "Online_Partial_Conditional_Plan_Synthesis_for_POMDPs_With_Safe-Reachability_Objectives_Methods_and_Experiments.pdf",
+      "pages": 14,
+      "bytes": 5732086,
+      "sha256": "bfbf6bd42751e046289436042d579c7db2058dba601c9cd42a688684cbab4f70",
+      "status": "downloaded",
+      "source": "https://www.cs.utexas.edu/~swarat/pubs/tase21-pomdp.pdf",
+      "verification": "PDFKit opened document, counted pages, and extracted matching title from first page",
+      "doi": "10.1109/TASE.2021.3057111",
+      "authors": [
+        "Yue Wang",
+        "Abdullah Al Redwan Newaz",
+        "Juan David Hernández",
+        "Swarat Chaudhuri",
+        "Lydia E. Kavraki"
+      ],
+      "year": 2021,
+      "venue": "IEEE Transactions on Automation Science and Engineering",
+      "content_review_status": "Acquired and title/page-count verified; not a new full-text review"
+    },
+    {
+      "id": "HILP_AAAI",
+      "title": "Heuristic Search in Dual Space for Constrained Fixed-Horizon POMDPs with Durative Actions",
+      "file": "Heuristic_Search_in_Dual_Space_for_Constrained_Fixed-Horizon_POMDPs_with_Durative_Actions.pdf",
+      "pages": 10,
+      "bytes": 313662,
+      "sha256": "0ccb77f2ad24f80396c6e92353890fb020e65221e5cab714fd74f02dc3328a66",
+      "status": "existing_verified",
+      "source": "https://ojs.aaai.org/index.php/AAAI/article/view/26743",
+      "verification": "PDFKit opened document, counted pages, and extracted matching title from first page"
+    },
+    {
+      "id": "HILP_AIJ",
+      "title": "Approximability and efficient algorithms for constrained fixed-horizon POMDPs with durative actions",
+      "file": "Approximability_and_Efficient_Algorithms_for_Constrained_Fixed-Horizon_POMDPs_with_Durative_Actions.pdf",
+      "pages": 24,
+      "bytes": 1259298,
+      "sha256": "1d0b64012fdf8d80dc441f9479317c5cbf74175d6bc1cb5c218e035d0b57fad6",
+      "status": "existing_verified",
+      "source": "https://doi.org/10.1016/j.artint.2023.103968",
+      "verification": "PDFKit opened document, counted pages, and extracted matching title from first page"
+    },
+    {
+      "id": "TP_MCTS",
+      "title": "Online Planning in MDPs with Stochastic Durative Actions",
+      "file": "Online_Planning_in_MDPs_with_Stochastic_Durative_Actions.pdf",
+      "pages": 15,
+      "bytes": 355166,
+      "sha256": "a780b5e0a20d34388ec3259131431040d131f30bd3db448156b64d846a70ca9a",
+      "status": "existing_verified",
+      "source": "https://ijcai.org/proceedings/2025/941",
+      "verification": "PDFKit opened document, counted pages, and extracted matching title from first page",
+      "relative_symlink_target": "../../../code/01_TP_MCTS/TP_MCTS.pdf"
+    }
+  ],
+  "notes": [
+    "Existing six-paper review.md and review.pdf were not regenerated.",
+    "The AIJ and AAAI papers share core ILP/HILP methods; no claim that AIJ extends AAAI is made.",
+    "A discrete state/action/observation model does not require a fixed-step discretization of time."
+  ]
+}
