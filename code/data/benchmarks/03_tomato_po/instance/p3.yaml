@@ -1,0 +1,385 @@
+# Same physical initial world, objects, resources, calendar and goals as 01_tomato_fo/instance/p3.pddl.
+# hidden_facts is simulator ground truth; it is NOT an observation or planner input.
+# Planner starts from public_facts/numeric_values and initial_belief.
+# Independent alternatives apply per listed object; unlisted group fluents are false.
+# Uniform priors are provisional. Hidden class counts are not provided to the planner.
+# Actual FO-matched world is fixed here; feasibility of every other prior world is not assumed.
+# Tomato identities/count and stem locations are public; tomato locations and stem membership are hidden.
+# Each tomato initially belongs to one candidate stem with uniform probability, independently of its class.
+format: temporal-po-v1
+name: tomato-po-p3
+domain: tomato-po
+objects:
+- t01
+- t02
+- t03
+- t04
+- t05
+- t06
+- t07
+- t08
+- t09
+- t10
+- t11
+- t12
+- t13
+- t14
+- t15
+- t16
+- t17
+- t18
+- t19
+- t20
+- t21
+- stem1
+- stem2
+- stem3
+- depot
+- row1
+- row2
+- row3
+- packing
+- basket1
+- box1
+- box2
+- box3
+- hive1
+initial_state:
+  public_facts:
+  - (tomato t01)
+  - (tomato t02)
+  - (tomato t03)
+  - (tomato t04)
+  - (tomato t05)
+  - (tomato t06)
+  - (tomato t07)
+  - (tomato t08)
+  - (tomato t09)
+  - (tomato t10)
+  - (tomato t11)
+  - (tomato t12)
+  - (tomato t13)
+  - (tomato t14)
+  - (tomato t15)
+  - (tomato t16)
+  - (tomato t17)
+  - (tomato t18)
+  - (tomato t19)
+  - (tomato t20)
+  - (tomato t21)
+  - (stem stem1)
+  - (stem stem2)
+  - (stem stem3)
+  - (location depot)
+  - (location row1)
+  - (location row2)
+  - (location row3)
+  - (location packing)
+  - (basket basket1)
+  - (box box1)
+  - (box box2)
+  - (box box3)
+  - (hive hive1)
+  - (at depot)
+  - (stationary)
+  - (robot-idle)
+  - (hand-empty)
+  - (carrier-empty)
+  - (packing-station packing)
+  - (hive-at hive1 depot)
+  - (hive-closed hive1)
+  - (hive-service-pending hive1)
+  - (connected depot row1)
+  - (connected depot row2)
+  - (connected depot row3)
+  - (connected depot packing)
+  - (connected row1 depot)
+  - (connected row1 row2)
+  - (connected row1 row3)
+  - (connected row1 packing)
+  - (connected row2 depot)
+  - (connected row2 row1)
+  - (connected row2 row3)
+  - (connected row2 packing)
+  - (connected row3 depot)
+  - (connected row3 row1)
+  - (connected row3 row2)
+  - (connected row3 packing)
+  - (connected packing depot)
+  - (connected packing row1)
+  - (connected packing row2)
+  - (connected packing row3)
+  - (stem-at stem1 row1)
+  - (water-ready stem1)
+  - (stem-at stem2 row2)
+  - (water-ready stem2)
+  - (stem-at stem3 row3)
+  - (water-ready stem3)
+  - (on-vine t01)
+  - (on-vine t02)
+  - (on-vine t03)
+  - (on-vine t04)
+  - (on-vine t05)
+  - (on-vine t06)
+  - (on-vine t07)
+  - (on-vine t08)
+  - (on-vine t09)
+  - (on-vine t10)
+  - (on-vine t11)
+  - (on-vine t12)
+  - (on-vine t13)
+  - (on-vine t14)
+  - (on-vine t15)
+  - (on-vine t16)
+  - (on-vine t17)
+  - (on-vine t18)
+  - (on-vine t19)
+  - (on-vine t20)
+  - (on-vine t21)
+  - (basket-at basket1 depot)
+  - (box-at box1 packing)
+  - (box-at box2 packing)
+  - (box-at box3 packing)
+  - (hive-open-window hive1)
+  - (shift-open)
+  hidden_facts:
+  - (ripe t01)
+  - (fresh t01)
+  - (ripe t02)
+  - (fresh t02)
+  - (ripe t03)
+  - (fresh t03)
+  - (ripe t04)
+  - (fresh t04)
+  - (ripe t05)
+  - (fresh t05)
+  - (ripe t06)
+  - (fresh t06)
+  - (ripe t07)
+  - (fresh t07)
+  - (ripe t08)
+  - (fresh t08)
+  - (ripe t09)
+  - (fresh t09)
+  - (ripe t10)
+  - (fresh t10)
+  - (ripe t11)
+  - (fresh t11)
+  - (ripe t12)
+  - (fresh t12)
+  - (ripe t13)
+  - (fresh t13)
+  - (ripe t14)
+  - (fresh t14)
+  - (ripe t15)
+  - (fresh t15)
+  - (unripe t16)
+  - (fresh t16)
+  - (resolved t16)
+  - (unripe t17)
+  - (fresh t17)
+  - (resolved t17)
+  - (unripe t18)
+  - (fresh t18)
+  - (resolved t18)
+  - (unripe t19)
+  - (fresh t19)
+  - (resolved t19)
+  - (ripe t20)
+  - (rotten t20)
+  - (ripe t21)
+  - (rotten t21)
+  - (on-stem t01 stem1)
+  - (tomato-at t01 row1)
+  - (on-stem t02 stem2)
+  - (tomato-at t02 row2)
+  - (on-stem t03 stem3)
+  - (tomato-at t03 row3)
+  - (on-stem t04 stem1)
+  - (tomato-at t04 row1)
+  - (on-stem t05 stem2)
+  - (tomato-at t05 row2)
+  - (on-stem t06 stem3)
+  - (tomato-at t06 row3)
+  - (on-stem t07 stem1)
+  - (tomato-at t07 row1)
+  - (on-stem t08 stem2)
+  - (tomato-at t08 row2)
+  - (on-stem t09 stem3)
+  - (tomato-at t09 row3)
+  - (on-stem t10 stem1)
+  - (tomato-at t10 row1)
+  - (on-stem t11 stem2)
+  - (tomato-at t11 row2)
+  - (on-stem t12 stem3)
+  - (tomato-at t12 row3)
+  - (on-stem t13 stem1)
+  - (tomato-at t13 row1)
+  - (on-stem t14 stem2)
+  - (tomato-at t14 row2)
+  - (on-stem t15 stem3)
+  - (tomato-at t15 row3)
+  - (on-stem t16 stem1)
+  - (tomato-at t16 row1)
+  - (on-stem t17 stem2)
+  - (tomato-at t17 row2)
+  - (on-stem t18 stem3)
+  - (tomato-at t18 row3)
+  - (on-stem t19 stem1)
+  - (tomato-at t19 row1)
+  - (on-stem t20 stem2)
+  - (tomato-at t20 row2)
+  - (on-stem t21 stem3)
+  - (tomato-at t21 row3)
+  numeric_values:
+    (water-delivered stem1): 0
+    (water-target stem1): 2
+    (water-dose stem1): 1
+    (water-delivered stem2): 0
+    (water-target stem2): 1
+    (water-dose stem2): 1
+    (water-delivered stem3): 0
+    (water-target stem3): 1
+    (water-dose stem3): 1
+    (basket-count basket1): 0
+    (basket-capacity basket1): 5
+    (box-count box1): 0
+    (box-capacity box1): 5
+    (box-count box2): 0
+    (box-capacity box2): 5
+    (box-count box3): 0
+    (box-capacity box3): 5
+initial_belief:
+  independent_groups:
+  - parameter: ?t
+    objects:
+    - t01
+    - t02
+    - t03
+    - t04
+    - t05
+    - t06
+    - t07
+    - t08
+    - t09
+    - t10
+    - t11
+    - t12
+    - t13
+    - t14
+    - t15
+    - t16
+    - t17
+    - t18
+    - t19
+    - t20
+    - t21
+    fluents:
+    - (ripe ?t)
+    - (unripe ?t)
+    - (fresh ?t)
+    - (rotten ?t)
+    - (resolved ?t)
+    alternatives:
+    - probability: 1/3
+      true_fluents:
+      - (ripe ?t)
+      - (fresh ?t)
+    - probability: 1/3
+      true_fluents:
+      - (unripe ?t)
+      - (fresh ?t)
+      - (resolved ?t)
+    - probability: 1/3
+      true_fluents:
+      - (ripe ?t)
+      - (rotten ?t)
+  - parameter: ?t
+    objects:
+    - t01
+    - t02
+    - t03
+    - t04
+    - t05
+    - t06
+    - t07
+    - t08
+    - t09
+    - t10
+    - t11
+    - t12
+    - t13
+    - t14
+    - t15
+    - t16
+    - t17
+    - t18
+    - t19
+    - t20
+    - t21
+    fluents:
+    - (on-stem ?t stem1)
+    - (on-stem ?t stem2)
+    - (on-stem ?t stem3)
+    - (tomato-at ?t row1)
+    - (tomato-at ?t row2)
+    - (tomato-at ?t row3)
+    alternatives:
+    - probability: 1/3
+      true_fluents:
+      - (on-stem ?t stem1)
+      - (tomato-at ?t row1)
+    - probability: 1/3
+      true_fluents:
+      - (on-stem ?t stem2)
+      - (tomato-at ?t row2)
+    - probability: 1/3
+      true_fluents:
+      - (on-stem ?t stem3)
+      - (tomato-at ?t row3)
+timed_initial_literals:
+- time: 600
+  effect: (not (hive-open-window hive1))
+- time: 12600
+  effect: (hive-close-window hive1)
+- time: 13200
+  effect: (not (hive-close-window hive1))
+- time: 14400
+  effect: (not (shift-open))
+goal:
+- (resolved t01)
+- (resolved t02)
+- (resolved t03)
+- (resolved t04)
+- (resolved t05)
+- (resolved t06)
+- (resolved t07)
+- (resolved t08)
+- (resolved t09)
+- (resolved t10)
+- (resolved t11)
+- (resolved t12)
+- (resolved t13)
+- (resolved t14)
+- (resolved t15)
+- (resolved t16)
+- (resolved t17)
+- (resolved t18)
+- (resolved t19)
+- (resolved t20)
+- (resolved t21)
+- (at depot)
+- (stationary)
+- (robot-idle)
+- (hand-empty)
+- (carrier-empty)
+- (hive-closed hive1)
+- (hive-serviced hive1)
+- (basket-at basket1 packing)
+- (shift-open)
+- (water-complete stem1)
+- (water-complete stem2)
+- (water-complete stem3)
+- (box-on-conveyor box1)
+- (box-on-conveyor box2)
+- (box-on-conveyor box3)

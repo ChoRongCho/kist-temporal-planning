@@ -1,0 +1,130 @@
+{
+  "date": "2026-11-19",
+  "change": "Reuse existing public-knowledge Tomato rollout; shell default switches random -> tomato",
+  "policy_source": "src/tomato_rollout.cc",
+  "scope": "rollout action selection only",
+  "unchanged": [
+    "POMCP UCT/expansion/backup",
+    "tree particle update and replenishment",
+    "action order and applicable action set",
+    "prior visits=0",
+    "sims=512, depth=40, particles=1024",
+    "benchmark T/O/R, deadlines and goals"
+  ],
+  "verification": {
+    "python_tests_passed": 24,
+    "ctest_passed": 3,
+    "policy_knowledge_check": "At each nominal witness step, flip all unobserved physical facts with unchanged knowledge/actions and clear cache; advice must stay identical",
+    "original_core_source_sha256": {
+      "code/09_POMCP_cpp/src/search.cc": "bc777e727acd5098fbdee21216aefb32e7528aaf612a15a746ca3d910a8c839c",
+      "code/09_POMCP_cpp/src/tree.cc": "b4087687b5cd472598e55466444947a59e1ed6f32a58e849287fac03fc415f07",
+      "code/09_POMCP_cpp/src/model.cc": "2bdfe51284eef053ec0c97bb63671713e92b9753986f20eff336da3edb8e32df",
+      "code/09_POMCP_cpp/src/random.cc": "e172798657250e112669957999e2b59a601b89e5bad6ded371b989c6b275346e"
+    }
+  },
+  "one_seed_smoke_test": {
+    "scope": "One rollout-only execution; not a success-rate comparison",
+    "settings": {
+      "domain": "code/data/benchmarks/03_tomato_po/domain.yaml",
+      "problem": "code/data/benchmarks/03_tomato_po/instance/p1.yaml",
+      "sims": 512,
+      "depth": 40,
+      "steps": 300,
+      "particles": 1024,
+      "seed": 3736233689084726496,
+      "env_seed": 18168362951969775543,
+      "rollout": "tomato",
+      "guide_prior_visits": 0,
+      "belief_update": "tree",
+      "discount": 1.0,
+      "exploration": 10.0,
+      "planning_time": -1,
+      "decision_limit": 5.0,
+      "episode_limit": 300.0,
+      "cpus": 2,
+      "memory_gib": 12.0,
+      "output": null,
+      "check_input": false,
+      "trace_search": true,
+      "replay": null,
+      "seed_request": "3736233689084726496",
+      "experiment": "rule_rollout_only",
+      "effective_prior_visits": 0,
+      "tree_action_order": "model",
+      "tree_rejuvenation": "none",
+      "extra_search_batches": false,
+      "input_sha256": {
+        "code/data/benchmarks/03_tomato_po/domain.yaml": "6e4538a163a064bb0e94bfb0c703a91c7202f01499f0893dee01a32ed7aa4e9a",
+        "code/data/benchmarks/03_tomato_po/instance/p1.yaml": "5ba0364bdace01f95997c6f64f98c363d4cec31b2dd2092ca530927cd448715c"
+      },
+      "binary_sha256": "d47461948f37dedc2d065ac491c976cf3ad22507c613c629314c5a8b7d1c7521",
+      "metadata": {
+        "instance": "tomato-po-p1",
+        "actions": 146,
+        "facts": 172,
+        "prior_groups": 12,
+        "time_scale": 1,
+        "failure_penalty": -100.0,
+        "stochastic_actions": 98
+      },
+      "preparation_seconds": 0.10407966107595712
+    },
+    "result": {
+      "event": "result",
+      "status": "search_failed",
+      "reason": "Particle deprivation.",
+      "decisions": 20,
+      "rejected": 0,
+      "total_reward": 10,
+      "model_time": 149,
+      "wall_seconds": 15.943833819008432,
+      "native_exit_code": 0,
+      "instance": "tomato-po-p1",
+      "seed": 3736233689084726496,
+      "result_directory": "/home/changmin/Project/02_KIST_TEMPORAL/code/results/pomcp_po/tomato-po-p1_cisohrfb"
+    },
+    "last_observation": {
+      "time_ticks": 149,
+      "status": "running",
+      "completed": [
+        "inspect_ripeness t06 row2"
+      ],
+      "values": [
+        [
+          "(ripe t06)",
+          false
+        ]
+      ],
+      "outcomes": []
+    },
+    "belief_update_diagnostics": {
+      "event": "belief_update_diagnostics",
+      "decision": 20,
+      "particles": 1024,
+      "observation_branches": [
+        {
+          "observation": {
+            "time_ticks": 149,
+            "status": "running",
+            "completed": [
+              "inspect_ripeness t06 row2"
+            ],
+            "values": [
+              [
+                "(ripe t06)",
+                true
+              ]
+            ],
+            "outcomes": []
+          },
+          "particles": 512
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Particle deprivation remains possible with reference tree belief update",
+    "Rule policy is domain knowledge, not a new temporal heuristic or OPTIC rollout",
+    "Failure is recorded; no particle fallback, reward change or extra search was added"
+  ]
+}

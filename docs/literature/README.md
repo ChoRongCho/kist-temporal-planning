@@ -12,6 +12,7 @@
 
 ## 이번 연구 문제부터 읽기
 
+- [부분관측 온라인 시간계획과 휴리스틱 — 2026-11-17](13_Online_PO_Temporal_Heuristics/README.md): HCP·POMCP symbolic rollout·TraCE·HILP·SPARROW·SS-Replan·TP-MCTS·SDR·temporal landmark·cost partitioning의 [통합 정리](13_Online_PO_Temporal_Heuristics/REVIEW.md). 핵심 출판물 13개 항목 중 PDF 11편과 별도 2015 보충 원고 1편을 확보했다. HILP·IJRR 2017은 이번 체크아웃에서 미확보이며, 과거 기록과 구분한다.
 - [부분관측 temporal planning 여섯 편](12_Partially_Observable_Temporal_Planning/README.md): TraCE·durative POMDP(AIJ·AAAI 2023)·POSTNU·Dec-POSMDP·Garrett의 [통합 리뷰](12_Partially_Observable_Temporal_Planning/review.md). AIJ는 사용자 제공 24쪽 PDF로 확인했고 AAAI와 공통 HILP·이론 분석 차이를 기록했다. IJRR 2017은 원문 미확보다.
 - [확률적 시간 계획과 부분 관측 논문 6편](10_Temporal_and_Belief_Planning/README.md): 요청한 논문 묶음과 [본문 기반 한글 리뷰](10_Temporal_and_Belief_Planning/REVIEW.md). PDF 5편 확보, Bertoli 2006은 원문 미확보로 초록 검토만 포함.
 - [부분 관측과 stochastic duration 연결](../review/05_부분_관측과_확률적_실행시간.md): 확장 상태 MDP·제약 POMDP·online temporal search 비교.
@@ -39,6 +40,7 @@
 | [10_Temporal_and_Belief_Planning](10_Temporal_and_Belief_Planning/README.md) | 논문 6편의 비교 리뷰와 원문 바로가기 | 5개 링크, 중복 집계 제외 |
 | [11_Online_Stochastic_Exogenous_Planning](11_Online_Stochastic_Exogenous_Planning/README.md) | 확률적 행동 결과·온라인 탐색·외생 이벤트, 최근 2022–2026 원문 검토 | PDF 12개 + 기존 O04 링크 |
 | [12_Partially_Observable_Temporal_Planning](12_Partially_Observable_Temporal_Planning/README.md) | 부분관측·belief·시간·온라인 계획의 여섯 편 비교 | 요청 PDF 5편 확보 + 2015 보충, IJRR 2017 미확보; 기존 링크·AAAI 사본은 중복 집계 제외 |
+| [13_Online_PO_Temporal_Heuristics](13_Online_PO_Temporal_Heuristics/README.md) | PO 온라인 시간·symbolic planning, landmark·belief rollout·시간 평가 | 핵심 11편 + 별도 2015 보충 1편; HILP·IJRR 2017 미확보. 기존 모음과의 논문 중복은 전체 누적 수에 더하지 않음 |
 
 기초부터 공부하려면 T03(Temporal Planning 강의) → T01 4장(Automated Planning and Acting) → F01·F02 순서로 읽고 [기존 읽기 안내](READING_GUIDE.md)를 따른다. 현재 문제의 직접 비교는 Q02/Q04 → M03/M05 → U02/U07/Q01 → B01/B05 → Q08/Q09/Q10 순서를 권한다. 이는 이 프로젝트에서의 독서 제안이다.
 

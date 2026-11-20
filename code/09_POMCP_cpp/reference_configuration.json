@@ -1,0 +1,149 @@
+{
+  "date": "2026-11-19",
+  "objective": "Observe reference POMCP limitations on the temporal benchmark; correct confirmed implementation/model errors without hiding algorithm failures.",
+  "default": {
+    "rollout": "random",
+    "belief_update": "tree",
+    "guide_prior_visits": 0,
+    "state_transform": null,
+    "preferred_action_order": false,
+    "additional_search_batches": false
+  },
+  "rule_rollout_only": "Same tree action order, update, particle reinvigoration and search budget; only rollout policy changes.",
+  "excluded_extensions": [
+    "factorized posterior update (explicit opt-in only)",
+    "positive guide prior (explicit opt-in only)",
+    "implicit preferred action ordering",
+    "implicit StateTransform in tree update",
+    "pre-execution plan retries"
+  ],
+  "tests": {
+    "adapter_environment_and_configuration": 16,
+    "ctest": 3,
+    "reference_core_comparison": {
+      "passed": true,
+      "cases": 54
+    }
+  },
+  "runs": {
+    "reference": {
+      "result": {
+        "event": "result",
+        "status": "constraint_violation",
+        "reason": "end condition: water-cycle-final stem1",
+        "decisions": 4,
+        "rejected": 0,
+        "total_reward": -100,
+        "model_time": 10.01,
+        "wall_seconds": 0.6713401610031724,
+        "native_exit_code": 0,
+        "instance": "tomato-po-p2",
+        "seed": 0,
+        "result_directory": "/home/changmin/Project/02_KIST_TEMPORAL/code/results/pomcp_po/tomato-po-p2_ymb_pt4d"
+      },
+      "settings": {
+        "domain": "code/data/benchmarks/03_tomato_po/domain.yaml",
+        "problem": "code/data/benchmarks/03_tomato_po/instance/p2.yaml",
+        "sims": 512,
+        "depth": 40,
+        "steps": 300,
+        "particles": 1024,
+        "seed": 0,
+        "rollout": "random",
+        "guide_prior_visits": 0,
+        "belief_update": "tree",
+        "discount": 1.0,
+        "exploration": 10.0,
+        "planning_time": -1,
+        "decision_limit": 5.0,
+        "episode_limit": 300.0,
+        "cpus": 2,
+        "memory_gib": 12.0,
+        "output": null,
+        "check_input": false,
+        "trace_search": true,
+        "replay": null,
+        "seed_request": "0",
+        "experiment": "reference",
+        "effective_prior_visits": 0,
+        "tree_action_order": "model",
+        "tree_rejuvenation": "none",
+        "extra_search_batches": false,
+        "input_sha256": {
+          "code/data/benchmarks/03_tomato_po/domain.yaml": "ef3bce66ca78c0195fadad4f1a80fff61aff5b9d603730afd578314273000ecc",
+          "code/data/benchmarks/03_tomato_po/instance/p2.yaml": "ead95c1ac5facbe8c9f15a4375651522cd36cb381dc9c2abff5ea22aa81630a3"
+        },
+        "binary_sha256": "88cc230ab628a20f099d7e9d17d68a626a8806a976704673a5b67db096478a79",
+        "metadata": {
+          "instance": "tomato-po-p2",
+          "actions": 285,
+          "facts": 317,
+          "prior_groups": 24,
+          "time_scale": 100,
+          "failure_penalty": -100.0
+        },
+        "preparation_seconds": 0.14457091002259403
+      }
+    },
+    "rule_rollout_only_probe": {
+      "result": {
+        "event": "result",
+        "status": "search_failed",
+        "reason": "Particle deprivation.",
+        "decisions": 4,
+        "rejected": 0,
+        "total_reward": 0,
+        "model_time": 45,
+        "wall_seconds": 4.5134335909970105,
+        "native_exit_code": 0,
+        "instance": "tomato-po-p2",
+        "seed": 0,
+        "result_directory": "/home/changmin/Project/02_KIST_TEMPORAL/code/results/pomcp_po/tomato-po-p2_5ps0t15l"
+      },
+      "settings": {
+        "domain": "code/data/benchmarks/03_tomato_po/domain.yaml",
+        "problem": "code/data/benchmarks/03_tomato_po/instance/p2.yaml",
+        "sims": 512,
+        "depth": 40,
+        "steps": 8,
+        "particles": 1024,
+        "seed": 0,
+        "rollout": "tomato",
+        "guide_prior_visits": 0,
+        "belief_update": "tree",
+        "discount": 1.0,
+        "exploration": 10.0,
+        "planning_time": -1,
+        "decision_limit": 5.0,
+        "episode_limit": 300.0,
+        "cpus": 2,
+        "memory_gib": 12.0,
+        "output": null,
+        "check_input": false,
+        "trace_search": true,
+        "replay": null,
+        "seed_request": "0",
+        "experiment": "rule_rollout_only",
+        "effective_prior_visits": 0,
+        "tree_action_order": "model",
+        "tree_rejuvenation": "none",
+        "extra_search_batches": false,
+        "input_sha256": {
+          "code/data/benchmarks/03_tomato_po/domain.yaml": "ef3bce66ca78c0195fadad4f1a80fff61aff5b9d603730afd578314273000ecc",
+          "code/data/benchmarks/03_tomato_po/instance/p2.yaml": "ead95c1ac5facbe8c9f15a4375651522cd36cb381dc9c2abff5ea22aa81630a3"
+        },
+        "binary_sha256": "88cc230ab628a20f099d7e9d17d68a626a8806a976704673a5b67db096478a79",
+        "metadata": {
+          "instance": "tomato-po-p2",
+          "actions": 285,
+          "facts": 317,
+          "prior_groups": 24,
+          "time_scale": 100,
+          "failure_penalty": -100.0
+        },
+        "preparation_seconds": 0.12445614801254123
+      }
+    }
+  },
+  "interpretation": "Failures are observations, not by themselves evidence of a coding bug. Rule probe stops at eight decisions if not already terminated; not a success-rate measurement."
+}

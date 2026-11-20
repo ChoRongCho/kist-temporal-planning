@@ -1,0 +1,401 @@
+{
+  "date": "2026-11-19",
+  "change": "Separate prior/observation-conditioned posterior filtering from the original POMCP tree-based update.",
+  "defaults": {
+    "Tomato_shell_and_Python": "factorized",
+    "native_core_and_reference_comparison": "tree"
+  },
+  "assumptions": [
+    "Independent categorical initial factors from public YAML prior",
+    "Deterministic transition with public time/resources and known action preconditions",
+    "Exact Boolean sensing whose target filters are public",
+    "Past nonterminal goal evidence retained as rejection clauses"
+  ],
+  "model_unchanged_from_user_run": true,
+  "core_unchanged": {
+    "src/search.cc": true,
+    "src/tree.cc": true,
+    "src/model.cc": true,
+    "src/random.cc": true
+  },
+  "tests": {
+    "native_environment_and_integration": 15,
+    "policy_world_variants": 4,
+    "ctest": 3,
+    "reference_comparison": {
+      "passed": true,
+      "cases": 54
+    }
+  },
+  "runs": {
+    "p2_seed0_full": {
+      "scope": "full episode",
+      "result": {
+        "event": "result",
+        "status": "solved",
+        "reason": "",
+        "decisions": 162,
+        "rejected": 0,
+        "total_reward": 120,
+        "model_time": 12620,
+        "wall_seconds": 135.03533868305385,
+        "native_exit_code": 0,
+        "instance": "tomato-po-p2",
+        "seed": 0,
+        "result_directory": "/home/changmin/Project/02_KIST_TEMPORAL/code/results/pomcp_po/tomato-po-p2_b_vdjcom"
+      },
+      "settings": {
+        "domain": "code/data/benchmarks/03_tomato_po/domain.yaml",
+        "problem": "code/data/benchmarks/03_tomato_po/instance/p2.yaml",
+        "sims": 512,
+        "depth": 40,
+        "steps": 300,
+        "particles": 1024,
+        "seed": 0,
+        "rollout": "tomato",
+        "guide_prior_visits": 100,
+        "belief_update": "factorized",
+        "discount": 1.0,
+        "exploration": 10.0,
+        "planning_time": -1,
+        "decision_limit": 5.0,
+        "episode_limit": 300.0,
+        "cpus": 2,
+        "memory_gib": 12.0,
+        "output": null,
+        "check_input": false,
+        "trace_search": false,
+        "replay": null,
+        "seed_request": "0",
+        "input_sha256": {
+          "code/data/benchmarks/03_tomato_po/domain.yaml": "ef3bce66ca78c0195fadad4f1a80fff61aff5b9d603730afd578314273000ecc",
+          "code/data/benchmarks/03_tomato_po/instance/p2.yaml": "ead95c1ac5facbe8c9f15a4375651522cd36cb381dc9c2abff5ea22aa81630a3"
+        },
+        "binary_sha256": "3d2fb605cf41c0bc6c4040f9d14c6087fab28dbd1612e80ca6c3ea1edfdc068e",
+        "metadata": {
+          "instance": "tomato-po-p2",
+          "actions": 285,
+          "facts": 317,
+          "prior_groups": 24,
+          "time_scale": 100,
+          "failure_penalty": -100.0
+        },
+        "preparation_seconds": 0.10734308999963105
+      },
+      "max_planning_seconds": 1.646273715,
+      "max_planning_plus_filter_seconds": 1.6871104319999999,
+      "observation_6_update": [
+        {
+          "event": "belief_updated",
+          "decision": 6,
+          "mode": "factorized",
+          "particles": 1024,
+          "tree_reused": true,
+          "seconds": 0.040836717
+        }
+      ],
+      "new_tree_roots": 0
+    },
+    "p1_seed0_full": {
+      "scope": "full episode",
+      "result": {
+        "event": "result",
+        "status": "solved",
+        "reason": "",
+        "decisions": 96,
+        "rejected": 0,
+        "total_reward": 50,
+        "model_time": 13337,
+        "wall_seconds": 51.351791896042414,
+        "native_exit_code": 0,
+        "instance": "tomato-po-p1",
+        "seed": 0,
+        "result_directory": "/home/changmin/Project/02_KIST_TEMPORAL/code/results/pomcp_po/tomato-po-p1_6_0diwzj"
+      },
+      "settings": {
+        "domain": "code/data/benchmarks/03_tomato_po/domain.yaml",
+        "problem": "code/data/benchmarks/03_tomato_po/instance/p1.yaml",
+        "sims": 512,
+        "depth": 40,
+        "steps": 300,
+        "particles": 1024,
+        "seed": 0,
+        "rollout": "tomato",
+        "guide_prior_visits": 100,
+        "belief_update": "factorized",
+        "discount": 1.0,
+        "exploration": 10.0,
+        "planning_time": -1,
+        "decision_limit": 5.0,
+        "episode_limit": 300.0,
+        "cpus": 2,
+        "memory_gib": 12.0,
+        "output": null,
+        "check_input": false,
+        "trace_search": false,
+        "replay": null,
+        "seed_request": "0",
+        "input_sha256": {
+          "code/data/benchmarks/03_tomato_po/domain.yaml": "ef3bce66ca78c0195fadad4f1a80fff61aff5b9d603730afd578314273000ecc",
+          "code/data/benchmarks/03_tomato_po/instance/p1.yaml": "66afe5623e5f8e7d45433635467b46fc3cea7bb100aa998a2f05bc4302d2bb27"
+        },
+        "binary_sha256": "3d2fb605cf41c0bc6c4040f9d14c6087fab28dbd1612e80ca6c3ea1edfdc068e",
+        "metadata": {
+          "instance": "tomato-po-p1",
+          "actions": 152,
+          "facts": 182,
+          "prior_groups": 12,
+          "time_scale": 100,
+          "failure_penalty": -100.0
+        },
+        "preparation_seconds": 0.08619556098710746
+      },
+      "max_planning_seconds": 0.743126155,
+      "max_planning_plus_filter_seconds": 0.767849649,
+      "observation_6_update": [
+        {
+          "event": "belief_updated",
+          "decision": 6,
+          "mode": "factorized",
+          "particles": 1024,
+          "tree_reused": true,
+          "seconds": 0.013078823
+        }
+      ],
+      "new_tree_roots": 0
+    },
+    "p2_random1_first_observation": {
+      "scope": "first location observation only; intentionally stopped at 7 decisions",
+      "result": {
+        "event": "result",
+        "status": "step_limit",
+        "reason": "",
+        "decisions": 7,
+        "rejected": 0,
+        "total_reward": 0,
+        "model_time": 105,
+        "wall_seconds": 8.923695534002036,
+        "native_exit_code": 0,
+        "instance": "tomato-po-p2",
+        "seed": 14179324584755426583,
+        "result_directory": "/home/changmin/Project/02_KIST_TEMPORAL/code/results/pomcp_po/tomato-po-p2_5ufwbn6q"
+      },
+      "settings": {
+        "domain": "code/data/benchmarks/03_tomato_po/domain.yaml",
+        "problem": "code/data/benchmarks/03_tomato_po/instance/p2.yaml",
+        "sims": 512,
+        "depth": 40,
+        "steps": 7,
+        "particles": 1024,
+        "seed": 14179324584755426583,
+        "rollout": "tomato",
+        "guide_prior_visits": 100,
+        "belief_update": "factorized",
+        "discount": 1.0,
+        "exploration": 10.0,
+        "planning_time": -1,
+        "decision_limit": 5.0,
+        "episode_limit": 300.0,
+        "cpus": 2,
+        "memory_gib": 12.0,
+        "output": null,
+        "check_input": false,
+        "trace_search": false,
+        "replay": null,
+        "seed_request": "14179324584755426583",
+        "input_sha256": {
+          "code/data/benchmarks/03_tomato_po/domain.yaml": "ef3bce66ca78c0195fadad4f1a80fff61aff5b9d603730afd578314273000ecc",
+          "code/data/benchmarks/03_tomato_po/instance/p2.yaml": "ead95c1ac5facbe8c9f15a4375651522cd36cb381dc9c2abff5ea22aa81630a3"
+        },
+        "binary_sha256": "3d2fb605cf41c0bc6c4040f9d14c6087fab28dbd1612e80ca6c3ea1edfdc068e",
+        "metadata": {
+          "instance": "tomato-po-p2",
+          "actions": 285,
+          "facts": 317,
+          "prior_groups": 24,
+          "time_scale": 100,
+          "failure_penalty": -100.0
+        },
+        "preparation_seconds": 0.1473957619164139
+      },
+      "max_planning_seconds": 1.390458753,
+      "max_planning_plus_filter_seconds": 1.425052047,
+      "observation_6_update": [
+        {
+          "event": "belief_updated",
+          "decision": 6,
+          "mode": "factorized",
+          "particles": 1024,
+          "tree_reused": false,
+          "seconds": 0.034593294
+        }
+      ],
+      "new_tree_roots": 1
+    },
+    "p2_random2_first_observation": {
+      "scope": "first location observation only; intentionally stopped at 7 decisions",
+      "result": {
+        "event": "result",
+        "status": "step_limit",
+        "reason": "",
+        "decisions": 7,
+        "rejected": 0,
+        "total_reward": 0,
+        "model_time": 105,
+        "wall_seconds": 8.853078557993285,
+        "native_exit_code": 0,
+        "instance": "tomato-po-p2",
+        "seed": 3775840092201229716,
+        "result_directory": "/home/changmin/Project/02_KIST_TEMPORAL/code/results/pomcp_po/tomato-po-p2_r1ccmdwl"
+      },
+      "settings": {
+        "domain": "code/data/benchmarks/03_tomato_po/domain.yaml",
+        "problem": "code/data/benchmarks/03_tomato_po/instance/p2.yaml",
+        "sims": 512,
+        "depth": 40,
+        "steps": 7,
+        "particles": 1024,
+        "seed": 3775840092201229716,
+        "rollout": "tomato",
+        "guide_prior_visits": 100,
+        "belief_update": "factorized",
+        "discount": 1.0,
+        "exploration": 10.0,
+        "planning_time": -1,
+        "decision_limit": 5.0,
+        "episode_limit": 300.0,
+        "cpus": 2,
+        "memory_gib": 12.0,
+        "output": null,
+        "check_input": false,
+        "trace_search": false,
+        "replay": null,
+        "seed_request": "3775840092201229716",
+        "input_sha256": {
+          "code/data/benchmarks/03_tomato_po/domain.yaml": "ef3bce66ca78c0195fadad4f1a80fff61aff5b9d603730afd578314273000ecc",
+          "code/data/benchmarks/03_tomato_po/instance/p2.yaml": "ead95c1ac5facbe8c9f15a4375651522cd36cb381dc9c2abff5ea22aa81630a3"
+        },
+        "binary_sha256": "3d2fb605cf41c0bc6c4040f9d14c6087fab28dbd1612e80ca6c3ea1edfdc068e",
+        "metadata": {
+          "instance": "tomato-po-p2",
+          "actions": 285,
+          "facts": 317,
+          "prior_groups": 24,
+          "time_scale": 100,
+          "failure_penalty": -100.0
+        },
+        "preparation_seconds": 0.1551664910512045
+      },
+      "max_planning_seconds": 1.375208825,
+      "max_planning_plus_filter_seconds": 1.409868221,
+      "observation_6_update": [
+        {
+          "event": "belief_updated",
+          "decision": 6,
+          "mode": "factorized",
+          "particles": 1024,
+          "tree_reused": false,
+          "seconds": 0.034659396
+        }
+      ],
+      "new_tree_roots": 1
+    },
+    "p2_tree_original_failure": {
+      "scope": "original failure regression",
+      "result": {
+        "event": "result",
+        "status": "search_failed",
+        "reason": "Particle deprivation.",
+        "decisions": 6,
+        "rejected": 0,
+        "total_reward": 0,
+        "model_time": 105,
+        "wall_seconds": 12.956974311033264,
+        "native_exit_code": 0,
+        "instance": "tomato-po-p2",
+        "seed": 0,
+        "result_directory": "/home/changmin/Project/02_KIST_TEMPORAL/code/results/pomcp_po/tomato-po-p2_gnpgqquh"
+      },
+      "settings": {
+        "domain": "code/data/benchmarks/03_tomato_po/domain.yaml",
+        "problem": "code/data/benchmarks/03_tomato_po/instance/p2.yaml",
+        "sims": 512,
+        "depth": 40,
+        "steps": 6,
+        "particles": 1024,
+        "seed": 0,
+        "rollout": "tomato",
+        "guide_prior_visits": 100,
+        "belief_update": "tree",
+        "discount": 1.0,
+        "exploration": 10.0,
+        "planning_time": -1,
+        "decision_limit": 5.0,
+        "episode_limit": 300.0,
+        "cpus": 2,
+        "memory_gib": 12.0,
+        "output": null,
+        "check_input": false,
+        "trace_search": true,
+        "replay": null,
+        "seed_request": "0",
+        "input_sha256": {
+          "code/data/benchmarks/03_tomato_po/domain.yaml": "ef3bce66ca78c0195fadad4f1a80fff61aff5b9d603730afd578314273000ecc",
+          "code/data/benchmarks/03_tomato_po/instance/p2.yaml": "ead95c1ac5facbe8c9f15a4375651522cd36cb381dc9c2abff5ea22aa81630a3"
+        },
+        "binary_sha256": "3d2fb605cf41c0bc6c4040f9d14c6087fab28dbd1612e80ca6c3ea1edfdc068e",
+        "metadata": {
+          "instance": "tomato-po-p2",
+          "actions": 285,
+          "facts": 317,
+          "prior_groups": 24,
+          "time_scale": 100,
+          "failure_penalty": -100.0
+        },
+        "preparation_seconds": 0.13255943404510617
+      },
+      "max_planning_seconds": 2.391440586,
+      "max_planning_plus_filter_seconds": 2.409492046,
+      "observation_6_update": [],
+      "new_tree_roots": 0
+    }
+  },
+  "source_sha256": {
+    "src/main.cc": "f19c25d2a500a3e162078025b25a0f6484033d5c36d80f82b504814f17deaafb",
+    "src/models.cc": "42440db1663d632bdd8523173d7e3228cf56a14e9b5d76e05e120dd14a036945",
+    "src/temporal.cc": "eb6af006067d20c52097ca7237aa75fb239ee767491b2f049fc9bfefdc4434d9",
+    "src/tomato_rollout.cc": "f7dacd422f9d5dcdbd1d72c909246d43633f15a00d4df56100eeb859ecc68e4a",
+    "src/search.cc": "bc777e727acd5098fbdee21216aefb32e7528aaf612a15a746ca3d910a8c839c",
+    "src/temporal_belief.cc": "611ac2e81944438c0adf5e178cdee2070a1ea896ef1c5b80f3d1be6e5ca97e10",
+    "src/temporal_runner.cc": "445b54b4b73ad53695906d829d91ece73505b1523a53205994bca18bc3e86cb5",
+    "src/tree.cc": "b4087687b5cd472598e55466444947a59e1ed6f32a58e849287fac03fc415f07",
+    "src/random.cc": "e172798657250e112669957999e2b59a601b89e5bad6ded371b989c6b275346e",
+    "src/model.cc": "2bdfe51284eef053ec0c97bb63671713e92b9753986f20eff336da3edb8e32df",
+    "src/protocol.cc": "3c99961c536fae887d971f7ae4c1f6386a7ec1266b2b587ffe9e4337c4ec6218",
+    "src/temporal_input.cc": "d7ba7270f13b9e7463c4fe7782442f792538b52d73ead37c9467874c20cd2ea2",
+    "include/pomcp/temporal.h": "e859eea2d9ad56116f9673040d218bebdecf1fd51f27b07168132921b313ed54",
+    "include/pomcp/models.h": "229ab88de09c0c727e9a051d95b31d3fe58ec65b1bf0e76e96d6f658d3ee4339",
+    "include/pomcp/protocol.h": "bb18e4864d22af1a0e54f42420241e7ea00dccad4e41230770b64f31d2f64800",
+    "include/pomcp/model.h": "496c41280e649ba1a2599278c09a31a99681e5c1b8060392ef4810b419d81ffd",
+    "include/pomcp/search.h": "21711a858b4f37d304fcfb35a4352adacfb9d8d8e989b033366386dbe4d1419d",
+    "include/pomcp/tree.h": "266b4a8cb3522f88472cbb614ea3aa8269e0c9e7dc9dc55f4817245f3b5aa643",
+    "include/pomcp/random.h": "681ca34637fc9003dc38b1c31e153c916cd68c0331a75b214f422236b4cb8f61",
+    "include/pomcp/tomato_rollout.h": "15496c259c67994b664a0c09ced07073997617f5640f06869eeb90d654eedc3c",
+    "pomcp_cpp/temporal_input.py": "a43c54fc709d6744b24103560d4c20bd11548798e194f8658f975571befd54d4",
+    "pomcp_cpp/__init__.py": "92cb419b57381aac8efdadccd41ccdf4ed723b08b5d743d2f48a179dff5b2653",
+    "pomcp_cpp/cpp_backend.py": "b76591b2ddcfff23c067916234c62ad9fac73c6bbb114d036d106b5c84d622c2",
+    "pomcp_cpp/temporal_runner.py": "0b8c62bc148a12b864a94277190a188b99ea1ecea6ed45d27550a3a808f85839",
+    "tests/test_core.cc": "75e9a14e8c5db3739f8c831bf220e65422c1cd4b067092fe1c8cfd73b66bf981",
+    "tests/test_temporal_adapter.py": "fa941baa5b86cfe8708cfc522980a877b997ad6a4c269a5551e1284f013e8c15",
+    "tests/test_temporal_belief.cc": "c84c244c196ed960f177b923a7cbff56807c0e52c62acf429901a41ce88e603f",
+    "tests/test_tomato_rollout.cc": "d4a16e63290014df793be45f0718d9f7680c43222b96a956a6e6494d2290f2c0",
+    "tests/test_temporal_penalty.cc": "0e4874146570c005bc2946d4275aec73af1d70327755e7ba2743abe05595961e",
+    "tests/test_tomato_rollout.py": "ae7d5e8b2e69a1cf68cf0465fc5cc4e7941ba4d4eb6714bf19fae80f67a4982f"
+  },
+  "limits": [
+    "The two user random seeds were tested through decision 7 only; not complete success-rate measurements.",
+    "One complete p2 and one p1 run do not establish a general success rate.",
+    "Factorized filtering is an adapter extension, not equivalent to original POMCP.update.",
+    "Stochastic transitions/noisy observations require another observation likelihood/filter."
+  ]
+}

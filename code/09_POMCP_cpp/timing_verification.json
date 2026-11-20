@@ -1,0 +1,147 @@
+{
+  "date": "2026-11-19",
+  "change": "Remove positive endpoint separation and synthetic dependency-release advances; finish then start at identical model time.",
+  "removed": [
+    "YAML dependent_event_separation",
+    "Native separation parameter",
+    "last-read/last-write timestamps",
+    "dependency-release time candidates and rollout waits"
+  ],
+  "preserved": [
+    "Action durations, calendars, goals, observations and rewards",
+    "Pending action invariants and simultaneous end/calendar conflict checks",
+    "Original POMCP core and existing Tomato guidance settings"
+  ],
+  "tests": {
+    "environment_regressions": {
+      "passed": 13,
+      "same_time_sensing_then_pick": true,
+      "next_advance_has_no_synthetic_release": true,
+      "deadline_and_simultaneous_end_conflicts": true
+    },
+    "policy_variants": {
+      "passed": 4
+    },
+    "ctest": {
+      "passed": 2
+    },
+    "fo_po_definition_checks": "passed, tomato p1-p5 and butler p1-p5",
+    "original_core_comparison": {
+      "passed": true,
+      "cases": 54
+    }
+  },
+  "core_unchanged": {
+    "src/model.cc": true,
+    "src/search.cc": true,
+    "src/tree.cc": true,
+    "src/random.cc": true
+  },
+  "full_episode": {
+    "event": "result",
+    "status": "solved",
+    "reason": "",
+    "decisions": 92,
+    "rejected": 0,
+    "total_reward": 50,
+    "model_time": 12620,
+    "wall_seconds": 46.5833191749407,
+    "native_exit_code": 0,
+    "instance": "tomato-po-p1",
+    "seed": 0,
+    "result_directory": "/home/changmin/Project/02_KIST_TEMPORAL/code/results/pomcp_po/tomato-po-p1_9rpibrmw"
+  },
+  "settings": {
+    "domain": "code/data/benchmarks/03_tomato_po/domain.yaml",
+    "problem": "code/data/benchmarks/03_tomato_po/instance/p1.yaml",
+    "sims": 512,
+    "depth": 40,
+    "steps": 300,
+    "particles": 1024,
+    "seed": 0,
+    "rollout": "tomato",
+    "guide_prior_visits": 100,
+    "discount": 1.0,
+    "exploration": 10.0,
+    "planning_time": -1,
+    "decision_limit": 5.0,
+    "episode_limit": 300.0,
+    "cpus": 2,
+    "memory_gib": 12.0,
+    "output": null,
+    "check_input": false,
+    "trace_search": false,
+    "replay": null,
+    "seed_request": "0",
+    "input_sha256": {
+      "code/data/benchmarks/03_tomato_po/domain.yaml": "ef3bce66ca78c0195fadad4f1a80fff61aff5b9d603730afd578314273000ecc",
+      "code/data/benchmarks/03_tomato_po/instance/p1.yaml": "66afe5623e5f8e7d45433635467b46fc3cea7bb100aa998a2f05bc4302d2bb27"
+    },
+    "binary_sha256": "ddf549a842b4f833ed26e9a6e361efcacc93b87e4aa9f646ca7cca2499996d1d",
+    "metadata": {
+      "instance": "tomato-po-p1",
+      "actions": 152,
+      "facts": 182,
+      "prior_groups": 12,
+      "time_scale": 100,
+      "failure_penalty": -100.0
+    },
+    "preparation_seconds": 0.11278109601698816
+  },
+  "max_planning_seconds": 0.764589837,
+  "same_time_transition_example": [
+    {
+      "event": "step",
+      "decision": 1,
+      "action": "start:open_hive hive1 depot",
+      "model_time": 0,
+      "observation": {
+        "time_ticks": 0,
+        "status": "running",
+        "completed": [],
+        "values": []
+      },
+      "reward": 0,
+      "total_reward": 0,
+      "num_sims": 512,
+      "planning_seconds": 0.764589837,
+      "environment_status": "running"
+    },
+    {
+      "event": "step",
+      "decision": 3,
+      "action": "start:load_basket basket1 depot",
+      "model_time": 20,
+      "observation": {
+        "time_ticks": 2000,
+        "status": "running",
+        "completed": [],
+        "values": []
+      },
+      "reward": 0,
+      "total_reward": 0,
+      "num_sims": 512,
+      "planning_seconds": 0.419530314,
+      "environment_status": "running"
+    }
+  ],
+  "source_sha256": {
+    "src/temporal.cc": "7d8e3c513ee0b0b8fc1cf96c14fd7f87c4a48edbbf5ab4699e6748349b90f24c",
+    "src/temporal_input.cc": "d7ba7270f13b9e7463c4fe7782442f792538b52d73ead37c9467874c20cd2ea2",
+    "include/pomcp/temporal.h": "cb4a1a4a72828144ef5e337c3eefccfd25172a5bef94f63277f0723b28419a55",
+    "src/tomato_rollout.cc": "f7dacd422f9d5dcdbd1d72c909246d43633f15a00d4df56100eeb859ecc68e4a",
+    "src/main.cc": "cef3af05a3b99bbd78319b7feafae03d84c3bb238171332763e25a95ad7fd3a9",
+    "pomcp_cpp/temporal_input.py": "a43c54fc709d6744b24103560d4c20bd11548798e194f8658f975571befd54d4",
+    "tests/test_temporal_adapter.py": "098a413402c22407925117f8eaed7b1177cfbb1e6cd2b7c19941a12367dd6e76",
+    "tests/fixtures/tomato_p1_witness.json": "8f5560099cd48b600fdf73125d80e69cf641e946054a730c272575ac2b6c908e",
+    "src/model.cc": "2bdfe51284eef053ec0c97bb63671713e92b9753986f20eff336da3edb8e32df",
+    "src/search.cc": "bc777e727acd5098fbdee21216aefb32e7528aaf612a15a746ca3d910a8c839c",
+    "src/tree.cc": "b4087687b5cd472598e55466444947a59e1ed6f32a58e849287fac03fc415f07",
+    "src/random.cc": "e172798657250e112669957999e2b59a601b89e5bad6ded371b989c6b275346e"
+  },
+  "limits": [
+    "One p1 seed is a regression run, not a success-rate estimate.",
+    "The previous strict FO endpoint replay checker does not validate the new same-time ordered transitions.",
+    "Previous 2026-11-18 verification files describe the old positive-gap semantics."
+  ]
+}

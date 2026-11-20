@@ -10,6 +10,6 @@ WALL_LIMIT=180             # 각 worker 안전 한도, 초
 
 set -euo pipefail
 project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-exec python3 -B "$project_root/run/compare_tp_mcts_upstream.py" \
+exec python3 -B "$project_root/code/tools/compare_tp_mcts_upstream.py" \
   --search-time "$SEARCH_TIME" --depth "$SEARCH_DEPTH" --seed "$SEED" \
   --iterations "$FIXED_ITERATIONS" --wall-limit "$WALL_LIMIT" "$@"

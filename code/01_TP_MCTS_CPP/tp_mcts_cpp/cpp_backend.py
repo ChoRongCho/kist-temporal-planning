@@ -85,17 +85,18 @@ def binary_info():
 
 
 class CppPlanner:
-    def __init__(self, problem, reference=None, seed=0, k=10):
+    def __init__(self, problem, reference=None, seed=0, k=10, trace_path=None):
         self.process = None
         self._stderr = None
         self.actions = list(problem.actions)
         self.facts, self.fact_ids = fact_index(problem)
         path, self.build_info = binary_info()
         model = export_model(problem)
+        environment = None if trace_path is None else dict(os.environ, TP_MCTS_NATIVE_TRACE=str(Path(trace_path).resolve()))
         try:
             self._stderr = tempfile.TemporaryFile(mode="w+b")
             self.process = subprocess.Popen([str(path), "--server"], stdin=subprocess.PIPE,
-                stdout=subprocess.PIPE, stderr=self._stderr, text=True, encoding="utf-8", bufsize=1)
+                stdout=subprocess.PIPE, stderr=self._stderr, text=True, encoding="utf-8", bufsize=1, env=environment)
             hello = self._read_response()
             if hello != {"protocol": PROTOCOL, "abi": 1}:
                 raise RuntimeError(f"Native planner protocol mismatch: {hello}")

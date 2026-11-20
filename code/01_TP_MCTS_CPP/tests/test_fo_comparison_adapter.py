@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 
 ROOT=Path(__file__).resolve().parents[3]
-sys.path.insert(0,str(ROOT/'run'))
+sys.path.insert(0,str(ROOT/'code/tools'))
 import compare_tp_mcts_upstream as original
 from compare_tp_mcts_fo import NativeSession, indexed_converter, prepared
 from fo_python_adapter import python_session

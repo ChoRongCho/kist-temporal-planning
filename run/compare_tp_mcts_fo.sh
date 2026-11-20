@@ -12,7 +12,7 @@ SEED=0
 # ======================
 set -euo pipefail
 project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-exec "$PYTHON" -B "$project_root/run/compare_tp_mcts_fo.py" \
+exec "$PYTHON" -B "$project_root/code/tools/compare_tp_mcts_fo.py" \
   --domains "${DOMAINS[@]}" --instances "${INSTANCES[@]}" \
   --search-time "$SEARCH_TIME" --depth "$DEPTH" --decision-limit "$DECISION_LIMIT" \
   --episode-limit "$EPISODE_LIMIT" --preparation-limit "$PREPARATION_LIMIT" --seed "$SEED" "$@"

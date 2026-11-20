@@ -31,7 +31,7 @@ python3 -m unittest discover -s code/tests -v
 
 컨테이너 안에서는 각 Python 진입점을 직접 실행한다. `compare_baselines.py --docker`나 baseline별 Docker 도우미는 기존 개별 이미지용 경로이므로 공통 환경에서는 사용하지 않는다. Docker socket을 컨테이너에 연결할 필요도 없다.
 
-공통 의존성은 루트 `requirements.txt`에서 관리한다. Python 3.10, TP-MCTS의 NumPy·NetworkX·dill, 문헌 도구의 requests를 포함하고 기본 Bash로 진입한다. 수정된 Unified Planning은 저장소에 포함된 버전을 사용한다. 현재 MRTA Python 구현은 MATLAB·Octave 없이 실행한다. Debian 저장소 통신 오류가 baseline 실행을 막지 않도록 APT 설치 단계는 사용하지 않는다. Git·curl·Poppler가 필요한 문헌 수집·PDF 도구는 해당 도구가 설치된 호스트에서 실행한다. 별도 원본 MATLAB 실행 환경과 LaTeX 조판 환경은 포함하지 않는다. 각 baseline의 `unsupported`·`unimplemented` 범위는 [코드 설명](code/README.md)을 따른다.
+공통 의존성은 루트 `requirements.txt`에서 관리한다. Python 3.10, TP-MCTS의 NumPy·NetworkX·dill, PO YAML 입력용 PyYAML, 문헌 도구의 requests를 포함하고 기본 Bash로 진입한다. 수정된 Unified Planning은 저장소에 포함된 버전을 사용한다. 현재 MRTA Python 구현은 MATLAB·Octave 없이 실행한다. Debian 저장소 통신 오류가 baseline 실행을 막지 않도록 APT 설치 단계는 사용하지 않는다. Git·curl·Poppler가 필요한 문헌 수집·PDF 도구는 해당 도구가 설치된 호스트에서 실행한다. 별도 원본 MATLAB 실행 환경과 LaTeX 조판 환경은 포함하지 않는다. 각 baseline의 `unsupported`·`unimplemented` 범위는 [코드 설명](code/README.md)을 따른다.
 
 스크립트는 다른 디렉터리에서 호출해도 이 프로젝트를 마운트한다. 필요하면 `TEMPORAL_DOCKER_IMAGE` 환경변수로 이미지 이름을 바꿀 수 있다.
 
@@ -46,6 +46,12 @@ python3 -m unittest discover -s code/tests -v
 ```
 
 현재 선택은 `02_butler_fo`의 `p3`, OPTIC 옵션 `-N`, CPU 최대 2개, 프로세스 가상 메모리 12GiB, 인스턴스당 경과시간·CPU 시간 300초다. `BENCHMARK="01_tomato_fo"`, `INSTANCES=("p1" "p2")`처럼 바꾸면 순서대로 실행한다. `INSTANCES=("all")`은 해당 도메인의 `instance/*.pddl` 전체를 실행한다. 여러 인스턴스를 병렬로 실행하지 않는다.
+
+양팔 FO 도메인도 같은 실행기를 쓴다. `./run/run_optic_fo.sh 05_barman_fo all`, `./run/run_optic_fo.sh 06_cafe_fo all`로 각각 p1–p3를 실행한다. 인자를 생략하면 상단 설정을 사용한다. 행동·시간·필수 중첩은 각 도메인의 `temp_time.md`에 정리했다.
+
+양팔의 완전관측 확률 전이 버전은 `07_barman_mdp`, `08_cafe_mdp`다. `./run/run_mdp_env.sh 08_cafe_mdp p1`은 C++ 환경 입력을 검사하고, `--replay <commands.json>`은 행동을 재생한다. 현재 새 두 도메인의 탐색 planner는 연결하지 않았다. [확률 효과와 지지 시작 규칙](docs/guideline/STOCHASTIC_FO_DUAL_ARM.md)을 확인한다.
+
+양팔 PO 확장은 `09_barman_po`, `10_cafe_po`다. 병 잔량·냅킨 재고를 숨기고 검사·보충 행동을 제공한다. `./run/run_po_env.sh 09_barman_po p1`로 환경을 검사한다. 원본 POMCP에는 `random` rollout·`tree` 갱신으로 연결하며, 전체 계획 성공 실험은 아직 수행하지 않았다. [PO 모델·실행 설정](docs/guideline/PARTIALLY_OBSERVED_DUAL_ARM.md)을 따른다.
 
 다른 디렉터리나 프로젝트 Docker 안에서도 호출할 수 있다. Python 3 표준 라이브러리로 planner 프로세스의 CPU affinity·가상 메모리·시간을 제한하며, Docker에서는 컨테이너 자원 한도도 함께 적용된다. 결과는 `code/results/optic_fo/`의 실행별 폴더에 `.log`·성공한 `.plan`·입력 해시와 상태를 담은 `summary.json`으로 저장한다. 종료 코드만으로 성공을 판정하지 않고 OPTIC의 `Solution Found` 출력도 확인한다. 이 스크립트는 계획 탐색과 기록을 수행하며 별도의 계획 유효성 검사기는 아니다.
 

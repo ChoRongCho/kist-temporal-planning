@@ -28,7 +28,7 @@ class EpisodeTimeout(TimeoutError):
 
 class NativeOnline:
     def __init__(self, model, seed=0, memory_gb=12, cpu_cores=2,
-                 server='--online-server', protocol='TPMCTS_ONLINE1'):
+                 server='--online-server', protocol='TPMCTS_ONLINE1', trace_path=None):
         self.binary = online_binary()
         self.buffer = b''
         self.selector = selectors.DefaultSelector()
@@ -41,9 +41,12 @@ class NativeOnline:
             resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
         import tempfile
         self.stderr = tempfile.TemporaryFile()
+        environment = None
+        if trace_path is not None:
+            environment = dict(os.environ, TP_MCTS_NATIVE_TRACE=str(Path(trace_path).resolve()))
         try:
             self.process = subprocess.Popen([str(self.binary), server], stdin=subprocess.PIPE,
-                stdout=subprocess.PIPE, stderr=self.stderr, preexec_fn=limits)
+                stdout=subprocess.PIPE, stderr=self.stderr, preexec_fn=limits, env=environment)
             self.selector.register(self.process.stdout, selectors.EVENT_READ)
             hello = self.read(time.monotonic() + 5)
             if hello != {'protocol': protocol, 'abi': 1}:

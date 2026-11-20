@@ -1,0 +1,718 @@
+{
+  "date": "2026-11-18",
+  "scope": "Tomato PO p1, original deterministic transition/observation and YAML goals; knowledge-guided mode, not original uniform-rollout baseline",
+  "core_unchanged": {
+    "src/search.cc": true,
+    "src/tree.cc": true,
+    "src/model.cc": true,
+    "src/random.cc": true
+  },
+  "reference_comparison": {
+    "reference_version": "1.3.5.1",
+    "binary_sha256": "e5490dc50a9737383df7128fb65e466bf292dd650ea6467ccbc6a262fff071b6",
+    "comparison": "Exact full-tree values, visits, ordered particles and updates; fixed simulations",
+    "elapsed_seconds": 2.295169491902925,
+    "passed": true,
+    "cases": [
+      {
+        "case": "tiger",
+        "seed": 0,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      },
+      {
+        "case": "tiger",
+        "seed": 1,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      },
+      {
+        "case": "tiger",
+        "seed": 2,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      },
+      {
+        "case": "tiger",
+        "seed": 3,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      },
+      {
+        "case": "tiger",
+        "seed": 7,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      },
+      {
+        "case": "tiger",
+        "seed": 42,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      },
+      {
+        "case": "first_expansion",
+        "seed": 0,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "first_expansion",
+        "seed": 1,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "first_expansion",
+        "seed": 2,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "first_expansion",
+        "seed": 3,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "first_expansion",
+        "seed": 7,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "first_expansion",
+        "seed": 42,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "two_simulations_empty_child",
+        "seed": 0,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "two_simulations_empty_child",
+        "seed": 1,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "two_simulations_empty_child",
+        "seed": 2,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "two_simulations_empty_child",
+        "seed": 3,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "two_simulations_empty_child",
+        "seed": 7,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "two_simulations_empty_child",
+        "seed": 42,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "stochastic",
+        "seed": 0,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      },
+      {
+        "case": "stochastic",
+        "seed": 1,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      },
+      {
+        "case": "stochastic",
+        "seed": 2,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      },
+      {
+        "case": "stochastic",
+        "seed": 3,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      },
+      {
+        "case": "stochastic",
+        "seed": 7,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      },
+      {
+        "case": "stochastic",
+        "seed": 42,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      },
+      {
+        "case": "prior_and_fixed_rollout",
+        "seed": 0,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      },
+      {
+        "case": "prior_and_fixed_rollout",
+        "seed": 1,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      },
+      {
+        "case": "prior_and_fixed_rollout",
+        "seed": 2,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      },
+      {
+        "case": "prior_and_fixed_rollout",
+        "seed": 3,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      },
+      {
+        "case": "prior_and_fixed_rollout",
+        "seed": 7,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      },
+      {
+        "case": "prior_and_fixed_rollout",
+        "seed": 42,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      },
+      {
+        "case": "depth_zero",
+        "seed": 0,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "depth_zero",
+        "seed": 1,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "depth_zero",
+        "seed": 2,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "depth_zero",
+        "seed": 3,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "depth_zero",
+        "seed": 7,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "depth_zero",
+        "seed": 42,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "multi_step",
+        "seed": 0,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "multi_step",
+        "seed": 1,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "multi_step",
+        "seed": 2,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "multi_step",
+        "seed": 3,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "multi_step",
+        "seed": 7,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "multi_step",
+        "seed": 42,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "zero_step_tree",
+        "seed": 0,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "zero_step_tree",
+        "seed": 1,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "zero_step_tree",
+        "seed": 2,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "zero_step_tree",
+        "seed": 3,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "zero_step_tree",
+        "seed": 7,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "zero_step_tree",
+        "seed": 42,
+        "matched_decisions": 1,
+        "matched_updates": 1,
+        "matching_reference_failure": "Particle deprivation.",
+        "passed": true
+      },
+      {
+        "case": "discount_one_ties",
+        "seed": 0,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      },
+      {
+        "case": "discount_one_ties",
+        "seed": 1,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      },
+      {
+        "case": "discount_one_ties",
+        "seed": 2,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      },
+      {
+        "case": "discount_one_ties",
+        "seed": 3,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      },
+      {
+        "case": "discount_one_ties",
+        "seed": 7,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      },
+      {
+        "case": "discount_one_ties",
+        "seed": 42,
+        "matched_decisions": 4,
+        "matched_updates": 4,
+        "matching_reference_failure": null,
+        "passed": true
+      }
+    ]
+  },
+  "adapter_regressions": {
+    "native_environment_tests": 12,
+    "public_knowledge_policy_world_variants": 4,
+    "ctest": 2
+  },
+  "runs": [
+    {
+      "result": {
+        "event": "result",
+        "status": "solved",
+        "reason": "",
+        "decisions": 141,
+        "rejected": 0,
+        "total_reward": 50,
+        "model_time": 12620.001,
+        "wall_seconds": 112.46425577404443,
+        "native_exit_code": 0,
+        "instance": "tomato-po-p1",
+        "seed": 0,
+        "result_directory": "/home/changmin/Project/02_KIST_TEMPORAL/code/results/pomcp_po/tomato-po-p1_1oxp5re6"
+      },
+      "max_planning_seconds": 2.09620768,
+      "additional_search_batches": [
+        {
+          "decision": 120,
+          "search_batches": 2,
+          "num_sims": 1024
+        }
+      ],
+      "fo_projection": {
+        "return_code": 0,
+        "stdout": "{\n  \"status\": \"replayed\",\n  \"action_count\": 36,\n  \"goal_count\": 18,\n  \"makespan_seconds\": 12620.001,\n  \"action_counts\": {\n    \"open_hive\": 1,\n    \"load_basket\": 2,\n    \"navigate\": 8,\n    \"water-cycle-final\": 2,\n    \"press_water_switch\": 2,\n    \"pick_tomato\": 5,\n    \"place_in_basket\": 5,\n    \"unload_basket\": 2,\n    \"place_basket\": 2,\n    \"pack_tomato\": 5,\n    \"send_box_to_conveyor\": 1,\n    \"close_hive\": 1\n  },\n  \"final_water_delivered\": {\n    \"stem1\": 1.0,\n    \"stem2\": 1.0\n  },\n  \"final_basket_counts\": {\n    \"basket1\": 0.0\n  },\n  \"meal_completion\": {},\n  \"checks\": [\n    \"start/end conditions\",\n    \"invariants at all happenings\",\n    \"endpoint no-moving-target and write conflicts\",\n    \"robot serialization\",\n    \"numeric capacities\",\n    \"all final goals\",\n    \"actual water targets\",\n    \"actual empty baskets\",\n    \"watering interval\"\n  ],\n  \"limitations\": [\n    \"custom replay, not VAL certification\"\n  ],\n  \"input_sha256\": {\n    \"/home/changmin/Project/02_KIST_TEMPORAL/code/data/benchmarks/01_tomato_fo/domain.pddl\": \"92dcad0cfb2e774112e05b9ebb6a73fd48ac2d95d0a10962e9ac04d7e04cd640\",\n    \"/home/changmin/Project/02_KIST_TEMPORAL/code/data/benchmarks/01_tomato_fo/instance/p1.pddl\": \"92bcca2097c8aa8498125528e87571802a40e056767700e863a3cbbb8b92d50f\"\n  }\n}\n",
+        "stderr": "",
+        "report": {
+          "status": "replayed",
+          "action_count": 36,
+          "goal_count": 18,
+          "makespan_seconds": 12620.001,
+          "action_counts": {
+            "open_hive": 1,
+            "load_basket": 2,
+            "navigate": 8,
+            "water-cycle-final": 2,
+            "press_water_switch": 2,
+            "pick_tomato": 5,
+            "place_in_basket": 5,
+            "unload_basket": 2,
+            "place_basket": 2,
+            "pack_tomato": 5,
+            "send_box_to_conveyor": 1,
+            "close_hive": 1
+          },
+          "final_water_delivered": {
+            "stem1": 1.0,
+            "stem2": 1.0
+          },
+          "final_basket_counts": {
+            "basket1": 0.0
+          },
+          "meal_completion": {},
+          "checks": [
+            "start/end conditions",
+            "invariants at all happenings",
+            "endpoint no-moving-target and write conflicts",
+            "robot serialization",
+            "numeric capacities",
+            "all final goals",
+            "actual water targets",
+            "actual empty baskets",
+            "watering interval"
+          ],
+          "limitations": [
+            "custom replay, not VAL certification"
+          ],
+          "input_sha256": {
+            "/home/changmin/Project/02_KIST_TEMPORAL/code/data/benchmarks/01_tomato_fo/domain.pddl": "92dcad0cfb2e774112e05b9ebb6a73fd48ac2d95d0a10962e9ac04d7e04cd640",
+            "/home/changmin/Project/02_KIST_TEMPORAL/code/data/benchmarks/01_tomato_fo/instance/p1.pddl": "92bcca2097c8aa8498125528e87571802a40e056767700e863a3cbbb8b92d50f"
+          }
+        }
+      },
+      "settings": {
+        "domain": "code/data/benchmarks/03_tomato_po/domain.yaml",
+        "problem": "code/data/benchmarks/03_tomato_po/instance/p1.yaml",
+        "sims": 512,
+        "depth": 40,
+        "steps": 300,
+        "particles": 1024,
+        "seed": 0,
+        "rollout": "tomato",
+        "guide_prior_visits": 100,
+        "discount": 1.0,
+        "exploration": 10.0,
+        "planning_time": -1,
+        "decision_limit": 5.0,
+        "episode_limit": 300.0,
+        "cpus": 2,
+        "memory_gib": 12.0,
+        "output": null,
+        "check_input": false,
+        "trace_search": true,
+        "replay": null,
+        "seed_request": "0",
+        "input_sha256": {
+          "code/data/benchmarks/03_tomato_po/domain.yaml": "ac859a75da1320a09dcd1a4b842201fdbcf964e8b6b7bf141d076eedefd77254",
+          "code/data/benchmarks/03_tomato_po/instance/p1.yaml": "66afe5623e5f8e7d45433635467b46fc3cea7bb100aa998a2f05bc4302d2bb27"
+        },
+        "binary_sha256": "e5490dc50a9737383df7128fb65e466bf292dd650ea6467ccbc6a262fff071b6",
+        "metadata": {
+          "instance": "tomato-po-p1",
+          "actions": 152,
+          "facts": 182,
+          "prior_groups": 12,
+          "time_scale": 1000,
+          "failure_penalty": -100.0
+        },
+        "preparation_seconds": 0.08248207601718605
+      }
+    },
+    {
+      "result": {
+        "event": "result",
+        "status": "solved",
+        "reason": "",
+        "decisions": 135,
+        "rejected": 0,
+        "total_reward": 50,
+        "model_time": 12620.001,
+        "wall_seconds": 108.37703837908339,
+        "native_exit_code": 0,
+        "instance": "tomato-po-p1",
+        "seed": 10726069322025069137,
+        "result_directory": "/home/changmin/Project/02_KIST_TEMPORAL/code/results/pomcp_po/tomato-po-p1_qtew3135"
+      },
+      "max_planning_seconds": 2.114570962,
+      "additional_search_batches": [
+        {
+          "decision": 113,
+          "search_batches": 2,
+          "num_sims": 1024
+        }
+      ],
+      "fo_projection": {
+        "return_code": 0,
+        "stdout": "{\n  \"status\": \"replayed\",\n  \"action_count\": 34,\n  \"goal_count\": 18,\n  \"makespan_seconds\": 12620.001,\n  \"action_counts\": {\n    \"open_hive\": 1,\n    \"load_basket\": 2,\n    \"navigate\": 6,\n    \"water-cycle-final\": 2,\n    \"press_water_switch\": 2,\n    \"pick_tomato\": 5,\n    \"place_in_basket\": 5,\n    \"unload_basket\": 2,\n    \"place_basket\": 2,\n    \"pack_tomato\": 5,\n    \"send_box_to_conveyor\": 1,\n    \"close_hive\": 1\n  },\n  \"final_water_delivered\": {\n    \"stem1\": 1.0,\n    \"stem2\": 1.0\n  },\n  \"final_basket_counts\": {\n    \"basket1\": 0.0\n  },\n  \"meal_completion\": {},\n  \"checks\": [\n    \"start/end conditions\",\n    \"invariants at all happenings\",\n    \"endpoint no-moving-target and write conflicts\",\n    \"robot serialization\",\n    \"numeric capacities\",\n    \"all final goals\",\n    \"actual water targets\",\n    \"actual empty baskets\",\n    \"watering interval\"\n  ],\n  \"limitations\": [\n    \"custom replay, not VAL certification\"\n  ],\n  \"input_sha256\": {\n    \"/home/changmin/Project/02_KIST_TEMPORAL/code/data/benchmarks/01_tomato_fo/domain.pddl\": \"92dcad0cfb2e774112e05b9ebb6a73fd48ac2d95d0a10962e9ac04d7e04cd640\",\n    \"/home/changmin/Project/02_KIST_TEMPORAL/code/data/benchmarks/01_tomato_fo/instance/p1.pddl\": \"92bcca2097c8aa8498125528e87571802a40e056767700e863a3cbbb8b92d50f\"\n  }\n}\n",
+        "stderr": "",
+        "report": {
+          "status": "replayed",
+          "action_count": 34,
+          "goal_count": 18,
+          "makespan_seconds": 12620.001,
+          "action_counts": {
+            "open_hive": 1,
+            "load_basket": 2,
+            "navigate": 6,
+            "water-cycle-final": 2,
+            "press_water_switch": 2,
+            "pick_tomato": 5,
+            "place_in_basket": 5,
+            "unload_basket": 2,
+            "place_basket": 2,
+            "pack_tomato": 5,
+            "send_box_to_conveyor": 1,
+            "close_hive": 1
+          },
+          "final_water_delivered": {
+            "stem1": 1.0,
+            "stem2": 1.0
+          },
+          "final_basket_counts": {
+            "basket1": 0.0
+          },
+          "meal_completion": {},
+          "checks": [
+            "start/end conditions",
+            "invariants at all happenings",
+            "endpoint no-moving-target and write conflicts",
+            "robot serialization",
+            "numeric capacities",
+            "all final goals",
+            "actual water targets",
+            "actual empty baskets",
+            "watering interval"
+          ],
+          "limitations": [
+            "custom replay, not VAL certification"
+          ],
+          "input_sha256": {
+            "/home/changmin/Project/02_KIST_TEMPORAL/code/data/benchmarks/01_tomato_fo/domain.pddl": "92dcad0cfb2e774112e05b9ebb6a73fd48ac2d95d0a10962e9ac04d7e04cd640",
+            "/home/changmin/Project/02_KIST_TEMPORAL/code/data/benchmarks/01_tomato_fo/instance/p1.pddl": "92bcca2097c8aa8498125528e87571802a40e056767700e863a3cbbb8b92d50f"
+          }
+        }
+      },
+      "settings": {
+        "domain": "code/data/benchmarks/03_tomato_po/domain.yaml",
+        "problem": "code/data/benchmarks/03_tomato_po/instance/p1.yaml",
+        "sims": 512,
+        "depth": 40,
+        "steps": 300,
+        "particles": 1024,
+        "seed": 10726069322025069137,
+        "rollout": "tomato",
+        "guide_prior_visits": 100,
+        "discount": 1.0,
+        "exploration": 10.0,
+        "planning_time": -1,
+        "decision_limit": 5.0,
+        "episode_limit": 300.0,
+        "cpus": 2,
+        "memory_gib": 12.0,
+        "output": null,
+        "check_input": false,
+        "trace_search": true,
+        "replay": null,
+        "seed_request": "10726069322025069137",
+        "input_sha256": {
+          "code/data/benchmarks/03_tomato_po/domain.yaml": "ac859a75da1320a09dcd1a4b842201fdbcf964e8b6b7bf141d076eedefd77254",
+          "code/data/benchmarks/03_tomato_po/instance/p1.yaml": "66afe5623e5f8e7d45433635467b46fc3cea7bb100aa998a2f05bc4302d2bb27"
+        },
+        "binary_sha256": "e5490dc50a9737383df7128fb65e466bf292dd650ea6467ccbc6a262fff071b6",
+        "metadata": {
+          "instance": "tomato-po-p1",
+          "actions": 152,
+          "facts": 182,
+          "prior_groups": 12,
+          "time_scale": 1000,
+          "failure_penalty": -100.0
+        },
+        "preparation_seconds": 0.08365374302957207
+      }
+    }
+  ],
+  "source_sha256": {
+    "src/main.cc": "b2405886a9c334dcfe1f5fc3456e82e0643b08a709f98038a12c0e7067117b0e",
+    "src/models.cc": "42440db1663d632bdd8523173d7e3228cf56a14e9b5d76e05e120dd14a036945",
+    "src/temporal.cc": "f89e1fce951bc0ffbf1b5b65c81d696442279035940aeb06268b8d4561b03a69",
+    "src/tomato_rollout.cc": "055aa81161cbc3db2b214ee041a4011f327acd5954cb66e4516536f9759a9e25",
+    "src/search.cc": "bc777e727acd5098fbdee21216aefb32e7528aaf612a15a746ca3d910a8c839c",
+    "src/temporal_runner.cc": "ea59d20014b9565703658a6d2bbe9e2a3867ee9fff88cecec345382d852c9eb0",
+    "src/tree.cc": "b4087687b5cd472598e55466444947a59e1ed6f32a58e849287fac03fc415f07",
+    "src/random.cc": "e172798657250e112669957999e2b59a601b89e5bad6ded371b989c6b275346e",
+    "src/model.cc": "2bdfe51284eef053ec0c97bb63671713e92b9753986f20eff336da3edb8e32df",
+    "src/protocol.cc": "3c99961c536fae887d971f7ae4c1f6386a7ec1266b2b587ffe9e4337c4ec6218",
+    "src/temporal_input.cc": "3a3d048dac2a5ca287fd121d04dd0d1c57d2a7ecb24f2cdea9a2bfd842569dab",
+    "include/pomcp/temporal.h": "e7ceb2ef4c516d4d4efad9acc6f768d379784f409b2f0e24bce799346f98741c",
+    "include/pomcp/models.h": "229ab88de09c0c727e9a051d95b31d3fe58ec65b1bf0e76e96d6f658d3ee4339",
+    "include/pomcp/protocol.h": "bb18e4864d22af1a0e54f42420241e7ea00dccad4e41230770b64f31d2f64800",
+    "include/pomcp/model.h": "496c41280e649ba1a2599278c09a31a99681e5c1b8060392ef4810b419d81ffd",
+    "include/pomcp/search.h": "21711a858b4f37d304fcfb35a4352adacfb9d8d8e989b033366386dbe4d1419d",
+    "include/pomcp/tree.h": "266b4a8cb3522f88472cbb614ea3aa8269e0c9e7dc9dc55f4817245f3b5aa643",
+    "include/pomcp/random.h": "681ca34637fc9003dc38b1c31e153c916cd68c0331a75b214f422236b4cb8f61",
+    "include/pomcp/tomato_rollout.h": "15496c259c67994b664a0c09ced07073997617f5640f06869eeb90d654eedc3c",
+    "pomcp_cpp/temporal_input.py": "4a02f80ca439bac7915dac607b5ef6ab194e952530a5f63e6de68fec7d3f2577",
+    "pomcp_cpp/__init__.py": "92cb419b57381aac8efdadccd41ccdf4ed723b08b5d743d2f48a179dff5b2653",
+    "pomcp_cpp/cpp_backend.py": "b76591b2ddcfff23c067916234c62ad9fac73c6bbb114d036d106b5c84d622c2",
+    "pomcp_cpp/temporal_runner.py": "2e4856b8930ce48d0797babe5bf2ec89b3501801305eb5e16f6c55606e2a5542",
+    "tests/test_core.cc": "75e9a14e8c5db3739f8c831bf220e65422c1cd4b067092fe1c8cfd73b66bf981",
+    "tests/test_temporal_adapter.py": "13d4f71ecc300810c15c42bd222593d8403e564d2b22252bf75cad6ed201cf2a",
+    "tests/test_tomato_rollout.cc": "d4a16e63290014df793be45f0718d9f7680c43222b96a956a6e6494d2290f2c0",
+    "tests/test_temporal_penalty.cc": "a7ea280e08902bc30e4e6504dfb64d1f5ff195acb538ceff83d8b8288d31e253",
+    "tests/test_tomato_rollout.py": "ae7d5e8b2e69a1cf68cf0465fc5cc4e7941ba4d4eb6714bf19fae80f67a4982f"
+  },
+  "limitations": [
+    "Two fixed seeds on p1 do not establish a general success rate or temporal-safety guarantee.",
+    "p2-p5 compile but complete guided episodes not verified.",
+    "Conditional rejuvenation assumes current deterministic transition and sensing with independent categorical initial factors.",
+    "Mode combines rollout, preferred ordering, ActionPrior, conditional rejuvenation and pre-execution search continuation; no isolated rollout ablation claim."
+  ]
+}

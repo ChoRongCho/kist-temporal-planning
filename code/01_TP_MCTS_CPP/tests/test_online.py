@@ -45,7 +45,7 @@ class InputTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'GLIBC_2.38'):
                     probe_online_binary()
                 output = Path(folder)/'results'
-                run = subprocess.run([sys.executable, '-B', str(ROOT/'run/run_tp_mcts_fo.py'),
+                run = subprocess.run([sys.executable, '-B', str(ROOT/'code/tools/run_tp_mcts_fo.py'),
                     '--benchmarks', '01_tomato_fo', '--instances', 'p1', 'p2',
                     '--results-dir', str(output)], capture_output=True, text=True, timeout=5)
                 self.assertEqual(run.returncode, 1)

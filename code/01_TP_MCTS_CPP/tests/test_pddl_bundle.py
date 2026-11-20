@@ -11,7 +11,7 @@ import unittest
 PLANNER = Path(__file__).resolve().parents[1]
 ROOT = PLANNER.parents[1]
 sys.path.insert(0, str(PLANNER))
-sys.path.insert(0, str(ROOT / 'run'))
+sys.path.insert(0, str(ROOT / 'code/tools'))
 import verify_tp_mcts_pddl as audit
 from tp_mcts_cpp.bundle_adapter import Bundle, InputError
 from tp_mcts_cpp.pddl_runner import arguments

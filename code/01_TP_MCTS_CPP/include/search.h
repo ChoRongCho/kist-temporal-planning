@@ -4,6 +4,7 @@
 #include "model.h"
 #include "stn.h"
 #include "values.h"
+#include "trace.h"
 #include <memory>
 #include <vector>
 
@@ -20,6 +21,7 @@ struct ActionNode {
 };
 
 struct StateNode {
+    uint64_t id = 0;
     Bits state;
     int depth;
     const STN* incoming;
@@ -46,6 +48,8 @@ struct Session {
     Random random;
     std::unique_ptr<StateNode> root;
     uint64_t nodes = 0, evaluations = 0;
+    Trace trace;
+    uint64_t execution_step = 0;
 
     explicit Session(const char* data);
     Decision decide(int depth, double constant, int mode, int iterations, double seconds);

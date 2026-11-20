@@ -9,6 +9,7 @@
 #include "exact_time.h"
 
 namespace tp {
+class Trace;
 inline constexpr double INF = std::numeric_limits<double>::infinity();
 using Bits = std::vector<uint64_t>;
 
@@ -38,8 +39,9 @@ struct Model {
     explicit Model(const char* data);
     bool terminal(const Bits& state) const;
     bool legal(const Bits& state, int id) const;
-    Bits step(const Bits& state, int id, Random& random) const;
-    void sample_effects(const Bits& state, int id, Random& random, Bits& add, Bits& del) const;
+    Bits step(const Bits& state, int id, Random& random, Trace* trace=nullptr, const char* context="search") const;
+    void sample_effects(const Bits& state, int id, Random& random, Bits& add, Bits& del,
+                        Trace* trace=nullptr, const char* context="search") const;
 
 private:
     Bits read_bits(std::istream& input) const;

@@ -8,11 +8,24 @@ Native transfer preserves the Fraction values; PTRPG still evaluates seconds.
 from dataclasses import dataclass
 from itertools import product
 from fractions import Fraction
+import hashlib
+from pathlib import Path
 
 from .pddl_adapter import InputError
 from .online_model import OnlineModel
 from .model_compiler import load_model_compiler, fact_index
 from .cpp_backend import export_model
+from .fo_temporal_compiler import endpoint_converter
+
+
+def fo_input_fingerprint():
+    """Invalidate FO results when encoding changes without a C++ rebuild."""
+    digest = hashlib.sha256()
+    for name in ('finite_input.py', 'fo_temporal_compiler.py', 'online_model.py',
+                 'model_compiler.py', 'cpp_backend.py'):
+        digest.update(name.encode())
+        digest.update(Path(__file__).with_name(name).read_bytes())
+    return digest.hexdigest()
 
 
 @dataclass
@@ -121,6 +134,12 @@ class FiniteInput:
                         # Fix the old value for numeric writes, even if the
                         # source condition only tests an inequality or no number.
                         conditions[stage].extend((self.number_fact(k, before[k]), True) for k in updates)
+                # An over-all condition must hold just after the start effects.
+                # The upstream splitter skips invariants established at start;
+                # exclude variants which instead falsify their own invariant.
+                start_values = dict(effects['start'])
+                valid &= all(f not in start_values or start_values[f] == value
+                             for f, value in conditions['overall'])
                 if not valid: continue
                 conditions['start'].append((idle, True))
                 effects['start'].append((idle, False)); effects['end'].append((idle, True))
@@ -206,16 +225,11 @@ class FiniteInput:
             problem.add_action(a)
         for f in self.goals: problem.add_goal(self.fluents[f])
         problem.set_deadline(sh.Timing(delay=self.exact_deadline,timepoint=sh.Timepoint(sh.TimepointKind.START)))
-        self.converted=converter(problem).converted_problem
+        # The paper compiler's whole-action effect mutex is too strong for
+        # temporal PDDL envelopes. Use endpoint invariant guards for FO input
+        # only; the paper bundle/compiler and C_MCTS algorithm stay unchanged.
+        self.converted=endpoint_converter(converter)(problem).converted_problem
         self.actions=list(self.converted.actions)
-        calendar_names={v.name for v in self.variants if v.calendar}
-        calendar_snaps=[a for a in self.actions if a.name.split('_',1)[1] in calendar_names]
-        calendar_execution={f for a in calendar_snaps for f in a.add_effects if f.fluent().name=='inExecution'}
-        # TIL dummy intervals share time zero. Their endpoint effects may
-        # deliberately flip the same window at distinct fixed times. They are
-        # not conflicting physical activities: STN fixes their endpoint order.
-        # Retain every calendar-vs-physical mutex and only remove dummy-vs-dummy.
-        for a in calendar_snaps: a._neg_preconditions.difference_update(calendar_execution)
         self.fact_order,self.fact_ids=fact_index(self.converted)
         self.decode_ids={self.fact_ids[fluent()]:f for f,fluent in self.fluents.items()}
         return self.converted

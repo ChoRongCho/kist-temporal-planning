@@ -24,6 +24,7 @@ def arguments(argv):
     parser.add_argument("--backend", choices=("cpp",), default="cpp", help="Prebuilt C++ executable")
     parser.add_argument("--search-iterations", type=int, help="Fixed MCTS iterations per decision; overrides --search-time for parity/speed comparisons")
     parser.add_argument("--trace-search", action="store_true", help="Save candidate visits and values for each decision")
+    parser.add_argument("--native-trace", action="store_true", help="FO --online: record every explored C++ branch and PTRPG layer to native_trace.jsonl")
     parser.add_argument("--exploration-constant", type=float, help="Bundle experiment constant; otherwise 10")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--max-steps", type=int, default=200)
@@ -53,6 +54,8 @@ def arguments(argv):
             args.config = candidate
     if args.config and (args.online or args.experimental_online):
         parser.error("Use bundle input without --online/--experimental-online")
+    if args.native_trace and not args.online:
+        parser.error("--native-trace requires --online")
     if args.config is None:
         args.deadline = args.deadline if args.deadline is not None else 200
         args.search_depth = args.search_depth if args.search_depth is not None else 40

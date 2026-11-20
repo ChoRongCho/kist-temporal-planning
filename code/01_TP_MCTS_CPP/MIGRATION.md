@@ -48,7 +48,7 @@ MDP는 **행동 전 상태**를 모든 확률 그룹에 전달한다. 결정적 
 ./run/build_tp_mcts_cpp.sh
 ./run/compare_tp_mcts_upstream.sh --parity-only
 ./run/compare_tp_mcts_upstream.sh --execution-only
-python3 -B run/validate_tp_mcts_native.py
+python3 -B code/tools/validate_tp_mcts_native.py
 ```
 
 차등 검사는 같은 실패가 일치한 경우도 포함한다. 단일 seed와 유한한 실행 경로의 일치를 전체 상태 공간에 대한 증명이나 논문의 100회 성공률 재현으로 표현하지 않는다. 원본 종료 기준은 목표가 참이면 진행 중 행동이 있어도 성공이고, 탐색 중 모델 시계는 정지한다. 토마토/집사의 idle 종료·수량·TIL 어댑터와 PO 설계는 별도로 검증한다.

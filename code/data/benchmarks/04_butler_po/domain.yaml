@@ -1,0 +1,1628 @@
+# Butler PO: explicit categorical completion outcomes, using the Tomato YAML schema.
+# Nominal effects, durations, guards, initial worlds and goals retain the FO definitions.
+# Success rates below are benchmark design assumptions, NOT measured robot reliability.
+# Non-navigation failures consume the full duration, perform no work, and restore start reservations.
+# Navigation splits residual mass uniformly over the origin and connected non-target destinations.
+# All physical completion outcomes and the actual navigation pose are observed exactly for now.
+# Fixed internal setup/cycle/mopping stages remain probability one to retain the existing timed envelopes.
+# No landmark annotations or planner-specific execution policy.
+format: temporal-po-v1
+name: butler-po
+time_unit: second
+transition_model: categorical
+execution_semantics:
+  endpoint_policy: finish_then_start
+  independent_events: simultaneous
+reward_model:
+  default: 0
+  failure_penalty: -100
+predicates:
+  location:
+  - ?l
+  room:
+  - ?l
+  kitchen:
+  - ?l
+  bedroom:
+  - ?l
+  laundry-room:
+  - ?l
+  shop:
+  - ?l
+  connected:
+  - ?a
+  - ?b
+  at:
+  - ?l
+  robot-idle: []
+  hand-empty: []
+  shift-open: []
+  shop-open: []
+  portable:
+  - ?o
+  holding:
+  - ?o
+  object-at:
+  - ?o
+  - ?l
+  meal:
+  - ?m
+  meal-window:
+  - ?m
+  meal-unprepared:
+  - ?m
+  prepared:
+  - ?m
+  cooked:
+  - ?m
+  pot:
+  - ?p
+  dish:
+  - ?d
+  dish-clean:
+  - ?d
+  dish-dirty:
+  - ?d
+  dish-stored:
+  - ?d
+  pot-free:
+  - ?p
+  meal-in-pot:
+  - ?m
+  - ?p
+  meal-on-stove:
+  - ?m
+  meal-off-stove:
+  - ?m
+  plated:
+  - ?m
+  tray:
+  - ?t
+  tray-empty:
+  - ?t
+  meal-on-tray:
+  - ?m
+  - ?t
+  stove-free: []
+  stove-on: []
+  stove-off: []
+  cooking-active:
+  - ?m
+  cooking-setup-pending:
+  - ?m
+  cooking-cycle-pending:
+  - ?m
+  cooking-complete:
+  - ?m
+  dishwasher-free: []
+  in-dishwasher:
+  - ?d
+  dishwasher-loaded:
+  - ?d
+  dishwashing-active:
+  - ?d
+  dishwashing-setup-pending:
+  - ?d
+  dishwashing-cycle-pending:
+  - ?d
+  dish-washed:
+  - ?d
+  dishwashing-complete:
+  - ?d
+  garment:
+  - ?g
+  laundry-batch:
+  - ?b
+  member-of:
+  - ?g
+  - ?b
+  garment-uncollected:
+  - ?g
+  garment-collected:
+  - ?g
+  - ?b
+  laundry-basket:
+  - ?k
+  basket-for:
+  - ?k
+  - ?b
+  washer-free: []
+  dryer-free: []
+  in-washer:
+  - ?b
+  washer-loaded:
+  - ?b
+  washing-active:
+  - ?b
+  washing-setup-pending:
+  - ?b
+  washing-cycle-pending:
+  - ?b
+  washed:
+  - ?b
+  washing-complete:
+  - ?b
+  in-dryer:
+  - ?b
+  dryer-loaded:
+  - ?b
+  drying-active:
+  - ?b
+  drying-setup-pending:
+  - ?b
+  drying-cycle-pending:
+  - ?b
+  dried:
+  - ?b
+  drying-complete:
+  - ?b
+  dry-in-basket:
+  - ?b
+  - ?k
+  folded:
+  - ?g
+  unfolded:
+  - ?g
+  stored-in:
+  - ?g
+  - ?w
+  wardrobe:
+  - ?w
+  wardrobe-at:
+  - ?w
+  - ?l
+  grocery-list:
+  - ?x
+  shopping-bag:
+  - ?k
+  bag-empty:
+  - ?k
+  groceries-uncollected:
+  - ?x
+  groceries-in-bag:
+  - ?x
+  - ?k
+  groceries-collected:
+  - ?x
+  groceries-paid:
+  - ?x
+  groceries-stored:
+  - ?x
+  restock-needed: []
+  untidy:
+  - ?l
+  tidy:
+  - ?l
+  vacuumed:
+  - ?l
+  mopped:
+  - ?l
+  clean:
+  - ?l
+  vacuum-pass-valid:
+  - ?l
+  vacuum:
+  - ?t
+  mop:
+  - ?t
+  floor-process-ready:
+  - ?l
+  floor-active:
+  - ?l
+  floor-mop-pending:
+  - ?l
+  floor-drying-pending:
+  - ?l
+  floor-dry:
+  - ?l
+numeric_fluents:
+  travel-time:
+  - ?a
+  - ?b
+  ingredient-portions: []
+  grocery-portions:
+  - ?x
+  batch-size:
+  - ?b
+  basket-count:
+  - ?k
+  basket-capacity:
+  - ?k
+  washer-capacity: []
+  dryer-capacity: []
+  loaded-count:
+  - ?b
+actions:
+  navigate:
+    parameters:
+    - ?from
+    - ?to
+    duration: (travel-time ?from ?to)
+    conditions:
+      at_start:
+      - (location ?from)
+      - (location ?to)
+      - (connected ?from ?to)
+      - (at ?from)
+      - (robot-idle)
+      over_all:
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (at ?from))
+      - (not (robot-idle))
+      at_end:
+      - (robot-idle)
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: intended
+        probability: 0.95
+        effects:
+        - (at ?to)
+        reward: 0
+      - name: other_destination
+        probability: 0.05
+        parameters:
+          ?actual: location
+        where:
+        - (not (= ?actual ?to))
+        - (or (= ?actual ?from) (connected ?from ?actual))
+        effects:
+        - (at ?actual)
+        reward: 0
+    observation:
+      timing: at_end
+      model: exact_boolean_values
+      quantified_parameters:
+        ?where: location
+      fluents:
+      - (at ?where)
+  pick_up:
+    parameters:
+    - ?o
+    - ?l
+    duration: 15
+    conditions:
+      at_start:
+      - (portable ?o)
+      - (location ?l)
+      - (object-at ?o ?l)
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (at ?l)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (hand-empty))
+      - (not (object-at ?o ?l))
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.95
+        effects:
+        - (holding ?o)
+        - (robot-idle)
+        reward: 0
+      - name: failed
+        probability: 0.05
+        restore_start: true
+        effects: []
+        reward: 0
+  put_down:
+    parameters:
+    - ?o
+    - ?l
+    duration: 15
+    conditions:
+      at_start:
+      - (portable ?o)
+      - (location ?l)
+      - (holding ?o)
+      - (robot-idle)
+      over_all:
+      - (at ?l)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (holding ?o))
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.98
+        effects:
+        - (object-at ?o ?l)
+        - (hand-empty)
+        - (robot-idle)
+        reward: 0
+      - name: failed
+        probability: 0.02
+        restore_start: true
+        effects: []
+        reward: 0
+  prepare_ingredients:
+    parameters:
+    - ?m
+    - ?l
+    duration: 600
+    conditions:
+      at_start:
+      - (meal ?m)
+      - (kitchen ?l)
+      - (meal-unprepared ?m)
+      - (>= (ingredient-portions) 1)
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (at ?l)
+      - (meal-window ?m)
+      - (shift-open)
+      at_end:
+      - (meal-window ?m)
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (meal-unprepared ?m))
+      - (decrease (ingredient-portions) 1)
+      - (restock-needed)
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.9
+        effects:
+        - (prepared ?m)
+        - (robot-idle)
+        reward: 0
+      - name: failed
+        probability: 0.1
+        restore_start: true
+        effects: []
+        reward: 0
+  cooking_process:
+    parameters:
+    - ?m
+    - ?p
+    - ?l
+    duration: 930.01
+    conditions:
+      at_start:
+      - (meal ?m)
+      - (pot ?p)
+      - (kitchen ?l)
+      - (prepared ?m)
+      - (pot-free ?p)
+      - (dish-clean ?p)
+      - (dish-stored ?p)
+      - (object-at ?p ?l)
+      - (stove-free)
+      - (stove-off)
+      - (at ?l)
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (meal-window ?m)
+      - (shift-open)
+      at_end:
+      - (meal-window ?m)
+      - (cooked ?m)
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (prepared ?m))
+      - (not (pot-free ?p))
+      - (not (dish-stored ?p))
+      - (not (object-at ?p ?l))
+      - (not (stove-free))
+      - (meal-in-pot ?m ?p)
+      - (meal-on-stove ?m)
+      - (cooking-active ?m)
+      - (cooking-setup-pending ?m)
+      at_end:
+      - (not (cooking-active ?m))
+      - (cooking-complete ?m)
+    transition:
+      timing: at_end
+      outcomes:
+      - name: completed
+        probability: 1
+        effects: []
+  start_cooking:
+    parameters:
+    - ?m
+    - ?l
+    duration: 30
+    conditions:
+      at_start:
+      - (meal ?m)
+      - (kitchen ?l)
+      - (cooking-setup-pending ?m)
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (at ?l)
+      - (cooking-active ?m)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (cooking-setup-pending ?m))
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 1
+        effects:
+        - (not (stove-off))
+        - (stove-on)
+        - (cooking-cycle-pending ?m)
+        - (robot-idle)
+        reward: 0
+  cooking_cycle:
+    parameters:
+    - ?m
+    - ?l
+    duration: 900
+    conditions:
+      at_start:
+      - (meal ?m)
+      - (kitchen ?l)
+      - (cooking-cycle-pending ?m)
+      over_all:
+      - (cooking-active ?m)
+      - (stove-on)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (cooking-cycle-pending ?m))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 1
+        effects:
+        - (cooked ?m)
+        - (not (clean ?l))
+        - (not (vacuumed ?l))
+        - (not (vacuum-pass-valid ?l))
+        - (not (mopped ?l))
+        reward: 0
+  turn_off_stove:
+    parameters:
+    - ?m
+    - ?l
+    duration: 10
+    conditions:
+      at_start:
+      - (meal ?m)
+      - (kitchen ?l)
+      - (cooked ?m)
+      - (cooking-complete ?m)
+      - (meal-on-stove ?m)
+      - (stove-on)
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (at ?l)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (stove-on))
+      - (not (meal-on-stove ?m))
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.99
+        effects:
+        - (stove-off)
+        - (stove-free)
+        - (meal-off-stove ?m)
+        - (robot-idle)
+        reward: 0
+      - name: failed
+        probability: 0.01
+        restore_start: true
+        effects: []
+        reward: 0
+  plate_meal:
+    parameters:
+    - ?m
+    - ?p
+    - ?t
+    - ?l
+    duration: 120
+    conditions:
+      at_start:
+      - (meal ?m)
+      - (pot ?p)
+      - (tray ?t)
+      - (kitchen ?l)
+      - (meal-off-stove ?m)
+      - (meal-in-pot ?m ?p)
+      - (tray-empty ?t)
+      - (object-at ?t ?l)
+      - (robot-idle)
+      - (hand-empty)
+      - (meal-window ?m)
+      over_all:
+      - (at ?l)
+      - (meal-window ?m)
+      - (shift-open)
+      at_end:
+      - (meal-window ?m)
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (tray-empty ?t))
+      - (not (meal-in-pot ?m ?p))
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.95
+        effects:
+        - (plated ?m)
+        - (meal-on-tray ?m ?t)
+        - (pot-free ?p)
+        - (object-at ?p ?l)
+        - (not (dish-clean ?p))
+        - (dish-dirty ?p)
+        - (robot-idle)
+        reward: 0
+      - name: failed
+        probability: 0.05
+        restore_start: true
+        effects: []
+        reward: 0
+  load_dishwasher:
+    parameters:
+    - ?d
+    - ?l
+    duration: 120
+    conditions:
+      at_start:
+      - (dish ?d)
+      - (kitchen ?l)
+      - (dish-dirty ?d)
+      - (object-at ?d ?l)
+      - (dishwasher-free)
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (at ?l)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (dishwasher-free))
+      - (not (object-at ?d ?l))
+      - (not (dish-dirty ?d))
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.95
+        effects:
+        - (in-dishwasher ?d)
+        - (dishwasher-loaded ?d)
+        - (robot-idle)
+        reward: 0
+      - name: failed
+        probability: 0.05
+        restore_start: true
+        effects: []
+        reward: 0
+  dishwasher_process:
+    parameters:
+    - ?d
+    - ?l
+    duration: 1810.01
+    conditions:
+      at_start:
+      - (dish ?d)
+      - (kitchen ?l)
+      - (dishwasher-loaded ?d)
+      - (at ?l)
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (shift-open)
+      at_end:
+      - (dish-washed ?d)
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (dishwasher-loaded ?d))
+      - (dishwashing-active ?d)
+      - (dishwashing-setup-pending ?d)
+      at_end:
+      - (not (dishwashing-active ?d))
+      - (dishwashing-complete ?d)
+    transition:
+      timing: at_end
+      outcomes:
+      - name: completed
+        probability: 1
+        effects: []
+  start_dishwasher:
+    parameters:
+    - ?d
+    - ?l
+    duration: 10
+    conditions:
+      at_start:
+      - (dish ?d)
+      - (kitchen ?l)
+      - (dishwashing-setup-pending ?d)
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (at ?l)
+      - (dishwashing-active ?d)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (dishwashing-setup-pending ?d))
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 1
+        effects:
+        - (dishwashing-cycle-pending ?d)
+        - (robot-idle)
+        reward: 0
+  dishwashing_cycle:
+    parameters:
+    - ?d
+    duration: 1800
+    conditions:
+      at_start:
+      - (dish ?d)
+      - (dishwashing-cycle-pending ?d)
+      over_all:
+      - (dishwashing-active ?d)
+      - (in-dishwasher ?d)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (dishwashing-cycle-pending ?d))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 1
+        effects:
+        - (dish-washed ?d)
+        - (dish-clean ?d)
+        reward: 0
+  unload_dishwasher:
+    parameters:
+    - ?d
+    - ?l
+    duration: 120
+    conditions:
+      at_start:
+      - (dish ?d)
+      - (kitchen ?l)
+      - (dishwashing-complete ?d)
+      - (dish-washed ?d)
+      - (in-dishwasher ?d)
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (at ?l)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (in-dishwasher ?d))
+      - (not (dishwashing-complete ?d))
+      - (not (dish-washed ?d))
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.95
+        effects:
+        - (dishwasher-free)
+        - (object-at ?d ?l)
+        - (robot-idle)
+        reward: 0
+      - name: failed
+        probability: 0.05
+        restore_start: true
+        effects: []
+        reward: 0
+  store_clean_dishes:
+    parameters:
+    - ?d
+    - ?l
+    duration: 120
+    conditions:
+      at_start:
+      - (dish ?d)
+      - (kitchen ?l)
+      - (dish-clean ?d)
+      - (object-at ?d ?l)
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (at ?l)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.98
+        effects:
+        - (dish-stored ?d)
+        - (robot-idle)
+        reward: 0
+      - name: failed
+        probability: 0.02
+        restore_start: true
+        effects: []
+        reward: 0
+  collect_laundry:
+    parameters:
+    - ?g
+    - ?b
+    - ?k
+    - ?l
+    duration: 180
+    conditions:
+      at_start:
+      - (garment ?g)
+      - (laundry-batch ?b)
+      - (laundry-basket ?k)
+      - (bedroom ?l)
+      - (member-of ?g ?b)
+      - (basket-for ?k ?b)
+      - (garment-uncollected ?g)
+      - (object-at ?g ?l)
+      - (object-at ?k ?l)
+      - (< (basket-count ?k) (basket-capacity ?k))
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (at ?l)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (garment-uncollected ?g))
+      - (not (object-at ?g ?l))
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.95
+        effects:
+        - (garment-collected ?g ?b)
+        - (increase (basket-count ?k) 1)
+        - (robot-idle)
+        reward: 0
+      - name: failed
+        probability: 0.05
+        restore_start: true
+        effects: []
+        reward: 0
+  load_washer:
+    parameters:
+    - ?b
+    - ?k
+    - ?l
+    duration: 120
+    conditions:
+      at_start:
+      - (laundry-batch ?b)
+      - (laundry-basket ?k)
+      - (laundry-room ?l)
+      - (basket-for ?k ?b)
+      - (object-at ?k ?l)
+      - (= (basket-count ?k) (batch-size ?b))
+      - (<= (batch-size ?b) (washer-capacity))
+      - (washer-free)
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (at ?l)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (washer-free))
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.95
+        effects:
+        - (in-washer ?b)
+        - (washer-loaded ?b)
+        - (decrease (basket-count ?k) (batch-size ?b))
+        - (robot-idle)
+        reward: 0
+      - name: failed
+        probability: 0.05
+        restore_start: true
+        effects: []
+        reward: 0
+  washer_process:
+    parameters:
+    - ?b
+    - ?l
+    duration: 1810.01
+    conditions:
+      at_start:
+      - (laundry-batch ?b)
+      - (laundry-room ?l)
+      - (washer-loaded ?b)
+      - (at ?l)
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (shift-open)
+      at_end:
+      - (washed ?b)
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (washer-loaded ?b))
+      - (washing-active ?b)
+      - (washing-setup-pending ?b)
+      at_end:
+      - (not (washing-active ?b))
+      - (washing-complete ?b)
+    transition:
+      timing: at_end
+      outcomes:
+      - name: completed
+        probability: 1
+        effects: []
+  start_washer:
+    parameters:
+    - ?b
+    - ?l
+    duration: 10
+    conditions:
+      at_start:
+      - (laundry-batch ?b)
+      - (laundry-room ?l)
+      - (washing-setup-pending ?b)
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (at ?l)
+      - (washing-active ?b)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (washing-setup-pending ?b))
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 1
+        effects:
+        - (washing-cycle-pending ?b)
+        - (robot-idle)
+        reward: 0
+  washing_cycle:
+    parameters:
+    - ?b
+    duration: 1800
+    conditions:
+      at_start:
+      - (laundry-batch ?b)
+      - (washing-cycle-pending ?b)
+      over_all:
+      - (washing-active ?b)
+      - (in-washer ?b)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (washing-cycle-pending ?b))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 1
+        effects:
+        - (washed ?b)
+        reward: 0
+  transfer_to_dryer:
+    parameters:
+    - ?b
+    - ?l
+    duration: 120
+    conditions:
+      at_start:
+      - (laundry-batch ?b)
+      - (laundry-room ?l)
+      - (washing-complete ?b)
+      - (washed ?b)
+      - (in-washer ?b)
+      - (dryer-free)
+      - (<= (batch-size ?b) (dryer-capacity))
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (at ?l)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (in-washer ?b))
+      - (not (dryer-free))
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.95
+        effects:
+        - (washer-free)
+        - (in-dryer ?b)
+        - (dryer-loaded ?b)
+        - (robot-idle)
+        reward: 0
+      - name: failed
+        probability: 0.05
+        restore_start: true
+        effects: []
+        reward: 0
+  dryer_process:
+    parameters:
+    - ?b
+    - ?l
+    duration: 1810.01
+    conditions:
+      at_start:
+      - (laundry-batch ?b)
+      - (laundry-room ?l)
+      - (dryer-loaded ?b)
+      - (at ?l)
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (shift-open)
+      at_end:
+      - (dried ?b)
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (dryer-loaded ?b))
+      - (drying-active ?b)
+      - (drying-setup-pending ?b)
+      at_end:
+      - (not (drying-active ?b))
+      - (drying-complete ?b)
+    transition:
+      timing: at_end
+      outcomes:
+      - name: completed
+        probability: 1
+        effects: []
+  start_dryer:
+    parameters:
+    - ?b
+    - ?l
+    duration: 10
+    conditions:
+      at_start:
+      - (laundry-batch ?b)
+      - (laundry-room ?l)
+      - (drying-setup-pending ?b)
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (at ?l)
+      - (drying-active ?b)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (drying-setup-pending ?b))
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 1
+        effects:
+        - (drying-cycle-pending ?b)
+        - (robot-idle)
+        reward: 0
+  drying_cycle:
+    parameters:
+    - ?b
+    duration: 1800
+    conditions:
+      at_start:
+      - (laundry-batch ?b)
+      - (drying-cycle-pending ?b)
+      over_all:
+      - (drying-active ?b)
+      - (in-dryer ?b)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (drying-cycle-pending ?b))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 1
+        effects:
+        - (dried ?b)
+        reward: 0
+  unload_dryer:
+    parameters:
+    - ?b
+    - ?k
+    - ?l
+    duration: 120
+    conditions:
+      at_start:
+      - (laundry-batch ?b)
+      - (laundry-basket ?k)
+      - (laundry-room ?l)
+      - (basket-for ?k ?b)
+      - (object-at ?k ?l)
+      - (drying-complete ?b)
+      - (dried ?b)
+      - (in-dryer ?b)
+      - (= (basket-count ?k) 0)
+      - (<= (batch-size ?b) (basket-capacity ?k))
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (at ?l)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (in-dryer ?b))
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.95
+        effects:
+        - (dryer-free)
+        - (dry-in-basket ?b ?k)
+        - (increase (basket-count ?k) (batch-size ?b))
+        - (increase (loaded-count ?b) (batch-size ?b))
+        - (robot-idle)
+        reward: 0
+      - name: failed
+        probability: 0.05
+        restore_start: true
+        effects: []
+        reward: 0
+  fold_laundry:
+    parameters:
+    - ?g
+    - ?b
+    - ?k
+    - ?l
+    duration: 300
+    conditions:
+      at_start:
+      - (garment ?g)
+      - (laundry-batch ?b)
+      - (laundry-basket ?k)
+      - (laundry-room ?l)
+      - (member-of ?g ?b)
+      - (dry-in-basket ?b ?k)
+      - (unfolded ?g)
+      - (object-at ?k ?l)
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (at ?l)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (unfolded ?g))
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.95
+        effects:
+        - (folded ?g)
+        - (robot-idle)
+        reward: 0
+      - name: failed
+        probability: 0.05
+        restore_start: true
+        effects: []
+        reward: 0
+  store_laundry:
+    parameters:
+    - ?g
+    - ?b
+    - ?k
+    - ?w
+    - ?l
+    duration: 120
+    conditions:
+      at_start:
+      - (garment ?g)
+      - (laundry-batch ?b)
+      - (laundry-basket ?k)
+      - (wardrobe ?w)
+      - (bedroom ?l)
+      - (wardrobe-at ?w ?l)
+      - (member-of ?g ?b)
+      - (dry-in-basket ?b ?k)
+      - (garment-collected ?g ?b)
+      - (folded ?g)
+      - (object-at ?k ?l)
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (at ?l)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (garment-collected ?g ?b))
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.98
+        effects:
+        - (stored-in ?g ?w)
+        - (decrease (basket-count ?k) 1)
+        - (decrease (loaded-count ?b) 1)
+        - (robot-idle)
+        reward: 0
+      - name: failed
+        probability: 0.02
+        restore_start: true
+        effects: []
+        reward: 0
+  collect_groceries:
+    parameters:
+    - ?x
+    - ?k
+    - ?l
+    duration: 600
+    conditions:
+      at_start:
+      - (grocery-list ?x)
+      - (shopping-bag ?k)
+      - (shop ?l)
+      - (groceries-uncollected ?x)
+      - (bag-empty ?k)
+      - (object-at ?k ?l)
+      - (restock-needed)
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (at ?l)
+      - (shop-open)
+      - (shift-open)
+      at_end:
+      - (shop-open)
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (groceries-uncollected ?x))
+      - (not (bag-empty ?k))
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.95
+        effects:
+        - (groceries-in-bag ?x ?k)
+        - (groceries-collected ?x)
+        - (robot-idle)
+        reward: 0
+      - name: failed
+        probability: 0.05
+        restore_start: true
+        effects: []
+        reward: 0
+  pay_for_groceries:
+    parameters:
+    - ?x
+    - ?l
+    duration: 60
+    conditions:
+      at_start:
+      - (grocery-list ?x)
+      - (shop ?l)
+      - (groceries-collected ?x)
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (at ?l)
+      - (shop-open)
+      - (shift-open)
+      at_end:
+      - (shop-open)
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (groceries-collected ?x))
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.99
+        effects:
+        - (groceries-paid ?x)
+        - (robot-idle)
+        reward: 0
+      - name: failed
+        probability: 0.01
+        restore_start: true
+        effects: []
+        reward: 0
+  store_groceries:
+    parameters:
+    - ?x
+    - ?k
+    - ?l
+    duration: 180
+    conditions:
+      at_start:
+      - (grocery-list ?x)
+      - (shopping-bag ?k)
+      - (kitchen ?l)
+      - (groceries-paid ?x)
+      - (groceries-in-bag ?x ?k)
+      - (object-at ?k ?l)
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (at ?l)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (groceries-in-bag ?x ?k))
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.98
+        effects:
+        - (groceries-stored ?x)
+        - (bag-empty ?k)
+        - (not (restock-needed))
+        - (increase (ingredient-portions) (grocery-portions ?x))
+        - (robot-idle)
+        reward: 0
+      - name: failed
+        probability: 0.02
+        restore_start: true
+        effects: []
+        reward: 0
+  tidy_room:
+    parameters:
+    - ?l
+    duration: 300
+    conditions:
+      at_start:
+      - (room ?l)
+      - (untidy ?l)
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (at ?l)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (untidy ?l))
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.95
+        effects:
+        - (tidy ?l)
+        - (robot-idle)
+        reward: 0
+      - name: failed
+        probability: 0.05
+        restore_start: true
+        effects: []
+        reward: 0
+  vacuum_room:
+    parameters:
+    - ?l
+    - ?t
+    duration: 300
+    conditions:
+      at_start:
+      - (room ?l)
+      - (vacuum ?t)
+      - (tidy ?l)
+      - (holding ?t)
+      - (floor-process-ready ?l)
+      - (robot-idle)
+      over_all:
+      - (at ?l)
+      - (vacuum-pass-valid ?l)
+      - (shift-open)
+      at_end:
+      - (vacuum-pass-valid ?l)
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (robot-idle))
+      - (vacuum-pass-valid ?l)
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.95
+        effects:
+        - (not (vacuum-pass-valid ?l))
+        - (vacuumed ?l)
+        - (robot-idle)
+        reward: 0
+      - name: failed
+        probability: 0.05
+        restore_start: true
+        effects: []
+        reward: 0
+  floor_cleaning_process:
+    parameters:
+    - ?l
+    - ?t
+    duration: 600.01
+    conditions:
+      at_start:
+      - (room ?l)
+      - (mop ?t)
+      - (at ?l)
+      - (holding ?t)
+      - (robot-idle)
+      - (vacuumed ?l)
+      - (floor-process-ready ?l)
+      over_all:
+      - (vacuumed ?l)
+      - (shift-open)
+      at_end:
+      - (clean ?l)
+      - (floor-dry ?l)
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (floor-process-ready ?l))
+      - (not (floor-dry ?l))
+      - (not (clean ?l))
+      - (floor-active ?l)
+      - (floor-mop-pending ?l)
+      at_end:
+      - (not (floor-active ?l))
+      - (floor-process-ready ?l)
+    transition:
+      timing: at_end
+      outcomes:
+      - name: completed
+        probability: 1
+        effects: []
+  mop_floor:
+    parameters:
+    - ?l
+    - ?t
+    duration: 300
+    conditions:
+      at_start:
+      - (room ?l)
+      - (mop ?t)
+      - (floor-mop-pending ?l)
+      - (robot-idle)
+      over_all:
+      - (at ?l)
+      - (holding ?t)
+      - (floor-active ?l)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (floor-mop-pending ?l))
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 1
+        effects:
+        - (mopped ?l)
+        - (floor-drying-pending ?l)
+        - (robot-idle)
+        reward: 0
+  floor_drying:
+    parameters:
+    - ?l
+    duration: 300
+    conditions:
+      at_start:
+      - (room ?l)
+      - (floor-drying-pending ?l)
+      over_all:
+      - (floor-active ?l)
+      - (vacuumed ?l)
+      - (mopped ?l)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (floor-drying-pending ?l))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 1
+        effects:
+        - (floor-dry ?l)
+        - (clean ?l)
+        reward: 0
+  inspect_room:
+    parameters:
+    - ?l
+    duration: 5
+    conditions:
+      at_start:
+      - (room ?l)
+      - (robot-idle)
+      - (hand-empty)
+      over_all:
+      - (at ?l)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (robot-idle))
+      at_end:
+      - (robot-idle)
+    observation:
+      timing: at_end
+      model: exact_boolean_values
+      fluents:
+      - (untidy ?l)
+      - (tidy ?l)
+      - (vacuumed ?l)
+      - (mopped ?l)
+      - (clean ?l)
+    transition:
+      timing: at_end
+      outcomes:
+      - name: completed
+        probability: 1
+        effects: []

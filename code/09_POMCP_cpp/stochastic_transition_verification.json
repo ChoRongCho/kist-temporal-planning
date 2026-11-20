@@ -1,0 +1,365 @@
+{
+  "date": "2026-11-19",
+  "authorization": {
+    "success_probability": 0.9,
+    "remaining_mass": "uniform over defined failure results",
+    "completion_feedback": "pick success and actual navigation location observed at action end",
+    "observation_noise": "deferred; exact Boolean values retained"
+  },
+  "model": {
+    "transition": "categorical per action at_end",
+    "pick": "0.9 picked, 0.1 stays on vine and empty hand",
+    "navigation": "0.9 intended; 0.1 uniform over origin plus connected non-intended locations",
+    "other_actions": "explicit probability-one existing effects; failure effects unspecified"
+  },
+  "native_checks": {
+    "status": "passed",
+    "samples": 5000,
+    "destinations": {
+      "depot": 168,
+      "packing": 164,
+      "row1": 4505,
+      "row2": 163
+    }
+  },
+  "tests": {
+    "stochastic_python": 5,
+    "nominal_projection_environment": 16,
+    "nominal_policy_worlds": 4,
+    "ctest": 3,
+    "original_core": {
+      "passed": true,
+      "cases": 54
+    }
+  },
+  "core_unchanged": {
+    "src/search.cc": true,
+    "src/tree.cc": true,
+    "src/model.cc": true,
+    "src/random.cc": true
+  },
+  "instance_metadata": {
+    "p1": {
+      "instance": "tomato-po-p1",
+      "actions": 152,
+      "facts": 182,
+      "prior_groups": 12,
+      "time_scale": 100,
+      "failure_penalty": -100.0,
+      "stochastic_actions": 36
+    },
+    "p2": {
+      "instance": "tomato-po-p2",
+      "actions": 285,
+      "facts": 317,
+      "prior_groups": 24,
+      "time_scale": 100,
+      "failure_penalty": -100.0,
+      "stochastic_actions": 60
+    },
+    "p3": {
+      "instance": "tomato-po-p3",
+      "actions": 594,
+      "facts": 592,
+      "prior_groups": 42,
+      "time_scale": 100,
+      "failure_penalty": -100.0,
+      "stochastic_actions": 125
+    },
+    "p4": {
+      "instance": "tomato-po-p4",
+      "actions": 964,
+      "facts": 890,
+      "prior_groups": 60,
+      "time_scale": 100,
+      "failure_penalty": -100.0,
+      "stochastic_actions": 210
+    },
+    "p5": {
+      "instance": "tomato-po-p5",
+      "actions": 1305,
+      "facts": 1193,
+      "prior_groups": 80,
+      "time_scale": 100,
+      "failure_penalty": -100.0,
+      "stochastic_actions": 270
+    }
+  },
+  "replay_checks": {
+    "pick_failure": {
+      "result": {
+        "event": "result",
+        "status": "replay_complete",
+        "reason": "",
+        "decisions": 6,
+        "rejected": 0,
+        "total_reward": 0,
+        "model_time": 42,
+        "wall_seconds": 0.02792270900681615,
+        "native_exit_code": 0,
+        "instance": "tomato-po-p2",
+        "seed": 0,
+        "result_directory": "/home/changmin/Project/02_KIST_TEMPORAL/code/results/pomcp_po/tomato-po-p2_0_r2hbup"
+      },
+      "settings": {
+        "domain": "code/data/benchmarks/03_tomato_po/domain.yaml",
+        "problem": "code/data/benchmarks/03_tomato_po/instance/p2.yaml",
+        "sims": 512,
+        "depth": 40,
+        "steps": 300,
+        "particles": 1024,
+        "seed": 0,
+        "env_seed": 8,
+        "rollout": "random",
+        "guide_prior_visits": 0,
+        "belief_update": "tree",
+        "discount": 1.0,
+        "exploration": 10.0,
+        "planning_time": -1,
+        "decision_limit": 5.0,
+        "episode_limit": 300.0,
+        "cpus": 2,
+        "memory_gib": 12.0,
+        "output": null,
+        "check_input": false,
+        "trace_search": false,
+        "replay": "/tmp/pomcp-stochastic-pick-failure.json",
+        "seed_request": "0",
+        "experiment": "reference",
+        "effective_prior_visits": 0,
+        "tree_action_order": "model",
+        "tree_rejuvenation": "none",
+        "extra_search_batches": false,
+        "input_sha256": {
+          "code/data/benchmarks/03_tomato_po/domain.yaml": "7e263f49fad56223c1fe6cfc1912004cea2da99207509047ca9af7f61c03c9f4",
+          "code/data/benchmarks/03_tomato_po/instance/p2.yaml": "ead95c1ac5facbe8c9f15a4375651522cd36cb381dc9c2abff5ea22aa81630a3"
+        },
+        "binary_sha256": "9399d7738581815f8832f5f15c0e90b751d06a7f6ecbb9a588fd6828293221c9",
+        "metadata": {
+          "instance": "tomato-po-p2",
+          "actions": 285,
+          "facts": 317,
+          "prior_groups": 24,
+          "time_scale": 100,
+          "failure_penalty": -100.0,
+          "stochastic_actions": 60
+        },
+        "preparation_seconds": 0.12756153394002467
+      },
+      "completion": {
+        "event": "step",
+        "decision": 6,
+        "action": "__advance__",
+        "model_time": 42,
+        "observation": {
+          "time_ticks": 4200,
+          "status": "running",
+          "completed": [
+            "pick_tomato t01 row1"
+          ],
+          "values": [
+            [
+              "(holding-tomato t01)",
+              false
+            ]
+          ]
+        },
+        "reward": 0,
+        "total_reward": 0,
+        "num_sims": 0,
+        "planning_seconds": 0,
+        "environment_status": "running"
+      }
+    },
+    "navigation_wrong_destination": {
+      "result": {
+        "event": "result",
+        "status": "replay_complete",
+        "reason": "",
+        "decisions": 2,
+        "rejected": 0,
+        "total_reward": 0,
+        "model_time": 25,
+        "wall_seconds": 0.034384652972221375,
+        "native_exit_code": 0,
+        "instance": "tomato-po-p2",
+        "seed": 0,
+        "result_directory": "/home/changmin/Project/02_KIST_TEMPORAL/code/results/pomcp_po/tomato-po-p2_pwpt5c_s"
+      },
+      "settings": {
+        "domain": "code/data/benchmarks/03_tomato_po/domain.yaml",
+        "problem": "code/data/benchmarks/03_tomato_po/instance/p2.yaml",
+        "sims": 512,
+        "depth": 40,
+        "steps": 300,
+        "particles": 1024,
+        "seed": 0,
+        "env_seed": 2,
+        "rollout": "random",
+        "guide_prior_visits": 0,
+        "belief_update": "tree",
+        "discount": 1.0,
+        "exploration": 10.0,
+        "planning_time": -1,
+        "decision_limit": 5.0,
+        "episode_limit": 300.0,
+        "cpus": 2,
+        "memory_gib": 12.0,
+        "output": null,
+        "check_input": false,
+        "trace_search": false,
+        "replay": "/tmp/pomcp-stochastic-nav-wrong.json",
+        "seed_request": "0",
+        "experiment": "reference",
+        "effective_prior_visits": 0,
+        "tree_action_order": "model",
+        "tree_rejuvenation": "none",
+        "extra_search_batches": false,
+        "input_sha256": {
+          "code/data/benchmarks/03_tomato_po/domain.yaml": "7e263f49fad56223c1fe6cfc1912004cea2da99207509047ca9af7f61c03c9f4",
+          "code/data/benchmarks/03_tomato_po/instance/p2.yaml": "ead95c1ac5facbe8c9f15a4375651522cd36cb381dc9c2abff5ea22aa81630a3"
+        },
+        "binary_sha256": "9399d7738581815f8832f5f15c0e90b751d06a7f6ecbb9a588fd6828293221c9",
+        "metadata": {
+          "instance": "tomato-po-p2",
+          "actions": 285,
+          "facts": 317,
+          "prior_groups": 24,
+          "time_scale": 100,
+          "failure_penalty": -100.0,
+          "stochastic_actions": 60
+        },
+        "preparation_seconds": 0.14486857992596924
+      },
+      "completion": {
+        "event": "step",
+        "decision": 2,
+        "action": "__advance__",
+        "model_time": 25,
+        "observation": {
+          "time_ticks": 2500,
+          "status": "running",
+          "completed": [
+            "navigate depot row1"
+          ],
+          "values": [
+            [
+              "(at depot)",
+              false
+            ],
+            [
+              "(at packing)",
+              false
+            ],
+            [
+              "(at row1)",
+              false
+            ],
+            [
+              "(at row2)",
+              true
+            ],
+            [
+              "(tomato-at t01 row2)",
+              false
+            ],
+            [
+              "(tomato-at t02 row2)",
+              true
+            ],
+            [
+              "(tomato-at t03 row2)",
+              false
+            ],
+            [
+              "(tomato-at t04 row2)",
+              true
+            ],
+            [
+              "(tomato-at t05 row2)",
+              false
+            ],
+            [
+              "(tomato-at t06 row2)",
+              true
+            ],
+            [
+              "(tomato-at t07 row2)",
+              false
+            ],
+            [
+              "(tomato-at t08 row2)",
+              true
+            ],
+            [
+              "(tomato-at t09 row2)",
+              false
+            ],
+            [
+              "(tomato-at t10 row2)",
+              true
+            ],
+            [
+              "(tomato-at t11 row2)",
+              false
+            ],
+            [
+              "(tomato-at t12 row2)",
+              true
+            ]
+          ]
+        },
+        "reward": 0,
+        "total_reward": 0,
+        "num_sims": 0,
+        "planning_seconds": 0,
+        "environment_status": "running"
+      }
+    }
+  },
+  "domain_sha256": {
+    "code/data/benchmarks/03_tomato_po/domain.yaml": "7e263f49fad56223c1fe6cfc1912004cea2da99207509047ca9af7f61c03c9f4",
+    "code/data/benchmarks/04_butler_po/domain.yaml": "448bc3f99cd96e23cbf3217c97dbd62bdf8b0f480bae283cbf8d0b67a31c7391"
+  },
+  "source_sha256": {
+    "src/main.cc": "149d17728029d55793532e782f02f2f5a20e8f5137066b38edb4ce534e659dd4",
+    "src/models.cc": "42440db1663d632bdd8523173d7e3228cf56a14e9b5d76e05e120dd14a036945",
+    "src/temporal.cc": "ddd13cb21083e73c82a0f12b7d4db11e5abcdbd9e2f79d83589154bfebd888e2",
+    "src/tomato_rollout.cc": "f7dacd422f9d5dcdbd1d72c909246d43633f15a00d4df56100eeb859ecc68e4a",
+    "src/search.cc": "bc777e727acd5098fbdee21216aefb32e7528aaf612a15a746ca3d910a8c839c",
+    "src/temporal_belief.cc": "399fadded8a37d75e638b651bce72ae09951c1569b884ccee5fd9d2524a4ba63",
+    "src/temporal_runner.cc": "0a52e5b1470dd7fb6bc5391c2d6d09e9412f6827ee5b949a1f4cbfc985c5635d",
+    "src/tree.cc": "b4087687b5cd472598e55466444947a59e1ed6f32a58e849287fac03fc415f07",
+    "src/random.cc": "e172798657250e112669957999e2b59a601b89e5bad6ded371b989c6b275346e",
+    "src/model.cc": "2bdfe51284eef053ec0c97bb63671713e92b9753986f20eff336da3edb8e32df",
+    "src/protocol.cc": "3c99961c536fae887d971f7ae4c1f6386a7ec1266b2b587ffe9e4337c4ec6218",
+    "src/temporal_input.cc": "3f5058578adbd7176c267b50167cb571ba70eeb586bc8f6e0464b7c1f09d58dd",
+    "include/pomcp/temporal.h": "71569e66d9c03155f6a23756aa1a749a64db44a44d48b17bf23a897a3dd36c1c",
+    "include/pomcp/models.h": "229ab88de09c0c727e9a051d95b31d3fe58ec65b1bf0e76e96d6f658d3ee4339",
+    "include/pomcp/protocol.h": "bb18e4864d22af1a0e54f42420241e7ea00dccad4e41230770b64f31d2f64800",
+    "include/pomcp/model.h": "496c41280e649ba1a2599278c09a31a99681e5c1b8060392ef4810b419d81ffd",
+    "include/pomcp/search.h": "21711a858b4f37d304fcfb35a4352adacfb9d8d8e989b033366386dbe4d1419d",
+    "include/pomcp/tree.h": "266b4a8cb3522f88472cbb614ea3aa8269e0c9e7dc9dc55f4817245f3b5aa643",
+    "include/pomcp/random.h": "681ca34637fc9003dc38b1c31e153c916cd68c0331a75b214f422236b4cb8f61",
+    "include/pomcp/tomato_rollout.h": "15496c259c67994b664a0c09ced07073997617f5640f06869eeb90d654eedc3c",
+    "pomcp_cpp/temporal_input.py": "0b4220aa4f87237337bed5d9d2aea987b989661c564c7693e433762890033b2d",
+    "pomcp_cpp/__init__.py": "92cb419b57381aac8efdadccd41ccdf4ed723b08b5d743d2f48a179dff5b2653",
+    "pomcp_cpp/cpp_backend.py": "b76591b2ddcfff23c067916234c62ad9fac73c6bbb114d036d106b5c84d622c2",
+    "pomcp_cpp/temporal_runner.py": "00e5b1df90d01f8af352dd7d77cdd4507336fa7518fc67d3b8ccd626cb613120",
+    "tests/test_stochastic_temporal.py": "06d14c3d95a8609c552a6159eb5759bb231ca279f4303862dd9ce256fc346ea8",
+    "tests/test_core.cc": "75e9a14e8c5db3739f8c831bf220e65422c1cd4b067092fe1c8cfd73b66bf981",
+    "tests/test_temporal_adapter.py": "878bb3bde278fdd7aee6a1220f4a3d4352ed340714368a1e35490f976bb86553",
+    "tests/test_temporal_belief.cc": "c84c244c196ed960f177b923a7cbff56807c0e52c62acf429901a41ce88e603f",
+    "tests/test_tomato_rollout.cc": "d4a16e63290014df793be45f0718d9f7680c43222b96a956a6e6494d2290f2c0",
+    "tests/temporal_test_support.py": "e858d8868b3d8ff5cbce98e93fd7d28feb92a3b1afec9767a97eacf79799149a",
+    "tests/test_stochastic_temporal.cc": "d939fbc071ba65e1bcc7c17ef5a73778c5783937e0b06bebd2856d4cb85c538f",
+    "tests/test_temporal_penalty.cc": "0e4874146570c005bc2946d4275aec73af1d70327755e7ba2743abe05595961e",
+    "tests/test_tomato_rollout.py": "4e4763ffdee983d57af6c09ce28c356d8b875ff9a37b63f7db9d1a0393c54d0d"
+  },
+  "limits": [
+    "No full stochastic planning success-rate experiment was run. Replay checks validate model outcomes, not POMCP performance.",
+    "Butler has explicit probability-one distributions but still lacks a native adapter.",
+    "Action probabilities are fixed categorical values; numeric stochastic knowledge and noisy sensing are not implemented.",
+    "The nondefault initial-factor posterior extension rejects nondegenerate stochastic transitions."
+  ]
+}

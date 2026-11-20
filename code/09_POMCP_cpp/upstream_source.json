@@ -1,0 +1,44 @@
+{
+  "repository": "https://github.com/h2r/pomdp-py",
+  "commit": "bd0e4392247aebfe9a95b449275237dcc25e7737",
+  "snapshot": "../09_POMCP/upstream",
+  "license": "MIT",
+  "ported_on": "2026-11-17",
+  "reference_execution": {
+    "reference": "PyPI pomdp-py==1.3.5.1 compiled wheel",
+    "sdist_url": "https://files.pythonhosted.org/packages/3d/16/c894dc0642f6178c57b8a78914ba77837c75b8beb083f5b1055d63bd50e1/pomdp-py-1.3.5.1.tar.gz",
+    "sdist_sha256": "4848375bc46b748381188289f0b1782006aed4709ce8523b1a3bb3d85cf13144",
+    "source_checks": {
+      "pomdp_py/algorithms/pomcp.pyx": {
+        "matches_snapshot": true,
+        "sha256": "c7006439ee7283d1a12012e7ea50b49ba985d0df8c17d5507342189e9b41838d"
+      },
+      "pomdp_py/algorithms/po_uct.pyx": {
+        "matches_snapshot": true,
+        "sha256": "94654f7e9d7decea1c9a6df35ae1778a0db5be8edd12c7ff15b59749026f3dd7"
+      },
+      "pomdp_py/algorithms/pomcp.pxd": {
+        "matches_snapshot": true,
+        "sha256": "b638f71ee88114916359d74348fb0341379f4c5bf68e69c562376901796fad8a"
+      },
+      "pomdp_py/algorithms/po_uct.pxd": {
+        "matches_snapshot": true,
+        "sha256": "63f289b8410c75772cdbca022bbeb0a6d464217567f17da6a578a6d288eced91"
+      },
+      "pomdp_py/representations/belief/particles.pyx": {
+        "matches_snapshot": true,
+        "sha256": "9a2af7de5eac298e2373d831cd95d803a8a4c4391f9051cd73cf2bfb0682ef9e"
+      },
+      "pomdp_py/representations/distribution/particles.pyx": {
+        "matches_snapshot": true,
+        "sha256": "ad4978f6618f0bb06ee58c2546745555688d0439b467259eebaf441b9dbd5874"
+      },
+      "pomdp_py/framework/basics.pyx": {
+        "matches_snapshot": true,
+        "sha256": "ed51afc50d09f38e88e85b28aaeb2766621ce11763284e9e16042f140e475e6e"
+      }
+    }
+  },
+  "algorithm_changes": [],
+  "representation_notes": "C++ State interface and string action/observation IDs; ordered vectors replace dicts; see MIGRATION.md."
+}

@@ -10,7 +10,7 @@ import unittest
 PLANNER=Path(__file__).resolve().parents[1]
 ROOT=PLANNER.parents[1]
 sys.path.insert(0,str(PLANNER))
-spec=importlib.util.spec_from_file_location('source_benchmarks',ROOT/'run/compare_tp_mcts_upstream.py')
+spec=importlib.util.spec_from_file_location('source_benchmarks',ROOT/'code/tools/compare_tp_mcts_upstream.py')
 benchmarks=importlib.util.module_from_spec(spec);spec.loader.exec_module(benchmarks)
 from tp_mcts_cpp.cpp_backend import CppPlanner
 from tp_mcts_cpp.model_compiler import fact_index

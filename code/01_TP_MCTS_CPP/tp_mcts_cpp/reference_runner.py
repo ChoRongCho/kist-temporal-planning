@@ -10,7 +10,7 @@ from pathlib import Path
 import time
 
 from .cpp_backend import PLANNER
-from .finite_input import FiniteInput
+from .finite_input import FiniteInput, fo_input_fingerprint
 from .online_runner import NativeOnline, DecisionTimeout, EpisodeTimeout
 from .online_validation import validate
 from .pddl_adapter import InputError
@@ -29,15 +29,19 @@ def run(args):
         observability='full',durations='fixed seconds',unexpected_events=False,
         retiming=False,rollout_heuristic='upstream PTRPG with deterministic FO input; no rollouts',
         upstream_commit='b47cf68e2bc1a4ca5a2761f985a9fbfe3630f239',
+        input_adapter_sha256=fo_input_fingerprint(),
         clock_policy='Upstream assumption: model clock stops during search; measured whole-call decision limit still enforced.',
         numeric_adapter='exact finite one-hot quantities; existing PDDL capacities/targets unchanged',
-        input_adapter_notes=['0.001 second endpoint separation for PDDL replay',
+        input_adapter_notes=['FO endpoint invariant guards instead of whole-interval effect mutex',
+            '0.001 second endpoint separation for PDDL replay',
             'fixed-time dummy actions initialized at zero encode public TILs',
             'Boolean idle goals require all non-calendar actions to finish'],
         limitations=['This FO adapter supplies deterministic fixed-duration inputs; the native core also supports stochastic outcomes',
             'No observation model, belief update, or observation-history branching in this FO runner'],
         decision_limit_seconds=args.decision_limit,decisions=[],started_actions=[])
     begin=time.monotonic()
+    native_trace = output/'native_trace.jsonl' if getattr(args,'native_trace',False) else None
+    report['native_trace'] = str(native_trace) if native_trace else None
     try:
         finite=FiniteInput(domain,problem,args.max_groundings)
         finite.compile();m=finite.physical
@@ -53,12 +57,28 @@ def run(args):
                 ground_actions=[dict(action=a.schema,arguments=list(a.arguments)) for a in m.actions]),
             settings=dict(search_time_seconds=args.search_time,max_iterations_per_decision=args.search_iterations,
                 search_depth=args.search_depth,selection=args.selection_type,episode_wall_limit_seconds=args.time_limit))
+        if native_trace:
+            report['symbols']['snap_meta'] = []
+            by_name={a.name:i for i,a in enumerate(finite.actions)}
+            for i,a in enumerate(finite.actions):
+                stage,name=a.name.split('_',1);v=finite.by_name[name]
+                physical=m.actions[v.original] if not v.calendar else None
+                report['symbols']['snap_meta'].append(dict(id=i,name=a.name,stage=stage,
+                    pair=by_name[('end_' if stage=='start' else 'start_')+name],
+                    calendar=v.calendar,duration=v.duration/finite.scale,
+                    action=physical.schema if physical else name,
+                    arguments=list(physical.arguments) if physical else [],
+                    positive=sorted(finite.fact_ids[f] for f in a.pos_preconditions),
+                    negative=sorted(finite.fact_ids[f] for f in a.neg_preconditions),
+                    add=sorted(finite.fact_ids[f] for f in a.add_effects),
+                    delete=sorted(finite.fact_ids[f] for f in a.del_effects)))
+            (output/'native_symbols.json').write_text(json.dumps(report['symbols'],ensure_ascii=False,indent=2)+'\n')
         report['preprocessing_seconds']=time.monotonic()-begin
         if args.check_input:
             report['status']='input_checked'
         else:
             with NativeOnline(finite,args.seed,args.memory_gb,args.cpu_cores,
-                    server='--server',protocol='TPMCTS_PROCESS1') as native:
+                    server='--server',protocol='TPMCTS_PROCESS1',trace_path=native_trace) as native:
                 native.request(f'CONFIG {args.seed} 10\n',time.monotonic()+5)
                 report['native_build']=dict(binary=str(native.binary),binary_sha256=hashlib.sha256(native.binary.read_bytes()).hexdigest(),protocol='TPMCTS_PROCESS1')
                 report['limits']=dict(cpu_ids=native.cpu_ids,memory_gib=args.memory_gb)
@@ -83,7 +103,8 @@ def run(args):
                     mode=dict(avg=0,rootInterval=1,max=2)[args.selection_type]
                     choice=native.request(f'DECIDE {args.search_depth} {args.exploration_constant} {mode} {iterations} {seconds} 1\n',deadline)
                     if choice['action']<0:
-                        report.update(status='search_failed',final_state=before,reason='No consistent visited root action selected by reference TP-MCTS')
+                        report.update(status='search_failed',final_state=before,failed_decision=choice,
+                            reason='No consistent visited root action selected by reference TP-MCTS')
                         break
                     aid=choice['action'];snap=finite.actions[aid];stage,name=snap.name.split('_',1);v=finite.by_name[name]
                     applied=native.request(f'APPLY {aid} 0 0\n',deadline)

@@ -50,7 +50,7 @@ networkx==2.8.8
 numpy==1.26.4
 ```
 
-문헌 수집용 Python 도구를 위해 `requests>=2.32,<3`도 포함한다. 수정된 Unified Planning은 저장소에 포함된 버전을 사용하므로 PyPI의 `unified-planning`을 별도로 설치하지 않는다.
+PO 벤치마크 YAML 입력을 위해 `PyYAML>=6,<7`, 문헌 수집용 Python 도구를 위해 `requests>=2.32,<3`도 포함한다. 수정된 Unified Planning은 저장소에 포함된 버전을 사용하므로 PyPI의 `unified-planning`을 별도로 설치하지 않는다.
 
 현재 Python baseline에 필요한 패키지를 공통으로 제공한다. MRTA의 현재 Python 구현은 MATLAB·Octave가 필요하지 않다. 별도 원본 MATLAB 실행 환경, LaTeX 조판 환경은 포함하지 않는다. Git·curl·Poppler를 요구하는 문헌 관리 작업은 도구가 설치된 호스트에서 실행한다.
 
@@ -274,6 +274,26 @@ python3 -m pip install --target asset/cache/tp_mcts_cpp/build-tools \
 ```
 
 빌드 도구와 바이너리는 프로젝트 마운트 안에 있으므로 컨테이너 종료 뒤에도 남는다. 같은 Linux CPU 아키텍처의 호스트·Docker에서 사용할 수 있다. 실제 프로젝트 이미지 안에서 검사 17개와 토마토 p1 전체 실행·계획 재생 검사를 통과했다. [실행·빌드 안내](../code/01_TP_MCTS_CPP/README.md).
+
+### 6.7. POMCP 실행 시 PyYAML 누락
+
+`PyYAML이 필요합니다` 또는 `No module named yaml`이 나오면 실행 중인 Python에 YAML 파서가 없는 것이다. 현재 루트 requirements에는 `PyYAML>=6,<7`이 포함되어 있다. 프로젝트 소스가 bind mount로 갱신되어도 예전에 만든 이미지의 Python 패키지는 자동 갱신되지 않는다.
+
+현재 컨테이너를 종료한 뒤 호스트 프로젝트 루트에서 이미지를 갱신한다.
+
+```bash
+exit
+./run_docker.sh --rebuild
+```
+
+새 컨테이너에서 확인하고 실행한다.
+
+```bash
+python3 -c 'import yaml; print(yaml.__version__)'
+./run/run_pomcp_cpp.sh --seed random
+```
+
+별도 virtualenv나 `PYTHON` override를 사용한다면 그 interpreter에도 PyYAML이 필요하다. `PYTHON` 환경변수로 지정한 Python은 이미지의 기본 Python과 다른 환경일 수 있다.
 
 ## 7. 여러 프로젝트와 함께 사용하기
 

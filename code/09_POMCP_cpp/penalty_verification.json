@@ -1,0 +1,175 @@
+{
+  "verified_on": "2026-11-18",
+  "failure_penalty": -100,
+  "terminal_absorbing_reward": 0,
+  "penalized_statuses": [
+    "constraint_violation",
+    "dead_end"
+  ],
+  "excluded_external_statuses": [
+    "search_failed",
+    "decision_time_limit",
+    "episode_time_limit",
+    "step_limit"
+  ],
+  "pomcp_core_unchanged": true,
+  "environment_tests": {
+    "passed": 12,
+    "total": 12,
+    "checks": [
+      "all prior Env tests",
+      "YAML-configured penalty override",
+      "water envelope violation -100",
+      "10 earned then deadline failure totals -90",
+      "successful full p1 replay still 50"
+    ]
+  },
+  "native_ctest": {
+    "passed": 2,
+    "total": 2,
+    "checks": [
+      "original core regression",
+      "Env/particle penalty equality",
+      "absorbing failure not punished twice",
+      "dead-end configured penalty"
+    ]
+  },
+  "diagnostic_smoke": {
+    "settings": {
+      "domain": "code/data/benchmarks/03_tomato_po/domain.yaml",
+      "problem": "code/data/benchmarks/03_tomato_po/instance/p1.yaml",
+      "sims": 1000,
+      "depth": 30,
+      "steps": 16,
+      "particles": 1024,
+      "seed": 0,
+      "discount": 0.9,
+      "exploration": 1.4142135623730951,
+      "planning_time": -1,
+      "decision_limit": 5.0,
+      "episode_limit": 20.0,
+      "cpus": 2,
+      "memory_gib": 12.0,
+      "output": null,
+      "check_input": false,
+      "trace_search": true,
+      "replay": null,
+      "seed_request": "0",
+      "input_sha256": {
+        "code/data/benchmarks/03_tomato_po/domain.yaml": "5a2b1b647a8e066b50eeb54a475e7d8d96a0bf5c95138d0de8b1cdaa2c02199b",
+        "code/data/benchmarks/03_tomato_po/instance/p1.yaml": "66afe5623e5f8e7d45433635467b46fc3cea7bb100aa998a2f05bc4302d2bb27"
+      },
+      "binary_sha256": "26d691d27a37c680514dc799c32d2ee14028b2b08b753cf1509a92fe080c53fb",
+      "metadata": {
+        "instance": "tomato-po-p1",
+        "actions": 152,
+        "facts": 182,
+        "prior_groups": 12,
+        "time_scale": 1000,
+        "failure_penalty": -100.0
+      },
+      "preparation_seconds": 0.0999537940369919
+    },
+    "result": {
+      "event": "result",
+      "status": "step_limit",
+      "reason": "",
+      "decisions": 16,
+      "rejected": 0,
+      "total_reward": 0,
+      "model_time": 33.004,
+      "wall_seconds": 12.305976433912292,
+      "native_exit_code": 0,
+      "instance": "tomato-po-p1",
+      "seed": 0,
+      "result_directory": "/home/changmin/Project/02_KIST_TEMPORAL/code/results/pomcp_po/tomato-po-p1_mzap1oh2"
+    },
+    "first_decision": {
+      "event": "search_diagnostics",
+      "decision": 1,
+      "selected": "start:navigate depot row1",
+      "num_sims": 1000,
+      "samples": 30000,
+      "terminal_samples": 20963,
+      "positive_reward_events": 2,
+      "sample_reward_sum": -99980,
+      "failures": {
+        "end condition: water-cycle-final stem1": 508,
+        "end condition: water-cycle-final stem2": 473,
+        "invariant after event: automatic-cooldown stem1": 19
+      },
+      "root_actions": [
+        {
+          "action": "start:navigate depot row1",
+          "visits": 990,
+          "q": -44.8476676940918
+        },
+        {
+          "action": "start:navigate depot row2",
+          "visits": 2,
+          "q": -67.0720443725586
+        },
+        {
+          "action": "start:navigate depot packing",
+          "visits": 1,
+          "q": -72.89999389648438
+        },
+        {
+          "action": "start:load_basket basket1 depot",
+          "visits": 2,
+          "q": -70.02449035644531
+        },
+        {
+          "action": "start:open_hive hive1 depot",
+          "visits": 1,
+          "q": -72.89999389648438
+        },
+        {
+          "action": "start:water-cycle-final stem1",
+          "visits": 1,
+          "q": -72.89999389648438
+        },
+        {
+          "action": "start:water-cycle-final stem2",
+          "visits": 1,
+          "q": -72.89999389648438
+        },
+        {
+          "action": "__advance__",
+          "visits": 1,
+          "q": -65.60999298095703
+        }
+      ]
+    },
+    "interpretation": "The bounded 16-decision run stopped at step_limit; it is not a complete planning-success test."
+  },
+  "input_sha256": "ac859a75da1320a09dcd1a4b842201fdbcf964e8b6b7bf141d076eedefd77254",
+  "binary_sha256": "26d691d27a37c680514dc799c32d2ee14028b2b08b753cf1509a92fe080c53fb",
+  "source_sha256": {
+    "src/main.cc": "c45b9f154df252ebf7f84cf0e9026fca0fc2559ba729e6aee4a7c36d22260a59",
+    "src/model.cc": "2bdfe51284eef053ec0c97bb63671713e92b9753986f20eff336da3edb8e32df",
+    "src/models.cc": "42440db1663d632bdd8523173d7e3228cf56a14e9b5d76e05e120dd14a036945",
+    "src/protocol.cc": "3c99961c536fae887d971f7ae4c1f6386a7ec1266b2b587ffe9e4337c4ec6218",
+    "src/random.cc": "e172798657250e112669957999e2b59a601b89e5bad6ded371b989c6b275346e",
+    "src/search.cc": "bc777e727acd5098fbdee21216aefb32e7528aaf612a15a746ca3d910a8c839c",
+    "src/temporal.cc": "86529eaba5d1d94dc828ea77835c6f8aebea61ddcca93a7a42275c81e082d64f",
+    "src/temporal_input.cc": "3a3d048dac2a5ca287fd121d04dd0d1c57d2a7ecb24f2cdea9a2bfd842569dab",
+    "src/temporal_runner.cc": "fe30b01f9ef1c6393367a3115860ed361e20a7907f7d687d8946ac252cc3241a",
+    "src/tree.cc": "b4087687b5cd472598e55466444947a59e1ed6f32a58e849287fac03fc415f07",
+    "include/pomcp/model.h": "496c41280e649ba1a2599278c09a31a99681e5c1b8060392ef4810b419d81ffd",
+    "include/pomcp/models.h": "229ab88de09c0c727e9a051d95b31d3fe58ec65b1bf0e76e96d6f658d3ee4339",
+    "include/pomcp/protocol.h": "bb18e4864d22af1a0e54f42420241e7ea00dccad4e41230770b64f31d2f64800",
+    "include/pomcp/random.h": "681ca34637fc9003dc38b1c31e153c916cd68c0331a75b214f422236b4cb8f61",
+    "include/pomcp/search.h": "21711a858b4f37d304fcfb35a4352adacfb9d8d8e989b033366386dbe4d1419d",
+    "include/pomcp/temporal.h": "06f9409aa1eada12a2cb671f2b04d8605d3d346361f508fa4281252e722a3da0",
+    "include/pomcp/tree.h": "266b4a8cb3522f88472cbb614ea3aa8269e0c9e7dc9dc55f4817245f3b5aa643",
+    "pomcp_cpp/__init__.py": "92cb419b57381aac8efdadccd41ccdf4ed723b08b5d743d2f48a179dff5b2653",
+    "pomcp_cpp/cpp_backend.py": "b76591b2ddcfff23c067916234c62ad9fac73c6bbb114d036d106b5c84d622c2",
+    "pomcp_cpp/temporal_input.py": "4a02f80ca439bac7915dac607b5ef6ab194e952530a5f63e6de68fec7d3f2577",
+    "pomcp_cpp/temporal_runner.py": "ca944bc73aa07e92cd21bbc1d37cfac5140eceacf0707d6da6a84c376feee299",
+    "tests/fixtures/tomato_p1_witness.json": "bf90cf2c0e80e4aee46dc5e374be5aa7a241f61056cc8e3e14e3a09d0cfb3de8",
+    "tests/test_core.cc": "75e9a14e8c5db3739f8c831bf220e65422c1cd4b067092fe1c8cfd73b66bf981",
+    "tests/test_temporal_adapter.py": "13d4f71ecc300810c15c42bd222593d8403e564d2b22252bf75cad6ed201cf2a",
+    "tests/test_temporal_penalty.cc": "9e7536d1dffe1b67a9f82585ca0cdefb2ab2cb515151e9e8136836e68c51a5b2"
+  }
+}

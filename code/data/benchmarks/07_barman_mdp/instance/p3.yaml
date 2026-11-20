@@ -1,0 +1,68 @@
+# Fully observed initial state; closed-world facts outside this list are false.
+format: temporal-mdp-v1
+name: barman-mdp-p3
+domain: barman-mdp
+objects:
+- left
+- right
+- shot1
+- shot2
+- shaker1
+- gin
+- tonic
+- drink1
+initial_state:
+  facts:
+  - (grasp-needed shot1)
+  - (serve-requested shot1 drink1)
+  - (handempty left)
+  - (handempty right)
+  - (hand-idle left)
+  - (hand-idle right)
+  - (ontable shot1)
+  - (ontable shot2)
+  - (ontable shaker1)
+  - (empty shot1)
+  - (clean shot1)
+  - (empty shot2)
+  - (clean shot2)
+  - (shaker-empty shaker1)
+  - (available gin)
+  - (available tonic)
+  - (recipe-first drink1 gin)
+  - (recipe-second drink1 tonic)
+  - (can-grasp left shot1)
+  - (can-grasp left shot2)
+  - (can-grasp left shaker1)
+  - (can-grasp right shot1)
+  - (can-grasp right shot2)
+  - (can-serve right)
+  - (handover-allowed left right shaker1)
+  - (grasp-needed shaker1)
+  - (different-hand left right)
+  - (different-hand right left)
+  - (hand left)
+  - (hand right)
+  - (shot shot1)
+  - (container shot1)
+  - (shot shot2)
+  - (container shot2)
+  - (shaker shaker1)
+  - (container shaker1)
+  - (ingredient gin)
+  - (beverage gin)
+  - (ingredient tonic)
+  - (beverage tonic)
+  - (cocktail drink1)
+  - (beverage drink1)
+  numeric_values: {}
+timed_initial_literals: []
+goal:
+- (served shot1 drink1)
+- (ontable shot1)
+- (ontable shot2)
+- (ontable shaker1)
+- (handempty left)
+- (handempty right)
+- (hand-idle left)
+- (hand-idle right)

@@ -10,7 +10,6 @@ from unittest.mock import patch
 PLANNER = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PLANNER))
 from tp_mcts_cpp.cpp_backend import CppPlanner, binary_info
-from tp_mcts_cpp.pddl_adapter import Benchmark
 from reference_support import load_reference
 
 AVAILABLE = os.access(os.environ.get("TP_MCTS_CPP_BINARY", PLANNER / "build/tp_mcts"), os.X_OK)
@@ -30,9 +29,16 @@ class ProcessTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         reference = load_reference()
-        directory = PLANNER.parents[1] / "benchmark/matchcellar"
-        benchmark = Benchmark(directory / "domain.pddl", directory / "p1.pddl")
-        cls.problem = reference[1](benchmark.to_tp_mcts(200)).converted_problem
+        # Lifecycle tests need a small valid model, not the removed legacy
+        # benchmark/matchcellar directory.
+        up = reference[0]; sh = up.shortcuts
+        problem = up.model.Problem('native_process_fixture')
+        done = up.model.Fluent('done', sh.BoolType())
+        problem.add_fluent(done, default_initial_value=False)
+        action = up.model.DurativeAction('work'); action.set_fixed_duration(2)
+        action.add_effect(done, True); problem.add_action(action); problem.add_goal(done)
+        problem.set_deadline(sh.Timing(delay=10, timepoint=sh.Timepoint(sh.TimepointKind.START)))
+        cls.problem = reference[1](problem).converted_problem
 
     def test_one_process_is_reused_and_close_reaps_it(self):
         planner = CppPlanner(self.problem)

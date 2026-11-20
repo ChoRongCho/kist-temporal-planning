@@ -25,7 +25,7 @@
 ./run/compare_tp_mcts_upstream.sh
 
 # C++ 전체 실행을 원본의 합법 행동·확률 결과 support·STN으로 재생 검사
-python3 -B run/validate_tp_mcts_native.py
+python3 -B code/tools/validate_tp_mcts_native.py
 ```
 
 [비교 스크립트](../../run/compare_tp_mcts_upstream.sh) 상단의 예산·깊이·seed·고정 반복 수를 수정할 수 있다. 기본은 25개 × 세 선택 방식의 고정 반복 비교와, 결정당 1초·깊이 30·seed 0의 Python/C++ 실행 비교다. `--parity-only`는 차등 검사만, `--execution-only`는 시간 예산 실행만 수행한다. 논문의 100회 반복·10초 예산 결과는 아직 재현하지 않았다.
@@ -42,10 +42,10 @@ TEMPORAL_DOCKER_IMAGE=tp-mcts:local ./run_docker.sh python3 -B code/01_TP_MCTS_C
   --search-iterations 8 --seed 0
 
 # 원본 Python 생성기와 PDDL/config를 각각 입력해 같은 작업량으로 비교
-TEMPORAL_DOCKER_IMAGE=tp-mcts:local ./run_docker.sh python3 -B run/verify_tp_mcts_pddl.py
+TEMPORAL_DOCKER_IMAGE=tp-mcts:local ./run_docker.sh python3 -B code/tools/verify_tp_mcts_pddl.py
 
 # 같은 C++ 코어에 원본 모델/파일 입력 모델을 각각 넣는 전체 실행 비교
-TEMPORAL_DOCKER_IMAGE=tp-mcts:local ./run_docker.sh python3 -B run/verify_tp_mcts_pddl.py \
+TEMPORAL_DOCKER_IMAGE=tp-mcts:local ./run_docker.sh python3 -B code/tools/verify_tp_mcts_pddl.py \
   --oracle native --max-steps 500
 ```
 
@@ -77,9 +77,13 @@ TEMPORAL_DOCKER_IMAGE=tp-mcts:local ./run_docker.sh python3 -B run/verify_tp_mct
 
 이 비교는 원본 `C_MCTS`·MDP·PTRPG를 직접 import하고 공통 FO 수량·TIL 입력을 사용한다. 입력 컴파일의 공통 시간 단위와 검색기의 초 단위를 정확한 분수로 변환한다. 휴리스틱·UCT·backup 규칙은 변경하지 않는다. 같은 1초 예산이라도 구현 속도에 따라 반복 수와 선택은 달라질 수 있다. `--parity-only`는 같은 고정 반복 수로 초기 상태·가치·전이 일치를 별도 검사한다. 결과는 `code/results/tp_mcts_fo_comparison/`에 저장하며, 공통 입력 준비 시간·검색 시간·미완료 이유를 구분한다. 이는 PO 정책 실행 검사가 아니다.
 
-[2026-11-11 FO 비교 결과](../results/tp_mcts_fo_comparison/compare_a9ue430p/REPORT.md)에 두 도메인의 p1–p5 및 소스/어댑터 검사 근거를 모았다. 실패한 실행의 계획 파일은 부분 기록이다. 원본 컴파일러의 이름 조회·효과 목록 재계산을 캐시하여 준비 비용을 줄였으며, 원본 mutex 규칙과 출력 바이트는 별도로 대조했다.
+[2026-11-11 FO 비교 결과](../results/tp_mcts_fo_comparison/compare_a9ue430p/REPORT.md)는 수정 전 입력 변환의 기록이다. 2026-11-12에 원본 컴파일러의 전체 구간 mutex가 FO의 필수 행동 겹침을 차단하는 문제를 확인했다. 이 과거 FO 실행 결과를 수정 후 모델의 성능 결과로 사용하지 않는다. 원본 논문 벤치마크에 대한 코어 정합성 검사와 구분한다.
 
-수정 전 집사 p1은 고정 8회 검색의 6결정까지 원본과 일치한 뒤 `STN::upper`에서 응답하지 않았다. 현재는 원본 Fraction 및 NetworkX Bellman–Ford의 판정을 이식하고, 시간 경계를 double로 잘라 버리던 부분을 제거했다. 판정을 우회하는 새 예외·허용 오차는 없다. `--resume`은 C++ 바이너리 SHA-256이 다른 과거 결과를 재사용하지 않는다.
+FO 입력은 [fo_temporal_compiler.py](tp_mcts_cpp/fo_temporal_compiler.py)에서 원본의 start/end 분할을 재사용하고, `over all` 조건을 위반하는 시작·종료 효과에만 실행 중인 소유 행동의 guard를 추가한다. 서로 다른 끝점에서 반대 효과가 있다는 이유만으로 전체 실행 구간을 mutex로 만들지 않는다. 따라서 급수 사이클 내부의 버튼 누르기, 조리·세탁·건조 과정 내부의 작업이 허용되며, 진행 중 불변조건을 깨는 효과는 계속 차단된다. 원본 PDDL, C++ 탐색·PTRPG·보상·STN 및 논문 입력의 변환 경로는 수정하지 않는다.
+
+이 입력 수정의 검사는 실제 두 FO 도메인의 완료 플랜을 변환 모델과 원본 PDDL 양쪽에서 재생하고, 양·음 불변조건을 깨는 시작·종료 효과를 거부하는지 확인한다. 재생 플랜은 기존 0.001초 끝점 간격에 맞게 시각을 조정한 feasibility witness이며 MCTS가 찾은 플랜으로 집계하지 않는다. `test_fo_temporal_compiler.py`를 실행한다. 새 결과의 `input_adapter_sha256`은 FO 변환 코드의 해시다. `--resume`은 이 값이 없거나 현재 변환과 다른 과거 Python/C++ 결과를 재사용하지 않는다.
+
+수정 전 집사 p1은 고정 8회 검색의 6결정까지 원본과 일치한 뒤 `STN::upper`에서 응답하지 않았다. 현재는 원본 Fraction 및 NetworkX Bellman–Ford의 판정을 이식하고, 시간 경계를 double로 잘라 버리던 부분을 제거했다. 판정을 우회하는 새 예외·허용 오차는 없다. `--resume`은 FO 입력 어댑터 해시와 C++ 바이너리 SHA-256이 다른 과거 결과를 재사용하지 않는다.
 
 프로젝트 루트 또는 공통 Docker에서 실행한다.
 
@@ -106,6 +110,21 @@ python3 -B code/01_TP_MCTS_CPP/main.py --online \
 기존 `run_tomato_online.sh`도 같은 원본 기준 경로를 사용한다. `--selection-type avg`는 원본 earliest, `--selection-type max`는 원본 max 방식이다. `--online` 없이 호출하는 기존 Boolean PDDL 경로도 같은 C++ 코어를 사용하지만, 그 경로의 사후 retiming과 현재 FO 실행기는 구분한다.
 
 ## 입력과 실행 의미
+
+### C++의 모든 탐색 분기 기록
+
+`run/run_tp_mcts_fo.sh` 상단의 `NATIVE_TRACE=1` 또는 CLI의 `--native-trace`로 활성화한다. 기본은 비활성이다. `native_trace.jsonl`에 실제 탐색한 모든 분기의 후보 전제조건 실패, STN 탈락과 그래프, UCT 선택, 확률 샘플, 상태 전이, PTRPG 층별 행동 적용·평가, 역전파, 최종 선택과 dispatch를 기록한다. 방문하지 않은 이론적 전체 트리를 열거하는 기능은 아니다. `native_symbols.json`에서 숫자 ID를 PDDL 행동·사실로 대응시킨다. 마지막 실패 결정도 `result.json`의 `failed_decision`에 남는다.
+
+```bash
+# 계측의 입출력 비용과 탐색량을 분리하기 위한 고정 반복 진단
+./run/run_tp_mcts_fo.sh --benchmarks 01_tomato_fo --instances p1 \
+  --native-trace --search-iterations 8
+
+python3 -B code/tools/analyze_tp_mcts_trace.py \
+  code/results/tp_mcts_fo/<실행폴더>/01_tomato_fo/p1
+```
+
+분석 결과는 해당 인스턴스의 `trace_analysis/analysis.md`, `analysis.json`, `temporal_overruns.jsonl`이다. 기록 입출력도 실제 시간 제한에 포함되므로 같은 1초의 반복 수와 선택이 비계측 실행과 달라질 수 있다. 이 결과를 시간 예산 성공률 실험으로 집계하지 않는다. 로그는 샘플링하지 않아 수 GiB가 될 수 있다. 로그 활성/비활성에서 같은 고정 반복 수의 세 선택 방식·확률 전이·행동·가치·시각이 일치하는지 `test_native_trace.py`로 검사한다. 판정식·보상·휴리스틱을 변경하는 옵션은 아니다.
 
 `finite_input.py`가 공개 PDDL을 읽고 용량·급수 목표로 제한된 정수 수량을 one-hot 명제로 변환한다. 조건·효과·목표·행동 duration은 완화하지 않는다. 어떤 조건·효과식·duration·목표에도 읽히지 않는 `loaded-count` 같은 기록용 숫자는 탐색 상태에서만 투영하며 실제 trace 재생에는 유지한다. PDDL에 없는 가짜 수량 상한을 추가하지 않는다.
 

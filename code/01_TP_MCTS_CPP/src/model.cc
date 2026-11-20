@@ -1,4 +1,5 @@
 #include "model.h"
+#include "trace.h"
 #include <cstddef>
 #include <sstream>
 #include <stdexcept>
@@ -115,27 +116,38 @@ bool Model::legal(const Bits& state, int id) const {
     return !irrelevant;
 }
 
-void Model::sample_effects(const Bits& state,int id,Random& random,Bits& add,Bits& del) const {
+void Model::sample_effects(const Bits& state,int id,Random& random,Bits& add,Bits& del,Trace* trace,const char* context) const {
+    int group=0;
     for(const auto& pe:actions[id].probabilistic) {
         const ProbabilityCase* selected=nullptr;
         for(const auto& row:pe.cases)if(subset(row.pos,state)&&disjoint(row.neg,state)){selected=&row;break;}
         if(!selected)throw std::runtime_error("Incomplete probability function partition");
-        if(selected->outcomes.empty())continue;
+        if(selected->outcomes.empty()){++group;continue;}
         // np.random.choice(p=...) draws even for a single certain outcome.
         double draw=random.numpy.uniform(),total=0;
         for(const auto& outcome:selected->outcomes)total+=outcome.probability;
         double cumulative=0;const Outcome* chosen=&selected->outcomes.back();
         for(const auto& outcome:selected->outcomes){cumulative+=outcome.probability;if(draw<cumulative/total){chosen=&outcome;break;}}
+        if(trace)trace->emit("probability_draw",[&](std::ostream& out){
+            out<<",\"context\":\""<<context<<"\",\"action\":"<<id<<",\"group\":"<<group
+               <<",\"case\":"<<(selected-pe.cases.data())<<",\"draw\":"<<draw
+               <<",\"outcome\":"<<(chosen-selected->outcomes.data())<<",\"probability\":"<<chosen->probability;});
         for(int i=0;i<words;++i){add[i]|=chosen->add[i];del[i]|=chosen->del[i];}
+        ++group;
     }
 }
 
-Bits Model::step(const Bits& state, int id, Random& random) const {
+Bits Model::step(const Bits& state, int id, Random& random,Trace* trace,const char* context) const {
     Bits result(words);
     const auto& a = actions[id];
     for (int i = 0; i < words; ++i) result[i] = (state[i] | a.add[i]) & ~a.del[i];
-    Bits add(words),del(words);sample_effects(state,id,random,add,del);
+    Bits add(words),del(words);sample_effects(state,id,random,add,del,trace,context);
     for(int i=0;i<words;++i)result[i]=(result[i]|add[i])&~del[i];
+    if(trace)trace->emit("transition",[&](std::ostream& out){
+        out<<",\"context\":\""<<context<<"\",\"action\":"<<id<<",\"before\":";trace_bits(out,state,facts);
+        out<<",\"after\":";trace_bits(out,result,facts);
+        out<<",\"added\":";trace_difference(out,result,state,facts);
+        out<<",\"removed\":";trace_difference(out,state,result,facts);});
     return result;
 }
 

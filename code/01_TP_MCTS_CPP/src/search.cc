@@ -10,6 +10,13 @@ namespace tp {
 
 using Clock = std::chrono::steady_clock;
 
+static void trace_stats(std::ostream& out,const Values& stats,bool interval) {
+    out<<"{\"visits\":"<<stats.count<<",\"value\":";
+    if(stats.count)trace_number(out,stats.value(interval));else out<<"null";
+    out<<",\"best_lower\":";trace_bound(out,stats.best_lower);
+    out<<",\"best_upper\":";trace_bound(out,stats.best_upper);out<<'}';
+}
+
 ActionNode::ActionNode(int a, int e, STN s) : action(a), event(e), stn(std::move(s)) {}
 
 ActionNode::~ActionNode() = default;
@@ -18,6 +25,9 @@ StateNode::StateNode(Bits s, int d, const STN* stn, bool parent)
     : state(std::move(s)), depth(d), incoming(stn), has_parent(parent) {}
 
 Session::Session(const char* data) : model(data), state(model.initial), stn(model.stn_deadline, model.stn_gap, model.stn_scale) {
+    trace.open_from_environment();
+    trace.emit("session_begin",[&](std::ostream& out){out<<",\"schema\":1,\"deadline\":";trace_number(out,model.deadline);
+        out<<",\"time_scale\":\""<<model.stn_scale<<"\",\"stn_gap\":\""<<model.stn_gap<<"\",\"goals\":";trace_bits(out,model.goals,model.facts);});
     // TIL compilation: fixed-time dummy durative actions start at time zero.
     // This is input initialization, not a replacement search/backup policy.
     for (int id : model.initial_starts) {
@@ -25,18 +35,32 @@ Session::Session(const char* data) : model(data), state(model.initial), stn(mode
             throw std::runtime_error("Illegal initial calendar action");
         int event = stn.update(model, id, -1);
         stn.fix(event, 0);
-        state = model.step(state, id, random);
+        state = model.step(state, id, random,trace.enabled()?&trace:nullptr,"calendar_initialization");
     }
     if (!model.initial_starts.empty()) previous = 0; // initial event is the global time origin
+    trace.emit("session_ready",[&](std::ostream& out){out<<",\"state\":";trace_bits(out,state,model.facts);out<<",\"stn\":";trace_stn(out,stn,true);});
 }
 
 std::unique_ptr<StateNode> Session::node(Bits s, int depth, const STN* incoming, int prev, bool parent, bool initialize_max) {
-    auto result = std::make_unique<StateNode>(std::move(s), depth, incoming, parent); ++nodes;
-    for (int i = 0; i < int(model.actions.size()); ++i) if (model.legal(result->state, i)) {
+    auto result = std::make_unique<StateNode>(std::move(s), depth, incoming, parent); result->id=++nodes;
+    trace.emit("node_begin",[&](std::ostream& out){out<<",\"node\":"<<result->id<<",\"depth\":"<<depth<<",\"previous_event\":"<<prev<<",\"state\":";
+        trace_bits(out,result->state,model.facts);out<<",\"stn\":";trace_stn(out,*incoming);});
+    std::vector<int> rejected;
+    for (int i = 0; i < int(model.actions.size()); ++i) {
+        if(!model.legal(result->state,i)){if(trace.enabled())rejected.push_back(i);continue;}
         STN next = *incoming;
         int event = next.update(model, i, prev);
+        trace.emit(next.consistent?"candidate_accepted":"candidate_stn_rejected",[&](std::ostream& out){
+            out<<",\"node\":"<<result->id<<",\"action\":"<<i<<",\"stn_event\":"<<event<<",\"stn\":";trace_stn(out,next,!next.consistent);});
         if (next.consistent) result->actions.push_back(std::make_unique<ActionNode>(i, event, std::move(next)));
     }
+    trace.emit("precondition_rejections",[&](std::ostream& out){out<<",\"node\":"<<result->id<<",\"actions\":[";bool first=true;
+        for(int id:rejected){if(!first)out<<',';first=false;const auto& a=model.actions[id];
+            out<<"{\"action\":"<<id<<",\"kind\":"<<a.kind<<",\"missing\":";trace_difference(out,a.pos,result->state,model.facts);
+            out<<",\"blocked\":[";bool sep=false;
+            for(int f=0;f<model.facts;++f)if((a.neg[f/64]&result->state[f/64])&(uint64_t(1)<<(f%64))){if(sep)out<<',';sep=true;out<<f;}
+            out<<"],\"otherwise\":\""<<(a.kind==3?"no_op_excluded":"start_relevance")<<"\"}";}
+        out<<"]";});
     if(initialize_max) {
         std::vector<int> indices;
         int size=int(result->actions.size());
@@ -45,10 +69,14 @@ std::unique_ptr<StateNode> Session::node(Bits s, int depth, const STN* incoming,
         double best=-INF;
         for(int i:indices) {
             auto& a=*result->actions[i];
-            Bits next=model.step(result->state,a.action,random);
+            Bits next=model.step(result->state,a.action,random,trace.enabled()?&trace:nullptr,"max_initialization");
             ++evaluations;
-            double reward=(model.terminal(next)?1:0)+model.discount*heuristic(model,next,a.stn,true,random,false);
+            trace.evaluation=evaluations;
+            trace.emit("heuristic_request",[&](std::ostream& out){out<<",\"node\":"<<result->id<<",\"action\":"<<a.action<<",\"context\":\"max_initialization\"";});
+            double reward=(model.terminal(next)?1:0)+model.discount*heuristic(model,next,a.stn,true,random,false,trace.enabled()?&trace:nullptr);
+            trace.evaluation=-1;
             a.stats.update(reward,false);best=std::max(best,reward);
+            trace.emit("max_initialization_backup",[&](std::ostream& out){out<<",\"node\":"<<result->id<<",\"action\":"<<a.action<<",\"reward\":";trace_number(out,reward);out<<",\"stats\":";trace_stats(out,a.stats,false);});
         }
         if(best==-INF)best=estimate(*result);
         result->initial_reward=best;
@@ -59,7 +87,11 @@ std::unique_ptr<StateNode> Session::node(Bits s, int depth, const STN* incoming,
 
 double Session::estimate(const StateNode& n) {
     ++evaluations;
-    return heuristic(model, n.state, *n.incoming, n.has_parent, random);
+    trace.evaluation=evaluations;
+    trace.emit("heuristic_request",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"context\":\"leaf\"";});
+    double value=heuristic(model, n.state, *n.incoming, n.has_parent, random,true,trace.enabled()?&trace:nullptr);
+    trace.evaluation=-1;
+    return value;
 }
 
 ActionNode& Session::uct(StateNode& n) {
@@ -67,29 +99,39 @@ ActionNode& Session::uct(StateNode& n) {
     double best_value = -INF;
     for (auto& action : n.actions) {
         auto& stats = action->stats;
-        if (!stats.count) return *action;
+        if (!stats.count) {
+            trace.emit("uct_choose_unvisited",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"action\":"<<action->action;});
+            return *action;
+        }
         // Node.value is already averaged; keep the reference's second divide.
         double value = stats.value(interval_mode) / stats.count
             + exploration * std::sqrt(std::log(double(n.stats.count)) / stats.count);
+        trace.emit("uct_score",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"action\":"<<action->action<<",\"score\":";trace_number(out,value);
+            out<<",\"parent_visits\":"<<n.stats.count<<",\"exploitation\":";trace_number(out,stats.value(interval_mode)/stats.count);out<<",\"stats\":";trace_stats(out,stats,interval_mode);});
         if (value > best_value) { best_value = value; best = action.get(); }
     }
     if (!best) throw std::runtime_error("UCT could not choose an action");
+    trace.emit("uct_choose",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"action\":"<<best->action<<",\"score\":";trace_number(out,best_value);});
     return *best;
 }
 
 Return Session::selection(StateNode& n, int root_event) {
+    trace.emit("selection_enter",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"depth\":"<<n.depth;});
     if (n.actions.empty()) {
+        trace.emit("leaf_dead_end",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"reward\":"<<(interval_mode?0:-100);});
         if (!interval_mode) return {-100, 0, 0};
         if (root_event < 0) return {0, 0, 0};
         auto bounds = n.incoming->interval(root_event);
         return {0, bounds.first, bounds.second};
     }
     if (n.depth > depth_limit) {
+        trace.emit("leaf_depth_limit",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"depth\":"<<n.depth;});
         auto bounds = interval_mode ? n.incoming->interval(root_event) : std::make_pair(TimeBound(0), TimeBound(0));
         return {estimate(n), bounds.first, bounds.second};
     }
     ActionNode& a = uct(n);
-    Bits next_state = model.step(n.state, a.action, random);
+    trace.emit("branch_begin",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"action\":"<<a.action;});
+    Bits next_state = model.step(n.state, a.action, random,trace.enabled()?&trace:nullptr);
     bool terminal = model.terminal(next_state);
     double reward = terminal ? 1 : 0;
     TimeBound lower = 0, upper = 0;
@@ -98,11 +140,13 @@ Return Session::selection(StateNode& n, int root_event) {
         StateNode* child=nullptr;
         for(auto& candidate:a.children)if(candidate->state==next_state){child=candidate.get();break;}
         if (child) {
+            trace.emit("outcome_branch",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"action\":"<<a.action<<",\"child\":"<<child->id<<",\"reused\":true";});
             Return next = selection(*child, root_event);
             reward += next.reward * model.discount;
             lower = next.lower; upper = next.upper;
         } else {
             auto next_child = node(std::move(next_state), n.depth + 1, &a.stn, a.event, true, max_mode);
+            trace.emit("outcome_branch",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"action\":"<<a.action<<",\"child\":"<<next_child->id<<",\"reused\":false";});
             if (interval_mode) {
                 auto bounds = a.stn.interval(root_event); lower = bounds.first; upper = bounds.second;
             }
@@ -116,6 +160,8 @@ Return Session::selection(StateNode& n, int root_event) {
     } else if (interval_mode) {
         auto bounds = a.stn.interval(root_event); lower = bounds.first; upper = bounds.second;
     }
+    if(terminal)trace.emit("terminal_branch",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"action\":"<<a.action<<",\"reward\":1";});
+    double backed_reward=reward;
     a.stats.update(reward, interval_mode, lower, upper);
     if(max_mode) {
         ++n.stats.count;n.stats.mean=-INF;
@@ -123,6 +169,9 @@ Return Session::selection(StateNode& n, int root_event) {
             n.stats.mean=std::max(n.stats.mean,candidate->stats.value(false));
         reward=n.stats.mean;
     } else n.stats.update(reward, interval_mode, lower, upper);
+    trace.emit("backup",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"action\":"<<a.action<<",\"backed_reward\":";trace_number(out,backed_reward);
+        out<<",\"returned_reward\":";trace_number(out,reward);out<<",\"lower\":";trace_bound(out,lower);out<<",\"upper\":";trace_bound(out,upper);
+        out<<",\"action_stats\":";trace_stats(out,a.stats,interval_mode);out<<",\"node_stats\":";trace_stats(out,n.stats,interval_mode);});
     return {reward, lower, upper};
 }
 
@@ -137,23 +186,35 @@ int Session::best() const {
 Decision Session::decide(int depth, double constant, int mode, int iterations, double seconds) {
     depth_limit = depth; exploration = constant; interval_mode = mode==1; max_mode=mode==2;
     nodes = 0; evaluations = 0;
+    ++trace.decision;trace.iteration=-1;
+    trace.emit("decision_begin",[&](std::ostream& out){out<<",\"depth_limit\":"<<depth<<",\"constant\":"<<constant<<",\"mode\":"<<mode<<",\"fixed_iterations\":"<<iterations<<",\"seconds\":"<<seconds<<",\"state\":";
+        trace_bits(out,state,model.facts);out<<",\"stn\":";trace_stn(out,stn,true);});
     auto began = Clock::now();
     root = node(state, 0, &stn, previous, false, max_mode);
     auto search_start = Clock::now();
     int count = 0;
     if (iterations >= 0) {
-        for (; count < iterations; ++count) selection(*root);
+        for (; count < iterations; ++count) {trace.iteration=count;Return r=selection(*root);
+            trace.emit("iteration_end",[&](std::ostream& out){out<<",\"reward\":";trace_number(out,r.reward);out<<",\"lower\":";trace_bound(out,r.lower);out<<",\"upper\":";trace_bound(out,r.upper);});}
     } else {
         while (std::chrono::duration<double>(Clock::now() - search_start).count() < seconds) {
-            selection(*root); ++count;
+            trace.iteration=count;Return r=selection(*root);
+            trace.emit("iteration_end",[&](std::ostream& out){out<<",\"reward\":";trace_number(out,r.reward);out<<",\"lower\":";trace_bound(out,r.lower);out<<",\"upper\":";trace_bound(out,r.upper);});
+            ++count;
         }
     }
     double elapsed = std::chrono::duration<double>(Clock::now() - began).count();
     int chosen = best();
+    trace.emit("decision_end",[&](std::ostream& out){out<<",\"chosen\":"<<chosen<<",\"iterations\":"<<count<<",\"elapsed_seconds\":"<<elapsed<<",\"candidates\":[";bool first=true;
+        for(const auto& a:root->actions){if(!first)out<<',';first=false;out<<"{\"action\":"<<a->action<<",\"stats\":";trace_stats(out,a->stats,interval_mode);
+            out<<",\"intervals\":[";bool sep=false;for(const auto& i:a->stats.intervals){if(sep)out<<',';sep=true;out<<"{\"lower\":";trace_bound(out,i.lower);out<<",\"upper\":";trace_bound(out,i.upper);out<<",\"sum\":";trace_number(out,i.value);out<<'}';}out<<"]}";}
+        out<<']';});
     return {chosen, count, elapsed};
 }
 
 void Session::apply(int action, bool use_override, double override_time) {
+    trace.iteration=-1;
+    trace.emit("execute_begin",[&](std::ostream& out){out<<",\"step\":"<<execution_step<<",\"action\":"<<action<<",\"override\":"<<(use_override?"true":"false")<<",\"state\":";trace_bits(out,state,model.facts);});
     if (action < 0 || action >= int(model.actions.size()) || !model.legal(state, action))
         throw std::runtime_error("Applying an illegal native action");
     STN next = stn;
@@ -166,8 +227,12 @@ void Session::apply(int action, bool use_override, double override_time) {
         chosen_time = (*found)->stats.best_lower;
     }
     next.fix(event, chosen_time);
+    trace.emit(next.consistent?"dispatch_fixed":"dispatch_stn_rejected",[&](std::ostream& out){out<<",\"action\":"<<action<<",\"time\":";trace_bound(out,chosen_time);out<<",\"stn\":";trace_stn(out,next,!next.consistent);});
     if (!next.consistent) throw std::runtime_error("Selected action makes the STN inconsistent");
-    root.reset(); state = model.step(state, action, random); stn = std::move(next); previous = event;
+    root.reset(); state = model.step(state, action, random,trace.enabled()?&trace:nullptr,"execute"); stn = std::move(next); previous = event;
+    trace.emit("execute_end",[&](std::ostream& out){out<<",\"step\":"<<execution_step<<",\"action\":"<<action<<",\"time\":";trace_bound(out,chosen_time);
+        out<<",\"terminal\":"<<(model.terminal(state)?"true":"false")<<",\"state\":";trace_bits(out,state,model.facts);});
+    ++execution_step;
 }
 
 } // namespace tp
