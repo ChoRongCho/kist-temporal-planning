@@ -26,7 +26,7 @@ def main():
         raise ValueError("이 스크립트의 CPU 제한은 Linux 환경이 필요합니다.")
     instance_names, options = args[:count], args[count:]
     planner = root / planner_name
-    folder = root / "code/data/benchmarks" / benchmark
+    folder = root / "benchmark/reference" / benchmark
     domain = folder / "domain.pddl"
     if not planner.is_file() or not os.access(planner, os.X_OK):
         raise ValueError(f"실행 가능한 planner가 없습니다: {planner}")

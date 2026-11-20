@@ -16,7 +16,7 @@ venv/
 /results/raw/
 /build/
 /dist/
-/code/00_changmin/logs/*/
+/code/reference/00_changmin/logs/*/
 
 # Downloaded third-party papers in docs/literature and other large artifacts.
 *.pdf
@@ -26,15 +26,16 @@ venv/
 *.tar.gz
 
 # Per-baseline runtime outputs.
-/code/02_HOPS/logs/
-/code/03_OnPlan/logs/
-/code/04_RAE_UPOM/logs/
+/code/reference/02_HOPS/logs/
+/code/reference/03_OnPlan/logs/
+/code/reference/04_RAE_UPOM/logs/
 /code/results/
 
-/code/01_TP_MCTS/logs/
+/code/reference/01_TP_MCTS/logs/
 
 # Generated C++ toolchains and binaries.
 /code/01_TP_MCTS_CPP/build/
+/code/09_POMCP_cpp/build/
 /asset/cache/tp_mcts_cpp/
 /asset/cache/pomcp_cpp/
 /delete_me

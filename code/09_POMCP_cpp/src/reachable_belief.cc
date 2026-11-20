@@ -100,7 +100,10 @@ Particles TemporalModel::reachable_posterior(const Particles& sources,const Acti
     auto mass=[&](const TemporalState& s) {
         auto key=s.public_key();auto f=normalizers.find(key);
         if(f!=normalizers.end())return f->second;
-        auto value=prior_mass(d,s,budget);normalizers.emplace(std::move(key),value);return value;
+        // Both masses use the same population normalizer, which cancels in
+        // numerator/denominator. Do not factor correlated class counts.
+        auto value=d.populations.empty() ? prior_mass(d,s,budget) : counted_prior_mass(s,budget);
+        normalizers.emplace(std::move(key),value);return value;
     };
     for(const auto& source:sources) {
         budget();++stats.candidates;

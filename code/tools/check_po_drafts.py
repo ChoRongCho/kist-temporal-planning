@@ -11,16 +11,28 @@ import re
 import yaml
 from validate_fo_plan import parse, section
 
-BASE = Path(__file__).resolve().parents[1] / 'data' / 'benchmarks'
+BASE = Path(__file__).resolve().parents[2] / 'benchmark'
 WATER_AUX = {'water-cycle-free', 'water-cycle-active', 'water-button-pending', 'water-button-completed', 'cooldown-pending'}
 WATER_HELPERS = {'water-cycle-repeat', 'water-cycle-final', 'automatic-cooldown'}
 BUTLER_FIXED_STAGES = {
     'start_cooking', 'cooking_cycle', 'start_dishwasher', 'dishwashing_cycle',
     'start_washer', 'washing_cycle', 'start_dryer', 'drying_cycle', 'mop_floor', 'floor_drying',
 }
+BUTLER_REMOVED_WRAPPERS = {
+    'cooking_process', 'dishwasher_process', 'washer_process', 'dryer_process', 'floor_cleaning_process',
+}
+BUTLER_AUTOMATIC = {'cooking_cycle', 'dishwashing_cycle', 'washing_cycle', 'drying_cycle', 'floor_drying'}
+BUTLER_REVISED = BUTLER_AUTOMATIC | {
+    'start_cooking', 'start_dishwasher', 'start_washer', 'start_dryer', 'mop_floor',
+    'plate_meal', 'unload_dishwasher',
+}
+BUTLER_REMOVED_PREDICATES = {
+    'cooking-setup-pending', 'dishwashing-setup-pending', 'washing-setup-pending',
+    'drying-setup-pending', 'floor-mop-pending',
+}
 
 
-PAIRS = [('01_tomato_fo', '03_tomato_po'), ('02_butler_fo', '04_butler_po')]
+PAIRS = [('01_tomato_fo', 'tomato_po'), ('02_butler_fo', 'butler_po')]
 
 
 def expression(text):
@@ -78,7 +90,7 @@ def load(path):
 def check():
     results = {}
     for fo_name, po_name in PAIRS:
-        fo_dir, po_dir = BASE / fo_name, BASE / po_name
+        fo_dir, po_dir = BASE / 'reference' / fo_name, BASE / po_name
         assert {p.name for p in po_dir.iterdir()} == {'domain.yaml', 'instance'}
         assert {p.name for p in (po_dir / 'instance').iterdir()} == {f'p{i}.yaml' for i in range(1, 6)}
         domain, fo_domain = load(po_dir / 'domain.yaml'), parse(fo_dir / 'domain.pddl')
@@ -89,6 +101,7 @@ def check():
         if fo_name == '01_tomato_fo':
             expected_predicates = {k: v for k, v in expected_predicates.items() if k not in WATER_AUX}
             expected_predicates['ripeness-detected'] = ['?t']
+            expected_predicates['basket-in-hand'] = []
             assert set(domain['reward_model']) == {'default', 'failure_penalty'}
             assert domain['reward_model']['default'] == 0
             assert Fraction(str(domain['reward_model']['failure_penalty'])) <= 0
@@ -96,9 +109,18 @@ def check():
             assert semantics['endpoint_policy'] == 'finish_then_start'
             assert 'dependent_event_separation' not in semantics
             assert semantics['independent_events'] == 'simultaneous'
+        if fo_name == '02_butler_fo':
+            expected_predicates = {k: v for k, v in expected_predicates.items() if k not in BUTLER_REMOVED_PREDICATES}
         assert domain['predicates'] == expected_predicates
         assert domain['numeric_fluents'] == {n[0]: n[1:] for n in section(fo_domain, ':functions')[1:]}
         actions = domain['actions']
+        if fo_name == '02_butler_fo':
+            assert {name for name, a in actions.items() if a.get('automatic')} == BUTLER_AUTOMATIC
+            assert not BUTLER_REMOVED_WRAPPERS.intersection(actions)
+            assert all(Fraction(str(a['duration'])).denominator == 1 for a in actions.values()
+                       if not str(a['duration']).startswith('(')), 'No artificial epsilon durations'
+            assert '(not (dish-washed ?d))' not in actions['unload_dishwasher']['effects']['at_start']
+            assert '(not (dish-washed ?p))' in actions['plate_meal']['transition']['outcomes'][0]['effects']
         for name, action in actions.items():
             transition = action['transition']
             assert transition['timing'] == 'at_end'
@@ -107,16 +129,38 @@ def check():
         fo_actions = {n[1]: dict(zip(n[2::2], n[3::2])) for n in fo_domain
                       if isinstance(n, list) and n and n[0] == ':durative-action'}
         for name, original in fo_actions.items():
+            if fo_name == '02_butler_fo' and name in BUTLER_REMOVED_WRAPPERS:
+                continue
             if fo_name == '01_tomato_fo' and name in WATER_HELPERS:
                 assert name not in actions
                 continue
             current = actions[name]
-            assert current['parameters'] == original[':parameters'], (po_name, name, 'parameters')
+            if fo_name == '02_butler_fo' and name == 'start_cooking':
+                assert current['parameters'] == ['?m', '?p', '?l']
+            else:
+                assert current['parameters'] == original[':parameters'], (po_name, name, 'parameters')
             duration = current['duration']
             if isinstance(duration, str):
                 duration = expression(duration)
             assert canonical(duration) == canonical(original[':duration'][2]), (po_name, name, 'duration')
+            if fo_name == '02_butler_fo' and name in BUTLER_REVISED:
+                # These corrected process/phase definitions intentionally differ
+                # from the archived offline encoding. Native intent and full-goal
+                # tests validate the automatic workflow, not false FO equality.
+                outcomes = current['transition']['outcomes']
+                if name in BUTLER_FIXED_STAGES:
+                    assert [o['probability'] for o in outcomes] == [1]
+                else:
+                    assert [Fraction(str(o['probability'])) for o in outcomes] == [
+                        Fraction(str(outcomes[0]['probability'])), 1-Fraction(str(outcomes[0]['probability']))]
+                continue
             expected_conditions = phases(original[':condition'])
+            if fo_name == '01_tomato_fo' and name == 'navigate':
+                # Carrying tomatoes is permitted in the active PO model;
+                # the archived FO model required an empty hand.
+                expected_conditions['at_start'] = [
+                    canonical(expression('(not (basket-in-hand))')) if c == canonical(expression('(hand-empty)')) else c
+                    for c in phases(original[':condition'])['at_start']]
             if fo_name == '01_tomato_fo' and name == 'pick_tomato':
                 expected_conditions['at_start'].append(canonical(expression('(ripeness-detected ?t)')))
             if fo_name == '01_tomato_fo' and name == 'press_water_switch':
@@ -126,6 +170,10 @@ def check():
             assert yaml_phases(current['conditions']) == expected_conditions, (po_name, name, 'conditions')
             nominal_effects = {k: list(v) for k, v in current['effects'].items()}
             nominal_effects.setdefault('at_end', []).extend(current['transition']['outcomes'][0]['effects'])
+            if fo_name == '01_tomato_fo' and name in {'unload_basket', 'place_basket'}:
+                # Validate the aggregate alongside the original basket state.
+                aggregate = '(basket-in-hand)' if name == 'unload_basket' else '(not (basket-in-hand))'
+                nominal_effects['at_end'].remove(aggregate)
             if fo_name == '01_tomato_fo' and name == 'press_water_switch':
                 assert current['effects'] == {'at_start': ['(not (robot-idle))'], 'at_end': []}
                 assert Counter(current['transition']['outcomes'][0]['effects']) == Counter([
@@ -183,7 +231,7 @@ def check():
                 assert [o['probability'] for o in outcomes] == [1]
         expected = {'inspect_ripeness': 2, 'scan_quality': 3} if fo_name.startswith('01') else {'inspect_room': 5}
         assert set(actions) - set(fo_actions) == set(expected)
-        assert set(fo_actions) - set(actions) == (WATER_HELPERS if fo_name == '01_tomato_fo' else set())
+        assert set(fo_actions) - set(actions) == (WATER_HELPERS if fo_name == '01_tomato_fo' else BUTLER_REMOVED_WRAPPERS)
         for name, duration in expected.items():
             sensor = actions[name]
             assert sensor['duration'] == duration
@@ -289,17 +337,17 @@ def check():
                 if pred in predicates:
                     row[pred] = predicates.count(pred)
             summaries.append(row)
-        results[po_name] = {'passed': True, 'physical_actions_compared': len(fo_actions) - (len(WATER_HELPERS) if fo_name == '01_tomato_fo' else 0),
+        results[po_name] = {'passed': True, 'archived_actions_compared': len(fo_actions) - (len(WATER_HELPERS) if fo_name == '01_tomato_fo' else len(BUTLER_REMOVED_WRAPPERS | BUTLER_REVISED)),
                             'physical_action_extensions': ['pick_tomato requires ripeness-detected',
+                                'navigation allows held tomatoes, but not hand-held baskets; unload/place maintain basket-in-hand',
                                 'all physical actions: 0.9 success, 0.1 failure with observed completion',
-                                'failed watering retries immediately; successful watering completion schedules 1800-second cooldown'] if fo_name == '01_tomato_fo' else ['20 stochastic physical actions with action-dependent success rates, 10 fixed internal physical stages', 'navigation failure mass uniform across valid non-target destinations; exact pose observed', 'full-duration no-work failure restores start reservations; native Butler execution unverified'],
+                                'failed watering retries immediately; successful watering completion schedules 1800-second cooldown'] if fo_name == '01_tomato_fo' else ['20 stochastic physical actions with action-dependent success rates; automatic deterministic equipment cycles replace offline envelopes', 'navigation failure mass uniform across valid non-target destinations; exact pose observed', 'full-duration no-work failure restores start reservations; native execution is checked separately'],
                             'sensing_actions': sorted(expected), 'instances': summaries}
     return {'status': 'passed', 'benchmarks': results,
             'limitations': ['definition checks only; no PO planner or simulator executed',
                            'uniform independent priors are provisional',
                            'FO physical initial worlds/goals retained; obsolete Tomato water helper facts removed',
-                           'nominal effects match FO except direct success-conditioned Tomato watering',
-                           'Butler native execution adapter is not implemented',
+                           'unrevised actions match archived FO; corrected Butler setup/cycles/dish state and Tomato watering/carrying are validated by native regressions',
                            'feasibility of all other prior worlds is not assumed']}
 
 

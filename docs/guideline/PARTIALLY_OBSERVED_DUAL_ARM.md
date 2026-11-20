@@ -4,8 +4,8 @@
 
 | 입력 | 출발 모델 | 숨은 정보 | 문제 |
 |---|---|---|---|
-| `09_barman_po` | `07_barman_mdp` | 사용 중인 병의 남은 정량 샷 수 | p1–p3 |
-| `10_cafe_po` | `08_cafe_mdp` | 냅킨 공급대의 현재 재고 | p1–p3 |
+| `barman_po` | `07_barman_mdp` | 사용 중인 병의 남은 정량 샷 수 | p1–p3 |
+| `cafe_po` | `08_cafe_mdp` | 냅킨 공급대의 현재 재고 | p1–p3 |
 
 각 폴더에는 `domain.yaml`과 `instance/p1.yaml`–`p3.yaml`만 둔다. `:types`에 해당하는 별도 타입 선언 없이 category fact와 행동 조건을 사용한다. Landmark·rollout 정책·계획 순서는 입력에 넣지 않았다. 기존 모델의 파지·반환 유도 조건은 유지한다.
 
@@ -92,7 +92,11 @@ t=7  냅킨 준비 미완료로 젓기 종료 조건 위반
 
 기존 Cafe와 같이 시작한 젓기를 취소하는 행동은 없다. 미리 검사·보충하면 숨은 재고 부족을 피할 수 있지만, 준비 행동 자체의 확률적 실패까지 항상 복구할 수 있다는 보장은 없다. 물리 실패를 성공 처리하거나 종료 조건을 완화하지 않았다.
 
-`hold-cup`은 MDP 버전 그대로 시작 시 결과를 확정·보고한다. 성공할 때만 지지를 제공하고 해당 구간 동안 다른 팔이 사용할 수 있다. 이 지지 결과를 관측한다고 냅킨 재고까지 공개되는 것은 아니다.
+`hold-cup`은 MDP 버전 그대로 시작 시 결과를 확정·보고한다. 성공할 때만 8초 지지를 제공하고 해당 구간 동안 다른 팔이 사용할 수 있다. 2026-11-20부터 시작 실패는 `finish_at_start: true`로 같은 응답에서 손을 반환하고 pending 없이 종료한다. `completed`와 실패 결과를 함께 보고하며 모델 시각은 증가하지 않는다. 지지 결과를 관측한다고 냅킨 재고까지 공개되는 것은 아니다.
+
+부모 `stir-slow-task` 자체의 실패는 명시적 자원 정리 효과를 사용한다. 다른 팔이 완료한 냅킨 준비 fact와 이미 소모한 재고는 유지한다. 다음 부모 시도 시작에서 협동 완료 기록을 새로 초기화한다. 냅킨 미완료로 부모 종료 조건이 거짓이면 기존처럼 -100의 `constraint_violation`으로 끝나며 자동 재시도하지 않는다.
+
+즉시 종료를 표현하는 native protocol은 Cafe `TEMPORAL_PO2`이고 Barman은 기존 `TEMPORAL_PO1`이다. YAML 형식은 계속 `temporal-po-v1`이다. 이전 native protocol도 읽는다. protocol version 2에는 결과별 `finish_at_start` Boolean이 추가됐으며, 종료 시 결과를 뽑는 행동에 이 값을 true로 지정하면 입력 오류다. 기존 Tomato 전이·particle 갱신과 원본 POMCP 코어에는 이 모델 변경을 적용하지 않는다.
 
 ## 전이·관측·초기 정답의 구분
 
@@ -109,25 +113,29 @@ t=7  냅킨 준비 미완료로 젓기 종료 조건 위반
 
 ```bash
 # 환경 입력 검사
-./run/run_po_env.sh 09_barman_po p1
-./run/run_po_env.sh 10_cafe_po p1
+./run/run_po_env.sh barman_po p1
+./run/run_po_env.sh cafe_po p1
 
 # 명령 목록을 C++ 환경에서 실행
-./run/run_po_env.sh 09_barman_po p1 --replay <commands.json> --seed 0
+./run/run_po_env.sh barman_po p1 --replay <commands.json> --seed 0
 ```
 
 원본 POMCP 탐색 코어에도 입력을 연결했다. 새 두 도메인은 현재 `random` rollout과 원본 `tree` belief 갱신을 사용한다. 기존 Tomato 규칙 rollout을 적용하지 않는다.
 
-보상은 출발 MDP와 같이 일반 행동 0, 제약 실패 -100이고, 목표 달성 자체의 추가 보상·시간 비용은 아직 정의하지 않았다. 따라서 현재 연결 확인을 목표 지향 planner의 성능 평가로 해석하지 않는다. 목표 달성 실험 전에 symbolic goal과 POMCP의 보상 목적을 맞추는 작업이 필요하다.
+현재 PO 문제는 `reward_milestones`로 작업 진척에 +10을 한 번씩 지급한다. Barman은 주문별 첫 재료·둘째 재료 투입, 혼합, 서빙이며 Cafe는 요구된 젓기와 냅킨 준비다. 처음부터 참인 항목, 단순 관측, 이동·집기·내려놓기, 동일 항목 재달성은 보상을 주지 않는다. 제약 실패는 -100이며 성공 여부는 전체 symbolic goal로 판정한다. 시간 비용·별도 최종 보상은 없다. 이 입력은 `TEMPORAL_PO3`를 사용하며, 앞 절의 v1/v2는 이전 모델의 이력이다.
+
+Barman PO에서는 작업 유도용 `grasp-needed` 조건·효과를 제거했다. 실제 `can-grasp`·물체 위치·손 상태가 허용하면 내려놓은 물체를 다시 집을 수 있다. 기존 reference FO·MDP는 당시 정의를 보존한다.
+
+Cafe PO의 `return-spoon`에서는 모든 작업 완료를 요구하던 다섯 조건을 제거했다. 해당 손이 숟가락을 들고 유휴 상태라면 작업 도중에도 내려놓을 수 있으며, 이후 다른 손으로 다시 집을 수 있다. 진행 중인 젓기 등으로 손이 점유된 경우에는 내려놓을 수 없다. 기존 reference FO·MDP의 과거 정의는 변경하지 않았다.
 
 ```bash
 ./run/run_pomcp_cpp.sh \
-  --domain code/data/benchmarks/09_barman_po/domain.yaml \
-  --problem code/data/benchmarks/09_barman_po/instance/p1.yaml \
+  --domain benchmark/barman_po/domain.yaml \
+  --problem benchmark/barman_po/instance/p1.yaml \
   --rollout random --belief-update tree
 ```
 
-상단 변수를 바꿔 실행한다면 `BENCHMARK`, `INSTANCE`, `ROLLOUT="random"`, `BELIEF_UPDATE="tree"`를 함께 설정한다. 기존 `reachable`/`factorized` 확장은 초기 hidden fact에 관한 가정이 있어, 행동으로 소모되는 이번 숨은 재고에 그대로 적용하지 않는다. 지원하지 않는 조합은 명시적으로 거부한다. 새 보충 알고리즘·MAP·rollout 규칙·보상 shaping은 추가하지 않았다.
+상단 변수를 바꿔 실행한다면 `BENCHMARK`, `INSTANCE`, `ROLLOUT="random"`, `BELIEF_UPDATE="tree"`를 함께 설정한다. 기존 `reachable`/`factorized` 확장은 초기 hidden fact에 관한 가정이 있어, 행동으로 소모되는 이번 숨은 재고에 그대로 적용하지 않는다. 지원하지 않는 조합은 명시적으로 거부한다. 중간 작업 보상은 입력 모델의 목적 정의이며 새 보충 알고리즘·MAP·rollout 규칙은 추가하지 않았다.
 
 검사는 초기 정답을 바꿔도 초기 행동 목록이 같은지, 같은 관측을 내는 다른 잔량 세계가 있는지, 재고가 실제로 소모되는지, 새 병 교체·사전 재고 검사로 목표 경로가 가능한지 확인한다. Nominal 전체 목표 경로는 명시적인 확률 1 테스트 fixture다. 실제 0.9/0.1에서 planner가 전부 풀었다는 결과는 아니다. POMCP 검색은 각 도메인 p1의 1회 결정 smoke만 확인했다.
 

@@ -21,8 +21,8 @@ from test_temporal_adapter import NativeEnv
 
 
 class DualArmPOTest(unittest.TestCase):
-    def env(self, benchmark, instance='p1', gin=None, stock=None, failures=()):
-        folder = ROOT / 'code/data/benchmarks' / benchmark
+    def env(self, benchmark, instance='p1', gin=None, stock=None, failures=(), observe_parent=False):
+        folder = ROOT / 'benchmark' / benchmark
         domain = yaml.safe_load((folder/'domain.yaml').read_text())
         problem = yaml.safe_load((folder/f'instance/{instance}.yaml').read_text())
         for name, action in domain['actions'].items():
@@ -35,6 +35,12 @@ class DualArmPOTest(unittest.TestCase):
             hidden.append(f'(bottle-dose{gin} gin-open)')
         if stock is not None:
             hidden[:] = ['(napkin-stocked supply1)'] if stock else []
+        if observe_parent:
+            # Test-only observation of the shared work, not a production sensor.
+            domain['actions']['stir-slow-task']['observation'] = {
+                'timing': 'at_end', 'model': 'exact_boolean_values',
+                'fluents': ['(napkin-ready ?c)', '(napkin-job-done)',
+                            '(napkin-pending ?c)', '(slow-task-pending ?c)']}
         with tempfile.TemporaryDirectory() as tmp:
             dp, pp = Path(tmp)/'domain.yaml', Path(tmp)/'p.yaml'
             dp.write_text(yaml.safe_dump(domain, sort_keys=False))
@@ -51,12 +57,12 @@ class DualArmPOTest(unittest.TestCase):
         return dict(observation['values'])
 
     def test_six_po_inputs_are_valid_and_have_nontrivial_priors(self):
-        for benchmark in ('09_barman_po', '10_cafe_po'):
-            folder = ROOT / 'code/data/benchmarks' / benchmark
+        for benchmark in ('barman_po', 'cafe_po'):
+            folder = ROOT / 'benchmark' / benchmark
             for i in range(1, 4):
                 with self.subTest(benchmark=benchmark, instance=i):
                     payload, meta = compile_yaml(folder/'domain.yaml', folder/f'instance/p{i}.yaml')
-                    self.assertTrue(payload.startswith('TEMPORAL_PO1\n'))
+                    self.assertTrue(payload.startswith('TEMPORAL_PO3\n'))
                     self.assertGreater(meta['prior_groups'], 0)
                     result = subprocess.run([str(binary_path()), '--temporal', '--check-input'],
                                             input=payload, text=True, capture_output=True, timeout=5)
@@ -67,7 +73,7 @@ class DualArmPOTest(unittest.TestCase):
         observations = {}
         available = []
         for level in range(3):
-            env = self.env('09_barman_po', gin=level)
+            env = self.env('barman_po', gin=level)
             available.append(env.available())
             grasp = env.perform('grasp left shot1')
             self.assertEqual(self.values(grasp), {})
@@ -88,7 +94,7 @@ class DualArmPOTest(unittest.TestCase):
 
     def test_bottle_stock_is_consumed_and_empty_bottle_does_not_resample(self):
         for level in range(3):
-            env = self.env('09_barman_po', gin=level)
+            env = self.env('barman_po', gin=level)
             env.perform('grasp left shot1')
             env.perform('fill-shot left right shot1 gin gin-open')
             measured = env.perform('inspect-bottle right gin-open')
@@ -100,7 +106,7 @@ class DualArmPOTest(unittest.TestCase):
                     self.assertTrue(self.values(fill)['(empty shot1)'])
 
     def test_fetching_new_bottle_recovers_from_shortage(self):
-        env = self.env('09_barman_po', gin=0)
+        env = self.env('barman_po', gin=0)
         env.perform('grasp left shot1')
         empty = env.perform('fill-shot left right shot1 gin gin-open')
         self.assertTrue(self.values(empty)['(empty shot1)'])
@@ -114,7 +120,7 @@ class DualArmPOTest(unittest.TestCase):
     def test_mechanical_failure_does_not_identify_initial_bottle_quantity(self):
         observations = []
         for level in range(3):
-            env = self.env('09_barman_po', gin=level, failures=['fill-shot'])
+            env = self.env('barman_po', gin=level, failures=['fill-shot'])
             env.perform('grasp left shot1')
             failure = env.perform('fill-shot left right shot1 gin gin-open')
             self.assertEqual(failure['observation']['outcomes'][0][1], 'failed')
@@ -123,7 +129,7 @@ class DualArmPOTest(unittest.TestCase):
         self.assertEqual(observations[1], observations[2])
 
     def test_new_mechanical_failure_replaces_previous_telemetry(self):
-        folder = ROOT/'code/data/benchmarks/09_barman_po'
+        folder = ROOT/'benchmark/barman_po'
         domain = yaml.safe_load((folder/'domain.yaml').read_text())
         for action in domain['actions'].values():
             for i, outcome in enumerate(action['transition']['outcomes']):
@@ -147,7 +153,7 @@ class DualArmPOTest(unittest.TestCase):
     def test_cafe_hidden_stock_is_not_an_applicability_or_observation_leak(self):
         lists, observations = [], []
         for stocked in (False, True):
-            env = self.env('10_cafe_po', stock=stocked)
+            env = self.env('cafe_po', stock=stocked)
             lists.append(env.available())
             pick = env.perform('pick-spoon left spoon1')
             self.assertEqual(self.values(pick), {})
@@ -158,7 +164,7 @@ class DualArmPOTest(unittest.TestCase):
         self.assertNotEqual(observations[0], observations[1])
 
     def test_late_stock_discovery_cannot_be_repaired_inside_six_second_stir(self):
-        env = self.env('10_cafe_po', stock=False)
+        env = self.env('cafe_po', stock=False)
         env.perform('pick-spoon left spoon1')
         env.step('start:stir-slow-task left spoon1 cup1')
         shortage = env.perform('prepare-napkin right cup1 supply1')
@@ -171,15 +177,52 @@ class DualArmPOTest(unittest.TestCase):
 
     def test_hold_start_feedback_remains_observed_without_revealing_inventory(self):
         for failed in (False, True):
-            env = self.env('10_cafe_po', stock=False, failures=['hold-cup'] if failed else [])
+            env = self.env('cafe_po', stock=False, failures=['hold-cup'] if failed else [])
             env.perform('pick-spoon left spoon1')
             event = env.step('start:hold-cup right cup1')
             self.assertEqual(self.values(event), {})
             self.assertEqual(event['observation']['outcomes'][0][1], 'failed' if failed else 'succeeded')
             self.assertEqual('start:stir-fast-held left spoon1 cup1' in env.available(), not failed)
+            if failed:
+                self.assertEqual(event['model_time'], 1)
+                self.assertEqual(event['observation']['completed'], ['hold-cup right cup1'])
+                self.assertNotIn('__advance__', env.available())
+                self.assertIn('start:inspect-napkins right supply1', env.available())
+                self.assertEqual(env.perform('inspect-napkins right supply1')['model_time'], 2)
+
+    def test_parent_failure_preserves_other_arms_work_and_consumed_stock(self):
+        env = self.env('cafe_po', stock=True, failures=['stir-slow-task'], observe_parent=True)
+        env.perform('pick-spoon left spoon1')
+        env.step('start:stir-slow-task left spoon1 cup1')
+        ready = env.perform('prepare-napkin right cup1 supply1')
+        self.assertTrue(self.values(ready)['(napkin-ready cup1)'])
+        end = env.step('__advance__')
+        self.assertEqual(end['environment_status'], 'running')
+        self.assertEqual(end['observation']['outcomes'], [['stir-slow-task left spoon1 cup1', 'failed']])
+        values = self.values(end)
+        self.assertTrue(values['(napkin-ready cup1)'])
+        self.assertTrue(values['(napkin-job-done)'])
+        self.assertFalse(values['(napkin-pending cup1)'])
+        self.assertTrue(values['(slow-task-pending cup1)'])
+        measured = env.perform('inspect-napkins right supply1')
+        self.assertFalse(self.values(measured)['(napkin-stocked supply1)'])
+        self.assertIn('start:stir-slow-task left spoon1 cup1', env.available())
+
+    def test_immediate_completion_is_rejected_for_end_outcomes_and_non_boolean_flag(self):
+        folder = ROOT/'benchmark/cafe_po'
+        for action, flag, message in [('pick-spoon', True, 'requires a start-time'),
+                                      ('hold-cup', 'true', 'must be Boolean')]:
+            with self.subTest(action=action):
+                domain = yaml.safe_load((folder/'domain.yaml').read_text())
+                domain['actions'][action]['transition']['outcomes'][1]['finish_at_start'] = flag
+                with tempfile.TemporaryDirectory() as tmp:
+                    dp = Path(tmp)/'domain.yaml'
+                    dp.write_text(yaml.safe_dump(domain))
+                    with self.assertRaisesRegex(ValueError, message):
+                        compile_yaml(dp, folder/'instance/p1.yaml')
 
     def test_successful_work_can_finish_without_forcing_prior_stock_inspection(self):
-        env = self.env('10_cafe_po', stock=True)
+        env = self.env('cafe_po', stock=True)
         env.perform('pick-spoon left spoon1')
         env.step('start:hold-cup right cup1')
         for action in ['stir-fast-held left spoon1 cup1', 'stir-fast left spoon1 cup1',
@@ -193,7 +236,7 @@ class DualArmPOTest(unittest.TestCase):
         self.assertEqual(env.perform('return-spoon left spoon1')['environment_status'], 'solved')
 
     def test_old_initial_factor_filter_rejects_changing_hidden_inventory(self):
-        folder = ROOT/'code/data/benchmarks/09_barman_po'
+        folder = ROOT/'benchmark/barman_po'
         payload, _ = compile_yaml(folder/'domain.yaml', folder/'instance/p1.yaml')
         result = subprocess.run([str(binary_path()), '--temporal', '--belief-update', 'reachable'],
                                 input=payload, text=True, capture_output=True, timeout=5)
@@ -203,7 +246,7 @@ class DualArmPOTest(unittest.TestCase):
     def test_nominal_contingent_goal_witnesses_for_all_six_instances(self):
         for instance in ('p1', 'p2', 'p3'):
             with self.subTest(domain='barman', instance=instance):
-                env = self.env('09_barman_po', instance)
+                env = self.env('barman_po', instance)
                 active = {i: i+'-open' for i in ('gin', 'tonic', 'juice')}
                 def fill(shot, ingredient):
                     bottle = active[ingredient]
@@ -230,7 +273,7 @@ class DualArmPOTest(unittest.TestCase):
                     final = env.perform(f'leave {hand} shaker1')
                 self.assertEqual(final['environment_status'], 'solved')
             with self.subTest(domain='cafe', instance=instance):
-                env = self.env('10_cafe_po', instance)
+                env = self.env('cafe_po', instance)
                 measured = env.perform('inspect-napkins right supply1')
                 if not self.values(measured)['(napkin-stocked supply1)']:
                     env.perform('fetch-napkins right supply1 pack1')

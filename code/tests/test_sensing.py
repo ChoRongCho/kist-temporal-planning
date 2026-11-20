@@ -15,7 +15,7 @@ from baseline_common.inputs import load, record
 from baseline_common.sensing import ObservationRequired, SensingWorld, load_environment
 from baseline_runtime.model import Decision
 
-FOLDER = CODE/'data/benchmarks/fixtures/01_tomato_harvesting'
+FOLDER = CODE.parent/'benchmark/fixtures/01_tomato_harvesting'
 
 
 def public():

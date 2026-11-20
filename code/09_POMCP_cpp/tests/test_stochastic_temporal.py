@@ -13,7 +13,7 @@ ROOT = BASE.parents[1]
 sys.path.insert(0, str(BASE))
 from pomcp_cpp.cpp_backend import binary_path
 from pomcp_cpp.temporal_input import compile_yaml
-BENCH = ROOT / 'code/data/benchmarks/03_tomato_po'
+BENCH = ROOT / 'benchmark/tomato_po'
 
 
 class StochasticTemporalTest(unittest.TestCase):

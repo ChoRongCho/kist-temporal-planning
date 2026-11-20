@@ -20,7 +20,7 @@ import tempfile
 import time
 
 ROOT=Path(__file__).resolve().parents[2]
-UPSTREAM=ROOT/'code/01_TP_MCTS_UPSTREAM'
+UPSTREAM=ROOT/'code/reference/01_TP_MCTS_UPSTREAM'
 CPP=ROOT/'code/01_TP_MCTS_CPP'
 MANIFEST=ROOT/'code/data/paper/manifest.json'
 

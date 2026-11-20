@@ -25,7 +25,7 @@ if [[ -n "$REPLAY" ]]; then
 fi
 cd "$project_root"
 exec "$PYTHON" -B code/tools/run_mdp_env.py \
-  --domain "code/data/benchmarks/$BENCHMARK/domain.yaml" \
-  --problem "code/data/benchmarks/$BENCHMARK/instance/$INSTANCE.yaml" \
+  --domain "benchmark/reference/$BENCHMARK/domain.yaml" \
+  --problem "benchmark/reference/$BENCHMARK/instance/$INSTANCE.yaml" \
   --seed "$SEED" --cpus "$CPU_CORES" --memory-gib "$MEMORY_GIB" \
   --time-limit "$TIME_LIMIT" "${replay_args[@]}" "$@"

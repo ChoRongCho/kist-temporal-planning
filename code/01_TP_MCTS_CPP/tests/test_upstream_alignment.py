@@ -12,7 +12,7 @@ import unittest
 
 PLANNER=Path(__file__).resolve().parents[1]
 ROOT=PLANNER.parents[1]
-UPSTREAM=ROOT/'code/01_TP_MCTS_UPSTREAM'
+UPSTREAM=ROOT/'code/reference/01_TP_MCTS_UPSTREAM'
 sys.path.insert(0,str(PLANNER))
 from tp_mcts_cpp.cpp_backend import CppPlanner
 from tp_mcts_cpp.native_binary import online_binary
@@ -75,7 +75,7 @@ class UpstreamTests(unittest.TestCase):
             self.assertEqual(original.replace('unified_planning','tp_mcts_cpp.vendor_model'),frozen,name)
 
     def test_actual_finite_tomato_input_decisions_match_github_python(self):
-        folder=ROOT/'code/data/benchmarks/01_tomato_fo'
+        folder=ROOT/'benchmark/reference/01_tomato_fo'
         adapter=FiniteInput(folder/'domain.pddl',folder/'instance/p1.pddl')
         problem=adapter.compile(package=(self.up,self.reference[1]))
         # Compare the exact same converted model, in compiler milliseconds,
@@ -155,7 +155,7 @@ class UpstreamTests(unittest.TestCase):
                     self.assertFalse(any('agenda' in v.name for v in adapter.variants))
 
     def test_numeric_updates_keep_the_original_start_and_end_phases(self):
-        folder=ROOT/'code/data/benchmarks/01_tomato_fo'
+        folder=ROOT/'benchmark/reference/01_tomato_fo'
         adapter=FiniteInput(folder/'domain.pddl',folder/'instance/p1.pddl')
         press=[v for v in adapter.variants if not v.calendar and adapter.physical.actions[v.original].schema=='press_water_switch']
         self.assertTrue(press)
@@ -166,7 +166,7 @@ class UpstreamTests(unittest.TestCase):
         place=[v for v in adapter.variants if not v.calendar and adapter.physical.actions[v.original].schema=='place_in_basket']
         self.assertTrue(any((adapter.number_fact(('basket-count','basket1'),5),True) in v.effects['end'] for v in place))
         self.assertFalse(any((adapter.number_fact(('basket-count','basket1'),6),True) in v.effects['end'] for v in place))
-        folder=ROOT/'code/data/benchmarks/02_butler_fo'
+        folder=ROOT/'benchmark/reference/02_butler_fo'
         butler=FiniteInput(folder/'domain.pddl',folder/'instance/p1.pddl')
         self.assertIn(('loaded-count','laundry1'),butler.bookkeeping)
         self.assertNotIn(('loaded-count','laundry1'),butler.bounds)

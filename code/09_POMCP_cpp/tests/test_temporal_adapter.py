@@ -17,7 +17,7 @@ from pomcp_cpp.cpp_backend import binary_path
 from pomcp_cpp.temporal_input import compile_yaml
 from temporal_test_support import nominal_domain, compile_nominal
 
-BENCH = ROOT / 'code/data/benchmarks/03_tomato_po'
+BENCH = ROOT / 'benchmark/tomato_po'
 
 
 class NativeEnv:
@@ -58,7 +58,9 @@ class NativeEnv:
             event = self.step('__advance__')
             assert event['environment_status'] == 'running', event
         else: raise AssertionError('Action never enabled: ' + action)
-        assert self.step(command)['event'] == 'step'
+        event = self.step(command)
+        assert event['event'] == 'step'
+        if action in event['observation']['completed']: return event
         for _ in range(30):
             event = self.step('__advance__')
             assert event['event'] == 'step', event
@@ -163,6 +165,9 @@ class TemporalAdapterTest(unittest.TestCase):
         sensor_end = env.step('__advance__')
         self.assertEqual(sensor_end['model_time'], 37)
         self.assertEqual(sensor_end['observation']['completed'], ['inspect_ripeness t01 row1'])
+        # Keep the unrelated mandatory hive opening while testing the cooldown.
+        env.perform('navigate row1 depot')
+        env.perform('open_hive hive1 depot')
         self.assertEqual(env.step('__advance__')['model_time'], 600)
         self.assertEqual(env.step('__advance__')['model_time'], 1835)
 
@@ -174,6 +179,9 @@ class TemporalAdapterTest(unittest.TestCase):
         first = env.perform('press_water_switch stem1 row1')
         self.assertEqual(first['model_time'], 35)
         self.assertEqual(env.step('start:press_water_switch stem1 row1')['event'], 'rejected')
+        env.perform('navigate row1 depot')
+        env.perform('open_hive hive1 depot')
+        env.perform('navigate depot row1')
         self.assertEqual(env.step('__advance__')['model_time'], 600)
         self.assertNotIn('start:press_water_switch stem1 row1', env.available())
         self.assertEqual(env.step('__advance__')['model_time'], 1835)

@@ -35,6 +35,8 @@ struct TransitionOutcome {
     bool restore_start = false;
     std::vector<DelayedEffects> delayed;
     std::vector<Effect> completion_effects;
+    // A failed initiation may end immediately; successful holds retain duration.
+    bool finish_at_start = false;
 };
 struct TemporalAction {
     std::string name;
@@ -46,10 +48,17 @@ struct TemporalAction {
     std::vector<std::pair<Expr, int>> observations;
     bool observe_outcome = false;
     bool transition_at_start = false;
+    // Deterministic equipment process: starts when its trigger is enabled,
+    // without becoming an agent decision or occupying the robot by itself.
+    bool automatic = false;
 };
 struct Alternative { double probability; std::vector<int> truth; };
 struct PriorGroup { std::vector<int> fluents; std::vector<Alternative> alternatives; };
+struct PriorPopulation { std::vector<int> groups, counts; };
+class CountedPrior;
 struct CalendarEvent { Tick time; Effect effect; };
+struct RewardMilestone { std::string name; Expr condition; double reward; };
+struct GoalDeadline { std::string name; Tick time; Expr condition; };
 struct TemporalDefinition {
     Tick scale;
     double failure_penalty = 0;
@@ -58,14 +67,20 @@ struct TemporalDefinition {
     std::vector<double> numeric_initial;
     std::vector<int> public_initial;
     std::vector<PriorGroup> groups;
+    std::vector<PriorPopulation> populations;
     std::vector<TemporalAction> actions;
     std::vector<CalendarEvent> calendar;
     std::vector<Expr> goals;
+    std::vector<RewardMilestone> reward_milestones;
+    std::vector<GoalDeadline> goal_deadlines;
 };
 struct TemporalInput {
     std::shared_ptr<TemporalDefinition> definition;
     // Used only by Environment construction. Not stored in the model definition.
     std::vector<int> environment_hidden;
+    // Public identity, separate from transition rules and private world state.
+    // Empty for legacy, untagged native inputs.
+    std::string domain_name, instance_name;
 };
 struct RestoreFact { int index; unsigned char truth, modified; signed char known; };
 struct RestoreNumber { int index; double adjustment; };
@@ -88,6 +103,8 @@ struct TemporalState final : State {
     std::vector<std::vector<int>> nonterminal_goal_constraints;
     std::vector<Pending> pending;
     std::vector<ScheduledEffects> scheduled;
+    // Episode bookkeeping, copied with a particle; never an action guard.
+    std::vector<unsigned char> rewarded_milestones;
     std::string status = "running", reason;
     StatePtr clone() const override;
     std::string key() const override;
@@ -109,6 +126,7 @@ public:
     Particles posterior(const StatePtr&, const Action&, const Feedback&, std::size_t count,
                         Random&, double time_budget_seconds = 0) const;
     void validate_reachable_filter() const;
+    double counted_prior_mass(const TemporalState&, const std::function<void()>& budget = {}) const;
     Particles reachable_posterior(const Particles&, const Action&, const Feedback&,
                                  std::size_t count, Random&, FilterDiagnostics&,
                                  double time_budget_seconds = 0) const;
@@ -131,10 +149,14 @@ private:
     mutable bool cache_enabled_ = false;
     mutable bool reachable_validated_ = false;
     mutable std::unordered_map<std::string, std::vector<Action>> action_cache_;
+    mutable std::unordered_map<std::string, std::shared_ptr<CountedPrior>> counted_prior_cache_;
+    const CountedPrior& counted_prior(const TemporalState&) const;
     TemporalState initial_common() const;
+    void initialize_milestones(TemporalState&) const;
     void infer(TemporalState&) const;
     void record_goal_feedback(TemporalState&) const;
     bool can_start(const TemporalState&, int action) const;
+    std::string activate_automatic(TemporalState&) const;
     Tick next_time(const TemporalState&) const;
 };
 struct Feedback {

@@ -11,7 +11,7 @@ import unittest
 
 CODE = Path(__file__).resolve().parents[1]
 for folder in ['00_changmin', '02_HOPS', '03_OnPlan', '04_RAE_UPOM']:
-    sys.path.insert(0, str(CODE / folder))
+    sys.path.insert(0, str(CODE / 'reference' / folder))
 from baseline_runtime.input import build, load_bundle, load_scenario, read_json
 from baseline_runtime.model import Action, Case, Cleanup, Decision, Event, Goal, Group, Model, Outcome, State, World
 from baseline_runtime.paths import DATA_ROOT, bundle_paths
@@ -199,7 +199,7 @@ class InputAndCLITests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             for folder in ['02_HOPS', '03_OnPlan', '04_RAE_UPOM']:
                 output = Path(tmp) / (folder + '.json')
-                result = subprocess.run([sys.executable, str(CODE/folder/'main.py'),
+                result = subprocess.run([sys.executable, str(CODE/'reference'/folder/'main.py'),
                     '--iterations', '20', '--search-time', '.05', '--depth', '30',
                     '--output', str(output)], cwd=tmp, capture_output=True, text=True, timeout=30)
                 self.assertIn(result.returncode, (0, 1), result.stderr)
@@ -225,7 +225,7 @@ class InputAndCLITests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             for folder in ['02_HOPS','03_OnPlan','04_RAE_UPOM']:
                 output=Path(tmp)/(folder+'.json')
-                p=subprocess.run([sys.executable,str(CODE/folder/'main.py'),
+                p=subprocess.run([sys.executable,str(CODE/'reference'/folder/'main.py'),
                     '--scenario',str(DATA/'stochastic_retry.json'),'--iterations','100',
                     '--search-time','2','--depth','30','--output',str(output)],
                     cwd=tmp,capture_output=True,text=True,timeout=30)

@@ -8,7 +8,7 @@
 
 ## 받아온 원본
 
-`code/01_TP_MCTS_UPSTREAM/`에 해당 커밋의 코드·문서 101개 파일을 직접 받았다. `git clone`은 실행 환경의 자동 승인 검토 timeout으로 실행되지 않아 GitHub 연결 도구로 파일을 받았다. 각 파일을 Git tree의 blob SHA-1로 검증했다. 대용량 생성 pickle, 과거 실험 로그와 PDF는 제외했다. [원본 파일 manifest](upstream_source.json). 원본 파일 자체는 수정하지 않았다.
+`code/reference/01_TP_MCTS_UPSTREAM/`에 해당 커밋의 코드·문서 101개 파일을 직접 받았다. `git clone`은 실행 환경의 자동 승인 검토 timeout으로 실행되지 않아 GitHub 연결 도구로 파일을 받았다. 각 파일을 Git tree의 blob SHA-1로 검증했다. 대용량 생성 pickle, 과거 실험 로그와 PDF는 제외했다. [원본 파일 manifest](upstream_source.json). 원본 파일 자체는 수정하지 않았다.
 
 ## 발견한 차이와 수정
 

@@ -18,7 +18,7 @@ from test_temporal_adapter import NativeEnv
 
 class FullyObservedMDPTest(unittest.TestCase):
     def env(self, benchmark, failures=(), instance='p1'):
-        folder = ROOT / 'code/data/benchmarks' / benchmark
+        folder = ROOT / 'benchmark/reference' / benchmark
         domain = yaml.safe_load((folder / 'domain.yaml').read_text())
         for name, action in domain['actions'].items():
             for outcome in action['transition']['outcomes']:
@@ -41,9 +41,9 @@ class FullyObservedMDPTest(unittest.TestCase):
         sys.path.insert(0, str(ROOT / 'code/tools'))
         from validate_fo_plan import parse, section
         for mdp, fo in [('07_barman_mdp', '05_barman_fo'), ('08_cafe_mdp', '06_cafe_fo')]:
-            folder = ROOT / 'code/data/benchmarks' / mdp
+            folder = ROOT / 'benchmark/reference' / mdp
             domain = yaml.safe_load((folder / 'domain.yaml').read_text())
-            source = parse(ROOT / 'code/data/benchmarks' / fo / 'domain.pddl')
+            source = parse(ROOT / 'benchmark/reference' / fo / 'domain.pddl')
             originals = {a[1]: dict(zip(a[2::2], a[3::2])) for a in source[2:] if a[0] == ':durative-action'}
             for name, action in domain['actions'].items():
                 self.assertEqual(action['duration'], int(originals[name][':duration'][2]))
@@ -62,7 +62,7 @@ class FullyObservedMDPTest(unittest.TestCase):
                     payload, meta = compile_yaml(folder/'domain.yaml', folder/f'instance/p{i}.yaml')
                     self.assertEqual(meta['prior_groups'], 0)
                     mdp_problem = yaml.safe_load((folder/f'instance/p{i}.yaml').read_text())
-                    fo_problem = parse(ROOT/'code/data/benchmarks'/fo/f'instance/p{i}.pddl')
+                    fo_problem = parse(ROOT/'benchmark/reference'/fo/f'instance/p{i}.pddl')
                     self.assertEqual(mdp_problem['objects'], section(fo_problem, ':objects')[1:])
                     self.assertCountEqual(mdp_problem['initial_state']['facts'],
                                           [flat(f) for f in section(fo_problem, ':init')[1:]])
@@ -80,11 +80,21 @@ class FullyObservedMDPTest(unittest.TestCase):
         self.assertEqual(event['model_time'], 1)
         self.assertEqual(event['observation']['outcomes'], [['hold-cup right cup1', 'failed']])
         self.assertFalse(facts['(cup-held cup1)'])
-        self.assertFalse(facts['(hand-idle right)'])
+        self.assertTrue(facts['(hand-idle right)'])
+        self.assertTrue(facts['(handempty right)'])
+        self.assertEqual(event['observation']['active_actions'], [])
+        self.assertEqual(event['observation']['completed'], ['hold-cup right cup1'])
         self.assertNotIn('start:stir-fast-held left spoon1 cup1', env.available())
+        self.assertNotIn('__advance__', env.available())
+        self.assertIn('start:hold-cup right cup1', env.available())
+        retry = env.perform('hold-cup right cup1')
+        self.assertEqual(retry['model_time'], 1)
+        self.assertEqual(retry['observation']['active_actions'], [])
+        # The other arm's next operation starts at the same model time; the
+        # failed initiation must not leave an eight-second pending timer.
+        env.step('start:stir-fast left spoon1 cup1')
         event = env.step('__advance__')
-        self.assertEqual(event['model_time'], 9)
-        self.assertTrue(self.values(event)['(hand-idle right)'])
+        self.assertEqual(event['model_time'], 3)
 
     def test_successful_support_and_stir_overlap(self):
         env = self.env('08_cafe_mdp')
@@ -103,7 +113,7 @@ class FullyObservedMDPTest(unittest.TestCase):
 
     def test_failed_support_cleanup_does_not_overwrite_other_hand_support(self):
         # Only the left-hand grounding fails in this fixture.
-        folder = ROOT / 'code/data/benchmarks/08_cafe_mdp'
+        folder = ROOT / 'benchmark/reference/08_cafe_mdp'
         domain = yaml.safe_load((folder/'domain.yaml').read_text())
         for action in domain['actions'].values():
             action['transition']['outcomes'][0]['probability'] = 1
@@ -172,14 +182,25 @@ class FullyObservedMDPTest(unittest.TestCase):
         env = self.env('08_cafe_mdp', failures=['stir-slow-task'])
         env.perform('pick-spoon left spoon1')
         for attempt in range(2):
-            env.step('start:stir-slow-task left spoon1 cup1')
+            start = env.step('start:stir-slow-task left spoon1 cup1')
+            self.assertFalse(self.values(start)['(napkin-ready cup1)'])
+            self.assertFalse(self.values(start)['(napkin-job-done)'])
+            self.assertTrue(self.values(start)['(napkin-pending cup1)'])
             env.step('start:prepare-napkin right cup1')
             ready = env.step('__advance__')
             self.assertTrue(self.values(ready)['(napkin-ready cup1)'])
             end = env.step('__advance__')
             self.assertEqual(end['environment_status'], 'running')
-            self.assertFalse(self.values(end)['(napkin-ready cup1)'])
-            self.assertTrue(self.values(end)['(napkin-pending cup1)'])
+            facts = self.values(end)
+            self.assertTrue(facts['(napkin-ready cup1)'])
+            self.assertTrue(facts['(napkin-job-done)'])
+            self.assertFalse(facts['(napkin-pending cup1)'])
+            self.assertTrue(facts['(slow-task-pending cup1)'])
+            self.assertTrue(facts['(hand-idle left)'])
+            self.assertTrue(facts['(hand-idle right)'])
+            self.assertTrue(facts['(cup-idle cup1)'])
+            self.assertFalse(facts['(stirring-slow-task cup1)'])
+            self.assertFalse(facts['(slow-task-job-done)'])
 
     def test_all_six_nominal_goal_paths_in_native_env(self):
         for instance in ('p1', 'p2', 'p3'):

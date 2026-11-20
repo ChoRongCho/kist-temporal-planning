@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ===== 여기만 수정 =====
 PYTHON="${PYTHON:-python3}"
-BENCHMARK="03_tomato_po" # 09_barman_po / 10_cafe_po: ROLLOUT=random, BELIEF_UPDATE=tree
+BENCHMARK="tomato_po" # barman_po / cafe_po: ROLLOUT=random, BELIEF_UPDATE=tree
 INSTANCE="p1"
 SIMULATIONS=512
 MAX_DEPTH=40
@@ -22,8 +22,8 @@ set -euo pipefail
 project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$project_root"
 exec "$PYTHON" -B code/09_POMCP_cpp/main.py \
-  --domain "code/data/benchmarks/$BENCHMARK/domain.yaml" \
-  --problem "code/data/benchmarks/$BENCHMARK/instance/$INSTANCE.yaml" \
+  --domain "benchmark/$BENCHMARK/domain.yaml" \
+  --problem "benchmark/$BENCHMARK/instance/$INSTANCE.yaml" \
   --sims "$SIMULATIONS" --depth "$MAX_DEPTH" --steps "$STEPS" \
   --particles "$PARTICLES" --seed "$SEED" --discount "$DISCOUNT" \
   --rollout "$ROLLOUT" \

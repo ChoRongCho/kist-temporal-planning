@@ -1,6 +1,6 @@
 # PDTS/IPDTS 공통 데이터
 
-`pdts-ipdts-1`은 추상 작업 시스템(ATS)과 명시적인 global Büchi/local NFA를 표현한다. Python [실행기](../../../06_PDTS_IPDTS/main.py)가 사용한다. 아래 파일들은 직접 만든 기능 검증 예제이며 원 논문의 실험 데이터를 복제한 것은 아니다.
+`pdts-ipdts-1`은 추상 작업 시스템(ATS)과 명시적인 global Büchi/local NFA를 표현한다. Python [실행기](../../../reference/06_PDTS_IPDTS/main.py)가 사용한다. 아래 파일들은 직접 만든 기능 검증 예제이며 원 논문의 실험 데이터를 복제한 것은 아니다.
 
 | 파일 | 상황 | 기대 결과 |
 |---|---|---|
@@ -11,8 +11,8 @@
 | [blocked_region.json](blocked_region.json) | 필수 작업 `ap2` 구역 차단 | `no_plan` 반환 |
 
 ```bash
-python3 code/06_PDTS_IPDTS/main.py --native
-python3 code/06_PDTS_IPDTS/main.py --native \
+python3 code/reference/06_PDTS_IPDTS/main.py --native
+python3 code/reference/06_PDTS_IPDTS/main.py --native \
   --instance baselines/pdts_ipdts/coupled_request.json \
   --output code/results/pdts_ipdts_coupled.json
 ```

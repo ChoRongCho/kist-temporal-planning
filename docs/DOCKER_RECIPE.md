@@ -317,3 +317,7 @@ Docker는 여러 컨테이너를 동시에 실행할 수 있다. 이 프로젝�
 exit                      # 나오기
 ./run_docker.sh --rebuild  # 환경 설정·패키지를 바꿨을 때 갱신
 ```
+
+## 2026-11-20 폴더 정리 후 경로
+
+기존 `code/00_changmin`은 `code/reference/00_changmin`으로 이동했다. 루트 requirements·Dockerfile COPY·dockerignore 부모 허용 경로도 함께 갱신했다. PO 실행 입력은 루트 `benchmark/`, 공통 명령은 `./run/run_po.sh`다. 이미 설치된 의존성은 같고, 코드·입력은 bind mount이므로 이번 경로 정리만으로 기존 Docker 이미지를 다시 빌드할 필요는 없다. 새 빌드에서는 새 requirements 경로를 사용한다.

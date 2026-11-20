@@ -44,7 +44,7 @@
 
 ## 제약값의 출처와 확인할 차이
 
-마감시한은 공개 코드의 [runexpMain](../../00_changmin/vendor/runexpMain) 상수값을 사용했다. 모든 생성 인자와 소스 파일 SHA-256은 [manifest.json](manifest.json)에 기록했다.
+마감시한은 공개 코드의 [runexpMain](../../reference/00_changmin/vendor/runexpMain) 상수값을 사용했다. 모든 생성 인자와 소스 파일 SHA-256은 [manifest.json](manifest.json)에 기록했다.
 
 - Stuck Car(1): 15초, Stuck Car(2): 20초.
 - NASA Rover: 35초, Machine Shop: 27초.
@@ -101,7 +101,7 @@ TEMPORAL_DOCKER_IMAGE=tp-mcts:local ./run_docker.sh python3 -B code/tools/verify
 프로젝트 루트에서 Stuck Car(1)을 실행하는 예다.
 
 ```bash
-bash code/00_changmin/scripts/run_in_docker.sh \
+bash code/reference/00_changmin/scripts/run_in_docker.sh \
   python3 /work/main.py \
   --domain /data/paper/01_stuck_car_1/domain.pddl \
   --problem /data/paper/01_stuck_car_1/problem.pddl \
@@ -115,19 +115,19 @@ bash code/00_changmin/scripts/run_in_docker.sh \
 
 ## 생성·검증
 
-- [생성 스크립트](../../00_changmin/scripts/tools/export_instances.py): 원본 생성자와 Grounder로 만든 문제를 세 파일로 내보낸다.
-- [인스턴스 정의](../../00_changmin/scripts/tools/paper_instances.py): 표의 25개 행, 원본 생성 인자와 마감시한.
-- [검증 스크립트](../../00_changmin/scripts/tools/verify_instances.py): 파일을 다시 읽어 원본과 비교한다.
+- [생성 스크립트](../../reference/00_changmin/scripts/tools/export_instances.py): 원본 생성자와 Grounder로 만든 문제를 세 파일로 내보낸다.
+- [인스턴스 정의](../../reference/00_changmin/scripts/tools/paper_instances.py): 표의 25개 행, 원본 생성 인자와 마감시한.
+- [검증 스크립트](../../reference/00_changmin/scripts/tools/verify_instances.py): 파일을 다시 읽어 원본과 비교한다.
 - [입력 변환 검증 결과](verification.json) · [모듈화 후 원본 비교 결과](modular_verification.json): 인스턴스별 검사 수와 결과.
 
 기존 Docker 이미지에서 읽기 전용으로 검증을 다시 실행할 수 있다.
 
 ```bash
-bash code/00_changmin/scripts/run_in_docker.sh \
+bash code/reference/00_changmin/scripts/run_in_docker.sh \
   python3 -m scripts.tools.verify_instances
 ```
 
-생성 스크립트는 `--output` 경로에 쓴다. 기본 실행 스크립트는 읽기 전용 마운트이므로 재생성할 때는 별도의 쓰기 가능한 출력 경로를 마운트하거나, 의존성이 준비된 Python 환경에서 `cd code/00_changmin
+생성 스크립트는 `--output` 경로에 쓴다. 기본 실행 스크립트는 읽기 전용 마운트이므로 재생성할 때는 별도의 쓰기 가능한 출력 경로를 마운트하거나, 의존성이 준비된 Python 환경에서 `cd code/reference/00_changmin
 python3 -m scripts.tools.export_instances`를 실행한다.
 
 실제 검증 결과: **25/25 통과**. 행동·명제 수가 모두 표와 같았고, 초기값·목표·행동 종류·지속시간·조건·결정적 효과·확률 효과의 선언·컴파일 후 이벤트를 비교했다. 확률 조건의 전체 참·거짓 조합에 배경 상태 4종을 적용한 비교 **2,560건**, STN 후보 구간 비교 **2,322건**, 같은 난수로 진행한 쌍별 실행 단계 **266건**도 통과했다.

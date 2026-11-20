@@ -28,7 +28,7 @@ class DualArmFOTest(unittest.TestCase):
         ]) + '\n'
 
     def validate_cafe(self, instance, text):
-        folder = ROOT / 'code/data/benchmarks/06_cafe_fo'
+        folder = ROOT / 'benchmark/reference/06_cafe_fo'
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'plan.txt'
             path.write_text(text)
@@ -65,7 +65,7 @@ class DualArmFOTest(unittest.TestCase):
         categories = {'hand', 'container', 'beverage', 'shot', 'shaker',
                       'ingredient', 'cocktail', 'cup', 'spoon'}
         for name in ('05_barman_fo', '06_cafe_fo'):
-            folder = ROOT / 'code/data/benchmarks' / name
+            folder = ROOT / 'benchmark/reference' / name
             domain = parse(folder / 'domain.pddl')
             self.assertFalse(any(x[0] == ':types' for x in domain[2:]))
             for action in domain[2:]:

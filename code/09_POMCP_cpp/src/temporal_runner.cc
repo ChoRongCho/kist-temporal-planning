@@ -1,4 +1,5 @@
 #include "pomcp/temporal.h"
+#include "pomcp/envs/domain_env.h"
 #include "pomcp/protocol.h"
 #include "pomcp/random.h"
 #include "pomcp/tomato_rollout.h"
@@ -29,11 +30,16 @@ int run_temporal(std::istream& in, std::ostream& out, Config config, int steps, 
     if (particles <= 0 || steps <= 0) throw std::runtime_error("Particle/step counts must be positive");
     if (belief_update != "tree" && belief_update != "factorized" && belief_update != "reachable") throw std::runtime_error("Unknown belief update mode");
     auto input = read_temporal(in);
-    TemporalModel model(input.definition);
+    auto model_owner = std::make_shared<TemporalModel>(input.definition);
+    const auto& model = *model_owner;
     const auto& d = model.definition();
+    const auto& profile = environment_profile(input.domain_name);
     if (check_only) {
         out << "{\"event\":\"result\",\"status\":\"input_valid\",\"ground_actions\":" << d.actions.size()
-            << ",\"facts\":" << d.facts.size() << ",\"prior_groups\":" << d.groups.size() << '}' << std::endl;
+            << ",\"facts\":" << d.facts.size() << ",\"prior_groups\":" << d.groups.size()
+            << ",\"environment\":";
+        string(out, profile.type); out << ",\"domain\":"; string(out, input.domain_name);
+        out << ",\"instance\":"; string(out, input.instance_name); out << '}' << std::endl;
         return 0;
     }
     if (d.fully_observed && !replay)
@@ -41,7 +47,7 @@ int run_temporal(std::istream& in, std::ostream& out, Config config, int steps, 
     if (belief_update == "factorized" && model.has_stochastic_transitions())
         throw std::runtime_error("factorized belief update supports deterministic transitions only; use tree for stochastic actions");
     if (belief_update == "reachable") model.validate_reachable_filter();
-    Environment env(model, input.environment_hidden, environment_seed);
+    auto env = make_environment(model_owner, input, environment_seed);
     // Ground truth leaves scope before the planner and its particles are built.
     input.environment_hidden.clear(); input.environment_hidden.shrink_to_fit();
     PythonRandom random(seed);
@@ -62,7 +68,9 @@ int run_temporal(std::istream& in, std::ostream& out, Config config, int steps, 
         << ",\"particles\":" << particles << ",\"time_scale\":" << d.scale << ",\"rollout_policy\":";
     string(out, rollout_mode); out << ",\"belief_update\":"; string(out, belief_update);
     out << ",\"prior_visits\":" << (rollout_mode == "tomato" ? guide_prior_visits : 0)
-        << ",\"tree_action_order\":\"model\",\"tree_rejuvenation\":\"none\",\"extra_search_batches\":false}" << std::endl;
+        << ",\"tree_action_order\":\"model\",\"tree_rejuvenation\":\"none\",\"extra_search_batches\":false,\"environment\":";
+    string(out, env->profile().type); out << ",\"domain\":"; string(out, env->domain_name());
+    out << ",\"instance\":"; string(out, env->instance_name()); out << '}' << std::endl;
     double total_reward = 0;
     int decisions = 0, rejected = 0;
     std::string status = "step_limit", reason;
@@ -73,10 +81,10 @@ int run_temporal(std::istream& in, std::ostream& out, Config config, int steps, 
         int simulations = 0, search_batches = 0;
         if (replay) {
             std::string command;
-            if (!(in >> command)) { status = env.status() == "running" ? "replay_complete" : env.status(); break; }
+            if (!(in >> command)) { status = env->status() == "running" ? "replay_complete" : env->status(); break; }
             if (command == "ACTIONS") {
                 out << "{\"event\":\"available_actions\",\"actions\":[";
-                auto actions = env.available_actions();
+                auto actions = env->available_actions();
                 for (std::size_t k = 0; k < actions.size(); ++k) {
                     if (k) out << ','; string(out, actions[k]);
                 }
@@ -122,13 +130,13 @@ int run_temporal(std::istream& in, std::ostream& out, Config config, int steps, 
             }
         }
         Feedback feedback;
-        try { feedback = env.step(action); }
+        try { feedback = env->step(action); }
         catch (const std::exception& e) {
             if (!replay) { status = "invalid_action"; reason = e.what(); break; }
             ++rejected;
             out << "{\"event\":\"rejected\",\"status\":\"invalid_action\",\"action\":";
             string(out, action); out << ",\"reason\":"; string(out, e.what());
-            out << ",\"model_time\":" << double(env.now()) / d.scale << '}' << std::endl;
+            out << ",\"model_time\":" << double(env->now()) / d.scale << '}' << std::endl;
             continue;
         }
         ++decisions;
@@ -195,7 +203,7 @@ int run_temporal(std::istream& in, std::ostream& out, Config config, int steps, 
     out << "{\"event\":\"result\",\"status\":"; string(out, status);
     out << ",\"reason\":"; string(out, reason);
     out << ",\"decisions\":" << decisions << ",\"rejected\":" << rejected
-        << ",\"total_reward\":" << total_reward << ",\"model_time\":" << double(env.now()) / d.scale << '}' << std::endl;
+        << ",\"total_reward\":" << total_reward << ",\"model_time\":" << double(env->now()) / d.scale << '}' << std::endl;
     return status == "invalid_action" ? 1 : 0;
 }
 } // namespace pomcp

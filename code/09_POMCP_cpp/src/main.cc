@@ -31,7 +31,7 @@ int main(int argc, char** argv) {
                     "  --tiger --sims N --depth N --steps N --particles N --seed N --noise P\n"
                     "  --planning-time SECONDS (used only if --sims <= 0)\n"
                     "  --discount G --exploration C\n  --server (POMCP1 fixture protocol)\n"
-                    "  --temporal / --temporal-replay (TOMATO_PO5, TEMPORAL_MDP1 or TEMPORAL_PO1 stdin)\n"
+                    "  --temporal / --temporal-replay (TOMATO_PO5 or TEMPORAL_MDP/PO v1-v4 stdin)\n"
                     "  --belief-update tree|factorized|reachable (Tomato posterior update)\n"
                     "  --env-seed N (environment RNG; YAML runner derives it from --seed if omitted)\n"
                     "  Tomato YAML: python3 main.py --domain DOMAIN --problem PROBLEM\n";

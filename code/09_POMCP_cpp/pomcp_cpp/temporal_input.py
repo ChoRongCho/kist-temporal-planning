@@ -45,13 +45,14 @@ def compile_yaml(domain_path, problem_path):
     domain = yaml.safe_load(Path(domain_path).read_text())
     problem = yaml.safe_load(Path(problem_path).read_text())
     fully_observed = domain['format'] == 'temporal-mdp-v1'
-    extended_po = domain.get('name') in ('barman-po', 'cafe-po')
+    extended_po = domain.get('name') in ('butler-po', 'barman-po', 'cafe-po') or bool(
+        problem.get('goal_deadlines') or problem.get('reward_milestones'))
     extended_protocol = fully_observed or extended_po
     expected_format = 'temporal-mdp-v1' if fully_observed else 'temporal-po-v1'
     if domain['format'] != expected_format or problem['format'] != expected_format:
         raise ValueError('Expected matching temporal-po-v1 or temporal-mdp-v1 YAML')
     if problem['domain'] != domain['name'] or domain['name'] not in (
-            ('barman-mdp', 'cafe-mdp') if fully_observed else ('tomato-po', 'barman-po', 'cafe-po')):
+            ('barman-mdp', 'cafe-mdp') if fully_observed else ('tomato-po', 'butler-po', 'barman-po', 'cafe-po')):
         raise ValueError('Unsupported temporal domain or mismatched problem')
     if fully_observed:
         if domain.get('observability') != 'full' or 'initial_belief' in problem:
@@ -72,16 +73,28 @@ def compile_yaml(domain_path, problem_path):
     private = set() if fully_observed else {atom(parse(x)) for x in problem['initial_state']['hidden_facts']}
     if public & private: raise ValueError('Public and hidden facts overlap')
     objects = problem['objects']
-    category_names = domain['categories'] if extended_protocol else ('tomato', 'stem', 'location', 'basket', 'box', 'hive')
+    category_names = domain.get('categories', ('tomato', 'stem', 'location', 'basket', 'box', 'hive'))
     if any(domain['predicates'].get(c) is None or len(domain['predicates'][c]) != 1 for c in category_names):
         raise ValueError('Categories must be declared unary predicates')
     categories = {name: [o for o in objects if f'({name} {o})' in public] for name in category_names}
-    groups = []
+    groups, populations = [], []
     hidden_footprint = set()
-    for template in ([] if fully_observed else problem['initial_belief']['independent_groups']):
+    templates = [] if fully_observed else list(problem['initial_belief'].get('independent_groups', []))
+    for population in ([] if fully_observed else problem['initial_belief'].get('population_groups', [])):
+        classes = population['classes']
+        counts = [c['count'] for c in classes]
+        if not classes or any(type(n) is not int or n < 0 for n in counts) or sum(counts) != len(population['objects']):
+            raise ValueError('Population class counts must be nonnegative integers summing to the object count')
+        if not population['objects'] or len(set(population['objects'])) != len(population['objects']):
+            raise ValueError('Population objects must be nonempty and unique')
+        templates.append({**population, '_counts': counts, 'alternatives': [
+            {'probability': Fraction(1, len(classes)), 'true_fluents': c['true_fluents']} for c in classes]})
+    for template in templates:
         if sum(Fraction(str(a['probability'])) for a in template['alternatives']) != 1:
             raise ValueError('Prior probabilities must sum to 1')
+        start_group, actual_counts = len(groups), [0]*len(template['alternatives'])
         for obj in template['objects']:
+            if obj not in objects: raise ValueError('Unknown prior object')
             binding = {template['parameter']: obj}
             fluents = [atom(substitute(parse(x), binding)) for x in template['fluents']]
             choices = [(Fraction(str(a['probability'])),
@@ -93,8 +106,15 @@ def compile_yaml(domain_path, problem_path):
                 raise ValueError('Invalid prior alternative')
             if private.intersection(fluents) not in [set(truth) for _, truth in choices]:
                 raise ValueError('Environment truth lies outside initial prior support')
+            if len({frozenset(t) for _, t in choices}) != len(choices):
+                raise ValueError('Prior alternatives must be distinct')
+            actual_counts[[set(t) for _, t in choices].index(private.intersection(fluents))] += 1
             hidden_footprint.update(fluents)
             groups.append((fluents, choices))
+        if '_counts' in template:
+            if actual_counts != template['_counts']:
+                raise ValueError('Environment truth violates declared population class counts')
+            populations.append((list(range(start_group, len(groups))), template['_counts']))
     if not private <= hidden_footprint: raise ValueError('Hidden facts lack an initial belief model')
 
     def written_head(effect):
@@ -109,6 +129,9 @@ def compile_yaml(domain_path, problem_path):
     changed.update(written_head(parse(e)) for action in domain['actions'].values()
                    for o in action.get('transition', {}).get('outcomes', [])
                    for future in o.get('delayed_effects', []) for e in future['effects'])
+    # A calendar-only fluent is dynamic too. In particular dinner's window is
+    # initially false but must not cause all dinner plating actions to vanish.
+    changed.update(written_head(parse(event['effect'])) for event in problem['timed_initial_literals'])
     hidden_heads = {parse(f)[0] for f in hidden_footprint}
     def static_condition(expression):
         if expression[0] == 'not': return not static_condition(expression[1])
@@ -121,8 +144,26 @@ def compile_yaml(domain_path, problem_path):
         if expression[0] not in domain['predicates'] or expression[0] in changed | hidden_heads:
             raise ValueError('Outcome binding filters must use immutable public propositions')
         return atom(expression) in public
+    numeric_initial = {atom(parse(k)): Fraction(str(v))
+                       for k, v in problem['initial_state']['numeric_values'].items()}
+
+    def fixed_duration(value, binding):
+        if not isinstance(value, str) or not value.lstrip().startswith('('):
+            return Fraction(str(value))
+        expression = substitute(parse(value), binding)
+        # A public, immutable numeric parameter fixes duration at grounding time.
+        # Do not freeze a mutable fluent or use private world values here.
+        if expression[0] not in domain['numeric_fluents'] or expression[0] in changed:
+            raise ValueError('Duration expressions require an immutable public numeric fluent')
+        key = atom(expression)
+        if key not in numeric_initial:
+            raise ValueError(f'Uninitialized duration parameter: {key}')
+        return numeric_initial[key]
+
     grounded = []
     for name, action in domain['actions'].items():
+        automatic = action.get('automatic', False)
+        if not isinstance(automatic, bool): raise ValueError('automatic must be Boolean')
         candidates = []
         conditions = [parse(x) for x in action['conditions'].get('at_start', [])]
         for parameter in action['parameters']:
@@ -141,7 +182,7 @@ def compile_yaml(domain_path, problem_path):
                          for phase in ('at_start', 'over_all', 'at_end')}
             effects = {phase: [substitute(parse(e), binding) for e in action['effects'].get(phase, [])]
                        for phase in ('at_start', 'at_end')}
-            duration = Fraction(str(action['duration']))
+            duration = fixed_duration(action['duration'], binding)
             if duration <= 0: raise ValueError('Nonpositive action duration')
             observations = []
             observation_blocks = action.get('observation', [])
@@ -195,22 +236,35 @@ def compile_yaml(domain_path, problem_path):
                         raise ValueError('Start outcomes use explicit effects/completion_effects, not rollback or delays')
                     if completion and not at_start:
                         raise ValueError('completion_effects require a start-time outcome')
+                    finish_at_start = outcome.get('finish_at_start', False)
+                    if not isinstance(finish_at_start, bool):
+                        raise ValueError('finish_at_start must be Boolean')
+                    if finish_at_start and not at_start:
+                        raise ValueError('finish_at_start requires a start-time outcome')
                     outcomes.append({'name': outcome['name'] + (' ' + ' '.join(random_values) if random_values else ''),
                                      'probability': probability / len(choices), 'effects': effects_,
                                      'reward': outcome.get('reward', default_reward),
                                      'restore_start': outcome.get('restore_start', False), 'delayed': delayed,
-                                     'completion_effects': completion})
+                                     'completion_effects': completion,
+                                     'finish_at_start': finish_at_start})
             if len([o for o in outcomes if o['probability'] > 0]) > 1:
                 if domain['transition_model'] == 'deterministic': raise ValueError('Nondegenerate outcomes in deterministic domain')
                 if not transition.get('observe_outcome', False) and any(e[0] in ('increase', 'decrease') for o in outcomes for e in o['effects']):
                     raise ValueError('Stochastic numeric effects require a numeric observation/knowledge model; put deterministic changes in common effects')
                 if not transition.get('observe_outcome', False) and any(o['restore_start'] or o['delayed'] for o in outcomes):
                     raise ValueError('Rollback/delayed stochastic effects require observed completion outcomes')
+            if automatic:
+                if at_start or len(outcomes) != 1 or outcomes[0]['probability'] != 1 or outcomes[0]['restore_start']:
+                    raise ValueError('Automatic processes require a deterministic end transition without rollback')
+                # A consumed trigger makes this an equipment cycle, not an
+                # uncontrolled repeating timer once a condition becomes true.
+                if not any(['not', c] in effects['at_start'] for c in condition['at_start']):
+                    raise ValueError('Automatic processes must consume a start trigger')
             grounded.append({'name': name + (' ' + ' '.join(values) if values else ''),
                              'duration': duration, 'conditions': condition, 'effects': effects,
                              'observations': observations, 'reward': default_reward, 'outcomes': outcomes,
                              'observe_outcome': transition.get('observe_outcome', False),
-                             'transition_at_start': at_start})
+                             'transition_at_start': at_start, 'automatic': automatic})
 
     facts = set(public) | hidden_footprint
     numeric = {atom(parse(k)): Fraction(str(v)) for k, v in problem['initial_state']['numeric_values'].items()}
@@ -239,6 +293,24 @@ def compile_yaml(domain_path, problem_path):
     tils = [(Fraction(str(e['time'])), parse(e['effect'])) for e in problem['timed_initial_literals']]
     if any(t <= 0 for t, _ in tils): raise ValueError('This adapter requires positive calendar event times')
     goals = [parse(g) for g in problem['goal']]
+    milestones, deadlines = [], []
+    for field, target in [('reward_milestones', milestones), ('goal_deadlines', deadlines)]:
+        names = set()
+        for item in problem.get(field, []):
+            name = item['name']
+            if not isinstance(name, str) or not name or name in names:
+                raise ValueError(f'{field} requires unique nonempty names')
+            names.add(name)
+            condition = parse(item['condition'])
+            collect(condition)
+            value = Fraction(str(item['reward' if field == 'reward_milestones' else 'time']))
+            if value <= 0 or not isfinite(float(value)):
+                raise ValueError(f'{field} values must be finite and positive')
+            target.append((name, value, condition))
+    automatic_processes = any(a['automatic'] for a in grounded)
+    task_annotations = bool(milestones or deadlines or automatic_processes)
+    if task_annotations and not extended_protocol:
+        raise ValueError('Task annotations require the extended temporal protocol')
     for _, effect in tils: collect(effect)
     for goal in goals: collect(goal)
     fact_list = sorted(facts)
@@ -246,6 +318,7 @@ def compile_yaml(domain_path, problem_path):
     num_list = sorted(numeric)
     num_ids = {f: i for i, f in enumerate(num_list)}
     scale = lcm(*(t.denominator for t in [*(a['duration'] for a in grounded), *(t for t, _ in tils),
+        *(t for _, t, _ in deadlines),
         *(delay for a in grounded for o in a['outcomes'] for delay, _ in o['delayed'])]))
     def ticks(t):
         value = t * scale
@@ -267,17 +340,25 @@ def compile_yaml(domain_path, problem_path):
             return ('INC' if expression[0] == 'increase' else 'DEC') + f' {num_ids[atom(expression[1])]} ' + encode(expression[2])
         return f'SET {fact_ids[atom(expression)]}'
     def ids(values): return str(len(values)) + ' ' + ' '.join(str(fact_ids[v]) for v in values)
-    magic = 'TEMPORAL_MDP1' if fully_observed else ('TEMPORAL_PO1' if extended_po else 'TOMATO_PO5')
-    out = [magic, f'{scale} {failure_penalty}', str(len(fact_list)),
+    immediate_outcomes = task_annotations or any(o['finish_at_start'] for a in grounded for o in a['outcomes'])
+    version = '4' if automatic_processes else ('3' if task_annotations else ('2' if immediate_outcomes else '1'))
+    magic = 'TEMPORAL_MDP' + version if fully_observed else ('TEMPORAL_PO' + version if extended_po else 'TOMATO_PO5')
+    out = [magic, f'ENVIRONMENT_V1 {json.dumps(domain["name"])} {json.dumps(problem["name"])}',
+           f'{scale} {failure_penalty}', str(len(fact_list)),
            *(json.dumps(f) for f in fact_list), str(len(num_list)),
            *(f'{json.dumps(n)} {float(numeric[n])}' for n in num_list), ids(sorted(public)), ids(sorted(private)), str(len(groups))]
+    if populations:
+        out[2:2] = [f'PRIOR_POPULATIONS_V1 {len(populations)}', *(
+            f'{len(gs)} '+ ' '.join(map(str, gs)) + f' {len(cs)} ' + ' '.join(map(str, cs))
+            for gs, cs in populations)]
     for fluents, choices in groups:
         out.extend([ids(fluents), str(len(choices))])
         out.extend(f'{float(p)} {ids(truth)}' for p, truth in choices)
     out.append(str(len(grounded)))
     for action in grounded:
         header = f'{json.dumps(action["name"])} {ticks(action["duration"])} {action["reward"]} {int(action["observe_outcome"])}'
-        out.append(header + (f' {int(action["transition_at_start"])}' if extended_protocol else ''))
+        out.append(header + (f' {int(action["transition_at_start"])}' if extended_protocol else '')
+                   + (f' {int(action["automatic"])}' if automatic_processes else ''))
         for phase in ('at_start', 'over_all', 'at_end'):
             terms = action['conditions'][phase]
             out.extend([str(len(terms)), *(encode(e) for e in terms)])
@@ -287,6 +368,8 @@ def compile_yaml(domain_path, problem_path):
         out.append(str(len(action['outcomes'])))
         for outcome in action['outcomes']:
             out.append(f'{json.dumps(outcome["name"])} {float(outcome["probability"])} {outcome["reward"]} {int(outcome["restore_start"])}')
+            if immediate_outcomes:
+                out.append(str(int(outcome['finish_at_start'])))
             out.extend([str(len(outcome['effects'])), *(effect(e) for e in outcome['effects'])])
             out.append(str(len(outcome['delayed'])))
             for delay, effects_ in outcome['delayed']:
@@ -298,7 +381,17 @@ def compile_yaml(domain_path, problem_path):
     out.append(str(len(tils)))
     out.extend(f'{ticks(t)} {effect(e)}' for t, e in sorted(tils, key=lambda x: x[0]))
     out.extend([str(len(goals)), *(encode(g) for g in goals)])
-    return '\n'.join(out) + '\n', {'instance': problem['name'], 'actions': len(grounded),
+    if task_annotations:
+        out.append(str(len(milestones)))
+        out.extend(f'{json.dumps(name)} {float(value)} {encode(condition)}'
+                   for name, value, condition in milestones)
+        out.append(str(len(deadlines)))
+        out.extend(f'{json.dumps(name)} {ticks(time)} {encode(condition)}'
+                   for name, time, condition in deadlines)
+    return '\n'.join(out) + '\n', {'instance': problem['name'], 'domain': domain['name'], 'actions': len(grounded),
                                     'facts': len(fact_list), 'prior_groups': len(groups), 'time_scale': scale,
+                                    'prior_populations': len(populations),
                                     'failure_penalty': failure_penalty,
+                                    'reward_milestones': len(milestones), 'goal_deadlines': len(deadlines),
+                                    'automatic_processes': sum(a['automatic'] for a in grounded),
                                     'stochastic_actions': sum(sum(o['probability'] > 0 for o in a['outcomes']) > 1 for a in grounded)}

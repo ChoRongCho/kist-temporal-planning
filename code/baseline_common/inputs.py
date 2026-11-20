@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 
 CODE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(CODE / '00_changmin'))
+sys.path.insert(0, str(CODE / 'reference/00_changmin'))
 from baseline_runtime.input import load_bundle, load_scenario
 from baseline_runtime.model import holds
 from baseline_runtime.paths import DEFAULT_INSTANCE, bundle_paths

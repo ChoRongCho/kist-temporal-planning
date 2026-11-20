@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def build(instance, output):
-    folder = ROOT / 'code/data/benchmarks/02_butler_fo'
+    folder = ROOT / 'benchmark/reference/02_butler_fo'
     domain, problem = folder / 'domain.pddl', folder / 'instance' / (instance + '.pddl')
     d, p = parse(domain), parse(problem)
     actions = {a[1]: dict(zip(a[2::2], a[3::2])) for a in d if isinstance(a, list) and a[0] == ':durative-action'}

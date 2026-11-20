@@ -8,7 +8,7 @@
 
 - 저장소: [taliBerman5/TP_MCTS](https://github.com/taliBerman5/TP_MCTS)
 - 고정 커밋: `b47cf68e2bc1a4ca5a2761f985a9fbfe3630f239`
-- 직접 받은 원본 코드: `code/01_TP_MCTS_UPSTREAM/` — 101개 파일의 Git blob 해시 검증. Git clone이 아니라 GitHub 연결 도구를 통한 커밋 고정 스냅샷이다. 생성 pickle·실험 로그·논문 PDF는 제외했다.
+- 직접 받은 원본 코드: `code/reference/01_TP_MCTS_UPSTREAM/` — 101개 파일의 Git blob 해시 검증. Git clone이 아니라 GitHub 연결 도구를 통한 커밋 고정 스냅샷이다. 생성 pickle·실험 로그·논문 PDF는 제외했다.
 - [파일별 원본 해시](upstream_source.json), [원본 대조와 변경 설명](UPSTREAM_ALIGNMENT.md), [차등 검사 결과](../results/tp_mcts_alignment_20261110/comparison.json)
 
 런타임의 Python 모델 변환 지원 코드는 원본에서 패키지 namespace만 바꾼 `vendor_model`을 사용한다. 포함된 73개 Python 파일 전체가 GitHub 원본과 namespace를 제외하고 일치하는지도 검사한다. 탐색 자체는 C++ 프로세스에서 수행한다.
@@ -98,13 +98,13 @@ FO 입력은 [fo_temporal_compiler.py](tp_mcts_cpp/fo_temporal_compiler.py)에�
 
 ```bash
 python3 -B code/01_TP_MCTS_CPP/main.py --online \
-  --domain code/data/benchmarks/01_tomato_fo/domain.pddl \
-  --problem code/data/benchmarks/01_tomato_fo/instance/p1.pddl \
+  --domain benchmark/reference/01_tomato_fo/domain.pddl \
+  --problem benchmark/reference/01_tomato_fo/instance/p1.pddl \
   --selection-type rootInterval --search-time 1 --decision-limit 5
 
 # 입력·유한 수량 변환·원본 컴파일러 연결만 검사
 python3 -B code/01_TP_MCTS_CPP/main.py --online \
-  --problem code/data/benchmarks/02_butler_fo/instance/p1.pddl --check-input
+  --problem benchmark/reference/02_butler_fo/instance/p1.pddl --check-input
 ```
 
 기존 `run_tomato_online.sh`도 같은 원본 기준 경로를 사용한다. `--selection-type avg`는 원본 earliest, `--selection-type max`는 원본 max 방식이다. `--online` 없이 호출하는 기존 Boolean PDDL 경로도 같은 C++ 코어를 사용하지만, 그 경로의 사후 retiming과 현재 FO 실행기는 구분한다.

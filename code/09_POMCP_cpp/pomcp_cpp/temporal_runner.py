@@ -56,11 +56,11 @@ def run(arguments):
         parser.error('--env-seed는 0 이상 2^64 미만이어야 합니다.')
     prepared = time.monotonic()
     payload, metadata = compile_yaml(args.domain, args.problem)
-    if payload.startswith('TEMPORAL_PO1\n'):
+    if metadata['domain'] != 'tomato-po':
         if args.rollout != 'random':
-            parser.error('Barman/Cafe PO currently use the reference random rollout; tomato is domain-specific')
+            parser.error('Butler/Barman/Cafe PO use the reference random rollout; tomato is domain-specific')
         if args.belief_update != 'tree':
-            parser.error('Barman/Cafe PO require tree update; the initial-factor filters do not support these changing hidden resources')
+            parser.error('Butler/Barman/Cafe PO require tree update; initial-factor filters do not support general changing hidden facts')
     if args.replay:
         commands = json.loads(args.replay.read_text())
         if not isinstance(commands, list) or any(not isinstance(c, str) for c in commands):

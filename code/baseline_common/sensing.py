@@ -59,7 +59,7 @@ def load_bundle(domain, problem, config):
     package = '_baseline_pddl'
     if package not in sys.modules:
         mod = types.ModuleType(package)
-        mod.__path__ = [str(Path(__file__).resolve().parents[1]/'00_changmin/scripts/input')]
+        mod.__path__ = [str(Path(__file__).resolve().parents[1]/'reference/00_changmin/scripts/input')]
         sys.modules[package] = mod
     parse = importlib.import_module(package+'.pddl').pddl_spec
     spec = parse(domain,problem,cfg['deadline'],cfg['groundings'])

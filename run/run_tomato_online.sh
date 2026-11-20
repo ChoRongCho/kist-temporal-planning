@@ -24,8 +24,8 @@ if (( SEARCH_ITERATIONS > 0 )); then
   iteration_args=(--search-iterations "$SEARCH_ITERATIONS")
 fi
 exec "$PYTHON" -B code/01_TP_MCTS_CPP/main.py --online \
-  --domain code/data/benchmarks/01_tomato_fo/domain.pddl \
-  --problem "code/data/benchmarks/01_tomato_fo/instance/${INSTANCE}.pddl" \
+  --domain benchmark/reference/01_tomato_fo/domain.pddl \
+  --problem "benchmark/reference/01_tomato_fo/instance/${INSTANCE}.pddl" \
   --search-time "$SEARCH_TIME" --search-depth "$SEARCH_DEPTH" \
   "${iteration_args[@]}" \
   --decision-limit "$DECISION_LIMIT" --cpu-cores "$CPU_CORES" --memory-gb "$MEMORY_GB" \

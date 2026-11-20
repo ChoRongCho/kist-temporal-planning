@@ -41,7 +41,8 @@ def main(observability='full'):
     if not 0 <= seed < 2**64 or min(args.cpus, args.memory_gib, args.time_limit) <= 0:
         parser.error('Seed must be uint64; resource limits must be positive')
     payload, metadata = compile_yaml(args.domain, args.problem)
-    expected = ('TEMPORAL_MDP1\n',) if observability == 'full' else ('TEMPORAL_PO1\n', 'TOMATO_PO5\n')
+    expected = ('TEMPORAL_MDP1\n', 'TEMPORAL_MDP2\n', 'TEMPORAL_MDP3\n', 'TEMPORAL_MDP4\n') if observability == 'full' else (
+        'TEMPORAL_PO1\n', 'TEMPORAL_PO2\n', 'TEMPORAL_PO3\n', 'TEMPORAL_PO4\n', 'TOMATO_PO5\n')
     if not payload.startswith(expected):
         parser.error(f'This entry point requires {observability} observability')
     commands = [] if not args.replay else json.loads(args.replay.read_text())

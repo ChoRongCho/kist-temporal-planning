@@ -15,7 +15,7 @@ sys.path.insert(0, str(BASE))
 from pomcp_cpp.cpp_backend import binary_path
 from pomcp_cpp.temporal_input import compile_yaml
 from temporal_test_support import compile_nominal
-BENCH = ROOT / 'code/data/benchmarks/03_tomato_po'
+BENCH = ROOT / 'benchmark/tomato_po'
 
 
 class TomatoRolloutTest(unittest.TestCase):

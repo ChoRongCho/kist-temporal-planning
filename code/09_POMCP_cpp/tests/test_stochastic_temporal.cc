@@ -177,6 +177,11 @@ int main() {
         require(state(wet.state).scheduled.size()==1 && state(wet.state).scheduled[0].time==1845*d.scale,
                 "Cooldown must start at successful button completion");
         auto cooling=finished(wet.state,"inspect_ripeness t01 row1",success).state;
+        // The actual task now fails if the mandatory opening is omitted. Keep
+        // that obligation while independently testing the later cooldown tick.
+        cooling=finished(cooling,"navigate row1 depot",success).state;
+        cooling=finished(cooling,"open_hive hive1 depot",success).state;
+        cooling=finished(cooling,"navigate depot row1",success).state;
         while(state(cooling).now<1845*d.scale) cooling=model.sample(cooling,"__advance__",success).state;
         require(state(cooling).facts[fact(d,"(water-ready stem1)")],"Cooldown did not release at the exact boundary");
         auto last=finished(cooling,"press_water_switch stem1 row1",success);

@@ -1,0 +1,88 @@
+# hidden_facts is environment truth; the planner receives public_facts and initial_belief.
+format: temporal-po-v1
+name: cafe-po-p1
+domain: cafe-po
+objects:
+- left
+- right
+- cup1
+- spoon1
+- supply1
+- pack1
+- pack2
+timed_initial_literals: []
+goal:
+- (handempty left)
+- (hand-idle left)
+- (handempty right)
+- (hand-idle right)
+- (spoon-on-table spoon1)
+- (cup-idle cup1)
+- (stirred-fast cup1)
+- (stirred-fast-held cup1)
+- (stirred-slow cup1)
+- (stirred-slow-task cup1)
+- (napkin-ready cup1)
+initial_state:
+  public_facts:
+  - (handempty left)
+  - (hand-idle left)
+  - (handempty right)
+  - (hand-idle right)
+  - (spoon-on-table spoon1)
+  - (cup-on-table cup1)
+  - (cup-idle cup1)
+  - (fast-requested cup1)
+  - (fast-pending cup1)
+  - (fast-held-requested cup1)
+  - (fast-held-pending cup1)
+  - (hand-supportable cup1)
+  - (slow-requested cup1)
+  - (slow-pending cup1)
+  - (slow-task-requested cup1)
+  - (slow-task-pending cup1)
+  - (napkin-pending cup1)
+  - (not-cup-held cup1)
+  - (hand left)
+  - (hand right)
+  - (cup cup1)
+  - (spoon spoon1)
+  - (napkin-supply supply1)
+  - (napkin-supply-idle supply1)
+  - (napkin-pack pack1)
+  - (napkin-pack pack2)
+  - (pack-in-storage pack1)
+  - (pack-in-storage pack2)
+  hidden_facts: []
+  numeric_values: {}
+initial_belief:
+  independent_groups:
+  - parameter: ?n
+    objects:
+    - supply1
+    fluents:
+    - (napkin-stocked ?n)
+    alternatives:
+    - probability: 1/2
+      true_fluents: []
+    - probability: 1/2
+      true_fluents:
+      - (napkin-stocked ?n)
+
+# Task progress: each milestone pays +10 once per episode; initial truths pay nothing.
+reward_milestones:
+- name: (stirred-fast cup1)
+  condition: (stirred-fast cup1)
+  reward: 10
+- name: (stirred-fast-held cup1)
+  condition: (stirred-fast-held cup1)
+  reward: 10
+- name: (stirred-slow cup1)
+  condition: (stirred-slow cup1)
+  reward: 10
+- name: (stirred-slow-task cup1)
+  condition: (stirred-slow-task cup1)
+  reward: 10
+- name: (napkin-ready cup1)
+  condition: (napkin-ready cup1)
+  reward: 10

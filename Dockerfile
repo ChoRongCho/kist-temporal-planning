@@ -10,7 +10,7 @@ ENV PYTHONUNBUFFERED=1 \
 
 WORKDIR /opt/project-dependencies
 COPY requirements.txt ./requirements.txt
-COPY code/00_changmin/requirements.txt ./code/00_changmin/requirements.txt
+COPY code/reference/00_changmin/requirements.txt ./code/reference/00_changmin/requirements.txt
 RUN python -m pip install --no-cache-dir -r requirements.txt
 
 ARG HOST_UID=1000

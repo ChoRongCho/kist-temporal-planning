@@ -17,9 +17,9 @@
 로봇의 안전 복귀 시간 `Ft_saf`는 원본 알고리즘이 위치와 속도에서 계산한다. `N_hardness=0`은 고정 인원 제약이 아니므로 원본이 다른 인원 수를 선택할 수 있다. `Relayability`와 `Fragmentability`를 동시에 1로 설정하지 않는다.
 
 ```bash
-python3 code/05_MRTA/main.py --native --check-input
-python3 code/05_MRTA/main.py --native --output code/results/mrta_nominal.json
-python3 code/05_MRTA/main.py --native --repair-delay 2 1 1 --output code/results/mrta_delay.json
+python3 code/reference/05_MRTA/main.py --native --check-input
+python3 code/reference/05_MRTA/main.py --native --output code/results/mrta_nominal.json
+python3 code/reference/05_MRTA/main.py --native --repair-delay 2 1 1 --output code/results/mrta_delay.json
 ```
 
 `--repair-delay`는 `[지연 초, 로봇 인덱스, 배정 slot 인덱스]`이며 인덱스는 1부터 시작한다. 실제 배정 결과에 존재하는 slot을 지정해야 한다. 현재 실행기는 원본 실험 절차에 맞춰 한 실행당 지연 한 번을 받는다.
@@ -37,4 +37,4 @@ python3 code/05_MRTA/main.py --native --repair-delay 2 1 1 --output code/results
 | [relay.json](relay.json) | 로봇 3대, 동시 작업 2대, 배터리 20초 | relay로 40초 연속 수행 |
 | [reallocation.json](reallocation.json) | 로봇 1에 30초 지연 | `--repair-delay 30 1 1 --replan-on-failure`로 남은 작업 재할당 |
 
-[Python 포팅 안내](../../../05_MRTA/PYTHON_PORT.md).
+[Python 포팅 안내](../../../reference/05_MRTA/PYTHON_PORT.md).

@@ -18,7 +18,7 @@ from tp_mcts_cpp.online_runner import NativeOnline, DecisionTimeout
 from tp_mcts_cpp.online_validation import validate
 from tp_mcts_cpp.native_binary import online_binary, probe_online_binary
 
-FOLDER = ROOT / 'code/data/benchmarks/01_tomato_fo'
+FOLDER = ROOT / 'benchmark/reference/01_tomato_fo'
 try:
     BINARY = online_binary()
 except ValueError:

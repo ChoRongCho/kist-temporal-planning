@@ -5,5 +5,5 @@
 `domain.pddl`·`problem.pddl`·`config.json`을 모든 baseline에 **그대로** 전달한다. MRTA의 제한된 독립 작업 변환도 받을 수 있는 연결 확인용 예제이며, 연구 성능 평가용 벤치마크는 아니다. MRTA도 Python 표준 라이브러리로 실행된다.
 
 ```bash
-python3 code/compare_baselines.py --instance baselines/common_independent --search-time 1 --iterations 3000
+python3 code/tools/compare_baselines.py --instance baselines/common_independent --search-time 1 --iterations 3000
 ```

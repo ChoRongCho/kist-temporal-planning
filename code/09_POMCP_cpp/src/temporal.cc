@@ -1,4 +1,5 @@
 #include "pomcp/temporal.h"
+#include "pomcp/counted_prior.h"
 #include "pomcp/protocol.h"
 #include "pomcp/random.h"
 #include <algorithm>
@@ -255,6 +256,8 @@ std::string TemporalState::key() const {
     // including the saved truth needed to undo this action's reservations.
     std::string result = public_key();
     result.append(reinterpret_cast<const char*>(facts.data()), facts.size());
+    if (!rewarded_milestones.empty())
+        result.append(reinterpret_cast<const char*>(rewarded_milestones.data()), rewarded_milestones.size());
     for (const auto& p : pending) for (const auto& f : p.restore_facts)
         result.push_back(char(f.truth));
     result += reason;
@@ -274,8 +277,18 @@ TemporalState TemporalModel::initial_common() const {
         s.support.emplace_back(group.alternatives.size(), 1);
         for (int id : group.fluents) s.known.at(id) = -1;
     }
+    for (const auto& population : d.populations)
+        for (int g : population.groups)
+            for (std::size_t a=0; a<population.counts.size(); ++a)
+                if (population.counts[a]==0) s.support[g][a]=0;
     infer(s);
     return s;
+}
+void TemporalModel::initialize_milestones(TemporalState& state) const {
+    // Existing initial achievements earn nothing. In particular, sensing an
+    // already-clean hidden room must not manufacture a task-completion reward.
+    for (const auto& milestone : definition_->reward_milestones)
+        state.rewarded_milestones.push_back(truth(milestone.condition, state, false) == 1);
 }
 void TemporalModel::infer(TemporalState& state) const {
     for (std::size_t g = 0; g < definition_->groups.size(); ++g) {
@@ -296,6 +309,14 @@ void TemporalModel::infer(TemporalState& state) const {
 }
 StatePtr TemporalModel::initial_particle(Random& random) const {
     auto state = std::make_shared<TemporalState>(initial_common());
+    if (!definition_->populations.empty()) {
+        const auto assignment=counted_prior(*state).sample(random);
+        for (std::size_t g=0; g<assignment.size(); ++g)
+            for (int id : definition_->groups[g].alternatives[assignment[g]].truth) state->facts.at(id)=1;
+        if (auto reason=activate_automatic(*state); !reason.empty()) throw std::runtime_error(reason);
+        initialize_milestones(*state);
+        return state;
+    }
     for (const auto& group : definition_->groups) {
         const double draw = random.uniform();
         double cumulative = 0;
@@ -309,15 +330,32 @@ StatePtr TemporalModel::initial_particle(Random& random) const {
         }
         if (!selected) throw std::runtime_error("Prior probabilities do not cover random draw");
     }
+    if (auto reason = activate_automatic(*state); !reason.empty()) throw std::runtime_error(reason);
+    initialize_milestones(*state);
     return state;
 }
 StatePtr TemporalModel::environment_initial(const std::vector<int>& hidden) const {
     auto state = std::make_shared<TemporalState>(initial_common());
     for (int id : hidden) state->facts.at(id) = 1;
+    if (auto reason = activate_automatic(*state); !reason.empty()) throw std::runtime_error(reason);
+    initialize_milestones(*state);
     return state;
 }
 StatePtr TemporalModel::rejuvenate(const StatePtr& source, Random& random, const std::function<void()>& check_budget) const {
     const auto& original = temporal(source);
+    if (!definition_->populations.empty()) {
+        if (check_budget) check_budget();
+        const auto assignment=counted_prior(original).sample(random,check_budget);
+        auto state=std::make_shared<TemporalState>(original);
+        for (std::size_t g=0; g<assignment.size(); ++g) {
+            for (int id : definition_->groups[g].fluents) if (!state->modified.at(id)) state->facts.at(id)=0;
+            for (int id : definition_->groups[g].alternatives[assignment[g]].truth)
+                if (!state->modified.at(id)) state->facts.at(id)=1;
+        }
+        if ((original.status=="running" && goal(*state)) || (original.status=="solved" && !goal(*state)))
+            throw std::runtime_error("Counted initial prior conflicts with recorded goal feedback");
+        return state;
+    }
     for (;;) {
         if (check_budget) check_budget();
         auto state = std::make_shared<TemporalState>(original);
@@ -376,7 +414,9 @@ bool TemporalModel::goal(const TemporalState& state) const {
 bool TemporalModel::can_start(const TemporalState& s, int id) const {
     const auto& d = *definition_;
     const auto& a = d.actions.at(id);
-    if (!all(a.start, s, true) || !all(a.invariant, s, true)) return false;
+    // over_all holds over the running interval, after start effects. An action
+    // may establish its own invariant at start (e.g. a vacuum pass token).
+    if (!all(a.start, s, true)) return false;
     for (const auto& p : s.pending) if (p.action == id) return false;
     auto b = batch(a.start, a.start_effects, int(d.facts.size()));
     for (const auto& e : a.invariant) read_ids(e, b.reads, int(d.facts.size()));
@@ -386,12 +426,33 @@ bool TemporalModel::can_start(const TemporalState& s, int id) const {
         if (!all(d.actions[p.action].invariant, after, true)) return false;
     return all(a.invariant, after, true);
 }
+std::string TemporalModel::activate_automatic(TemporalState& state) const {
+    const auto& d = *definition_;
+    bool started;
+    do {
+        started = false;
+        for (std::size_t id = 0; id < d.actions.size(); ++id) {
+            const auto& a = d.actions[id];
+            if (!a.automatic || !all(a.start, state, true) ||
+                std::any_of(state.pending.begin(), state.pending.end(),
+                            [&](const auto& p) { return p.action == int(id); })) continue;
+            if (!can_start(state, int(id))) return "automatic process start conflicts with invariant: " + a.name;
+            if (!all(a.start, state, false)) throw std::runtime_error("Inconsistent automatic process trigger: " + a.name);
+            apply_effects({batch(a.start, a.start_effects, int(d.facts.size()))}, state);
+            state.pending.push_back({int(id), state.now, state.now + a.duration, {}, {}});
+            started = true;
+        }
+    } while (started);
+    return {};
+}
 Tick TemporalModel::next_time(const TemporalState& s) const {
     const auto& d = *definition_;
     Tick next = infinity;
     for (const auto& p : s.pending) if (p.end > s.now) next = std::min(next, p.end);
     if (s.calendar_cursor < d.calendar.size()) next = std::min(next, d.calendar[s.calendar_cursor].time);
     for (const auto& future : s.scheduled) if (future.time > s.now) next = std::min(next, future.time);
+    for (const auto& deadline : d.goal_deadlines)
+        if (deadline.time > s.now) next = std::min(next, deadline.time);
     return next;
 }
 std::vector<Action> TemporalModel::actions(const StatePtr& state, const History&) const {
@@ -405,7 +466,8 @@ std::vector<Action> TemporalModel::actions(const StatePtr& state, const History&
     }
     std::vector<Action> result;
     for (std::size_t i = 0; i < definition_->actions.size(); ++i)
-        if (can_start(s, int(i))) result.push_back("start:" + definition_->actions[i].name);
+        if (!definition_->actions[i].automatic && can_start(s, int(i)))
+            result.push_back("start:" + definition_->actions[i].name);
     if (next_time(s) != infinity) result.push_back("__advance__");
     if (result.empty()) result.push_back("__dead_end__");
     if (cache_enabled_) action_cache_.emplace(std::move(key), result);
@@ -414,6 +476,26 @@ std::vector<Action> TemporalModel::actions(const StatePtr& state, const History&
 void TemporalModel::configure_public_cache(bool enabled) const {
     cache_enabled_ = enabled;
     action_cache_.clear();
+    counted_prior_cache_.clear();
+}
+const CountedPrior& TemporalModel::counted_prior(const TemporalState& state) const {
+    // Only observed support and public history clauses enter this cache key;
+    // the simulator's hidden assignment is never used to construct the prior.
+    std::string key;
+    for (const auto& group : state.support) {
+        key.append(reinterpret_cast<const char*>(group.data()),group.size());
+        key.push_back(char(2));
+    }
+    for (const auto& clause : state.nonterminal_goal_constraints) {
+        key.append(reinterpret_cast<const char*>(clause.data()),clause.size()*sizeof(int));
+        key.append("clause;");
+    }
+    auto& distribution=counted_prior_cache_[key];
+    if (!distribution) distribution=std::make_shared<CountedPrior>(*definition_,state);
+    return *distribution;
+}
+double TemporalModel::counted_prior_mass(const TemporalState& state, const std::function<void()>& budget) const {
+    return counted_prior(state).mass(budget);
 }
 void TemporalModel::reset_diagnostics(bool enabled) const {
     diagnostics_enabled_ = enabled;
@@ -468,6 +550,21 @@ Step TemporalModel::transition(const StatePtr& source, const Action& command, st
         state->status = "constraint_violation"; state->reason = reason;
         reward = d.failure_penalty; completed.clear(); observed.clear(); observed_outcomes.clear();
     };
+    auto learn_observations = [&] {
+        for (const auto& item : observed) {
+            state->known.at(item.first) = item.second;
+            for (std::size_t g = 0; g < d.groups.size(); ++g) {
+                const auto& group = d.groups[g];
+                if (state->modified.at(item.first) || std::find(group.fluents.begin(), group.fluents.end(), item.first) == group.fluents.end()) continue;
+                for (std::size_t a = 0; a < group.alternatives.size(); ++a) {
+                    const auto& t = group.alternatives[a].truth;
+                    bool value = std::find(t.begin(), t.end(), item.first) != t.end();
+                    if (value != item.second) state->support[g][a] = 0;
+                }
+            }
+        }
+        infer(*state);
+    };
     if (command == "__dead_end__") {
         if (actions(source, {}) != std::vector<Action>{"__dead_end__"}) throw std::runtime_error("Not a dead end");
         state->status = "dead_end";
@@ -477,10 +574,11 @@ Step TemporalModel::transition(const StatePtr& source, const Action& command, st
     if (command.rfind("start:", 0) == 0) {
         int id = -1;
         for (std::size_t i = 0; i < d.actions.size(); ++i) if ("start:" + d.actions[i].name == command) { id = int(i); break; }
-        if (id < 0 || !can_start(before, id)) throw std::runtime_error("Action is not enabled by public knowledge/time: " + command);
+        if (id < 0 || d.actions[id].automatic || !can_start(before, id))
+            throw std::runtime_error("Action is not enabled by public knowledge/time: " + command);
         const auto& a = d.actions[id];
         // Physical validation is separate from knowledge-based action enumeration.
-        if (!all(a.start, before, false) || !all(a.invariant, before, false)) throw std::runtime_error("Particle inconsistent with observed action preconditions");
+        if (!all(a.start, before, false)) throw std::runtime_error("Particle inconsistent with observed action preconditions");
         auto b = batch(a.start, a.start_effects, int(d.facts.size()));
         for (const auto& e : a.invariant) read_ids(e, b.reads, int(d.facts.size()));
         Pending pending{id, state->now, state->now + a.duration, {}, {}};
@@ -499,6 +597,7 @@ Step TemporalModel::transition(const StatePtr& source, const Action& command, st
                 pending.restore_numbers.push_back({index, adjustment});
             }
         }
+        const TransitionOutcome* start_outcome = nullptr;
         if (a.transition_at_start) {
             const TransitionOutcome* outcome = nullptr;
             if (forced_outcomes) {
@@ -509,18 +608,34 @@ Step TemporalModel::transition(const StatePtr& source, const Action& command, st
                 if (!outcome) throw std::runtime_error("Start outcome outside transition support");
             } else outcome = choose_outcome(a, random);
             if (!outcome) throw std::runtime_error("Start transition has no outcome");
+            start_outcome = outcome;
             pending.start_outcome = int(outcome - a.outcomes.data());
             apply_effects({b, batch({}, outcome->effects, int(d.facts.size()))}, *state);
             reward += outcome->reward;
             if (transition_probability) *transition_probability *= outcome->probability;
             if (a.observe_outcome) observed_outcomes.push_back({id, outcome->name});
         } else apply_effects({b}, *state);
-        state->pending.push_back(std::move(pending));
-        if (a.transition_at_start)
-            for (const auto& p : state->pending)
-                if (!all(d.actions[p.action].invariant, *state, false)) {
-                    fail("invariant after stochastic start: " + d.actions[p.action].name); return result();
-                }
+        if (start_outcome && start_outcome->finish_at_start) {
+            // An unsuccessful initiation has no continuing interval. Finish in
+            // this same response, without a pending timer or an epsilon delay.
+            if (!all(a.invariant, *state, false)) {
+                fail("invariant after stochastic start: " + a.name); return result();
+            }
+            if (!all(a.end, *state, false)) {
+                fail("end condition: " + a.name); return result();
+            }
+            auto cleanup = a.end_effects;
+            cleanup.insert(cleanup.end(), start_outcome->completion_effects.begin(), start_outcome->completion_effects.end());
+            apply_effects({batch(a.end, cleanup, int(d.facts.size()))}, *state);
+            completed.push_back(id);
+            for (const auto& item : a.observations) if (truth(item.first, *state, false) == 1)
+                observed[item.second] = state->facts.at(item.second);
+            learn_observations();
+        } else state->pending.push_back(std::move(pending));
+        for (const auto& p : state->pending)
+            if (!all(d.actions[p.action].invariant, *state, false)) {
+                fail("invariant after start: " + d.actions[p.action].name); return result();
+            }
     } else if (command == "__advance__") {
         Tick next = next_time(before);
         if (next == infinity || next <= before.now) throw std::runtime_error("No future event to advance to");
@@ -616,39 +731,35 @@ Step TemporalModel::transition(const StatePtr& source, const Action& command, st
                 state->known.at(f.index) = f.known;
                 state->modified.at(f.index) = f.modified;
             }
-        for (const auto& item : observed) {
-            state->known.at(item.first) = item.second;
-            for (std::size_t g = 0; g < d.groups.size(); ++g) {
-                const auto& group = d.groups[g];
-                if (state->modified.at(item.first) || std::find(group.fluents.begin(), group.fluents.end(), item.first) == group.fluents.end()) continue;
-                for (std::size_t a = 0; a < group.alternatives.size(); ++a) {
-                    const auto& t = group.alternatives[a].truth;
-                    bool value = std::find(t.begin(), t.end(), item.first) != t.end();
-                    if (value != item.second) state->support[g][a] = 0;
-                }
-            }
-        }
-        infer(*state);
+        learn_observations();
     } else throw std::runtime_error("Unknown temporal command: " + command);
+    if (auto reason = activate_automatic(*state); !reason.empty()) {
+        fail(reason);
+        return result();
+    }
+    // A deadline is checked at its actual happening, after simultaneous end
+    // effects. It constrains the condition at that time, not at every later step.
+    for (const auto& deadline : d.goal_deadlines)
+        if (before.now < deadline.time && state->now >= deadline.time &&
+            truth(deadline.condition, *state, false) != 1) {
+            fail("goal deadline missed: " + deadline.name);
+            return result();
+        }
     if (goal(*state)) state->status = "solved";
     else {
         auto shift = std::find(d.facts.begin(), d.facts.end(), "(shift-open)");
         if (shift != d.facts.end() && !state->facts[std::size_t(shift - d.facts.begin())]) fail("shift closed before goal");
     }
+    if (state->status == "running" || state->status == "solved") {
+        for (std::size_t i = 0; i < d.reward_milestones.size(); ++i) {
+            const auto& milestone = d.reward_milestones[i];
+            if (!state->rewarded_milestones[i] && truth(milestone.condition, *state, false) == 1) {
+                reward += milestone.reward;
+                state->rewarded_milestones[i] = 1;
+            }
+        }
+    }
     record_goal_feedback(*state);
     return result();
 }
-Environment::Environment(const TemporalModel& model, const std::vector<int>& hidden, std::uint64_t seed)
-    : model_(model), state_(model.environment_initial(hidden)), random_(std::make_unique<PythonRandom>(seed)) {}
-Feedback Environment::step(const Action& action) {
-    std::map<int, bool> observed;
-    std::vector<std::pair<int, std::string>> outcomes;
-    const auto next = model_.transition(state_, action, &observed, random_.get(), nullptr, nullptr, &outcomes);
-    state_ = next.state;
-    const auto& s = temporal(state_);
-    return {next.observation, next.reward, s.now, s.status, s.reason, std::move(observed), std::move(outcomes)};
-}
-Tick Environment::now() const { return temporal(state_).now; }
-std::string Environment::status() const { return temporal(state_).status; }
-std::vector<Action> Environment::available_actions() const { return model_.actions(state_, {}); }
 } // namespace pomcp

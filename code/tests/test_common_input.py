@@ -12,7 +12,7 @@ import unittest
 from unittest.mock import patch
 
 CODE = Path(__file__).resolve().parents[1]
-for folder in (CODE, CODE/'00_changmin', CODE/'05_MRTA', CODE/'06_PDTS_IPDTS'):
+for folder in (CODE, CODE/'reference/00_changmin', CODE/'reference/05_MRTA', CODE/'reference/06_PDTS_IPDTS'):
     sys.path.insert(0, str(folder))
 from baseline_common.inputs import independent_jobs
 from baseline_runtime.input import load_scenario
@@ -140,7 +140,7 @@ class SharedCLITests(unittest.TestCase):
     def run_cli(self,folder,*flags):
         with tempfile.TemporaryDirectory() as tmp:
             output=Path(tmp)/'out.json'
-            process=subprocess.run([sys.executable,str(CODE/folder/'main.py'),*flags,'--output',str(output)],
+            process=subprocess.run([sys.executable,str(CODE/'reference'/folder/'main.py'),*flags,'--output',str(output)],
                                    cwd=tmp,env=ENV,capture_output=True,text=True,timeout=30)
             return process,json.loads(output.read_text()) if output.exists() else None
 
@@ -167,7 +167,7 @@ class SharedCLITests(unittest.TestCase):
 
     def test_comparison_keeps_pending_and_missing_dependencies_separate(self):
         with tempfile.TemporaryDirectory() as tmp:
-            process=subprocess.run([sys.executable,str(CODE/'compare_baselines.py'),
+            process=subprocess.run([sys.executable,str(CODE/'tools/compare_baselines.py'),
                 '--check-input','--output-dir',tmp],cwd=tmp,env=ENV,capture_output=True,text=True,timeout=30)
             summary=json.loads((Path(tmp)/'summary.json').read_text())
         self.assertEqual(process.returncode,0,process.stderr)

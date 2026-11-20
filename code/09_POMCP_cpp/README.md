@@ -1,12 +1,16 @@
+현재 공통 실행은 프로젝트 루트의 `./run/run_po.sh`다. 네 PO 입력은 [benchmark/](../../benchmark/README.md)에 모았다. 이 문서의 이전 검증 JSON·실행 기록은 해당 시점의 모델·경로를 기록한다.
+
 # POMCP C++ — pomdp-py 기준 이식
 
-[09_POMCP/upstream](../09_POMCP/README.md)에 보관한 `h2r/pomdp-py`의 **POMCP 탐색 코어**를 C++17로 이식했다. UCT·rollout·역전파·particle 누적과 보충·관측 후 트리 재사용을 C++ 프로세스에서 수행한다. Tomato PO의 전이·관측·환경 실행도 C++에서 수행하며, Python은 YAML grounding·입력 전달·프로세스 제한·결과 기록과 원본 비교를 맡는다.
+[09_POMCP/upstream](../reference/09_POMCP/README.md)에 보관한 `h2r/pomdp-py`의 **POMCP 탐색 코어**를 C++17로 이식했다. UCT·rollout·역전파·particle 누적과 보충·관측 후 트리 재사용을 C++ 프로세스에서 수행한다. Tomato PO의 전이·관측·환경 실행도 C++에서 수행하며, Python은 YAML grounding·입력 전달·프로세스 제한·결과 기록과 원본 비교를 맡는다.
 
 원본 커밋은 `bd0e4392247aebfe9a95b449275237dcc25e7737`이다. [출처와 파일 해시](upstream_source.json), [이식 범위](MIGRATION.md), [원본 대조](UPSTREAM_ALIGNMENT.md), [검증 결과](verification.json)를 함께 둔다. 일반 POMCP 코어는 원본대로 유지한다. Tomato 실행에는 별도의 공개 지식 기반 정책(`--rollout tomato`)을 추가했고, 원본 균등 정책은 `--rollout random`으로 남겨 둔다. 두 설정을 같은 baseline으로 보고하지 않는다.
 
 2026-11-19: 같은 C++ `TemporalModel`·`Environment`에 **완전관측 Barman/Cafe 확률 전이**를 추가했다. `TEMPORAL_MDP1` 입력은 `temporal-mdp-v1` YAML을 읽으며 `hold-cup`의 시작 결과·결과별 종료 정리와 full-state feedback을 지원한다. 기존 Tomato 입력 `TOMATO_PO5`는 유지한다. 새 두 도메인은 `./run/run_mdp_env.sh`로 환경 검사·재생만 지원하며, POMCP 탐색·belief·rollout을 연결하지 않았다. [전이 규칙·검증·실행](../../docs/guideline/STOCHASTIC_FO_DUAL_ARM.md)을 따른다.
 
-이어 `09_barman_po`, `10_cafe_po`에 병 잔량·냅킨 재고를 숨긴 모델을 추가했다. `TEMPORAL_PO1`은 시작 결과·종료 정리 필드를 유지하면서 전체 상태를 공개하지 않는다. 이 두 PO 입력은 C++ 환경 및 원본 POMCP `random`/`tree`로 실행할 수 있다. 기존 초기-factor 필터는 소모되는 숨은 재고를 지원하지 않아 적용하지 않는다. [모델과 확인 범위](../../docs/guideline/PARTIALLY_OBSERVED_DUAL_ARM.md)를 따른다.
+이어 `barman_po`, `cafe_po`에 병 잔량·냅킨 재고를 숨긴 모델을 추가했다. `TEMPORAL_PO1`은 시작 결과·종료 정리 필드를 유지하면서 전체 상태를 공개하지 않는다. 이 두 PO 입력은 C++ 환경 및 원본 POMCP `random`/`tree`로 실행할 수 있다. 기존 초기-factor 필터는 소모되는 숨은 재고를 지원하지 않아 적용하지 않는다. [모델과 확인 범위](../../docs/guideline/PARTIALLY_OBSERVED_DUAL_ARM.md)를 따른다.
+
+2026-11-20: Cafe MDP/PO의 부모 젓기 실패 효과를 명시해 다른 팔의 냅킨 완료·소모 재고를 보존한다. 지지 시작 실패는 `finish_at_start: true`로 손과 pending을 같은 응답에서 해제하며, 성공 시 8초 지지는 유지한다. 이를 사용하는 Cafe 입력은 `TEMPORAL_MDP2`/`TEMPORAL_PO2`, 나머지는 이전 형식으로 컴파일한다. reader는 구형도 지원한다. YAML 형식·종료 조건·보상·POMCP 검색 코어는 유지했다.
 
 ## 현재 실험 기준 — 2026-11-19
 
@@ -57,21 +61,49 @@ Tomato의 14개 물리 행동은 성공 0.9 / 실패 0.1이다. 고정 duration�
 | 나머지 물리 행동 13개 | 성공 0.9: 작업 효과와 해당 완료 보상. 실패 0.1: 작업 효과·보상 없음, 시작 시 예약한 자원 복구 | `succeeded` 또는 `failed`; pick은 holding-tomato 값도 관측 |
 | `inspect_ripeness`, `scan_quality` | 확률 1의 기존 검사 완료 | 기존 exact Boolean 관측 |
 
-실패도 duration 전체를 소모한다. `restore_start: true`는 해당 행동이 시작 때 바꾼 자원 fact와 수치 예약분을 복구한다. 다른 동시 행동의 완료 효과를 취소하지 않는다. 물리 실패는 episode 종료나 -100 벌점의 원인이 아니다. 실제 시간·불변식·종료 조건 위반과 dead end에는 기존 -100이 적용된다. 실행기가 재시도를 자동 선택하지 않는다.
+Tomato의 실패는 duration 전체를 소모한다. `restore_start: true`는 해당 행동이 시작 때 쓴 fact의 이전 값과 수치 변화량을 복원한다. 자원 소유권이나 다른 행동의 갱신을 자동 판별하는 기능은 아니다. 다른 행동도 쓰는 작업 fact에는 명시적인 실패 효과를 써야 한다. 물리 실패는 episode 종료나 -100 벌점의 원인이 아니다. 실제 시간·불변식·종료 조건 위반과 dead end에는 기존 -100이 적용된다. 실행기가 재시도를 자동 선택하지 않는다.
 
 급수는 `press_water_switch` 하나로 표현한다. 성공한 10초 행동의 종료에서 급수량을 더하고, 목표량에 도달하면 `water-complete`를 만든다. 그 종료 시각 +1800초에 `water-ready`를 복구하는 `delayed_effects`를 예약한다. 실패하면 급수량·cooldown에 변화가 없어서 종료 직후 재시도할 수 있다. cooldown 중 로봇은 다른 일을 할 수 있으며, 모든 목표를 달성했다면 마지막 cooldown 종료까지 기다릴 필요가 없다. 기존 `water-cycle-repeat`, `water-cycle-final`, `automatic-cooldown`과 이들의 보조 초기 fact는 제거했다. 이 변경은 성공·실패 급수를 구별하기 위한 모델 수정이다.
 
 공통 `effects`와 결과별 `transition.outcomes[].effects`를 합쳐 적용한다. `restore_start` 결과에는 공통 종료 효과를 적용하지 않는다. navigation의 `other_destination` 확률 0.1은 outcome-local 변수 `?actual`의 유효한 grounding에 나눈다. `where`는 immutable public proposition과 객체 equality만 검사한다. 각 grounded action의 확률 합은 1이다.
 
-Butler YAML에는 행동별 성공확률 0.90–0.99의 확률적 행동 20개를 정의했다. 고정 시간 과정 내부의 기동·사이클·물걸레 10개 단계, `_process` 보조행동 5개와 센서 1개는 확률 1이다. 이동 실패 목적지는 나머지 연결된 위치와 출발 위치에 균등 배분하고 실제 위치를 관측한다. 값과 실패 효과는 [벤치마크 설명](../data/benchmarks/README.md)을 따른다. **Butler native 어댑터는 아직 미연결**이다. 격리된 이동·재료 준비 행동의 공통 엔진 검사와 전체 Butler 실행은 구분한다.
+Butler YAML에는 행동별 성공확률 0.90–0.99의 확률적 행동 20개를 정의했다. 기동·물걸레 5개 행동과 자동 사이클 5개, 센서 1개는 확률 1이다. 활성 PO에서는 offline `_process` 보조행동을 제거했고 사이클은 별도의 agent 선택 없이 시작한다. 이동 실패 목적지는 나머지 연결된 위치와 출발 위치에 균등 배분하고 실제 위치를 관측한다. 값과 실패 효과는 [벤치마크 설명](../../benchmark/README.md)을 따른다. 2026-11-20부터 Butler도 같은 native 환경과 random/tree POMCP에 연결했다. 공개 travel-time duration, 시작 효과로 성립하는 유지조건, 달력에서 바뀌는 식사 시간창을 처리한다. 전체 목표 경로는 확률 1 회귀 fixture로 검증하며, 실제 POMCP의 성공률과 구분한다.
 
 Env와 생성 모델은 같은 전이·관측 엔진을 쓰며 RNG 상태는 분리한다. Python 진입점은 `--seed`에서 환경 seed를 `SHA256("<seed>:environment")`의 앞 64비트로 파생해 전달하고 두 seed를 기록한다. 환경 seed를 명시하면 동일 행동열의 실제 전이 난수열을 유지할 수 있다.
 
 Native/Python의 `--belief-update tree`는 원본 비교 경로다. Shell은 `reachable`을 명시한다. 과거 `factorized` 확장은 초기 독립 요인에만 조건화하므로 비퇴화 전이가 있으면 거부한다. 결과를 관측하지 않는 확률적 수치 변화·rollback·delayed 효과도 지원하지 않는다. 현재 물리 행동은 결과를 관측하므로 이 제한에 해당하지 않는다.
 
-Native 입력은 `TOMATO_PO5`다. 이전 deterministic witness는 nominal projection의 회귀 검사로 사용한다. 별도 임시 테스트 입력에서 성공 결과 확률을 1로 두며, 실제 벤치마크 YAML의 확률은 바꾸지 않는다. 확률적 실패와 자원 복구는 별도 native 검사로 검증한다. 아래의 이전 프로토콜·성공 기록은 해당 시점 모델의 이력이다.
+현재 Tomato native 입력은 벌통 마감을 포함한 `TEMPORAL_PO3`다. 이전 `TOMATO_PO5`도 읽는다. 이전 deterministic witness는 nominal projection의 회귀 검사로 사용한다. 별도 임시 테스트 입력에서 성공 결과 확률을 1로 두며, 실제 벤치마크 YAML의 확률은 바꾸지 않는다. 확률적 실패와 자원 복구는 별도 native 검사로 검증한다. 아래의 이전 프로토콜·성공 기록은 해당 시점 모델의 이력이다.
+
+## 작업 진척 보상과 필수 목표 마감
+
+Butler·Barman·Cafe의 문제 YAML은 `reward_milestones`를 사용한다. 각 항목은 `name`, `condition`, 양수 `reward`를 가지며, 최초 상태에서 이미 충족된 항목은 보상 없이 처리한다. 전이 뒤 처음 충족하면 한 번 지급한다. 지급 이력은 particle과 함께 복제하는 episode 상태이며 물리 행동의 실행 조건에는 사용하지 않는다. 실패 종료에는 중간 목표 보상을 추가하지 않는다.
+
+`goal_deadlines`는 `name`, 초 단위 `time`, `condition`을 선언한다. 해당 시각의 완료 효과 뒤 조건을 검사하여 미달성 시 즉시 제약 실패·기존 실패 페널티를 적용한다. 진행 중 행동이 없어도 마감 시각은 advance의 다음 후보 시각이 된다. 환경과 생성 모델이 같은 구현을 사용한다. Butler는 아침·저녁 담기, Tomato는 벌통 열기·닫기 마감을 선언한다.
+
+이 항목이 있는 입력은 native `TEMPORAL_PO3`/`TEMPORAL_MDP3`를 사용하며 기존 버전 입력도 읽는다. POMCP 코어, rollout, belief update는 이 변경의 대상이 아니다.
+
+Butler는 `automatic: true`의 결정론적 durative 과정을 사용해 `TEMPORAL_PO4`로 컴파일한다. 버튼 조작 종료 후 과정의 trigger가 성립하면 같은 모델 시각에 환경이 시작한다. trigger는 시작 효과로 소비하며 별도 agent 행동·epsilon은 없다. 과정의 실제 duration, pending 자원·불변식·완료 관측은 동일 엔진에서 처리한다. 조리·세척·세탁·건조·바닥 건조가 이 방식이며, 기존 offline `_process` 보조 구간은 활성 PO에서 제거했다. 자동 과정이 진행되는 동안 조건이 허용하는 다른 로봇 작업을 선택할 수 있다.
 
 ## 구조
+
+실제 환경은 공통 실행기와 도메인별 구성으로 분리한다. 전이·관측·보상·목표의 원본은 계속 benchmark YAML이다.
+
+| 코드 | 역할 |
+|---|---|
+| `src/temporal.cc` | 실제 환경과 탐색 시뮬레이션이 공유하는 시간·전이·관측 커널 |
+| `src/envs/common_env.cc` | 실제 상태와 환경 전용 RNG를 가진 공통 `Environment` 실행기 |
+| `src/envs/domain_env.cc` | `DomainEnvironment` 모델 수명 관리, 도메인 등록·factory |
+| `src/envs/tomato_env.cc` | `TomatoEnv`와 `tomato-po` 연결 |
+| `src/envs/butler_env.cc` | `ButlerEnv`와 `butler-po` 연결 |
+| `src/envs/barman_env.cc` | `BarmanEnv`와 `barman-po`/기존 `barman-mdp` 연결 |
+| `src/envs/cafe_env.cc` | `CafeEnv`와 `cafe-po`/기존 `cafe-mdp` 연결 |
+
+공개 인터페이스는 `include/pomcp/envs/`에 있다. 각 도메인 Env는 자기 인스턴스의 실제 상태·RNG를 관리하는 공통 실행기를 소유하고, 공유 모델의 수명을 보장한다. Planner는 이 모델로 particle을 생성·시뮬레이션하며 실제 세계의 state accessor는 받지 않는다. 같은 모델을 사용하는 Env를 여러 개 만들어도 실제 상태·시각·난수열은 독립적이다.
+
+YAML 컴파일러는 기존 native magic 다음에 `ENVIRONMENT_V1 "<domain.name>" "<problem.name>"`이라는 공개 식별 정보를 기록한다. Factory는 이를 읽어 명시된 Env를 생성하며 `ready`/입력 검사 JSON의 `environment`, `domain`, `instance`에 연결 결과를 남긴다. 식별 정보가 없는 기존 native fixture는 공통 실행기를 사용한다. 명시했지만 등록되지 않은 이름은 오류이며 fact나 행동 이름으로 도메인을 추측하지 않는다.
+
+작업 규칙은 `benchmark/<도메인>/domain.yaml`·`instance/`에서 수정하고, 공통 실행 의미는 커널에서 수정한다. 새 도메인의 타입·이름 연결은 도메인 Env 파일과 registry에 추가한다. 도메인별 C++ 파일에 YAML의 전이·관측 규칙을 중복 작성하지 않는다. 기존 실행 스크립트는 같은 factory를 사용한다.
 
 ```text
 09_POMCP_cpp/
@@ -84,8 +116,10 @@ Native 입력은 `TOMATO_PO5`다. 이전 deterministic witness는 nominal projec
 │   ├── tree.h              # Agent, VNode, QNode
 │   ├── search.h            # POMCP 설정·plan·update
 │   ├── protocol.h          # 차등 검사 프로세스 인터페이스
-│   └── temporal.h          # 시간 상태·생성 모델·실제 환경
-├── src/                    # 위 인터페이스의 C++ 구현과 native main
+│   ├── temporal.h          # 시간 상태·생성 모델·공통 실행기 인터페이스
+│   └── envs/               # DomainEnvironment 및 네 도메인 Env 인터페이스
+├── src/                    # 공통 커널·탐색·native main
+│   └── envs/               # 공통 실제 환경 실행기·도메인별 Env 구성·factory
 ├── pomcp_cpp/              # YAML 입력 컴파일·프로세스 실행·watchdog
 ├── main.py                 # Tiger 또는 Tomato PO 실행 진입점
 ├── tests/                  # C++ 코어·native Env 회귀, 수동 실행 witness
@@ -104,7 +138,7 @@ Native 입력은 `TOMATO_PO5`다. 이전 deterministic witness는 nominal projec
 ./run/run_pomcp_cpp.sh
 ```
 
-[run_pomcp_cpp.sh](../../run/run_pomcp_cpp.sh) 상단의 `BENCHMARK="03_tomato_po"`, `INSTANCE="p1"`와 시뮬레이션 수·깊이·실행 단계·particle 수·seed·할인율·탐색 상수를 수정한다. 기본은 **Tomato PO p1**이다. `--check-input`으로 grounding만 검사할 수 있다. YAML 입력에는 루트 requirements에 포함된 PyYAML이 필요하다.
+[run_pomcp_cpp.sh](../../run/run_pomcp_cpp.sh) 상단의 `BENCHMARK="tomato_po"`, `INSTANCE="p1"`와 시뮬레이션 수·깊이·실행 단계·particle 수·seed·할인율·탐색 상수를 수정한다. 기본은 **Tomato PO p1**이다. `--check-input`으로 grounding만 검사할 수 있다. YAML 입력에는 루트 requirements에 포함된 PyYAML이 필요하다.
 
 ```bash
 ./run/run_pomcp_cpp.sh --check-input
@@ -114,8 +148,8 @@ Native 입력은 `TOMATO_PO5`다. 이전 deterministic witness는 nominal projec
 
 # 직접 파일을 지정할 때
 python3 -B code/09_POMCP_cpp/main.py \
-  --domain code/data/benchmarks/03_tomato_po/domain.yaml \
-  --problem code/data/benchmarks/03_tomato_po/instance/p1.yaml
+  --domain benchmark/tomato_po/domain.yaml \
+  --problem benchmark/tomato_po/instance/p1.yaml
 
 # 고정 반복 대신 결정당 soft 탐색시간 사용
 ./run/run_pomcp_cpp.sh --sims -1 --planning-time 0.1
@@ -151,7 +185,7 @@ python3 -m pip install -r code/09_POMCP_cpp/requirements-test.txt
 
 ## 우리 벤치마크와의 연결
 
-`03_tomato_po`의 p1–p5를 읽는 로더·생성 모델·Env를 연결했다. `04_butler_po`는 아직 지원하지 않으며 입력 시 명시적으로 거부한다. `src/search.cc` 등 기존 POMCP 코어는 변경하지 않았다.
+`tomato_po`의 p1–p5를 읽는 로더·생성 모델·Env를 연결했다. `butler_po`는 아직 지원하지 않으며 입력 시 명시적으로 거부한다. `src/search.cc` 등 기존 POMCP 코어는 변경하지 않았다.
 
 - Python loader는 공개 category predicate로 grounding하고, 공개 prior에서 가능한 fluent를 컴파일한다. 숨은 정답으로 행동·후보 세계를 줄이지 않는다.
 - `TemporalModel`에는 실제 hidden 초기값을 저장하지 않는다. Planner 초기 particle은 공개 prior에서 표본 추출하고, `Environment`만 실제 hidden state를 보관한다.
