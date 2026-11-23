@@ -60,6 +60,9 @@ predicates:
   - ?t
   holding-tomato:
   - ?t
+  tomato-on-table:
+  - ?t
+  - ?l
   in-basket:
   - ?t
   - ?b
@@ -277,7 +280,10 @@ actions:
   # Same insertion into a basket resting at the robot's current location.
   # This allows recovery after harvesting without first loading the basket.
   place_in_ground_basket:
-    parameters: [?t, ?b, ?l]
+    parameters:
+    - ?t
+    - ?b
+    - ?l
     duration: 10
     conditions:
       at_start:
@@ -312,6 +318,88 @@ actions:
         - (hand-empty)
         - (in-basket ?t ?b)
         - (increase (basket-count ?b) 1)
+        reward: 0
+      - name: failed
+        probability: 0.1
+        restore_start: true
+        effects: []
+        reward: 0
+  # A full carried basket must not make an already picked fruit impossible to
+  # handle. The existing packing station provides the temporary work surface.
+  place_tomato_on_table:
+    parameters:
+    - ?t
+    - ?l
+    duration: 10
+    conditions:
+      at_start:
+      - (tomato ?t)
+      - (location ?l)
+      - (packing-station ?l)
+      - (robot-idle)
+      over_all:
+      - (holding-tomato ?t)
+      - (at ?l)
+      - (stationary)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (robot-idle))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.9
+        effects:
+        - (robot-idle)
+        - (not (holding-tomato ?t))
+        - (hand-empty)
+        - (tomato-on-table ?t ?l)
+        reward: 0
+      - name: failed
+        probability: 0.1
+        restore_start: true
+        effects: []
+        reward: 0
+  pick_up_tomato:
+    parameters:
+    - ?t
+    - ?l
+    duration: 15
+    conditions:
+      at_start:
+      - (tomato ?t)
+      - (location ?l)
+      - (packing-station ?l)
+      - (robot-idle)
+      - (hand-empty)
+      - (ripeness-detected ?t)
+      over_all:
+      - (tomato-on-table ?t ?l)
+      - (at ?l)
+      - (stationary)
+      - (shift-open)
+      at_end:
+      - (shift-open)
+    effects:
+      at_start:
+      - (not (robot-idle))
+      - (not (hand-empty))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.9
+        effects:
+        - (robot-idle)
+        - (not (tomato-on-table ?t ?l))
+        - (holding-tomato ?t)
         reward: 0
       - name: failed
         probability: 0.1

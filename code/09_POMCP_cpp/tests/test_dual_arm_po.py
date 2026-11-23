@@ -163,7 +163,7 @@ class DualArmPOTest(unittest.TestCase):
         self.assertEqual(lists[0], lists[1])
         self.assertNotEqual(observations[0], observations[1])
 
-    def test_late_stock_discovery_cannot_be_repaired_inside_six_second_stir(self):
+    def test_stock_shortage_can_be_repaired_after_stirring_finishes(self):
         env = self.env('cafe_po', stock=False)
         env.perform('pick-spoon left spoon1')
         env.step('start:stir-slow-task left spoon1 cup1')
@@ -173,7 +173,10 @@ class DualArmPOTest(unittest.TestCase):
         env.step('start:fetch-napkins right supply1 pack1')
         end = env.step('__advance__')
         self.assertEqual(end['model_time'], 7)
-        self.assertEqual(end['environment_status'], 'constraint_violation')
+        self.assertEqual(end['environment_status'], 'running')
+        env.step('__advance__')  # The independent replenishment finishes at t=8.
+        ready = env.perform('prepare-napkin right cup1 supply1')
+        self.assertTrue(self.values(ready)['(napkin-ready cup1)'])
 
     def test_hold_start_feedback_remains_observed_without_revealing_inventory(self):
         for failed in (False, True):

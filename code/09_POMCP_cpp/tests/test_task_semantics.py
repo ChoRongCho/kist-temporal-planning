@@ -14,10 +14,10 @@ from test_temporal_adapter import NativeEnv
 
 
 class TaskSemanticsTest(unittest.TestCase):
-    def env(self, benchmark, failures=(), change_problem=None):
+    def env(self, benchmark, failures=(), change_problem=None, instance='p1'):
         folder = ROOT / 'benchmark' / benchmark
         domain = nominal_domain(yaml.safe_load((folder/'domain.yaml').read_text()))
-        problem = yaml.safe_load((folder/'instance/p1.yaml').read_text())
+        problem = yaml.safe_load((folder/f'instance/{instance}.yaml').read_text())
         for name in failures:
             for outcome in domain['actions'][name]['transition']['outcomes']:
                 outcome['probability'] = int(outcome['name'] == 'failed')
@@ -69,17 +69,18 @@ class TaskSemanticsTest(unittest.TestCase):
         self.assertEqual(failed['reward'], 0)
         self.assertIn('start:pour-first left shot1 shaker1 gin drink1', env.available())
 
-    def test_repeated_napkin_preparation_cannot_farm_progress_rewards(self):
+    def test_stirring_retries_preserve_prepared_napkin_and_cannot_farm_rewards(self):
         env = self.env('cafe_po', failures=['stir-slow-task'])
+        env.perform('fetch-napkins left supply1 pack1')
+        prepared = env.perform('prepare-napkin left cup1 supply1')
+        self.assertEqual(prepared['reward'], 10)
         env.perform('pick-spoon right spoon1')
-        for pack, expected in [('pack1', 10), ('pack2', 0)]:
-            env.perform(f'fetch-napkins left supply1 {pack}')
-            env.step('start:stir-slow-task right spoon1 cup1')
-            prepared = env.perform('prepare-napkin left cup1 supply1')
-            self.assertEqual(prepared['reward'], expected)
-            failed = env.step('__advance__')
+        for _ in range(2):
+            failed = env.perform('stir-slow-task right spoon1 cup1')
             self.assertEqual(failed['environment_status'], 'running')
             self.assertEqual(failed['reward'], 0)
+            self.assertNotIn('start:prepare-napkin left cup1 supply1', env.available())
+        self.assertEqual(sum(e.get('reward', 0) for e in env.events), 10)
 
     def test_cafe_can_put_down_spoon_before_jobs_and_pick_it_up_again(self):
         env = self.env('cafe_po')
@@ -139,6 +140,92 @@ class TaskSemanticsTest(unittest.TestCase):
         env.perform('place_basket basket1 depot')
         self.assertFalse(any(a.startswith('start:navigate ') for a in env.available()))
         self.assertIn('start:place_basket basket1 depot', env.available())
+
+    def test_tomato_ground_basket_recovers_harvesting_without_loading_first(self):
+        env = self.env('tomato_po')
+        env.perform('open_hive hive1 depot')
+        env.perform('navigate depot row1')
+        env.perform('inspect_ripeness t01 row1')
+        env.perform('pick_tomato t01 row1')
+        env.perform('scan_quality t01 row1')
+        self.assertNotIn('start:place_in_ground_basket t01 basket1 depot', env.available())
+        env.perform('navigate row1 depot')
+        self.assertIn('start:place_in_ground_basket t01 basket1 depot', env.available())
+        placed = env.perform('place_in_ground_basket t01 basket1 depot')
+        self.assertEqual(placed['reward'], 0)
+        env.perform('load_basket basket1 depot')
+        env.perform('navigate depot packing')
+        env.perform('unload_basket basket1')
+        env.perform('place_basket basket1 packing')
+        env.perform('pack_tomato t01 basket1 box1 packing')
+
+    def test_tomato_failed_ground_insertion_preserves_fruit_and_allows_retry(self):
+        env = self.env('tomato_po', failures=['place_in_ground_basket'])
+        env.perform('open_hive hive1 depot')
+        env.perform('navigate depot row1')
+        env.perform('inspect_ripeness t01 row1')
+        env.perform('pick_tomato t01 row1')
+        env.perform('navigate row1 depot')
+        env.perform('scan_quality t01 depot')
+        for _ in range(2):
+            failed = env.perform('place_in_ground_basket t01 basket1 depot')
+            self.assertEqual(failed['environment_status'], 'running')
+            self.assertIn('start:place_in_ground_basket t01 basket1 depot', env.available())
+            self.assertNotIn('start:load_basket basket1 depot', env.available())
+
+    def test_cafe_prepared_napkin_survives_stirring_started_later(self):
+        env = self.env('cafe_po')
+        env.perform('fetch-napkins right supply1 pack1')
+        prepared = env.perform('prepare-napkin right cup1 supply1')
+        self.assertEqual(prepared['reward'], 10)
+        env.perform('pick-spoon left spoon1')
+        stirred = env.perform('stir-slow-task left spoon1 cup1')
+        self.assertEqual(stirred['reward'], 10)
+        self.assertNotIn('start:prepare-napkin right cup1 supply1', env.available())
+        self.assertEqual(sum(e.get('reward', 0) for e in env.events), 20)
+
+    def test_tomato_full_basket_with_another_held_fruit_has_a_recovery_path(self):
+        env = self.env('tomato_po', instance='p2')
+        env.perform('open_hive hive1 depot')
+        env.perform('load_basket basket1 depot')
+        current = 'depot'
+        for i in range(1, 7):
+            tomato = f't{i:02d}'; row = 'row1' if i % 2 else 'row2'
+            env.perform(f'navigate {current} {row}'); current = row
+            env.perform(f'inspect_ripeness {tomato} {row}')
+            env.perform(f'pick_tomato {tomato} {row}')
+            env.perform(f'scan_quality {tomato} {row}')
+            if i < 6: env.perform(f'place_in_basket {tomato} basket1')
+        self.assertNotIn('start:place_in_basket t06 basket1', env.available())
+        env.perform(f'navigate {current} packing')
+        env.perform('place_tomato_on_table t06 packing')
+        env.perform('unload_basket basket1')
+        env.perform('place_basket basket1 packing')
+        for i in range(1, 6): env.perform(f'pack_tomato t{i:02d} basket1 box1 packing')
+        env.perform('send_box_to_conveyor box1 packing')
+        picked = env.perform('pick_up_tomato t06 packing')
+        self.assertEqual(picked['reward'], 0)  # Regrasping is not another harvest.
+        env.perform('place_in_ground_basket t06 basket1 packing')
+        env.perform('pack_tomato t06 basket1 box2 packing')
+        self.assertEqual(sum(e.get('reward', 0) for e in env.events), 60)
+
+    def test_tomato_table_regrasp_failure_preserves_fruit_and_retries(self):
+        for failure in ('place_tomato_on_table', 'pick_up_tomato'):
+            with self.subTest(failure=failure):
+                env = self.env('tomato_po', failures=[failure])
+                env.perform('open_hive hive1 depot')
+                env.perform('navigate depot row1')
+                env.perform('inspect_ripeness t01 row1')
+                env.perform('pick_tomato t01 row1')
+                env.perform('navigate row1 packing')
+                env.perform('place_tomato_on_table t01 packing')
+                if failure == 'place_tomato_on_table':
+                    self.assertIn('start:place_tomato_on_table t01 packing', env.available())
+                    self.assertNotIn('start:pick_up_tomato t01 packing', env.available())
+                else:
+                    env.perform('pick_up_tomato t01 packing')
+                    self.assertIn('start:pick_up_tomato t01 packing', env.available())
+                    self.assertNotIn('start:place_tomato_on_table t01 packing', env.available())
 
     def test_butler_successful_preparation_gets_progress_reward(self):
         env = self.env('butler_po')

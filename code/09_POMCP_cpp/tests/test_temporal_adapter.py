@@ -104,8 +104,11 @@ class TemporalAdapterTest(unittest.TestCase):
 
     def test_hidden_truth_does_not_change_initial_actions(self):
         other = copy.deepcopy(self.original)
-        other['initial_state']['hidden_facts'].remove('(fresh t01)')
-        other['initial_state']['hidden_facts'].append('(rotten t01)')
+        # Exchange identities without violating the declared 5/1/0 population.
+        other['initial_state']['hidden_facts'].remove('(ripe t01)')
+        other['initial_state']['hidden_facts'].remove('(unripe t06)')
+        other['initial_state']['hidden_facts'].remove('(resolved t06)')
+        other['initial_state']['hidden_facts'] += ['(unripe t01)', '(resolved t01)', '(ripe t06)']
         other['initial_state']['hidden_facts'].remove('(tomato-at t01 row1)')
         other['initial_state']['hidden_facts'].remove('(on-stem t01 stem1)')
         other['initial_state']['hidden_facts'] += ['(tomato-at t01 row2)', '(on-stem t01 stem2)']
@@ -141,18 +144,17 @@ class TemporalAdapterTest(unittest.TestCase):
         self.assertEqual(env.step('start:pick_tomato t06 row2')['event'], 'rejected')
 
     def test_quality_inference_and_once_only_rewards(self):
-        other = copy.deepcopy(self.original)
-        other['initial_state']['hidden_facts'].remove('(fresh t01)')
-        other['initial_state']['hidden_facts'].append('(rotten t01)')
+        # p2 has a rotten fruit without reducing the required packing supply.
+        other = yaml.safe_load((BENCH/'instance/p2.yaml').read_text())
         env = self.env(other)
-        env.perform('navigate depot row1')
-        env.perform('inspect_ripeness t01 row1')
-        self.assertEqual(env.perform('pick_tomato t01 row1')['reward'], 10)
-        self.assertEqual(env.step('start:discard_tomato t01')['event'], 'rejected')
-        observation = env.perform('scan_quality t01 row1')
-        self.assertEqual(observation['observation']['values'], [['(fresh t01)', False]])
-        self.assertEqual(env.perform('discard_tomato t01')['reward'], 10)
-        self.assertEqual(env.step('start:discard_tomato t01')['event'], 'rejected')
+        env.perform('navigate depot row2')
+        env.perform('inspect_ripeness t12 row2')
+        self.assertEqual(env.perform('pick_tomato t12 row2')['reward'], 10)
+        self.assertEqual(env.step('start:discard_tomato t12')['event'], 'rejected')
+        observation = env.perform('scan_quality t12 row2')
+        self.assertEqual(observation['observation']['values'], [['(fresh t12)', False]])
+        self.assertEqual(env.perform('discard_tomato t12')['reward'], 10)
+        self.assertEqual(env.step('start:discard_tomato t12')['event'], 'rejected')
         self.assertEqual(sum(e.get('reward', 0) for e in env.events), 20)
 
     def test_cooldown_does_not_occupy_robot(self):

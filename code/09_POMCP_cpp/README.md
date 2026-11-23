@@ -53,12 +53,12 @@
 
 ## 현재 전이 모델 — 2026-11-19
 
-Tomato의 14개 물리 행동은 성공 0.9 / 실패 0.1이다. 고정 duration이 끝날 때 결과를 표본 추출하고, **같은 종료 응답**의 `observation.outcomes`로 결과를 정확히 알려 준다. 관측 오류 분포는 이후에 정한다. 초기 prior·duration·물리 목표는 유지한다.
+Tomato의 물리 행동은 성공 0.9 / 실패 0.1이다. 2026-11-20 바닥 바구니 삽입·포장대 임시 보관·다시 집기를 추가해 현재 17개다. 고정 duration이 끝날 때 결과를 표본 추출하고, **같은 종료 응답**의 `observation.outcomes`로 결과를 정확히 알려 준다. 관측 오류 분포는 이후에 정한다. Duration·물리 목표는 유지한다. 초기 품질 prior는 공개 수량을 조건으로 하는 결합분포로 수정했다.
 
 | 행동 | 전이 결과 | 종료 시 관측 |
 |---|---|---|
 | `navigate` | 목적지 0.9. 나머지 0.1은 출발 위치와 의도한 목적지 외의 연결된 위치에 균등 배분 | 결과 label·실제 위치·해당 위치의 on-vine 토마토 존재 여부 |
-| 나머지 물리 행동 13개 | 성공 0.9: 작업 효과와 해당 완료 보상. 실패 0.1: 작업 효과·보상 없음, 시작 시 예약한 자원 복구 | `succeeded` 또는 `failed`; pick은 holding-tomato 값도 관측 |
+| 나머지 물리 행동 16개 | 성공 0.9: 작업 효과와 해당 완료 보상. 실패 0.1: 작업 효과·보상 없음, 시작 시 예약한 자원 복구 | `succeeded` 또는 `failed`; pick은 holding-tomato 값도 관측 |
 | `inspect_ripeness`, `scan_quality` | 확률 1의 기존 검사 완료 | 기존 exact Boolean 관측 |
 
 Tomato의 실패는 duration 전체를 소모한다. `restore_start: true`는 해당 행동이 시작 때 쓴 fact의 이전 값과 수치 변화량을 복원한다. 자원 소유권이나 다른 행동의 갱신을 자동 판별하는 기능은 아니다. 다른 행동도 쓰는 작업 fact에는 명시적인 실패 효과를 써야 한다. 물리 실패는 episode 종료나 -100 벌점의 원인이 아니다. 실제 시간·불변식·종료 조건 위반과 dead end에는 기존 -100이 적용된다. 실행기가 재시도를 자동 선택하지 않는다.
@@ -73,7 +73,7 @@ Env와 생성 모델은 같은 전이·관측 엔진을 쓰며 RNG 상태는 분
 
 Native/Python의 `--belief-update tree`는 원본 비교 경로다. Shell은 `reachable`을 명시한다. 과거 `factorized` 확장은 초기 독립 요인에만 조건화하므로 비퇴화 전이가 있으면 거부한다. 결과를 관측하지 않는 확률적 수치 변화·rollback·delayed 효과도 지원하지 않는다. 현재 물리 행동은 결과를 관측하므로 이 제한에 해당하지 않는다.
 
-현재 Tomato native 입력은 벌통 마감을 포함한 `TEMPORAL_PO3`다. 이전 `TOMATO_PO5`도 읽는다. 이전 deterministic witness는 nominal projection의 회귀 검사로 사용한다. 별도 임시 테스트 입력에서 성공 결과 확률을 1로 두며, 실제 벤치마크 YAML의 확률은 바꾸지 않는다. 확률적 실패와 자원 복구는 별도 native 검사로 검증한다. 아래의 이전 프로토콜·성공 기록은 해당 시점 모델의 이력이다.
+현재 Tomato native 입력은 벌통 마감을 포함한 `TEMPORAL_PO3`다. 추가 `PRIOR_POPULATIONS_V1` 헤더는 공개된 클래스 개수와 해당 prior 그룹을 전달한다. `counted_prior.cc`는 모든 개체 배정에 대한 결합분포를 표본화하고, `temporal_input.py`는 개수·환경 정답의 일치를 검사한다. 관측 조건부 갱신에서도 같은 개수 제약을 사용하며, 원본 `search.cc`·`model.cc`·`tree.cc`는 변경하지 않는다. 이전 `TOMATO_PO5`도 읽는다. 이전 deterministic witness는 nominal projection의 회귀 검사로 사용한다. 별도 임시 테스트 입력에서 성공 결과 확률을 1로 두며, 실제 벤치마크 YAML의 확률은 바꾸지 않는다. 확률적 실패와 자원 복구는 별도 native 검사로 검증한다. 아래의 이전 프로토콜·성공 기록은 해당 시점 모델의 이력이다.
 
 ## 작업 진척 보상과 필수 목표 마감
 

@@ -5,6 +5,7 @@ Read-only definition checks. Does not execute a PO planner or print hidden truth
 """
 from fractions import Fraction
 from collections import Counter
+from math import factorial, prod
 from pathlib import Path
 import json
 import re
@@ -102,6 +103,7 @@ def check():
             expected_predicates = {k: v for k, v in expected_predicates.items() if k not in WATER_AUX}
             expected_predicates['ripeness-detected'] = ['?t']
             expected_predicates['basket-in-hand'] = []
+            expected_predicates['tomato-on-table'] = ['?t', '?l']
             assert set(domain['reward_model']) == {'default', 'failure_penalty'}
             assert domain['reward_model']['default'] == 0
             assert Fraction(str(domain['reward_model']['failure_penalty'])) <= 0
@@ -230,7 +232,19 @@ def check():
             else:
                 assert [o['probability'] for o in outcomes] == [1]
         expected = {'inspect_ripeness': 2, 'scan_quality': 3} if fo_name.startswith('01') else {'inspect_room': 5}
-        assert set(actions) - set(fo_actions) == set(expected)
+        physical_extensions = {'place_in_ground_basket', 'place_tomato_on_table', 'pick_up_tomato'} if fo_name == '01_tomato_fo' else set()
+        assert set(actions) - set(fo_actions) == set(expected) | physical_extensions
+        if physical_extensions:
+            placed, loaded = actions['place_in_ground_basket'], actions['place_in_basket']
+            assert placed['duration'] == loaded['duration']
+            assert placed['transition'] == loaded['transition'] and placed['effects'] == loaded['effects']
+            assert '(basket-at ?b ?l)' in placed['conditions']['over_all']
+            assert '(at ?l)' in placed['conditions']['over_all']
+            assert '(basket-loaded ?b)' not in placed['conditions']['over_all']
+            for action_name in physical_extensions:
+                extra = actions[action_name]
+                assert extra['transition']['outcomes'][0]['reward'] == 0
+                assert [o['probability'] for o in extra['transition']['outcomes']] == [.9, .1]
         assert set(fo_actions) - set(actions) == (WATER_HELPERS if fo_name == '01_tomato_fo' else BUTLER_REMOVED_WRAPPERS)
         for name, duration in expected.items():
             sensor = actions[name]
@@ -267,7 +281,11 @@ def check():
                 (Fraction(f[1]), canonical(f[2])) for f in init if f[0] == 'at' and len(f) == 3]
             assert [canonical(expression(f)) for f in problem['goal']] == [canonical(f) for f in section(original, ':goal')[1][1:]]
             covered, possible_worlds = set(), 1
-            for group in problem['initial_belief']['independent_groups']:
+            belief_groups = [(g, False) for g in problem['initial_belief']['independent_groups']]
+            belief_groups += [({**g, 'alternatives': [
+                {'probability': Fraction(1,len(g['classes'])), 'true_fluents': c['true_fluents']}
+                for c in g['classes']]}, True) for g in problem['initial_belief'].get('population_groups', [])]
+            for group, counted in belief_groups:
                 parameter = group['parameter']
                 assert sum(Fraction(str(a['probability'])) for a in group['alternatives']) == 1
                 assert all(Fraction(str(a['probability'])) > 0 for a in group['alternatives'])
@@ -277,6 +295,7 @@ def check():
                 assert all(a <= templates for a in alternatives)
                 for atom in templates:
                     atom_check(list(atom), domain, parameters=[parameter])
+                actual_counts = [0]*len(alternatives)
                 for entity in group['objects']:
                     assert entity in objects
                     def ground(atoms):
@@ -286,7 +305,15 @@ def check():
                     assert not footprint & covered, (po_name, index, 'overlapping belief groups')
                     covered |= footprint
                     assert hidden & footprint in [ground(a) for a in alternatives], (po_name, index, 'world outside prior')
-                possible_worlds *= len(alternatives) ** len(group['objects'])
+                    actual_counts[[ground(a) for a in alternatives].index(hidden & footprint)] += 1
+                if counted:
+                    counts = [c['count'] for c in group['classes']]
+                    assert actual_counts == counts and sum(counts) == len(group['objects'])
+                    possible_worlds *= factorial(sum(counts)) // prod(factorial(n) for n in counts)
+                    capacity = sum(v for k,v in numeric.items() if k[0]=='box-capacity')
+                    assert counts[0] == capacity, 'All prior worlds must match the packing supply'
+                else:
+                    possible_worlds *= len(alternatives) ** len(group['objects'])
             assert hidden <= covered, (po_name, index, 'hidden truth without belief model')
             if fo_name == '01_tomato_fo':
                 assert not any(f[0] == 'ripeness-detected' for f in public | hidden)
@@ -302,8 +329,9 @@ def check():
                 stem_locations = {f[1]: f[2] for f in public if f[0] == 'stem-at'}
                 assert not any(f[0] in {'tomato-at', 'on-stem'} for f in public), 'Location leaked through public facts'
                 groups = problem['initial_belief']['independent_groups']
-                assert len(groups) == 2
-                location_group = groups[1]
+                assert len(groups) == 1
+                assert len(problem['initial_belief']['population_groups']) == 1
+                location_group = groups[0]
                 assert set(location_group['objects']) == tomatoes
                 assert len(location_group['alternatives']) == len(stems)
                 expected_assignments = {
@@ -345,7 +373,7 @@ def check():
                             'sensing_actions': sorted(expected), 'instances': summaries}
     return {'status': 'passed', 'benchmarks': results,
             'limitations': ['definition checks only; no PO planner or simulator executed',
-                           'uniform independent priors are provisional',
+                           'Tomato identities are uniform conditional on declared class counts; locations remain independent',
                            'FO physical initial worlds/goals retained; obsolete Tomato water helper facts removed',
                            'unrevised actions match archived FO; corrected Butler setup/cycles/dish state and Tomato watering/carrying are validated by native regressions',
                            'feasibility of all other prior worlds is not assumed']}

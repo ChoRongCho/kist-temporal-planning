@@ -42,6 +42,10 @@ class TomatoRolloutTest(unittest.TestCase):
         hidden = problem['initial_state']['hidden_facts']
         for f in ['(fresh t06)', '(unripe t06)', '(resolved t06)']: hidden.remove(f)
         hidden += ['(ripe t06)', '(rotten t06)']
+        # This variant still has five marketable fruits; declare the changed
+        # sixth class rather than contradicting the public population model.
+        classes = problem['initial_belief']['population_groups'][0]['classes']
+        classes[1]['count'], classes[2]['count'] = 0, 1
         self.check_world(problem, 70)
 
     def test_unripe_identity_and_positions_change(self):
