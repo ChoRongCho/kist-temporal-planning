@@ -1,0 +1,82 @@
+% !TeX program = xelatex
+% Run XeLaTeX twice from this directory for the contents and references.
+\documentclass[11pt,a4paper,onecolumn]{article}
+
+\usepackage[margin=25mm]{geometry}
+\usepackage{fontspec}
+\IfFileExists{kotex.sty}{%
+  \usepackage{kotex}
+  \setmainhangulfont{NanumMyeongjo}
+  \setsanshangulfont{NanumGothic}
+}{%
+  % Keep the same Korean fonts when ko.TeX is unavailable.
+  \setmainfont{NanumMyeongjo}
+  \setsansfont{NanumGothic}
+  \ifXeTeX
+    \XeTeXlinebreaklocale "ko"
+    \XeTeXlinebreakskip=0pt plus 1pt
+  \fi
+}
+\setmonofont{Noto Sans Mono CJK KR}[Scale=MatchLowercase]
+\usepackage{booktabs,tabularx,array}
+\usepackage{amsmath}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{bookmark}
+\hypersetup{
+  pdftitle={시간계획 벤치마크 구성과 기준 플래너 검증},
+  linktoc=all,
+  bookmarksnumbered=true
+}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\contentsname}{목차}
+\renewcommand{\figurename}{그림}
+\renewcommand{\tablename}{표}
+\renewcommand{\refname}{참고문헌}
+
+\title{시간계획 벤치마크 구성과 기준 플래너 검증}
+\author{}
+\date{2026년 11월 24일}
+
+\begin{document}
+\maketitle
+
+2026년 11월 16일부터 24일까지 부분관측 온라인 시간계획 연구를 위한
+논문 검토, 작업 환경 구성, 기준 플래너 연결과 실행 결과 분석을 진행하였다.
+여섯 도메인을 Offline·MDP·POMDP 세 단계로 정리하고, 총 72개 문제를 준비하였다.
+Offline에서 작업 규칙을 확인한 뒤 MDP의 여섯 p1 문제를 실행하였다.
+그중 두 문제에서 목표 달성을 확인하였으며,
+Tomato와 Butler에서는 마감을 놓친 경로에도 기존 평가 함수가 양의 점수를 주는 사례를
+원본 Python과 C++에서 대조하였다.
+이 보고서는 확인한 결과와 아직 검증이 필요한 부분을 나누어 기록하였다.
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\input{section/01_research_goal}
+\input{section/02_literature}
+\input{section/03_benchmark_stages}
+\input{section/04_domains}
+\input{section/05_environment}
+\input{section/06_semantics}
+\input{section/07_reference_audit}
+\input{section/08_offline_results}
+\input{section/09_mdp_results}
+\input{section/10_deadline_evaluation}
+\clearpage
+\input{section/11_next_steps}
+
+\clearpage
+\appendix
+\input{appendix/records}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{참고문헌}
+\input{references}
+
+\end{document}
