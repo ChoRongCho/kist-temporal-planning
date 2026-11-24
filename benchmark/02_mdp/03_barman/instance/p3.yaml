@@ -1,0 +1,101 @@
+# Same actual world, actions, goals, probabilities and timing as barman_po/p3.yaml; every state fact is observed.
+format: temporal-mdp-v1
+name: barman-fo-p3
+domain: barman-fo
+objects:
+- left
+- right
+- shot1
+- shot2
+- shaker1
+- gin
+- tonic
+- drink1
+- gin-open
+- gin-spare
+- tonic-open
+- tonic-spare
+timed_initial_literals: []
+goal:
+- (served shot1 drink1)
+- (ontable shot1)
+- (ontable shot2)
+- (ontable shaker1)
+- (handempty left)
+- (handempty right)
+- (hand-idle left)
+- (hand-idle right)
+initial_state:
+  numeric_values: {}
+  facts:
+  - (serve-requested shot1 drink1)
+  - (handempty left)
+  - (handempty right)
+  - (hand-idle left)
+  - (hand-idle right)
+  - (ontable shot1)
+  - (ontable shot2)
+  - (ontable shaker1)
+  - (empty shot1)
+  - (clean shot1)
+  - (empty shot2)
+  - (clean shot2)
+  - (shaker-empty shaker1)
+  - (recipe-first drink1 gin)
+  - (recipe-second drink1 tonic)
+  - (can-grasp left shot1)
+  - (can-grasp left shot2)
+  - (can-grasp left shaker1)
+  - (can-grasp right shot1)
+  - (can-grasp right shot2)
+  - (can-serve right)
+  - (handover-allowed left right shaker1)
+  - (different-hand left right)
+  - (different-hand right left)
+  - (hand left)
+  - (hand right)
+  - (shot shot1)
+  - (container shot1)
+  - (shot shot2)
+  - (container shot2)
+  - (shaker shaker1)
+  - (container shaker1)
+  - (ingredient gin)
+  - (beverage gin)
+  - (ingredient tonic)
+  - (beverage tonic)
+  - (cocktail drink1)
+  - (beverage drink1)
+  - (bottle gin-open)
+  - (bottle gin-spare)
+  - (bottle-of gin-open gin)
+  - (bottle-of gin-spare gin)
+  - (active-bottle gin-open)
+  - (bottle-in-storage gin-spare)
+  - (bottle-idle gin-open)
+  - (bottle-idle gin-spare)
+  - (bottle-dose2 gin-spare)
+  - (bottle tonic-open)
+  - (bottle tonic-spare)
+  - (bottle-of tonic-open tonic)
+  - (bottle-of tonic-spare tonic)
+  - (active-bottle tonic-open)
+  - (bottle-in-storage tonic-spare)
+  - (bottle-idle tonic-open)
+  - (bottle-idle tonic-spare)
+  - (bottle-dose2 tonic-spare)
+  - (bottle-dose0 gin-open)
+  - (bottle-dose1 tonic-open)
+reward_milestones:
+- name: (first-added shaker1 drink1)
+  condition: (first-added shaker1 drink1)
+  reward: 10
+- name: (second-added shaker1 drink1)
+  condition: (second-added shaker1 drink1)
+  reward: 10
+- name: (mixed shaker1 drink1)
+  condition: (mixed shaker1 drink1)
+  reward: 10
+- name: (served shot1 drink1)
+  condition: (served shot1 drink1)
+  reward: 10

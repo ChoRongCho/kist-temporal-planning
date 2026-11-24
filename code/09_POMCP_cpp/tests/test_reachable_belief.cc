@@ -4,6 +4,7 @@
 #include <cmath>
 #include <iostream>
 #include <stdexcept>
+#include <set>
 using namespace pomcp;
 static void check(bool x,const char* message){if(!x)throw std::runtime_error(message);}
 static Expr fact(int id){Expr e;e.op="FACT";e.index=id;return e;}
@@ -31,6 +32,19 @@ int main(){try{
  std::vector<int> observed;std::vector<int> truth;
  for(int i=0;i<40;++i){observed.push_back(i);if(i%2==0)truth.push_back(i);}
  d->actions={look("look",observed),look("idle",{})};TemporalModel model(d);model.validate_reachable_filter();Environment env(model,truth);
+ // An uninformative start must preserve every propagated empirical source,
+ // including its multiplicity, even if the search tree has no samples at all.
+ Particles diverse;std::multiset<std::string> expected,actual;
+ for(int i=0;i<1024;++i) {
+  auto p=model.initial_particle(rng);diverse.push_back(p);
+  expected.insert(model.transition(p,"start:look").state->key());
+ }
+ Environment empty_response_env(model,truth);
+ auto uninformative=empty_response_env.step("start:look");
+ auto unchanged=update(model,diverse,"start:look",uninformative,rng,stats);
+ for(const auto& p:unchanged)actual.insert(p->key());
+ check(actual==expected,"Uninformative propagation changed the empirical prior mixture");
+ check(stats.sources==1024 && stats.retained==1024 && stats.propagated_without_refresh==1024,"Propagation did not consider every prior source");
  Particles prior(1024,model.environment_initial({}));
  auto start=env.step("start:look");prior=update(model,prior,"start:look",start,rng,stats);
  auto feedback=env.step("__advance__");auto post=update(model,prior,"__advance__",feedback,rng,stats);
@@ -53,6 +67,25 @@ int main(){try{
  prior=Particles(1024,cm.environment_initial({}));f=ce.step("start:inspect");prior=update(cm,prior,"start:inspect",f,rng,stats);f=ce.step("__advance__");post=update(cm,prior,"__advance__",f,rng,stats);
  ratio(stats.evidence_probability,.5,"Correlated attribute evidence probability wrong");
  check(count(post,0)==1024 && count(post,1)>700 && count(post,1)<835,"Conditional correlated prior weights wrong");
+
+ // Tomato class totals are unknown. An unripe observation for one fruit
+ // must not identify the qualities of the other fruit in the posterior.
+ auto qd=std::make_shared<TemporalDefinition>();qd->scale=1;
+ qd->facts={"(ripe t01)","(fresh t01)","(resolved t01)","(ripe t02)","(fresh t02)","(resolved t02)","(goal)"};
+ qd->goals={fact(6)};
+ qd->groups={{{0,1,2},{{1./3,{0,1}},{1./3,{1,2}},{1./3,{0}}}},
+             {{3,4,5},{{1./3,{3,4}},{1./3,{4,5}},{1./3,{3}}}}};
+ qd->actions={look("inspect",{0})};TemporalModel qm(qd);qm.validate_reachable_filter();Environment qe(qm,{1,2,3,4});
+ prior.clear();for(int i=0;i<1024;++i)prior.push_back(qm.initial_particle(rng));
+ f=qe.step("start:inspect");prior=update(qm,prior,"start:inspect",f,rng,stats);
+ f=qe.step("__advance__");post=update(qm,prior,"__advance__",f,rng,stats);
+ check(count(post,0)==0,"Unripe observation was not applied");
+ check(count(post,3)>580 && count(post,3)<780,"One fruit observation collapsed another fruit's ripeness");
+ check(count(post,5)>230 && count(post,5)<450,"Unobserved fruit lost its unripe alternative");
+ for(const auto& p:post) {
+  const auto& s=dynamic_cast<const TemporalState&>(*p);
+  check(s.known[3]==-1 && s.known[4]==-1,"Another fruit's quality was revealed without observation");
+ }
 
  // The entire prior is propagated, not its first or MAP state. Duplicates
  // carry prior weights; the 3:1 mixture must remain 3:1 after an empty action.

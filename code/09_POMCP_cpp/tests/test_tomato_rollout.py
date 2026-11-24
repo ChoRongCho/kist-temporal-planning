@@ -15,7 +15,7 @@ sys.path.insert(0, str(BASE))
 from pomcp_cpp.cpp_backend import binary_path
 from pomcp_cpp.temporal_input import compile_yaml
 from temporal_test_support import compile_nominal
-BENCH = ROOT / 'benchmark/tomato_po'
+BENCH = ROOT / 'benchmark/03_pomdp/01_tomato'
 
 
 class TomatoRolloutTest(unittest.TestCase):
@@ -42,10 +42,6 @@ class TomatoRolloutTest(unittest.TestCase):
         hidden = problem['initial_state']['hidden_facts']
         for f in ['(fresh t06)', '(unripe t06)', '(resolved t06)']: hidden.remove(f)
         hidden += ['(ripe t06)', '(rotten t06)']
-        # This variant still has five marketable fruits; declare the changed
-        # sixth class rather than contradicting the public population model.
-        classes = problem['initial_belief']['population_groups'][0]['classes']
-        classes[1]['count'], classes[2]['count'] = 0, 1
         self.check_world(problem, 70)
 
     def test_unripe_identity_and_positions_change(self):

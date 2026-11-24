@@ -14,14 +14,30 @@ sys.path.insert(0, str(BASE))
 from pomcp_cpp.temporal_input import compile_yaml
 from pomcp_cpp.cpp_backend import binary_path
 
-BENCH = ROOT/'benchmark/tomato_po'
+BENCH = ROOT/'benchmark/03_pomdp/01_tomato'
 
 
 class PopulationPriorTest(unittest.TestCase):
-    def test_all_five_instances_sample_only_the_declared_class_counts(self):
+    def counted_fixture(self, i=1):
+        # Counted priors remain an optional input feature, not robot knowledge
+        # in the shipped Tomato problems. Use an explicit test-only fixture.
+        problem = yaml.safe_load((BENCH/f'instance/p{i}.yaml').read_text())
+        group = problem['initial_belief']['independent_groups'].pop()
+        hidden = set(problem['initial_state']['hidden_facts'])
+        classes = []
+        for alternative in group.pop('alternatives'):
+            truth = alternative['true_fluents']
+            count = sum(all(f.replace('?t', obj) in hidden for f in truth)
+                        for obj in group['objects'])
+            classes.append({'count': count, 'true_fluents': truth})
+        group['classes'] = classes
+        problem['initial_belief']['population_groups'] = [group]
+        return problem
+
+    def test_optional_counted_prior_samples_only_explicit_fixture_counts(self):
         for i in range(1, 6):
             with self.subTest(instance=i):
-                payload, metadata = compile_yaml(BENCH/'domain.yaml', BENCH/f'instance/p{i}.yaml')
+                payload, metadata = self.compile_problem(self.counted_fixture(i))
                 self.assertEqual(metadata['prior_populations'], 1)
                 result = subprocess.run([str(binary_path().with_name('counted_prior_test')), '--input'],
                                         input=payload, text=True, capture_output=True, timeout=15)
@@ -34,7 +50,7 @@ class PopulationPriorTest(unittest.TestCase):
             return compile_yaml(BENCH/'domain.yaml', path)
 
     def test_wrong_population_counts_and_wrong_private_world_are_rejected(self):
-        original = yaml.safe_load((BENCH/'instance/p1.yaml').read_text())
+        original = self.counted_fixture()
         for bad in ('sum', 'world', 'negative', 'fractional'):
             with self.subTest(case=bad):
                 problem = copy.deepcopy(original)
@@ -48,12 +64,37 @@ class PopulationPriorTest(unittest.TestCase):
     def test_private_class_identity_does_not_enter_compiled_public_distribution(self):
         first = yaml.safe_load((BENCH/'instance/p1.yaml').read_text())
         second = copy.deepcopy(first); hidden = second['initial_state']['hidden_facts']
-        for fact in ('(ripe t01)', '(unripe t06)', '(resolved t06)'): hidden.remove(fact)
-        hidden += ['(unripe t01)', '(resolved t01)', '(ripe t06)']
+        # Change class totals as well as identity. Neither may enter the prior.
+        hidden.remove('(ripe t01)')
+        hidden += ['(unripe t01)', '(resolved t01)']
         a, _ = self.compile_problem(first); b, _ = self.compile_problem(second)
         # Only the native private-world line may differ.
         differing = [(x, y) for x, y in zip(a.splitlines(), b.splitlines()) if x != y]
         self.assertEqual(len(differing), 1)
+
+    def test_shipped_instances_hide_class_counts_and_keep_independent_quality(self):
+        for i in range(1, 6):
+            with self.subTest(instance=i):
+                problem = yaml.safe_load((BENCH/f'instance/p{i}.yaml').read_text())
+                payload, metadata = self.compile_problem(problem)
+                self.assertEqual(metadata['prior_populations'], 0)
+                self.assertNotIn('PRIOR_POPULATIONS_V1', payload)
+                quality = problem['initial_belief']['independent_groups'][1]
+                tomatoes = quality['objects']
+                self.assertEqual(len(quality['alternatives']), 3)
+                self.assertTrue(all(a['probability'] == '1/3' for a in quality['alternatives']))
+                # Even after one fruit is observed unripe, every other fruit
+                # retains all three classes. No fixed population is inferred.
+                for obj in tomatoes[1:2]:
+                    worlds = [set(f.replace('?t', tomatoes[0]) for f in quality['alternatives'][1]['true_fluents'])
+                              | set(f.replace('?t', obj) for f in a['true_fluents'])
+                              for a in quality['alternatives']]
+                    for world in worlds:
+                        changed = copy.deepcopy(problem)
+                        hidden = changed['initial_state']['hidden_facts']
+                        footprint = {f.replace('?t', t) for t in (tomatoes[0], obj) for f in quality['fluents']}
+                        changed['initial_state']['hidden_facts'] = [f for f in hidden if f not in footprint] + sorted(world)
+                        self.compile_problem(changed)
 
 
 if __name__ == '__main__': unittest.main()

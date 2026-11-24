@@ -1,0 +1,264 @@
+# Same actual world, actions, goals, probabilities and timing as butler_po/p1.yaml; every state fact is observed.
+format: temporal-mdp-v1
+name: butler-fo-p1
+domain: butler-fo
+objects:
+- kitchen
+- bedroom
+- laundry_room
+- entrance
+- shop
+- breakfast
+- dinner
+- pot1
+- tray_breakfast
+- tray_dinner
+- shirt1
+- laundry1
+- laundry_basket1
+- wardrobe1
+- groceries1
+- shopping_bag1
+- vacuum1
+- mop1
+initial_state:
+  numeric_values:
+    (travel-time entrance kitchen): 30
+    (travel-time kitchen entrance): 30
+    (travel-time kitchen bedroom): 60
+    (travel-time bedroom kitchen): 60
+    (travel-time kitchen laundry_room): 40
+    (travel-time laundry_room kitchen): 40
+    (travel-time entrance shop): 600
+    (travel-time shop entrance): 600
+    (ingredient-portions): 1
+    (grocery-portions groceries1): 1
+    (batch-size laundry1): 1
+    (basket-count laundry_basket1): 0
+    (basket-capacity laundry_basket1): 3
+    (washer-capacity): 3
+    (dryer-capacity): 3
+    (loaded-count laundry1): 0
+  facts:
+  - (location kitchen)
+  - (location bedroom)
+  - (location laundry_room)
+  - (location entrance)
+  - (location shop)
+  - (room kitchen)
+  - (floor-process-ready kitchen)
+  - (floor-dry kitchen)
+  - (untidy kitchen)
+  - (room bedroom)
+  - (floor-process-ready bedroom)
+  - (floor-dry bedroom)
+  - (room laundry_room)
+  - (floor-process-ready laundry_room)
+  - (floor-dry laundry_room)
+  - (kitchen kitchen)
+  - (bedroom bedroom)
+  - (laundry-room laundry_room)
+  - (shop shop)
+  - (connected entrance kitchen)
+  - (connected kitchen entrance)
+  - (connected kitchen bedroom)
+  - (connected bedroom kitchen)
+  - (connected kitchen laundry_room)
+  - (connected laundry_room kitchen)
+  - (connected entrance shop)
+  - (connected shop entrance)
+  - (at kitchen)
+  - (robot-idle)
+  - (hand-empty)
+  - (shift-open)
+  - (stove-free)
+  - (stove-off)
+  - (dishwasher-free)
+  - (washer-free)
+  - (dryer-free)
+  - (pot pot1)
+  - (dish pot1)
+  - (pot-free pot1)
+  - (dish-clean pot1)
+  - (dish-stored pot1)
+  - (object-at pot1 kitchen)
+  - (garment shirt1)
+  - (object-at shirt1 bedroom)
+  - (garment-uncollected shirt1)
+  - (unfolded shirt1)
+  - (laundry-batch laundry1)
+  - (member-of shirt1 laundry1)
+  - (laundry-basket laundry_basket1)
+  - (basket-for laundry_basket1 laundry1)
+  - (wardrobe wardrobe1)
+  - (wardrobe-at wardrobe1 bedroom)
+  - (object-at laundry_basket1 bedroom)
+  - (grocery-list groceries1)
+  - (shopping-bag shopping_bag1)
+  - (bag-empty shopping_bag1)
+  - (groceries-uncollected groceries1)
+  - (object-at shopping_bag1 kitchen)
+  - (vacuum vacuum1)
+  - (mop mop1)
+  - (object-at vacuum1 kitchen)
+  - (object-at mop1 kitchen)
+  - (portable laundry_basket1)
+  - (portable shopping_bag1)
+  - (portable vacuum1)
+  - (portable mop1)
+  - (meal breakfast)
+  - (meal-unprepared breakfast)
+  - (tray tray_breakfast)
+  - (tray-empty tray_breakfast)
+  - (object-at tray_breakfast kitchen)
+  - (meal dinner)
+  - (meal-unprepared dinner)
+  - (tray tray_dinner)
+  - (tray-empty tray_dinner)
+  - (object-at tray_dinner kitchen)
+  - (meal-window breakfast)
+  - (tidy bedroom)
+  - (vacuumed bedroom)
+  - (mopped bedroom)
+  - (clean bedroom)
+  - (tidy laundry_room)
+  - (vacuumed laundry_room)
+  - (mopped laundry_room)
+  - (clean laundry_room)
+timed_initial_literals:
+- time: 3600
+  effect: (not (meal-window breakfast))
+- time: 3600
+  effect: (shop-open)
+- time: 14400
+  effect: (not (shop-open))
+- time: 18000
+  effect: (shop-open)
+- time: 28800
+  effect: (not (shop-open))
+- time: 28800
+  effect: (meal-window dinner)
+- time: 32400
+  effect: (not (meal-window dinner))
+- time: 36000
+  effect: (not (shift-open))
+goal:
+- (cooked breakfast)
+- (cooked dinner)
+- (plated breakfast)
+- (plated dinner)
+- (stove-off)
+- (stove-free)
+- (dish-clean pot1)
+- (dish-stored pot1)
+- (pot-free pot1)
+- (object-at pot1 kitchen)
+- (dishwasher-free)
+- (washed laundry1)
+- (dried laundry1)
+- (folded shirt1)
+- (stored-in shirt1 wardrobe1)
+- (washer-free)
+- (dryer-free)
+- (object-at laundry_basket1 bedroom)
+- (groceries-stored groceries1)
+- (bag-empty shopping_bag1)
+- (object-at shopping_bag1 kitchen)
+- (object-at vacuum1 kitchen)
+- (object-at mop1 kitchen)
+- (at kitchen)
+- (robot-idle)
+- (hand-empty)
+- (shift-open)
+- (clean kitchen)
+- (floor-dry kitchen)
+- (floor-process-ready kitchen)
+- (clean bedroom)
+- (floor-dry bedroom)
+- (floor-process-ready bedroom)
+- (clean laundry_room)
+- (floor-dry laundry_room)
+- (floor-process-ready laundry_room)
+reward_milestones:
+- name: (prepared breakfast)
+  condition: (prepared breakfast)
+  reward: 10
+- name: (cooked breakfast)
+  condition: (cooked breakfast)
+  reward: 10
+- name: (plated breakfast)
+  condition: (plated breakfast)
+  reward: 10
+- name: (prepared dinner)
+  condition: (prepared dinner)
+  reward: 10
+- name: (cooked dinner)
+  condition: (cooked dinner)
+  reward: 10
+- name: (plated dinner)
+  condition: (plated dinner)
+  reward: 10
+- name: (washed laundry1)
+  condition: (washed laundry1)
+  reward: 10
+- name: (dried laundry1)
+  condition: (dried laundry1)
+  reward: 10
+- name: (garment-collected shirt1 laundry1)
+  condition: (garment-collected shirt1 laundry1)
+  reward: 10
+- name: (folded shirt1)
+  condition: (folded shirt1)
+  reward: 10
+- name: (stored-in shirt1 wardrobe1)
+  condition: (stored-in shirt1 wardrobe1)
+  reward: 10
+- name: (groceries-collected groceries1)
+  condition: (groceries-collected groceries1)
+  reward: 10
+- name: (groceries-paid groceries1)
+  condition: (groceries-paid groceries1)
+  reward: 10
+- name: (groceries-stored groceries1)
+  condition: (groceries-stored groceries1)
+  reward: 10
+- name: (dish-washed pot1)
+  condition: (dish-washed pot1)
+  reward: 10
+- name: (and (dish-washed pot1) (dish-stored pot1))
+  condition: (and (dish-washed pot1) (dish-stored pot1))
+  reward: 10
+- name: (tidy kitchen)
+  condition: (tidy kitchen)
+  reward: 10
+- name: (vacuumed kitchen)
+  condition: (vacuumed kitchen)
+  reward: 10
+- name: (clean kitchen)
+  condition: (clean kitchen)
+  reward: 10
+- name: (tidy bedroom)
+  condition: (tidy bedroom)
+  reward: 10
+- name: (vacuumed bedroom)
+  condition: (vacuumed bedroom)
+  reward: 10
+- name: (clean bedroom)
+  condition: (clean bedroom)
+  reward: 10
+- name: (tidy laundry_room)
+  condition: (tidy laundry_room)
+  reward: 10
+- name: (vacuumed laundry_room)
+  condition: (vacuumed laundry_room)
+  reward: 10
+- name: (clean laundry_room)
+  condition: (clean laundry_room)
+  reward: 10
+goal_deadlines:
+- name: breakfast-plated
+  time: 3600
+  condition: (plated breakfast)
+- name: dinner-plated
+  time: 32400
+  condition: (plated dinner)

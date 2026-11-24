@@ -6,10 +6,10 @@
 
 namespace pomcp {
 POMCP::POMCP(const Model& model, Random& random, Config config,
-             RolloutPolicy rollout_policy, ActionPrior prior)
+             RolloutPolicy rollout_policy, ActionPrior prior, LeafEvaluator leaf)
     : model_(model), random_(random), config_(config),
       rollout_(rollout_policy ? std::move(rollout_policy) : random_rollout(model)),
-      prior_(std::move(prior)) {
+      prior_(std::move(prior)), leaf_(std::move(leaf)) {
     if (config_.num_sims < 0 && config_.planning_time < 0) config_.planning_time = 1;
 }
 void POMCP::clear_agent() { agent_ = nullptr; last_sims_ = -1; }
@@ -78,7 +78,8 @@ double POMCP::simulate(const StatePtr& state, const History& history, VNode* nod
 }
 double POMCP::simulate_base(const StatePtr& state, const History& history, VNode* node,
                            QNode* parent, const Observation& observation, int depth) {
-    if (depth > config_.max_depth) return 0;
+    if (leaf_ && model_.is_terminal(state)) return leaf_(state, history, random_);
+    if (depth > config_.max_depth) return leaf_ ? leaf_(state, history, random_) : 0;
     if (!node) {
         auto created = std::make_unique<VNode>();
         created->visits = config_.num_visits_init;
@@ -92,15 +93,17 @@ double POMCP::simulate_base(const StatePtr& state, const History& history, VNode
             parent->children.emplace_back(observation, std::move(created));
         }
         expand(*node, history, state);
-        return rollout(state, history, depth);
+        if (leaf_ && node->children.empty()) return 0;
+        return leaf_ ? leaf_(state, history, random_) : rollout(state, history, depth);
     }
+    if (leaf_ && node->children.empty()) return 0;
     const auto action = ucb(*node);
     auto* q = node->find(action);
     const auto step = model_.sample(state, action, random_);
-    if (step.nsteps == 0) return step.reward;
+    if (step.nsteps == 0) return leaf_ ? leaf_(step.state, history, random_) : step.reward;
     auto next_history = history;
     next_history.emplace_back(action, step.observation);
-    const double total = step.reward + std::pow(double(config_.discount_factor), step.nsteps)
+    const double total = (leaf_ ? 0 : step.reward) + std::pow(double(config_.discount_factor), step.nsteps)
         * simulate(step.state, next_history, q->find(step.observation), q, step.observation, depth + step.nsteps);
     ++node->visits;
     ++q->visits;

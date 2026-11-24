@@ -46,8 +46,8 @@ MDP는 **행동 전 상태**를 모든 확률 그룹에 전달한다. 결정적 
 
 ```bash
 ./run/build_tp_mcts_cpp.sh
-./run/compare_tp_mcts_upstream.sh --parity-only
-./run/compare_tp_mcts_upstream.sh --execution-only
+python3 -B code/tools/compare_tp_mcts_upstream.py --parity-only
+python3 -B code/tools/compare_tp_mcts_upstream.py --execution-only
 python3 -B code/tools/validate_tp_mcts_native.py
 ```
 

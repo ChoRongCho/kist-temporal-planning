@@ -14,7 +14,7 @@ sys.path.insert(0, str(BASE))
 from temporal_test_support import compile_nominal
 from test_temporal_adapter import NativeEnv
 
-BENCH = ROOT/'benchmark/tomato_po'
+BENCH = ROOT/'benchmark/03_pomdp/01_tomato'
 
 
 class TomatoSupplyPathsTest(unittest.TestCase):

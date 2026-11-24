@@ -88,7 +88,7 @@ def indexed_converter(base):
 def prepared(domain,instance,progress=None):
     reference=upstream.load_upstream()
     from tp_mcts_cpp.finite_input import FiniteInput
-    folder=ROOT/'benchmark/reference'/domain
+    folder=ROOT/'benchmark/01_offline'/{'01_tomato_fo':'01_tomato','02_butler_fo':'02_butler','05_barman_fo':'03_barman','06_cafe_fo':'04_cafe'}[domain]
     finite=FiniteInput(folder/'domain.pddl',folder/'instance'/f'{instance}.pddl')
     if progress is not None:progress(dict(stage='upstream_compile',ground_actions=len(finite.physical.actions),action_variants=len(finite.variants)))
     finite.compile(package=(reference[0],indexed_converter(reference[1])))
@@ -126,7 +126,7 @@ def worker(args,model=None,preparation_seconds=None):
         np.random.seed(args.seed);random.seed(args.seed)
         report.update(preprocessing_seconds=time.monotonic()-begin if preparation_seconds is None else preparation_seconds,
             common_input_sha256=hashlib.sha256(payload.encode()).hexdigest(),
-            source_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT/'benchmark/reference'/args.domain/'domain.pddl',ROOT/'benchmark/reference'/args.domain/'instance'/f'{args.instance}.pddl')},
+            source_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT/'benchmark/01_offline'/{'01_tomato_fo':'01_tomato','02_butler_fo':'02_butler','05_barman_fo':'03_barman','06_cafe_fo':'04_cafe'}[args.domain]/'domain.pddl',ROOT/'benchmark/01_offline'/{'01_tomato_fo':'01_tomato','02_butler_fo':'02_butler','05_barman_fo':'03_barman','06_cafe_fo':'04_cafe'}[args.domain]/'instance'/f'{args.instance}.pddl')},
             ground_actions=len(finite.physical.actions),action_variants=len(finite.variants),snap_actions=len(finite.actions),facts=len(finite.fact_order),
             adapter='shared finite Boolean quantities, public calendar initialization, seconds-valued PTRPG, 1ms dispatch separation, idle goals')
         report['status']='input_prepared';(output/'plan.txt').write_text('');save()
@@ -196,7 +196,7 @@ def worker(args,model=None,preparation_seconds=None):
             from tp_mcts_cpp.online_validation import validate
             from validate_fo_plan import replay
             report['validation']=validate(finite.physical,started)
-            report['independent_replay']=replay(ROOT/'benchmark/reference'/args.domain/'domain.pddl',ROOT/'benchmark/reference'/args.domain/'instance'/f'{args.instance}.pddl',output/'plan.txt')
+            report['independent_replay']=replay(ROOT/'benchmark/01_offline'/{'01_tomato_fo':'01_tomato','02_butler_fo':'02_butler','05_barman_fo':'03_barman','06_cafe_fo':'04_cafe'}[args.domain]/'domain.pddl',ROOT/'benchmark/01_offline'/{'01_tomato_fo':'01_tomato','02_butler_fo':'02_butler','05_barman_fo':'03_barman','06_cafe_fo':'04_cafe'}[args.domain]/'instance'/f'{args.instance}.pddl',output/'plan.txt')
             if not report['validation']['valid']:report['status']='invalid_execution'
     except Exception as error:
         import traceback

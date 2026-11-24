@@ -1,0 +1,154 @@
+# Initial world is known. Processing/repair outcomes are hidden until inspection; physical probabilities and durations are from the paper bundle.
+format: temporal-po-v1
+name: machine-shop-po-p2
+domain: machine-shop-po
+objects:
+- x0
+- x1
+- x2
+- m0
+- m1
+- m2
+initial_state:
+  public_facts:
+  - (at x0 m0)
+  - (at x1 m0)
+  - (at x2 m2)
+  - (cangrind m0)
+  - (cangrind m2)
+  - (canlatroll m0)
+  - (canlatroll m2)
+  - (canpolpaint m1)
+  - (free m0)
+  - (free m1)
+  - (free m2)
+  - (piece x0)
+  - (piece x1)
+  - (piece x2)
+  - (machine m0)
+  - (machine m1)
+  - (machine m2)
+  - (allowed-polish x0 m0)
+  - (allowed-polish x0 m1)
+  - (allowed-polish x0 m2)
+  - (allowed-polish x1 m0)
+  - (allowed-polish x1 m1)
+  - (allowed-polish x1 m2)
+  - (allowed-polish x2 m0)
+  - (allowed-polish x2 m1)
+  - (allowed-polish x2 m2)
+  - (allowed-spraypaint x0 m0)
+  - (allowed-spraypaint x0 m1)
+  - (allowed-spraypaint x0 m2)
+  - (allowed-spraypaint x1 m0)
+  - (allowed-spraypaint x1 m1)
+  - (allowed-spraypaint x1 m2)
+  - (allowed-spraypaint x2 m0)
+  - (allowed-spraypaint x2 m1)
+  - (allowed-spraypaint x2 m2)
+  - (allowed-immersionpaint x0 m0)
+  - (allowed-immersionpaint x0 m1)
+  - (allowed-immersionpaint x0 m2)
+  - (allowed-immersionpaint x1 m0)
+  - (allowed-immersionpaint x1 m1)
+  - (allowed-immersionpaint x1 m2)
+  - (allowed-immersionpaint x2 m0)
+  - (allowed-immersionpaint x2 m1)
+  - (allowed-immersionpaint x2 m2)
+  - (allowed-lathe x0 m0)
+  - (allowed-lathe x0 m1)
+  - (allowed-lathe x0 m2)
+  - (allowed-lathe x1 m0)
+  - (allowed-lathe x1 m1)
+  - (allowed-lathe x1 m2)
+  - (allowed-lathe x2 m0)
+  - (allowed-lathe x2 m1)
+  - (allowed-lathe x2 m2)
+  - (allowed-grind x0 m0)
+  - (allowed-grind x0 m1)
+  - (allowed-grind x0 m2)
+  - (allowed-grind x1 m0)
+  - (allowed-grind x1 m1)
+  - (allowed-grind x1 m2)
+  - (allowed-grind x2 m0)
+  - (allowed-grind x2 m1)
+  - (allowed-grind x2 m2)
+  - (allowed-buyimmersion m0)
+  - (allowed-buyimmersion m1)
+  - (allowed-buyimmersion m2)
+  - (allowed-place x0 m0)
+  - (allowed-place x0 m1)
+  - (allowed-place x0 m2)
+  - (allowed-place x1 m0)
+  - (allowed-place x1 m1)
+  - (allowed-place x1 m2)
+  - (allowed-place x2 m0)
+  - (allowed-place x2 m1)
+  - (allowed-place x2 m2)
+  - (allowed-move x0 m0 m1)
+  - (allowed-move x0 m0 m2)
+  - (allowed-move x0 m1 m0)
+  - (allowed-move x0 m1 m2)
+  - (allowed-move x0 m2 m0)
+  - (allowed-move x0 m2 m1)
+  - (allowed-move x1 m0 m1)
+  - (allowed-move x1 m0 m2)
+  - (allowed-move x1 m1 m0)
+  - (allowed-move x1 m1 m2)
+  - (allowed-move x1 m2 m0)
+  - (allowed-move x1 m2 m1)
+  - (allowed-move x2 m0 m1)
+  - (allowed-move x2 m0 m2)
+  - (allowed-move x2 m1 m0)
+  - (allowed-move x2 m1 m2)
+  - (allowed-move x2 m2 m0)
+  - (allowed-move x2 m2 m1)
+  - (inspection-idle)
+  hidden_facts: []
+  numeric_values: {}
+initial_belief:
+  independent_groups: []
+timed_initial_literals: []
+goal:
+- (free m0)
+- (free m1)
+- (free m2)
+- (painted x1)
+- (polished x1)
+- (shaped x0)
+- (shaped x2)
+- (smooth x0)
+- (smooth x2)
+goal_deadlines:
+- name: paper-goal
+  time: 27
+  condition: (and (free m0) (free m1) (free m2) (painted x1) (polished x1) (shaped
+    x0) (shaped x2) (smooth x0) (smooth x2))
+reward_milestones:
+- name: (free m0)
+  condition: (free m0)
+  reward: 10
+- name: (free m1)
+  condition: (free m1)
+  reward: 10
+- name: (free m2)
+  condition: (free m2)
+  reward: 10
+- name: (painted x1)
+  condition: (painted x1)
+  reward: 10
+- name: (polished x1)
+  condition: (polished x1)
+  reward: 10
+- name: (shaped x0)
+  condition: (shaped x0)
+  reward: 10
+- name: (shaped x2)
+  condition: (shaped x2)
+  reward: 10
+- name: (smooth x0)
+  condition: (smooth x0)
+  reward: 10
+- name: (smooth x2)
+  condition: (smooth x2)
+  reward: 10

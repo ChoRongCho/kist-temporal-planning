@@ -290,7 +290,7 @@ exit
 
 ```bash
 python3 -c 'import yaml; print(yaml.__version__)'
-./run/run_pomcp_cpp.sh --seed random
+./run/run_po.sh tomato_po p1 --seed random
 ```
 
 별도 virtualenv나 `PYTHON` override를 사용한다면 그 interpreter에도 PyYAML이 필요하다. `PYTHON` 환경변수로 지정한 Python은 이미지의 기본 Python과 다른 환경일 수 있다.

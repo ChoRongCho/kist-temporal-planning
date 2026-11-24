@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # ===== 여기만 수정 =====
-BENCHMARK="05_barman_fo"              # 01_tomato_fo / 02_butler_fo / 05_barman_fo / 06_cafe_fo
+BENCHMARK="01_offline"              # 전체 도메인. 하나만 실행: "03_barman" 또는 "01_offline/03_barman"
 # INSTANCES=("p1" "p2" "p3" "p4" "p5") # ("p1" "p2") / ("all")
 INSTANCES=("p3") # ("p1" "p2") / ("all")
 PLANNER="planners/optic-cplex"      # 프로젝트 기준 경로 또는 절대 경로
@@ -13,7 +13,7 @@ RESULTS_DIR="code/results/optic_fo" # 로그·계획·실행 정보 저장 위�
 # =================================
 
 set -euo pipefail
-# Optional: ./run/run_optic_fo.sh 06_cafe_fo all (no arguments keeps the settings above).
+# 예: ./run/run_optic_fo.sh 01_offline all / ./run/run_optic_fo.sh 03_barman p3
 if (( $# > 0 )); then
   BENCHMARK="$1"
   shift

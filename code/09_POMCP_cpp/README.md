@@ -1,4 +1,50 @@
-현재 공통 실행은 프로젝트 루트의 `./run/run_po.sh`다. 네 PO 입력은 [benchmark/](../../benchmark/README.md)에 모았다. 이 문서의 이전 검증 JSON·실행 기록은 해당 시점의 모델·경로를 기록한다.
+현재 공통 실행은 프로젝트 루트의 `./run/run_po.sh`다. 여섯 PO 입력은 [benchmark/](../../benchmark/README.md)에 모았다. 이 문서의 이전 검증 JSON·실행 기록은 해당 시점의 모델·경로를 기록한다.
+
+## 2026-11-24: 추가된 원본 기반 PO 환경
+
+`machine_shop_po` p1–p3와 `prob_match_cellar_po` p1–p5를 공통 POMCP 입력에 연결했다. 각각 `MachineShopEnv`, `ProbMatchCellarEnv`가 이 폴더의 공통 Env를 사용한다. 초기 세계는 알려져 있고, 확률적 가공/수리 결과가 검사 전까지 숨겨지는 PO다. 데이터·추가 검사·원본과의 차이는 [벤치마크 설명](../../benchmark/README.md)을 따른다.
+
+원본의 목표 종료 규칙을 표현하기 위해 `execution_semantics.goal_requires_idle: false`를 지원한다. native 입력의 선택적 `GOAL_POLICY_V1 0` 헤더로 전달하며, 기존 네 PO 도메인은 기본값 true를 유지한다. 필수 마감은 `goal_deadlines`로 원본 끝점까지 허용한다. 조건부 확률 효과의 지식 갱신은 행동 전 공개 지식으로 guard를 평가하며, 알 수 없는 guard의 실제 hidden 값을 공개하지 않는다.
+
+```bash
+./run/run_po.sh --check-input --benchmarks all --instances all
+./run/run_po.sh --benchmarks machine_shop_po prob_match_cellar_po --instances p1
+```
+
+기존 네 도메인의 `*_fo` 대응본도 입력 검사/Env 재생을 지원한다. FO 계획 선택은 독립된 `01_TP_MCTS_CPP`의 YAML 입력 경로에서 수행한다. 이 폴더가 그 구현을 호출하거나 링크하지 않는다.
+
+## 2026-11-24: PTRPG 평가 + STN 확장 검사 실험
+
+```bash
+./run/run_tp_mcts_po.sh
+./run/run_tp_mcts_po.sh --check-input --instances all
+```
+
+첫 입력 범위는 **Tomato PO p1–p5, 선택 행동의 순차 실행**이다. 스크립트 상단에서 인스턴스·seed·깊이·예산을 수정한다. 기본 검색 soft 예산은 TP-MCTS 실행기와 같은 1초, 실제 응답 한도는 5초다. `SIMULATIONS=0`은 시간 기반이며, 양수는 고정 횟수다. 기존 `run_po.sh`의 random/tree 기준선과 512회 기본값은 유지한다.
+
+이 실험은 POMCP의 행동–관측 트리에 다음 두 요소를 연결한다. 전체 TP-MCTS 또는 새로운 PO 휴리스틱을 재현했다는 의미는 아니다.
+
+구현 폴더는 독립적이다. PTRPG·STN·평가용 모델과 지원 헤더는 `src/temporal_components/`에, 임의 정밀도 계산용 Boost 헤더와 라이선스는 `third_party/boost/`에 둔다. 다른 알고리즘 폴더의 소스·헤더·라이브러리를 빌드하거나 링크하지 않는다. 동일한 기능도 여기에서 독립적으로 관리한다. 내부 구현의 출처와 복사 시 해시는 `src/temporal_components/provenance.json`에 기록한다.
+
+- **PTRPG로 rollout 대체:** 새 노드와 깊이 제한에서 [폴더 내부 PTRPG](src/temporal_components/heuristic.cc)의 `tp::heuristic`를 호출한다. 확률 효과 샘플링·delete relaxation·시간 전파·완료 시각의 logistic 평가는 그 함수 그대로다. 고정된 규칙 행동열을 실행하는 rollout은 호출하지 않는다.
+- **STN으로 후보 확장 검사:** [폴더 내부 exact STN](src/temporal_components/stn.cc)을 사용한다. 현재 시각·진행 중 시작/종료·고정 duration·공개 calendar·예약된 cooldown으로 네트워크를 재구성하고 후보의 시작을 현재 시각에 고정한다. 공개 시간창·미완료 필수 마감과 모순되면 확장하지 않는다. 선택 행동이 진행 중이면 새 선택 행동을 시작하지 않는다. 0.001초 간격이나 임의 시간 격자는 추가하지 않는다.
+
+사용자 지정대로 **트리 값은 PTRPG 평가와 목표 종료 1 / 실패 0만** 역전파한다. 할인율은 설정값을 사용하고, 환경의 중간 +10·제약 위반 −100은 `step`·`result`의 실행 보상으로만 기록한다. UCT·Q 평균 갱신·history 구조는 유지한다. Belief는 아래의 전체 전파 방식으로 갱신한다. Action prior·탐색 트리에서의 추가 particle 보충·별도 탐색 배치를 넣지 않는다.
+
+[입력 연결 코드](src/ptrpg_stn.cc)는 수량을 공개 capacity/target 범위의 one-hot fact로 변환하고, duration 행동을 start/end로 분할한다. 시작 전 Boolean 문맥별 동등한 variant로 실패 시 자원 복원을 표현한다. 진행 중 end에는 실제 STN 하한을 사용하고, 공개 calendar·cooldown은 평가용 timer로 표현한다. Timer는 실제 Env의 선택 행동으로 추가되지 않는다. 원본 PTRPG에 없는 수량 값이나 임의 확률을 만들지 않는다. 첫 어댑터가 지원하지 않는 자동 과정·시작 시 확률 전이는 명시적으로 거부하며, 다른 세 도메인에 적용됐다고 보고하지 않는다.
+
+STN은 완료된 과거의 고정 시각을 현재 시각과 pending 종료로 투영한 prefix를 검사한다. 앞으로 선택하지 않은 모든 작업의 시간 배치를 해결하거나 전체 목표의 달성 가능성을 보장하는 것은 아니다. PTRPG도 원본처럼 upper bound를 모두 반영하는 정확한 feasibility 판정이 아니다.
+
+PTRPG는 **각 sampled complete state에 적용한 FO 완화 평가**다. 실제 환경의 hidden 정답은 읽지 않으며, history 노드의 여러 simulation이 서로 다른 particle 값을 평균한다. 관측 분기는 기존 POMCP로 처리한다. 정보 획득 가치·belief 수준 landmark·새 cost partitioning은 아직 추가하지 않았다. PTRPG에는 원본 NumPy 호환 난수 스트림을 별도로 사용하며 환경 RNG는 바꾸지 않는다.
+
+`settings.json`은 `ptrpg_stn_sequential_po`, `rollout=disabled`, `tree_value=ptrpg_only`, `environment_rewards=record_only`를 기록한다. `temporal_search_diagnostics`에는 PTRPG 호출 수·STN 검사/탈락 수·순차 실행 때문에 제외한 시작 수가 남는다. `--trace-search`로 root Q/visits도 확인한다. 현재 TP-MCTS PO 실행의 기본 `BELIEF_UPDATE="reachable"`는 탐색 트리의 표본 수와 별개로 이전 belief 전체를 전파한다. `tree`는 원본 비교용으로 명시적으로 선택할 수 있다.
+
+2026-11-24 belief 수정: 각 이전 particle에 전이 모델 T를 적용하고, 관측 O와 관측된 전이 결과의 확률로 가중치를 계산한 뒤 정규화·재표집한다. 미변경 초기 속성의 새 관측은 선언된 초기 분포와 누적 관측에 조건화하며, 입력에 결합 제약이 명시된 경우 그 제약도 유지한다. 현재 Tomato p1–p5는 품질별 수량을 공개하지 않는 독립 품질 분포를 사용한다. 새 latent 정보가 없고 running 상태가 새로운 정보를 주지 않으면, 각 source를 다시 임의로 뽑지 않고 그 source의 전이 결과를 그대로 후보로 사용한다. 이전/이후 개수가 같고 가중치가 같으면 source들의 구성과 중복 횟수를 유지한다. 탐색 가지가 비어도 belief를 교체하지 않고 갱신한 뒤 필요한 트리만 새로 만든다.
+
+`delete_me/scripts/models/belief_update.py`의 전이확률 × 관측확률 형태를 확인했고, 현재 C++의 전체 source 기반 필터를 연결했다. knowledge 하나를 대신 전파하거나 MAP로 상태를 확정하지 않는다. TP-MCTS PO의 shell·Python·native 진입점은 belief 방식을 생략하면 이 필터를 사용한다. 일반 POMCP 기본 `tree`와 명시적인 `--belief-update tree` 비교는 유지한다.
+
+실행 화면에는 `이전 1024개 전파 → 유효 후보 …개 → 1024개 (서로 다른 상태 …개)`를 출력한다. 서로 다른 상태 수는 관측으로 줄어들 수 있다. 예를 들어 p1의 위치를 관측한 뒤에는 미숙 토마토가 어느 개인지에 대한 6개 경우가 남고, 두 개가 익었다고 확인하면 4개 경우가 남는다. 이는 정보로 줄어든 posterior이며 탐색 중 4개 표본만 복제한 현상과 구분한다.
+
 
 # POMCP C++ — pomdp-py 기준 이식
 
@@ -6,7 +52,7 @@
 
 원본 커밋은 `bd0e4392247aebfe9a95b449275237dcc25e7737`이다. [출처와 파일 해시](upstream_source.json), [이식 범위](MIGRATION.md), [원본 대조](UPSTREAM_ALIGNMENT.md), [검증 결과](verification.json)를 함께 둔다. 일반 POMCP 코어는 원본대로 유지한다. Tomato 실행에는 별도의 공개 지식 기반 정책(`--rollout tomato`)을 추가했고, 원본 균등 정책은 `--rollout random`으로 남겨 둔다. 두 설정을 같은 baseline으로 보고하지 않는다.
 
-2026-11-19: 같은 C++ `TemporalModel`·`Environment`에 **완전관측 Barman/Cafe 확률 전이**를 추가했다. `TEMPORAL_MDP1` 입력은 `temporal-mdp-v1` YAML을 읽으며 `hold-cup`의 시작 결과·결과별 종료 정리와 full-state feedback을 지원한다. 기존 Tomato 입력 `TOMATO_PO5`는 유지한다. 새 두 도메인은 `./run/run_mdp_env.sh`로 환경 검사·재생만 지원하며, POMCP 탐색·belief·rollout을 연결하지 않았다. [전이 규칙·검증·실행](../../docs/guideline/STOCHASTIC_FO_DUAL_ARM.md)을 따른다.
+2026-11-19: 같은 C++ `TemporalModel`·`Environment`에 **완전관측 Barman/Cafe 확률 전이**를 추가했다. `TEMPORAL_MDP1` 입력은 `temporal-mdp-v1` YAML을 읽으며 `hold-cup`의 시작 결과·결과별 종료 정리와 full-state feedback을 지원한다. 기존 Tomato 입력 `TOMATO_PO5`는 유지한다. 당시 새 두 도메인은 `code/tools/run_mdp_env.py`로 환경 검사·재생만 지원하며, POMCP 탐색·belief·rollout을 연결하지 않았다. [전이 규칙·검증·실행](../../docs/guideline/STOCHASTIC_FO_DUAL_ARM.md)을 따른다.
 
 이어 `barman_po`, `cafe_po`에 병 잔량·냅킨 재고를 숨긴 모델을 추가했다. `TEMPORAL_PO1`은 시작 결과·종료 정리 필드를 유지하면서 전체 상태를 공개하지 않는다. 이 두 PO 입력은 C++ 환경 및 원본 POMCP `random`/`tree`로 실행할 수 있다. 기존 초기-factor 필터는 소모되는 숨은 재고를 지원하지 않아 적용하지 않는다. [모델과 확인 범위](../../docs/guideline/PARTIALLY_OBSERVED_DUAL_ARM.md)를 따른다.
 
@@ -16,17 +62,17 @@
 
 목적은 원본 POMCP에 시간 제약 벤치마크를 넣고 실패 원인을 관찰하는 것이다. 성공률을 높이는 변경을 자동 적용하지 않는다. 수정 대상은 구현 버그·모델 인코딩 오류·누락된 구현이며, 표본 부족·rollout 품질·탐색 깊이·예산에 따른 실패는 관찰 결과로 남긴다.
 
-사용자 요청으로 shell 기본 실행은 `ROLLOUT="tomato"`, `GUIDE_PRIOR_VISITS=0`, `BELIEF_UPDATE="reachable"`다. 기존 공개 지식 규칙 rollout을 재사용하며, UCT·확장·역전파는 유지한다. belief 갱신은 아래의 명시적 모델 기반 확장이다. Python/native 진입점 자체는 `random`·`tree` 기본값을 유지하고 shell이 `tomato`·`reachable`을 전달한다. 행동 순서를 도메인 정책으로 바꾸지 않고, StateTransform 입자 보충이나 빈 가지 회피를 위한 추가 탐색도 하지 않는다. 공개 상태 기반 행동 캐시는 두 rollout에 동일하게 적용한다.
+당시 Tomato 전용 shell 기본은 `ROLLOUT="tomato"`, `GUIDE_PRIOR_VISITS=0`, `BELIEF_UPDATE="reachable"`였다. 현재 공통 shell은 random/tree이며 아래 명령처럼 옵션을 명시한다. 기존 공개 지식 규칙 rollout을 재사용하며, UCT·확장·역전파는 유지한다. belief 갱신은 아래의 명시적 모델 기반 확장이다. Python/native 진입점 자체는 `random`·`tree` 기본값을 유지하고 shell이 `tomato`·`reachable`을 전달한다. 행동 순서를 도메인 정책으로 바꾸지 않고, StateTransform 입자 보충이나 빈 가지 회피를 위한 추가 탐색도 하지 않는다. 공개 상태 기반 행동 캐시는 두 rollout에 동일하게 적용한다.
 
 ```bash
 # 규칙 rollout + 모델 기반 reachable belief 갱신
-./run/run_pomcp_cpp.sh
+./run/run_po.sh tomato_po p1 --rollout tomato --belief-update reachable
 
 # 이전 tree 갱신과 규칙 rollout 비교
-./run/run_pomcp_cpp.sh --belief-update tree
+./run/run_po.sh tomato_po p1 --rollout tomato --belief-update tree
 
 # 원본 균등 rollout + 원본 tree 갱신
-./run/run_pomcp_cpp.sh --rollout random --belief-update tree
+./run/run_po.sh tomato_po p1 --rollout random --belief-update tree
 ```
 
 `--guide-prior-visits`의 양수 값 및 `--belief-update factorized`는 이전에 추가한 별도 확장이다. 현재 기본·규칙 rollout 비교에서 사용하지 않는다. 설정·로그는 `reference`, `rule_rollout_only`, `custom_extension`을 구분한다. 이전 11월 18–19일 성공 기록 중 prior·행동 순서 변경·입자 보충·추가 탐색 또는 factorized 갱신이 포함된 결과를 원본 POMCP나 rollout만의 효과로 보고하지 않는다.
@@ -119,7 +165,9 @@ YAML 컴파일러는 기존 native magic 다음에 `ENVIRONMENT_V1 "<domain.name
 │   ├── temporal.h          # 시간 상태·생성 모델·공통 실행기 인터페이스
 │   └── envs/               # DomainEnvironment 및 네 도메인 Env 인터페이스
 ├── src/                    # 공통 커널·탐색·native main
+│   ├── temporal_components/ # 이 폴더의 PTRPG·STN·평가 모델 및 지원 헤더
 │   └── envs/               # 공통 실제 환경 실행기·도메인별 Env 구성·factory
+├── third_party/boost/      # 이 폴더의 유리수 계산 헤더·라이선스
 ├── pomcp_cpp/              # YAML 입력 컴파일·프로세스 실행·watchdog
 ├── main.py                 # Tiger 또는 Tomato PO 실행 진입점
 ├── tests/                  # C++ 코어·native Env 회귀, 수동 실행 witness
@@ -135,24 +183,24 @@ YAML 컴파일러는 기존 native magic 다음에 `ENVIRONMENT_V1 "<domain.name
 프로젝트 루트에서 실행한다.
 
 ```bash
-./run/run_pomcp_cpp.sh
+./run/run_po.sh tomato_po p1 --rollout tomato --belief-update reachable
 ```
 
-[run_pomcp_cpp.sh](../../run/run_pomcp_cpp.sh) 상단의 `BENCHMARK="tomato_po"`, `INSTANCE="p1"`와 시뮬레이션 수·깊이·실행 단계·particle 수·seed·할인율·탐색 상수를 수정한다. 기본은 **Tomato PO p1**이다. `--check-input`으로 grounding만 검사할 수 있다. YAML 입력에는 루트 requirements에 포함된 PyYAML이 필요하다.
+[run_po.sh](../../run/run_po.sh) 상단의 `BENCHMARKS`, `INSTANCES`와 시뮬레이션 수·깊이·실행 단계·particle 수·seed·할인율·탐색 상수를 수정한다. 공통 기본은 **여섯 PO 도메인 p1, random/tree**이며 위 명령은 Tomato 규칙 rollout과 reachable 갱신을 명시한다. `--check-input`으로 grounding만 검사할 수 있다. YAML 입력에는 루트 requirements에 포함된 PyYAML이 필요하다.
 
 ```bash
-./run/run_pomcp_cpp.sh --check-input
+./run/run_po.sh tomato_po p1 --rollout tomato --belief-update reachable --check-input
 
 # 실행마다 새 seed. 실제 seed는 터미널·settings.json·result.json에 기록
-./run/run_pomcp_cpp.sh --seed random
+./run/run_po.sh tomato_po p1 --rollout tomato --belief-update reachable --seed random
 
 # 직접 파일을 지정할 때
 python3 -B code/09_POMCP_cpp/main.py \
-  --domain benchmark/tomato_po/domain.yaml \
-  --problem benchmark/tomato_po/instance/p1.yaml
+  --domain benchmark/03_pomdp/01_tomato/domain.yaml \
+  --problem benchmark/03_pomdp/01_tomato/instance/p1.yaml
 
 # 고정 반복 대신 결정당 soft 탐색시간 사용
-./run/run_pomcp_cpp.sh --sims -1 --planning-time 0.1
+./run/run_po.sh tomato_po p1 --rollout tomato --belief-update reachable --sims -1 --planning-time 0.1
 
 # 기존 일반 POMDP인 Tiger 예제
 python3 -B code/09_POMCP_cpp/main.py --tiger --sims 1000 --depth 5 --steps 10 --seed 0
@@ -178,7 +226,7 @@ ctest --test-dir code/09_POMCP_cpp/build --output-on-failure
 
 ```bash
 python3 -m pip install -r code/09_POMCP_cpp/requirements-test.txt
-./run/compare_pomcp_cpp.sh --output code/results/pomcp_cpp/comparison.json
+python3 -B code/tools/compare_pomcp_cpp.py --output code/results/pomcp_cpp/comparison.json
 ```
 
 9개 조건 × 6개 seed **54/54 통과**. 고정 시뮬레이션 수에서 선택 행동, 전체 트리의 방문 수·Q값, 순서가 있는 particle 목록, 관측 후 belief와 트리, particle 부족 오류를 **수치 허용 오차 없이** 비교했다. 원본의 첫 확장·깊이 경계·prior·복수 step·0 step 처리도 포함한다. 실행시간 기반 탐색은 구현 속도에 따라 반복 수가 다르므로 같은 결과를 보장하지 않는다. 이 검사는 모든 가능한 모델에 대한 동치 증명이나 성공률 실험은 아니다.
@@ -197,7 +245,7 @@ python3 -m pip install -r code/09_POMCP_cpp/requirements-test.txt
 
 `--belief-update tree`는 시뮬레이션에서 만나지 못한 실제 관측을 받으면 원본의 `Particle deprivation.`으로 실패한다. `--belief-update factorized`는 명시적으로 선택하는 별도 확장이며 현재 기본에서 제외했다. 실제 정답을 particle에 주입하거나 다른 검색기로 전환하지 않는다.
 
-`./run/run_pomcp_cpp.sh --trace-search`는 `trace.jsonl`에 매 결정의 `search_diagnostics`를 추가한다. Root 행동별 Q값·방문 수, 관측 가지별 particle 수, 생성 모델 호출 수·종료 상태 호출 수·양의 보상 발생 건수·제약 위반 이유별 건수를 기록한다. 탐색·rollout 규칙과 RNG 소비는 바꾸지 않는다. 고정 반복 수로 비교하고, 계측 비용은 실제 응답시간에 포함한다.
+`./run/run_po.sh tomato_po p1 --rollout tomato --belief-update reachable --trace-search`는 `trace.jsonl`에 매 결정의 `search_diagnostics`를 추가한다. Root 행동별 Q값·방문 수, 관측 가지별 particle 수, 생성 모델 호출 수·종료 상태 호출 수·양의 보상 발생 건수·제약 위반 이유별 건수를 기록한다. 탐색·rollout 규칙과 RNG 소비는 바꾸지 않는다. 고정 반복 수로 비교하고, 계측 비용은 실제 응답시간에 포함한다.
 
 2026-11-18 벌점 추가 전 seed 0과 사용자 랜덤 seed 두 개를 재현해 계측 전후 실제 행동·관측·보상·모델 시각이 일치함을 확인했다. 첫 결정에서는 모든 root Q가 0이었고, 각 1000회 시뮬레이션에서 양의 보상 없이 제약 위반이 발생했다. 당시 실패가 보상 0의 종료 상태라 원본의 Q 동률 선택 순서가 같은 행동열을 반복했다. 이후 사용자 요청으로 실패 벌점 -100을 환경과 생성 모델에 추가했다. 미래 위반 행동을 선택에서 제외하는 제약 검색은 없으며, 유한 벌점에 의한 선호와 시간 제약 준수 보장은 구분한다.
 
@@ -226,7 +274,7 @@ python3 -m pip install -r code/09_POMCP_cpp/requirements-test.txt
 python3 -B -m unittest discover -s code/09_POMCP_cpp/tests -p 'test_temporal_adapter.py' -v
 
 # 환경 규칙의 수동 witness 재생. POMCP가 찾은 계획이 아님
-./run/run_pomcp_cpp.sh \
+./run/run_po.sh tomato_po p1 --rollout tomato --belief-update reachable \
   --replay code/09_POMCP_cpp/tests/fixtures/tomato_p1_witness.json --steps 1000
 ```
 
@@ -322,3 +370,5 @@ Env·통합 검사 15개, 정책 검사 4개, CTest 3개 및 원본 코어 대�
 Python 검사 26개·CTest 4개·원본 POMCP 코어 대조 54건이 통과했다. Native 분석 검사는 40개 동시 관측의 확률 `2^-40`, 상관된 초기 속성의 조건부 확률 `.75`, 이전 belief의 3:1 혼합 보존, 동시 전이 결과 `.9 × .8`, goal-status 상관관계와 모순 관측 거부를 확인한다. tree 관측 가지가 전혀 없는 한 번의 simulation 조건에서도 별도 filter 갱신을 확인했다.
 
 동일한 stochastic Env에서 규칙 정책만 실행한 p1·p2는 전체 목표를 완료했다. 이는 filter/Env 통합 검사이며 POMCP 탐색 성공과 구분한다. 실제 POMCP p1 재실행(seed `12027729863868854456`, 환경 seed `7084549263406089312`)에서는 이전 실패 품질 관측을 통과하고 300번 갱신했다. 첫 위치 관측 후 서로 다른 state 수는 기존 tree의 2개에서 554개였으며, 전체 실행은 보상 30·300결정 `step_limit`으로 끝났다. 후반 이동 반복은 남아 있고 전체 계획 성공으로 보고하지 않는다. p2는 8결정 smoke test에서 첫 위치·숙도 관측 갱신을 통과했다. [설정·해시·범위·결과](reachable_filter_verification.json)를 따른다.
+
+PTRPG/STN 모드에서 모든 공개 상태의 물리 행동 후보와 시간 진행이 시간 제약으로 배제되면 `temporal_dead_end`로 종료한다. 미충족 마감과 남은 시간을 이유에 기록한다. 이는 마감 전에 이미 가능한 다음 행동이 없어진 상황이며, 환경에서 마감 위반이 실제로 발생한 `constraint_violation`이나 내부 `search_failed`와 구분한다. 시간창·행동 소요시간·전이 확률은 바꾸지 않는다.

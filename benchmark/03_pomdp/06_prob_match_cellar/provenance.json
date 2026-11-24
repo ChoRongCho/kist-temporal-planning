@@ -1,0 +1,63 @@
+{
+  "source_commit": "b47cf68e2bc1a4ca5a2761f985a9fbfe3630f239",
+  "changes": [
+    "physical actions/probabilities/durations and allowed groundings preserved",
+    "physical outcomes are not reported; exact one-second inspection actions added",
+    "initial state remains known; partial observability develops after stochastic work",
+    "original inclusive deadline enforced by goal_deadlines; final goal facts remain unchanged",
+    "terminal state is declared when goals hold, even if a background light is still burning, matching original MDP.is_terminal",
+    "intermediate goals receive +10 once; constraint failure -100"
+  ],
+  "instances": [
+    {
+      "instance": "p1",
+      "paper_bundle": "21_prob_match_cellar_1",
+      "deadline": 10,
+      "source_sha256": {
+        "domain.pddl": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+        "problem.pddl": "cc06d6c6250c8ed1b4da501232448a439d8374a4841c3d48ca55d74cd7f7c380",
+        "config.json": "8417c8b0593e2186f66309786f85c58932231660aef6bc6d55c8a989176f4604"
+      }
+    },
+    {
+      "instance": "p2",
+      "paper_bundle": "22_prob_match_cellar_2",
+      "deadline": 10,
+      "source_sha256": {
+        "domain.pddl": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+        "problem.pddl": "43b8a336a13924908e85a495712e5570aa095dda7bfe92203bf7823051a0985d",
+        "config.json": "738ded62b89d01a0cd80d3002027ff2e99b01f8456ae39c741872298a4254958"
+      }
+    },
+    {
+      "instance": "p3",
+      "paper_bundle": "23_prob_match_cellar_3",
+      "deadline": 10,
+      "source_sha256": {
+        "domain.pddl": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+        "problem.pddl": "453f1fe832bd8ae2cd7ca640816c0c8f3257a6dbe50466305f8affce8417ba65",
+        "config.json": "f9c23b6a08875374fe4f892088089d302fb95df736ae960dd85d9f2153ad4e12"
+      }
+    },
+    {
+      "instance": "p4",
+      "paper_bundle": "24_prob_match_cellar_4",
+      "deadline": 10,
+      "source_sha256": {
+        "domain.pddl": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+        "problem.pddl": "df7996bd3e2487b1bf11bc4577a1d7afaf968b844d8787fecb817f1ebea2997b",
+        "config.json": "ff6066e94b5c993bad2487522be445d2c004cb02601a48191b3377b6e128ba19"
+      }
+    },
+    {
+      "instance": "p5",
+      "paper_bundle": "25_prob_match_cellar_5",
+      "deadline": 10,
+      "source_sha256": {
+        "domain.pddl": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+        "problem.pddl": "82c74594e64207b562e0f569e8193ac2cd8de23685f2f08d93870d303e88ade7",
+        "config.json": "af765510778a47f88ee54c6a5da0fab32e654d8fce66bc4c5af24140c8273fa3"
+      }
+    }
+  ]
+}

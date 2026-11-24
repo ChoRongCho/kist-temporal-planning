@@ -1,0 +1,1907 @@
+{
+  "policy": "maximum_probability_outcome_per_guarded_case; first source outcome breaks ties",
+  "preservation": "physical objects, allowed groundings, deterministic effects, guarded-case end conditions, fixed durations, goals, deadlines, original start/end inExecution exclusions",
+  "representation": "ground-operation bindings, scalar execution counters, untyped category predicates, Boolean complements; no extra physical objects or scheduling policy",
+  "instances": [
+    {
+      "instance": "p1",
+      "paper_bundle": "21_prob_match_cellar_1",
+      "deadline": 10,
+      "source_sha256": {
+        "domain.pddl": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+        "problem.pddl": "cc06d6c6250c8ed1b4da501232448a439d8374a4841c3d48ca55d74cd7f7c380",
+        "config.json": "8417c8b0593e2186f66309786f85c58932231660aef6bc6d55c8a989176f4604"
+      },
+      "selected_outcomes": [
+        {
+          "source_action": "light_match_m0",
+          "variant": "light_match_m0",
+          "choices": []
+        },
+        {
+          "source_action": "mend_fuse_m0_f0",
+          "variant": "mend_fuse_m0_f0",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f0"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "execution_guards": {
+        "start": {
+          "light_match_m0": [
+            "light_match_m0"
+          ],
+          "mend_fuse_m0_f0": [
+            "mend_fuse_m0_f0"
+          ]
+        },
+        "end": {
+          "light_match_m0": [
+            "mend_fuse_m0_f0"
+          ],
+          "mend_fuse_m0_f0": []
+        }
+      }
+    },
+    {
+      "instance": "p2",
+      "paper_bundle": "22_prob_match_cellar_2",
+      "deadline": 10,
+      "source_sha256": {
+        "domain.pddl": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+        "problem.pddl": "43b8a336a13924908e85a495712e5570aa095dda7bfe92203bf7823051a0985d",
+        "config.json": "738ded62b89d01a0cd80d3002027ff2e99b01f8456ae39c741872298a4254958"
+      },
+      "selected_outcomes": [
+        {
+          "source_action": "light_match_m0",
+          "variant": "light_match_m0",
+          "choices": []
+        },
+        {
+          "source_action": "light_match_m1",
+          "variant": "light_match_m1",
+          "choices": []
+        },
+        {
+          "source_action": "mend_fuse_m0_f0",
+          "variant": "mend_fuse_m0_f0",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f0"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m0_f1",
+          "variant": "mend_fuse_m0_f1",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f1"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m1_f0",
+          "variant": "mend_fuse_m1_f0",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f0"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m1_f1",
+          "variant": "mend_fuse_m1_f1",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f1"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "execution_guards": {
+        "start": {
+          "light_match_m0": [
+            "light_match_m0"
+          ],
+          "light_match_m1": [
+            "light_match_m1"
+          ],
+          "mend_fuse_m0_f0": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m0_f1",
+            "mend_fuse_m1_f0"
+          ],
+          "mend_fuse_m0_f1": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m0_f1",
+            "mend_fuse_m1_f1"
+          ],
+          "mend_fuse_m1_f0": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m1_f0",
+            "mend_fuse_m1_f1"
+          ],
+          "mend_fuse_m1_f1": [
+            "mend_fuse_m0_f1",
+            "mend_fuse_m1_f0",
+            "mend_fuse_m1_f1"
+          ]
+        },
+        "end": {
+          "light_match_m0": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m0_f1"
+          ],
+          "light_match_m1": [
+            "mend_fuse_m1_f0",
+            "mend_fuse_m1_f1"
+          ],
+          "mend_fuse_m0_f0": [],
+          "mend_fuse_m0_f1": [],
+          "mend_fuse_m1_f0": [],
+          "mend_fuse_m1_f1": []
+        }
+      }
+    },
+    {
+      "instance": "p3",
+      "paper_bundle": "23_prob_match_cellar_3",
+      "deadline": 10,
+      "source_sha256": {
+        "domain.pddl": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+        "problem.pddl": "453f1fe832bd8ae2cd7ca640816c0c8f3257a6dbe50466305f8affce8417ba65",
+        "config.json": "f9c23b6a08875374fe4f892088089d302fb95df736ae960dd85d9f2153ad4e12"
+      },
+      "selected_outcomes": [
+        {
+          "source_action": "light_match_m0",
+          "variant": "light_match_m0",
+          "choices": []
+        },
+        {
+          "source_action": "light_match_m1",
+          "variant": "light_match_m1",
+          "choices": []
+        },
+        {
+          "source_action": "light_match_m2",
+          "variant": "light_match_m2",
+          "choices": []
+        },
+        {
+          "source_action": "mend_fuse_m0_f0",
+          "variant": "mend_fuse_m0_f0",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f0"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m0_f1",
+          "variant": "mend_fuse_m0_f1",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f1"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m0_f2",
+          "variant": "mend_fuse_m0_f2",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f2"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m1_f0",
+          "variant": "mend_fuse_m1_f0",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f0"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m1_f1",
+          "variant": "mend_fuse_m1_f1",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f1"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m1_f2",
+          "variant": "mend_fuse_m1_f2",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f2"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m2_f0",
+          "variant": "mend_fuse_m2_f0",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f0"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m2_f1",
+          "variant": "mend_fuse_m2_f1",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f1"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m2_f2",
+          "variant": "mend_fuse_m2_f2",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f2"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "execution_guards": {
+        "start": {
+          "light_match_m0": [
+            "light_match_m0"
+          ],
+          "light_match_m1": [
+            "light_match_m1"
+          ],
+          "light_match_m2": [
+            "light_match_m2"
+          ],
+          "mend_fuse_m0_f0": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m0_f1",
+            "mend_fuse_m0_f2",
+            "mend_fuse_m1_f0",
+            "mend_fuse_m2_f0"
+          ],
+          "mend_fuse_m0_f1": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m0_f1",
+            "mend_fuse_m0_f2",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m2_f1"
+          ],
+          "mend_fuse_m0_f2": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m0_f1",
+            "mend_fuse_m0_f2",
+            "mend_fuse_m1_f2",
+            "mend_fuse_m2_f2"
+          ],
+          "mend_fuse_m1_f0": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m1_f0",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m1_f2",
+            "mend_fuse_m2_f0"
+          ],
+          "mend_fuse_m1_f1": [
+            "mend_fuse_m0_f1",
+            "mend_fuse_m1_f0",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m1_f2",
+            "mend_fuse_m2_f1"
+          ],
+          "mend_fuse_m1_f2": [
+            "mend_fuse_m0_f2",
+            "mend_fuse_m1_f0",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m1_f2",
+            "mend_fuse_m2_f2"
+          ],
+          "mend_fuse_m2_f0": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m1_f0",
+            "mend_fuse_m2_f0",
+            "mend_fuse_m2_f1",
+            "mend_fuse_m2_f2"
+          ],
+          "mend_fuse_m2_f1": [
+            "mend_fuse_m0_f1",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m2_f0",
+            "mend_fuse_m2_f1",
+            "mend_fuse_m2_f2"
+          ],
+          "mend_fuse_m2_f2": [
+            "mend_fuse_m0_f2",
+            "mend_fuse_m1_f2",
+            "mend_fuse_m2_f0",
+            "mend_fuse_m2_f1",
+            "mend_fuse_m2_f2"
+          ]
+        },
+        "end": {
+          "light_match_m0": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m0_f1",
+            "mend_fuse_m0_f2"
+          ],
+          "light_match_m1": [
+            "mend_fuse_m1_f0",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m1_f2"
+          ],
+          "light_match_m2": [
+            "mend_fuse_m2_f0",
+            "mend_fuse_m2_f1",
+            "mend_fuse_m2_f2"
+          ],
+          "mend_fuse_m0_f0": [],
+          "mend_fuse_m0_f1": [],
+          "mend_fuse_m0_f2": [],
+          "mend_fuse_m1_f0": [],
+          "mend_fuse_m1_f1": [],
+          "mend_fuse_m1_f2": [],
+          "mend_fuse_m2_f0": [],
+          "mend_fuse_m2_f1": [],
+          "mend_fuse_m2_f2": []
+        }
+      }
+    },
+    {
+      "instance": "p4",
+      "paper_bundle": "24_prob_match_cellar_4",
+      "deadline": 10,
+      "source_sha256": {
+        "domain.pddl": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+        "problem.pddl": "df7996bd3e2487b1bf11bc4577a1d7afaf968b844d8787fecb817f1ebea2997b",
+        "config.json": "ff6066e94b5c993bad2487522be445d2c004cb02601a48191b3377b6e128ba19"
+      },
+      "selected_outcomes": [
+        {
+          "source_action": "light_match_m0",
+          "variant": "light_match_m0",
+          "choices": []
+        },
+        {
+          "source_action": "light_match_m1",
+          "variant": "light_match_m1",
+          "choices": []
+        },
+        {
+          "source_action": "light_match_m2",
+          "variant": "light_match_m2",
+          "choices": []
+        },
+        {
+          "source_action": "light_match_m3",
+          "variant": "light_match_m3",
+          "choices": []
+        },
+        {
+          "source_action": "mend_fuse_m0_f0",
+          "variant": "mend_fuse_m0_f0",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f0"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m0_f1",
+          "variant": "mend_fuse_m0_f1",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f1"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m0_f2",
+          "variant": "mend_fuse_m0_f2",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f2"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m0_f3",
+          "variant": "mend_fuse_m0_f3",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f3"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m1_f0",
+          "variant": "mend_fuse_m1_f0",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f0"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m1_f1",
+          "variant": "mend_fuse_m1_f1",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f1"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m1_f2",
+          "variant": "mend_fuse_m1_f2",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f2"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m1_f3",
+          "variant": "mend_fuse_m1_f3",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f3"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m2_f0",
+          "variant": "mend_fuse_m2_f0",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f0"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m2_f1",
+          "variant": "mend_fuse_m2_f1",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f1"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m2_f2",
+          "variant": "mend_fuse_m2_f2",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f2"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m2_f3",
+          "variant": "mend_fuse_m2_f3",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f3"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m3_f0",
+          "variant": "mend_fuse_m3_f0",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f0"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m3_f1",
+          "variant": "mend_fuse_m3_f1",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f1"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m3_f2",
+          "variant": "mend_fuse_m3_f2",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f2"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m3_f3",
+          "variant": "mend_fuse_m3_f3",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f3"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "execution_guards": {
+        "start": {
+          "light_match_m0": [
+            "light_match_m0"
+          ],
+          "light_match_m1": [
+            "light_match_m1"
+          ],
+          "light_match_m2": [
+            "light_match_m2"
+          ],
+          "light_match_m3": [
+            "light_match_m3"
+          ],
+          "mend_fuse_m0_f0": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m0_f1",
+            "mend_fuse_m0_f2",
+            "mend_fuse_m0_f3",
+            "mend_fuse_m1_f0",
+            "mend_fuse_m2_f0",
+            "mend_fuse_m3_f0"
+          ],
+          "mend_fuse_m0_f1": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m0_f1",
+            "mend_fuse_m0_f2",
+            "mend_fuse_m0_f3",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m2_f1",
+            "mend_fuse_m3_f1"
+          ],
+          "mend_fuse_m0_f2": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m0_f1",
+            "mend_fuse_m0_f2",
+            "mend_fuse_m0_f3",
+            "mend_fuse_m1_f2",
+            "mend_fuse_m2_f2",
+            "mend_fuse_m3_f2"
+          ],
+          "mend_fuse_m0_f3": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m0_f1",
+            "mend_fuse_m0_f2",
+            "mend_fuse_m0_f3",
+            "mend_fuse_m1_f3",
+            "mend_fuse_m2_f3",
+            "mend_fuse_m3_f3"
+          ],
+          "mend_fuse_m1_f0": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m1_f0",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m1_f2",
+            "mend_fuse_m1_f3",
+            "mend_fuse_m2_f0",
+            "mend_fuse_m3_f0"
+          ],
+          "mend_fuse_m1_f1": [
+            "mend_fuse_m0_f1",
+            "mend_fuse_m1_f0",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m1_f2",
+            "mend_fuse_m1_f3",
+            "mend_fuse_m2_f1",
+            "mend_fuse_m3_f1"
+          ],
+          "mend_fuse_m1_f2": [
+            "mend_fuse_m0_f2",
+            "mend_fuse_m1_f0",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m1_f2",
+            "mend_fuse_m1_f3",
+            "mend_fuse_m2_f2",
+            "mend_fuse_m3_f2"
+          ],
+          "mend_fuse_m1_f3": [
+            "mend_fuse_m0_f3",
+            "mend_fuse_m1_f0",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m1_f2",
+            "mend_fuse_m1_f3",
+            "mend_fuse_m2_f3",
+            "mend_fuse_m3_f3"
+          ],
+          "mend_fuse_m2_f0": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m1_f0",
+            "mend_fuse_m2_f0",
+            "mend_fuse_m2_f1",
+            "mend_fuse_m2_f2",
+            "mend_fuse_m2_f3",
+            "mend_fuse_m3_f0"
+          ],
+          "mend_fuse_m2_f1": [
+            "mend_fuse_m0_f1",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m2_f0",
+            "mend_fuse_m2_f1",
+            "mend_fuse_m2_f2",
+            "mend_fuse_m2_f3",
+            "mend_fuse_m3_f1"
+          ],
+          "mend_fuse_m2_f2": [
+            "mend_fuse_m0_f2",
+            "mend_fuse_m1_f2",
+            "mend_fuse_m2_f0",
+            "mend_fuse_m2_f1",
+            "mend_fuse_m2_f2",
+            "mend_fuse_m2_f3",
+            "mend_fuse_m3_f2"
+          ],
+          "mend_fuse_m2_f3": [
+            "mend_fuse_m0_f3",
+            "mend_fuse_m1_f3",
+            "mend_fuse_m2_f0",
+            "mend_fuse_m2_f1",
+            "mend_fuse_m2_f2",
+            "mend_fuse_m2_f3",
+            "mend_fuse_m3_f3"
+          ],
+          "mend_fuse_m3_f0": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m1_f0",
+            "mend_fuse_m2_f0",
+            "mend_fuse_m3_f0",
+            "mend_fuse_m3_f1",
+            "mend_fuse_m3_f2",
+            "mend_fuse_m3_f3"
+          ],
+          "mend_fuse_m3_f1": [
+            "mend_fuse_m0_f1",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m2_f1",
+            "mend_fuse_m3_f0",
+            "mend_fuse_m3_f1",
+            "mend_fuse_m3_f2",
+            "mend_fuse_m3_f3"
+          ],
+          "mend_fuse_m3_f2": [
+            "mend_fuse_m0_f2",
+            "mend_fuse_m1_f2",
+            "mend_fuse_m2_f2",
+            "mend_fuse_m3_f0",
+            "mend_fuse_m3_f1",
+            "mend_fuse_m3_f2",
+            "mend_fuse_m3_f3"
+          ],
+          "mend_fuse_m3_f3": [
+            "mend_fuse_m0_f3",
+            "mend_fuse_m1_f3",
+            "mend_fuse_m2_f3",
+            "mend_fuse_m3_f0",
+            "mend_fuse_m3_f1",
+            "mend_fuse_m3_f2",
+            "mend_fuse_m3_f3"
+          ]
+        },
+        "end": {
+          "light_match_m0": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m0_f1",
+            "mend_fuse_m0_f2",
+            "mend_fuse_m0_f3"
+          ],
+          "light_match_m1": [
+            "mend_fuse_m1_f0",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m1_f2",
+            "mend_fuse_m1_f3"
+          ],
+          "light_match_m2": [
+            "mend_fuse_m2_f0",
+            "mend_fuse_m2_f1",
+            "mend_fuse_m2_f2",
+            "mend_fuse_m2_f3"
+          ],
+          "light_match_m3": [
+            "mend_fuse_m3_f0",
+            "mend_fuse_m3_f1",
+            "mend_fuse_m3_f2",
+            "mend_fuse_m3_f3"
+          ],
+          "mend_fuse_m0_f0": [],
+          "mend_fuse_m0_f1": [],
+          "mend_fuse_m0_f2": [],
+          "mend_fuse_m0_f3": [],
+          "mend_fuse_m1_f0": [],
+          "mend_fuse_m1_f1": [],
+          "mend_fuse_m1_f2": [],
+          "mend_fuse_m1_f3": [],
+          "mend_fuse_m2_f0": [],
+          "mend_fuse_m2_f1": [],
+          "mend_fuse_m2_f2": [],
+          "mend_fuse_m2_f3": [],
+          "mend_fuse_m3_f0": [],
+          "mend_fuse_m3_f1": [],
+          "mend_fuse_m3_f2": [],
+          "mend_fuse_m3_f3": []
+        }
+      }
+    },
+    {
+      "instance": "p5",
+      "paper_bundle": "25_prob_match_cellar_5",
+      "deadline": 10,
+      "source_sha256": {
+        "domain.pddl": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+        "problem.pddl": "82c74594e64207b562e0f569e8193ac2cd8de23685f2f08d93870d303e88ade7",
+        "config.json": "af765510778a47f88ee54c6a5da0fab32e654d8fce66bc4c5af24140c8273fa3"
+      },
+      "selected_outcomes": [
+        {
+          "source_action": "light_match_m0",
+          "variant": "light_match_m0",
+          "choices": []
+        },
+        {
+          "source_action": "light_match_m1",
+          "variant": "light_match_m1",
+          "choices": []
+        },
+        {
+          "source_action": "light_match_m2",
+          "variant": "light_match_m2",
+          "choices": []
+        },
+        {
+          "source_action": "light_match_m3",
+          "variant": "light_match_m3",
+          "choices": []
+        },
+        {
+          "source_action": "light_match_m4",
+          "variant": "light_match_m4",
+          "choices": []
+        },
+        {
+          "source_action": "mend_fuse_m0_f0",
+          "variant": "mend_fuse_m0_f0",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f0"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m0_f1",
+          "variant": "mend_fuse_m0_f1",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f1"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m0_f2",
+          "variant": "mend_fuse_m0_f2",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f2"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m0_f3",
+          "variant": "mend_fuse_m0_f3",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f3"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m0_f4",
+          "variant": "mend_fuse_m0_f4",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f4"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m1_f0",
+          "variant": "mend_fuse_m1_f0",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f0"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m1_f1",
+          "variant": "mend_fuse_m1_f1",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f1"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m1_f2",
+          "variant": "mend_fuse_m1_f2",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f2"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m1_f3",
+          "variant": "mend_fuse_m1_f3",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f3"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m1_f4",
+          "variant": "mend_fuse_m1_f4",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f4"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m2_f0",
+          "variant": "mend_fuse_m2_f0",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f0"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m2_f1",
+          "variant": "mend_fuse_m2_f1",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f1"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m2_f2",
+          "variant": "mend_fuse_m2_f2",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f2"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m2_f3",
+          "variant": "mend_fuse_m2_f3",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f3"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m2_f4",
+          "variant": "mend_fuse_m2_f4",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f4"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m3_f0",
+          "variant": "mend_fuse_m3_f0",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f0"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m3_f1",
+          "variant": "mend_fuse_m3_f1",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f1"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m3_f2",
+          "variant": "mend_fuse_m3_f2",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f2"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m3_f3",
+          "variant": "mend_fuse_m3_f3",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f3"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m3_f4",
+          "variant": "mend_fuse_m3_f4",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f4"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m4_f0",
+          "variant": "mend_fuse_m4_f0",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f0"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m4_f1",
+          "variant": "mend_fuse_m4_f1",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f1"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m4_f2",
+          "variant": "mend_fuse_m4_f2",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f2"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m4_f3",
+          "variant": "mend_fuse_m4_f3",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f3"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source_action": "mend_fuse_m4_f4",
+          "variant": "mend_fuse_m4_f4",
+          "choices": [
+            {
+              "when": [],
+              "probability": 0.7,
+              "effects": [
+                {
+                  "atom": [
+                    "mended",
+                    "f4"
+                  ],
+                  "value": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "execution_guards": {
+        "start": {
+          "light_match_m0": [
+            "light_match_m0"
+          ],
+          "light_match_m1": [
+            "light_match_m1"
+          ],
+          "light_match_m2": [
+            "light_match_m2"
+          ],
+          "light_match_m3": [
+            "light_match_m3"
+          ],
+          "light_match_m4": [
+            "light_match_m4"
+          ],
+          "mend_fuse_m0_f0": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m0_f1",
+            "mend_fuse_m0_f2",
+            "mend_fuse_m0_f3",
+            "mend_fuse_m0_f4",
+            "mend_fuse_m1_f0",
+            "mend_fuse_m2_f0",
+            "mend_fuse_m3_f0",
+            "mend_fuse_m4_f0"
+          ],
+          "mend_fuse_m0_f1": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m0_f1",
+            "mend_fuse_m0_f2",
+            "mend_fuse_m0_f3",
+            "mend_fuse_m0_f4",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m2_f1",
+            "mend_fuse_m3_f1",
+            "mend_fuse_m4_f1"
+          ],
+          "mend_fuse_m0_f2": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m0_f1",
+            "mend_fuse_m0_f2",
+            "mend_fuse_m0_f3",
+            "mend_fuse_m0_f4",
+            "mend_fuse_m1_f2",
+            "mend_fuse_m2_f2",
+            "mend_fuse_m3_f2",
+            "mend_fuse_m4_f2"
+          ],
+          "mend_fuse_m0_f3": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m0_f1",
+            "mend_fuse_m0_f2",
+            "mend_fuse_m0_f3",
+            "mend_fuse_m0_f4",
+            "mend_fuse_m1_f3",
+            "mend_fuse_m2_f3",
+            "mend_fuse_m3_f3",
+            "mend_fuse_m4_f3"
+          ],
+          "mend_fuse_m0_f4": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m0_f1",
+            "mend_fuse_m0_f2",
+            "mend_fuse_m0_f3",
+            "mend_fuse_m0_f4",
+            "mend_fuse_m1_f4",
+            "mend_fuse_m2_f4",
+            "mend_fuse_m3_f4",
+            "mend_fuse_m4_f4"
+          ],
+          "mend_fuse_m1_f0": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m1_f0",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m1_f2",
+            "mend_fuse_m1_f3",
+            "mend_fuse_m1_f4",
+            "mend_fuse_m2_f0",
+            "mend_fuse_m3_f0",
+            "mend_fuse_m4_f0"
+          ],
+          "mend_fuse_m1_f1": [
+            "mend_fuse_m0_f1",
+            "mend_fuse_m1_f0",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m1_f2",
+            "mend_fuse_m1_f3",
+            "mend_fuse_m1_f4",
+            "mend_fuse_m2_f1",
+            "mend_fuse_m3_f1",
+            "mend_fuse_m4_f1"
+          ],
+          "mend_fuse_m1_f2": [
+            "mend_fuse_m0_f2",
+            "mend_fuse_m1_f0",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m1_f2",
+            "mend_fuse_m1_f3",
+            "mend_fuse_m1_f4",
+            "mend_fuse_m2_f2",
+            "mend_fuse_m3_f2",
+            "mend_fuse_m4_f2"
+          ],
+          "mend_fuse_m1_f3": [
+            "mend_fuse_m0_f3",
+            "mend_fuse_m1_f0",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m1_f2",
+            "mend_fuse_m1_f3",
+            "mend_fuse_m1_f4",
+            "mend_fuse_m2_f3",
+            "mend_fuse_m3_f3",
+            "mend_fuse_m4_f3"
+          ],
+          "mend_fuse_m1_f4": [
+            "mend_fuse_m0_f4",
+            "mend_fuse_m1_f0",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m1_f2",
+            "mend_fuse_m1_f3",
+            "mend_fuse_m1_f4",
+            "mend_fuse_m2_f4",
+            "mend_fuse_m3_f4",
+            "mend_fuse_m4_f4"
+          ],
+          "mend_fuse_m2_f0": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m1_f0",
+            "mend_fuse_m2_f0",
+            "mend_fuse_m2_f1",
+            "mend_fuse_m2_f2",
+            "mend_fuse_m2_f3",
+            "mend_fuse_m2_f4",
+            "mend_fuse_m3_f0",
+            "mend_fuse_m4_f0"
+          ],
+          "mend_fuse_m2_f1": [
+            "mend_fuse_m0_f1",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m2_f0",
+            "mend_fuse_m2_f1",
+            "mend_fuse_m2_f2",
+            "mend_fuse_m2_f3",
+            "mend_fuse_m2_f4",
+            "mend_fuse_m3_f1",
+            "mend_fuse_m4_f1"
+          ],
+          "mend_fuse_m2_f2": [
+            "mend_fuse_m0_f2",
+            "mend_fuse_m1_f2",
+            "mend_fuse_m2_f0",
+            "mend_fuse_m2_f1",
+            "mend_fuse_m2_f2",
+            "mend_fuse_m2_f3",
+            "mend_fuse_m2_f4",
+            "mend_fuse_m3_f2",
+            "mend_fuse_m4_f2"
+          ],
+          "mend_fuse_m2_f3": [
+            "mend_fuse_m0_f3",
+            "mend_fuse_m1_f3",
+            "mend_fuse_m2_f0",
+            "mend_fuse_m2_f1",
+            "mend_fuse_m2_f2",
+            "mend_fuse_m2_f3",
+            "mend_fuse_m2_f4",
+            "mend_fuse_m3_f3",
+            "mend_fuse_m4_f3"
+          ],
+          "mend_fuse_m2_f4": [
+            "mend_fuse_m0_f4",
+            "mend_fuse_m1_f4",
+            "mend_fuse_m2_f0",
+            "mend_fuse_m2_f1",
+            "mend_fuse_m2_f2",
+            "mend_fuse_m2_f3",
+            "mend_fuse_m2_f4",
+            "mend_fuse_m3_f4",
+            "mend_fuse_m4_f4"
+          ],
+          "mend_fuse_m3_f0": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m1_f0",
+            "mend_fuse_m2_f0",
+            "mend_fuse_m3_f0",
+            "mend_fuse_m3_f1",
+            "mend_fuse_m3_f2",
+            "mend_fuse_m3_f3",
+            "mend_fuse_m3_f4",
+            "mend_fuse_m4_f0"
+          ],
+          "mend_fuse_m3_f1": [
+            "mend_fuse_m0_f1",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m2_f1",
+            "mend_fuse_m3_f0",
+            "mend_fuse_m3_f1",
+            "mend_fuse_m3_f2",
+            "mend_fuse_m3_f3",
+            "mend_fuse_m3_f4",
+            "mend_fuse_m4_f1"
+          ],
+          "mend_fuse_m3_f2": [
+            "mend_fuse_m0_f2",
+            "mend_fuse_m1_f2",
+            "mend_fuse_m2_f2",
+            "mend_fuse_m3_f0",
+            "mend_fuse_m3_f1",
+            "mend_fuse_m3_f2",
+            "mend_fuse_m3_f3",
+            "mend_fuse_m3_f4",
+            "mend_fuse_m4_f2"
+          ],
+          "mend_fuse_m3_f3": [
+            "mend_fuse_m0_f3",
+            "mend_fuse_m1_f3",
+            "mend_fuse_m2_f3",
+            "mend_fuse_m3_f0",
+            "mend_fuse_m3_f1",
+            "mend_fuse_m3_f2",
+            "mend_fuse_m3_f3",
+            "mend_fuse_m3_f4",
+            "mend_fuse_m4_f3"
+          ],
+          "mend_fuse_m3_f4": [
+            "mend_fuse_m0_f4",
+            "mend_fuse_m1_f4",
+            "mend_fuse_m2_f4",
+            "mend_fuse_m3_f0",
+            "mend_fuse_m3_f1",
+            "mend_fuse_m3_f2",
+            "mend_fuse_m3_f3",
+            "mend_fuse_m3_f4",
+            "mend_fuse_m4_f4"
+          ],
+          "mend_fuse_m4_f0": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m1_f0",
+            "mend_fuse_m2_f0",
+            "mend_fuse_m3_f0",
+            "mend_fuse_m4_f0",
+            "mend_fuse_m4_f1",
+            "mend_fuse_m4_f2",
+            "mend_fuse_m4_f3",
+            "mend_fuse_m4_f4"
+          ],
+          "mend_fuse_m4_f1": [
+            "mend_fuse_m0_f1",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m2_f1",
+            "mend_fuse_m3_f1",
+            "mend_fuse_m4_f0",
+            "mend_fuse_m4_f1",
+            "mend_fuse_m4_f2",
+            "mend_fuse_m4_f3",
+            "mend_fuse_m4_f4"
+          ],
+          "mend_fuse_m4_f2": [
+            "mend_fuse_m0_f2",
+            "mend_fuse_m1_f2",
+            "mend_fuse_m2_f2",
+            "mend_fuse_m3_f2",
+            "mend_fuse_m4_f0",
+            "mend_fuse_m4_f1",
+            "mend_fuse_m4_f2",
+            "mend_fuse_m4_f3",
+            "mend_fuse_m4_f4"
+          ],
+          "mend_fuse_m4_f3": [
+            "mend_fuse_m0_f3",
+            "mend_fuse_m1_f3",
+            "mend_fuse_m2_f3",
+            "mend_fuse_m3_f3",
+            "mend_fuse_m4_f0",
+            "mend_fuse_m4_f1",
+            "mend_fuse_m4_f2",
+            "mend_fuse_m4_f3",
+            "mend_fuse_m4_f4"
+          ],
+          "mend_fuse_m4_f4": [
+            "mend_fuse_m0_f4",
+            "mend_fuse_m1_f4",
+            "mend_fuse_m2_f4",
+            "mend_fuse_m3_f4",
+            "mend_fuse_m4_f0",
+            "mend_fuse_m4_f1",
+            "mend_fuse_m4_f2",
+            "mend_fuse_m4_f3",
+            "mend_fuse_m4_f4"
+          ]
+        },
+        "end": {
+          "light_match_m0": [
+            "mend_fuse_m0_f0",
+            "mend_fuse_m0_f1",
+            "mend_fuse_m0_f2",
+            "mend_fuse_m0_f3",
+            "mend_fuse_m0_f4"
+          ],
+          "light_match_m1": [
+            "mend_fuse_m1_f0",
+            "mend_fuse_m1_f1",
+            "mend_fuse_m1_f2",
+            "mend_fuse_m1_f3",
+            "mend_fuse_m1_f4"
+          ],
+          "light_match_m2": [
+            "mend_fuse_m2_f0",
+            "mend_fuse_m2_f1",
+            "mend_fuse_m2_f2",
+            "mend_fuse_m2_f3",
+            "mend_fuse_m2_f4"
+          ],
+          "light_match_m3": [
+            "mend_fuse_m3_f0",
+            "mend_fuse_m3_f1",
+            "mend_fuse_m3_f2",
+            "mend_fuse_m3_f3",
+            "mend_fuse_m3_f4"
+          ],
+          "light_match_m4": [
+            "mend_fuse_m4_f0",
+            "mend_fuse_m4_f1",
+            "mend_fuse_m4_f2",
+            "mend_fuse_m4_f3",
+            "mend_fuse_m4_f4"
+          ],
+          "mend_fuse_m0_f0": [],
+          "mend_fuse_m0_f1": [],
+          "mend_fuse_m0_f2": [],
+          "mend_fuse_m0_f3": [],
+          "mend_fuse_m0_f4": [],
+          "mend_fuse_m1_f0": [],
+          "mend_fuse_m1_f1": [],
+          "mend_fuse_m1_f2": [],
+          "mend_fuse_m1_f3": [],
+          "mend_fuse_m1_f4": [],
+          "mend_fuse_m2_f0": [],
+          "mend_fuse_m2_f1": [],
+          "mend_fuse_m2_f2": [],
+          "mend_fuse_m2_f3": [],
+          "mend_fuse_m2_f4": [],
+          "mend_fuse_m3_f0": [],
+          "mend_fuse_m3_f1": [],
+          "mend_fuse_m3_f2": [],
+          "mend_fuse_m3_f3": [],
+          "mend_fuse_m3_f4": [],
+          "mend_fuse_m4_f0": [],
+          "mend_fuse_m4_f1": [],
+          "mend_fuse_m4_f2": [],
+          "mend_fuse_m4_f3": [],
+          "mend_fuse_m4_f4": []
+        }
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Bounded runs of the four canonical PO benchmarks with one POMCP backend."""
+"""Bounded runs of the six canonical PO benchmarks with one POMCP backend."""
 import argparse
 import codecs
 import hashlib
@@ -90,11 +90,12 @@ def run(arguments=None):
     parser.add_argument('--seed', default='0')
     parser.add_argument('--env-seed', type=int)
     parser.add_argument('--sims', type=int, default=512)
+    parser.add_argument('--planning-time', type=float, default=-1)
     parser.add_argument('--depth', type=int, default=40)
     parser.add_argument('--steps', type=int, default=300)
     parser.add_argument('--particles', type=int, default=1024)
     parser.add_argument('--rollout', choices=['random', 'tomato'], default='random')
-    parser.add_argument('--belief-update', choices=['tree', 'factorized', 'reachable'], default='tree')
+    parser.add_argument('--belief-update', choices=['tree', 'factorized', 'reachable'], default=None)
     parser.add_argument('--discount', type=float, default=1)
     parser.add_argument('--exploration', type=float, default=10)
     parser.add_argument('--decision-limit', type=float, default=5)
@@ -102,16 +103,21 @@ def run(arguments=None):
     parser.add_argument('--cpus', type=int, default=2)
     parser.add_argument('--memory-gib', type=float, default=12)
     parser.add_argument('--trace-search', action='store_true')
+    parser.add_argument('--ptrpg-stn', action='store_true')
     args = parser.parse_args(arguments)
+    if args.belief_update is None:
+        args.belief_update = 'reachable' if args.ptrpg_stn else 'tree'
     try:
         names = list(PO_BENCHMARKS) if args.benchmarks == ['all'] else [canonical_name(n) for n in args.benchmarks]
         if len(set(names)) != len(names) or any(n not in PO_BENCHMARKS for n in names):
             raise ValueError('Choose unique PO benchmarks: ' + ', '.join(PO_BENCHMARKS))
+        if args.ptrpg_stn and (names != ['tomato_po'] or args.rollout != 'random'):
+            raise ValueError('First sequential PTRPG/STN mode selects tomato_po with rule rollout disabled')
         if any(n != 'tomato_po' for n in names) and (args.rollout != 'random' or args.belief_update != 'tree'):
-            raise ValueError('The common four-domain baseline requires --rollout random --belief-update tree; Tomato extensions are Tomato-only')
+            raise ValueError('The common six-domain baseline requires --rollout random --belief-update tree; Tomato extensions are Tomato-only')
         if args.seed != 'random' and not 0 <= int(args.seed) < 2**64:
             raise ValueError('Seed must be uint64 or random')
-        if min(args.sims, args.depth, args.steps, args.particles, args.decision_limit,
+        if (args.sims <= 0 and args.planning_time <= 0) or min(args.depth, args.steps, args.particles, args.decision_limit,
                args.episode_limit, args.cpus, args.memory_gib) <= 0:
             raise ValueError('Search and resource limits must be positive')
         inputs = []
@@ -132,13 +138,15 @@ def run(arguments=None):
     if (output / 'summary.json').exists() or any((output / n / i).exists() for n, i, _ in inputs):
         parser.error('Choose an unused output directory; existing results are not overwritten')
     mode = 'input_check' if args.check_input else ('environment_replay' if args.replay else 'pomcp')
-    summary = {'mode': mode, 'rollout': args.rollout, 'belief_update': args.belief_update, 'runs': []}
+    if args.ptrpg_stn and not args.check_input and not args.replay: mode = 'ptrpg_stn_sequential_po'
+    rollout_label = 'disabled; PTRPG leaf evaluation' if args.ptrpg_stn else args.rollout
+    summary = {'mode': mode, 'rollout': rollout_label, 'belief_update': args.belief_update, 'runs': []}
     print(f'대상: {", ".join(names)} / {", ".join(args.instances)}', flush=True)
-    print(f'모드: {mode}, rollout={args.rollout}, belief={args.belief_update}', flush=True)
+    print(f'모드: {mode}, rollout={rollout_label}, belief={args.belief_update}', flush=True)
     print(f'제한: 결정 {args.decision_limit:g}초 / 문제 {args.episode_limit:g}초, 최대 {args.steps}회 결정', flush=True)
     print(f'결과: {output}', flush=True)
     interrupted = False
-    flags = ['seed', 'sims', 'depth', 'steps', 'particles', 'rollout', 'belief_update',
+    flags = ['seed', 'sims', 'planning_time', 'depth', 'steps', 'particles', 'rollout', 'belief_update',
              'discount', 'exploration', 'decision_limit', 'episode_limit', 'cpus', 'memory_gib']
     for name, instance, (domain, problem) in inputs:
         destination = output / name / instance
@@ -150,6 +158,7 @@ def run(arguments=None):
         if args.env_seed is not None: command += ['--env-seed', str(args.env_seed)]
         if args.check_input: command.append('--check-input')
         if args.trace_search: command.append('--trace-search')
+        if args.ptrpg_stn: command.append('--ptrpg-stn')
         if args.replay: command += ['--replay', str(args.replay.resolve())]
         print(f'[{name}/{instance}] 시작', flush=True)
         try:

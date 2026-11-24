@@ -16,7 +16,7 @@ from pomcp_cpp.cpp_backend import binary_path
 from test_temporal_adapter import NativeEnv
 from temporal_test_support import nominal_domain
 
-FOLDER = ROOT / 'benchmark/butler_po'
+FOLDER = ROOT / 'benchmark/03_pomdp/02_butler'
 
 
 class ButlerPOTest(unittest.TestCase):

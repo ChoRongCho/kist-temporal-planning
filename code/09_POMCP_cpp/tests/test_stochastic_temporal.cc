@@ -264,6 +264,30 @@ int main() {
         auto sb=model.sample(sa.state,"__advance__",same_rng);
         require(sb.observation==ea.observation && sb.reward==ea.reward,
                 "Env and simulator must use the same transition/observation semantics");
+        // Conditional outcome guards use pre-end public knowledge, not the
+        // post-end common effects, and are never treated as unconditional.
+        {
+        auto cd=std::make_shared<TemporalDefinition>();cd->scale=1;
+        cd->facts={"(mode)","(x)","(goal)"};
+        Expr mode;mode.op="FACT";mode.index=0;Expr goal;goal.op="FACT";goal.index=2;cd->goals={goal};
+        Expr not_mode;not_mode.op="NOT";not_mode.children={mode};Expr yes;yes.op="TRUE";
+        Effect set_mode;set_mode.op="SET";set_mode.index=0;
+        Effect add;add.op="SET";add.index=1;add.conditions={mode};
+        Effect del;del.op="CLEAR";del.index=1;del.conditions={not_mode};
+        TemporalAction conditional;conditional.name="conditional";conditional.duration=1;
+        conditional.end_effects={set_mode};conditional.observations={{yes,1}};
+        TransitionOutcome one;one.name="one";one.probability=.5;one.effects={add,del};
+        auto two=one;two.name="two";conditional.outcomes={one,two};cd->actions={conditional};
+        TemporalModel cm(cd);auto cs=cm.initial_particle(rng);
+        auto cr=cm.sample(cm.sample(cs,"start:conditional",rng).state,"__advance__",rng);
+        require(!state(cr.state).facts[1] && state(cr.state).known[1]==0,
+                "Conditional outcome inference ignored its guard or used post-end values");
+        cd=std::make_shared<TemporalDefinition>(*cd);cd->groups={{{0},{{.5,{}},{.5,{0}}}}};
+        cd->actions[0].end_effects.clear();cd->actions[0].observations.clear();
+        TemporalModel unknown(cd);cs=unknown.initial_particle(rng);
+        cr=unknown.sample(unknown.sample(cs,"start:conditional",rng).state,"__advance__",rng);
+        require(state(cr.state).known[1]==-1,"Conditional inference disclosed an unknown guard's private value");
+        }
         std::cout << "{\"status\":\"passed\",\"samples\":5000,\"destinations\":{";
         bool first=true; for(const auto& x:counts){if(!first)std::cout<<',';first=false;std::cout<<'\"'<<x.first<<"\":"<<x.second;}
         std::cout<<"}}\n";

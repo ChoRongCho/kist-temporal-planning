@@ -52,7 +52,7 @@ def compile_yaml(domain_path, problem_path):
     if domain['format'] != expected_format or problem['format'] != expected_format:
         raise ValueError('Expected matching temporal-po-v1 or temporal-mdp-v1 YAML')
     if problem['domain'] != domain['name'] or domain['name'] not in (
-            ('barman-mdp', 'cafe-mdp') if fully_observed else ('tomato-po', 'butler-po', 'barman-po', 'cafe-po')):
+            ('barman-mdp', 'cafe-mdp', 'tomato-fo', 'butler-fo', 'barman-fo', 'cafe-fo') if fully_observed else ('tomato-po', 'butler-po', 'barman-po', 'cafe-po', 'machine-shop-po', 'prob-match-cellar-po')):
         raise ValueError('Unsupported temporal domain or mismatched problem')
     if fully_observed:
         if domain.get('observability') != 'full' or 'initial_belief' in problem:
@@ -65,6 +65,8 @@ def compile_yaml(domain_path, problem_path):
     if not isfinite(failure_penalty) or failure_penalty > 0:
         raise ValueError('failure_penalty must be finite and nonpositive')
     semantics = domain['execution_semantics']
+    goal_requires_idle = semantics.get('goal_requires_idle', True)
+    if not isinstance(goal_requires_idle, bool): raise ValueError('goal_requires_idle must be Boolean')
     if semantics['endpoint_policy'] != 'finish_then_start' or semantics['independent_events'] != 'simultaneous':
         raise ValueError('Unsupported endpoint semantics')
     if 'dependent_event_separation' in semantics:
@@ -351,6 +353,8 @@ def compile_yaml(domain_path, problem_path):
         out[2:2] = [f'PRIOR_POPULATIONS_V1 {len(populations)}', *(
             f'{len(gs)} '+ ' '.join(map(str, gs)) + f' {len(cs)} ' + ' '.join(map(str, cs))
             for gs, cs in populations)]
+    if not goal_requires_idle:
+        out.insert(2, 'GOAL_POLICY_V1 0')
     for fluents, choices in groups:
         out.extend([ids(fluents), str(len(choices))])
         out.extend(f'{float(p)} {ids(truth)}' for p, truth in choices)

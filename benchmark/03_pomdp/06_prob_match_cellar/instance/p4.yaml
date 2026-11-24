@@ -1,0 +1,78 @@
+# Initial world is known. Processing/repair outcomes are hidden until inspection; physical probabilities and durations are from the paper bundle.
+format: temporal-po-v1
+name: prob-match-cellar-po-p4
+domain: prob-match-cellar-po
+objects:
+- m0
+- m1
+- m2
+- m3
+- f0
+- f1
+- f2
+- f3
+initial_state:
+  public_facts:
+  - (handfree m0)
+  - (handfree m1)
+  - (handfree m2)
+  - (handfree m3)
+  - (unused m0)
+  - (unused m1)
+  - (unused m2)
+  - (unused m3)
+  - (match m0)
+  - (match m1)
+  - (match m2)
+  - (match m3)
+  - (fuse f0)
+  - (fuse f1)
+  - (fuse f2)
+  - (fuse f3)
+  - (allowed-light_match m0)
+  - (allowed-light_match m1)
+  - (allowed-light_match m2)
+  - (allowed-light_match m3)
+  - (allowed-mend_fuse m0 f0)
+  - (allowed-mend_fuse m0 f1)
+  - (allowed-mend_fuse m0 f2)
+  - (allowed-mend_fuse m0 f3)
+  - (allowed-mend_fuse m1 f0)
+  - (allowed-mend_fuse m1 f1)
+  - (allowed-mend_fuse m1 f2)
+  - (allowed-mend_fuse m1 f3)
+  - (allowed-mend_fuse m2 f0)
+  - (allowed-mend_fuse m2 f1)
+  - (allowed-mend_fuse m2 f2)
+  - (allowed-mend_fuse m2 f3)
+  - (allowed-mend_fuse m3 f0)
+  - (allowed-mend_fuse m3 f1)
+  - (allowed-mend_fuse m3 f2)
+  - (allowed-mend_fuse m3 f3)
+  hidden_facts: []
+  numeric_values: {}
+initial_belief:
+  independent_groups: []
+timed_initial_literals: []
+goal:
+- (mended f0)
+- (mended f1)
+- (mended f2)
+- (mended f3)
+goal_deadlines:
+- name: paper-goal
+  time: 10
+  condition: (and (mended f0) (mended f1) (mended f2) (mended f3))
+reward_milestones:
+- name: (mended f0)
+  condition: (mended f0)
+  reward: 10
+- name: (mended f1)
+  condition: (mended f1)
+  reward: 10
+- name: (mended f2)
+  condition: (mended f2)
+  reward: 10
+- name: (mended f3)
+  condition: (mended f3)
+  reward: 10

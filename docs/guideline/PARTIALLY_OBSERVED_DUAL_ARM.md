@@ -104,29 +104,26 @@ bottle-dose2(b): 2회분 남음
 
 ```bash
 # 환경 입력 검사
-./run/run_po_env.sh barman_po p1
-./run/run_po_env.sh cafe_po p1
+./run/run_po.sh barman_po p1 --check-input
+./run/run_po.sh cafe_po p1 --check-input
 
 # 명령 목록을 C++ 환경에서 실행
-./run/run_po_env.sh barman_po p1 --replay <commands.json> --seed 0
+./run/run_po.sh barman_po p1 --replay <commands.json> --seed 0
 ```
 
 원본 POMCP 탐색 코어에도 입력을 연결했다. 새 두 도메인은 현재 `random` rollout과 원본 `tree` belief 갱신을 사용한다. 기존 Tomato 규칙 rollout을 적용하지 않는다.
 
 현재 PO 문제는 `reward_milestones`로 작업 진척에 +10을 한 번씩 지급한다. Barman은 주문별 첫 재료·둘째 재료 투입, 혼합, 서빙이며 Cafe는 요구된 젓기와 냅킨 준비다. 처음부터 참인 항목, 단순 관측, 이동·집기·내려놓기, 동일 항목 재달성은 보상을 주지 않는다. 제약 실패는 -100이며 성공 여부는 전체 symbolic goal로 판정한다. 시간 비용·별도 최종 보상은 없다. 이 입력은 `TEMPORAL_PO3`를 사용하며, 앞 절의 v1/v2는 이전 모델의 이력이다.
 
-Barman PO에서는 작업 유도용 `grasp-needed` 조건·효과를 제거했다. 실제 `can-grasp`·물체 위치·손 상태가 허용하면 내려놓은 물체를 다시 집을 수 있다. 기존 reference FO·MDP는 당시 정의를 보존한다.
+Barman PO에서는 작업 유도용 `grasp-needed` 조건·효과를 제거했다. 실제 `can-grasp`·물체 위치·손 상태가 허용하면 내려놓은 물체를 다시 집을 수 있다. 2026-11-24에는 `benchmark/01_offline/03_barman`에도 같은 재파지 수정을 적용했다. 당시 MDP 입력은 이번 수정 대상에 포함하지 않았다.
 
-Cafe PO의 `return-spoon`에서는 모든 작업 완료를 요구하던 다섯 조건을 제거했다. 해당 손이 숟가락을 들고 유휴 상태라면 작업 도중에도 내려놓을 수 있으며, 이후 다른 손으로 다시 집을 수 있다. 진행 중인 젓기 등으로 손이 점유된 경우에는 내려놓을 수 없다. 기존 reference FO·MDP의 과거 정의는 변경하지 않았다.
+Cafe PO의 `return-spoon`에서는 모든 작업 완료를 요구하던 다섯 조건을 제거했다. 해당 손이 숟가락을 들고 유휴 상태라면 작업 도중에도 내려놓을 수 있으며, 이후 다른 손으로 다시 집을 수 있다. 진행 중인 젓기 등으로 손이 점유된 경우에는 내려놓을 수 없다. 2026-11-24에는 `benchmark/01_offline/04_cafe`에도 이 수정과 냅킨·젓기의 강제 의존성 제거를 적용했다. 당시 MDP 입력은 이번 수정 대상에 포함하지 않았다.
 
 ```bash
-./run/run_pomcp_cpp.sh \
-  --domain benchmark/barman_po/domain.yaml \
-  --problem benchmark/barman_po/instance/p1.yaml \
-  --rollout random --belief-update tree
+./run/run_po.sh barman_po p1 --rollout random --belief-update tree
 ```
 
-상단 변수를 바꿔 실행한다면 `BENCHMARK`, `INSTANCE`, `ROLLOUT="random"`, `BELIEF_UPDATE="tree"`를 함께 설정한다. 기존 `reachable`/`factorized` 확장은 초기 hidden fact에 관한 가정이 있어, 행동으로 소모되는 이번 숨은 재고에 그대로 적용하지 않는다. 지원하지 않는 조합은 명시적으로 거부한다. 중간 작업 보상은 입력 모델의 목적 정의이며 새 보충 알고리즘·MAP·rollout 규칙은 추가하지 않았다.
+상단 변수를 바꿔 실행한다면 `BENCHMARKS`, `INSTANCES`, `ROLLOUT="random"`, `BELIEF_UPDATE="tree"`를 함께 설정한다. 기존 `reachable`/`factorized` 확장은 초기 hidden fact에 관한 가정이 있어, 행동으로 소모되는 이번 숨은 재고에 그대로 적용하지 않는다. 지원하지 않는 조합은 명시적으로 거부한다. 중간 작업 보상은 입력 모델의 목적 정의이며 새 보충 알고리즘·MAP·rollout 규칙은 추가하지 않았다.
 
 검사는 초기 정답을 바꿔도 초기 행동 목록이 같은지, 같은 관측을 내는 다른 잔량 세계가 있는지, 재고가 실제로 소모되는지, 새 병 교체·사전 재고 검사로 목표 경로가 가능한지 확인한다. Nominal 전체 목표 경로는 명시적인 확률 1 테스트 fixture다. 실제 0.9/0.1에서 planner가 전부 풀었다는 결과는 아니다. POMCP 검색은 각 도메인 p1의 1회 결정 smoke만 확인했다.
 

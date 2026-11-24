@@ -133,6 +133,18 @@ Particles TemporalModel::reachable_posterior(const Particles& sources,const Acti
             if(bool(after.facts.at(e.first))!=e.second) {compatible=false;break;}
         }
         if(!compatible)continue;
+        // No new initial-state restriction, no informative terminal status:
+        // propagate the actual empirical source instead of drawing it again.
+        // This keeps an uninformative start response from changing the latent
+        // mixture and is independent of visits/particles in the search tree.
+        bool public_goal_false=!after.pending.empty();
+        for(const auto& goal:d.goals)if(after.known.at(goal.index)==0)public_goal_false=true;
+        if(conditioned->support==before.support && trial.observation==feedback.observation &&
+           feedback.status=="running" && public_goal_false) {
+            const double weight=trans_prob/sources.size();
+            if(weight>0){candidates.push_back({trial.state,weight});++stats.propagated_without_refresh;}
+            continue;
+        }
         const double denominator=mass(before);
         if(!(denominator>0))throw std::runtime_error("Prior/history support has zero probability");
         if(!(mass(*conditioned)>0))continue;

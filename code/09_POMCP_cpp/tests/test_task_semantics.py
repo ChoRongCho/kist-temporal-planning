@@ -1,3 +1,4 @@
+from benchmark_test_support import BENCHMARK_FOLDERS
 """Task intent checks against the native environment, not planner performance tests."""
 from pathlib import Path
 import sys
@@ -15,7 +16,7 @@ from test_temporal_adapter import NativeEnv
 
 class TaskSemanticsTest(unittest.TestCase):
     def env(self, benchmark, failures=(), change_problem=None, instance='p1'):
-        folder = ROOT / 'benchmark' / benchmark
+        folder = ROOT / 'benchmark' / BENCHMARK_FOLDERS[benchmark]
         domain = nominal_domain(yaml.safe_load((folder/'domain.yaml').read_text()))
         problem = yaml.safe_load((folder/f'instance/{instance}.yaml').read_text())
         for name in failures:

@@ -1,0 +1,91 @@
+{
+  "format": "tp-mcts-extensions-2",
+  "deadline": 10,
+  "experiment": {
+    "search_times": [
+      1,
+      10
+    ],
+    "search_depth": 30,
+    "runs": 100,
+    "exploration_constant": 10
+  },
+  "groundings": [
+    {
+      "action": "light_match",
+      "arguments": [
+        "m0"
+      ],
+      "name": "light_match_m0"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m0",
+        "f0"
+      ],
+      "name": "mend_fuse_m0_f0"
+    }
+  ],
+  "actions": {
+    "mend_fuse_m0_f0": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f0"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f0"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "types": {
+      "match": "type-match",
+      "fuse": "type-fuse"
+    },
+    "objects": {
+      "m0": "m0",
+      "f0": "f0"
+    },
+    "fluents": {
+      "unused": "unused",
+      "light": "light",
+      "mended": "mended",
+      "handFree": "handfree"
+    },
+    "templates": {
+      "light_match": "light_match",
+      "mend_fuse": "mend_fuse"
+    },
+    "actions": {
+      "light_match_m0": "light_match_m0",
+      "mend_fuse_m0_f0": "mend_fuse_m0_f0"
+    }
+  }
+}

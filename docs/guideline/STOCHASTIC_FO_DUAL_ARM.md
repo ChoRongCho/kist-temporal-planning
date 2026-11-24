@@ -74,12 +74,12 @@ YAML grounding은 `code/09_POMCP_cpp/pomcp_cpp/temporal_input.py`, 실제 전이
 현재는 **환경 입력 검사와 행동 목록 재생**까지 연결했다. MDP 탐색 planner나 새 rollout을 만들지 않았다. 별도 PO 모델·particle 갱신도 추가하지 않았다. 기존 `__advance__`는 다음 행동 종료/달력/타이머로 이동하며 임의 중간 시각을 선택하는 기능은 그대로 미구현이다.
 
 ```bash
-# 빈 REPLAY 설정은 입력 검사. 상단 전역 변수로 대상·seed·자원 제한 수정 가능
-./run/run_mdp_env.sh 07_barman_mdp p1
-./run/run_mdp_env.sh 08_cafe_mdp p1
+# 과거 모델의 환경 입력 검사. 활성 MDP 탐색은 run_tp_mcts_fo.sh 사용
+python3 code/tools/run_mdp_env.py --domain benchmark/reference/07_barman_mdp/domain.yaml --problem benchmark/reference/07_barman_mdp/instance/p1.yaml
+python3 code/tools/run_mdp_env.py --domain benchmark/reference/08_cafe_mdp/domain.yaml --problem benchmark/reference/08_cafe_mdp/instance/p1.yaml
 
 # JSON 문자열 목록을 C++ 환경에서 순서대로 실행
-./run/run_mdp_env.sh 08_cafe_mdp p1 --replay <commands.json> --seed 0
+python3 code/tools/run_mdp_env.py --domain benchmark/reference/08_cafe_mdp/domain.yaml --problem benchmark/reference/08_cafe_mdp/instance/p1.yaml --replay <commands.json> --seed 0
 ```
 
 재생 파일 예시는 다음과 같다. 이는 planner 입력 정책이 아니라 환경 검사용 명령 목록이다.

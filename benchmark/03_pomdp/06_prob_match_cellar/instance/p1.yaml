@@ -1,0 +1,30 @@
+# Initial world is known. Processing/repair outcomes are hidden until inspection; physical probabilities and durations are from the paper bundle.
+format: temporal-po-v1
+name: prob-match-cellar-po-p1
+domain: prob-match-cellar-po
+objects:
+- m0
+- f0
+initial_state:
+  public_facts:
+  - (handfree m0)
+  - (unused m0)
+  - (match m0)
+  - (fuse f0)
+  - (allowed-light_match m0)
+  - (allowed-mend_fuse m0 f0)
+  hidden_facts: []
+  numeric_values: {}
+initial_belief:
+  independent_groups: []
+timed_initial_literals: []
+goal:
+- (mended f0)
+goal_deadlines:
+- name: paper-goal
+  time: 10
+  condition: (and (mended f0))
+reward_milestones:
+- name: (mended f0)
+  condition: (mended f0)
+  reward: 10

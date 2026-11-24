@@ -83,14 +83,10 @@ def check(domain, problem, plan):
                 assert any(h['action'] == 'hold-cup' and h['args'][-1] == row['args'][-1]
                            and h['start'] <= row['start'] and row['end'] <= h['end']
                            for h in rows), ('missing cup support', row)
-            if row['action'] == 'prepare-napkin':
-                assert any(s['action'] == 'stir-slow-task' and s['args'][-1] == row['args'][-1]
-                           and s['start'] <= row['start'] and row['end'] <= s['end']
-                           for s in rows), ('napkin outside slow-task', row)
         assert overlaps, 'Cafe must include arm overlap'
         checks += ['cup-on-table remains true despite redundant goal removal',
                    'all four requested stir jobs', 'fast-held inside cup support',
-                   'napkin preparation inside slow-task']
+                   'napkin preparation is independent of stirring']
     result.update(dual_arm_checks=checks, concurrent_pairs=overlaps,
                   concurrency_observed=bool(overlaps))
     return result

@@ -5,10 +5,10 @@
 #include <stdexcept>
 
 namespace tp {
-STN::STN(const ExactTime& deadline, const ExactTime& gap, const ExactTime& scale)
+STN::STN(const ExactTime& deadline, const ExactTime& gap, const ExactTime& scale, bool bounded)
     : adjacency(2), distances(2, 0), epsilon(gap), time_scale(scale) {
     add(0, 1, 0);
-    add(1, 0, deadline);
+    if(bounded)add(1, 0, deadline);
 }
 int STN::vertex() { adjacency.emplace_back(); distances.emplace_back(0); return int(distances.size()) - 1; }
 
@@ -53,12 +53,14 @@ int STN::update(const Model& model, int id, int previous) {
         int instant = vertex();
         if (previous >= 0) chosen_after(previous, instant);
         else { remove_end(0); add(0, instant, 0); add(instant, 1, 0); }
+        if(a.same_time_as_previous)add(instant,previous>=0?previous:0,0);
         return instant;
     }
     if (a.kind == 1) {
         int start = vertex();
         if (previous >= 0) chosen_after(previous, start);
         else { remove_end(0); add(0, start, 0); add(start, 1, 0); }
+        if(a.same_time_as_previous)add(start,previous>=0?previous:0,0);
         int end = vertex();
         add(start, end, -a.stn_duration); add(end, start, a.stn_duration_upper);
         pending.push_back({a.pair, start, end});
@@ -95,7 +97,7 @@ void STN::fix(int node, const TimeBound& seconds) {
     }
     add(0, node, -fixed); add(node, 0, fixed);
 }
-ExactTime STN::exact_upper(int target) const {
+ExactTime STN::exact_upper(int target, bool* reachable) const {
     // nx.DiGraph retains first insertion order and overwrites duplicate weights.
     std::vector<std::vector<Edge>> reverse(adjacency.size());
     for (int x = 0; x < int(adjacency.size()); ++x) {
@@ -133,16 +135,22 @@ ExactTime STN::exact_upper(int target) const {
             } else if (next == distance[v]) pred[v].push_back(u);
         }
     }
-    if (!reached[target]) throw std::runtime_error("Node not reachable from source.");
+    if(reachable)*reachable=reached[target];
+    if (!reached[target]) {
+        if(reachable)return 0;
+        throw std::runtime_error("Node not reachable from source.");
+    }
     return distance[target];
 }
 double STN::upper(int target) const {
-    ExactTime value = exact_upper(target);
+    bool reachable;ExactTime value = exact_upper(target,&reachable);
+    if(!reachable)return INF;
     if (time_scale == 1) return numerator(value).convert_to<double>();
     return ExactTime(value / time_scale).convert_to<double>();
 }
 std::pair<TimeBound, TimeBound> STN::interval(int node) const {
-    ExactTime value = exact_upper(node);
+    bool reachable;ExactTime value = exact_upper(node,&reachable);
+    if(!reachable)return {current_bound(node),TimeBound(INF)};
     return {current_bound(node), time_scale == 1 ? TimeBound(ExactTime(numerator(value))) : TimeBound(ExactTime(value / time_scale))};
 }
 } // namespace tp

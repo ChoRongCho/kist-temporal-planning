@@ -100,13 +100,24 @@ std::set<int> outcome_facts(const TemporalAction& action) {
         for (const auto& e : o.effects) if (e.op == "SET" || e.op == "CLEAR") result.insert(e.index);
     return result;
 }
-int outcome_value(const TransitionOutcome& outcome, int id, const TemporalState& common) {
+int outcome_value(const TransitionOutcome& outcome, int id, const TemporalState& common,
+                  const TemporalState& before) {
     int value = common.known.at(id);
-    for (const auto& e : outcome.effects) if (e.index == id && e.op == "CLEAR") value = 0;
-    for (const auto& e : outcome.effects) if (e.index == id && e.op == "SET") value = 1;
+    for (const char* op : {"CLEAR", "SET"})
+        for (const auto& e : outcome.effects) if (e.index == id && e.op == op) {
+            int guard=1;
+            for(const auto& c:e.conditions) {
+                int known=truth(c,before,true);
+                if(known==0){guard=0;break;}
+                if(known<0)guard=-1;
+            }
+            const int assigned=e.op=="SET"?1:0;
+            if(guard==1)value=assigned;
+            else if(guard<0 && value!=assigned)value=-1;
+        }
     return value;
 }
-void infer_outcome_knowledge(const TemporalAction& action, const TemporalState& common,
+void infer_outcome_knowledge(const TemporalAction& action, const TemporalState& common, const TemporalState& before,
                              const std::map<int, bool>& observed, const std::map<int, int>& writers,
                              TemporalState& state) {
     if (action.observe_outcome) return; // Declared completion feedback identifies the result.
@@ -117,7 +128,7 @@ void infer_outcome_knowledge(const TemporalAction& action, const TemporalState& 
         bool compatible = true;
         for (const auto& item : observed) {
             if (!footprint.count(item.first) || writers.at(item.first) > 1) continue;
-            const int value = outcome_value(outcome, item.first, common);
+            const int value = outcome_value(outcome, item.first, common, before);
             if (value >= 0 && value != int(item.second)) { compatible = false; break; }
         }
         if (compatible) possible.push_back(&outcome);
@@ -125,8 +136,8 @@ void infer_outcome_knowledge(const TemporalAction& action, const TemporalState& 
     if (possible.empty()) throw std::runtime_error("Observation inconsistent with transition outcomes");
     for (int id : footprint) {
         state.modified.at(id) = 1; // Initial-factor inference is no longer valid for this fluent.
-        int value = outcome_value(*possible.front(), id, common);
-        for (const auto* o : possible) if (outcome_value(*o, id, common) != value) value = -1;
+        int value = outcome_value(*possible.front(), id, common, before);
+        for (const auto* o : possible) if (outcome_value(*o, id, common, before) != value) value = -1;
         state.known.at(id) = writers.at(id) > 1 ? -1 : value;
     }
 }
@@ -409,7 +420,7 @@ void TemporalModel::record_goal_feedback(TemporalState& state) const {
         state.nonterminal_goal_constraints.push_back(std::move(unknown_goals));
 }
 bool TemporalModel::goal(const TemporalState& state) const {
-    return state.pending.empty() && all(definition_->goals, state, false);
+    return (!definition_->goal_requires_idle || state.pending.empty()) && all(definition_->goals, state, false);
 }
 bool TemporalModel::can_start(const TemporalState& s, int id) const {
     const auto& d = *definition_;
@@ -725,7 +736,7 @@ Step TemporalModel::transition(const StatePtr& source, const Action& command, st
         apply_effects(common_batches, common);
         std::map<int, int> writers;
         for (int id : completed) for (int fact : outcome_facts(d.actions[id])) ++writers[fact];
-        for (int id : completed) infer_outcome_knowledge(d.actions[id], common, observed, writers, *state);
+        for (int id : completed) infer_outcome_knowledge(d.actions[id], common, before, observed, writers, *state);
         for (std::size_t k = 0; k < outcomes.size(); ++k) if (outcomes[k] && outcomes[k]->restore_start)
             for (const auto& f : completed_pending[k].restore_facts) {
                 state->known.at(f.index) = f.known;

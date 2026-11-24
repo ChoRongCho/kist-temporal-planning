@@ -16,7 +16,7 @@ struct STN {
     bool consistent = true;
     ExactTime epsilon = 0;
 
-    explicit STN(const ExactTime& deadline, const ExactTime& epsilon = 0, const ExactTime& scale = 1);
+    explicit STN(const ExactTime& deadline, const ExactTime& epsilon = 0, const ExactTime& scale = 1, bool bounded = true);
     int update(const Model& model, int id, int previous);
     double time(int node) const;
     void fix(int node, const TimeBound& value);
@@ -24,7 +24,7 @@ struct STN {
     std::pair<TimeBound, TimeBound> interval(int node) const;
     TimeBound current_bound(int node) const;
     ExactTime exact_time(int node) const;
-    ExactTime exact_upper(int node) const;
+    ExactTime exact_upper(int node, bool* reachable = nullptr) const;
     void add(int x, int y, const ExactTime& bound);
 
 private:

@@ -24,7 +24,7 @@ ActionNode::~ActionNode() = default;
 StateNode::StateNode(Bits s, int d, const STN* stn, bool parent)
     : state(std::move(s)), depth(d), incoming(stn), has_parent(parent) {}
 
-Session::Session(const char* data) : model(data), state(model.initial), stn(model.stn_deadline, model.stn_gap, model.stn_scale) {
+Session::Session(const char* data) : model(data), state(model.initial), stn(model.stn_deadline, model.stn_gap, model.stn_scale,model.bounded_horizon) {
     trace.open_from_environment();
     trace.emit("session_begin",[&](std::ostream& out){out<<",\"schema\":1,\"deadline\":";trace_number(out,model.deadline);
         out<<",\"time_scale\":\""<<model.stn_scale<<"\",\"stn_gap\":\""<<model.stn_gap<<"\",\"goals\":";trace_bits(out,model.goals,model.facts);});

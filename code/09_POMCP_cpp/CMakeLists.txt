@@ -9,7 +9,19 @@ endif()
 add_library(pomcp_core src/model.cc src/random.cc src/tree.cc src/search.cc src/models.cc src/protocol.cc
     src/temporal_input.cc src/temporal.cc src/counted_prior.cc src/temporal_runner.cc src/tomato_rollout.cc src/temporal_belief.cc src/reachable_belief.cc
     src/envs/common_env.cc src/envs/domain_env.cc src/envs/tomato_env.cc src/envs/butler_env.cc
-    src/envs/barman_env.cc src/envs/cafe_env.cc)
+    src/envs/barman_env.cc src/envs/cafe_env.cc
+    src/envs/machine_shop_env.cc src/envs/prob_match_cellar_env.cc src/ptrpg_stn.cc)
+add_library(pomcp_temporal_components STATIC
+    src/temporal_components/model.cc
+    src/temporal_components/stn.cc
+    src/temporal_components/heuristic.cc)
+target_include_directories(pomcp_temporal_components PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src/temporal_components")
+target_include_directories(pomcp_temporal_components SYSTEM PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/third_party/boost")
+target_compile_features(pomcp_temporal_components PUBLIC cxx_std_17)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(pomcp_temporal_components PRIVATE -ffp-contract=off)
+endif()
+target_link_libraries(pomcp_core PRIVATE pomcp_temporal_components)
 target_include_directories(pomcp_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_compile_features(pomcp_core PUBLIC cxx_std_17)
 set_target_properties(pomcp_core PROPERTIES CXX_EXTENSIONS OFF)
@@ -18,10 +30,14 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
 endif()
 add_executable(pomcp src/main.cc)
 target_link_libraries(pomcp PRIVATE pomcp_core)
-install(TARGETS pomcp pomcp_core RUNTIME DESTINATION bin ARCHIVE DESTINATION lib)
+install(TARGETS pomcp pomcp_core pomcp_temporal_components RUNTIME DESTINATION bin ARCHIVE DESTINATION lib)
 install(DIRECTORY include/pomcp DESTINATION include)
 include(CTest)
 if(BUILD_TESTING)
+    add_executable(ptrpg_stn_test tests/test_ptrpg_stn.cc)
+    target_link_libraries(ptrpg_stn_test PRIVATE pomcp_core)
+    add_test(NAME ptrpg_stn COMMAND ptrpg_stn_test)
+    set_tests_properties(ptrpg_stn PROPERTIES TIMEOUT 30)
     add_executable(counted_prior_test tests/test_counted_prior.cc)
     target_link_libraries(counted_prior_test PRIVATE pomcp_core)
     add_test(NAME counted_prior COMMAND counted_prior_test)

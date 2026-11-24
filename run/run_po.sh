@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ===== 여기만 수정 =====
 PYTHON="${PYTHON:-python3}"
-BENCHMARKS=("tomato_po" "butler_po" "barman_po" "cafe_po") # 하나만 선택 가능
+BENCHMARKS=("03_pomdp/01_tomato" "03_pomdp/02_butler" "03_pomdp/03_barman" "03_pomdp/04_cafe" "03_pomdp/05_machine_shop" "03_pomdp/06_prob_match_cellar") # 하나만 선택 가능
 INSTANCES=("p1") # ("p1" "p2") / ("all")
 SIMULATIONS=512
 MAX_DEPTH=40

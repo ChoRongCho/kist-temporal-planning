@@ -15,16 +15,36 @@ from unittest.mock import patch
 CODE = Path(__file__).resolve().parents[1]
 ROOT = CODE.parent
 sys.path.insert(0, str(CODE))
-from benchmark_catalog import PO_BENCHMARKS, benchmark_directory, benchmark_inputs, instance_names
+from benchmark_catalog import PO_BENCHMARKS, FO_BENCHMARKS, BENCHMARK_FOLDERS, benchmark_directory, benchmark_inputs, instance_names
 sys.path.insert(0, str(CODE/'tools'))
 from run_po import stream_process
 
 
 class POEntryPointTest(unittest.TestCase):
+    def test_new_fo_pairs_and_paper_po_are_registered(self):
+        self.assertEqual(len(PO_BENCHMARKS),6)
+        self.assertEqual(len(FO_BENCHMARKS),6)
+        for name,count in [('machine_shop_po',3),('prob_match_cellar_po',5),
+                           ('tomato_fo',5),('butler_fo',5),('barman_fo',3),('cafe_fo',3)]:
+            self.assertEqual(len(instance_names(name)),count)
+            self.assertEqual(benchmark_inputs(name,'p1')[0].name,'domain.yaml')
+            self.assertEqual(benchmark_inputs(name,'p1'),benchmark_inputs(BENCHMARK_FOLDERS[name],'p1'))
+    def test_paper_fo_uses_original_pddl_and_stochastic_config(self):
+        for name,count in [('machine_shop_fo',3),('prob_match_cellar_fo',5)]:
+            self.assertEqual(len(instance_names(name)),count)
+            domain,problem=benchmark_inputs(name,'p1')
+            self.assertEqual(domain.name,'domain.pddl')
+            self.assertTrue(problem.with_suffix('.config.json').is_file())
+
     def test_four_canonical_directories_and_old_number_aliases(self):
+        self.assertEqual(benchmark_directory('01_offline/01_tomato').parent.name,'01_offline')
+        self.assertEqual(benchmark_directory('02_mdp/01_tomato').parent.name,'02_mdp')
+        self.assertEqual(benchmark_directory('03_pomdp/01_tomato').parent.name,'03_pomdp')
+        self.assertEqual(benchmark_inputs("reference/01_tomato_fo", "p1")[0].suffix, ".pddl")
+        self.assertEqual(benchmark_inputs("01_tomato_fo", "p1")[0].suffix, ".yaml")
         for name, alias, count in zip(PO_BENCHMARKS,
                 ('03_tomato_po', '04_butler_po', '09_barman_po', '10_cafe_po'), (5, 5, 3, 3)):
-            self.assertEqual(benchmark_directory(name), ROOT/'benchmark'/name)
+            self.assertEqual(benchmark_directory(name), ROOT/'benchmark'/BENCHMARK_FOLDERS[name])
             self.assertEqual(benchmark_inputs(name, 'p1'), benchmark_inputs(alias, 'p1'))
             self.assertEqual(len(instance_names(name)), count)
 

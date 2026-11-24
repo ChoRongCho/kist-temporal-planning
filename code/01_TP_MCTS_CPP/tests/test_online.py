@@ -18,7 +18,7 @@ from tp_mcts_cpp.online_runner import NativeOnline, DecisionTimeout
 from tp_mcts_cpp.online_validation import validate
 from tp_mcts_cpp.native_binary import online_binary, probe_online_binary
 
-FOLDER = ROOT / 'benchmark/reference/01_tomato_fo'
+FOLDER = ROOT / 'benchmark/01_offline/01_tomato'
 try:
     BINARY = online_binary()
 except ValueError:
@@ -69,7 +69,7 @@ class InputTests(unittest.TestCase):
 
     def test_both_families_all_instances_compile_without_rewriting_pddl(self):
         for name in ('01_tomato_fo', '02_butler_fo'):
-            folder = FOLDER.parent / name
+            folder = FOLDER.parent / {'01_tomato_fo':'01_tomato','02_butler_fo':'02_butler'}[name]
             for i in range(1, 6):
                 with self.subTest(domain=name, instance=i):
                     m = OnlineModel(folder/'domain.pddl', folder/f'instance/p{i}.pddl')
@@ -96,7 +96,7 @@ class InputTests(unittest.TestCase):
 @unittest.skipUnless(BINARY.is_file(), 'Build the online C++ executable first')
 class NativeTests(unittest.TestCase):
     def butler(self):
-        folder = FOLDER.parent / '02_butler_fo'
+        folder = FOLDER.parent / '02_butler'
         return OnlineModel(folder/'domain.pddl', folder/'instance/p1.pddl')
 
     def test_butler_cooking_is_fixed_and_navigation_can_overlap_it(self):

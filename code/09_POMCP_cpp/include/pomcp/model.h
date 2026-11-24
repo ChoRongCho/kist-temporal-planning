@@ -40,8 +40,10 @@ public:
     // Preserve policy-model iteration order: it decides ties in the reference.
     virtual std::vector<Action> actions(const StatePtr&, const History&) const = 0;
     virtual Step sample(const StatePtr&, const Action&, Random&) const = 0;
+    virtual bool is_terminal(const StatePtr&) const { return false; }
 };
 using RolloutPolicy = std::function<Action(const StatePtr&, const History&, Random&)>;
+using LeafEvaluator = std::function<double(const StatePtr&, const History&, Random&)>;
 struct Preference {
     Action action;
     int visits;

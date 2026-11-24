@@ -12,6 +12,7 @@ struct TemporalState;
 struct Feedback;
 struct FilterDiagnostics {
     std::size_t sources = 0, candidates = 0, retained = 0, unique = 0;
+    std::size_t propagated_without_refresh = 0;
     double effective_samples = 0, evidence_probability = 0;
 };
 struct Expr {
@@ -63,6 +64,7 @@ struct TemporalDefinition {
     Tick scale;
     double failure_penalty = 0;
     bool fully_observed = false;
+    bool goal_requires_idle = true;
     std::vector<std::string> facts, numeric_names;
     std::vector<double> numeric_initial;
     std::vector<int> public_initial;
@@ -183,5 +185,6 @@ private:
 int run_temporal(std::istream&, std::ostream&, Config, int steps, int particles,
                  std::uint64_t seed, double decision_limit, bool check_only, bool replay, bool trace_search = false,
                  const std::string& rollout_mode = "random", int guide_prior_visits = 0,
-                 const std::string& belief_update = "tree", std::uint64_t environment_seed = 0);
+                 const std::string& belief_update = "tree", std::uint64_t environment_seed = 0,
+                 bool ptrpg_stn = false);
 } // namespace pomcp

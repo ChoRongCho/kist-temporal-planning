@@ -47,7 +47,7 @@ class FOTemporalCompilerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             source, output = Path(tmp)/'source.plan', Path(tmp)/'compiled.plan'
             source.write_text('\n'.join(f'{t:.3f}: ({a}) [{d:.3f}]' for t,a,d in rows)+'\n')
-            base = ROOT/'benchmark/reference/01_tomato_fo'
+            base = ROOT/'benchmark/01_offline/01_tomato'
             result = replay_witness(finite, base/'domain.pddl', base/'instance/p1.pddl', source, output)
             self.assertTrue(result['compiled_goal'])
             self.assertEqual(result['physical_replay']['final_water_delivered'], {'stem1': 1, 'stem2': 1})
@@ -56,7 +56,7 @@ class FOTemporalCompilerTests(unittest.TestCase):
         finite, _, _ = prepared('02_butler_fo', 'p1')
         with tempfile.TemporaryDirectory() as tmp:
             source, _ = build('p1', tmp)
-            base = ROOT/'benchmark/reference/02_butler_fo'
+            base = ROOT/'benchmark/01_offline/02_butler'
             result = replay_witness(finite, base/'domain.pddl', base/'instance/p1.pddl',
                                     source, Path(tmp)/'compiled.plan')
             self.assertTrue(result['compiled_goal'])

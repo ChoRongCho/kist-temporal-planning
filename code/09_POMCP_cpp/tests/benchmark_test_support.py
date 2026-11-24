@@ -1,0 +1,2 @@
+"""Physical benchmark folders; logical model identities do not include indices."""
+BENCHMARK_FOLDERS = {'tomato_fo': '02_mdp/01_tomato', 'butler_fo': '02_mdp/02_butler', 'barman_fo': '02_mdp/03_barman', 'cafe_fo': '02_mdp/04_cafe', 'tomato_po': '03_pomdp/01_tomato', 'butler_po': '03_pomdp/02_butler', 'barman_po': '03_pomdp/03_barman', 'cafe_po': '03_pomdp/04_cafe', 'machine_shop_po': '03_pomdp/05_machine_shop', 'prob_match_cellar_po': '03_pomdp/06_prob_match_cellar'}

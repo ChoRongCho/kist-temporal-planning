@@ -1,0 +1,154 @@
+#include "model.h"
+#include "trace.h"
+#include <cstddef>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <cmath>
+
+namespace tp {
+
+bool subset(const Bits& a, const Bits& b) {
+    for (size_t i = 0; i < a.size(); ++i) if (a[i] & ~b[i]) return false;
+    return true;
+}
+
+bool disjoint(const Bits& a, const Bits& b) {
+    for (size_t i = 0; i < a.size(); ++i) if (a[i] & b[i]) return false;
+    return true;
+}
+
+Bits Model::read_bits(std::istream& input) const {
+    int count;
+    if (!(input >> count) || count < 0 || count > facts) throw std::runtime_error("Invalid fact count");
+    Bits result(words, 0);
+    for (int i = 0, id; i < count; ++i) {
+        if (!(input >> id) || id < 0 || id >= facts) throw std::runtime_error("Invalid fact id");
+        result[id / 64] |= uint64_t(1) << (id % 64);
+    }
+    return result;
+}
+
+Model::Model(const char* data) {
+    std::istringstream input(data);
+    std::string version, deadline_token;
+    int count;
+    if (!(input >> version >> facts >> count >> deadline_token >> discount) || (version != "TPMCTS1" && version != "TPMCTS2" && version != "TPMCTS3" && version != "TPMCTS4")
+        || facts < 0 || count < 0)
+        throw std::runtime_error("Invalid native model header");
+    deadline=std::stod(deadline_token);
+    stn_deadline=fraction_token(deadline_token);
+    if (version != "TPMCTS1") {
+        int starts;
+        if (!(input >> epsilon >> starts) || epsilon < 0 || starts < 0 || starts > count)
+            throw std::runtime_error("Invalid input-adapter header");
+        for (int i=0, id; i<starts; ++i) {
+            if (!(input >> id) || id < 0 || id >= count) throw std::runtime_error("Invalid calendar start");
+            initial_starts.push_back(id);
+        }
+        stn_gap=ExactTime(epsilon);
+    }
+    if(version=="TPMCTS4") {
+        std::string exact_deadline,scale,gap;
+        if(!(input>>exact_deadline>>scale>>gap))throw std::runtime_error("Invalid exact time transfer");
+        stn_deadline=fraction_token(exact_deadline);
+        stn_scale=fraction_token(scale);
+        stn_gap=fraction_token(gap);
+    }
+    words = (facts + 63) / 64;
+    initial_keys = read_bits(input); initial = read_bits(input); goals = read_bits(input);
+    actions.resize(count);
+    for (auto& a : actions) {
+        std::string duration_token;
+        if (!(input >> a.kind >> a.pair >> duration_token >> a.execution)
+            || a.kind < 0 || a.kind > 3
+            || ((a.kind==1||a.kind==2) && (a.pair < 0 || a.pair >= count
+                || a.execution < 0 || a.execution >= facts)))
+            throw std::runtime_error("Invalid action header");
+        a.duration=std::stod(duration_token);
+        a.stn_duration=a.stn_duration_upper=fraction_token(duration_token);
+        if(version=="TPMCTS4") {
+            std::string exact_duration,exact_upper;
+            if(!(input>>exact_duration>>exact_upper))throw std::runtime_error("Invalid exact duration transfer");
+            a.stn_duration=fraction_token(exact_duration);
+            a.stn_duration_upper=fraction_token(exact_upper);
+        }
+        a.pos = read_bits(input); a.neg = read_bits(input);
+        a.add = read_bits(input); a.del = read_bits(input); a.relevant_add = read_bits(input);
+        if(version=="TPMCTS3" || version=="TPMCTS4") {
+            int groups;
+            if(!(input>>groups)||groups<0)throw std::runtime_error("Invalid probability group count");
+            for(int g=0;g<groups;++g) {
+                ProbabilityEffect pe;pe.affected=read_bits(input);
+                int cases;if(!(input>>cases)||cases<=0)throw std::runtime_error("Invalid probability cases");
+                for(int c=0;c<cases;++c) {
+                    ProbabilityCase row;row.pos=read_bits(input);row.neg=read_bits(input);
+                    int outcomes;if(!(input>>outcomes)||outcomes<0)throw std::runtime_error("Invalid outcome count");
+                    double sum=0;
+                    for(int j=0;j<outcomes;++j) {
+                        Outcome outcome;
+                        if(!(input>>outcome.probability)||!std::isfinite(outcome.probability)||outcome.probability<0)
+                            throw std::runtime_error("Invalid probability");
+                        sum+=outcome.probability;outcome.add=read_bits(input);outcome.del=read_bits(input);
+                        row.outcomes.push_back(std::move(outcome));
+                    }
+                    if(outcomes && std::abs(sum-1)>1.4901161193847656e-8)throw std::runtime_error("Probabilities do not sum to one");
+                    pe.cases.push_back(std::move(row));
+                }
+                a.probabilistic.push_back(std::move(pe));
+            }
+        }
+    }
+    std::string extra;
+    if (input >> extra) throw std::runtime_error("Trailing native model data");
+}
+
+bool Model::terminal(const Bits& state) const { return subset(goals, state); }
+
+bool Model::legal(const Bits& state, int id) const {
+    const auto& a = actions[id];
+    if(a.kind==3)return false; // original MDP excludes NoOpAction
+    if (!subset(a.pos, state) || !disjoint(a.neg, state)) return false;
+    if (a.kind != 1) return true;
+    const auto& end = actions[a.pair];
+    bool irrelevant=subset(a.relevant_add,state)&&subset(end.add,state)&&disjoint(end.del,state);
+    for(const auto& pe:end.probabilistic)irrelevant=irrelevant&&subset(pe.affected,state);
+    return !irrelevant;
+}
+
+void Model::sample_effects(const Bits& state,int id,Random& random,Bits& add,Bits& del,Trace* trace,const char* context) const {
+    int group=0;
+    for(const auto& pe:actions[id].probabilistic) {
+        const ProbabilityCase* selected=nullptr;
+        for(const auto& row:pe.cases)if(subset(row.pos,state)&&disjoint(row.neg,state)){selected=&row;break;}
+        if(!selected)throw std::runtime_error("Incomplete probability function partition");
+        if(selected->outcomes.empty()){++group;continue;}
+        // np.random.choice(p=...) draws even for a single certain outcome.
+        double draw=random.numpy.uniform(),total=0;
+        for(const auto& outcome:selected->outcomes)total+=outcome.probability;
+        double cumulative=0;const Outcome* chosen=&selected->outcomes.back();
+        for(const auto& outcome:selected->outcomes){cumulative+=outcome.probability;if(draw<cumulative/total){chosen=&outcome;break;}}
+        if(trace)trace->emit("probability_draw",[&](std::ostream& out){
+            out<<",\"context\":\""<<context<<"\",\"action\":"<<id<<",\"group\":"<<group
+               <<",\"case\":"<<(selected-pe.cases.data())<<",\"draw\":"<<draw
+               <<",\"outcome\":"<<(chosen-selected->outcomes.data())<<",\"probability\":"<<chosen->probability;});
+        for(int i=0;i<words;++i){add[i]|=chosen->add[i];del[i]|=chosen->del[i];}
+        ++group;
+    }
+}
+
+Bits Model::step(const Bits& state, int id, Random& random,Trace* trace,const char* context) const {
+    Bits result(words);
+    const auto& a = actions[id];
+    for (int i = 0; i < words; ++i) result[i] = (state[i] | a.add[i]) & ~a.del[i];
+    Bits add(words),del(words);sample_effects(state,id,random,add,del,trace,context);
+    for(int i=0;i<words;++i)result[i]=(result[i]|add[i])&~del[i];
+    if(trace)trace->emit("transition",[&](std::ostream& out){
+        out<<",\"context\":\""<<context<<"\",\"action\":"<<id<<",\"before\":";trace_bits(out,state,facts);
+        out<<",\"after\":";trace_bits(out,result,facts);
+        out<<",\"added\":";trace_difference(out,result,state,facts);
+        out<<",\"removed\":";trace_difference(out,state,result,facts);});
+    return result;
+}
+
+} // namespace tp

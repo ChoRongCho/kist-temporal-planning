@@ -15,7 +15,7 @@ struct Config {
 class POMCP {
 public:
     POMCP(const Model& model, Random& random, Config config = {},
-          RolloutPolicy rollout = {}, ActionPrior prior = {});
+          RolloutPolicy rollout = {}, ActionPrior prior = {}, LeafEvaluator leaf = {});
     Action plan(Agent& agent);
     // Call agent.update_history first, matching pomdp-py's API.
     void update(Agent& agent, const Action&, const Observation&,
@@ -31,6 +31,7 @@ private:
     Config config_;
     RolloutPolicy rollout_;
     ActionPrior prior_;
+    LeafEvaluator leaf_;
     Agent* agent_ = nullptr;
     int last_sims_ = -1;
     float last_time_ = -1;

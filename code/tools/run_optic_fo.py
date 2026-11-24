@@ -15,6 +15,39 @@ import threading
 import time
 
 
+def select_inputs(root, benchmark, instance_names):
+    base = root / 'benchmark/01_offline'
+    if benchmark in ('01_offline', 'offline'):
+        folders = sorted(p for p in base.iterdir() if p.is_dir() and (p/'domain.pddl').is_file())
+    else:
+        if benchmark.startswith(('01_offline/', 'offline/')):
+            benchmark = benchmark.split('/', 1)[1]
+        aliases = {'01_tomato_fo':'01_tomato', '02_butler_fo':'02_butler',
+                   '05_barman_fo':'03_barman', '06_cafe_fo':'04_cafe'}
+        name = aliases.get(benchmark, benchmark)
+        if not re.fullmatch(r'[0-9]{2}_[a-zA-Z0-9_]+', name):
+            raise ValueError(f'도메인 또는 01_offline을 지정하세요: {benchmark}')
+        folders = [base / name]
+    if not folders:
+        raise ValueError(f'실행할 offline 도메인이 없습니다: {base}')
+    inputs = []
+    for folder in folders:
+        domain = folder/'domain.pddl'
+        if not domain.is_file():
+            raise ValueError(f'domain 파일이 없습니다: {domain}')
+        if instance_names == ['all']:
+            problems = sorted((folder/'instance').glob('*.pddl'), key=lambda p: [
+                (0, int(s)) if s.isdigit() else (1, s) for s in re.split(r'(\d+)', p.name)])
+        else:
+            problems = [folder/'instance'/(n if n.endswith('.pddl') else n+'.pddl') for n in instance_names]
+        if not problems or any(not p.is_file() for p in problems):
+            raise ValueError(f'{folder.name} 인스턴스 경로를 확인하세요: {[str(p) for p in problems]}')
+        if len(set(problems)) != len(problems):
+            raise ValueError('INSTANCES에 중복된 인스턴스가 있습니다.')
+        inputs.extend((folder.name, domain, problem) for problem in problems)
+    return inputs
+
+
 def main():
     root, benchmark, planner_name, cores, memory, seconds, results, count, *args = sys.argv[1:]
     root = Path(root)
@@ -26,34 +59,22 @@ def main():
         raise ValueError("이 스크립트의 CPU 제한은 Linux 환경이 필요합니다.")
     instance_names, options = args[:count], args[count:]
     planner = root / planner_name
-    folder = root / "benchmark/reference" / benchmark
-    domain = folder / "domain.pddl"
     if not planner.is_file() or not os.access(planner, os.X_OK):
         raise ValueError(f"실행 가능한 planner가 없습니다: {planner}")
-    if not domain.is_file():
-        raise ValueError(f"domain 파일이 없습니다: {domain}")
-    if instance_names == ["all"]:
-        problems = sorted((folder / "instance").glob("*.pddl"), key=lambda p: [
-            (0, int(s)) if s.isdigit() else (1, s)
-            for s in re.split(r"(\d+)", p.name)
-        ])
-    else:
-        problems = [folder / "instance" / (n if n.endswith(".pddl") else n + ".pddl")
-                    for n in instance_names]
-    if not problems or any(not p.is_file() for p in problems):
-        raise ValueError(f"인스턴스 경로를 확인하세요: {[str(p) for p in problems]}")
-    if len(set(problems)) != len(problems):
-        raise ValueError("INSTANCES에 중복된 인스턴스가 있습니다.")
+    inputs = select_inputs(root, benchmark, instance_names)
+    names = list(dict.fromkeys(name for name, _, _ in inputs))
+    batch = benchmark in ('01_offline', 'offline')
 
     cpu_ids = sorted(os.sched_getaffinity(0))[:cores]
     memory_bytes = memory * 1024**3
     output_root = root / results
     output_root.mkdir(parents=True, exist_ok=True)
-    output = Path(tempfile.mkdtemp(prefix=benchmark + "_", dir=output_root))
+    output = Path(tempfile.mkdtemp(prefix=("01_offline" if batch else names[0]) + "_", dir=output_root))
     limits = dict(cpu_ids=cpu_ids, requested_cpu_cores=cores, memory_gib=memory,
                   memory_limit_kind="RLIMIT_AS", wall_seconds=seconds, cpu_seconds=seconds)
-    summary = dict(benchmark=benchmark, limits=limits, runs=[])
-    print(f"대상: {benchmark} / {', '.join(p.stem for p in problems)}", flush=True)
+    summary = dict(benchmark=benchmark, benchmarks=names, limits=limits,
+                   requested=[dict(benchmark=name, instance=p.stem) for name, _, p in inputs], runs=[])
+    print(f"대상: {', '.join(names)} / {', '.join(instance_names)} ({len(inputs)}개 문제)", flush=True)
     print(f"제한: CPU {len(cpu_ids)}개 {cpu_ids}, 가상 메모리 {memory}GiB, "
           f"인스턴스당 {seconds}초", flush=True)
     print(f"결과: {output}", flush=True)
@@ -83,10 +104,13 @@ def main():
         return hashlib.sha256(path.read_bytes()).hexdigest()
 
     exit_code = 0
-    for problem in problems:
+    for name, domain, problem in inputs:
         command = [str(planner), *options, str(domain), str(problem)]
-        log_path = output / (problem.stem + ".log")
-        print(f"\n[{problem.stem}] {shlex.join(command)}", flush=True)
+        destination = output / name if batch else output
+        destination.mkdir(parents=True, exist_ok=True)
+        log_path = destination / (problem.stem + ".log")
+        label = f'{name}/{problem.stem}'
+        print(f"\n[{label}] {shlex.join(command)}", flush=True)
         started = time.monotonic()
         process = None
         status, error = None, None
@@ -138,8 +162,8 @@ def main():
         plan_lines = re.findall(r"^\d+(?:\.\d+)?:\s*\([^\n]+\)\s*\[[^\n]+\].*$",
                                 log_text, re.MULTILINE)
         if status == "solved":
-            (output / (problem.stem + ".plan")).write_text("\n".join(plan_lines) + "\n")
-        record = dict(instance=problem.stem, status=status, returncode=returncode,
+            (destination / (problem.stem + ".plan")).write_text("\n".join(plan_lines) + "\n")
+        record = dict(benchmark=name, instance=problem.stem, status=status, returncode=returncode,
                       elapsed_seconds=round(time.monotonic() - started, 3), command=command,
                       planner_reported_seconds=re.findall(r"^; Time ([\d.]+)", log_text, re.MULTILINE),
                       action_count=len(plan_lines), log=str(log_path),
@@ -147,8 +171,10 @@ def main():
         if error:
             record["error"] = error
         summary["runs"].append(record)
+        if status == "interrupted":
+            summary['interrupted'] = True
         (output / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
-        print(f"\n[{problem.stem}] {status} / 경과 {record['elapsed_seconds']}초", flush=True)
+        print(f"\n[{label}] {status} / 경과 {record['elapsed_seconds']}초", flush=True)
         if error:
             print(error, file=sys.stderr)
         if status == "interrupted":
@@ -161,8 +187,9 @@ def main():
     return exit_code
 
 
-try:
-    sys.exit(main())
-except (ValueError, OSError) as exc:
-    print(f"실행 설정 오류: {exc}", file=sys.stderr)
-    sys.exit(1)
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (ValueError, OSError) as exc:
+        print(f"실행 설정 오류: {exc}", file=sys.stderr)
+        sys.exit(1)

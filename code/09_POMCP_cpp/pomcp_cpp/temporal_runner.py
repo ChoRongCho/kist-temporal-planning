@@ -26,7 +26,7 @@ def run(arguments):
     parser.add_argument('--env-seed', type=int, help='별도 환경 seed. 생략하면 실험 seed에서 SHA-256으로 파생')
     parser.add_argument('--rollout', choices=['random', 'tomato'], default='random')
     parser.add_argument('--guide-prior-visits', type=int, default=0)
-    parser.add_argument('--belief-update', choices=['tree', 'factorized', 'reachable'], default='tree',
+    parser.add_argument('--belief-update', choices=['tree', 'factorized', 'reachable'], default=None,
                         help='tree: original POMCP update; factorized: deterministic initial-factor filter; reachable: weighted model-based filter')
     parser.add_argument('--discount', type=float, default=1)
     parser.add_argument('--exploration', type=float, default=10)
@@ -38,8 +38,11 @@ def run(arguments):
     parser.add_argument('--output', type=Path)
     parser.add_argument('--check-input', action='store_true')
     parser.add_argument('--trace-search', action='store_true', help='Record root Q/visits and generative simulation counters')
+    parser.add_argument('--ptrpg-stn', action='store_true', help='Sequential Tomato PO: original TP PTRPG leaf values and STN expansion filter')
     parser.add_argument('--replay', type=Path, help='JSON list of STEP action strings or ACTIONS')
     args = parser.parse_args(arguments)
+    if args.belief_update is None:
+        args.belief_update = 'reachable' if args.ptrpg_stn else 'tree'
     seed_request = args.seed
     if seed_request == 'random':
         args.seed = secrets.randbits(64)
@@ -56,6 +59,8 @@ def run(arguments):
         parser.error('--env-seed는 0 이상 2^64 미만이어야 합니다.')
     prepared = time.monotonic()
     payload, metadata = compile_yaml(args.domain, args.problem)
+    if args.ptrpg_stn and (metadata['domain'] != 'tomato-po' or args.rollout != 'random' or args.guide_prior_visits):
+        parser.error('--ptrpg-stn currently selects sequential Tomato PO with no rule rollout or prior')
     if metadata['domain'] != 'tomato-po':
         if args.rollout != 'random':
             parser.error('Butler/Barman/Cafe PO use the reference random rollout; tomato is domain-specific')
@@ -80,6 +85,7 @@ def run(arguments):
         command.extend(['--' + name.replace('_', '-'), str(getattr(args, name))])
     if args.check_input: command.append('--check-input')
     if args.trace_search: command.append('--trace-search')
+    if args.ptrpg_stn: command.append('--ptrpg-stn')
     settings = {name: str(value) if isinstance(value, Path) else value for name, value in vars(args).items()}
     settings['seed_request'] = seed_request
     effective_prior = args.guide_prior_visits if args.rollout == 'tomato' else 0
@@ -88,6 +94,14 @@ def run(arguments):
     if args.belief_update == 'reachable' and effective_prior == 0:
         settings['experiment'] = 'reachable_filter_rule_rollout' if args.rollout == 'tomato' else 'reachable_filter_random_rollout'
     settings['effective_prior_visits'] = effective_prior
+    if args.ptrpg_stn:
+        settings['experiment'] = 'ptrpg_stn_sequential_po'
+        settings['leaf_evaluation'] = 'original_tp_mcts_ptrpg'
+        settings['tree_value'] = 'ptrpg_only'
+        settings['environment_rewards'] = 'record_only'
+        settings['concurrency'] = 'sequential'
+        settings['rollout'] = 'disabled'
+        settings['ptrpg_rng'] = 'separate_tp_numpy_compatible_stream'
     settings['tree_action_order'] = 'model'
     settings['tree_rejuvenation'] = 'none'
     settings['extra_search_batches'] = False
@@ -100,7 +114,7 @@ def run(arguments):
     print(f'Seed: {args.seed}' + (' (random)' if seed_request == 'random' else ''), flush=True)
     print(f'환경 Seed: {args.env_seed}', flush=True)
     print(f'Belief 갱신: {args.belief_update}', flush=True)
-    print(f'실험: {settings["experiment"]}, rollout={args.rollout}, prior={effective_prior}', flush=True)
+    print(f'실험: {settings["experiment"]}, rollout={settings["rollout"]}, prior={effective_prior}', flush=True)
     print(f'결과: {output}', flush=True)
     started = time.monotonic()
     def native_limits():
@@ -151,6 +165,10 @@ def run(arguments):
                         print(f'[{event["decision"]}] t={event["model_time"]:.3f} {event["action"]} '
                               f'r={event["reward"]:g} total={event["total_reward"]:g} '
                               f'({event["planning_seconds"]:.3f}s){completion}', flush=True)
+                    elif kind == 'belief_updated' and event.get('mode') == 'reachable':
+                        print(f'    belief: 이전 {event["source_particles"]}개 전파 '
+                              f'→ 유효 후보 {event["retained_candidates"]}개 '
+                              f'→ {event["particles"]}개 (서로 다른 상태 {event["unique_states"]}개)', flush=True)
                     elif kind == 'result': result = event; decision_started = None
             if watchdog:
                 proc.kill()

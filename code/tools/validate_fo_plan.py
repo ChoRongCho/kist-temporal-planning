@@ -2,8 +2,8 @@
 """Replay these FO durative PDDL benchmarks. A focused checker, not VAL certification.
 
 Usage: python3 code/tools/validate_fo_plan.py DOMAIN PROBLEM PLAN_OR_LOG [OUTPUT_JSON]
-Supports the conjunctive Boolean/numeric, fixed-duration subset used by tomato_fo
-and butler_fo. Does not implement partial observability, conditional effects or
+Supports conjunctive Boolean/numeric fixed-duration inputs and hard within
+constraints, including the nominal offline Machine Shop/Match Cellar. Does not implement partial observability, conditional effects or
 instantaneous actions from the native TP-MCTS paper bundles.
 """
 from pathlib import Path
@@ -25,7 +25,7 @@ def replay(domain,problem,plan):
     facts=set();nums={};events=collections.defaultdict(lambda:{'start':[],'end':[],'til':[]})
     for x in section(p,':init')[1:]:
         if x[0]=='=':nums[tuple(x[1])]=float(x[2])
-        elif x[0]=='at' and len(x)==3:events[float(x[1])]['til'].append(x[2])
+        elif x[0]=='at' and len(x)==3 and re.fullmatch(r'\d+(?:\.\d+)?',str(x[1])):events[float(x[1])]['til'].append(x[2])
         else:facts.add(tuple(x))
     # Independent benchmark intent check: a missing goal must not make a bad
     # instance look valid merely because its weaker PDDL goal was satisfied.
@@ -45,6 +45,16 @@ def replay(domain,problem,plan):
             l,r=num(x[1]),num(x[2]);eps=1e-7
             return {'=':abs(l-r)<=eps,'<':l<r-eps,'>':l>r+eps,'<=':l<=r+eps,'>=':l>=r-eps}[x[0]]
         return tuple(x) in facts
+    deadlines=[]
+    constraints=next((s[1] for s in p if isinstance(s,list) and s and s[0]==':constraints'),None)
+    if constraints is not None:
+        terms=constraints[1:] if constraints[0]=='and' else [constraints]
+        for term in terms:
+            assert len(term)==3 and term[0]=='within',('unsupported hard constraint',term)
+            deadlines.append({'time':float(term[1]),'condition':term[2],'satisfied':holds(term[2])})
+    def observe_deadlines(now):
+        for deadline in deadlines:
+            if now<=deadline['time']+1e-7 and holds(deadline['condition']):deadline['satisfied']=True
     def reads(x):
         if x[0]=='and':return set().union(*(reads(v) for v in x[1:]))
         if x[0]=='not':return reads(x[1])
@@ -114,7 +124,9 @@ def replay(domain,problem,plan):
         for row in h['end']:active.pop(row['id'])
         for row in h['start']:active[row['id']]=row
         invariants(now)
+        observe_deadlines(now)
     assert not active
+    assert all(d['satisfied'] for d in deadlines),('within deadline missed',deadlines)
     goal=section(p,':goal')[1];assert holds(goal),('goal',[g for g in goal[1:] if not holds(g)])
     water={key[1]:n for key,n in nums.items() if key[0]=='water-delivered'}
     for stem,n in water.items():assert n>=nums[('water-target',stem)],('water target',stem,n)
@@ -131,7 +143,7 @@ def replay(domain,problem,plan):
             assert b['start']-a['end']>=1800-1e-6,('cooldown gap',stem,a['end'],b['start'])
     return {'status':'replayed','action_count':len(rows),'goal_count':len(goal)-1,'makespan_seconds':makespan,
       'action_counts':dict(collections.Counter(r['name'] for r in rows)), 'final_water_delivered':water,'final_basket_counts':baskets,
-      'meal_completion':meal_completion,
+      'meal_completion':meal_completion,'hard_within_constraints':deadlines,
       'checks':['start/end conditions','invariants at all happenings','endpoint no-moving-target and write conflicts','robot serialization','numeric capacities','all final goals','actual water targets','actual empty baskets','watering interval']+(['breakfast and dinner plating deadlines (independent intent check)'] if meal_completion else []),
       'limitations':['custom replay, not VAL certification'],'input_sha256':{str(path):hashlib.sha256(Path(path).read_bytes()).hexdigest() for path in [domain,problem]}}
 if __name__=='__main__':

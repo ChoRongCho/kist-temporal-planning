@@ -3,6 +3,7 @@
 #include "pomcp/protocol.h"
 #include "pomcp/random.h"
 #include "pomcp/tomato_rollout.h"
+#include "pomcp/ptrpg_stn.h"
 #include <chrono>
 #include <algorithm>
 #include <iomanip>
@@ -26,7 +27,7 @@ void trace(std::ostream& out, int decision, const Action& action, const Feedback
 int run_temporal(std::istream& in, std::ostream& out, Config config, int steps, int particles,
                  std::uint64_t seed, double decision_limit, bool check_only, bool replay, bool trace_search,
                  const std::string& rollout_mode, int guide_prior_visits, const std::string& belief_update,
-                 std::uint64_t environment_seed) {
+                 std::uint64_t environment_seed, bool ptrpg_stn) {
     if (particles <= 0 || steps <= 0) throw std::runtime_error("Particle/step counts must be positive");
     if (belief_update != "tree" && belief_update != "factorized" && belief_update != "reachable") throw std::runtime_error("Unknown belief update mode");
     auto input = read_temporal(in);
@@ -34,6 +35,12 @@ int run_temporal(std::istream& in, std::ostream& out, Config config, int steps, 
     const auto& model = *model_owner;
     const auto& d = model.definition();
     const auto& profile = environment_profile(input.domain_name);
+    std::unique_ptr<PtrpgStnModel> temporal_search;
+    if (ptrpg_stn) {
+        if (input.domain_name!="tomato-po") throw std::runtime_error("First sequential PTRPG/STN adapter supports Tomato PO only");
+        if (rollout_mode!="random" || guide_prior_visits) throw std::runtime_error("PTRPG/STN replaces rollout; do not combine a rule rollout or action prior");
+        temporal_search=std::make_unique<PtrpgStnModel>(model,seed);
+    }
     if (check_only) {
         out << "{\"event\":\"result\",\"status\":\"input_valid\",\"ground_actions\":" << d.actions.size()
             << ",\"facts\":" << d.facts.size() << ",\"prior_groups\":" << d.groups.size()
@@ -63,14 +70,17 @@ int run_temporal(std::istream& in, std::ostream& out, Config config, int steps, 
             return std::vector<Preference>{{preferred, guide_prior_visits, guide.optimistic_value(state)}};
         };
     }
-    POMCP planner(model, random, config, rollout_mode == "tomato" ? guide.policy() : RolloutPolicy{}, action_prior);
+    const Model& search_model=temporal_search ? static_cast<const Model&>(*temporal_search) : static_cast<const Model&>(model);
+    LeafEvaluator leaf;
+    if(temporal_search)leaf=[&](const StatePtr& s,const History& h,Random& r){return temporal_search->evaluate(s,h,r);};
+    POMCP planner(search_model, random, config, rollout_mode == "tomato" ? guide.policy() : RolloutPolicy{}, action_prior,leaf);
     out << "{\"event\":\"ready\",\"ground_actions\":" << d.actions.size()
         << ",\"particles\":" << particles << ",\"time_scale\":" << d.scale << ",\"rollout_policy\":";
-    string(out, rollout_mode); out << ",\"belief_update\":"; string(out, belief_update);
+    string(out, ptrpg_stn ? "disabled" : rollout_mode); out << ",\"belief_update\":"; string(out, belief_update);
     out << ",\"prior_visits\":" << (rollout_mode == "tomato" ? guide_prior_visits : 0)
         << ",\"tree_action_order\":\"model\",\"tree_rejuvenation\":\"none\",\"extra_search_batches\":false,\"environment\":";
     string(out, env->profile().type); out << ",\"domain\":"; string(out, env->domain_name());
-    out << ",\"instance\":"; string(out, env->instance_name()); out << '}' << std::endl;
+    out << ",\"instance\":"; string(out, env->instance_name()); out << ",\"ptrpg_stn\":"<<(ptrpg_stn?"true":"false")<<'}' << std::endl;
     double total_reward = 0;
     int decisions = 0, rejected = 0;
     std::string status = "step_limit", reason;
@@ -98,6 +108,11 @@ int run_temporal(std::istream& in, std::ostream& out, Config config, int steps, 
             model.configure_public_cache(true);
             guide.clear_cache();
             model.reset_diagnostics(trace_search);
+            if(temporal_search)temporal_search->reset_diagnostics();
+            if(temporal_search) {
+                const auto dead_end=temporal_search->temporal_dead_end_reason(agent.belief,agent.history);
+                if(!dead_end.empty()) { status="temporal_dead_end"; reason=dead_end; break; }
+            }
             try {
                 action = planner.plan(agent);
                 simulations = planner.last_num_sims();
@@ -105,6 +120,13 @@ int run_temporal(std::istream& in, std::ostream& out, Config config, int steps, 
             }
             catch (const std::exception& e) { status = "search_failed"; reason = e.what(); break; }
             elapsed = std::chrono::duration<double>(Clock::now() - start).count();
+            if(temporal_search) {
+                const auto& stats=temporal_search->diagnostics();
+                out<<"{\"event\":\"temporal_search_diagnostics\",\"decision\":"<<i+1
+                   <<",\"ptrpg_evaluations\":"<<stats.evaluations<<",\"last_ptrpg_value\":"<<stats.last_value
+                   <<",\"stn_checks\":"<<stats.stn_checks<<",\"stn_rejected\":"<<stats.stn_rejected
+                   <<",\"serial_rejected\":"<<stats.serial_rejected<<",\"tree_value\":\"ptrpg_only\"}"<<std::endl;
+            }
             if (decision_limit > 0 && elapsed > decision_limit) { status = "decision_time_limit"; reason = "Planning response deadline exceeded"; break; }
             if (trace_search) {
                 const auto& stats = model.diagnostics();
@@ -195,6 +217,7 @@ int run_temporal(std::istream& in, std::ostream& out, Config config, int steps, 
             if (belief_update == "reachable")
                 out << ",\"source_particles\":" << filter_stats.sources << ",\"candidate_particles\":" << filter_stats.candidates
                     << ",\"retained_candidates\":" << filter_stats.retained << ",\"unique_states\":" << filter_stats.unique
+                    << ",\"propagated_without_refresh\":" << filter_stats.propagated_without_refresh
                     << ",\"effective_samples\":" << filter_stats.effective_samples << ",\"evidence_probability\":" << filter_stats.evidence_probability;
             out << '}' << std::endl;
             out << "{\"event\":\"decision_finished\",\"decision\":" << i + 1 << '}' << std::endl;

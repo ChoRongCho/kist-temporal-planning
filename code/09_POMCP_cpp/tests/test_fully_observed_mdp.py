@@ -38,12 +38,11 @@ class FullyObservedMDPTest(unittest.TestCase):
         return dict(event['observation']['values'])
 
     def test_six_inputs_and_nominal_fo_contract(self):
-        sys.path.insert(0, str(ROOT / 'code/tools'))
-        from validate_fo_plan import parse, section
+        from pddl_test_support import parse, section
         for mdp, fo in [('07_barman_mdp', '05_barman_fo'), ('08_cafe_mdp', '06_cafe_fo')]:
             folder = ROOT / 'benchmark/reference' / mdp
             domain = yaml.safe_load((folder / 'domain.yaml').read_text())
-            source = parse(ROOT / 'benchmark/reference' / fo / 'domain.pddl')
+            source = parse(ROOT / 'benchmark/01_offline' / {'01_tomato_fo':'01_tomato','02_butler_fo':'02_butler','05_barman_fo':'03_barman','06_cafe_fo':'04_cafe'}[fo] / 'domain.pddl')
             originals = {a[1]: dict(zip(a[2::2], a[3::2])) for a in source[2:] if a[0] == ':durative-action'}
             for name, action in domain['actions'].items():
                 self.assertEqual(action['duration'], int(originals[name][':duration'][2]))
@@ -62,7 +61,7 @@ class FullyObservedMDPTest(unittest.TestCase):
                     payload, meta = compile_yaml(folder/'domain.yaml', folder/f'instance/p{i}.yaml')
                     self.assertEqual(meta['prior_groups'], 0)
                     mdp_problem = yaml.safe_load((folder/f'instance/p{i}.yaml').read_text())
-                    fo_problem = parse(ROOT/'benchmark/reference'/fo/f'instance/p{i}.pddl')
+                    fo_problem = parse(ROOT/'benchmark/01_offline'/{'01_tomato_fo':'01_tomato','02_butler_fo':'02_butler','05_barman_fo':'03_barman','06_cafe_fo':'04_cafe'}[fo]/f'instance/p{i}.pddl')
                     self.assertEqual(mdp_problem['objects'], section(fo_problem, ':objects')[1:])
                     self.assertCountEqual(mdp_problem['initial_state']['facts'],
                                           [flat(f) for f in section(fo_problem, ':init')[1:]])

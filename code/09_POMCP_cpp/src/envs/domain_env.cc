@@ -3,6 +3,8 @@
 #include "pomcp/envs/butler_env.h"
 #include "pomcp/envs/barman_env.h"
 #include "pomcp/envs/cafe_env.h"
+#include "pomcp/envs/machine_shop_env.h"
+#include "pomcp/envs/prob_match_cellar_env.h"
 #include <algorithm>
 #include <stdexcept>
 
@@ -29,6 +31,8 @@ const Registration registry[] = {
     {ButlerEnv::domain_profile, construct<ButlerEnv>},
     {BarmanEnv::domain_profile, construct<BarmanEnv>},
     {CafeEnv::domain_profile, construct<CafeEnv>},
+    {MachineShopEnv::domain_profile, construct<MachineShopEnv>},
+    {ProbMatchCellarEnv::domain_profile, construct<ProbMatchCellarEnv>},
 };
 std::shared_ptr<const TemporalModel> validate_model_binding(std::shared_ptr<const TemporalModel> model,
                                         const TemporalInput& input, const EnvironmentProfile& profile) {

@@ -1,0 +1,91 @@
+#include "pomcp/ptrpg_stn.h"
+#include "pomcp/models.h"
+#include "pomcp/random.h"
+#include <algorithm>
+#include <cmath>
+#include <iostream>
+#include <stdexcept>
+using namespace pomcp;
+static void require(bool v,const char* text){if(!v)throw std::runtime_error(text);}
+static Expr fact(int i){Expr e;e.op="FACT";e.index=i;return e;}
+static Effect set(int i){Effect e;e.op="SET";e.index=i;return e;}
+static double value(double t,double deadline){return 1/(1+std::exp(-(-.5*std::log(t/(deadline+1-t))+1)));}
+static std::shared_ptr<TemporalDefinition> definition(){
+    auto d=std::make_shared<TemporalDefinition>();d->scale=1;
+    d->facts={"(goal)","(shift-open)","(window)","(hidden)"};d->public_initial={1,2};
+    d->groups={{{3},{{.5,{}},{.5,{3}}}}};d->goals={fact(0),fact(1)};
+    Effect close=set(1);close.op="CLEAR";d->calendar={{5,set(2)},{60,close}};
+    TemporalAction work;work.name="work";work.duration=10;work.reward=100;
+    work.start={fact(2)};work.invariant={fact(1),fact(2)};work.end_effects={set(0)};
+    TransitionOutcome success;success.name="done";success.probability=1;success.reward=100;
+    work.outcomes={success};d->actions={work};return d;
+}
+int main(){try{
+    PythonRandom rng(0);auto d=definition();TemporalModel model(d);PtrpgStnModel guided(model,0);
+    auto s=model.initial_particle(rng);
+    require(std::abs(guided.evaluate(s,{},rng)-value(10,60))<1e-12,"PTRPG logistic completion-time value changed");
+    auto started=model.transition(s,"start:work").state;
+    auto middle=model.transition(started,"__advance__").state;
+    require(dynamic_cast<const TemporalState&>(*middle).now==5,"Fixture clock did not advance to calendar event");
+    require(std::abs(guided.evaluate(middle,{},rng)-value(10,60))<1e-12,"Pending end lower bound was lost or duration counted twice");
+    auto late=std::make_shared<TemporalState>(dynamic_cast<const TemporalState&>(*s));late->now=55;late->calendar_cursor=1;
+    require(!guided.temporally_consistent(late,"start:work"),"STN accepted an end beyond the shift");
+    late->now=50;
+    require(!guided.temporally_consistent(late,"start:work"),"STN accepted a final required fact cleared at the exact endpoint");
+    auto terminal=std::make_shared<TemporalState>(*late);terminal->status="constraint_violation";
+    require(guided.evaluate(terminal,{},rng)==0,"Failure must have zero search value");terminal->status="solved";
+    require(guided.evaluate(terminal,{},rng)==1,"Goal termination must have value one");
+
+    auto dd=definition();dd->goal_deadlines={{"required",8,fact(0)}};TemporalModel dm(dd);PtrpgStnModel dg(dm,0);
+    auto ds=dm.initial_particle(rng);
+    require(!dg.temporally_consistent(ds,"start:work"),"STN accepted blocking a required deadline");
+    auto waiting=std::make_shared<TemporalState>(dynamic_cast<const TemporalState&>(*ds));waiting->now=5;waiting->calendar_cursor=1;
+    require(!dg.temporally_consistent(waiting,"__advance__"),"Wait jumped past an unmet required deadline");
+    const auto dead_end=dg.temporal_dead_end_reason({waiting},{});
+    require(dead_end.find("required at 8s (3s remaining)")!=std::string::npos,"Empty temporal action set lost its deadline reason");
+    require(dg.temporal_dead_end_reason({},{}).empty(),"Empty belief was misclassified as a temporal dead end");
+    require(dg.temporal_dead_end_reason({waiting,ds},{}).empty(),"A viable public state in the belief was ignored");
+    auto private_variant=std::make_shared<TemporalState>(*waiting);private_variant->facts[3]=1-private_variant->facts[3];
+    require(dg.temporal_dead_end_reason({waiting,private_variant},{})==dead_end,"Dead-end classification depends on private truth");
+    auto past=std::make_shared<TemporalState>(*waiting);past->now=20;
+    require(dg.temporally_consistent(past,"start:work"),"Historical deadline was incorrectly treated as an invariant");
+
+    auto sd=definition();auto second=sd->actions[0];second.name="other";sd->actions.push_back(second);
+    TemporalModel sm(sd);PtrpgStnModel sg(sm,0);auto ss=sm.initial_particle(rng);
+    auto active=sm.transition(ss,"start:work").state;
+    auto available=sg.actions(active,{});
+    require(std::none_of(available.begin(),available.end(),[](const Action& a){return a.rfind("start:",0)==0;}),"Sequential mode expanded a concurrent start");
+
+    auto hd=definition();hd->actions[0].end={fact(3)};TemporalModel hm(hd);PtrpgStnModel hg(hm,0);
+    auto ha=std::make_shared<TemporalState>(dynamic_cast<const TemporalState&>(*hm.initial_particle(rng)));
+    auto hb=std::make_shared<TemporalState>(*ha);ha->facts[3]=0;hb->facts[3]=1;
+    require(hg.actions(ha,{})==hg.actions(hb,{}),"STN action filter leaked the private world");
+
+    auto ed=definition();ed->groups.clear();ed->actions[0].start_effects={set(3)};
+    ed->actions[0].invariant.push_back(fact(3));ed->actions[0].end={fact(3)};
+    TemporalModel em(ed);PtrpgStnModel eg(em,0);
+    require(eg.temporally_consistent(em.initial_particle(rng),"start:work"),"STN ignored an invariant/end fact established at start");
+    auto rd=definition();rd->public_initial.push_back(0);rd->goal_deadlines={{"required",10,fact(0)}};
+    auto clear=set(0);clear.op="CLEAR";rd->actions[0].start_effects={clear};rd->actions[0].end_effects.clear();
+    rd->actions[0].outcomes[0].probability=.9;TransitionOutcome restore;
+    restore.name="restore";restore.probability=.1;restore.restore_start=true;rd->actions[0].outcomes.push_back(restore);
+    TemporalModel rm(rd);PtrpgStnModel rg(rm,0);
+    require(rg.temporally_consistent(rm.initial_particle(rng),"start:work"),"STN discarded a possible deadline-satisfying restoration outcome");
+
+    auto nd=definition();nd->numeric_names={"(basket-count basket1)","(basket-capacity basket1)"};nd->numeric_initial={0,2};
+    auto& a=nd->actions[0];a.duration=1;a.end_effects.clear();a.invariant={fact(1)};a.start.clear();
+    Expr num;num.op="NUM";num.index=0;Expr cap;cap.op="NUM";cap.index=1;Expr less;less.op="LT";less.children={num,cap};a.start={less};
+    Effect inc;inc.op="INC";inc.index=0;Expr one;one.op="CONST";one.value=1;inc.amount=one;
+    Expr plus;plus.op="ADD";plus.children={num,one};Expr eq;eq.op="EQ";eq.children={plus,cap};
+    Effect full=set(0);full.conditions={eq};a.outcomes[0].effects={inc,full};
+    TemporalModel nm(nd);PtrpgStnModel ng(nm,0);
+    require(std::abs(ng.evaluate(nm.initial_particle(rng),{},rng)-value(2,60))<1e-12,"Bounded numeric state was frozen instead of relaxed with exact variants");
+
+    // Environment reward 100 must not contaminate the new leaf-only backup.
+    TableModel table;table.action_order={"a"};table.outcomes={{{{1,0,"o",100,1}}}};
+    Agent agent(Particles{std::make_shared<IndexState>(0)});Config config;config.num_sims=8;config.max_depth=2;config.discount_factor=1;
+    POMCP planner(table,rng,config,[](const StatePtr&,const History&,Random&)->Action{throw std::runtime_error("Rollout was called");},{},
+                  [](const StatePtr&,const History&,Random&){return .75;});
+    planner.plan(agent);require(std::abs(agent.tree->find("a")->value-.75)<1e-6,"Intermediate reward entered PTRPG-only backup");
+    std::cout<<"PTRPG/STN semantic tests passed\n";return 0;
+}catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

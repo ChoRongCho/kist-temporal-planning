@@ -1,0 +1,93 @@
+{
+  "status": "custom_synthetic_integrated_problem_specifications",
+  "grounding_status": "pre_grounded_modes_not_an_agent_parameter_selection_evaluation",
+  "problems": [
+    {
+      "file": "instance/p1.pddl",
+      "instruction": "요청된 네 종류의 젓기와 냅킨 준비를 모두 완료해. 빠르게 젓기, 다른 손으로 컵을 잡고 있는 동안 빠르게 젓기, 느리게 젓기, 별도로 지정된 느린 젓기를 수행해. 냅킨은 젓기 전·중·후에 준비할 수 있어. 같은 컵에 여러 작업이 지정될 수 있으며 작업 순서는 자유롭게 선택해. 숟가락은 작업 중에도 유휴 손으로 반환하고 다시 집을 수 있으며, 최종 상태에서는 반환되어 있어야 해.",
+      "cups": [
+        "cup1"
+      ],
+      "spoons": [
+        "spoon1"
+      ],
+      "jobs": [
+        {
+          "kind": "fast",
+          "cup": "cup1"
+        },
+        {
+          "kind": "fast-held",
+          "cup": "cup1"
+        },
+        {
+          "kind": "slow",
+          "cup": "cup1"
+        },
+        {
+          "kind": "slow-task",
+          "cup": "cup1"
+        }
+      ]
+    },
+    {
+      "file": "instance/p2.pddl",
+      "instruction": "요청된 네 종류의 젓기와 냅킨 준비를 모두 완료해. 빠르게 젓기, 다른 손으로 컵을 잡고 있는 동안 빠르게 젓기, 느리게 젓기, 별도로 지정된 느린 젓기를 수행해. 냅킨은 젓기 전·중·후에 준비할 수 있어. 같은 컵에 여러 작업이 지정될 수 있으며 작업 순서는 자유롭게 선택해. 숟가락은 작업 중에도 유휴 손으로 반환하고 다시 집을 수 있으며, 최종 상태에서는 반환되어 있어야 해.",
+      "cups": [
+        "cup1",
+        "cup2"
+      ],
+      "spoons": [
+        "spoon1"
+      ],
+      "jobs": [
+        {
+          "kind": "fast",
+          "cup": "cup1"
+        },
+        {
+          "kind": "fast-held",
+          "cup": "cup1"
+        },
+        {
+          "kind": "slow",
+          "cup": "cup2"
+        },
+        {
+          "kind": "slow-task",
+          "cup": "cup2"
+        }
+      ]
+    },
+    {
+      "file": "instance/p3.pddl",
+      "instruction": "요청된 네 종류의 젓기와 냅킨 준비를 모두 완료해. 빠르게 젓기, 다른 손으로 컵을 잡고 있는 동안 빠르게 젓기, 느리게 젓기, 별도로 지정된 느린 젓기를 수행해. 냅킨은 젓기 전·중·후에 준비할 수 있어. 같은 컵에 여러 작업이 지정될 수 있으며 작업 순서는 자유롭게 선택해. 숟가락은 작업 중에도 유휴 손으로 반환하고 다시 집을 수 있으며, 최종 상태에서는 반환되어 있어야 해.",
+      "cups": [
+        "cup1",
+        "cup2",
+        "cup3"
+      ],
+      "spoons": [
+        "spoon1"
+      ],
+      "jobs": [
+        {
+          "kind": "fast",
+          "cup": "cup1"
+        },
+        {
+          "kind": "fast-held",
+          "cup": "cup2"
+        },
+        {
+          "kind": "slow",
+          "cup": "cup3"
+        },
+        {
+          "kind": "slow-task",
+          "cup": "cup3"
+        }
+      ]
+    }
+  ]
+}

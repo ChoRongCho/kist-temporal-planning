@@ -22,13 +22,13 @@
 원본 생성기를 다시 실행해 Python/C++를 비교하려면 다음을 사용한다. 토마토·집사 PDDL이나 확률을 지운 변환본을 입력하지 않는다.
 
 ```bash
-./run/compare_tp_mcts_upstream.sh
+python3 -B code/tools/compare_tp_mcts_upstream.py
 
 # C++ 전체 실행을 원본의 합법 행동·확률 결과 support·STN으로 재생 검사
 python3 -B code/tools/validate_tp_mcts_native.py
 ```
 
-[비교 스크립트](../../run/compare_tp_mcts_upstream.sh) 상단의 예산·깊이·seed·고정 반복 수를 수정할 수 있다. 기본은 25개 × 세 선택 방식의 고정 반복 비교와, 결정당 1초·깊이 30·seed 0의 Python/C++ 실행 비교다. `--parity-only`는 차등 검사만, `--execution-only`는 시간 예산 실행만 수행한다. 논문의 100회 반복·10초 예산 결과는 아직 재현하지 않았다.
+[비교 Python 도구](../tools/compare_tp_mcts_upstream.py)의 CLI로 예산·깊이·seed·고정 반복 수를 지정한다. 기본은 25개 × 세 선택 방식의 고정 반복 비교와, 결정당 1초·깊이 30·seed 0의 Python/C++ 실행 비교다. `--parity-only`는 차등 검사만, `--execution-only`는 시간 예산 실행만 수행한다. 논문의 100회 반복·10초 예산 결과는 아직 재현하지 않았다.
 
 ## 실행
 
@@ -66,73 +66,53 @@ TEMPORAL_DOCKER_IMAGE=tp-mcts:local ./run_docker.sh python3 -B code/tools/verify
 
 75개는 25개 입력 × root-interval/earliest/max다. CLI에서 Hosting·Prob Conc·Prob Match Cellar를 직접 실행해 원본 Python의 검색 값·행동·시각을 비교하는 회귀 검사도 통과했다. 파일 입력 회귀 7개와 기존 원본 정합성 회귀 7개가 통과했다. 원본 소스·벤치마크 파일·C++ 검색 알고리즘은 수정하지 않았다.
 
-### 토마토·집사 FO 입력
-
-현재 토마토·집사 FO 입력을 **원본 Python C_MCTS와 C++ 양쪽**에서 비교하는 별도 배치도 제공한다.
+### 현재 네 도메인의 완전관측 확률 YAML
 
 ```bash
-./run/compare_tp_mcts_fo.sh
-./run/compare_tp_mcts_fo.sh --domains 02_butler_fo --instances p1
+./run/run_tp_mcts_fo.sh --check-input --instances all
+./run/run_tp_mcts_fo.sh --benchmarks tomato_fo --instances p1
+./run/run_tp_mcts_fo.sh --benchmarks butler_fo barman_fo cafe_fo --instances p1
 ```
 
-이 비교는 원본 `C_MCTS`·MDP·PTRPG를 직접 import하고 공통 FO 수량·TIL 입력을 사용한다. 입력 컴파일의 공통 시간 단위와 검색기의 초 단위를 정확한 분수로 변환한다. 휴리스틱·UCT·backup 규칙은 변경하지 않는다. 같은 1초 예산이라도 구현 속도에 따라 반복 수와 선택은 달라질 수 있다. `--parity-only`는 같은 고정 반복 수로 초기 상태·가치·전이 일치를 별도 검사한다. 결과는 `code/results/tp_mcts_fo_comparison/`에 저장하며, 공통 입력 준비 시간·검색 시간·미완료 이유를 구분한다. 이는 PO 정책 실행 검사가 아니다.
+현재 네 YAML 도메인 입력은 `benchmark/02_mdp/01_tomato`–`04_cafe_fo`의 `domain.yaml`과 `instance/pN.yaml`이다. 대응 PO에서 초기 정보와 관측성만 바꿨으며 확률 전이·duration·목표·작업 규칙은 유지한다. `main.py --yaml-fo`는 이 폴더 내부의 `yaml_grounding.py`·`yaml_compiler.py`·`yaml_runner.py`만 사용한다. 다른 알고리즘 폴더를 import/include/link하지 않는다.
 
-[2026-11-11 FO 비교 결과](../results/tp_mcts_fo_comparison/compare_a9ue430p/REPORT.md)는 수정 전 입력 변환의 기록이다. 2026-11-12에 원본 컴파일러의 전체 구간 mutex가 FO의 필수 행동 겹침을 차단하는 문제를 확인했다. 이 과거 FO 실행 결과를 수정 후 모델의 성능 결과로 사용하지 않는다. 원본 논문 벤치마크에 대한 코어 정합성 검사와 구분한다.
+`TPMCTS5`는 기존 참조 코어에 입력 인코딩용 메타데이터를 추가한다. UCT·`Values`·PTRPG·avg/max/rootInterval의 계산식은 변경하지 않는다. 기존 TPMCTS1–4 입력은 기존 동작을 유지한다.
 
-FO 입력은 [fo_temporal_compiler.py](tp_mcts_cpp/fo_temporal_compiler.py)에서 원본의 start/end 분할을 재사용하고, `over all` 조건을 위반하는 시작·종료 효과에만 실행 중인 소유 행동의 guard를 추가한다. 서로 다른 끝점에서 반대 효과가 있다는 이유만으로 전체 실행 구간을 mutex로 만들지 않는다. 따라서 급수 사이클 내부의 버튼 누르기, 조리·세탁·건조 과정 내부의 작업이 허용되며, 진행 중 불변조건을 깨는 효과는 계속 차단된다. 원본 PDDL, C++ 탐색·PTRPG·보상·STN 및 논문 입력의 변환 경로는 수정하지 않는다.
+- 유한 수량은 정확한 one-hot fact로 표현한다. 조건·다른 효과·목표가 읽지 않는 `loaded-count` 같은 기록용 수량은 탐색에서 투영하고 독립 재생에서 유지한다. 반복 과정에 임의 상한을 추가하지 않는다.
+- 실패 시 시작에서 예약한 자원만 복원한다. 자동 기계 과정·급수 cooldown은 트리 안에서 같은 시각에 시작하는 강제 보조 snap으로 표현한다. 실제 실행에서는 자동 시작을 별도 로봇 선택 없이 처리한다. 10초 버튼이 끝난 뒤 1800초 과정이 시작되는 시각을 보존한다.
+- Cafe hold의 성공/실패는 시작에 결정한다. 실패하면 같은 시각에 자원을 반환하고, 성공하면 8초 지지를 유지한다.
+- 공개 달력·필수 마감은 고정된 종료를 가진 보조 snap으로 표현한다. STN 의존성에 추가하는 시간 간격은 0이다.
+- Barman/Cafe는 작업 마감이 없으므로 STN의 전역 실행 상한도 두지 않는다. 3600초는 PTRPG 평가용 horizon이며 물리 행동을 3600초 이후에 금지하지 않는다.
 
-이 입력 수정의 검사는 실제 두 FO 도메인의 완료 플랜을 변환 모델과 원본 PDDL 양쪽에서 재생하고, 양·음 불변조건을 깨는 시작·종료 효과를 거부하는지 확인한다. 재생 플랜은 기존 0.001초 끝점 간격에 맞게 시각을 조정한 feasibility witness이며 MCTS가 찾은 플랜으로 집계하지 않는다. `test_fo_temporal_compiler.py`를 실행한다. 새 결과의 `input_adapter_sha256`은 FO 변환 코드의 해시다. `--resume`은 이 값이 없거나 현재 변환과 다른 과거 Python/C++ 결과를 재사용하지 않는다.
+`yaml_validation.py`는 실제 native 실행의 각 snap을 원래 YAML 조건·효과로 독립 재생한다. 실패 복원·숫자·자동 시작·duration·cooldown·달력·마감·목표를 검사한다. 짧은 prefix 검증을 전체 목표 도달로 보고하지 않는다. 결과는 `code/results/tp_mcts_mdp/<실행>/summary.json`, 문제별 `result.json`·`trace.jsonl`·`symbols.json`·`input.native`에 둔다.
 
-수정 전 집사 p1은 고정 8회 검색의 6결정까지 원본과 일치한 뒤 `STN::upper`에서 응답하지 않았다. 현재는 원본 Fraction 및 NetworkX Bellman–Ford의 판정을 이식하고, 시간 경계를 double로 잘라 버리던 부분을 제거했다. 판정을 우회하는 새 예외·허용 오차는 없다. `--resume`은 FO 입력 어댑터 해시와 C++ 바이너리 SHA-256이 다른 과거 결과를 재사용하지 않는다.
+현재 스크립트의 할인율은 0.95, 선택 방식은 rootInterval, 탐색 soft 예산 1초, 실제 응답 한도 5초다. 탐색 중 모델 시계는 원본처럼 정지한다. POMCP 쪽의 설정과 자동으로 같아지는 것은 아니므로 연구 비교 시 할인율·시계·예산을 함께 기록한다. start/end snap과 POMCP의 start/advance는 결정 횟수의 단위도 다르다.
 
-프로젝트 루트 또는 공통 Docker에서 실행한다.
+### 원본 FO: Machine Shop·Probabilistic Match Cellar
+
+`benchmark/02_mdp/05_machine_shop`(p1–p3), `benchmark/02_mdp/06_prob_match_cellar`(p1–p5)는 원본 PDDL·config의 바이트 동일 복사본이다. `domain.pddl` + `instance/pN.pddl` + `instance/pN.config.json`을 읽는다. 확률표는 config에 있으므로 PDDL만 실행해서는 원본 전이를 재현할 수 없다.
 
 ```bash
-./run/run_tp_mcts_fo.sh --benchmarks 01_tomato_fo --instances p1
-./run/run_tp_mcts_fo.sh --benchmarks 02_butler_fo --instances p1
+./run/run_tp_mcts_fo.sh --benchmarks 05_machine_shop_fo 06_prob_match_cellar_fo --instances all --check-input
+./run/run_tp_mcts_fo.sh --benchmarks 06_prob_match_cellar_fo --instances p1
 ```
 
-[배치 스크립트](../../run/run_tp_mcts_fo.sh) 상단에서 도메인·인스턴스·한도를 바꾼다. 기본은 두 도메인의 p1–p5 순차 실행, root-interval, 결정당 탐색 1초, 실제 결정 응답 제한 5초, CPU 2개·native 가상 메모리 12GiB, 인스턴스 실행 300초·최대 snap 1000개다. `SEARCH_ITERATIONS=0`은 시간 기반 탐색이고 양수는 고정 반복 차등 비교용이다. 고정 반복은 탐색 soft 시간 대신 반복 수를 사용하지만 외부 5초 watchdog은 유지한다.
+공통 진입점 `main.py --fo`는 네 YAML에는 기존 변환기, 두 원본 FO에는 `paper_fo_runner.py`의 Bundle → 원본 모델 변환기 → native C_MCTS 경로를 선택한다. `--yaml-fo`는 기존 호환 옵션이다. 원본 FO에는 PO 검사·중간 보상을 추가하지 않고, STN이 선택한 시각과 실행 중 목표 종료 규칙을 유지한다. 자원·결정 watchdog은 공통으로 적용한다. 원본 config의 탐색 실험 설정과 현재 스크립트의 설정은 구분해 기록한다.
 
-직접 호출:
+파일을 재생성하려면 `PYTHONPATH=code/01_TP_MCTS_CPP python3 -m tp_mcts_cpp.export_paper_fo`를 실행한다. 이 작업은 입력 자료를 복사할 뿐 다른 구현 폴더에 의존하지 않는다.
+
+### 보관본의 결정론적 PDDL 비교
+
+`benchmark/01_offline/01_tomato`·`02_butler_fo`는 이전의 결정론적 FO다. 새 확률 YAML과 같은 입력으로 해석하지 않는다.
 
 ```bash
-python3 -B code/01_TP_MCTS_CPP/main.py --online \
-  --domain benchmark/reference/01_tomato_fo/domain.pddl \
-  --problem benchmark/reference/01_tomato_fo/instance/p1.pddl \
-  --selection-type rootInterval --search-time 1 --decision-limit 5
-
-# 입력·유한 수량 변환·원본 컴파일러 연결만 검사
-python3 -B code/01_TP_MCTS_CPP/main.py --online \
-  --problem benchmark/reference/02_butler_fo/instance/p1.pddl --check-input
+python3 -B code/tools/compare_tp_mcts_fo.py --domains 02_butler_fo --instances p1
+python3 code/01_TP_MCTS_CPP/main.py --online \
+  --domain benchmark/01_offline/01_tomato/domain.pddl \
+  --problem benchmark/01_offline/01_tomato/instance/p1.pddl
 ```
 
-기존 `run_tomato_online.sh`도 같은 원본 기준 경로를 사용한다. `--selection-type avg`는 원본 earliest, `--selection-type max`는 원본 max 방식이다. `--online` 없이 호출하는 기존 Boolean PDDL 경로도 같은 C++ 코어를 사용하지만, 그 경로의 사후 retiming과 현재 FO 실행기는 구분한다.
-
-## 입력과 실행 의미
-
-### C++의 모든 탐색 분기 기록
-
-`run/run_tp_mcts_fo.sh` 상단의 `NATIVE_TRACE=1` 또는 CLI의 `--native-trace`로 활성화한다. 기본은 비활성이다. `native_trace.jsonl`에 실제 탐색한 모든 분기의 후보 전제조건 실패, STN 탈락과 그래프, UCT 선택, 확률 샘플, 상태 전이, PTRPG 층별 행동 적용·평가, 역전파, 최종 선택과 dispatch를 기록한다. 방문하지 않은 이론적 전체 트리를 열거하는 기능은 아니다. `native_symbols.json`에서 숫자 ID를 PDDL 행동·사실로 대응시킨다. 마지막 실패 결정도 `result.json`의 `failed_decision`에 남는다.
-
-```bash
-# 계측의 입출력 비용과 탐색량을 분리하기 위한 고정 반복 진단
-./run/run_tp_mcts_fo.sh --benchmarks 01_tomato_fo --instances p1 \
-  --native-trace --search-iterations 8
-
-python3 -B code/tools/analyze_tp_mcts_trace.py \
-  code/results/tp_mcts_fo/<실행폴더>/01_tomato_fo/p1
-```
-
-분석 결과는 해당 인스턴스의 `trace_analysis/analysis.md`, `analysis.json`, `temporal_overruns.jsonl`이다. 기록 입출력도 실제 시간 제한에 포함되므로 같은 1초의 반복 수와 선택이 비계측 실행과 달라질 수 있다. 이 결과를 시간 예산 성공률 실험으로 집계하지 않는다. 로그는 샘플링하지 않아 수 GiB가 될 수 있다. 로그 활성/비활성에서 같은 고정 반복 수의 세 선택 방식·확률 전이·행동·가치·시각이 일치하는지 `test_native_trace.py`로 검사한다. 판정식·보상·휴리스틱을 변경하는 옵션은 아니다.
-
-`finite_input.py`가 공개 PDDL을 읽고 용량·급수 목표로 제한된 정수 수량을 one-hot 명제로 변환한다. 조건·효과·목표·행동 duration은 완화하지 않는다. 어떤 조건·효과식·duration·목표에도 읽히지 않는 `loaded-count` 같은 기록용 숫자는 탐색 상태에서만 투영하며 실제 trace 재생에는 유지한다. PDDL에 없는 가짜 수량 상한을 추가하지 않는다.
-
-원본 컴파일러에는 모든 duration·달력 시각을 정확히 나타내는 공통 단위를 사용한다. 밀리초보다 세밀한 값은 공통 분모를 확대해서 표현하며 거부하거나 반올림하지 않는다. `TPMCTS4` 전송은 원본 STN의 분자/분모·duration 양끝을 보존한다. PTRPG 시간 점수는 계속 초 단위다. 공개 TIL은 시각 0에 시작하고 지정 시각에 끝나는 dummy action으로 초기화한다. 달력 dummy끼리는 실제 활동의 mutex로 취급하지 않고 STN 고정 종료 순서로 처리한다. 달력과 실제 행동 사이의 조건 보호는 유지한다.
-
-PDDL의 끝점 간섭 규칙을 위해 STN 이벤트 사이에 0.001초 간격을 적용한다. 기존 원본 비교 모드의 간격 0과 별도 입력 옵션이다. 모든 실제 행동 종료를 요구하는 idle 명제도 추가한다. 이 세부 입력·실행 어댑터는 원본 알고리즘 자체와 구분한다.
-
-**원본 가정대로 탐색 중 모델 시간은 정지한다.** 실제 결정시간은 측정하고 5초를 넘으면 실패하지만, 계산시간을 모델 시계에 더하지 않는다. 이미 확정한 snap 시각과 duration은 STN에 고정하며 마지막에 플랜을 재배치하지 않는다. 따라서 이전 실험 확장의 계산시간 차감 결과와 같은 실험 조건으로 묶지 않는다.
+이전 `FiniteInput` 경로는 PDDL 끝점 분리를 위해 0.001초를 사용하는 별도 인코딩이다. 새 YAML 경로는 이 간격을 사용하지 않는다. `--native-trace`는 방문한 분기·PTRPG 층·STN·선택·역전파를 기록하며, 계측 비용이 탐색 예산에 포함되므로 고정 반복 검사와 성공률 실험을 구분한다.
 
 ## 빌드
 
@@ -189,3 +169,7 @@ python3 -B -m unittest discover -s code/01_TP_MCTS_CPP/tests -p test_online.py -
 | 외부 응답 제한·snap 실행·기록 | `tp_mcts_cpp/reference_runner.py` |
 
 이전 `src/online_search.cc`, `online_model.cc`, `online_protocol.cc`, `tp_mcts_cpp/online_runner.py`는 `--experimental-online` 전용이다. 기본 FO 실행에서는 해당 탐색·휴리스틱을 호출하지 않는다.
+
+### Offline 결정론화 입력 생성
+
+`tp_mcts_cpp/export_offline_paper.py`는 원본 Machine Shop·Match Cellar의 각 조건별 최대 확률 결과를 고정해 `benchmark/01_offline/05_machine_shop`·`06_prob_match_cellar`를 생성한다. source PDDL/config는 바꾸지 않는다. 이 입력은 OPTIC 인코딩 검사용이며, `02_mdp`의 원본 확률 입력과 구분한다. 조건별 선택·원본 해시·마감은 provenance에 기록한다.

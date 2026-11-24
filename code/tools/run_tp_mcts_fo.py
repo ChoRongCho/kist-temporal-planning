@@ -41,7 +41,7 @@ def main():
         p.error('All resource/search limits must be positive')
     inputs = []
     for benchmark in args.benchmarks:
-        folder = ROOT / 'benchmark/reference' / benchmark
+        folder = ROOT / 'benchmark/01_offline' / {'01_tomato_fo':'01_tomato','02_butler_fo':'02_butler','05_barman_fo':'03_barman','06_cafe_fo':'04_cafe'}[benchmark]
         names = [f'p{i}' for i in range(1, 6)] if args.instances == ['all'] else args.instances
         for name in names:
             if name not in [f'p{i}' for i in range(1, 6)]:

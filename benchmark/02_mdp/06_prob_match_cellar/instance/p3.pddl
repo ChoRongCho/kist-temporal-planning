@@ -1,0 +1,5 @@
+(define (problem instance-23_prob_match_cellar_3)
+  (:domain prob_match_cellar)
+  (:objects m0 - type-match m1 - type-match m2 - type-match f0 - type-fuse f1 - type-fuse f2 - type-fuse)
+  (:init (handfree m0) (handfree m1) (handfree m2) (unused m0) (unused m1) (unused m2))
+  (:goal (and (mended f0) (mended f1) (mended f2))))

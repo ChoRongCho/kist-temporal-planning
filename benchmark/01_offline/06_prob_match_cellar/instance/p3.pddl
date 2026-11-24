@@ -1,0 +1,8 @@
+(define (problem prob-match-cellar-offline-p3)
+  (:domain prob-match-cellar-offline)
+  (:objects m0 m1 m2 f0 f1 f2)
+  (:init (handfree m0) (handfree m1) (handfree m2) (unused m0) (unused m1) (unused m2) (match m0) (match m1) (match m2) (fuse f0) (fuse f1) (fuse f2) (allowed-light_match_m0 m0) (allowed-light_match_m1 m1) (allowed-light_match_m2 m2) (allowed-mend_fuse_m0_f0 m0 f0) (allowed-mend_fuse_m0_f1 m0 f1) (allowed-mend_fuse_m0_f2 m0 f2) (allowed-mend_fuse_m1_f0 m1 f0) (allowed-mend_fuse_m1_f1 m1 f1) (allowed-mend_fuse_m1_f2 m1 f2) (allowed-mend_fuse_m2_f0 m2 f0) (allowed-mend_fuse_m2_f1 m2 f1) (allowed-mend_fuse_m2_f2 m2 f2) (= (running-light_match_m0) 0) (= (running-mend_fuse_m0_f0) 0) (= (running-light_match_m1) 0) (= (running-mend_fuse_m0_f1) 0) (= (running-mend_fuse_m1_f0) 0) (= (running-mend_fuse_m1_f1) 0) (= (running-light_match_m2) 0) (= (running-mend_fuse_m0_f2) 0) (= (running-mend_fuse_m1_f2) 0) (= (running-mend_fuse_m2_f0) 0) (= (running-mend_fuse_m2_f1) 0) (= (running-mend_fuse_m2_f2) 0) (= (running-light_match_m3) 0) (= (running-mend_fuse_m0_f3) 0) (= (running-mend_fuse_m1_f3) 0) (= (running-mend_fuse_m2_f3) 0) (= (running-mend_fuse_m3_f0) 0) (= (running-mend_fuse_m3_f1) 0) (= (running-mend_fuse_m3_f2) 0) (= (running-mend_fuse_m3_f3) 0) (= (running-light_match_m4) 0) (= (running-mend_fuse_m0_f4) 0) (= (running-mend_fuse_m1_f4) 0) (= (running-mend_fuse_m2_f4) 0) (= (running-mend_fuse_m3_f4) 0) (= (running-mend_fuse_m4_f0) 0) (= (running-mend_fuse_m4_f1) 0) (= (running-mend_fuse_m4_f2) 0) (= (running-mend_fuse_m4_f3) 0) (= (running-mend_fuse_m4_f4) 0))
+  (:goal (and (mended f0) (mended f1) (mended f2)))
+  (:constraints (within 10 (and (mended f0) (mended f1) (mended f2))))
+  (:metric minimize (total-time))
+)

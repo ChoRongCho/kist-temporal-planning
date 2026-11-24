@@ -33,7 +33,7 @@ Model::Model(const char* data) {
     std::istringstream input(data);
     std::string version, deadline_token;
     int count;
-    if (!(input >> version >> facts >> count >> deadline_token >> discount) || (version != "TPMCTS1" && version != "TPMCTS2" && version != "TPMCTS3" && version != "TPMCTS4")
+    if (!(input >> version >> facts >> count >> deadline_token >> discount) || (version != "TPMCTS1" && version != "TPMCTS2" && version != "TPMCTS3" && version != "TPMCTS4" && version != "TPMCTS5")
         || facts < 0 || count < 0)
         throw std::runtime_error("Invalid native model header");
     deadline=std::stod(deadline_token);
@@ -48,12 +48,17 @@ Model::Model(const char* data) {
         }
         stn_gap=ExactTime(epsilon);
     }
-    if(version=="TPMCTS4") {
+    if(version=="TPMCTS4" || version=="TPMCTS5") {
         std::string exact_deadline,scale,gap;
         if(!(input>>exact_deadline>>scale>>gap))throw std::runtime_error("Invalid exact time transfer");
         stn_deadline=fraction_token(exact_deadline);
         stn_scale=fraction_token(scale);
         stn_gap=fraction_token(gap);
+    }
+    if(version=="TPMCTS5") {
+        int bounded;
+        if(!(input>>bounded) || bounded<0 || bounded>1)throw std::runtime_error("Invalid horizon policy");
+        bounded_horizon=bounded;
     }
     words = (facts + 63) / 64;
     initial_keys = read_bits(input); initial = read_bits(input); goals = read_bits(input);
@@ -67,15 +72,21 @@ Model::Model(const char* data) {
             throw std::runtime_error("Invalid action header");
         a.duration=std::stod(duration_token);
         a.stn_duration=a.stn_duration_upper=fraction_token(duration_token);
-        if(version=="TPMCTS4") {
+        if(version=="TPMCTS4" || version=="TPMCTS5") {
             std::string exact_duration,exact_upper;
             if(!(input>>exact_duration>>exact_upper))throw std::runtime_error("Invalid exact duration transfer");
             a.stn_duration=fraction_token(exact_duration);
             a.stn_duration_upper=fraction_token(exact_upper);
         }
+        if(version=="TPMCTS5") {
+            int automatic, same_time;
+            if(!(input>>automatic>>same_time) || automatic<0 || automatic>1 || same_time<0 || same_time>1)
+                throw std::runtime_error("Invalid automatic endpoint metadata");
+            a.automatic=automatic; a.same_time_as_previous=same_time;
+        }
         a.pos = read_bits(input); a.neg = read_bits(input);
         a.add = read_bits(input); a.del = read_bits(input); a.relevant_add = read_bits(input);
-        if(version=="TPMCTS3" || version=="TPMCTS4") {
+        if(version=="TPMCTS3" || version=="TPMCTS4" || version=="TPMCTS5") {
             int groups;
             if(!(input>>groups)||groups<0)throw std::runtime_error("Invalid probability group count");
             for(int g=0;g<groups;++g) {
@@ -99,6 +110,7 @@ Model::Model(const char* data) {
             }
         }
     }
+    for(int i=0;i<int(actions.size());++i)if(actions[i].automatic)automatic_starts.push_back(i);
     std::string extra;
     if (input >> extra) throw std::runtime_error("Trailing native model data");
 }
@@ -109,6 +121,11 @@ bool Model::legal(const Bits& state, int id) const {
     const auto& a = actions[id];
     if(a.kind==3)return false; // original MDP excludes NoOpAction
     if (!subset(a.pos, state) || !disjoint(a.neg, state)) return false;
+    if(a.automatic)return true;
+    for(int candidate_id:automatic_starts) {
+        const auto& candidate=actions[candidate_id];
+        if(candidate.automatic && subset(candidate.pos,state) && disjoint(candidate.neg,state))return false;
+    }
     if (a.kind != 1) return true;
     const auto& end = actions[a.pair];
     bool irrelevant=subset(a.relevant_add,state)&&subset(end.add,state)&&disjoint(end.del,state);

@@ -15,6 +15,7 @@ from validate_fo_plan import parse, section
 BASE = Path(__file__).resolve().parents[2] / 'benchmark'
 WATER_AUX = {'water-cycle-free', 'water-cycle-active', 'water-button-pending', 'water-button-completed', 'cooldown-pending'}
 WATER_HELPERS = {'water-cycle-repeat', 'water-cycle-final', 'automatic-cooldown'}
+TOMATO_ENCODING_AUX = WATER_AUX | {'basket-not-in-hand'}
 BUTLER_FIXED_STAGES = {
     'start_cooking', 'cooking_cycle', 'start_dishwasher', 'dishwashing_cycle',
     'start_washer', 'washing_cycle', 'start_dryer', 'drying_cycle', 'mop_floor', 'floor_drying',
@@ -91,7 +92,7 @@ def load(path):
 def check():
     results = {}
     for fo_name, po_name in PAIRS:
-        fo_dir, po_dir = BASE / 'reference' / fo_name, BASE / po_name
+        fo_dir, po_dir = BASE / '01_offline' / {'01_tomato_fo':'01_tomato','02_butler_fo':'02_butler','05_barman_fo':'03_barman','06_cafe_fo':'04_cafe'}[fo_name], BASE / {'tomato_po': '03_pomdp/01_tomato', 'butler_po': '03_pomdp/02_butler'}[po_name]
         assert {p.name for p in po_dir.iterdir()} == {'domain.yaml', 'instance'}
         assert {p.name for p in (po_dir / 'instance').iterdir()} == {f'p{i}.yaml' for i in range(1, 6)}
         domain, fo_domain = load(po_dir / 'domain.yaml'), parse(fo_dir / 'domain.pddl')
@@ -100,7 +101,7 @@ def check():
         assert 'types' not in domain and 'landmarks' not in domain
         expected_predicates = {n[0]: n[1:] for n in section(fo_domain, ':predicates')[1:]}
         if fo_name == '01_tomato_fo':
-            expected_predicates = {k: v for k, v in expected_predicates.items() if k not in WATER_AUX}
+            expected_predicates = {k: v for k, v in expected_predicates.items() if k not in TOMATO_ENCODING_AUX}
             expected_predicates['ripeness-detected'] = ['?t']
             expected_predicates['basket-in-hand'] = []
             expected_predicates['tomato-on-table'] = ['?t', '?l']
@@ -158,12 +159,11 @@ def check():
                 continue
             expected_conditions = phases(original[':condition'])
             if fo_name == '01_tomato_fo' and name == 'navigate':
-                # Carrying tomatoes is permitted in the active PO model;
-                # the archived FO model required an empty hand.
+                # Normalize the offline Boolean complement to its PO literal.
                 expected_conditions['at_start'] = [
-                    canonical(expression('(not (basket-in-hand))')) if c == canonical(expression('(hand-empty)')) else c
+                    canonical(expression('(not (basket-in-hand))')) if c == canonical(expression('(basket-not-in-hand)')) else c
                     for c in phases(original[':condition'])['at_start']]
-            if fo_name == '01_tomato_fo' and name == 'pick_tomato':
+            if fo_name == '01_tomato_fo' and name in {'pick_tomato','pick_up_tomato'}:
                 expected_conditions['at_start'].append(canonical(expression('(ripeness-detected ?t)')))
             if fo_name == '01_tomato_fo' and name == 'press_water_switch':
                 expected_conditions['at_start'] = [c for c in expected_conditions['at_start'] if c[0] not in WATER_AUX]
@@ -172,10 +172,6 @@ def check():
             assert yaml_phases(current['conditions']) == expected_conditions, (po_name, name, 'conditions')
             nominal_effects = {k: list(v) for k, v in current['effects'].items()}
             nominal_effects.setdefault('at_end', []).extend(current['transition']['outcomes'][0]['effects'])
-            if fo_name == '01_tomato_fo' and name in {'unload_basket', 'place_basket'}:
-                # Validate the aggregate alongside the original basket state.
-                aggregate = '(basket-in-hand)' if name == 'unload_basket' else '(not (basket-in-hand))'
-                nominal_effects['at_end'].remove(aggregate)
             if fo_name == '01_tomato_fo' and name == 'press_water_switch':
                 assert current['effects'] == {'at_start': ['(not (robot-idle))'], 'at_end': []}
                 assert Counter(current['transition']['outcomes'][0]['effects']) == Counter([
@@ -184,8 +180,13 @@ def check():
                 assert current['transition']['outcomes'][0]['delayed_effects'] == [
                     {'after': 1800, 'effects': ['(water-ready ?s)']}]
             else:
+                expected_effects=phases(original[':effect'])
+                if fo_name=='01_tomato_fo':
+                    expected_effects={phase:[e for e in terms if
+                        (e[1][0] if e[0]=='not' else e[0])!='basket-not-in-hand']
+                        for phase,terms in expected_effects.items()}
                 assert {k: Counter(v) for k, v in yaml_phases(nominal_effects).items() if v} == {
-                    k: Counter(v) for k, v in phases(original[':effect']).items()}, (po_name, name, 'nominal effects')
+                    k: Counter(v) for k, v in expected_effects.items() if v}, (po_name, name, 'nominal effects')
             if fo_name == '01_tomato_fo' and name == 'navigate':
                 assert current['observation'] == [
                     {'timing': 'at_end', 'model': 'exact_boolean_values',
@@ -233,7 +234,7 @@ def check():
                 assert [o['probability'] for o in outcomes] == [1]
         expected = {'inspect_ripeness': 2, 'scan_quality': 3} if fo_name.startswith('01') else {'inspect_room': 5}
         physical_extensions = {'place_in_ground_basket', 'place_tomato_on_table', 'pick_up_tomato'} if fo_name == '01_tomato_fo' else set()
-        assert set(actions) - set(fo_actions) == set(expected) | physical_extensions
+        assert set(actions) - set(fo_actions) == set(expected)
         if physical_extensions:
             placed, loaded = actions['place_in_ground_basket'], actions['place_in_basket']
             assert placed['duration'] == loaded['duration']
@@ -271,7 +272,7 @@ def check():
             public = {tuple(expression(f)) for f in problem['initial_state']['public_facts']}
             hidden = {tuple(expression(f)) for f in problem['initial_state']['hidden_facts']}
             if fo_name == '01_tomato_fo':
-                fo_facts = {f for f in fo_facts if f[0] not in WATER_AUX}
+                fo_facts = {f for f in fo_facts if f[0] not in TOMATO_ENCODING_AUX}
             assert not public & hidden and public | hidden == fo_facts, (po_name, index, 'initial world')
             for atom in public | hidden:
                 atom_check(list(atom), domain, objects=objects)
@@ -329,9 +330,14 @@ def check():
                 stem_locations = {f[1]: f[2] for f in public if f[0] == 'stem-at'}
                 assert not any(f[0] in {'tomato-at', 'on-stem'} for f in public), 'Location leaked through public facts'
                 groups = problem['initial_belief']['independent_groups']
-                assert len(groups) == 1
-                assert len(problem['initial_belief']['population_groups']) == 1
+                assert len(groups) == 2
+                assert not problem['initial_belief'].get('population_groups')
                 location_group = groups[0]
+                quality_group = groups[1]
+                assert set(quality_group['objects']) == tomatoes
+                assert len(quality_group['alternatives']) == 3
+                assert all(Fraction(str(a['probability'])) == Fraction(1, 3)
+                           for a in quality_group['alternatives'])
                 assert set(location_group['objects']) == tomatoes
                 assert len(location_group['alternatives']) == len(stems)
                 expected_assignments = {
@@ -373,7 +379,7 @@ def check():
                             'sensing_actions': sorted(expected), 'instances': summaries}
     return {'status': 'passed', 'benchmarks': results,
             'limitations': ['definition checks only; no PO planner or simulator executed',
-                           'Tomato identities are uniform conditional on declared class counts; locations remain independent',
+                           'Tomato quality classes and locations are independent priors; class counts are unknown to the robot',
                            'FO physical initial worlds/goals retained; obsolete Tomato water helper facts removed',
                            'unrevised actions match archived FO; corrected Butler setup/cycles/dish state and Tomato watering/carrying are validated by native regressions',
                            'feasibility of all other prior worlds is not assumed']}

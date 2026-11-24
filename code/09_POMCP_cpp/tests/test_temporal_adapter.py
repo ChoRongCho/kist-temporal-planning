@@ -17,7 +17,7 @@ from pomcp_cpp.cpp_backend import binary_path
 from pomcp_cpp.temporal_input import compile_yaml
 from temporal_test_support import nominal_domain, compile_nominal
 
-BENCH = ROOT / 'benchmark/tomato_po'
+BENCH = ROOT / 'benchmark/03_pomdp/01_tomato'
 
 
 class NativeEnv:

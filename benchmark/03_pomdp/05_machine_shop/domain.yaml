@@ -1,0 +1,404 @@
+# PO adaptation of TP-MCTS paper benchmark; untyped parameters use category predicates.
+format: temporal-po-v1
+name: machine-shop-po
+time_unit: second
+transition_model: categorical
+categories:
+- piece
+- machine
+- object
+execution_semantics:
+  endpoint_policy: finish_then_start
+  independent_events: simultaneous
+  goal_requires_idle: false
+reward_model:
+  default: 0
+  failure_penalty: -100
+predicates:
+  shaped:
+  - ?p
+  painted:
+  - ?p
+  smooth:
+  - ?p
+  polished:
+  - ?p
+  canpolpaint:
+  - ?m
+  canlatroll:
+  - ?m
+  cangrind:
+  - ?m
+  hasimmersion:
+  - ?m
+  free:
+  - ?m
+  at:
+  - ?p
+  - ?m
+  'on':
+  - ?p
+  - ?m
+  piece:
+  - ?o
+  machine:
+  - ?o
+  object:
+  - ?o
+  allowed-polish:
+  - ?piece
+  - ?machine
+  allowed-spraypaint:
+  - ?piece
+  - ?machine
+  allowed-immersionpaint:
+  - ?piece
+  - ?machine
+  allowed-lathe:
+  - ?piece
+  - ?machine
+  allowed-grind:
+  - ?piece
+  - ?machine
+  allowed-buyimmersion:
+  - ?machine
+  allowed-place:
+  - ?piece
+  - ?machine
+  allowed-move:
+  - ?piece
+  - ?machine1
+  - ?machine2
+  inspection-idle: []
+numeric_fluents: {}
+actions:
+  polish:
+    parameters:
+    - ?piece
+    - ?machine
+    duration: 10
+    conditions:
+      at_start:
+      - (piece ?piece)
+      - (machine ?machine)
+      - (canpolpaint ?machine)
+      - (allowed-polish ?piece ?machine)
+      over_all:
+      - (on ?piece ?machine)
+      - (at ?piece ?machine)
+      at_end: []
+    effects:
+      at_start: []
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: false
+      outcomes:
+      - name: outcome_1
+        probability: 9/10
+        effects:
+        - (polished ?piece)
+      - name: outcome_2
+        probability: 1/10
+        effects: []
+    observation: &id001
+    - timing: at_end
+      model: exact_boolean_values
+      quantified_parameters:
+        ?op: piece
+        ?om: machine
+      fluents:
+      - (at ?op ?om)
+      - (on ?op ?om)
+    - timing: at_end
+      model: exact_boolean_values
+      quantified_parameters:
+        ?om: machine
+      fluents:
+      - (free ?om)
+  spraypaint:
+    parameters:
+    - ?piece
+    - ?machine
+    duration: 6
+    conditions:
+      at_start:
+      - (piece ?piece)
+      - (machine ?machine)
+      - (canpolpaint ?machine)
+      - (allowed-spraypaint ?piece ?machine)
+      over_all:
+      - (on ?piece ?machine)
+      - (at ?piece ?machine)
+      at_end: []
+    effects:
+      at_start: []
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: false
+      outcomes:
+      - name: outcome_1
+        probability: 4/5
+        effects:
+        - (painted ?piece)
+      - name: outcome_2
+        probability: 1/5
+        effects: []
+    observation: *id001
+  immersionpaint:
+    parameters:
+    - ?piece
+    - ?machine
+    duration: 4
+    conditions:
+      at_start:
+      - (piece ?piece)
+      - (machine ?machine)
+      - (canpolpaint ?machine)
+      - (hasimmersion ?machine)
+      - (allowed-immersionpaint ?piece ?machine)
+      over_all:
+      - (on ?piece ?machine)
+      - (at ?piece ?machine)
+      at_end: []
+    effects:
+      at_start:
+      - (not (hasimmersion ?machine))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: false
+      outcomes:
+      - name: outcome_1
+        probability: 57/100
+        effects:
+        - (painted ?piece)
+        - (hasimmersion ?machine)
+      - name: outcome_2
+        probability: 19/50
+        effects:
+        - (painted ?piece)
+        - (not (hasimmersion ?machine))
+      - name: outcome_3
+        probability: 1/50
+        effects:
+        - (not (hasimmersion ?machine))
+      - name: outcome_4
+        probability: 3/100
+        effects:
+        - (hasimmersion ?machine)
+    observation: *id001
+  lathe:
+    parameters:
+    - ?piece
+    - ?machine
+    duration: 2
+    conditions:
+      at_start:
+      - (piece ?piece)
+      - (machine ?machine)
+      - (canlatroll ?machine)
+      - (allowed-lathe ?piece ?machine)
+      over_all:
+      - (on ?piece ?machine)
+      - (at ?piece ?machine)
+      at_end: []
+    effects:
+      at_start: []
+      at_end:
+      - (not (painted ?piece))
+      - (not (smooth ?piece))
+    transition:
+      timing: at_end
+      observe_outcome: false
+      outcomes:
+      - name: outcome_1
+        probability: 9/10
+        effects:
+        - (shaped ?piece)
+      - name: outcome_2
+        probability: 1/10
+        effects: []
+    observation: *id001
+  grind:
+    parameters:
+    - ?piece
+    - ?machine
+    duration: 3
+    conditions:
+      at_start:
+      - (piece ?piece)
+      - (machine ?machine)
+      - (cangrind ?machine)
+      - (allowed-grind ?piece ?machine)
+      over_all:
+      - (on ?piece ?machine)
+      - (at ?piece ?machine)
+      at_end: []
+    effects:
+      at_start: []
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: false
+      outcomes:
+      - name: outcome_1
+        probability: 9/10
+        effects:
+        - (smooth ?piece)
+      - name: outcome_2
+        probability: 1/10
+        effects: []
+    observation: *id001
+  buyimmersion:
+    parameters:
+    - ?machine
+    duration: 5
+    conditions:
+      at_start:
+      - (machine ?machine)
+      - (allowed-buyimmersion ?machine)
+      over_all: []
+      at_end: []
+    effects:
+      at_start: []
+      at_end:
+      - (hasimmersion ?machine)
+    transition:
+      timing: at_end
+      observe_outcome: false
+      outcomes:
+      - name: completed
+        probability: 1
+        effects: []
+    observation: *id001
+  place:
+    parameters:
+    - ?piece
+    - ?machine
+    duration: 1
+    conditions:
+      at_start:
+      - (piece ?piece)
+      - (machine ?machine)
+      - (free ?machine)
+      - (allowed-place ?piece ?machine)
+      over_all:
+      - (at ?piece ?machine)
+      at_end: []
+    effects:
+      at_start:
+      - (not (free ?machine))
+      at_end:
+      - (on ?piece ?machine)
+    transition:
+      timing: at_end
+      observe_outcome: false
+      outcomes:
+      - name: completed
+        probability: 1
+        effects: []
+    observation: *id001
+  move:
+    parameters:
+    - ?piece
+    - ?machine1
+    - ?machine2
+    duration: 3
+    conditions:
+      at_start:
+      - (piece ?piece)
+      - (machine ?machine1)
+      - (machine ?machine2)
+      - (at ?piece ?machine1)
+      - (allowed-move ?piece ?machine1 ?machine2)
+      over_all: []
+      at_end: []
+    effects:
+      at_start:
+      - (not (at ?piece ?machine1))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: false
+      outcomes:
+      - name: outcome_1
+        probability: 9/10
+        effects:
+        - (when (not (on ?piece ?machine1)) (at ?piece ?machine2))
+        - (when (not (on ?piece ?machine1)) (not (at ?piece ?machine1)))
+        - (when (on ?piece ?machine1) (at ?piece ?machine2))
+        - (when (on ?piece ?machine1) (not (at ?piece ?machine1)))
+        - (when (on ?piece ?machine1) (not (on ?piece ?machine1)))
+        - (when (on ?piece ?machine1) (free ?machine1))
+      - name: outcome_2
+        probability: 1/10
+        effects:
+        - (when (not (on ?piece ?machine1)) (at ?piece ?machine1))
+        - (when (on ?piece ?machine1) (not (on ?piece ?machine1)))
+        - (when (on ?piece ?machine1) (free ?machine1))
+        - (when (on ?piece ?machine1) (at ?piece ?machine1))
+    observation: *id001
+  inspect_piece:
+    parameters:
+    - ?p
+    - ?m
+    duration: 1
+    conditions:
+      at_start:
+      - (piece ?p)
+      - (machine ?m)
+      - (at ?p ?m)
+      - (inspection-idle)
+      over_all:
+      - (at ?p ?m)
+      at_end: []
+    effects:
+      at_start:
+      - (not (inspection-idle))
+      at_end:
+      - (inspection-idle)
+    transition:
+      timing: at_end
+      observe_outcome: false
+      outcomes:
+      - name: measured
+        probability: 1
+        effects: []
+    observation:
+      timing: at_end
+      model: exact_boolean_values
+      fluents:
+      - (shaped ?p)
+      - (painted ?p)
+      - (smooth ?p)
+      - (polished ?p)
+  inspect_machine:
+    parameters:
+    - ?m
+    duration: 1
+    conditions:
+      at_start:
+      - (machine ?m)
+      - (inspection-idle)
+      over_all: []
+      at_end: []
+    effects:
+      at_start:
+      - (not (inspection-idle))
+      at_end:
+      - (inspection-idle)
+    transition:
+      timing: at_end
+      observe_outcome: false
+      outcomes:
+      - name: measured
+        probability: 1
+        effects: []
+    observation:
+      timing: at_end
+      model: exact_boolean_values
+      fluents:
+      - (hasimmersion ?m)
+      - (free ?m)

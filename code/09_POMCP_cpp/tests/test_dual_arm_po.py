@@ -1,3 +1,4 @@
+from benchmark_test_support import BENCHMARK_FOLDERS
 """Persistent hidden inventory, observation aliasing, recovery and temporal coupling.
 
 Probability-one domains are explicit test fixtures, never planner performance runs.
@@ -22,7 +23,7 @@ from test_temporal_adapter import NativeEnv
 
 class DualArmPOTest(unittest.TestCase):
     def env(self, benchmark, instance='p1', gin=None, stock=None, failures=(), observe_parent=False):
-        folder = ROOT / 'benchmark' / benchmark
+        folder = ROOT / 'benchmark' / BENCHMARK_FOLDERS[benchmark]
         domain = yaml.safe_load((folder/'domain.yaml').read_text())
         problem = yaml.safe_load((folder/f'instance/{instance}.yaml').read_text())
         for name, action in domain['actions'].items():
@@ -58,7 +59,7 @@ class DualArmPOTest(unittest.TestCase):
 
     def test_six_po_inputs_are_valid_and_have_nontrivial_priors(self):
         for benchmark in ('barman_po', 'cafe_po'):
-            folder = ROOT / 'benchmark' / benchmark
+            folder = ROOT / 'benchmark' / BENCHMARK_FOLDERS[benchmark]
             for i in range(1, 4):
                 with self.subTest(benchmark=benchmark, instance=i):
                     payload, meta = compile_yaml(folder/'domain.yaml', folder/f'instance/p{i}.yaml')
@@ -129,7 +130,7 @@ class DualArmPOTest(unittest.TestCase):
         self.assertEqual(observations[1], observations[2])
 
     def test_new_mechanical_failure_replaces_previous_telemetry(self):
-        folder = ROOT/'benchmark/barman_po'
+        folder = ROOT/'benchmark/03_pomdp/03_barman'
         domain = yaml.safe_load((folder/'domain.yaml').read_text())
         for action in domain['actions'].values():
             for i, outcome in enumerate(action['transition']['outcomes']):
@@ -212,7 +213,7 @@ class DualArmPOTest(unittest.TestCase):
         self.assertIn('start:stir-slow-task left spoon1 cup1', env.available())
 
     def test_immediate_completion_is_rejected_for_end_outcomes_and_non_boolean_flag(self):
-        folder = ROOT/'benchmark/cafe_po'
+        folder = ROOT/'benchmark/03_pomdp/04_cafe'
         for action, flag, message in [('pick-spoon', True, 'requires a start-time'),
                                       ('hold-cup', 'true', 'must be Boolean')]:
             with self.subTest(action=action):
@@ -239,7 +240,7 @@ class DualArmPOTest(unittest.TestCase):
         self.assertEqual(env.perform('return-spoon left spoon1')['environment_status'], 'solved')
 
     def test_old_initial_factor_filter_rejects_changing_hidden_inventory(self):
-        folder = ROOT/'benchmark/barman_po'
+        folder = ROOT/'benchmark/03_pomdp/03_barman'
         payload, _ = compile_yaml(folder/'domain.yaml', folder/'instance/p1.yaml')
         result = subprocess.run([str(binary_path()), '--temporal', '--belief-update', 'reachable'],
                                 input=payload, text=True, capture_output=True, timeout=5)

@@ -64,6 +64,13 @@ TemporalInput read_temporal(std::istream& in) {
             throw std::runtime_error("Invalid environment identity header");
     }
     in >> std::ws;
+    if(in.peek()=='G') {
+        std::string tag;int idle;
+        if(!(in>>tag>>idle) || tag!="GOAL_POLICY_V1" || idle<0 || idle>1)
+            throw std::runtime_error("Invalid goal termination policy");
+        d.goal_requires_idle=idle;
+    }
+    in >> std::ws;
     if (in.peek() == 'P') {
         std::string tag; std::size_t n;
         in >> tag >> n;

@@ -1,0 +1,122 @@
+# PO adaptation of TP-MCTS paper benchmark; untyped parameters use category predicates.
+format: temporal-po-v1
+name: prob-match-cellar-po
+time_unit: second
+transition_model: categorical
+categories:
+- match
+- fuse
+- object
+execution_semantics:
+  endpoint_policy: finish_then_start
+  independent_events: simultaneous
+  goal_requires_idle: false
+reward_model:
+  default: 0
+  failure_penalty: -100
+predicates:
+  unused:
+  - ?m
+  light:
+  - ?m
+  mended:
+  - ?f
+  handfree:
+  - ?m
+  match:
+  - ?o
+  fuse:
+  - ?o
+  object:
+  - ?o
+  allowed-light_match:
+  - ?match
+  allowed-mend_fuse:
+  - ?match
+  - ?fuse
+numeric_fluents: {}
+actions:
+  light_match:
+    parameters:
+    - ?match
+    duration: 5
+    conditions:
+      at_start:
+      - (match ?match)
+      - (unused ?match)
+      - (allowed-light_match ?match)
+      over_all: []
+      at_end: []
+    effects:
+      at_start:
+      - (not (unused ?match))
+      - (light ?match)
+      at_end:
+      - (not (light ?match))
+    transition:
+      timing: at_end
+      observe_outcome: false
+      outcomes:
+      - name: completed
+        probability: 1
+        effects: []
+  mend_fuse:
+    parameters:
+    - ?match
+    - ?fuse
+    duration: 2
+    conditions:
+      at_start:
+      - (match ?match)
+      - (fuse ?fuse)
+      - (handfree ?match)
+      - (allowed-mend_fuse ?match ?fuse)
+      over_all:
+      - (light ?match)
+      at_end: []
+    effects:
+      at_start:
+      - (not (handfree ?match))
+      at_end:
+      - (handfree ?match)
+    transition:
+      timing: at_end
+      observe_outcome: false
+      outcomes:
+      - name: outcome_1
+        probability: 7/10
+        effects:
+        - (mended ?fuse)
+      - name: outcome_2
+        probability: 3/10
+        effects: []
+  inspect_fuse:
+    parameters:
+    - ?f
+    - ?m
+    duration: 1
+    conditions:
+      at_start:
+      - (fuse ?f)
+      - (match ?m)
+      - (handfree ?m)
+      over_all:
+      - (light ?m)
+      at_end: []
+    effects:
+      at_start:
+      - (not (handfree ?m))
+      at_end:
+      - (handfree ?m)
+    transition:
+      timing: at_end
+      observe_outcome: false
+      outcomes:
+      - name: measured
+        probability: 1
+        effects: []
+    observation:
+      timing: at_end
+      model: exact_boolean_values
+      fluents:
+      - (mended ?f)

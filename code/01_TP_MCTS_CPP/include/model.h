@@ -25,6 +25,9 @@ struct Action {
     ExactTime stn_duration = 0, stn_duration_upper = 0;
     Bits pos, neg, add, del, relevant_add;
     std::vector<ProbabilityEffect> probabilistic;
+    // YAML input normalization only: deterministic equipment/timer starts
+    // happen at the triggering endpoint, before the next controllable event.
+    bool automatic = false, same_time_as_previous = false;
 };
 
 struct Model {
@@ -33,6 +36,8 @@ struct Model {
     double epsilon = 0;
     ExactTime stn_deadline = 0, stn_scale = 1, stn_gap = 0;
     std::vector<int> initial_starts;
+    std::vector<int> automatic_starts;
+    bool bounded_horizon = true;
     Bits initial_keys, initial, goals;
     std::vector<Action> actions;
 

@@ -1,3 +1,4 @@
+from benchmark_test_support import BENCHMARK_FOLDERS
 """Domain binding and legacy compatibility through the actual native entry point."""
 import json
 from pathlib import Path
@@ -14,7 +15,7 @@ from pomcp_cpp.temporal_input import compile_yaml
 
 class EnvironmentStructureTest(unittest.TestCase):
     def payload(self, folder):
-        folder = ROOT/'benchmark'/folder
+        folder = ROOT/'benchmark'/BENCHMARK_FOLDERS.get(folder, folder)
         return compile_yaml(folder/'domain.yaml', folder/'instance/p1.yaml')[0]
 
     def native(self, payload, check=False, commands=()):
