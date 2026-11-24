@@ -1,0 +1,55 @@
+\subsection{Machine Shop p3의 전체 계획}
+\label{app:plan-05_machine_shop}
+
+부품 네 개와 기계 네 개를 사용하는 결정론적 계획이다.
+독립 작업은 같은 시각에 시작할 수 있으며, 원본에서 금지한 작업 충돌은 유지한다.
+행동 이름의 \texttt{\_\_case1}·\texttt{\_\_case2}는 조건별 결과를 분리한 표현이다.
+부록~\ref{app:machine-example}의 MDP p1 실행과는 다른 입력·실행 방식이다.
+
+행동 수는 22개이고 모델의 전체 계획 길이는 17.003초다.
+원문 파일은 \path{data/machine_shop_offline_p3.plan}이다.
+각 행은 원래 파일의 한 행동이며 시작 시각과 지속시간을 초 단위로 표시한다.
+
+\begingroup
+\footnotesize
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt plus 1fill}
+\begin{longtable}{@{}rr>{\raggedright\arraybackslash}p{10.0cm}r@{}}
+\toprule
+\textbf{번호} & \textbf{시작(초)} & \textbf{행동과 인자} & \textbf{지속(초)} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{Machine Shop p3 전체 계획 (계속)} \\
+\toprule
+\textbf{번호} & \textbf{시작(초)} & \textbf{행동과 인자} & \textbf{지속(초)} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{다음 쪽에 계속} \\
+\endfoot
+\bottomrule
+\endlastfoot
+1 & 0.000 & \texttt{\detokenize{(buyimmersion_m1 m1)}} & 5.000 \\
+2 & 0.000 & \texttt{\detokenize{(move_x3_m2_m1__case1 x3 m2 m1)}} & 3.000 \\
+3 & 0.000 & \texttt{\detokenize{(move_x1_m0_m3__case1 x1 m0 m3)}} & 3.000 \\
+4 & 0.000 & \texttt{\detokenize{(buyimmersion_m3 m3)}} & 5.000 \\
+5 & 0.000 & \texttt{\detokenize{(place_x2_m2 x2 m2)}} & 1.000 \\
+6 & 0.000 & \texttt{\detokenize{(place_x0_m0 x0 m0)}} & 1.000 \\
+7 & 1.001 & \texttt{\detokenize{(grind_x2_m2 x2 m2)}} & 3.000 \\
+8 & 1.001 & \texttt{\detokenize{(grind_x0_m0 x0 m0)}} & 3.000 \\
+9 & 3.001 & \texttt{\detokenize{(place_x3_m1 x3 m1)}} & 1.000 \\
+10 & 3.001 & \texttt{\detokenize{(place_x1_m3 x1 m3)}} & 1.000 \\
+11 & 4.002 & \texttt{\detokenize{(lathe_x2_m2 x2 m2)}} & 2.000 \\
+12 & 4.002 & \texttt{\detokenize{(lathe_x0_m0 x0 m0)}} & 2.000 \\
+13 & 4.002 & \texttt{\detokenize{(polish_x3_m1 x3 m1)}} & 10.000 \\
+14 & 4.002 & \texttt{\detokenize{(polish_x1_m3 x1 m3)}} & 10.000 \\
+15 & 5.001 & \texttt{\detokenize{(immersionpaint_x3_m1 x3 m1)}} & 4.000 \\
+16 & 5.001 & \texttt{\detokenize{(immersionpaint_x1_m3 x1 m3)}} & 4.000 \\
+17 & 6.003 & \texttt{\detokenize{(grind_x2_m2 x2 m2)}} & 3.000 \\
+18 & 6.003 & \texttt{\detokenize{(grind_x0_m0 x0 m0)}} & 3.000 \\
+19 & 9.004 & \texttt{\detokenize{(move_x2_m2_m3__case2 x2 m2 m3)}} & 3.000 \\
+20 & 9.004 & \texttt{\detokenize{(move_x0_m0_m2__case2 x0 m0 m2)}} & 3.000 \\
+21 & 14.003 & \texttt{\detokenize{(move_x3_m1_m0__case2 x3 m1 m0)}} & 3.000 \\
+22 & 14.003 & \texttt{\detokenize{(move_x1_m3_m1__case2 x1 m3 m1)}} & 3.000 \\
+\end{longtable}
+\endgroup

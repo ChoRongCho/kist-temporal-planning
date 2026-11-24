@@ -1,0 +1,137 @@
+\subsection{Tomato p3의 전체 계획}
+\label{app:plan-01_tomato}
+
+토마토 수확·폐기·포장과 세 줄기의 급수, 벌통 개폐를 포함한 전체 계획이다.
+현재 모델에서 유효한 기존 검증용 계획을 첨부하였다.
+본문의 300초 제한 실행에서 새로 찾은 계획으로 집계하지 않는다.
+
+행동 수는 105개이고 모델의 전체 계획 길이는 13,880.056초다.
+원문 파일은 \path{data/tomato_offline_p3_witness.plan}이다.
+각 행은 원래 파일의 한 행동이며 시작 시각과 지속시간을 초 단위로 표시한다.
+
+\begingroup
+\footnotesize
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt plus 1fill}
+\begin{longtable}{@{}rr>{\raggedright\arraybackslash}p{10.0cm}r@{}}
+\toprule
+\textbf{번호} & \textbf{시작(초)} & \textbf{행동과 인자} & \textbf{지속(초)} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{Tomato p3 전체 계획 (계속)} \\
+\toprule
+\textbf{번호} & \textbf{시작(초)} & \textbf{행동과 인자} & \textbf{지속(초)} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{다음 쪽에 계속} \\
+\endfoot
+\bottomrule
+\endlastfoot
+1 & 0.000 & \texttt{\detokenize{(open_hive hive1 depot)}} & 20.000 \\
+2 & 20.001 & \texttt{\detokenize{(load_basket basket1 depot)}} & 60.000 \\
+3 & 80.002 & \texttt{\detokenize{(navigate depot row3)}} & 25.000 \\
+4 & 104.994 & \texttt{\detokenize{(water-cycle-final stem3)}} & 10.010 \\
+5 & 105.003 & \texttt{\detokenize{(press_water_switch stem3 row3)}} & 10.000 \\
+6 & 115.004 & \texttt{\detokenize{(pick_tomato t21 row3)}} & 15.000 \\
+7 & 130.005 & \texttt{\detokenize{(discard_tomato t21)}} & 8.000 \\
+8 & 138.006 & \texttt{\detokenize{(pick_tomato t15 row3)}} & 15.000 \\
+9 & 153.007 & \texttt{\detokenize{(place_in_basket t15 basket1)}} & 10.000 \\
+10 & 163.008 & \texttt{\detokenize{(pick_tomato t12 row3)}} & 15.000 \\
+11 & 178.009 & \texttt{\detokenize{(place_in_basket t12 basket1)}} & 10.000 \\
+12 & 188.010 & \texttt{\detokenize{(pick_tomato t09 row3)}} & 15.000 \\
+13 & 203.011 & \texttt{\detokenize{(place_in_basket t09 basket1)}} & 10.000 \\
+14 & 213.012 & \texttt{\detokenize{(unload_basket basket1)}} & 30.000 \\
+15 & 243.013 & \texttt{\detokenize{(place_basket basket1 row3)}} & 30.000 \\
+16 & 273.014 & \texttt{\detokenize{(load_basket basket1 row3)}} & 60.000 \\
+17 & 333.015 & \texttt{\detokenize{(navigate row3 packing)}} & 25.000 \\
+18 & 358.016 & \texttt{\detokenize{(unload_basket basket1)}} & 30.000 \\
+19 & 388.017 & \texttt{\detokenize{(place_basket basket1 packing)}} & 30.000 \\
+20 & 418.018 & \texttt{\detokenize{(pack_tomato t15 basket1 box1 packing)}} & 30.000 \\
+21 & 448.019 & \texttt{\detokenize{(navigate packing row2)}} & 25.000 \\
+22 & 473.011 & \texttt{\detokenize{(water-cycle-final stem2)}} & 10.010 \\
+23 & 473.020 & \texttt{\detokenize{(press_water_switch stem2 row2)}} & 10.000 \\
+24 & 483.021 & \texttt{\detokenize{(navigate row2 packing)}} & 25.000 \\
+25 & 508.022 & \texttt{\detokenize{(pack_tomato t12 basket1 box1 packing)}} & 30.000 \\
+26 & 538.023 & \texttt{\detokenize{(navigate packing row1)}} & 25.000 \\
+27 & 563.016 & \texttt{\detokenize{(water-cycle-repeat stem1)}} & 1810.010 \\
+28 & 563.024 & \texttt{\detokenize{(press_water_switch stem1 row1)}} & 10.000 \\
+29 & 573.025 & \texttt{\detokenize{(navigate row1 row2)}} & 25.000 \\
+30 & 573.025 & \texttt{\detokenize{(automatic-cooldown stem1)}} & 1800.000 \\
+31 & 598.026 & \texttt{\detokenize{(pick_tomato t20 row2)}} & 15.000 \\
+32 & 613.027 & \texttt{\detokenize{(discard_tomato t20)}} & 8.000 \\
+33 & 621.028 & \texttt{\detokenize{(navigate row2 packing)}} & 25.000 \\
+34 & 646.029 & \texttt{\detokenize{(pack_tomato t09 basket1 box1 packing)}} & 30.000 \\
+35 & 676.030 & \texttt{\detokenize{(load_basket basket1 packing)}} & 60.000 \\
+36 & 736.031 & \texttt{\detokenize{(navigate packing row3)}} & 25.000 \\
+37 & 761.032 & \texttt{\detokenize{(pick_tomato t06 row3)}} & 15.000 \\
+38 & 776.033 & \texttt{\detokenize{(place_in_basket t06 basket1)}} & 10.000 \\
+39 & 786.034 & \texttt{\detokenize{(unload_basket basket1)}} & 30.000 \\
+40 & 816.035 & \texttt{\detokenize{(place_basket basket1 row3)}} & 30.000 \\
+41 & 846.036 & \texttt{\detokenize{(load_basket basket1 row3)}} & 60.000 \\
+42 & 906.037 & \texttt{\detokenize{(navigate row3 packing)}} & 25.000 \\
+43 & 931.038 & \texttt{\detokenize{(unload_basket basket1)}} & 30.000 \\
+44 & 961.039 & \texttt{\detokenize{(place_basket basket1 packing)}} & 30.000 \\
+45 & 991.040 & \texttt{\detokenize{(pack_tomato t06 basket1 box1 packing)}} & 30.000 \\
+46 & 1,021.041 & \texttt{\detokenize{(navigate packing row1)}} & 25.000 \\
+47 & 2,373.027 & \texttt{\detokenize{(water-cycle-final stem1)}} & 10.010 \\
+48 & 2,373.028 & \texttt{\detokenize{(press_water_switch stem1 row1)}} & 10.000 \\
+49 & 2,383.029 & \texttt{\detokenize{(navigate row1 depot)}} & 25.000 \\
+50 & 12,600.001 & \texttt{\detokenize{(close_hive hive1 depot)}} & 20.000 \\
+51 & 12,620.002 & \texttt{\detokenize{(navigate depot packing)}} & 25.000 \\
+52 & 12,645.003 & \texttt{\detokenize{(load_basket basket1 packing)}} & 60.000 \\
+53 & 12,705.004 & \texttt{\detokenize{(navigate packing row3)}} & 25.000 \\
+54 & 12,730.005 & \texttt{\detokenize{(pick_tomato t03 row3)}} & 15.000 \\
+55 & 12,745.006 & \texttt{\detokenize{(place_in_basket t03 basket1)}} & 10.000 \\
+56 & 12,755.007 & \texttt{\detokenize{(navigate row3 row2)}} & 25.000 \\
+57 & 12,780.008 & \texttt{\detokenize{(pick_tomato t14 row2)}} & 15.000 \\
+58 & 12,795.009 & \texttt{\detokenize{(place_in_basket t14 basket1)}} & 10.000 \\
+59 & 12,805.010 & \texttt{\detokenize{(pick_tomato t11 row2)}} & 15.000 \\
+60 & 12,820.011 & \texttt{\detokenize{(place_in_basket t11 basket1)}} & 10.000 \\
+61 & 12,830.012 & \texttt{\detokenize{(pick_tomato t08 row2)}} & 15.000 \\
+62 & 12,845.013 & \texttt{\detokenize{(place_in_basket t08 basket1)}} & 10.000 \\
+63 & 12,855.014 & \texttt{\detokenize{(pick_tomato t05 row2)}} & 15.000 \\
+64 & 12,870.015 & \texttt{\detokenize{(place_in_basket t05 basket1)}} & 10.000 \\
+65 & 12,880.016 & \texttt{\detokenize{(navigate row2 packing)}} & 25.000 \\
+66 & 12,905.017 & \texttt{\detokenize{(unload_basket basket1)}} & 30.000 \\
+67 & 12,935.018 & \texttt{\detokenize{(place_basket basket1 packing)}} & 30.000 \\
+68 & 12,965.019 & \texttt{\detokenize{(pack_tomato t14 basket1 box3 packing)}} & 30.000 \\
+69 & 12,995.020 & \texttt{\detokenize{(pack_tomato t11 basket1 box3 packing)}} & 30.000 \\
+70 & 13,025.021 & \texttt{\detokenize{(pack_tomato t08 basket1 box3 packing)}} & 30.000 \\
+71 & 13,055.022 & \texttt{\detokenize{(pack_tomato t05 basket1 box3 packing)}} & 30.000 \\
+72 & 13,085.023 & \texttt{\detokenize{(pack_tomato t03 basket1 box3 packing)}} & 30.000 \\
+73 & 13,115.024 & \texttt{\detokenize{(send_box_to_conveyor box3 packing)}} & 15.000 \\
+74 & 13,130.025 & \texttt{\detokenize{(load_basket basket1 packing)}} & 60.000 \\
+75 & 13,190.026 & \texttt{\detokenize{(navigate packing row2)}} & 25.000 \\
+76 & 13,215.027 & \texttt{\detokenize{(pick_tomato t02 row2)}} & 15.000 \\
+77 & 13,230.028 & \texttt{\detokenize{(place_in_basket t02 basket1)}} & 10.000 \\
+78 & 13,240.029 & \texttt{\detokenize{(navigate row2 row1)}} & 25.000 \\
+79 & 13,265.030 & \texttt{\detokenize{(pick_tomato t13 row1)}} & 15.000 \\
+80 & 13,280.031 & \texttt{\detokenize{(place_in_basket t13 basket1)}} & 10.000 \\
+81 & 13,290.032 & \texttt{\detokenize{(pick_tomato t10 row1)}} & 15.000 \\
+82 & 13,305.033 & \texttt{\detokenize{(place_in_basket t10 basket1)}} & 10.000 \\
+83 & 13,315.034 & \texttt{\detokenize{(pick_tomato t07 row1)}} & 15.000 \\
+84 & 13,330.035 & \texttt{\detokenize{(place_in_basket t07 basket1)}} & 10.000 \\
+85 & 13,340.036 & \texttt{\detokenize{(pick_tomato t04 row1)}} & 15.000 \\
+86 & 13,355.037 & \texttt{\detokenize{(place_in_basket t04 basket1)}} & 10.000 \\
+87 & 13,365.038 & \texttt{\detokenize{(navigate row1 packing)}} & 25.000 \\
+88 & 13,390.039 & \texttt{\detokenize{(unload_basket basket1)}} & 30.000 \\
+89 & 13,420.040 & \texttt{\detokenize{(place_basket basket1 packing)}} & 30.000 \\
+90 & 13,450.041 & \texttt{\detokenize{(pack_tomato t13 basket1 box2 packing)}} & 30.000 \\
+91 & 13,480.042 & \texttt{\detokenize{(pack_tomato t10 basket1 box2 packing)}} & 30.000 \\
+92 & 13,510.043 & \texttt{\detokenize{(pack_tomato t07 basket1 box2 packing)}} & 30.000 \\
+93 & 13,540.044 & \texttt{\detokenize{(pack_tomato t04 basket1 box2 packing)}} & 30.000 \\
+94 & 13,570.045 & \texttt{\detokenize{(pack_tomato t02 basket1 box2 packing)}} & 30.000 \\
+95 & 13,600.046 & \texttt{\detokenize{(send_box_to_conveyor box2 packing)}} & 15.000 \\
+96 & 13,615.047 & \texttt{\detokenize{(load_basket basket1 packing)}} & 60.000 \\
+97 & 13,675.048 & \texttt{\detokenize{(navigate packing row1)}} & 25.000 \\
+98 & 13,700.049 & \texttt{\detokenize{(pick_tomato t01 row1)}} & 15.000 \\
+99 & 13,715.050 & \texttt{\detokenize{(place_in_basket t01 basket1)}} & 10.000 \\
+100 & 13,725.051 & \texttt{\detokenize{(navigate row1 packing)}} & 25.000 \\
+101 & 13,750.052 & \texttt{\detokenize{(unload_basket basket1)}} & 30.000 \\
+102 & 13,780.053 & \texttt{\detokenize{(place_basket basket1 packing)}} & 30.000 \\
+103 & 13,810.054 & \texttt{\detokenize{(pack_tomato t01 basket1 box1 packing)}} & 30.000 \\
+104 & 13,840.055 & \texttt{\detokenize{(send_box_to_conveyor box1 packing)}} & 15.000 \\
+105 & 13,855.056 & \texttt{\detokenize{(navigate packing depot)}} & 25.000 \\
+\end{longtable}
+\endgroup

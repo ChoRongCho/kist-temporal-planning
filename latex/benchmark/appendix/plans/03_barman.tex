@@ -1,0 +1,45 @@
+\subsection{Barman p3의 전체 계획}
+\label{app:plan-03_barman}
+
+두 재료를 셰이커에 넣고 혼합한 뒤 지정된 잔에 서빙하는 전체 계획이다.
+왼팔로 집은 셰이커를 오른팔로 전달하는 행동을 포함하며,
+이 출력에서는 행동의 실행 구간이 서로 겹치지 않는다.
+
+행동 수는 13개이고 모델의 전체 계획 길이는 32.012초다.
+원문 파일은 \path{data/barman_offline_p3.plan}이다.
+각 행은 원래 파일의 한 행동이며 시작 시각과 지속시간을 초 단위로 표시한다.
+
+\begingroup
+\footnotesize
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt plus 1fill}
+\begin{longtable}{@{}rr>{\raggedright\arraybackslash}p{10.0cm}r@{}}
+\toprule
+\textbf{번호} & \textbf{시작(초)} & \textbf{행동과 인자} & \textbf{지속(초)} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{Barman p3 전체 계획 (계속)} \\
+\toprule
+\textbf{번호} & \textbf{시작(초)} & \textbf{행동과 인자} & \textbf{지속(초)} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{다음 쪽에 계속} \\
+\endfoot
+\bottomrule
+\endlastfoot
+1 & 0.000 & \texttt{\detokenize{(grasp left shot1)}} & 2.000 \\
+2 & 2.001 & \texttt{\detokenize{(fill-shot left right shot1 gin)}} & 3.000 \\
+3 & 5.002 & \texttt{\detokenize{(pour-first left shot1 shaker1 gin drink1)}} & 2.000 \\
+4 & 7.003 & \texttt{\detokenize{(clean-shot left right shot1)}} & 3.000 \\
+5 & 10.004 & \texttt{\detokenize{(fill-shot left right shot1 tonic)}} & 3.000 \\
+6 & 13.005 & \texttt{\detokenize{(pour-second left shot1 shaker1 tonic drink1)}} & 2.000 \\
+7 & 15.006 & \texttt{\detokenize{(clean-shot left right shot1)}} & 3.000 \\
+8 & 18.007 & \texttt{\detokenize{(leave left shot1)}} & 2.000 \\
+9 & 20.008 & \texttt{\detokenize{(grasp left shaker1)}} & 2.000 \\
+10 & 22.009 & \texttt{\detokenize{(shake left right shaker1 drink1)}} & 4.000 \\
+11 & 26.010 & \texttt{\detokenize{(handover left right shaker1)}} & 2.000 \\
+12 & 28.011 & \texttt{\detokenize{(serve right left shaker1 shot1 drink1)}} & 2.000 \\
+13 & 30.012 & \texttt{\detokenize{(leave right shaker1)}} & 2.000 \\
+\end{longtable}
+\endgroup

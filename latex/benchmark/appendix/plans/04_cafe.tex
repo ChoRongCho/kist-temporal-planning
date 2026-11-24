@@ -1,0 +1,40 @@
+\subsection{Cafe p3의 전체 계획}
+\label{app:plan-04_cafe}
+
+세 컵에 배정된 젓기와 냅킨 준비를 완료하고 숟가락을 반환하는 전체 계획이다.
+왼팔의 컵 지지와 오른팔의 젓기가 겹치며,
+같은 계획의 지속시간 비례 그림은 부록~\ref{app:cafe-example}에 제시하였다.
+
+행동 수는 8개이고 모델의 전체 계획 길이는 21.006초다.
+원문 파일은 \path{data/cafe_offline_p3.plan}이다.
+각 행은 원래 파일의 한 행동이며 시작 시각과 지속시간을 초 단위로 표시한다.
+
+\begingroup
+\footnotesize
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt plus 1fill}
+\begin{longtable}{@{}rr>{\raggedright\arraybackslash}p{10.0cm}r@{}}
+\toprule
+\textbf{번호} & \textbf{시작(초)} & \textbf{행동과 인자} & \textbf{지속(초)} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{Cafe p3 전체 계획 (계속)} \\
+\toprule
+\textbf{번호} & \textbf{시작(초)} & \textbf{행동과 인자} & \textbf{지속(초)} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{다음 쪽에 계속} \\
+\endfoot
+\bottomrule
+\endlastfoot
+1 & 0.000 & \texttt{\detokenize{(prepare-napkin right cup3)}} & 3.000 \\
+2 & 3.001 & \texttt{\detokenize{(pick-spoon right spoon1)}} & 1.000 \\
+3 & 4.002 & \texttt{\detokenize{(stir-slow-task right spoon1 cup3)}} & 6.000 \\
+4 & 10.003 & \texttt{\detokenize{(stir-slow right spoon1 cup3)}} & 6.000 \\
+5 & 10.004 & \texttt{\detokenize{(hold-cup left cup2)}} & 8.000 \\
+6 & 16.004 & \texttt{\detokenize{(stir-fast-held right spoon1 cup2)}} & 2.000 \\
+7 & 18.005 & \texttt{\detokenize{(stir-fast right spoon1 cup1)}} & 2.000 \\
+8 & 20.006 & \texttt{\detokenize{(return-spoon right spoon1)}} & 1.000 \\
+\end{longtable}
+\endgroup

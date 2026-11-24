@@ -1,0 +1,132 @@
+\subsection{Butler p3의 전체 계획}
+\label{app:plan-02_butler}
+
+아침·저녁 식사, 설거지, 의류 두 벌의 세탁·건조·접기·수납, 세 방의 청소를 수행한 계획이다.
+부록~\ref{app:butler-example}에서 발췌한 일정의 전체 행동을 시작부터 마지막 식기 수납까지 실었다.
+
+행동 수는 101개이고 모델의 전체 계획 길이는 33,290.035초다.
+원문 파일은 \path{data/butler_offline_p3.plan}이다.
+각 행은 원래 파일의 한 행동이며 시작 시각과 지속시간을 초 단위로 표시한다.
+
+\begingroup
+\footnotesize
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt plus 1fill}
+\begin{longtable}{@{}rr>{\raggedright\arraybackslash}p{10.0cm}r@{}}
+\toprule
+\textbf{번호} & \textbf{시작(초)} & \textbf{행동과 인자} & \textbf{지속(초)} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{Butler p3 전체 계획 (계속)} \\
+\toprule
+\textbf{번호} & \textbf{시작(초)} & \textbf{행동과 인자} & \textbf{지속(초)} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{다음 쪽에 계속} \\
+\endfoot
+\bottomrule
+\endlastfoot
+1 & 0.000 & \texttt{\detokenize{(tidy_room kitchen)}} & 300.000 \\
+2 & 300.001 & \texttt{\detokenize{(prepare_ingredients breakfast kitchen)}} & 600.000 \\
+3 & 900.002 & \texttt{\detokenize{(cooking_process breakfast pot1 kitchen)}} & 930.010 \\
+4 & 900.003 & \texttt{\detokenize{(start_cooking breakfast kitchen)}} & 30.000 \\
+5 & 930.004 & \texttt{\detokenize{(cooking_cycle breakfast kitchen)}} & 900.000 \\
+6 & 1,830.013 & \texttt{\detokenize{(turn_off_stove breakfast kitchen)}} & 10.000 \\
+7 & 1,840.014 & \texttt{\detokenize{(pick_up vacuum1 kitchen)}} & 15.000 \\
+8 & 1,855.015 & \texttt{\detokenize{(vacuum_room kitchen vacuum1)}} & 300.000 \\
+9 & 2,155.016 & \texttt{\detokenize{(put_down vacuum1 kitchen)}} & 15.000 \\
+10 & 2,170.017 & \texttt{\detokenize{(pick_up mop1 kitchen)}} & 15.000 \\
+11 & 2,185.018 & \texttt{\detokenize{(floor_cleaning_process kitchen mop1)}} & 600.010 \\
+12 & 2,185.019 & \texttt{\detokenize{(mop_floor kitchen mop1)}} & 300.000 \\
+13 & 2,485.020 & \texttt{\detokenize{(floor_drying kitchen)}} & 300.000 \\
+14 & 2,485.020 & \texttt{\detokenize{(put_down mop1 kitchen)}} & 15.000 \\
+15 & 2,500.021 & \texttt{\detokenize{(navigate kitchen bedroom)}} & 60.000 \\
+16 & 2,560.022 & \texttt{\detokenize{(collect_laundry shirt2 laundry1 laundry_basket1 bedroom)}} & 180.000 \\
+17 & 2,740.023 & \texttt{\detokenize{(collect_laundry shirt1 laundry1 laundry_basket1 bedroom)}} & 180.000 \\
+18 & 2,920.024 & \texttt{\detokenize{(pick_up laundry_basket1 bedroom)}} & 15.000 \\
+19 & 2,935.025 & \texttt{\detokenize{(navigate bedroom kitchen)}} & 60.000 \\
+20 & 2,995.026 & \texttt{\detokenize{(navigate kitchen laundry_room)}} & 40.000 \\
+21 & 3,035.027 & \texttt{\detokenize{(put_down laundry_basket1 laundry_room)}} & 15.000 \\
+22 & 3,050.028 & \texttt{\detokenize{(load_washer laundry1 laundry_basket1 laundry_room)}} & 120.000 \\
+23 & 3,170.029 & \texttt{\detokenize{(washer_process laundry1 laundry_room)}} & 1810.010 \\
+24 & 3,170.030 & \texttt{\detokenize{(start_washer laundry1 laundry_room)}} & 10.000 \\
+25 & 3,180.031 & \texttt{\detokenize{(washing_cycle laundry1)}} & 1800.000 \\
+26 & 3,180.031 & \texttt{\detokenize{(navigate laundry_room kitchen)}} & 40.000 \\
+27 & 3,220.032 & \texttt{\detokenize{(plate_meal breakfast pot1 tray_breakfast kitchen)}} & 120.000 \\
+28 & 3,340.033 & \texttt{\detokenize{(load_dishwasher pot1 kitchen)}} & 120.000 \\
+29 & 3,460.034 & \texttt{\detokenize{(dishwasher_process pot1 kitchen)}} & 1810.010 \\
+30 & 3,460.035 & \texttt{\detokenize{(start_dishwasher pot1 kitchen)}} & 10.000 \\
+31 & 3,470.036 & \texttt{\detokenize{(dishwashing_cycle pot1)}} & 1800.000 \\
+32 & 5,270.045 & \texttt{\detokenize{(unload_dishwasher pot1 kitchen)}} & 120.000 \\
+33 & 5,390.046 & \texttt{\detokenize{(store_clean_dishes pot1 kitchen)}} & 120.000 \\
+34 & 5,510.047 & \texttt{\detokenize{(navigate kitchen laundry_room)}} & 40.000 \\
+35 & 5,550.048 & \texttt{\detokenize{(tidy_room laundry_room)}} & 300.000 \\
+36 & 5,850.049 & \texttt{\detokenize{(transfer_to_dryer laundry1 laundry_room)}} & 120.000 \\
+37 & 5,970.050 & \texttt{\detokenize{(dryer_process laundry1 laundry_room)}} & 1810.010 \\
+38 & 5,970.051 & \texttt{\detokenize{(start_dryer laundry1 laundry_room)}} & 10.000 \\
+39 & 5,980.052 & \texttt{\detokenize{(drying_cycle laundry1)}} & 1800.000 \\
+40 & 7,780.061 & \texttt{\detokenize{(unload_dryer laundry1 laundry_basket1 laundry_room)}} & 120.000 \\
+41 & 7,900.062 & \texttt{\detokenize{(fold_laundry shirt2 laundry1 laundry_basket1 laundry_room)}} & 300.000 \\
+42 & 8,200.063 & \texttt{\detokenize{(fold_laundry shirt1 laundry1 laundry_basket1 laundry_room)}} & 300.000 \\
+43 & 8,500.064 & \texttt{\detokenize{(pick_up laundry_basket1 laundry_room)}} & 15.000 \\
+44 & 8,515.065 & \texttt{\detokenize{(navigate laundry_room kitchen)}} & 40.000 \\
+45 & 8,555.066 & \texttt{\detokenize{(navigate kitchen bedroom)}} & 60.000 \\
+46 & 8,615.067 & \texttt{\detokenize{(put_down laundry_basket1 bedroom)}} & 15.000 \\
+47 & 8,630.068 & \texttt{\detokenize{(tidy_room bedroom)}} & 300.000 \\
+48 & 8,930.069 & \texttt{\detokenize{(store_laundry shirt2 laundry1 laundry_basket1 wardrobe1 bedroom)}} & 120.000 \\
+49 & 9,050.070 & \texttt{\detokenize{(store_laundry shirt1 laundry1 laundry_basket1 wardrobe1 bedroom)}} & 120.000 \\
+50 & 9,170.071 & \texttt{\detokenize{(navigate bedroom kitchen)}} & 60.000 \\
+51 & 9,230.072 & \texttt{\detokenize{(pick_up vacuum1 kitchen)}} & 15.000 \\
+52 & 9,245.073 & \texttt{\detokenize{(navigate kitchen laundry_room)}} & 40.000 \\
+53 & 9,285.074 & \texttt{\detokenize{(vacuum_room laundry_room vacuum1)}} & 300.000 \\
+54 & 9,585.075 & \texttt{\detokenize{(navigate laundry_room kitchen)}} & 40.000 \\
+55 & 9,625.076 & \texttt{\detokenize{(navigate kitchen bedroom)}} & 60.000 \\
+56 & 9,685.077 & \texttt{\detokenize{(vacuum_room bedroom vacuum1)}} & 300.000 \\
+57 & 9,985.078 & \texttt{\detokenize{(navigate bedroom kitchen)}} & 60.000 \\
+58 & 10,045.079 & \texttt{\detokenize{(put_down vacuum1 kitchen)}} & 15.000 \\
+59 & 10,060.080 & \texttt{\detokenize{(pick_up shopping_bag1 kitchen)}} & 15.000 \\
+60 & 10,075.081 & \texttt{\detokenize{(navigate kitchen entrance)}} & 30.000 \\
+61 & 10,105.082 & \texttt{\detokenize{(navigate entrance shop)}} & 600.000 \\
+62 & 10,705.083 & \texttt{\detokenize{(put_down shopping_bag1 shop)}} & 15.000 \\
+63 & 10,720.084 & \texttt{\detokenize{(collect_groceries groceries1 shopping_bag1 shop)}} & 600.000 \\
+64 & 11,320.085 & \texttt{\detokenize{(pay_for_groceries groceries1 shop)}} & 60.000 \\
+65 & 11,380.086 & \texttt{\detokenize{(pick_up shopping_bag1 shop)}} & 15.000 \\
+66 & 11,395.087 & \texttt{\detokenize{(navigate shop entrance)}} & 600.000 \\
+67 & 11,995.088 & \texttt{\detokenize{(navigate entrance kitchen)}} & 30.000 \\
+68 & 12,025.089 & \texttt{\detokenize{(put_down shopping_bag1 kitchen)}} & 15.000 \\
+69 & 12,040.090 & \texttt{\detokenize{(store_groceries groceries1 shopping_bag1 kitchen)}} & 180.000 \\
+70 & 28,800.001 & \texttt{\detokenize{(prepare_ingredients dinner kitchen)}} & 600.000 \\
+71 & 29,400.002 & \texttt{\detokenize{(cooking_process dinner pot1 kitchen)}} & 930.010 \\
+72 & 29,400.003 & \texttt{\detokenize{(start_cooking dinner kitchen)}} & 30.000 \\
+73 & 29,430.004 & \texttt{\detokenize{(cooking_cycle dinner kitchen)}} & 900.000 \\
+74 & 29,430.004 & \texttt{\detokenize{(pick_up mop1 kitchen)}} & 15.000 \\
+75 & 29,445.005 & \texttt{\detokenize{(navigate kitchen laundry_room)}} & 40.000 \\
+76 & 29,485.006 & \texttt{\detokenize{(floor_cleaning_process laundry_room mop1)}} & 600.010 \\
+77 & 29,485.007 & \texttt{\detokenize{(mop_floor laundry_room mop1)}} & 300.000 \\
+78 & 29,785.008 & \texttt{\detokenize{(navigate laundry_room kitchen)}} & 40.000 \\
+79 & 29,785.015 & \texttt{\detokenize{(floor_drying laundry_room)}} & 300.000 \\
+80 & 29,825.009 & \texttt{\detokenize{(navigate kitchen bedroom)}} & 60.000 \\
+81 & 29,885.010 & \texttt{\detokenize{(floor_cleaning_process bedroom mop1)}} & 600.010 \\
+82 & 29,885.011 & \texttt{\detokenize{(mop_floor bedroom mop1)}} & 300.000 \\
+83 & 30,185.012 & \texttt{\detokenize{(navigate bedroom kitchen)}} & 60.000 \\
+84 & 30,185.019 & \texttt{\detokenize{(floor_drying bedroom)}} & 300.000 \\
+85 & 30,245.013 & \texttt{\detokenize{(put_down mop1 kitchen)}} & 15.000 \\
+86 & 30,330.013 & \texttt{\detokenize{(turn_off_stove dinner kitchen)}} & 10.000 \\
+87 & 30,340.014 & \texttt{\detokenize{(pick_up vacuum1 kitchen)}} & 15.000 \\
+88 & 30,355.015 & \texttt{\detokenize{(vacuum_room kitchen vacuum1)}} & 300.000 \\
+89 & 30,655.016 & \texttt{\detokenize{(put_down vacuum1 kitchen)}} & 15.000 \\
+90 & 30,670.017 & \texttt{\detokenize{(pick_up mop1 kitchen)}} & 15.000 \\
+91 & 30,685.018 & \texttt{\detokenize{(floor_cleaning_process kitchen mop1)}} & 600.010 \\
+92 & 30,685.019 & \texttt{\detokenize{(mop_floor kitchen mop1)}} & 300.000 \\
+93 & 30,985.020 & \texttt{\detokenize{(put_down mop1 kitchen)}} & 15.000 \\
+94 & 30,985.027 & \texttt{\detokenize{(floor_drying kitchen)}} & 300.000 \\
+95 & 31,000.021 & \texttt{\detokenize{(plate_meal dinner pot1 tray_dinner kitchen)}} & 120.000 \\
+96 & 31,120.022 & \texttt{\detokenize{(load_dishwasher pot1 kitchen)}} & 120.000 \\
+97 & 31,240.023 & \texttt{\detokenize{(dishwasher_process pot1 kitchen)}} & 1810.010 \\
+98 & 31,240.024 & \texttt{\detokenize{(start_dishwasher pot1 kitchen)}} & 10.000 \\
+99 & 31,250.025 & \texttt{\detokenize{(dishwashing_cycle pot1)}} & 1800.000 \\
+100 & 33,050.034 & \texttt{\detokenize{(unload_dishwasher pot1 kitchen)}} & 120.000 \\
+101 & 33,170.035 & \texttt{\detokenize{(store_clean_dishes pot1 kitchen)}} & 120.000 \\
+\end{longtable}
+\endgroup

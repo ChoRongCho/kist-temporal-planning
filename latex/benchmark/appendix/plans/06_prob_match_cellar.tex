@@ -1,0 +1,39 @@
+\subsection{Prob Match Cellar p3의 전체 계획}
+\label{app:plan-06_prob_match_cellar}
+
+성냥 세 개를 켜고 세 퓨즈를 각각 수리하는 전체 계획이다.
+퓨즈 수리는 모델 시각 2.001초에 모두 끝나지만,
+Offline 전체 계획의 종료 시각은 성냥의 점화 행동이 끝나는 5초다.
+이는 목표 충족 시 배경 행동을 남기고 종료할 수 있는 원본 MDP의 종료 기준과 구분한다.
+
+행동 수는 6개이고 모델의 전체 계획 길이는 5.000초다.
+원문 파일은 \path{data/prob_match_cellar_offline_p3.plan}이다.
+각 행은 원래 파일의 한 행동이며 시작 시각과 지속시간을 초 단위로 표시한다.
+
+\begingroup
+\footnotesize
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt plus 1fill}
+\begin{longtable}{@{}rr>{\raggedright\arraybackslash}p{10.0cm}r@{}}
+\toprule
+\textbf{번호} & \textbf{시작(초)} & \textbf{행동과 인자} & \textbf{지속(초)} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{Prob Match Cellar p3 전체 계획 (계속)} \\
+\toprule
+\textbf{번호} & \textbf{시작(초)} & \textbf{행동과 인자} & \textbf{지속(초)} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{다음 쪽에 계속} \\
+\endfoot
+\bottomrule
+\endlastfoot
+1 & 0.000 & \texttt{\detokenize{(light_match_m0 m0)}} & 5.000 \\
+2 & 0.000 & \texttt{\detokenize{(light_match_m1 m1)}} & 5.000 \\
+3 & 0.000 & \texttt{\detokenize{(light_match_m2 m2)}} & 5.000 \\
+4 & 0.001 & \texttt{\detokenize{(mend_fuse_m0_f2 m0 f2)}} & 2.000 \\
+5 & 0.001 & \texttt{\detokenize{(mend_fuse_m1_f1 m1 f1)}} & 2.000 \\
+6 & 0.001 & \texttt{\detokenize{(mend_fuse_m2_f0 m2 f0)}} & 2.000 \\
+\end{longtable}
+\endgroup
