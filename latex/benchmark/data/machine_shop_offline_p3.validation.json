@@ -1,0 +1,106 @@
+{
+  "status": "replayed",
+  "action_count": 22,
+  "goal_count": 12,
+  "makespan_seconds": 17.003,
+  "action_counts": {
+    "buyimmersion_m1": 1,
+    "move_x3_m2_m1__case1": 1,
+    "move_x1_m0_m3__case1": 1,
+    "buyimmersion_m3": 1,
+    "place_x2_m2": 1,
+    "place_x0_m0": 1,
+    "grind_x2_m2": 2,
+    "grind_x0_m0": 2,
+    "place_x3_m1": 1,
+    "place_x1_m3": 1,
+    "lathe_x2_m2": 1,
+    "lathe_x0_m0": 1,
+    "polish_x3_m1": 1,
+    "polish_x1_m3": 1,
+    "immersionpaint_x3_m1": 1,
+    "immersionpaint_x1_m3": 1,
+    "move_x2_m2_m3__case2": 1,
+    "move_x0_m0_m2__case2": 1,
+    "move_x3_m1_m0__case2": 1,
+    "move_x1_m3_m1__case2": 1
+  },
+  "final_water_delivered": {},
+  "final_basket_counts": {},
+  "meal_completion": {},
+  "hard_within_constraints": [
+    {
+      "time": 27.0,
+      "condition": [
+        "and",
+        [
+          "free",
+          "m0"
+        ],
+        [
+          "free",
+          "m1"
+        ],
+        [
+          "free",
+          "m2"
+        ],
+        [
+          "free",
+          "m3"
+        ],
+        [
+          "painted",
+          "x1"
+        ],
+        [
+          "painted",
+          "x3"
+        ],
+        [
+          "polished",
+          "x1"
+        ],
+        [
+          "polished",
+          "x3"
+        ],
+        [
+          "shaped",
+          "x0"
+        ],
+        [
+          "shaped",
+          "x2"
+        ],
+        [
+          "smooth",
+          "x0"
+        ],
+        [
+          "smooth",
+          "x2"
+        ]
+      ],
+      "satisfied": true
+    }
+  ],
+  "checks": [
+    "start/end conditions",
+    "invariants at all happenings",
+    "endpoint no-moving-target and write conflicts",
+    "robot serialization",
+    "numeric capacities",
+    "all final goals",
+    "actual water targets",
+    "actual empty baskets",
+    "watering interval"
+  ],
+  "limitations": [
+    "custom replay, not VAL certification"
+  ],
+  "input_sha256": {
+    "benchmark/01_offline/05_machine_shop/domain.pddl": "266848b491cccdf7b88ee2462cf044242f917f230341e70eb1c1c2e2e37d37e2",
+    "benchmark/01_offline/05_machine_shop/instance/p3.pddl": "fdc8e00df0b6476c0700ef5f45f8f38b5f6919fa7697332355aa429dc5c15d4a"
+  }
+}

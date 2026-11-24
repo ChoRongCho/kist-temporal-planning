@@ -1,0 +1,79 @@
+{
+  "status": "replayed",
+  "action_count": 101,
+  "goal_count": 38,
+  "makespan_seconds": 33290.035,
+  "action_counts": {
+    "tidy_room": 3,
+    "prepare_ingredients": 2,
+    "cooking_process": 2,
+    "start_cooking": 2,
+    "cooking_cycle": 2,
+    "turn_off_stove": 2,
+    "pick_up": 10,
+    "vacuum_room": 4,
+    "put_down": 10,
+    "floor_cleaning_process": 4,
+    "mop_floor": 4,
+    "floor_drying": 4,
+    "navigate": 20,
+    "collect_laundry": 2,
+    "load_washer": 1,
+    "washer_process": 1,
+    "start_washer": 1,
+    "washing_cycle": 1,
+    "plate_meal": 2,
+    "load_dishwasher": 2,
+    "dishwasher_process": 2,
+    "start_dishwasher": 2,
+    "dishwashing_cycle": 2,
+    "unload_dishwasher": 2,
+    "store_clean_dishes": 2,
+    "transfer_to_dryer": 1,
+    "dryer_process": 1,
+    "start_dryer": 1,
+    "drying_cycle": 1,
+    "unload_dryer": 1,
+    "fold_laundry": 2,
+    "store_laundry": 2,
+    "collect_groceries": 1,
+    "pay_for_groceries": 1,
+    "store_groceries": 1
+  },
+  "final_water_delivered": {},
+  "final_basket_counts": {
+    "laundry_basket1": 0.0
+  },
+  "meal_completion": {
+    "breakfast": {
+      "plating_start": 3220.032,
+      "plated_at": 3340.032,
+      "deadline": 3600
+    },
+    "dinner": {
+      "plating_start": 31000.021,
+      "plated_at": 31120.021,
+      "deadline": 32400
+    }
+  },
+  "hard_within_constraints": [],
+  "checks": [
+    "start/end conditions",
+    "invariants at all happenings",
+    "endpoint no-moving-target and write conflicts",
+    "robot serialization",
+    "numeric capacities",
+    "all final goals",
+    "actual water targets",
+    "actual empty baskets",
+    "watering interval",
+    "breakfast and dinner plating deadlines (independent intent check)"
+  ],
+  "limitations": [
+    "custom replay, not VAL certification"
+  ],
+  "input_sha256": {
+    "benchmark/01_offline/02_butler/domain.pddl": "2cbeaf74c22f4a88a9c6c1be4e710eea6b9060b98e37c736cab925e27fd5e3c3",
+    "benchmark/01_offline/02_butler/instance/p3.pddl": "207cfec79edd4dbc6251c486713e91ca961f42ae2db052725cd98ce9069c8a2c"
+  }
+}

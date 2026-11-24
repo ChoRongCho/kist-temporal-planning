@@ -1,0 +1,51 @@
+{
+  "status": "replayed",
+  "action_count": 105,
+  "goal_count": 36,
+  "makespan_seconds": 13880.056,
+  "action_counts": {
+    "open_hive": 1,
+    "load_basket": 7,
+    "navigate": 21,
+    "water-cycle-final": 3,
+    "press_water_switch": 4,
+    "pick_tomato": 17,
+    "discard_tomato": 2,
+    "place_in_basket": 15,
+    "unload_basket": 7,
+    "place_basket": 7,
+    "pack_tomato": 15,
+    "water-cycle-repeat": 1,
+    "automatic-cooldown": 1,
+    "close_hive": 1,
+    "send_box_to_conveyor": 3
+  },
+  "final_water_delivered": {
+    "stem1": 2.0,
+    "stem2": 1.0,
+    "stem3": 1.0
+  },
+  "final_basket_counts": {
+    "basket1": 0.0
+  },
+  "meal_completion": {},
+  "hard_within_constraints": [],
+  "checks": [
+    "start/end conditions",
+    "invariants at all happenings",
+    "endpoint no-moving-target and write conflicts",
+    "robot serialization",
+    "numeric capacities",
+    "all final goals",
+    "actual water targets",
+    "actual empty baskets",
+    "watering interval"
+  ],
+  "limitations": [
+    "custom replay, not VAL certification"
+  ],
+  "input_sha256": {
+    "benchmark/01_offline/01_tomato/domain.pddl": "dcdce7002762230a8d5ef015467a4be6c38546a30b5ad937eee884040456f3c5",
+    "benchmark/01_offline/01_tomato/instance/p3.pddl": "e3e622fbfd900b5ba47e73f0361e00096c49c832c5ca688feafab33f0916b594"
+  }
+}

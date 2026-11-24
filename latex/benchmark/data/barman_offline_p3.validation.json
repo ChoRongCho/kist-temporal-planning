@@ -1,0 +1,39 @@
+{
+  "status": "replayed",
+  "action_count": 13,
+  "goal_count": 8,
+  "makespan_seconds": 32.012,
+  "action_counts": {
+    "grasp": 2,
+    "fill-shot": 2,
+    "pour-first": 1,
+    "clean-shot": 2,
+    "pour-second": 1,
+    "leave": 2,
+    "shake": 1,
+    "handover": 1,
+    "serve": 1
+  },
+  "final_water_delivered": {},
+  "final_basket_counts": {},
+  "meal_completion": {},
+  "hard_within_constraints": [],
+  "checks": [
+    "start/end conditions",
+    "invariants at all happenings",
+    "endpoint no-moving-target and write conflicts",
+    "robot serialization",
+    "numeric capacities",
+    "all final goals",
+    "actual water targets",
+    "actual empty baskets",
+    "watering interval"
+  ],
+  "limitations": [
+    "custom replay, not VAL certification"
+  ],
+  "input_sha256": {
+    "benchmark/01_offline/03_barman/domain.pddl": "6585cc2f0b5977bc907701b27b9e8697af7ce58eaaec3223e6acee0cabd958cd",
+    "benchmark/01_offline/03_barman/instance/p3.pddl": "db24a85588699d71200c7707d5672af3ccaa1d44e4a9df378de3bdb118c3710b"
+  }
+}
