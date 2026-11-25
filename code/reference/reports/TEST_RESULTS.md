@@ -39,7 +39,7 @@ python3 code/tools/compare_baselines.py \
   --iterations 1000 --depth 60 --search-time 1 --seeds 0
 ```
 
-각 planner는 다른 folder의 `main.py`를 별도 프로세스로 실행한다. `code/results/`에 각 실행의 전체 trace와 `summary.json`을 쓴다. 기준 입력 해시와 이번 실행의 compact 결과는 [verification.json](verification.json)에 보관했다.
+각 planner는 다른 folder의 `main.py`를 별도 프로세스로 실행한다. `results/`에 각 실행의 전체 trace와 `summary.json`을 쓴다. 기준 입력 해시와 이번 실행의 compact 결과는 [verification.json](verification.json)에 보관했다.
 
 ## 구현 범위
 
@@ -65,13 +65,13 @@ Hosting-1에 seed 0, 결정당 search-time 0.05초, depth 30, 새 변형 iterati
 
 다섯 실행의 domain·problem·config SHA-256이 모두 일치함을 batch runner가 검사했다. RAE-UPOM의 기본 자동 method는 각 목표 작업을 직렬 수행하므로, 요리 10초와 청소 5초를 10초 마감 안에 끝내지 못한다. 이 결과는 method 표현과 자동 생성 방식의 제한을 보여주는 것이며, 입력 연결 실패나 원 논문 RAE-UPOM의 성능 평가가 아니다.
 
-전체 trace는 `code/results/shared_data_validation/`, 입력 해시와 요약은 [verification.json](verification.json)의 `shared_data_migration`에 저장했다. 결과 폴더는 생성물로 Git에서 제외한다. 재실행 명령:
+전체 trace는 `results/shared_data_validation/`, 입력 해시와 요약은 [verification.json](verification.json)의 `shared_data_migration`에 저장했다. 결과 폴더는 생성물로 Git에서 제외한다. 재실행 명령:
 
 ```bash
 python3 code/tools/compare_baselines.py --docker \
   --instance paper/03_hosting_1 --seeds 0 \
   --search-time 0.05 --iterations 200 --depth 30 \
-  --output-dir code/results/shared_data_validation
+  --output-dir results/shared_data_validation
 ```
 
 이 공통 PDDL에는 긴급 요청을 자동으로 추가하지 않는다. JSON runtime event·cleanup은 세 새 변형에서 지원하며, TP-MCTS 두 backend에는 아직 구현되지 않았다. 같은 입력 파일을 사용해도 TP-MCTS의 native STN과 새 변형의 explicit-event 실행 의미가 완전히 같아지는 것은 아니다.

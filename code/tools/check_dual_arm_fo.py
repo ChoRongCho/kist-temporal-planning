@@ -34,18 +34,21 @@ def check(domain, problem, plan):
     positive, negative, category = (
         ('clean', 'not-clean', 'shot') if name == 'barman-fo'
         else ('cup-held', 'not-cup-held', 'cup'))
-    for fact in initial:
-        if fact[0] == category:
-            assert ((positive, fact[1]) in initial) != ((negative, fact[1]) in initial)
-    for fields in schemas.values():
-        effects = fields[':effect'][1:]
-        for _, timing, body in effects:
-            atom = body[1] if body[0] == 'not' else body
-            if atom[0] == positive:
-                complement = [negative, *atom[1:]]
-                if body[0] != 'not':
-                    complement = ['not', complement]
-                assert ['at', timing, complement] in effects
+    has_complement = name == 'cafe-fo' or any(
+        entry[0] == negative for entry in section(d, ':predicates')[1:])
+    if has_complement:
+        for fact in initial:
+            if fact[0] == category:
+                assert ((positive, fact[1]) in initial) != ((negative, fact[1]) in initial)
+        for fields in schemas.values():
+            effects = fields[':effect'][1:]
+            for _, timing, body in effects:
+                atom = body[1] if body[0] == 'not' else body
+                if atom[0] == positive:
+                    complement = [negative, *atom[1:]]
+                    if body[0] != 'not':
+                        complement = ['not', complement]
+                    assert ['at', timing, complement] in effects
 
     rows = []
     for m in re.finditer(r'^(\d+(?:\.\d+)?):\s*\(([^()]+)\)\s*\[(\d+(?:\.\d+)?)\]',
@@ -55,15 +58,22 @@ def check(domain, problem, plan):
         rows.append(dict(action=action, args=args, start=start,
                          end=round(start + float(m[3]), 6),
                          hands=sorted(hands.intersection(args))))
+    containers = {f[1] for f in initial if f[0] == 'container'}
     overlaps = []
     for i, a in enumerate(rows):
         for b in rows[i + 1:]:
             if min(a['end'], b['end']) - max(a['start'], b['start']) <= 1e-7:
                 continue
             assert not set(a['hands']).intersection(b['hands']), ('hand conflict', a, b)
+            if name == 'barman-fo':
+                assert not containers.intersection(a['args'], b['args']), ('container conflict', a, b)
             overlaps.append(dict(first=a, second=b))
 
-    checks = ['per-hand action exclusion', 'complement facts and effects']
+    checks = ['per-hand action exclusion']
+    if name == 'barman-fo':
+        checks.append('per-container action exclusion')
+    if has_complement:
+        checks.append('complement facts and effects')
     if name == 'cafe-fo':
         cups = {f[1] for f in initial if f[0] == 'cup'}
         assert all(('cup-on-table', c) in initial for c in cups)

@@ -1,9 +1,10 @@
 # 2026-11-20 프로젝트 경로 정리
 
-현재 실험은 루트 [benchmark](../benchmark/README.md)의 FO 6개·PO 6개와 [run/run_po.sh](../run/run_po.sh)를 사용한다. 과거 연구노트·JSON 실행 기록의 경로와 해시는 수정하지 않고 아래 이동표로 해석한다.
+현재 실험은 루트 [benchmark](../benchmark/README.md)의 FO 6개·PO 6개와 [run/run_pomdp.sh](../run/run_pomdp.sh)를 사용한다. 과거 연구노트·JSON 실행 기록의 경로와 해시는 수정하지 않고 아래 이동표로 해석한다.
 
 | 이전 | 현재 |
 |---|---|
+| code/results | results |
 | code/data/benchmarks/03_tomato_po | benchmark/03_pomdp/01_tomato |
 | code/data/benchmarks/04_butler_po | benchmark/03_pomdp/02_butler |
 | code/data/benchmarks/09_barman_po | benchmark/03_pomdp/03_barman |
@@ -25,7 +26,7 @@
 | code/benchmark_domains.py | code/tools/benchmark_domains.py |
 | code/render_benchmark_report.py | code/tools/render_benchmark_report.py |
 
-현재 두 C++ 구현 `code/01_TP_MCTS_CPP`, `code/09_POMCP_cpp`는 옮기지 않았다. `code/data/paper`, `code/data/baselines`와 과거 `code/results`도 유지한다. 테스트 대상·구현·실행 설정·결과의 위치를 분리했다. `run/`에는 shell script만 둔다.
+현재 두 C++ 구현 `code/01_TP_MCTS_CPP`, `code/09_POMCP_cpp`는 옮기지 않았다. `code/data/paper`, `code/data/baselines`는 기존 위치에 있다. 실행 결과는 프로젝트 루트의 `results/`에 모은다. 테스트 대상·구현·실행 설정·결과의 위치를 분리했다. `run/`에는 shell script만 둔다.
 
 모델 파일은 복제하지 않고 이동했다. 도메인의 확률·목표·시간창·duration을 변경하는 정리는 하지 않았다. Butler에 공개 category 목록을 선언하고 YAML 입력기가 공개 불변 travel-time을 읽도록 확장했다. 시작 효과로 성립하는 유지조건과 달력에서 바뀌는 전제조건을 잘못 처리하던 실행기/grounder 버그도 별도로 수정했다.
 
@@ -41,4 +42,16 @@
 
 ## run/ 정리
 
-현재 단계에 필요한 shell 5개만 남긴다: `run_optic_fo.sh`, `run_tp_mcts_fo.sh`, `run_po.sh`, `run_tp_mcts_po.sh`, `build_tp_mcts_cpp.sh`. 비교 wrapper 3개·과거 MDP 환경 wrapper·과거 Tomato online wrapper·중복 POMCP wrapper·별도 PO 환경 wrapper를 제거했다. Python 비교·재생 도구는 그대로 두고, PO 재생은 공통 `run_po.sh --replay`로 통합한다.
+현재 단계에 필요한 shell 5개만 남긴다: `run_offline.sh`, `run_mdp.sh`, `run_pomdp.sh`, `run_tp_mcts_po.sh`, `build_tp_mcts_cpp.sh`. 비교 wrapper 3개·과거 MDP 환경 wrapper·과거 Tomato online wrapper·중복 POMCP wrapper·별도 PO 환경 wrapper를 제거했다. Python 비교·재생 도구는 그대로 두고, PO 재생은 공통 `run_pomdp.sh --replay`로 통합한다.
+
+## 2026-11-25 실행 스크립트 이름
+
+기본 실행 스크립트 이름을 벤치마크의 세 단계와 맞췄다. 각 파일의 상단 설정, 전달 인자와 실행 대상은 유지한다.
+
+| 이전 이름 | 현재 이름 | 실행 대상 |
+|---|---|---|
+| `run/run_optic_fo.sh` | `run/run_offline.sh` | OPTIC, `01_offline` |
+| `run/run_tp_mcts_fo.sh` | `run/run_mdp.sh` | TP-MCTS, `02_mdp` |
+| `run/run_po.sh` | `run/run_pomdp.sh` | POMCP, `03_pomdp` |
+
+과거 연구노트·실험 기록의 이전 이름은 이 표로 해석한다. `run_tp_mcts_po.sh`는 별도 PTRPG/STN 실험이며 기본 POMDP 실행과 구분한다. `build_tp_mcts_cpp.sh`는 빌드 도우미다.

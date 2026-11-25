@@ -56,7 +56,7 @@ class POEntryPointTest(unittest.TestCase):
 
     def test_common_shell_checks_butler_and_keeps_canonical_summary_identity(self):
         with tempfile.TemporaryDirectory() as tmp:
-            result = subprocess.run(['bash', str(ROOT/'run/run_po.sh'), 'butler_po', 'p1',
+            result = subprocess.run(['bash', str(ROOT/'run/run_pomdp.sh'), 'butler_po', 'p1',
                                      '--check-input', '--output', tmp],
                                     cwd='/tmp', text=True, capture_output=True, timeout=15)
             self.assertEqual(result.returncode, 0, result.stdout+result.stderr)

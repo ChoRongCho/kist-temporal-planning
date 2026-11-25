@@ -20,7 +20,10 @@ if ! "$PYTHON" -c 'import cmake, ninja, ziglang' 2>/dev/null; then
 fi
 cmake_binary="$("$PYTHON" -c 'import cmake; print(cmake.CMAKE_BIN_DIR + "/cmake")')"
 ninja_binary="$("$PYTHON" -c 'import pathlib,ninja; candidates=[pathlib.Path(ninja.__file__).parent.parent/"bin/ninja"]; candidates += [pathlib.Path(ninja.BIN_DIR)/"ninja"] if ninja.BIN_DIR else []; print(next(p for p in candidates if p.is_file()))')"
-"$cmake_binary" --fresh -S code/01_TP_MCTS_CPP -B "$BUILD_DIR" -G Ninja \
+# Zig's standard-library probe can write a file named "-" in the current directory.
+mkdir -p "$BUILD_DIR"
+build_path="$(cd -- "$BUILD_DIR" && pwd)"
+"$cmake_binary" -E chdir "$build_path" "$cmake_binary" --fresh -S "$project_root/code/01_TP_MCTS_CPP" -B "$build_path" -G Ninja \
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_TOOLCHAIN_FILE="$project_root/code/01_TP_MCTS_CPP/cmake/zig-toolchain.cmake" \
   -DPython3_EXECUTABLE="$(command -v "$PYTHON")" \

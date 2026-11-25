@@ -4,7 +4,7 @@
 
 원본: [taliBerman5/TP_MCTS](https://github.com/taliBerman5/TP_MCTS), 커밋 `b47cf68e2bc1a4ca5a2761f985a9fbfe3630f239`.
 
-**이 문서의 초기 결정적 부분집합 기록은 후속 마이그레이션으로 보완했다.** 현재는 원본 확률 전이·확률 PTRPG·확률 결과별 트리·순간 행동·max를 C++에 구현했다. [현재 구현 설명](MIGRATION.md), [25개 × 세 선택 방식 대조](../results/tp_mcts_upstream/audit_3o4566dm/REPORT.md)를 따른다. 아래의 18개 미지원 결과는 수정 전 감사를 보존한 것이다.
+**이 문서의 초기 결정적 부분집합 기록은 후속 마이그레이션으로 보완했다.** 현재는 원본 확률 전이·확률 PTRPG·확률 결과별 트리·순간 행동·max를 C++에 구현했다. [현재 구현 설명](MIGRATION.md), [25개 × 세 선택 방식 대조](../../results/tp_mcts_upstream/audit_3o4566dm/REPORT.md)를 따른다. 아래의 18개 미지원 결과는 수정 전 감사를 보존한 것이다.
 
 ## 받아온 원본
 
@@ -25,7 +25,7 @@
 
 기존 C++의 `src/search.cc`, `heuristic.cc`, `values.cc`, `stn.cc`, `model.cc` 기준 경로를 새로 받은 원본과 직접 대조했다. MCTS·값 갱신·PTRPG를 임의의 새 식으로 고치지 않고 이 기준 코어를 기본 FO 경로에 연결했다. `src/search.cc`와 STN/model에는 TIL 초기화와 PDDL 끝점 간격을 위한 **입력 옵션**을 추가했다. 해당 옵션이 없는 Boolean 기준 모델의 동작은 그대로 유지했다.
 
-이전 구현은 `--experimental-online`으로만 접근한다. 기본 `--online`과 `run/run_tp_mcts_fo.sh`는 `TPMCTS_PROCESS1` 원본 코어를 사용한다. `src/online_search.cc`의 맞춤 보상이나 도메인 agenda는 새 경로에서 사용하지 않는다.
+이전 구현은 `--experimental-online`으로만 접근한다. 기본 `--online`과 `run/run_mdp.sh`는 `TPMCTS_PROCESS1` 원본 코어를 사용한다. `src/online_search.cc`의 맞춤 보상이나 도메인 agenda는 새 경로에서 사용하지 않는다.
 
 ## 바꾸지 않은 원본 동작
 
@@ -57,7 +57,7 @@
 6. 급수는 start, 바구니 증가는 end에 적용되는지, 용량 초과 변환이 없는지 검사.
 7. 첫 선택이 달력 종료 이벤트인 작은 문제를 끝까지 풀고 원본 PDDL 재생 검사.
 
-차등 비교 필드는 상태·합법 행동·PTRPG 점수·STN 구간·선택 행동·방문 수·역전파 값·확정 시각·상태 전이다. [검사 요약](../results/tp_mcts_alignment_20261110/comparison.json), [검사 로그](../results/tp_mcts_alignment_20261110/parity.log).
+차등 비교 필드는 상태·합법 행동·PTRPG 점수·STN 구간·선택 행동·방문 수·역전파 값·확정 시각·상태 전이다. [검사 요약](../../results/tp_mcts_alignment_20261110/comparison.json), [검사 로그](../../results/tp_mcts_alignment_20261110/parity.log).
 
 이전 명시적 실험 모드의 검사 17개도 통과했지만, 그것을 원본 알고리즘 동등성 검사의 일부로 세지 않는다. 현재 체크아웃에 없는 과거 루트 `benchmark/`를 요구하는 전체 suite는 통과를 주장하지 않는다.
 
@@ -75,4 +75,4 @@
 
 결정적 7개를 결정당 고정 16회·깊이 30으로 두 선택 모드에서 비교한 14개 경우는 모두 일치했다. 이 중 Hosting-1 earliest는 양쪽의 같은 탐색 실패가 일치한 경우다. 나머지는 목표에 도달할 때까지 대조했다. 이는 고정된 실행 경로에서의 차등 검사이며 모든 상태·모든 반복 수에 대한 증명은 아니다.
 
-별도로 root-interval, 결정당 1초, seed 0으로 Python/C++ 실제 실행을 비교했다. 같은 벽시계 예산은 같은 검색 반복 수를 보장하지 않으므로 행동이나 성공 여부가 달라질 수 있다. 논문의 100회 반복·10초 예산 실험은 수행하지 않았다. [전체 25개 결과·로그·설정](../results/tp_mcts_upstream/audit_jpn5l43x/REPORT.md).
+별도로 root-interval, 결정당 1초, seed 0으로 Python/C++ 실제 실행을 비교했다. 같은 벽시계 예산은 같은 검색 반복 수를 보장하지 않으므로 행동이나 성공 여부가 달라질 수 있다. 논문의 100회 반복·10초 예산 실험은 수행하지 않았다. [전체 25개 결과·로그·설정](../../results/tp_mcts_upstream/audit_jpn5l43x/REPORT.md).

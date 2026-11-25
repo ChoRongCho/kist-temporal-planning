@@ -2,20 +2,20 @@
 
 저자 원본 `C_MCTS`를 C++로 옮긴다. **확률 상태 전이·확률 결과별 트리 분기·샘플링 PTRPG·순간 행동·start/end·STN·earliest/root-interval/max**를 C++ 프로세스에서 실행한다. Python은 입력 생성·grounding·모델 컴파일과 프로세스 제어를 맡는다. 원본 확률 함수를 매 검색 단계 Python으로 호출하거나 Python 검색기로 대체하지 않는다. 이전 맞춤 UCT는 `--experimental-online`에 남아 있다.
 
-2026-11-11 원본 `Fraction`과 수 연산을 기준으로 다시 이식했다. 직전 수정에 임의로 넣었던 시간 격자·범위 제한·반올림은 제거했다. STN은 임의 정밀도 유리수로, 구간 경계는 원본의 Fraction/float 구분을 보존해 계산한다. [현재 구현·검사](../results/tp_mcts_fraction_port_20261111/REPORT.md). 이전의 밀리초 격자 수정은 철회된 구현 기록이며 현재 동작이 아니다.
+2026-11-11 원본 `Fraction`과 수 연산을 기준으로 다시 이식했다. 직전 수정에 임의로 넣었던 시간 격자·범위 제한·반올림은 제거했다. STN은 임의 정밀도 유리수로, 구간 경계는 원본의 Fraction/float 구분을 보존해 계산한다. [현재 구현·검사](../../results/tp_mcts_fraction_port_20261111/REPORT.md). 이전의 밀리초 격자 수정은 철회된 구현 기록이며 현재 동작이 아니다.
 
 ## 원본과 비교 근거
 
 - 저장소: [taliBerman5/TP_MCTS](https://github.com/taliBerman5/TP_MCTS)
 - 고정 커밋: `b47cf68e2bc1a4ca5a2761f985a9fbfe3630f239`
 - 직접 받은 원본 코드: `code/reference/01_TP_MCTS_UPSTREAM/` — 101개 파일의 Git blob 해시 검증. Git clone이 아니라 GitHub 연결 도구를 통한 커밋 고정 스냅샷이다. 생성 pickle·실험 로그·논문 PDF는 제외했다.
-- [파일별 원본 해시](upstream_source.json), [원본 대조와 변경 설명](UPSTREAM_ALIGNMENT.md), [차등 검사 결과](../results/tp_mcts_alignment_20261110/comparison.json)
+- [파일별 원본 해시](upstream_source.json), [원본 대조와 변경 설명](UPSTREAM_ALIGNMENT.md), [차등 검사 결과](../../results/tp_mcts_alignment_20261110/comparison.json)
 
 런타임의 Python 모델 변환 지원 코드는 원본에서 패키지 namespace만 바꾼 `vendor_model`을 사용한다. 포함된 73개 Python 파일 전체가 GitHub 원본과 namespace를 제외하고 일치하는지도 검사한다. 탐색 자체는 C++ 프로세스에서 수행한다.
 
-처음 구현은 결정적 7개만 지원했고 나머지 18개를 거부해 사용자 요청을 충족하지 못했다. 그 제한을 보완해 원본 25개 입력의 확률 함수와 NASA Rover의 순간 행동을 지원한다. [확률 마이그레이션 설명](MIGRATION.md), [25개 × 세 선택 방식 대조](../results/tp_mcts_upstream/audit_3o4566dm/REPORT.md). 이전의 [18개 미지원 감사 결과](../results/tp_mcts_upstream/audit_jpn5l43x/REPORT.md)는 수정 전 기록이다.
+처음 구현은 결정적 7개만 지원했고 나머지 18개를 거부해 사용자 요청을 충족하지 못했다. 그 제한을 보완해 원본 25개 입력의 확률 함수와 NASA Rover의 순간 행동을 지원한다. [확률 마이그레이션 설명](MIGRATION.md), [25개 × 세 선택 방식 대조](../../results/tp_mcts_upstream/audit_3o4566dm/REPORT.md). 이전의 [18개 미지원 감사 결과](../../results/tp_mcts_upstream/audit_jpn5l43x/REPORT.md)는 수정 전 기록이다.
 
-[C++ 75개 전체 실행과 원본 MDP/STN 재생](../results/tp_mcts_upstream/native_replay_734pxgoo/REPORT.md)은 목표 도달 62개·탐색 실패 13개이며, 모든 실행의 선택·확률 결과·시각·목표 상태 검사가 통과했다. 고정 16회 검색의 결과이며 1초 예산 성공률과 구분한다.
+[C++ 75개 전체 실행과 원본 MDP/STN 재생](../../results/tp_mcts_upstream/native_replay_734pxgoo/REPORT.md)은 목표 도달 62개·탐색 실패 13개이며, 모든 실행의 선택·확률 결과·시각·목표 상태 검사가 통과했다. 고정 16회 검색의 결과이며 1초 예산 성공률과 구분한다.
 
 확률 함수는 입력 컴파일 시 Boolean 상태 조건별 결과 분포로 변환한다. 원본의 상태 조회·결과 순서·독립 효과 그룹·동시 add/delete 우선순위를 보존한다. NumPy `RandomState`와 CPython `Random`의 서로 다른 MT19937 스트림도 C++에서 구현한다. 원본 입력에 쓰이지 않는 임의의 Python callback 문법 전체를 지원하는 것은 아니다. PO belief 검색, 확률 duration, 다른 baseline인 combination/RTDP는 이 TP-MCTS 마이그레이션의 대상이 아니다.
 
@@ -53,25 +53,25 @@ TEMPORAL_DOCKER_IMAGE=tp-mcts:local ./run_docker.sh python3 -B code/tools/verify
 
 목표가 참이면 실행 중인 행동이 있어도 종료하는 원본 규칙과 STN 실행 시각을 사용한다. 사후 retiming은 하지 않는다. `plan.txt`는 시작·종료·순간 행동의 이벤트 기록이며 실패하면 부분 기록이다. 벽시계 `--time-limit`는 결정 사이에서 확인한다. 아래 FO 경로의 `--decision-limit` watchdog과 구분한다.
 
-기존 PDDL 경로는 JSON을 읽지 않아 확률 효과가 누락되었다. 이전의 생성기 직접 비교는 이 파일 입력 경로를 검증한 결과가 아니었다. [PDDL 왕복 변환 검증](../results/tp_mcts_pddl_roundtrip_20261111/REPORT.md)은 두 모델을 독립적으로 만들고 상태·확률 분포·검색 값·행동·실행 시각을 대조한다. 같은 seed·고정 반복 수에서도 탐색 실패가 양쪽에 일치할 수 있으며, 성공률 실험과 구분한다.
+기존 PDDL 경로는 JSON을 읽지 않아 확률 효과가 누락되었다. 이전의 생성기 직접 비교는 이 파일 입력 경로를 검증한 결과가 아니었다. [PDDL 왕복 변환 검증](../../results/tp_mcts_pddl_roundtrip_20261111/REPORT.md)은 두 모델을 독립적으로 만들고 상태·확률 분포·검색 값·행동·실행 시각을 대조한다. 같은 seed·고정 반복 수에서도 탐색 실패가 양쪽에 일치할 수 있으며, 성공률 실험과 구분한다.
 
 2026-11-11 검증 결과는 다음과 같다. 결정당 8회, 깊이 20, seed 0으로 비교했다.
 
 | 비교 | 결과 |
 |---|---|
 | 25개 파일 입력과 원본 모델 | 25/25 일치. 확률 조건·결과 순서 비교 2,560건 통과 |
-| [원본 모델/C++ ↔ 파일 입력/C++](../results/tp_mcts_pddl_native_roundtrip_20261111/REPORT.md) | 75/75 종료까지 일치, 전이 2,531개. 목표 도달 54개·같은 탐색 실패 21개 |
-| [원본 Python ↔ 파일 입력/C++](../results/tp_mcts_pddl_roundtrip_20261111/REPORT.md) | 71개 종료까지 일치, 전이 1,915개. 나머지 4개는 원본 Python 비교의 60초 한도 초과 |
-| [큰 입력의 Python 추가 비교](../results/tp_mcts_pddl_python_prefix_20261111/REPORT.md) | 시간 초과했던 NASA Rover(3)의 세 방식·Machine Shop(4)의 max는 각각 첫 10단계 일치. 전체 종료 검증으로 세지 않음 |
+| [원본 모델/C++ ↔ 파일 입력/C++](../../results/tp_mcts_pddl_native_roundtrip_20261111/REPORT.md) | 75/75 종료까지 일치, 전이 2,531개. 목표 도달 54개·같은 탐색 실패 21개 |
+| [원본 Python ↔ 파일 입력/C++](../../results/tp_mcts_pddl_roundtrip_20261111/REPORT.md) | 71개 종료까지 일치, 전이 1,915개. 나머지 4개는 원본 Python 비교의 60초 한도 초과 |
+| [큰 입력의 Python 추가 비교](../../results/tp_mcts_pddl_python_prefix_20261111/REPORT.md) | 시간 초과했던 NASA Rover(3)의 세 방식·Machine Shop(4)의 max는 각각 첫 10단계 일치. 전체 종료 검증으로 세지 않음 |
 
 75개는 25개 입력 × root-interval/earliest/max다. CLI에서 Hosting·Prob Conc·Prob Match Cellar를 직접 실행해 원본 Python의 검색 값·행동·시각을 비교하는 회귀 검사도 통과했다. 파일 입력 회귀 7개와 기존 원본 정합성 회귀 7개가 통과했다. 원본 소스·벤치마크 파일·C++ 검색 알고리즘은 수정하지 않았다.
 
 ### 현재 네 도메인의 완전관측 확률 YAML
 
 ```bash
-./run/run_tp_mcts_fo.sh --check-input --instances all
-./run/run_tp_mcts_fo.sh --benchmarks tomato_fo --instances p1
-./run/run_tp_mcts_fo.sh --benchmarks butler_fo barman_fo cafe_fo --instances p1
+./run/run_mdp.sh --check-input --instances all
+./run/run_mdp.sh --benchmarks tomato_fo --instances p1
+./run/run_mdp.sh --benchmarks butler_fo barman_fo cafe_fo --instances p1
 ```
 
 현재 네 YAML 도메인 입력은 `benchmark/02_mdp/01_tomato`–`04_cafe_fo`의 `domain.yaml`과 `instance/pN.yaml`이다. 대응 PO에서 초기 정보와 관측성만 바꿨으며 확률 전이·duration·목표·작업 규칙은 유지한다. `main.py --yaml-fo`는 이 폴더 내부의 `yaml_grounding.py`·`yaml_compiler.py`·`yaml_runner.py`만 사용한다. 다른 알고리즘 폴더를 import/include/link하지 않는다.
@@ -84,7 +84,7 @@ TEMPORAL_DOCKER_IMAGE=tp-mcts:local ./run_docker.sh python3 -B code/tools/verify
 - 공개 달력·필수 마감은 고정된 종료를 가진 보조 snap으로 표현한다. STN 의존성에 추가하는 시간 간격은 0이다.
 - Barman/Cafe는 작업 마감이 없으므로 STN의 전역 실행 상한도 두지 않는다. 3600초는 PTRPG 평가용 horizon이며 물리 행동을 3600초 이후에 금지하지 않는다.
 
-`yaml_validation.py`는 실제 native 실행의 각 snap을 원래 YAML 조건·효과로 독립 재생한다. 실패 복원·숫자·자동 시작·duration·cooldown·달력·마감·목표를 검사한다. 짧은 prefix 검증을 전체 목표 도달로 보고하지 않는다. 결과는 `code/results/tp_mcts_mdp/<실행>/summary.json`, 문제별 `result.json`·`trace.jsonl`·`symbols.json`·`input.native`에 둔다.
+`yaml_validation.py`는 실제 native 실행의 각 snap을 원래 YAML 조건·효과로 독립 재생한다. 실패 복원·숫자·자동 시작·duration·cooldown·달력·마감·목표를 검사한다. 짧은 prefix 검증을 전체 목표 도달로 보고하지 않는다. 결과는 `results/tp_mcts_mdp/<실행>/summary.json`, 문제별 `result.json`·`trace.jsonl`·`symbols.json`·`input.native`에 둔다.
 
 현재 스크립트의 할인율은 0.95, 선택 방식은 rootInterval, 탐색 soft 예산 1초, 실제 응답 한도 5초다. 탐색 중 모델 시계는 원본처럼 정지한다. POMCP 쪽의 설정과 자동으로 같아지는 것은 아니므로 연구 비교 시 할인율·시계·예산을 함께 기록한다. start/end snap과 POMCP의 start/advance는 결정 횟수의 단위도 다르다.
 
@@ -93,8 +93,8 @@ TEMPORAL_DOCKER_IMAGE=tp-mcts:local ./run_docker.sh python3 -B code/tools/verify
 `benchmark/02_mdp/05_machine_shop`(p1–p3), `benchmark/02_mdp/06_prob_match_cellar`(p1–p5)는 원본 PDDL·config의 바이트 동일 복사본이다. `domain.pddl` + `instance/pN.pddl` + `instance/pN.config.json`을 읽는다. 확률표는 config에 있으므로 PDDL만 실행해서는 원본 전이를 재현할 수 없다.
 
 ```bash
-./run/run_tp_mcts_fo.sh --benchmarks 05_machine_shop_fo 06_prob_match_cellar_fo --instances all --check-input
-./run/run_tp_mcts_fo.sh --benchmarks 06_prob_match_cellar_fo --instances p1
+./run/run_mdp.sh --benchmarks 05_machine_shop_fo 06_prob_match_cellar_fo --instances all --check-input
+./run/run_mdp.sh --benchmarks 06_prob_match_cellar_fo --instances p1
 ```
 
 공통 진입점 `main.py --fo`는 네 YAML에는 기존 변환기, 두 원본 FO에는 `paper_fo_runner.py`의 Bundle → 원본 모델 변환기 → native C_MCTS 경로를 선택한다. `--yaml-fo`는 기존 호환 옵션이다. 원본 FO에는 PO 검사·중간 보상을 추가하지 않고, STN이 선택한 시각과 실행 중 목표 종료 규칙을 유지한다. 자원·결정 watchdog은 공통으로 적용한다. 원본 config의 탐색 실험 설정과 현재 스크립트의 설정은 구분해 기록한다.
@@ -150,7 +150,7 @@ python3 -B -m unittest discover -s code/01_TP_MCTS_CPP/tests -p test_fo_resume.p
 python3 -B -m unittest discover -s code/01_TP_MCTS_CPP/tests -p test_online.py -v
 ```
 
-배치 결과는 `code/results/tp_mcts_fo/<새 실행폴더>/`에 저장한다. `summary.json`의 전체 결과와 각 인스턴스의 `result.json`, `decisions.jsonl`, `plan.txt`을 확인한다. 선택한 snap·원본 행동 대응표·후보별 방문/가치·현재 물리 상태·시각을 남긴다. 성공은 원본 PDDL로 별도 재생 검사를 통과해야 한다. 이는 자체 검사이며 VAL 인증은 아니다.
+배치 결과는 `results/tp_mcts_fo/<새 실행폴더>/`에 저장한다. `summary.json`의 전체 결과와 각 인스턴스의 `result.json`, `decisions.jsonl`, `plan.txt`을 확인한다. 선택한 snap·원본 행동 대응표·후보별 방문/가치·현재 물리 상태·시각을 남긴다. 성공은 원본 PDDL로 별도 재생 검사를 통과해야 한다. 이는 자체 검사이며 VAL 인증은 아니다.
 
 2026-11-10의 짧은 연결 검사에서 토마토 p1은 탐색 실패, 집사 p1은 실행시간 한도였다. 새 경로로 실행됐다는 것과 모든 벤치마크를 풀었다는 것은 다르다. 2026-11-09의 토마토 성공 및 다른 실패 기록은 **이전 맞춤 UCT**의 결과다. [오늘 기록](../../docs/연구노트/20261110.md)에서 설정·범위를 구분한다.
 
@@ -159,7 +159,7 @@ python3 -B -m unittest discover -s code/01_TP_MCTS_CPP/tests -p test_online.py -
 | 원본 부분 | C++ 대응 |
 |---|---|
 | `engines/solvers/mcts.py::C_MCTS` | `src/search.cc` |
-| `engines/heuristics/trpg.py` | `src/heuristic.cc` — 확률 결과 샘플링·반복 적용 포함 |
+| `engines/heuristics/trpg.py` | [src/heuristic/ptrpg.cc](src/heuristic/ptrpg.cc) — 확률 결과 샘플링·반복 적용 포함 |
 | `engines/node.py`, `linked_list.py` | `src/values.cc` |
 | `plans/stn/`, `engines/utils.py` | `src/stn.cc` |
 | `engines/mdp.py` | `src/model.cc` — 조건별 확률 결과·독립 그룹 결합 |
@@ -173,3 +173,34 @@ python3 -B -m unittest discover -s code/01_TP_MCTS_CPP/tests -p test_online.py -
 ### Offline 결정론화 입력 생성
 
 `tp_mcts_cpp/export_offline_paper.py`는 원본 Machine Shop·Match Cellar의 각 조건별 최대 확률 결과를 고정해 `benchmark/01_offline/05_machine_shop`·`06_prob_match_cellar`를 생성한다. source PDDL/config는 바꾸지 않는다. 이 입력은 OPTIC 인코딩 검사용이며, `02_mdp`의 원본 확률 입력과 구분한다. 조건별 선택·원본 해시·마감은 provenance에 기록한다.
+
+## 잎 노드 휴리스틱 추가
+
+탐색은 [heuristic.cc](src/heuristic.cc)의 `heuristic()`을 호출한다. 기본 평가는 [PTRPG](src/heuristic/ptrpg.cc)다. 새 평가 함수는 [evaluators.h](src/heuristic/evaluators.h)의 `EvaluationContext`를 받아 `double`을 반환하도록 선언하고, `src/heuristic/`에 구현한 파일을 `CMakeLists.txt`의 `tp_mcts_core`에 등록한다. 여러 평가를 함께 쓰려면 `heuristic()`에서 같은 상태와 STN을 전달하고 반환값을 조합한다. 확률을 샘플링하는 함수끼리는 난수 생성기를 공유하므로 호출 순서도 실험 설정에 포함한다.
+
+### MDP에서 temporal landmark로 평가하기
+
+`run_mdp.sh`의 `HEURISTIC` 또는 명령행에서 평가 함수를 선택한다. 기본값은 `ptrpg`다. 두 실행의 탐색 횟수를 같게 두려면 다음처럼 실행한다.
+
+```bash
+./run/run_mdp.sh --benchmarks 3 --instances p1 --iterations 128 --heuristic ptrpg
+./run/run_mdp.sh --benchmarks 3 --instances p1 --iterations 128 --heuristic temporal_landmark
+```
+
+`temporal_landmark`는 Karpas 등의 시간 랜드마크 역추론 중 목표 사실, 가능한 달성 이벤트들의 공통 전제조건, 시작과 종료 사이의 최소 소요시간을 구현한다. 잎마다 현재 사실에서 남은 목표를 다시 분석한다. 모든 달성 방법이 요구하는 선행 조건만 거슬러 올라가며, 선후관계가 있는 구간은 시간을 더하고 독립 조건은 가장 늦은 시각을 취한다. 예를 들어 5초 작업 뒤에 3초 작업이 필수이고 별개의 7초 작업도 필요하다면 최초 목표 달성 시각의 하한은 시작 후 8초다. 이미 시작한 행동은 STN에서 가능한 가장 이른 종료 시각을 읽는다. [원 논문](https://groups.csail.mit.edu/mers/publication_uploads/Publications/2015/Karpas_Wang_Williams_Haslum_ICAPS_2015/TemporalLandmarks_ICAPS_2015.pdf)
+
+확률적 효과는 확률이 양수인 모든 결과를 가능한 달성 방법에 포함한다. 현재 구현은 결과별 조건, 성공 확률의 크기, 유지 구간의 충돌, 논문의 전체 추론 규칙을 생략하므로 하한이 느슨할 수 있다. 두 행동의 하한이 같으면 이 평가만으로 둘을 구별할 수 없다. 트리에 전달할 때는 PTRPG에서 사용하던 목표 시각 점수 변환을 적용한다. 마감이 없는 문제에서도 설정한 평가 지평을 넘으면 점수는 0이다. 실제 작업의 마감은 벤치마크에서 정한다. `--native-trace`를 켜면 `native_trace.jsonl`의 `temporal_landmark_end`에서 시각 하한과 변환된 점수를 함께 볼 수 있다.
+
+### MDP에서 OPTIC 방식의 완화 계획 길이로 평가하기
+
+```bash
+./run/run_mdp.sh --heuristic optic --benchmarks 1 --instances p1
+```
+
+`optic`은 TP-MCTS의 잎에서 시간 완화 계획을 추출한다. 먼저 현재 상태에서 도달 가능한 사실과 그 사실을 처음 성립시킨 행동을 시간 순서로 기록한다. 이미 얻은 사실은 완화 그래프에 남는다. 목표부터 역순으로 필요한 행동과 그 전제조건을 선택하고, 같은 시점의 행동 하나가 여러 목표를 달성하면 한 번 센다. 독립적인 행동은 시간상 겹칠 수 있다. 진행 중인 행동은 STN의 종료 가능 시각부터 종료 효과를 제공하며, 이미 수행한 시작은 다시 세지 않는다. [OPTIC 논문](https://planning.wiki/_citedpapers/optic2012.pdf) · [OPTIC 공개 소스의 extractRP](https://github.com/roveri-marco/optic/blob/770a60c4e0c0914924326329bd250722d1342d3e/src/optic/RPGBuilderEvaluation.cpp#L7417)
+
+평가 기준은 남은 시작·종료·순간 행동의 수 `h`다. OPTIC 원본은 압축 가능한 행동의 종료를 생략할 수 있다. 이 구현은 MDP가 표현하는 각 끝점을 세므로 결정론적 예제를 대조할 때는 OPTIC의 `-k` 옵션을 쓴다. MDP의 목표 판정과 유한 사실로 변환된 입력을 사용한다. OPTIC의 수치 완화, 선호 비용, 동일 시각의 지지 행동 선택까지 재현하는 모드는 아니다.
+
+확률적 효과는 **평가 안에서만** 조건별 최대 확률 결과를 선택한다. 동률이면 입력에서 먼저 나온 결과를 사용한다. 이 선택은 기존 원본 벤치마크의 offline 변환 규칙을 따른다. MCTS의 모의 전이와 환경 실행은 원래 분포에서 샘플링한다. 따라서 완화 그래프에서 도달 불가인 경우에도 실제 MDP에서는 낮은 확률의 결과로 목표를 달성할 수 있다.
+
+MCTS에는 짧은 계획일수록 큰 값이 되도록 `1 / (1 + h)`를 전달하며, 완화 목표가 도달 불가이면 0을 전달한다. 이 변환은 프로젝트의 MCTS 연결 규칙이다. PTRPG와 탐험 상수가 같아도 잎 점수의 크기는 다를 수 있다. `--native-trace`를 켜면 `optic_relaxed_plan_end`의 `length`에서 원래 행동 수(도달 불가는 `null`), `value`에서 변환값을 확인할 수 있다.

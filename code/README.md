@@ -1,6 +1,6 @@
 # 코드 안내
 
-현재 PO 실험의 시작점은 루트의 [run/run_po.sh](../run/run_po.sh)다. 모델 파일은 [benchmark/](../benchmark/README.md)에 있고, 이 폴더에는 구현·실행 도구·검사·결과를 둔다.
+현재 PO 실험의 시작점은 루트의 [run/run_pomdp.sh](../run/run_pomdp.sh)다. 모델 파일은 [benchmark/](../benchmark/README.md)에 있고, 이 폴더에는 구현·실행 도구·검사를 둔다. 실행 결과는 프로젝트 루트의 `results/`에 저장한다.
 
 | 위치 | 역할 |
 |---|---|
@@ -12,24 +12,23 @@
 | [baseline_common](baseline_common/) | 이전 비교 구현이 공유하는 입력·측정·실행 계약 |
 | [reference](reference/README.md) | 이전 Python 구현, 논문 원본, 리뷰, 검증 이력 |
 | [data](data/README.md) | 논문 원본 데이터·기존 공통 입력; 현재 PO 벤치마크는 여기 두지 않음 |
-| results | 생성한 실험 결과; 이전 기록을 덮어쓰지 않음 |
 
 ## 자주 수정할 파일
 
 - 도메인·전이·관측: `benchmark/<이름>/domain.yaml`.
 - 실제 초기 상태·초기 belief·달력·목표: `benchmark/<이름>/instance/pN.yaml`.
-- 공통 실험 모수: `run/run_po.sh` 상단.
+- 공통 실험 모수: `run/run_pomdp.sh` 상단.
 - YAML 준비: `09_POMCP_cpp/pomcp_cpp/temporal_input.py`.
 - 실제 환경과 시뮬레이션의 공통 전이: `09_POMCP_cpp/src/temporal.cc`.
 - 원본 POMCP 선택·확장·backup: `09_POMCP_cpp/src/search.cc`.
 - 여러 문제의 실행·결과 요약: `tools/run_po.py`.
 
-`run/`에는 shell script만 둔다. 환경을 준비하는 Python과 planner의 검색 코드는 구분한다. `run_po.sh`는 네 도메인에 다른 정책을 몰래 적용하지 않는다. 기본값은 모두 random/tree이며 Tomato 확장은 명시적으로 선택한다.
+`run/`에는 shell script만 둔다. 환경을 준비하는 Python과 planner의 검색 코드는 구분한다. `run_pomdp.sh`는 네 도메인에 다른 정책을 몰래 적용하지 않는다. 기본값은 모두 random/tree이며 Tomato 확장은 명시적으로 선택한다.
 
 ## 검사
 
 ```bash
-./run/run_po.sh --check-input --instances all
+./run/run_pomdp.sh --check-input --instances all
 python3 -m unittest discover -s code/09_POMCP_cpp/tests -v
 python3 -m unittest discover -s code/tests -v
 python3 code/tools/check_po_drafts.py

@@ -19,6 +19,9 @@ add_library(tp_mcts_core OBJECT
     src/model.cc
     src/stn.cc
     src/heuristic.cc
+    src/heuristic/optic_relaxed_plan.cc
+    src/heuristic/ptrpg.cc
+    src/heuristic/temporal_landmark.cc
     src/values.cc
     src/search.cc
     src/c_api.cc
@@ -40,6 +43,12 @@ install(TARGETS tp_mcts RUNTIME DESTINATION bin)
 
 include(CTest)
 if(BUILD_TESTING)
+    add_executable(optic_relaxed_plan_test tests/optic_relaxed_plan.cc)
+    target_link_libraries(optic_relaxed_plan_test PRIVATE tp_mcts_core)
+    add_test(NAME optic_relaxed_plan COMMAND optic_relaxed_plan_test)
+    add_executable(temporal_landmark_test tests/temporal_landmark.cc)
+    target_link_libraries(temporal_landmark_test PRIVATE tp_mcts_core)
+    add_test(NAME temporal_landmark COMMAND temporal_landmark_test)
     add_executable(stn_numeric_test tests/stn_numeric.cc)
     target_link_libraries(stn_numeric_test PRIVATE tp_mcts_core)
     add_test(NAME stn_numeric COMMAND stn_numeric_test)

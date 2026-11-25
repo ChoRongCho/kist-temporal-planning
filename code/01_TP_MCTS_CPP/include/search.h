@@ -2,6 +2,7 @@
 #pragma once
 
 #include "model.h"
+#include "heuristic.h"
 #include "stn.h"
 #include "values.h"
 #include "trace.h"
@@ -38,6 +39,7 @@ struct Decision { int action, iterations; double seconds; };
 
 struct Session {
     Model model;
+    std::unique_ptr<heuristics::LeafEvaluator> evaluator;
     Bits state;
     STN stn;
     int previous = -1, depth_limit = 40;

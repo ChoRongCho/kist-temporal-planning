@@ -1,6 +1,6 @@
 # 공통 입력 연결과 논문 대조 — 2026-10-28
 
-**후속 변경:** 05 MRTA는 MATLAB 소스를 해석한 Python backend로 전환했다. MATLAB·Octave 없이 공통 독립 작업을 3초에 완료한다. [포팅 범위와 검증](../05_MRTA/PYTHON_PORT.md) · [새 비교 원자료](../../results/mrta_python_20261028/comparison/summary.json). 아래 표와 실행 로그는 Python 포팅 이전 입력 통합 시점의 기록이며, 그때의 `runtime_unavailable`을 현재 상태로 해석하지 않는다.
+**후속 변경:** 05 MRTA는 MATLAB 소스를 해석한 Python backend로 전환했다. MATLAB·Octave 없이 공통 독립 작업을 3초에 완료한다. [포팅 범위와 검증](../05_MRTA/PYTHON_PORT.md) · [새 비교 원자료](../../../results/mrta_python_20261028/comparison/summary.json). 아래 표와 실행 로그는 Python 포팅 이전 입력 통합 시점의 기록이며, 그때의 `runtime_unavailable`을 현재 상태로 해석하지 않는다.
 
 01–07은 같은 `code/data` 입력을 읽어 지원 여부를 보고한다. 실행 가능한 범위에서는 각 방법의 탐색기를 호출한다. **모든 baseline이 연구 문제 전체를 구현한 상태라는 뜻은 아니다.** `00_changmin`은 파일 164개의 SHA-256을 변경 전후 대조해 변경이 없음을 확인했다.
 
@@ -40,7 +40,7 @@
 | 06 PDTS 상태 그래프 변형 | 7 | 18 | 0 |
 | 07 Modular Printers | 0 | 0 | 25 |
 
-이는 **입력 적합성 검사**다. 지원 입력을 전부 해결했거나 원 논문의 전체 모델을 구현했다는 의미가 아니다. MRTA에서 적합 판정을 받은 5개는 모두 전용 JSON validator까지 통과했다. 세부 이유·파일 hash는 [support_audit.json](../../results/common_input_20261028/support_audit.json)에 있다.
+이는 **입력 적합성 검사**다. 지원 입력을 전부 해결했거나 원 논문의 전체 모델을 구현했다는 의미가 아니다. MRTA에서 적합 판정을 받은 5개는 모두 전용 JSON validator까지 통과했다. 세부 이유·파일 hash는 [support_audit.json](../../../results/common_input_20261028/support_audit.json)에 있다.
 
 ## 실제 실행 확인
 
@@ -60,7 +60,7 @@
 | pdts_ipdts | success | 10.0 | 0.005847 |
 | modular_printers | unimplemented | — | — |
 
-[원자료·설정·입력 hash](../../results/common_input_20261028/hosting_docker/summary.json).
+[원자료·설정·입력 hash](../../../results/common_input_20261028/hosting_docker/summary.json).
 
 HOPS와 PDTS 변형은 `cook 0–10`, `clean 5–10`으로 종료를 맞췄다. RAE 변형은 자동 생성 method의 순차 수행 때문에 청소 마감을 놓쳤다. 명시적인 병렬 method가 없는 **현재 adapter의 제한**이며, RAE 원 논문 전체에 대한 실패 판정이 아니다.
 
@@ -78,9 +78,9 @@ HOPS와 PDTS 변형은 `cook 0–10`, `clean 5–10`으로 종료를 맞췄다. 
 | pdts_ipdts | success | 3.0 | 0.011649 |
 | modular_printers | unimplemented | — | — |
 
-[원자료·설정·입력 hash](../../results/common_input_20261028/independent/summary.json).
+[원자료·설정·입력 hash](../../../results/common_input_20261028/independent/summary.json).
 
-이 입력의 최단 makespan은 3초다. 별도 Docker 실행에서 원 TP-MCTS도 같은 파일을 읽고 3초 계획으로 성공했다. [TP-MCTS 원자료](../../results/common_input_20261028/independent_docker/summary.json). MRTA는 변환까지 가능하지만 host에 MATLAB/Octave가 없어 실행하지 않았다. 이번 작업에서 MRTA Docker 실행을 우회하거나 다시 시도하지 않았다.
+이 입력의 최단 makespan은 3초다. 별도 Docker 실행에서 원 TP-MCTS도 같은 파일을 읽고 3초 계획으로 성공했다. [TP-MCTS 원자료](../../../results/common_input_20261028/independent_docker/summary.json). MRTA는 변환까지 가능하지만 host에 MATLAB/Octave가 없어 실행하지 않았다. 이번 작업에서 MRTA Docker 실행을 우회하거나 다시 시도하지 않았다.
 
 ### 긴급 요청·cleanup·전체 재시작 — host Python
 
@@ -96,9 +96,9 @@ HOPS와 PDTS 변형은 `cook 0–10`, `clean 5–10`으로 종료를 맞췄다. 
 | pdts_ipdts | success | 14.0 | 0.076854 |
 | modular_printers | unimplemented | — | — |
 
-[원자료·설정·입력 hash](../../results/common_input_20261028/interrupt_restart/summary.json).
+[원자료·설정·입력 hash](../../../results/common_input_20261028/interrupt_restart/summary.json).
 
-PDTS 변형은 `cook@0 → 요청 관측@2 → place_knife@2 → interrupt@2 → cleanup 완료@3 → serve 3–5 → cook 재시작 5–13`을 실행했다. 전체 근무 종료까지 관측하는 설정이므로 결과 `time`은 14초다. 나머지 세 변형도 기존 목표와 새 요청을 모두 완료했다. [PDTS 실행 trace](../../results/common_input_20261028/interrupt_restart/pdts_ipdts_0.json).
+PDTS 변형은 `cook@0 → 요청 관측@2 → place_knife@2 → interrupt@2 → cleanup 완료@3 → serve 3–5 → cook 재시작 5–13`을 실행했다. 전체 근무 종료까지 관측하는 설정이므로 결과 `time`은 14초다. 나머지 세 변형도 기존 목표와 새 요청을 모두 완료했다. [PDTS 실행 trace](../../../results/common_input_20261028/interrupt_restart/pdts_ipdts_0.json).
 
 ### 확률 효과·재시도 — host Python
 
@@ -114,7 +114,7 @@ PDTS 변형은 `cook@0 → 요청 관측@2 → place_knife@2 → interrupt@2 →
 | pdts_ipdts | unsupported | — | — |
 | modular_printers | unimplemented | — | — |
 
-[원자료·설정·입력 hash](../../results/common_input_20261028/stochastic_retry/summary.json).
+[원자료·설정·입력 hash](../../../results/common_input_20261028/stochastic_retry/summary.json).
 
 ## 검증과 해석의 한계
 
@@ -127,7 +127,7 @@ PDTS 변형은 `cook@0 → 요청 관측@2 → place_knife@2 → interrupt@2 →
 | `00_changmin` 보존 | 164개 파일의 SHA-256 동일 |
 | 실제 01 TP-MCTS | 기존 Docker 이미지에서 Hosting-1·새 독립 작업 입력 모두 성공 |
 
-[기계 판독 검증 기록](../../results/common_input_20261028/verification.json). 실행 명령과 옵션은 [README.md](../../README.md)에 있다.
+[기계 판독 검증 기록](../../../results/common_input_20261028/verification.json). 실행 명령과 옵션은 [README.md](../../README.md)에 있다.
 
 이번 결과는 동일 입력 연결과 기능 점검이다. 반복 seed·문제 크기별 통계·방법별 domain knowledge와 변환 비용을 통제한 우월성 실험은 아니다. 특히 02–04는 기존 연구용 변형이고, 06의 temporal 연결도 논문에 없는 상태 그래프 컴파일이다. 이 결과로 원 논문의 성능·표현력·신규성을 판단하지 않는다.
 

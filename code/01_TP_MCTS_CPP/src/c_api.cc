@@ -1,6 +1,8 @@
 // Native session API, JSON responses and thread-local error handling.
 #include "c_api.h"
 #include "search.h"
+#include "temporal_landmark.h"
+#include "optic_relaxed_plan.h"
 
 #include <cmath>
 #include <exception>
@@ -103,6 +105,19 @@ const char* tp_snapshot(void* handle, int probe) {
             out << ']';
         }
         out << '}';
+    });
+}
+const char* tp_set_heuristic(void* handle, const char* name) {
+    return tp::respond([&](std::ostream& out) {
+        auto& session = *static_cast<tp::Session*>(handle);
+        const std::string choice(name);
+        if (choice == "ptrpg") session.evaluator.reset();
+        else if (choice == "temporal_landmark")
+            session.evaluator = std::make_unique<tp::heuristics::TemporalLandmarks>(session.model);
+        else if (choice == "optic")
+            session.evaluator = std::make_unique<tp::heuristics::OpticRelaxedPlan>(session.model);
+        else throw std::runtime_error("Unknown heuristic: " + choice);
+        out << "{\"heuristic\":\"" << choice << "\"}";
     });
 }
 const char* tp_configure(void* handle,unsigned long long seed,int k) {

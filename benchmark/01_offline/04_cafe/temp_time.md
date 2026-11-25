@@ -52,9 +52,9 @@ stir-fast-held:                  17.004 ── 19.004
 | p3 | 9 | 22.006 | 통과 |
 
 ```bash
-./run/run_optic_fo.sh 04_cafe all
+./run/run_offline.sh 04_cafe all
 ```
 
 [원본 보관·변환·계획 검증 기록](../../../results/dual_arm_fo_20261119_rd1_zxql/REPORT.md). 프로젝트 자체 replay이며 최적성·VAL 인증·POMCP 실행 결과는 아니다.
 
-2026-11-24 수정 후 p1–p3도 모두 풀렸고 독립 재생 검사를 통과했다. makespan은 세 문제 모두 21.006초다. 냅킨을 젓기 전에 준비하는 계획과 작업 중 숟가락을 반환·재파지하는 회귀 계획을 허용하며, fast-held의 지지 누락·손 충돌은 계속 거부한다. 위 표와 예시는 수정 이전의 이력이다. [수정 후 결과](../../../code/results/optic_fo/04_cafe_83dkrdne/summary.json).
+2026-11-24 수정 후 p1–p3도 모두 풀렸고 독립 재생 검사를 통과했다. makespan은 세 문제 모두 21.006초다. 냅킨을 젓기 전에 준비하는 계획과 작업 중 숟가락을 반환·재파지하는 회귀 계획을 허용하며, fast-held의 지지 누락·손 충돌은 계속 거부한다. 위 표와 예시는 수정 이전의 이력이다. [수정 후 결과](../../../results/optic_fo/04_cafe_83dkrdne/summary.json).

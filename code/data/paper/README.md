@@ -96,7 +96,7 @@ TEMPORAL_DOCKER_IMAGE=tp-mcts:local ./run_docker.sh python3 -B code/01_TP_MCTS_C
 TEMPORAL_DOCKER_IMAGE=tp-mcts:local ./run_docker.sh python3 -B code/tools/verify_tp_mcts_pddl.py
 ```
 
-[원본 모델과 파일 입력의 C++ 비교](../../results/tp_mcts_pddl_native_roundtrip_20261111/REPORT.md)는 25개 × 세 선택 방식의 행동·실행 시각이 종료까지 모두 일치했다. [원본 Python 대조](../../results/tp_mcts_pddl_roundtrip_20261111/REPORT.md)는 71개가 종료까지 일치했고 4개는 외부 시간 한도에 걸렸다. 같은 seed·고정 반복 수의 비교이며 목표 도달 성공률과 구분한다. 아래는 기존 Python 실행기 명령이다.
+[원본 모델과 파일 입력의 C++ 비교](../../../results/tp_mcts_pddl_native_roundtrip_20261111/REPORT.md)는 25개 × 세 선택 방식의 행동·실행 시각이 종료까지 모두 일치했다. [원본 Python 대조](../../../results/tp_mcts_pddl_roundtrip_20261111/REPORT.md)는 71개가 종료까지 일치했고 4개는 외부 시간 한도에 걸렸다. 같은 seed·고정 반복 수의 비교이며 목표 도달 성공률과 구분한다. 아래는 기존 Python 실행기 명령이다.
 
 프로젝트 루트에서 Stuck Car(1)을 실행하는 예다.
 

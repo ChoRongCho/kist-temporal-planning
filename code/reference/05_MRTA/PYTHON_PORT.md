@@ -72,4 +72,4 @@ python3 code/reference/05_MRTA/main.py --native \
 
 출력 성공 판정은 저자 heuristic의 반환 여부와 별도로 마감·duration·이동·배터리·작업 누락·협력 시각·relay 연속성을 검사한다. heuristic 실패와 timeout은 불가능성 증명이 아니다. MATLAB 원본 실행과의 직접 비교, 원 논문의 실험 수치 재현, baseline 사이의 우월성 검증은 수행하지 않았다.
 
-[예제 원자료](../../results/mrta_python_20261028/summary.json) · [같은 입력 비교](../../results/mrta_python_20261028/comparison/summary.json) · [기존 PDDL 5개 실행](../../results/mrta_python_20261028/paper_projection_runs.json) · [검증 metadata](verification.json).
+[예제 원자료](../../../results/mrta_python_20261028/summary.json) · [같은 입력 비교](../../../results/mrta_python_20261028/comparison/summary.json) · [기존 PDDL 5개 실행](../../../results/mrta_python_20261028/paper_projection_runs.json) · [검증 metadata](verification.json).

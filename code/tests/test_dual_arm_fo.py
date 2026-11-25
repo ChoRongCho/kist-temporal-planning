@@ -67,21 +67,27 @@ class DualArmFOTest(unittest.TestCase):
             '27: (return-spoon left spoon1) [1]'])+'\n'
         self.assertEqual(self.validate_cafe(1,text)['status'],'replayed')
 
-    def test_barman_can_regrasp_a_shot_before_making_the_drink(self):
-        operations=[('grasp left shot1',2),('leave left shot1',2),('grasp left shot1',2),
-            ('fill-shot left right shot1 gin',3),('pour-first left shot1 shaker1 gin drink1',2),
-            ('clean-shot left right shot1',3),('fill-shot left right shot1 tonic',3),
-            ('pour-second left shot1 shaker1 tonic drink1',2),('clean-shot left right shot1',3),
-            ('leave left shot1',2),('grasp left shaker1',2),('shake left right shaker1 drink1',4),
-            ('handover left right shaker1',2),('serve right left shaker1 shot1 drink1',2),
-            ('leave right shaker1',2)]
-        now=0;lines=[]
-        for action,duration in operations:
-            lines.append(f'{now}: ({action}) [{duration}]');now+=duration+1
-        folder=ROOT/'benchmark/01_offline/03_barman'
+    def test_barman_can_measure_in_another_shot_in_either_recipe_order(self):
+        # Right hand grasps the shaker while the left releases the measuring shot.
+        plan = """0: (grasp left shot2) [2]
+3: (leave left shot2) [2]
+6: (grasp left shot2) [2]
+9: (fill-shot shot2 tonic left right tonic-dispenser) [3]
+13: (pour-shot-to-clean-shaker shot2 tonic shaker1 left l0 l1) [2]
+16: (clean-shot shot2 tonic left right) [3]
+20: (fill-shot shot2 gin left right gin-dispenser) [3]
+24: (pour-shot-to-used-shaker shot2 gin shaker1 left l1 l2) [2]
+27: (leave left shot2) [2]
+27: (grasp right shaker1) [2]
+30: (shake drink1 gin tonic shaker1 right left) [4]
+35: (pour-shaker-to-shot drink1 shot1 right shaker1 l2 l1) [2]
+"""
+        folder = ROOT / 'benchmark/01_offline/03_barman'
         with tempfile.TemporaryDirectory() as tmp:
-            path=Path(tmp)/'plan.txt';path.write_text('\n'.join(lines)+'\n')
-            self.assertEqual(check(folder/'domain.pddl',folder/'instance/p3.pddl',path)['status'],'replayed')
+            path = Path(tmp) / 'plan.txt'
+            path.write_text(plan)
+            result = check(folder/'domain.pddl', folder/'instance/p1.pddl', path)
+            self.assertTrue(result['concurrency_observed'])
 
     def test_busy_stirring_hand_cannot_prepare_napkin(self):
         text = self.cafe_plan(1).replace('prepare-napkin right', 'prepare-napkin left')
@@ -95,7 +101,7 @@ class DualArmFOTest(unittest.TestCase):
 
     def test_category_guards_replace_all_parameter_types(self):
         categories = {'hand', 'container', 'beverage', 'shot', 'shaker',
-                      'ingredient', 'cocktail', 'cup', 'spoon'}
+                      'ingredient', 'cocktail', 'cup', 'spoon', 'level', 'dispenser'}
         for name in ('05_barman_fo', '06_cafe_fo'):
             folder = ROOT / 'benchmark/01_offline' / {'05_barman_fo':'03_barman','06_cafe_fo':'04_cafe'}[name]
             domain = parse(folder / 'domain.pddl')

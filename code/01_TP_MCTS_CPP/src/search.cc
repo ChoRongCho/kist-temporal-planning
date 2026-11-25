@@ -73,7 +73,7 @@ std::unique_ptr<StateNode> Session::node(Bits s, int depth, const STN* incoming,
             ++evaluations;
             trace.evaluation=evaluations;
             trace.emit("heuristic_request",[&](std::ostream& out){out<<",\"node\":"<<result->id<<",\"action\":"<<a.action<<",\"context\":\"max_initialization\"";});
-            double reward=(model.terminal(next)?1:0)+model.discount*heuristic(model,next,a.stn,true,random,false,trace.enabled()?&trace:nullptr);
+            double reward=(model.terminal(next)?1:0)+model.discount*heuristic(model,next,a.stn,true,random,false,trace.enabled()?&trace:nullptr,evaluator.get());
             trace.evaluation=-1;
             a.stats.update(reward,false);best=std::max(best,reward);
             trace.emit("max_initialization_backup",[&](std::ostream& out){out<<",\"node\":"<<result->id<<",\"action\":"<<a.action<<",\"reward\":";trace_number(out,reward);out<<",\"stats\":";trace_stats(out,a.stats,false);});
@@ -89,7 +89,7 @@ double Session::estimate(const StateNode& n) {
     ++evaluations;
     trace.evaluation=evaluations;
     trace.emit("heuristic_request",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"context\":\"leaf\"";});
-    double value=heuristic(model, n.state, *n.incoming, n.has_parent, random,true,trace.enabled()?&trace:nullptr);
+    double value=heuristic(model, n.state, *n.incoming, n.has_parent, random,true,trace.enabled()?&trace:nullptr,evaluator.get());
     trace.evaluation=-1;
     return value;
 }

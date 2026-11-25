@@ -15,9 +15,10 @@ def run_one(args, name, instance, folder, output):
     paths = (folder/'domain.pddl', folder/'instance'/f'{instance}.pddl',
              folder/'instance'/f'{instance}.config.json')
     begin = time.monotonic()
+    heuristic = getattr(args, 'heuristic', 'ptrpg')
     report = dict(benchmark=name, instance=instance, observability='full',
         backend='reference C_MCTS in 01_TP_MCTS_CPP', input_format='tp-mcts-extensions-2',
-        transition='unchanged original paper bundle', selection=args.selection_type,
+        transition='unchanged original paper bundle', selection=args.selection_type, heuristic=heuristic,
         discount=args.discount, seed=args.seed, decisions=0, events=0,
         execution_semantics='original: goal may terminate with active actions; no final retiming')
     try:
@@ -38,18 +39,20 @@ def run_one(args, name, instance, folder, output):
         with NativeOnline(model, args.seed, args.memory_gib, args.cpus,
                           server='--server', protocol='TPMCTS_PROCESS1',
                           trace_path=output/'native_trace.jsonl' if args.native_trace else None) as native:
+            if heuristic != 'ptrpg':
+                native.request(f'HEURISTIC {heuristic}\n', time.monotonic()+5)
             native.request(f'CONFIG {args.seed} 10\n',time.monotonic()+5)
             snapshot = native.request('SNAPSHOT 0\n',time.monotonic()+5)
             report['status'] = 'input_checked'
             if not args.check_input:
-                started = time.monotonic()
+                episode_deadline = time.monotonic() + args.episode_limit if args.episode_limit is not None else float('inf')
                 report['status'] = 'step_limit'
                 with (output/'trace.jsonl').open('w') as trace:
                     for step in range(args.steps):
                         if snapshot['terminal']:
                             report['status'] = 'solved'
                             break
-                        remaining = args.episode_limit-(time.monotonic()-started)
+                        remaining = episode_deadline-time.monotonic()
                         if remaining <= 0:
                             report.update(status='episode_time_limit',reason='Episode wall-time budget exhausted')
                             break

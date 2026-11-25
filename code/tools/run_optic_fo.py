@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""OPTIC batch runtime; configure through run/run_optic_fo.sh."""
+"""OPTIC batch runtime; configure through run/run_offline.sh."""
+import argparse
 import hashlib
 import json
 import os
@@ -14,16 +15,21 @@ import tempfile
 import threading
 import time
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from benchmark_catalog import OFFLINE_BENCHMARKS
+
+ALL_DOMAINS = ('all', '01_offline', 'offline')
 
 def select_inputs(root, benchmark, instance_names):
     base = root / 'benchmark/01_offline'
-    if benchmark in ('01_offline', 'offline'):
+    if benchmark in ALL_DOMAINS:
         folders = sorted(p for p in base.iterdir() if p.is_dir() and (p/'domain.pddl').is_file())
     else:
         if benchmark.startswith(('01_offline/', 'offline/')):
             benchmark = benchmark.split('/', 1)[1]
         aliases = {'01_tomato_fo':'01_tomato', '02_butler_fo':'02_butler',
                    '05_barman_fo':'03_barman', '06_cafe_fo':'04_cafe'}
+        aliases.update({str(i): Path(folder).name for i, folder in enumerate(OFFLINE_BENCHMARKS, 1)})
         name = aliases.get(benchmark, benchmark)
         if not re.fullmatch(r'[0-9]{2}_[a-zA-Z0-9_]+', name):
             raise ValueError(f'도메인 또는 01_offline을 지정하세요: {benchmark}')
@@ -49,25 +55,49 @@ def select_inputs(root, benchmark, instance_names):
 
 
 def main():
-    root, benchmark, planner_name, cores, memory, seconds, results, count, *args = sys.argv[1:]
-    root = Path(root)
-    cores, memory, seconds, count = map(int, (cores, memory, seconds, count))
-    if min(cores, memory, seconds, count) < 1:
-        raise ValueError("CPU_CORES·MEMORY_GB·TIME_LIMIT_SECONDS는 양의 정수, "
+    argv = sys.argv[1:]
+    if argv and not argv[0].startswith('-'):
+        # Previously the shell passed a single domain and a counted instance list.
+        root, benchmark, planner, cores, memory, seconds, results, count, *rest = argv
+        count = int(count)
+        argv = ['--root', root, '--benchmarks', benchmark, '--planner', planner,
+                '--cpus', cores, '--memory-gib', memory, '--time-limit', seconds,
+                '--results-dir', results, '--instances', *rest[:count],
+                *(f'--planner-option={opt}' for opt in rest[count:])]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', required=True, type=Path)
+    parser.add_argument('--benchmarks', required=True, nargs='+')
+    parser.add_argument('--instances', required=True, nargs='+')
+    parser.add_argument('--planner', required=True)
+    parser.add_argument('--planner-option', action='append', default=[])
+    parser.add_argument('--cpus', required=True, type=int)
+    parser.add_argument('--memory-gib', required=True, type=int)
+    parser.add_argument('--time-limit', required=True, type=int)
+    parser.add_argument('--results-dir', required=True)
+    args = parser.parse_args(argv)
+    root, benchmarks, instance_names = args.root, args.benchmarks, args.instances
+    cores, memory, seconds = args.cpus, args.memory_gib, args.time_limit
+    if min(cores, memory, seconds) < 1:
+        raise ValueError("CPU_CORES·MEMORY_GIB·TIME_LIMIT_SECONDS는 양의 정수, "
                          "INSTANCES는 비어 있지 않은 배열이어야 합니다.")
     if not hasattr(os, "sched_getaffinity"):
         raise ValueError("이 스크립트의 CPU 제한은 Linux 환경이 필요합니다.")
-    instance_names, options = args[:count], args[count:]
-    planner = root / planner_name
+    options = args.planner_option
+    planner = root / args.planner
     if not planner.is_file() or not os.access(planner, os.X_OK):
         raise ValueError(f"실행 가능한 planner가 없습니다: {planner}")
-    inputs = select_inputs(root, benchmark, instance_names)
+    if len(benchmarks) > 1 and any(name in ALL_DOMAINS for name in benchmarks):
+        raise ValueError('전체 선택은 단독으로 지정하세요.')
+    inputs = [row for name in benchmarks for row in select_inputs(root, name, instance_names)]
+    if len(set(inputs)) != len(inputs):
+        raise ValueError('BENCHMARKS에 중복된 도메인이 있습니다.')
     names = list(dict.fromkeys(name for name, _, _ in inputs))
-    batch = benchmark in ('01_offline', 'offline')
+    batch = len(names) > 1 or benchmarks[0] in ALL_DOMAINS
+    benchmark = '01_offline' if len(benchmarks) > 1 or benchmarks == ['all'] else benchmarks[0]
 
     cpu_ids = sorted(os.sched_getaffinity(0))[:cores]
     memory_bytes = memory * 1024**3
-    output_root = root / results
+    output_root = root / args.results_dir
     output_root.mkdir(parents=True, exist_ok=True)
     output = Path(tempfile.mkdtemp(prefix=("01_offline" if batch else names[0]) + "_", dir=output_root))
     limits = dict(cpu_ids=cpu_ids, requested_cpu_cores=cores, memory_gib=memory,

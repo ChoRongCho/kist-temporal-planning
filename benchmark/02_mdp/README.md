@@ -5,9 +5,9 @@
 Tomato·Butler·Barman·Cafe는 `temporal-mdp-v1` YAML, Machine Shop·Match Cellar는 원본 PDDL과 문제별 `.config.json`을 사용한다. 원본 PDDL에 생략된 확률 효과가 config에 있으므로 두 파일을 함께 읽는다.
 
 ```bash
-./run/run_tp_mcts_fo.sh --benchmarks 02_mdp/01_tomato --instances p1
-./run/run_tp_mcts_fo.sh --benchmarks 02_mdp/05_machine_shop --instances p1
-./run/run_tp_mcts_fo.sh --check-input --instances all
+./run/run_mdp.sh --benchmarks 02_mdp/01_tomato --instances p1
+./run/run_mdp.sh --benchmarks 02_mdp/05_machine_shop --instances p1
+./run/run_mdp.sh --check-input --instances all
 ```
 
 검사 후 03_pomdp에서 관측 불확실성을 추가하고 연구 방법을 발전시킨다.

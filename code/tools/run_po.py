@@ -108,7 +108,9 @@ def run(arguments=None):
     if args.belief_update is None:
         args.belief_update = 'reachable' if args.ptrpg_stn else 'tree'
     try:
-        names = list(PO_BENCHMARKS) if args.benchmarks == ['all'] else [canonical_name(n) for n in args.benchmarks]
+        numbered = {str(i): name for i, name in enumerate(PO_BENCHMARKS, 1)}
+        names = (list(PO_BENCHMARKS) if args.benchmarks == ['all']
+                 else [canonical_name(numbered.get(n, n)) for n in args.benchmarks])
         if len(set(names)) != len(names) or any(n not in PO_BENCHMARKS for n in names):
             raise ValueError('Choose unique PO benchmarks: ' + ', '.join(PO_BENCHMARKS))
         if args.ptrpg_stn and (names != ['tomato_po'] or args.rollout != 'random'):
@@ -131,7 +133,7 @@ def run(arguments=None):
             raise ValueError('Replay selects exactly one benchmark/instance and cannot use --check-input')
     except (ValueError, OSError) as error:
         parser.error(str(error))
-    base = ROOT / 'code/results/po'
+    base = ROOT / 'results/po'
     base.mkdir(parents=True, exist_ok=True)
     output = args.output.resolve() if args.output else Path(tempfile.mkdtemp(prefix='po_', dir=base))
     output.mkdir(parents=True, exist_ok=True)

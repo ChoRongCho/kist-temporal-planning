@@ -216,7 +216,7 @@ def main():
         if unknown:
             p.error(f'Unknown instances: {sorted(unknown)}')
         rows = [r for r in rows if r['id'] in args.instances]
-    results = ROOT / 'code/results/tp_mcts_pddl'
+    results = ROOT / 'results/tp_mcts_pddl'
     results.mkdir(parents=True, exist_ok=True)
     out = Path(args.output).resolve() if args.output else Path(tempfile.mkdtemp(prefix='audit_', dir=results))
     out.mkdir(parents=True, exist_ok=True)

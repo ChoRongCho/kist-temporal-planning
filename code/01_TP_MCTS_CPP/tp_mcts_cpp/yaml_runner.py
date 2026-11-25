@@ -18,6 +18,7 @@ BENCHMARK_FOLDERS = dict(zip(BENCHMARKS,
 
 def benchmark_name(value):
     aliases = {folder: name for name, folder in BENCHMARK_FOLDERS.items()}
+    aliases.update({str(i): name for i, name in enumerate(BENCHMARKS, 1)})
     aliases.update({f'{i:02d}_{name}': name for i,name in enumerate(BENCHMARKS,1)})
     aliases.update({folder.replace('02_mdp/','mdp/'):name for name,folder in BENCHMARK_FOLDERS.items()})
     return aliases.get(value, value)
@@ -31,9 +32,10 @@ def run_one(args, name, instance, output):
     domain, problem = folder/'domain.yaml', folder/'instance'/f'{instance}.yaml'
     output.mkdir(parents=True)
     begin = time.monotonic()
+    heuristic = getattr(args, 'heuristic', 'ptrpg')
     report = dict(benchmark=name, instance=instance, observability='full',
                   transition='unchanged categorical distributions from paired PO benchmark',
-                  backend='reference C_MCTS in 01_TP_MCTS_CPP', selection=args.selection_type,
+                  backend='reference C_MCTS in 01_TP_MCTS_CPP', selection=args.selection_type, heuristic=heuristic,
                   code_sharing_between_planners=False, seed=args.seed, decisions=0, events=0,
                   source_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
                                  for p in (domain, problem)})
@@ -52,17 +54,20 @@ def run_one(args, name, instance, output):
         with NativeOnline(model, args.seed, args.memory_gib, args.cpus,
                           server='--server', protocol='TPMCTS_PROCESS1',
                           trace_path=output/'native_trace.jsonl' if args.native_trace else None) as native:
+            if heuristic != 'ptrpg':
+                native.request(f'HEURISTIC {heuristic}\n', time.monotonic()+5)
             native.request(f'CONFIG {args.seed} 10\n', time.monotonic()+5)
             snapshot=native.request('SNAPSHOT 0\n',time.monotonic()+5)
             if args.check_input:
                 report.update(status='input_checked',root_candidates=len(snapshot['mdp_legal']))
             else:
-                started=time.monotonic(); now=0.;report['status']='step_limit';validator=Replay(model)
+                episode_deadline = time.monotonic() + args.episode_limit if args.episode_limit is not None else float('inf')
+                now=0.;report['status']='step_limit';validator=Replay(model)
                 with (output/'trace.jsonl').open('w') as trace:
                     for step in range(args.steps):
                         if snapshot['terminal']:
                             report.update(status='solved',makespan=now);break
-                        left=args.episode_limit-(time.monotonic()-started)
+                        left=episode_deadline-time.monotonic()
                         if left<=0:report.update(status='episode_time_limit',reason='Episode wall-time budget exhausted');break
                         deadline=time.monotonic()+min(args.decision_limit,left)
                         automatic=[i for i in snapshot['mdp_legal'] if model.actions[i]['automatic']]
@@ -115,10 +120,11 @@ def main(arguments=None):
     p.add_argument('--depth',type=int,default=40)
     p.add_argument('--steps',type=int,default=1000)
     p.add_argument('--selection-type',choices=('avg','rootInterval','max'),default='rootInterval')
+    p.add_argument('--heuristic', choices=('ptrpg','temporal_landmark','tl','optic'), default='ptrpg')
     p.add_argument('--exploration',type=float,default=10)
     p.add_argument('--discount',type=float,default=.95)
     p.add_argument('--decision-limit',type=float,default=5)
-    p.add_argument('--episode-limit',type=float,default=300)
+    p.add_argument('--episode-limit',type=float,help='Optional wall-time limit per instance in seconds (default: unlimited)')
     p.add_argument('--evaluation-horizon',type=float,default=3600,
                    help='PTRPG evaluation horizon for tasks WITHOUT a deadline; never becomes a hard STN/task deadline')
     p.add_argument('--cpus',type=int,default=2)
@@ -127,8 +133,12 @@ def main(arguments=None):
     p.add_argument('--native-trace',action='store_true')
     p.add_argument('--output',type=Path)
     args=p.parse_args(arguments)
+    if args.heuristic == 'tl':
+        args.heuristic = 'temporal_landmark'
     if not 0<=args.discount<=1:p.error('Discount must be in [0,1]')
-    if min(args.planning_time,args.depth,args.steps,args.decision_limit,args.episode_limit,args.evaluation_horizon,args.cpus,args.memory_gib)<=0 or args.iterations<0:
+    if args.episode_limit is not None and not args.episode_limit > 0:
+        p.error('--episode-limit must be positive')
+    if min(args.planning_time,args.depth,args.steps,args.decision_limit,args.evaluation_horizon,args.cpus,args.memory_gib)<=0 or args.iterations<0:
         p.error('Search/resource limits must be positive')
     benchmarks=BENCHMARKS if args.benchmarks==['all'] else args.benchmarks
     inputs=[]
@@ -142,7 +152,7 @@ def main(arguments=None):
     if len(set(inputs))!=len(inputs):p.error('Duplicate benchmark instance')
     root=args.output
     if root is None:
-        destination=ROOT/'code/results/tp_mcts_mdp';destination.mkdir(parents=True,exist_ok=True)
+        destination=ROOT/'results/tp_mcts_mdp';destination.mkdir(parents=True,exist_ok=True)
         root=Path(tempfile.mkdtemp(prefix='fo_',dir=destination))
     root.mkdir(parents=True,exist_ok=True)
     print('결과: '+str(root),flush=True)

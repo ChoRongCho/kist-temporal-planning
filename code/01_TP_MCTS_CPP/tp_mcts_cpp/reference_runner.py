@@ -20,7 +20,7 @@ def run(args):
     problem=args.problem.resolve()
     domain=(args.domain or problem.parent.parent/'domain.pddl').resolve()
     root=PLANNER.parents[1]
-    output=args.output or root/'code/results/tp_mcts_fo'/problem.parent.parent.name/problem.stem
+    output=args.output or root/'results/tp_mcts_fo'/problem.parent.parent.name/problem.stem
     output.mkdir(parents=True,exist_ok=True)
     plan=output/'plan.txt';plan.write_text('')
     trace=output/'decisions.jsonl';trace.write_text('')

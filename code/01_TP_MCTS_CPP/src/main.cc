@@ -75,6 +75,11 @@ int main(int argc, char** argv) {
                 if (command == "CONFIG") {
                     unsigned long long seed=0;int k=0;input>>seed>>k;end_of_command(input);
                     response(tp_configure(session.get(),seed,k));
+                } else if (command == "HEURISTIC") {
+                    std::string name;
+                    input >> name;
+                    end_of_command(input);
+                    response(tp_set_heuristic(session.get(), name.c_str()));
                 } else if (command == "SNAPSHOT") {
                     int probe = 0;
                     input >> probe;

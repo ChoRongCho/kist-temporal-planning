@@ -109,7 +109,7 @@ def inspect_inputs(entries, output):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--output-dir', type=Path, default=CODE/'results/benchmark_20261027_all')
+    p.add_argument('--output-dir', type=Path, default=CODE.parent/'results/benchmark_20261027_all')
     p.add_argument('--search-time', type=float, default=.1)
     p.add_argument('--iterations', type=int, default=200)
     p.add_argument('--depth', type=int, default=30)

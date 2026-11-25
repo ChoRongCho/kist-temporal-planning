@@ -55,7 +55,7 @@ python3 -B code/tools/validate_tp_mcts_native.py
 
 ## C++ 전체 실행의 독립 재생
 
-[원본 25개 × 세 방식의 C++ 전체 실행](../results/tp_mcts_upstream/native_replay_734pxgoo/REPORT.md)은 62개 목표 도달, 13개 탐색 실패다. 75개 모두 모든 선택이 원본 MDP에서 합법이고, 관측된 다음 상태가 원본 확률 함수의 비영 joint support에 있으며, 원본 STN이 확정 시각을 수용하는지 확인했다. 원본의 진행 중 행동 수·makespan·목표 참값도 대조했다. 검색을 Python으로 대신하지 않는다.
+[원본 25개 × 세 방식의 C++ 전체 실행](../../results/tp_mcts_upstream/native_replay_734pxgoo/REPORT.md)은 62개 목표 도달, 13개 탐색 실패다. 75개 모두 모든 선택이 원본 MDP에서 합법이고, 관측된 다음 상태가 원본 확률 함수의 비영 joint support에 있으며, 원본 STN이 확정 시각을 수용하는지 확인했다. 원본의 진행 중 행동 수·makespan·목표 참값도 대조했다. 검색을 Python으로 대신하지 않는다.
 
 이 독립 재생 검사는 C++ 실행이 원본 모델의 의미론을 지킨다는 검증이다. 같은 seed/작업량에서 후보 가치와 행동까지 같은지는 별도의 C_MCTS 차등 비교로 확인한다. 확률 결과 support 검사만으로 샘플러 분포나 MCTS 동등성을 주장하지 않는다.
 
@@ -65,7 +65,7 @@ python3 -B code/tools/validate_tp_mcts_native.py
 
 NASA Rover(3) max와 Machine Shop(4) max는 원본 Python 대조가 각각 600초 한도에 도달했다. 각각 56개·34개 전이까지 불일치가 없었으며, 이를 전체 종료까지의 일치로 세지 않는다. C++ 단독 실행은 각각 160개·64개 snap 후 탐색 실패로 끝났고 그 전체 실행의 원본 MDP/STN 재생은 유효했다. 입력 미지원으로 처리한 경우는 없다.
 
-회귀 검사 13개도 통과했다. [최종 검사 로그](../results/tp_mcts_migration_20261110/final_13_tests.log), [직접 대조 보고서](../results/tp_mcts_upstream/audit_3o4566dm/REPORT.md), [C++ 전체 실행 보고서](../results/tp_mcts_upstream/native_replay_734pxgoo/REPORT.md).
+회귀 검사 13개도 통과했다. [최종 검사 로그](../../results/tp_mcts_migration_20261110/final_13_tests.log), [직접 대조 보고서](../../results/tp_mcts_upstream/audit_3o4566dm/REPORT.md), [C++ 전체 실행 보고서](../../results/tp_mcts_upstream/native_replay_734pxgoo/REPORT.md).
 
 ## 2026-11-11 최종 재확인과 PO 연구의 기준선
 
@@ -110,11 +110,11 @@ FO 실행기의 과거 결과 metadata에 남아 있던 “native 확률 전이 
 
 현재 C++는 PO 연구의 FO 기준선이다. 다음 확장에서는 고정 목표·고정 duration 아래에서 로봇의 정보 상태와 관측을 명시하고, 그 크기에 따른 탐색 비용을 분리해 평가해야 한다.
 
-[오늘의 13개 회귀 검사](../results/tp_mcts_final_audit_20261111/regressions.log), [입력 API 경계 재현](../results/tp_mcts_final_audit_20261111/api_probe.json).
+[오늘의 13개 회귀 검사](../../results/tp_mcts_final_audit_20261111/regressions.log), [입력 API 경계 재현](../../results/tp_mcts_final_audit_20261111/api_probe.json).
 
 ## 2026-11-11 FO 실제 비교에서 확인된 추가 미해결 오류
 
-위 확인 이후 토마토·집사 p1–p5를 공통 FO 입력 어댑터로 원본 C_MCTS와 C++에 실행했다. 20개 모두 완료 상태를 기록했지만 목표를 완수한 실행은 없었다. 동일 입력 해시 10쌍, 결정당 탐색 1초·응답 5초·에피소드 300초·깊이 40·rootInterval·seed 0의 단일 실행이다. [전체 비교](../results/tp_mcts_fo_comparison/compare_a9ue430p/REPORT.md).
+위 확인 이후 토마토·집사 p1–p5를 공통 FO 입력 어댑터로 원본 C_MCTS와 C++에 실행했다. 20개 모두 완료 상태를 기록했지만 목표를 완수한 실행은 없었다. 동일 입력 해시 10쌍, 결정당 탐색 1초·응답 5초·에피소드 300초·깊이 40·rootInterval·seed 0의 단일 실행이다. [전체 비교](../../results/tp_mcts_fo_comparison/compare_a9ue430p/REPORT.md).
 
 추가로 같은 8회 검색을 준 차등 대조에서 토마토 p1은 초기 16결정이 일치했다. 집사 p1은 6결정이 일치한 뒤 C++의 다음 검색이 worker 345초 한도까지 돌아오지 않았다. 원본 Python의 해당 7번째 검색은 약 1.45초에 끝났다. 디버거는 22노드 STN의 `STN::upper` 반복에서 정지를 재현했다.
 
@@ -130,7 +130,7 @@ FO 실행기의 과거 결과 metadata에 남아 있던 “native 확률 전이 
 
 수정 전 바이너리는 동일 재현 입력에서 5초 제한에 걸렸고, 수정 후는 7개 결정을 약 0.024초에 반환해 원본 Python의 7개 행동과 일치했다. CTest의 수치 회귀 1개와 Python 회귀 17개를 통과했다. 실제 1ms 위반·동시 실행 위반은 여전히 거부한다. 고정 8회 검색으로 두 FO p1의 초기 32결정이 상태·방문/가치·구간·선택·전이까지 일치했다. 실제 `--online`의 집사 40결정·토마토 64결정도 정지 없이 통과했다. 이는 전체 목표 완주나 p1–p5 재실험 완료를 뜻하지 않는다.
 
-비교 실행기도 C++ 바이너리 해시가 달라지면 완료된 이전 결과를 재사용하지 않도록 수정했다. [수정·검증 근거](../results/tp_mcts_stn_fix_20261111/REPORT.md). 수정 전 20개 실행 표는 역사적 결과로 보존한다.
+비교 실행기도 C++ 바이너리 해시가 달라지면 완료된 이전 결과를 재사용하지 않도록 수정했다. [수정·검증 근거](../../results/tp_mcts_stn_fix_20261111/REPORT.md). 수정 전 20개 실행 표는 역사적 결과로 보존한다.
 
 ## 2026-11-11 원본 Fraction 및 수 연산 기준 재이식
 
@@ -138,4 +138,4 @@ FO 실행기의 과거 결과 metadata에 남아 있던 “native 확률 전이 
 
 상한 계산은 원본이 호출하는 NetworkX 2.8.8의 Bellman–Ford 순회·음수 순환 판정을 옮겼다. 새로 정한 예외 조건이나 반복 횟수로 실패를 우회하지 않는다. 전송 형식 TPMCTS4는 원본 STN 시간값의 분자/분모와 duration 양끝을 보존한다. 원본의 k=0을 거부하던 검사도 제거했다. UCT·PTRPG·보상·backup 규칙은 바꾸지 않았다.
 
-FO 입력 변환도 세밀한 시간값을 거부하지 않고 공통 분모를 늘려 표현한다. 기존 0.001초 끝점 간격·행동 조건·목표는 유지한다. Python 원본 대조 21개 검사(기존 검사와 추가 Fraction/API 검사), 실제 2.0101초 duration, 두 p1의 같은 8회 검색 초기 32결정 대조를 통과했다. [현재 구현과 검사 범위](../results/tp_mcts_fraction_port_20261111/REPORT.md). 전체 p1–p5 성공률 재실험을 수행했다는 뜻은 아니다.
+FO 입력 변환도 세밀한 시간값을 거부하지 않고 공통 분모를 늘려 표현한다. 기존 0.001초 끝점 간격·행동 조건·목표는 유지한다. Python 원본 대조 21개 검사(기존 검사와 추가 Fraction/API 검사), 실제 2.0101초 duration, 두 p1의 같은 8회 검색 초기 32결정 대조를 통과했다. [현재 구현과 검사 범위](../../results/tp_mcts_fraction_port_20261111/REPORT.md). 전체 p1–p5 성공률 재실험을 수행했다는 뜻은 아니다.

@@ -18,8 +18,8 @@
 
 ```bash
 python3 code/reference/05_MRTA/main.py --native --check-input
-python3 code/reference/05_MRTA/main.py --native --output code/results/mrta_nominal.json
-python3 code/reference/05_MRTA/main.py --native --repair-delay 2 1 1 --output code/results/mrta_delay.json
+python3 code/reference/05_MRTA/main.py --native --output results/mrta_nominal.json
+python3 code/reference/05_MRTA/main.py --native --repair-delay 2 1 1 --output results/mrta_delay.json
 ```
 
 `--repair-delay`는 `[지연 초, 로봇 인덱스, 배정 slot 인덱스]`이며 인덱스는 1부터 시작한다. 실제 배정 결과에 존재하는 slot을 지정해야 한다. 현재 실행기는 원본 실험 절차에 맞춰 한 실행당 지연 한 번을 받는다.

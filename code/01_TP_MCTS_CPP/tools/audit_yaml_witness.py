@@ -60,7 +60,7 @@ class Witness:
  def save(self,name,output=None):
   assert not self.replay.pending
   missing=[g for g in self.model.data['goals'] if not self.replay.holds(g)];assert not missing,missing
-  out=Path(output) if output is not None else Path('code/results/mdp_audit/20261124_two_p1');out.mkdir(parents=True,exist_ok=True);(out/(name+'_nominal_witness.jsonl')).write_text(''.join(json.dumps(row)+'\n' for row in self.rows))
+  out=Path(output) if output is not None else Path('results/mdp_audit/20261124_two_p1');out.mkdir(parents=True,exist_ok=True);(out/(name+'_nominal_witness.jsonl')).write_text(''.join(json.dumps(row)+'\n' for row in self.rows))
   (out/(name+'_nominal_symbols.json')).write_text(json.dumps(self.model.symbols(),indent=2)+'\n')
   report=dict(self.replay.report(),kind='positive_probability_source_YAML_feasibility_witness_not_a_planner_solution',pending_physical_actions=0,source_sha256={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in self.sources})
   (out/(name+'_nominal_witness.json')).write_text(json.dumps(report,indent=2)+'\n');print(name,report)

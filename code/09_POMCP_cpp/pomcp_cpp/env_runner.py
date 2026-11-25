@@ -55,7 +55,7 @@ def main(observability='full'):
     if not args.replay:
         command.append('--check-input')
     # --temporal-replay dispatches Env commands and never runs the POMCP search/update loop.
-    output_root = ROOT / 'code/results' / ('mdp_env' if observability == 'full' else 'po_env')
+    output_root = ROOT / 'results' / ('mdp_env' if observability == 'full' else 'po_env')
     output_root.mkdir(parents=True, exist_ok=True)
     output = args.output or Path(tempfile.mkdtemp(prefix=metadata['instance'] + '_', dir=output_root))
     output.mkdir(parents=True, exist_ok=True)

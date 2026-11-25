@@ -326,7 +326,7 @@ def main():
     args=p.parse_args()
     if args.worker:worker(args);return
     if args.pair_worker:pair_worker(args);return
-    base=ROOT/'code/results/tp_mcts_fo_comparison';base.mkdir(parents=True,exist_ok=True)
+    base=ROOT/'results/tp_mcts_fo_comparison';base.mkdir(parents=True,exist_ok=True)
     output=Path(args.output) if args.output else Path(tempfile.mkdtemp(prefix='compare_',dir=base));output.mkdir(parents=True,exist_ok=True)
     summary=dict(settings=vars(args),runs=[])
     print('Results:',output,flush=True)

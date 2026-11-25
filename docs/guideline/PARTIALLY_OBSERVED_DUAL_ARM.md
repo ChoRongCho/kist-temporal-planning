@@ -7,7 +7,7 @@
 | `barman_po` | `07_barman_mdp` | 사용 중인 병의 남은 정량 샷 수 | p1–p3 |
 | `cafe_po` | `08_cafe_mdp` | 냅킨 공급대의 현재 재고 | p1–p3 |
 
-각 폴더에는 `domain.yaml`과 `instance/p1.yaml`–`p3.yaml`만 둔다. `:types`에 해당하는 별도 타입 선언 없이 category fact와 행동 조건을 사용한다. Landmark·rollout 정책·계획 순서는 입력에 넣지 않았다. 기존 모델의 파지·반환 유도 조건은 유지한다.
+각 폴더에는 `domain.yaml`과 `instance/p1.yaml`–`p3.yaml`만 둔다. `:types`에 해당하는 별도 타입 선언 없이 category fact와 행동 조건을 사용한다. Landmark·rollout 정책·계획 순서는 입력에 넣지 않았다. 현재 Barman은 IPC 2011의 조작 조건을 사용한다.
 
 Duration은 고정이고 새 외생 이벤트는 없다. Barman에 전역 근무 마감은 추가하지 않았으며, Cafe의 구간 포함·종료 조건은 유지한다.
 
@@ -32,21 +32,21 @@ bottle-dose1(b): 1회분 남음
 bottle-dose2(b): 2회분 남음
 ```
 
-사용 중인 병은 초기 0/1/2회분 각각 확률 1/3의 독립 prior다. 실제 값은 `hidden_facts`에만 둔다. 여분 병은 2회분이라는 사실을 안다. 모든 값은 측정된 분포가 아닌 초안 가정이다. 기존의 무제한 공급 `available` 표현은 이 PO 버전에서 병별 재고로 대체했다.
+사용 중인 병은 초기 0/1/2회분 각각 확률 1/3의 독립 prior다. 실제 값은 `hidden_facts`에만 둔다. 여분 병은 2회분이라는 사실을 안다. 모든 값은 측정된 분포가 아닌 초안 가정이다. offline의 무제한 디스펜서은 이 PO 버전에서 병별 재고로 대체했다.
 
 정량 샷 단위의 추상화다. 잔량 부족이면 완성 샷을 얻지 못하고 잔은 빈 상태로 남는다. 부분 충전·유출·혼합 비율·실제 ml는 아직 표현하지 않는다.
 
 ### `fill-shot`의 전이와 관측
 
-`fill-shot ?h ?other ?s ?i ?b`는 기존 3초를 유지한다. 어느 병을 사용할지 인자로 지정한다. 실제 잔량은 적용 가능 조건에 넣지 않는다. 잔량을 모르는 상태에서도, 심지어 빈 병에도 시도할 수 있다. 실제 잔량에 따라 행동 목록이 달라져 정답이 새지 않는다.
+`fill-shot ?s ?i ?h1 ?h2 ?d`와 `refill-shot`은 3초가 걸린다. 어느 병을 사용할지 인자로 지정한다. 실제 잔량은 적용 가능 조건에 넣지 않는다. 잔량을 모르는 상태에서도, 심지어 빈 병에도 시도할 수 있다. 실제 잔량에 따라 행동 목록이 달라져 정답이 새지 않는다.
 
 | 기계적 결과 | 확률 | 실제 병 상태 | 결과 |
 |---|---:|---|---|
 | `operated` | 0.9 | 1/2회분 | 샷을 채우고 해당 병의 잔량을 1 줄임 |
-| `operated` | 0.9 | 0회분 | 샷을 얻지 못함. 잔은 빈·깨끗한 상태로 남음 |
+| `operated` | 0.9 | 0회분 | 빈 잔을 유지하고 세척·사용 이력을 보존 |
 | `failed` | 0.1 | 어느 잔량이든 | 시간을 소모하고 시작 예약 복구. 술은 소모하지 않음 |
 
-`operated`는 장치가 동작했다는 뜻이며 샷 완성을 뜻하지 않는다. 종료 시 샷의 내용물·empty·clean과 기계 동작 상태를 관측한다. **병의 남은 수량 자체는 이 관측에 없다.** 기계 동작 상태는 `dispense-operated`, `dispense-mechanical-failed` fact에도 기록하여 다음 상태의 관측값으로 표현한다.
+`operated`는 장치가 동작했다는 뜻이며 샷 완성을 뜻하지 않는다. 종료 시 샷의 내용물, 비었는지, 깨끗한지, 해당 재료에 사용했는지(`used`), 기계 동작 결과를 확인한다. **병의 남은 수량 자체는 이 관측에 없다.** 기계 동작 상태는 `dispense-operated`, `dispense-mechanical-failed` fact에도 기록하여 다음 상태의 관측값으로 표현한다.
 
 초기 잔량의 주변분포를 기준으로 보면 다음과 같다.
 
@@ -104,23 +104,23 @@ bottle-dose2(b): 2회분 남음
 
 ```bash
 # 환경 입력 검사
-./run/run_po.sh barman_po p1 --check-input
-./run/run_po.sh cafe_po p1 --check-input
+./run/run_pomdp.sh barman_po p1 --check-input
+./run/run_pomdp.sh cafe_po p1 --check-input
 
 # 명령 목록을 C++ 환경에서 실행
-./run/run_po.sh barman_po p1 --replay <commands.json> --seed 0
+./run/run_pomdp.sh barman_po p1 --replay <commands.json> --seed 0
 ```
 
 원본 POMCP 탐색 코어에도 입력을 연결했다. 새 두 도메인은 현재 `random` rollout과 원본 `tree` belief 갱신을 사용한다. 기존 Tomato 규칙 rollout을 적용하지 않는다.
 
-현재 PO 문제는 `reward_milestones`로 작업 진척에 +10을 한 번씩 지급한다. Barman은 주문별 첫 재료·둘째 재료 투입, 혼합, 서빙이며 Cafe는 요구된 젓기와 냅킨 준비다. 처음부터 참인 항목, 단순 관측, 이동·집기·내려놓기, 동일 항목 재달성은 보상을 주지 않는다. 제약 실패는 -100이며 성공 여부는 전체 symbolic goal로 판정한다. 시간 비용·별도 최종 보상은 없다. 이 입력은 `TEMPORAL_PO3`를 사용하며, 앞 절의 v1/v2는 이전 모델의 이력이다.
+현재 PO 문제는 `reward_milestones`로 작업 진척에 +10을 한 번씩 지급한다. Barman은 셰이커의 재료별 최초 투입, 종류별 칵테일 혼합, 주문 잔별 제공이며 Cafe는 요구된 젓기와 냅킨 준비다. 처음부터 참인 항목, 단순 관측, 이동·집기·내려놓기, 동일 항목 재달성은 보상을 주지 않는다. 제약 실패는 -100이며 성공 여부는 전체 symbolic goal로 판정한다. 시간 비용·별도 최종 보상은 없다. 이 입력은 `TEMPORAL_PO3`를 사용하며, 앞 절의 v1/v2는 이전 모델의 이력이다.
 
-Barman PO에서는 작업 유도용 `grasp-needed` 조건·효과를 제거했다. 실제 `can-grasp`·물체 위치·손 상태가 허용하면 내려놓은 물체를 다시 집을 수 있다. 2026-11-24에는 `benchmark/01_offline/03_barman`에도 같은 재파지 수정을 적용했다. 당시 MDP 입력은 이번 수정 대상에 포함하지 않았다.
+현재 Barman은 계량 잔과 서빙 잔을 독립적으로 선택한다. 팔과 용기가 비어 있으면 재파지가 가능하다. [양팔 자원과 행동 시간](../../benchmark/01_offline/03_barman/temp_time.md)에서 세 단계의 차이를 확인할 수 있다.
 
 Cafe PO의 `return-spoon`에서는 모든 작업 완료를 요구하던 다섯 조건을 제거했다. 해당 손이 숟가락을 들고 유휴 상태라면 작업 도중에도 내려놓을 수 있으며, 이후 다른 손으로 다시 집을 수 있다. 진행 중인 젓기 등으로 손이 점유된 경우에는 내려놓을 수 없다. 2026-11-24에는 `benchmark/01_offline/04_cafe`에도 이 수정과 냅킨·젓기의 강제 의존성 제거를 적용했다. 당시 MDP 입력은 이번 수정 대상에 포함하지 않았다.
 
 ```bash
-./run/run_po.sh barman_po p1 --rollout random --belief-update tree
+./run/run_pomdp.sh barman_po p1 --rollout random --belief-update tree
 ```
 
 상단 변수를 바꿔 실행한다면 `BENCHMARKS`, `INSTANCES`, `ROLLOUT="random"`, `BELIEF_UPDATE="tree"`를 함께 설정한다. 기존 `reachable`/`factorized` 확장은 초기 hidden fact에 관한 가정이 있어, 행동으로 소모되는 이번 숨은 재고에 그대로 적용하지 않는다. 지원하지 않는 조합은 명시적으로 거부한다. 중간 작업 보상은 입력 모델의 목적 정의이며 새 보충 알고리즘·MAP·rollout 규칙은 추가하지 않았다.
@@ -129,4 +129,4 @@ Cafe PO의 `return-spoon`에서는 모든 작업 완료를 요구하던 다섯 �
 
 기존 07/08 MDP는 재고 제약이 없던 모델이고 이번 PO는 유한 재고·복구 행동을 추가한 확장이다. 둘을 바로 비교해 관측성만의 효과라고 해석하면 안 된다. 같은 물리 모델의 FO 대조군은 이번 PO 재고를 공개하는 방식으로 별도 구성해야 한다.
 
-[입력·실행·회귀 검사 기록](../../code/results/dual_arm_po_20261119_tngl9mdl/REPORT.md).
+[입력·실행·회귀 검사 기록](../../results/dual_arm_po_20261119_tngl9mdl/REPORT.md).

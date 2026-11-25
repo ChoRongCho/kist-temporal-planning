@@ -265,7 +265,7 @@ KIST-temporalPlanning@KIST-temporalPlanning:/workspace$
 
 ```bash
 # 호환 바이너리가 이미 있으면 현재 컨테이너에서 바로 실행
-./run/run_tp_mcts_fo.sh --benchmarks 01_tomato_fo --instances p1
+./run/run_mdp.sh --benchmarks 01_tomato_fo --instances p1
 
 # 새 체크아웃 또는 C++ 소스 변경 후: 빌드 도구를 한 번 설치하고 빌드
 python3 -m pip install --target asset/cache/tp_mcts_cpp/build-tools \
@@ -290,7 +290,7 @@ exit
 
 ```bash
 python3 -c 'import yaml; print(yaml.__version__)'
-./run/run_po.sh tomato_po p1 --seed random
+./run/run_pomdp.sh tomato_po p1 --seed random
 ```
 
 별도 virtualenv나 `PYTHON` override를 사용한다면 그 interpreter에도 PyYAML이 필요하다. `PYTHON` 환경변수로 지정한 Python은 이미지의 기본 Python과 다른 환경일 수 있다.
@@ -320,4 +320,4 @@ exit                      # 나오기
 
 ## 2026-11-20 폴더 정리 후 경로
 
-기존 `code/00_changmin`은 `code/reference/00_changmin`으로 이동했다. 루트 requirements·Dockerfile COPY·dockerignore 부모 허용 경로도 함께 갱신했다. PO 실행 입력은 루트 `benchmark/`, 공통 명령은 `./run/run_po.sh`다. 이미 설치된 의존성은 같고, 코드·입력은 bind mount이므로 이번 경로 정리만으로 기존 Docker 이미지를 다시 빌드할 필요는 없다. 새 빌드에서는 새 requirements 경로를 사용한다.
+기존 `code/00_changmin`은 `code/reference/00_changmin`으로 이동했다. 루트 requirements·Dockerfile COPY·dockerignore 부모 허용 경로도 함께 갱신했다. PO 실행 입력은 루트 `benchmark/`, 공통 명령은 `./run/run_pomdp.sh`다. 이미 설치된 의존성은 같고, 코드·입력은 bind mount이므로 이번 경로 정리만으로 기존 Docker 이미지를 다시 빌드할 필요는 없다. 새 빌드에서는 새 requirements 경로를 사용한다.

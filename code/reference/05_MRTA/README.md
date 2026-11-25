@@ -60,11 +60,11 @@ python3 code/tools/compare_baselines.py --instance baselines/common_independent 
 
 ```bash
 # 원본 JSON 형식, Python으로 할당
-python3 code/reference/05_MRTA/main.py --native --output code/results/mrta_python.json
+python3 code/reference/05_MRTA/main.py --native --output results/mrta_python.json
 
 # 1번 로봇의 1번 슬롯에 2초 지연을 주고 복구
 python3 code/reference/05_MRTA/main.py --native --repair-delay 2 1 1 \
-  --output code/results/mrta_python_delay.json
+  --output results/mrta_python_delay.json
 
 # 복구 실패 시 v13으로 미착수 작업 재할당
 python3 code/reference/05_MRTA/main.py --native \

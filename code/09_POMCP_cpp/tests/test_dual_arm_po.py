@@ -78,7 +78,7 @@ class DualArmPOTest(unittest.TestCase):
             available.append(env.available())
             grasp = env.perform('grasp left shot1')
             self.assertEqual(self.values(grasp), {})
-            fill = env.perform('fill-shot left right shot1 gin gin-open')
+            fill = env.perform('fill-shot shot1 gin left right gin-open')
             values = self.values(fill)
             self.assertFalse(any(k.startswith('(bottle-dose') for k in values))
             self.assertEqual(values['(contains shot1 gin)'], level > 0)
@@ -97,24 +97,24 @@ class DualArmPOTest(unittest.TestCase):
         for level in range(3):
             env = self.env('barman_po', gin=level)
             env.perform('grasp left shot1')
-            env.perform('fill-shot left right shot1 gin gin-open')
+            env.perform('fill-shot shot1 gin left right gin-open')
             measured = env.perform('inspect-bottle right gin-open')
             values = self.values(measured)
             self.assertTrue(values[f'(bottle-dose{max(0, level-1)} gin-open)'])
             if level == 0:
                 for _ in range(2):
-                    fill = env.perform('fill-shot left right shot1 gin gin-open')
+                    fill = env.perform('fill-shot shot1 gin left right gin-open')
                     self.assertTrue(self.values(fill)['(empty shot1)'])
 
     def test_fetching_new_bottle_recovers_from_shortage(self):
         env = self.env('barman_po', gin=0)
         env.perform('grasp left shot1')
-        empty = env.perform('fill-shot left right shot1 gin gin-open')
+        empty = env.perform('fill-shot shot1 gin left right gin-open')
         self.assertTrue(self.values(empty)['(empty shot1)'])
         env.perform('fetch-new-bottle right gin gin-open gin-spare')
-        full = env.perform('fill-shot left right shot1 gin gin-spare')
+        full = env.perform('fill-shot shot1 gin left right gin-spare')
         self.assertTrue(self.values(full)['(contains shot1 gin)'])
-        self.assertNotIn('start:fill-shot left right shot1 gin gin-open', env.available())
+        self.assertNotIn('start:fill-shot shot1 gin left right gin-open', env.available())
         measured = env.perform('inspect-bottle right gin-spare')
         self.assertTrue(self.values(measured)['(bottle-dose1 gin-spare)'])
 
@@ -123,7 +123,7 @@ class DualArmPOTest(unittest.TestCase):
         for level in range(3):
             env = self.env('barman_po', gin=level, failures=['fill-shot'])
             env.perform('grasp left shot1')
-            failure = env.perform('fill-shot left right shot1 gin gin-open')
+            failure = env.perform('fill-shot shot1 gin left right gin-open')
             self.assertEqual(failure['observation']['outcomes'][0][1], 'failed')
             observations.append(failure['observation'])
         self.assertEqual(observations[0], observations[1])
@@ -144,9 +144,9 @@ class DualArmPOTest(unittest.TestCase):
             payload, _ = compile_yaml(dp, folder/'instance/p1.yaml')
         env = NativeEnv(payload); self.addCleanup(env.close)
         env.perform('grasp left shot1')
-        first = env.perform('fill-shot left right shot1 gin gin-open')
+        first = env.perform('fill-shot shot1 gin left right gin-open')
         self.assertTrue(self.values(first)['(dispense-operated shot1)'])
-        second = env.perform('failed-fill left right shot1 gin gin-open')
+        second = env.perform('failed-fill shot1 gin left right gin-open')
         values = self.values(second)
         self.assertFalse(values['(dispense-operated shot1)'])
         self.assertTrue(values['(dispense-mechanical-failed shot1)'])
@@ -258,23 +258,28 @@ class DualArmPOTest(unittest.TestCase):
                     if self.values(measured)[f'(bottle-dose0 {bottle})']:
                         env.perform(f'fetch-new-bottle right {ingredient} {bottle} {ingredient}-spare')
                         bottle = active[ingredient] = ingredient+'-spare'
-                    return env.perform(f'fill-shot left right {shot} {ingredient} {bottle}')
+                    return env.perform(f'fill-shot {shot} {ingredient} left right {bottle}')
                 drinks = [('shot1', 'drink1', 'tonic')]
                 if instance == 'p2': drinks.append(('shot2', 'drink2', 'juice'))
-                for shot, drink, second in drinks:
-                    env.perform(f'grasp left {shot}')
-                    fill(shot, 'gin')
-                    env.perform(f'pour-first left {shot} shaker1 gin {drink}')
-                    env.perform(f'clean-shot left right {shot}')
-                    fill(shot, second)
-                    for action in [f'pour-second left {shot} shaker1 {second} {drink}',
-                                   f'clean-shot left right {shot}', f'leave left {shot}',
-                                   'grasp left shaker1', f'shake left right shaker1 {drink}']:
-                        env.perform(action)
-                    hand, other = ('right', 'left') if instance == 'p3' else ('left', 'right')
-                    if instance == 'p3': env.perform('handover left right shaker1')
-                    env.perform(f'serve {hand} {other} shaker1 {shot} {drink}')
-                    final = env.perform(f'leave {hand} shaker1')
+                for index, (shot, drink, second) in enumerate(drinks):
+                    if index:
+                        env.perform('empty-shaker left shaker1 drink1 l1 l0')
+                        env.perform('clean-shaker left right shaker1')
+                        env.perform('leave left shaker1')
+                    measure = 'shot3' if instance in ('p2', 'p3') else 'shot2'
+                    env.perform(f'grasp left {measure}')
+                    fill(measure, second)
+                    env.perform(f'pour-shot-to-clean-shaker {measure} {second} shaker1 left l0 l1')
+                    env.perform(f'clean-shot {measure} {second} left right')
+                    fill(measure, 'gin')
+                    env.perform(f'pour-shot-to-used-shaker {measure} gin shaker1 left l1 l2')
+                    env.perform(f'clean-shot {measure} gin left right')
+                    env.perform(f'leave left {measure}')
+                    env.perform('grasp left shaker1')
+                    env.perform(f'shake {drink} gin {second} shaker1 left right')
+                    final = env.perform(f'pour-shaker-to-shot {drink} {shot} left shaker1 l2 l1')
+                    if instance == 'p3':
+                        final = env.perform('pour-shaker-to-shot drink1 shot2 left shaker1 l1 l0')
                 self.assertEqual(final['environment_status'], 'solved')
             with self.subTest(domain='cafe', instance=instance):
                 env = self.env('cafe_po', instance)

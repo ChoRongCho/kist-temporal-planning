@@ -311,7 +311,7 @@ def main():
         unknown=set(args.instances)-{r['id'] for r in rows}
         if unknown:p.error(f'Unknown instances: {sorted(unknown)}')
         rows=[r for r in rows if r['id'] in args.instances]
-    results=ROOT/'code/results/tp_mcts_upstream';results.mkdir(parents=True,exist_ok=True)
+    results=ROOT/'results/tp_mcts_upstream';results.mkdir(parents=True,exist_ok=True)
     out=Path(args.output).resolve() if args.output else Path(tempfile.mkdtemp(prefix='audit_',dir=results))
     out.mkdir(parents=True,exist_ok=True)
     summary=dict(settings=vars(args),scope='Single-seed execution audit, not a 100-trial paper replication',

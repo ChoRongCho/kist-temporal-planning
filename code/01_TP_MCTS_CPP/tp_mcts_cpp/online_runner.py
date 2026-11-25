@@ -108,7 +108,7 @@ def run(args):
     problem = args.problem.resolve()
     nearby = problem.with_name('domain.pddl')
     domain = (args.domain or (nearby if nearby.exists() else problem.parent.parent / 'domain.pddl')).resolve()
-    output = args.output or root / 'code/results/tp_mcts_cpp_online' / problem.parent.parent.name / problem.stem / f'seed_{args.seed}'
+    output = args.output or root / 'results/tp_mcts_cpp_online' / problem.parent.parent.name / problem.stem / f'seed_{args.seed}'
     output.mkdir(parents=True, exist_ok=True)
     plan_path, trace_path = output / 'plan.txt', output / 'decisions.jsonl'
     plan_path.write_text(''); trace_path.write_text('')

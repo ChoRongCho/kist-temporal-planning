@@ -1,4 +1,3 @@
-# hidden_facts is environment truth; the planner receives public_facts and initial_belief.
 format: temporal-po-v1
 name: barman-po-p1
 domain: barman-po
@@ -11,65 +10,63 @@ objects:
 - gin
 - tonic
 - drink1
+- l0
+- l1
+- l2
 - gin-open
 - gin-spare
 - tonic-open
 - tonic-spare
 timed_initial_literals: []
 goal:
-- (served shot1 drink1)
-- (ontable shot1)
-- (ontable shot2)
-- (ontable shaker1)
-- (handempty left)
-- (handempty right)
-- (hand-idle left)
-- (hand-idle right)
+- (contains shot1 drink1)
 initial_state:
   public_facts:
-  - (serve-requested shot1 drink1)
+  - (hand left)
+  - (hand right)
   - (handempty left)
   - (handempty right)
   - (hand-idle left)
   - (hand-idle right)
-  - (ontable shot1)
-  - (ontable shot2)
-  - (ontable shaker1)
-  - (empty shot1)
-  - (clean shot1)
-  - (empty shot2)
-  - (clean shot2)
-  - (shaker-empty shaker1)
-  - (recipe-first drink1 gin)
-  - (recipe-second drink1 tonic)
-  - (can-grasp left shot1)
-  - (can-grasp left shot2)
-  - (can-grasp left shaker1)
-  - (can-grasp right shot1)
-  - (can-grasp right shot2)
-  - (can-grasp right shaker1)
-  - (can-serve right)
-  - (can-serve left)
   - (different-hand left right)
   - (different-hand right left)
-  - (hand left)
-  - (hand right)
   - (shot shot1)
   - (container shot1)
+  - (clean shot1)
+  - (empty shot1)
+  - (ontable shot1)
+  - (container-idle shot1)
   - (shot shot2)
   - (container shot2)
+  - (clean shot2)
+  - (empty shot2)
+  - (ontable shot2)
+  - (container-idle shot2)
   - (shaker shaker1)
   - (container shaker1)
+  - (clean shaker1)
+  - (empty shaker1)
+  - (ontable shaker1)
+  - (container-idle shaker1)
+  - (level l0)
+  - (level l1)
+  - (level l2)
+  - (shaker-level shaker1 l0)
+  - (shaker-empty-level shaker1 l0)
+  - (next l0 l1)
+  - (next l1 l2)
   - (ingredient gin)
   - (beverage gin)
   - (ingredient tonic)
   - (beverage tonic)
   - (cocktail drink1)
   - (beverage drink1)
+  - (cocktail-part1 drink1 gin)
+  - (cocktail-part2 drink1 tonic)
   - (bottle gin-open)
   - (bottle gin-spare)
-  - (bottle-of gin-open gin)
-  - (bottle-of gin-spare gin)
+  - (dispenses gin-open gin)
+  - (dispenses gin-spare gin)
   - (active-bottle gin-open)
   - (bottle-in-storage gin-spare)
   - (bottle-idle gin-open)
@@ -77,13 +74,17 @@ initial_state:
   - (bottle-dose2 gin-spare)
   - (bottle tonic-open)
   - (bottle tonic-spare)
-  - (bottle-of tonic-open tonic)
-  - (bottle-of tonic-spare tonic)
+  - (dispenses tonic-open tonic)
+  - (dispenses tonic-spare tonic)
   - (active-bottle tonic-open)
   - (bottle-in-storage tonic-spare)
   - (bottle-idle tonic-open)
   - (bottle-idle tonic-spare)
   - (bottle-dose2 tonic-spare)
+  - (dispenser gin-open)
+  - (dispenser gin-spare)
+  - (dispenser tonic-open)
+  - (dispenser tonic-spare)
   hidden_facts:
   - (bottle-dose0 gin-open)
   - (bottle-dose1 tonic-open)
@@ -108,18 +109,16 @@ initial_belief:
     - probability: 1/3
       true_fluents:
       - (bottle-dose2 ?b)
-
-# Task progress: each milestone pays +10 once per episode; initial truths pay nothing.
 reward_milestones:
-- name: (first-added shaker1 drink1)
-  condition: (first-added shaker1 drink1)
+- name: (contains shaker1 gin)
+  condition: (contains shaker1 gin)
   reward: 10
-- name: (second-added shaker1 drink1)
-  condition: (second-added shaker1 drink1)
+- name: (contains shaker1 tonic)
+  condition: (contains shaker1 tonic)
   reward: 10
-- name: (mixed shaker1 drink1)
-  condition: (mixed shaker1 drink1)
+- name: (contains shaker1 drink1)
+  condition: (contains shaker1 drink1)
   reward: 10
-- name: (served shot1 drink1)
-  condition: (served shot1 drink1)
+- name: (contains shot1 drink1)
+  condition: (contains shot1 drink1)
   reward: 10

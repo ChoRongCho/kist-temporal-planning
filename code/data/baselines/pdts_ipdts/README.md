@@ -14,7 +14,7 @@
 python3 code/reference/06_PDTS_IPDTS/main.py --native
 python3 code/reference/06_PDTS_IPDTS/main.py --native \
   --instance baselines/pdts_ipdts/coupled_request.json \
-  --output code/results/pdts_ipdts_coupled.json
+  --output results/pdts_ipdts_coupled.json
 ```
 
 로봇은 고유 `name`, 한 가지 `type`, 2D `position`, 선택적인 양의 `speed`와 `active`를 갖는다. 작업은 고유 `proposition`, 2D `position`, 유형별 요구 수 `requirements`를 갖는다. 요구 수가 현재 로봇보다 많으면 입력을 지우거나 완화하지 않고 탐색에서 수행 불가능으로 처리한다.

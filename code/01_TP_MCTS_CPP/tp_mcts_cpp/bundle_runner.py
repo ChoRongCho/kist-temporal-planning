@@ -14,7 +14,7 @@ def run(args):
     args.domain = (args.domain or args.problem.with_name('domain.pddl')).resolve()
     args.config = args.config.resolve()
     root = Path(__file__).resolve().parents[3]
-    output = args.output or root / 'code/results/tp_mcts_pddl' / args.problem.parent.name / f'seed_{args.seed}'
+    output = args.output or root / 'results/tp_mcts_pddl' / args.problem.parent.name / f'seed_{args.seed}'
     output.mkdir(parents=True, exist_ok=True)
     plan_path = output / 'plan.txt'
     if plan_path.exists():

@@ -32,7 +32,7 @@ def main(argv=None):
     p.add_argument('--iterations', type=int, default=1000)
     p.add_argument('--depth', type=int, default=60)
     p.add_argument('--run-timeout', type=float, default=120.)
-    p.add_argument('--output-dir', type=Path, default=CODE/'results'/('baseline_'+str(time.time_ns())))
+    p.add_argument('--output-dir', type=Path, default=CODE.parent/'results'/('baseline_'+str(time.time_ns())))
     p.add_argument('--docker', action='store_true', help='Run in the existing tp-mcts:local image')
     args = p.parse_args(argv)
     if len(set(args.baselines)) != len(args.baselines) or len(set(args.seeds)) != len(args.seeds):

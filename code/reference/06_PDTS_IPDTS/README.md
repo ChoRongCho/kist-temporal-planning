@@ -62,7 +62,7 @@ python3 code/reference/06_PDTS_IPDTS/main.py --instance paper/03_hosting_1 --che
 python3 code/reference/06_PDTS_IPDTS/main.py --native
 python3 code/reference/06_PDTS_IPDTS/main.py --native \
   --instance baselines/pdts_ipdts/coupled_request.json \
-  --output code/results/pdts_ipdts_coupled.json
+  --output results/pdts_ipdts_coupled.json
 python3 -m unittest discover -s code/reference/06_PDTS_IPDTS/tests -v
 ```
 

@@ -72,7 +72,7 @@ def main():
     from tp_mcts_cpp.cpp_backend import CppPlanner
     from tp_mcts_cpp.model_compiler import fact_index
     rows=json.loads(original.MANIFEST.read_text())['instances']
-    directory=original.ROOT/'code/results/tp_mcts_upstream';directory.mkdir(parents=True,exist_ok=True)
+    directory=original.ROOT/'results/tp_mcts_upstream';directory.mkdir(parents=True,exist_ok=True)
     out=args.output or Path(tempfile.mkdtemp(prefix='native_replay_',dir=directory));out.mkdir(parents=True,exist_ok=True)
     summary=dict(settings={k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},runs=[])
     print('Results:',out,flush=True)

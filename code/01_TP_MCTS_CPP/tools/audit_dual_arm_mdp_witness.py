@@ -9,8 +9,20 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from audit_yaml_witness import Witness
 
 e=Witness('03_barman');op=e.perform
-for name in ('fetch-new-bottle right gin gin-open gin-spare','grasp left shot1','fill-shot left right shot1 gin gin-spare','pour-first left shot1 shaker1 gin drink1','clean-shot left right shot1','fill-shot left right shot1 tonic tonic-open','pour-second left shot1 shaker1 tonic drink1','clean-shot left right shot1','leave left shot1','grasp left shaker1','shake left right shaker1 drink1','serve left right shaker1 shot1 drink1','leave left shaker1'):
- op(name)
+for name in (
+    'fetch-new-bottle right gin gin-open gin-spare',
+    'grasp left shot2',
+    'fill-shot shot2 gin left right gin-spare',
+    'pour-shot-to-clean-shaker shot2 gin shaker1 left l0 l1',
+    'clean-shot shot2 gin left right',
+    'fill-shot shot2 tonic left right tonic-open',
+    'pour-shot-to-used-shaker shot2 tonic shaker1 left l1 l2',
+    'leave left shot2',
+    'grasp left shaker1',
+    'shake drink1 gin tonic shaker1 left right',
+    'pour-shaker-to-shot drink1 shot1 left shaker1 l2 l1',
+):
+    op(name)
 e.save('barman',sys.argv[1])
 e=Witness('04_cafe');op=e.perform
 for name in ('fetch-napkins left supply1 pack1','prepare-napkin right cup1 supply1','pick-spoon right spoon1','stir-fast right spoon1 cup1','stir-slow right spoon1 cup1','stir-slow-task right spoon1 cup1'):

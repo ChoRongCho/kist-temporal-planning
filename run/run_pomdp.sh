@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # ===== 여기만 수정 =====
 PYTHON="${PYTHON:-python3}"
-BENCHMARKS=("03_pomdp/01_tomato" "03_pomdp/02_butler" "03_pomdp/03_barman" "03_pomdp/04_cafe" "03_pomdp/05_machine_shop" "03_pomdp/06_prob_match_cellar") # 하나만 선택 가능
+# 1 Tomato / 2 Butler / 3 Barman / 4 Cafe / 5 Machine Shop / 6 Prob Match Cellar
+BENCHMARKS=(all) # 하나만 (1), 여러 개 (1 3), 전체 (all)
 INSTANCES=("p1") # ("p1" "p2") / ("all")
 SIMULATIONS=512
-MAX_DEPTH=40
+SEARCH_DEPTH=40
 MAX_STEPS=300
 PARTICLES=1024
 SEED=0 # 정수 / random
@@ -14,7 +15,7 @@ DISCOUNT=1
 EXPLORATION=10
 DECISION_LIMIT=5
 EPISODE_LIMIT=300
-CPU_COUNT=2
+CPU_CORES=2
 MEMORY_GIB=12
 # ======================
 set -euo pipefail
@@ -30,8 +31,8 @@ project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$project_root"
 exec "$PYTHON" -B code/tools/run_po.py \
   --benchmarks "${BENCHMARKS[@]}" --instances "${INSTANCES[@]}" \
-  --sims "$SIMULATIONS" --depth "$MAX_DEPTH" --steps "$MAX_STEPS" \
+  --sims "$SIMULATIONS" --depth "$SEARCH_DEPTH" --steps "$MAX_STEPS" \
   --particles "$PARTICLES" --seed "$SEED" --rollout "$ROLLOUT" \
   --belief-update "$BELIEF_UPDATE" --discount "$DISCOUNT" --exploration "$EXPLORATION" \
   --decision-limit "$DECISION_LIMIT" --episode-limit "$EPISODE_LIMIT" \
-  --cpus "$CPU_COUNT" --memory-gib "$MEMORY_GIB" "$@"
+  --cpus "$CPU_CORES" --memory-gib "$MEMORY_GIB" "$@"

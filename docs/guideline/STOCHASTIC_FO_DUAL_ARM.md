@@ -74,7 +74,7 @@ YAML grounding은 `code/09_POMCP_cpp/pomcp_cpp/temporal_input.py`, 실제 전이
 현재는 **환경 입력 검사와 행동 목록 재생**까지 연결했다. MDP 탐색 planner나 새 rollout을 만들지 않았다. 별도 PO 모델·particle 갱신도 추가하지 않았다. 기존 `__advance__`는 다음 행동 종료/달력/타이머로 이동하며 임의 중간 시각을 선택하는 기능은 그대로 미구현이다.
 
 ```bash
-# 과거 모델의 환경 입력 검사. 활성 MDP 탐색은 run_tp_mcts_fo.sh 사용
+# 과거 모델의 환경 입력 검사. 활성 MDP 탐색은 run_mdp.sh 사용
 python3 code/tools/run_mdp_env.py --domain benchmark/reference/07_barman_mdp/domain.yaml --problem benchmark/reference/07_barman_mdp/instance/p1.yaml
 python3 code/tools/run_mdp_env.py --domain benchmark/reference/08_cafe_mdp/domain.yaml --problem benchmark/reference/08_cafe_mdp/instance/p1.yaml
 
@@ -97,7 +97,7 @@ python3 code/tools/run_mdp_env.py --domain benchmark/reference/08_cafe_mdp/domai
 
 seed 0의 실제 0.9/0.1 분포에서는 숟가락 집기가 1초에 성공하고, 같은 시각 지지 성공을 확인한 뒤 젓기를 시작한다. 젓기는 3초에 끝나고 지지는 9초에 끝난다. 이 기록은 전체 목표 성공이 아닌 부분 일정 `replay_complete`다.
 
-기본 자원 제한은 CPU affinity 2개, 가상 메모리 12GiB, 경과/CPU 시간 300초다. 결과는 `code/results/mdp_env`에 입력·바이너리 해시, 설정, 전체 상태 trace, 결과를 저장한다. 일반 행동 보상은 0, 제약 위반 벌점은 Tomato와 같은 -100이다. 목표 보너스·시간 비용 등 새 planner용 보상 설계는 하지 않았다.
+기본 자원 제한은 CPU affinity 2개, 가상 메모리 12GiB, 경과/CPU 시간 300초다. 결과는 `results/mdp_env`에 입력·바이너리 해시, 설정, 전체 상태 trace, 결과를 저장한다. 일반 행동 보상은 0, 제약 위반 벌점은 Tomato와 같은 -100이다. 목표 보너스·시간 비용 등 새 planner용 보상 설계는 하지 않았다.
 
 ## 검증
 
@@ -108,4 +108,4 @@ seed 0의 실제 0.9/0.1 분포에서는 숟가락 집기가 1초에 성공하�
 - 냅킨 실패의 종료 조건 위반 및 부모 젓기 실패 후 재시도를 검사한다.
 - 기존 Tomato PO 및 POMCP C++ 테스트를 회귀 검사한다.
 
-[구체적인 실행·해시·검증 기록](../../code/results/dual_arm_mdp_20261119_2f4rdarl/REPORT.md).
+[구체적인 실행·해시·검증 기록](../../results/dual_arm_mdp_20261119_2f4rdarl/REPORT.md).

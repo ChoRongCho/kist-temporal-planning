@@ -3,16 +3,16 @@
 여섯 도메인, 24개 문제다. `domain.pddl`과 `instance/pN.pddl`을 OPTIC-CPLEX로 실행해 결정론적 시간 계획을 먼저 확인한다. 파싱·목표 도달과 함께 나온 계획의 시작/유지/종료 조건·효과·자원·마감을 재생 검사한다. 다음 단계는 `02_mdp`의 TP-MCTS 실행이다.
 
 ```bash
-./run/run_optic_fo.sh 01_offline p3   # 여섯 도메인의 p3
-./run/run_optic_fo.sh 01_offline all  # 여섯 도메인의 전체 24개 문제
-./run/run_optic_fo.sh 05_machine_shop all
-./run/run_optic_fo.sh 06_prob_match_cellar all
+./run/run_offline.sh 01_offline p3   # 여섯 도메인의 p3
+./run/run_offline.sh 01_offline all  # 여섯 도메인의 전체 24개 문제
+./run/run_offline.sh 05_machine_shop all
+./run/run_offline.sh 06_prob_match_cellar all
 python3 code/tools/validate_fo_plan.py <domain.pddl> <instance.pddl> <plan.txt> <validation.json>
 ```
 
 상단 `BENCHMARK="01_offline"`은 전체 단계 선택이다. `INSTANCES=("p3")`이면 도메인별 p3, `("all")`이면 각 도메인의 실제 문제 목록을 실행한다. 개별 번호를 지정하면 모든 선택 도메인에 그 파일이 있어야 하며, 누락·중복은 실행 전에 검사한다. 도메인 하나만 지정하는 기존 방식도 유지한다.
 
-전체 단계 실행은 `code/results/optic_fo/01_offline_<실행번호>/`에 결과를 모은다. `<도메인>/pN.log`·`pN.plan`으로 구분하고, 상위 `summary.json`에 전체 결과를 저장한다. 실패·시간 초과가 있어도 나머지 문제는 계속 실행하며 `Ctrl+C`는 현재 실행을 종료하고 뒤의 문제는 실행하지 않는다.
+전체 단계 실행은 `results/optic_fo/01_offline_<실행번호>/`에 결과를 모은다. `<도메인>/pN.log`·`pN.plan`으로 구분하고, 상위 `summary.json`에 전체 결과를 저장한다. 실패·시간 초과가 있어도 나머지 문제는 계속 실행하며 `Ctrl+C`는 현재 실행을 종료하고 뒤의 문제는 실행하지 않는다.
 
 Machine Shop p1–p3, Prob Match Cellar p1–p5는 원본 PDDL/config의 **조건별 최대 확률 결과 고정** 버전이다. 수리 성공 0.7을 성공으로, 침지 도장은 0.57 결과(도장 성공·도료 잔여 있음)로 고정한다. 이동은 각 탑재 조건에서 0.9의 의도한 목적지 도착을 선택한다. 선택한 결과의 효과를 PDDL에 포함하므로 실행 시 config가 필요하지 않다. 이는 원본 확률 모델 자체가 아니다.
 

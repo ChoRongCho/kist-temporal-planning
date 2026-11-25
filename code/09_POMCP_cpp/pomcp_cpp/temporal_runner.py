@@ -72,7 +72,7 @@ def run(arguments):
             raise ValueError('Replay must be a JSON list of action strings')
         payload += ''.join('ACTIONS\n' if c == 'ACTIONS' else 'STEP ' + json.dumps(c) + '\n' for c in commands)
     binary = binary_path()
-    base = ROOT / 'code/results/pomcp_po'
+    base = ROOT / 'results/pomcp_po'
     base.mkdir(parents=True, exist_ok=True)
     output = args.output or Path(tempfile.mkdtemp(prefix=metadata['instance'] + '_', dir=base))
     output.mkdir(parents=True, exist_ok=True)

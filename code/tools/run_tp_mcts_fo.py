@@ -32,7 +32,7 @@ def main():
     p.add_argument('--time-limit', type=float, default=60)
     p.add_argument('--max-steps', type=int, default=300)
     p.add_argument('--seed', type=int, default=0)
-    p.add_argument('--results-dir', default='code/results/tp_mcts_fo')
+    p.add_argument('--results-dir', default='results/tp_mcts_fo')
     args = p.parse_args()
     if any(x not in ('01_tomato_fo', '02_butler_fo') for x in args.benchmarks):
         p.error('Choose the two registered FO domains: 01_tomato_fo / 02_butler_fo')

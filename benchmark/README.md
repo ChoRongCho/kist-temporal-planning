@@ -32,42 +32,42 @@ benchmark/
 
 ```bash
 # 단계별 대표 실행
-./run/run_optic_fo.sh 01_offline all  # 전체 offline 24개
-./run/run_optic_fo.sh 03_barman p1
-./run/run_tp_mcts_fo.sh --benchmarks 02_mdp/01_tomato --instances p1
-./run/run_po.sh --benchmarks 03_pomdp/01_tomato --instances p1
+./run/run_offline.sh --benchmarks all --instances all  # 전체 offline 24개
+./run/run_offline.sh --benchmarks 1 3 --instances p1
+./run/run_mdp.sh --benchmarks 1 3 --instances p1
+./run/run_pomdp.sh --benchmarks 1 3 --instances p1
 ```
 
 ## 실행
 
-프로젝트 루트에서 실행한다. [run/run_po.sh](../run/run_po.sh) 상단의 BENCHMARKS·INSTANCES·seed·계산 예산을 수정한다.
+프로젝트 루트에서 실행한다. [run/run_pomdp.sh](../run/run_pomdp.sh) 상단의 BENCHMARKS·INSTANCES·seed·계산 예산을 수정한다.
 
 ```bash
 # 전체 PO 24개를 파싱·grounding·native 입력 검사
-./run/run_po.sh --check-input --instances all
+./run/run_pomdp.sh --check-input --instances all
 
 # 기본: 여섯 도메인의 p1을 순서대로 POMCP로 실행
-./run/run_po.sh
+./run/run_pomdp.sh
 
 # 도메인 하나 또는 해당 도메인의 모든 문제
-./run/run_po.sh 03_pomdp/02_butler p1
-./run/run_po.sh 03_pomdp/03_barman all
+./run/run_pomdp.sh 03_pomdp/02_butler p1
+./run/run_pomdp.sh 03_pomdp/03_barman all
 
 # CLI로 여러 도메인·문제를 선택
-./run/run_po.sh --benchmarks 03_pomdp/01_tomato 03_pomdp/02_butler --instances p1 p2
+./run/run_pomdp.sh --benchmarks 03_pomdp/01_tomato 03_pomdp/02_butler --instances p1 p2
 ```
 
 여섯 도메인의 공통 기준은 `rollout=random`, `belief-update=tree`다. 알고리즘·전이 확률·보상은 도메인 선택에 따라 자동 변경하지 않는다. Tomato의 기존 확장을 비교하려면 명시한다.
 
 ```bash
-./run/run_po.sh 03_pomdp/01_tomato p1 --rollout tomato --belief-update reachable
+./run/run_pomdp.sh 03_pomdp/01_tomato p1 --rollout tomato --belief-update reachable
 ```
 
 2026-11-24의 별도 실험 `./run/run_tp_mcts_po.sh`는 Tomato PO에 TP-MCTS의 PTRPG leaf 평가와 STN 후보 확장 검사를 연결한다. 선택 행동은 순차 실행이며, 환경 보상은 기록하고 트리에는 PTRPG 값만 역전파한다. 이 실험의 기본 belief는 이전 particle 전체를 전파하고 관측으로 조건화하는 `reachable`이며, 원본 `tree` 갱신은 비교 옵션으로 유지한다. 다른 도메인·원본 random/tree 기준선에는 자동 적용하지 않는다. [실험 범위와 입력 연결](../code/09_POMCP_cpp/README.md)을 따른다.
 
 번호 없는 논리 이름(`tomato_po` 등)도 실행기에서 사용할 수 있다. 기존 번호 `03_tomato_po`, `04_butler_po`, `03_pomdp/03_barman`, `03_pomdp/04_cafe`는 공통 실행기에서만 별칭으로 받는다. 파일 복제나 이전 폴더 symlink는 두지 않는다. 예전 절대 파일 경로는 새 위치로 수정해야 한다.
 
-결과는 `code/results/po/<실행폴더>/summary.md`·`summary.json`으로 확인한다. 상세 기록은 `<도메인>/<문제>/console.log`, `settings.json`, `trace.jsonl`, `result.json`이다. 입력·바이너리 해시를 기록하며 기존 결과를 덮어쓰지 않는다. 명시한 문제 파일이 없으면 실행 전에 오류로 알린다. `all`은 각 폴더의 실제 문제 목록을 사용한다.
+결과는 `results/po/<실행폴더>/summary.md`·`summary.json`으로 확인한다. 상세 기록은 `<도메인>/<문제>/console.log`, `settings.json`, `trace.jsonl`, `result.json`이다. 입력·바이너리 해시를 기록하며 기존 결과를 덮어쓰지 않는다. 명시한 문제 파일이 없으면 실행 전에 오류로 알린다. `all`은 각 폴더의 실제 문제 목록을 사용한다.
 
 실행 중 행동·모델 시각·계산시간은 터미널에도 실시간으로 출력하고 같은 내용을 `console.log`에 보존한다. p1은 문제 번호이며, 한 문제 안에서도 매 결정마다 탐색한다. 기본 예산은 결정당 5초·문제당 300초다. `Ctrl+C`는 현재 실행과 하위 native 프로세스를 종료하고 `interrupted` 상태·확인된 부분 진행을 저장하며, 뒤의 문제는 시작하지 않는다. `summary.json`에는 실행하지 않은 문제도 따로 기록한다.
 
@@ -87,9 +87,9 @@ MDP/POMDP 부분은 **6개 작업 도메인, 12개 폴더, 48개 문제**다. FO
 FO는 **완전관측**을 뜻하며 전이를 결정론적으로 바꾼다는 의미가 아니다. 첫 네 YAML 대응본은 공개/비공개 초기 사실을 `initial_state.facts`로 합치고, 초기 belief를 제거하고 `observability: full`로 설정했다. 행동·확률·duration·검사 완료 fact·목표·시간창·자동 과정·cooldown·보상은 유지한다. 검사 행동도 삭제하지 않는다. 기존 `reference/01_tomato_fo` 등 결정론적 PDDL 보관본과 구분한다.
 
 ```bash
-./run/run_tp_mcts_fo.sh --check-input --instances all
-./run/run_tp_mcts_fo.sh --benchmarks 02_mdp/01_tomato --instances p1
-./run/run_tp_mcts_fo.sh --benchmarks 02_mdp/02_butler --instances p1
+./run/run_mdp.sh --check-input --instances all
+./run/run_mdp.sh --benchmarks 02_mdp/01_tomato --instances p1
+./run/run_mdp.sh --benchmarks 02_mdp/02_butler --instances p1
 ```
 
 이 스크립트는 `code/01_TP_MCTS_CPP/main.py --fo`를 실행한다. 상단의 도메인·문제·탐색 예산·선택 방식·할인율을 수정할 수 있다. Barman/Cafe에는 원래 작업 마감이 없어 새 마감을 추가하지 않는다. `EVALUATION_HORIZON=3600`은 이 두 입력의 PTRPG 평가에만 사용하며 STN 실행 상한이 아니다. 기본 할인율은 원본 TP-MCTS의 0.95이며, 현재 PO 스크립트의 1과 다르므로 비교 실험에서 명시적으로 맞춘다.
@@ -99,9 +99,9 @@ FO는 **완전관측**을 뜻하며 전이를 결정론적으로 바꾼다는 �
 `02_mdp/05_machine_shop`와 `02_mdp/06_prob_match_cellar`는 보존된 원본 bundle의 바이트 동일 복사본이다. 공통 `domain.pddl`, `instance/pN.pddl`, `instance/pN.config.json`, 출처를 기록한 `provenance.json`을 둔다. PDDL에 없는 확률 효과·허용 grounding·마감은 config에 있으므로 함께 읽는다. 원본 타입 선언·물리 전이·시간·목표·terminal +1 평가를 유지하며, PO용 검사 행동이나 +10 중간 보상을 넣지 않는다.
 
 ```bash
-./run/run_tp_mcts_fo.sh --benchmarks 02_mdp/05_machine_shop 02_mdp/06_prob_match_cellar --instances all --check-input
-./run/run_tp_mcts_fo.sh --benchmarks 02_mdp/05_machine_shop --instances p1
-./run/run_tp_mcts_fo.sh --benchmarks 02_mdp/06_prob_match_cellar --instances p1
+./run/run_mdp.sh --benchmarks 02_mdp/05_machine_shop 02_mdp/06_prob_match_cellar --instances all --check-input
+./run/run_mdp.sh --benchmarks 02_mdp/05_machine_shop --instances p1
+./run/run_mdp.sh --benchmarks 02_mdp/06_prob_match_cellar --instances p1
 ```
 
 원본 Bundle → 원본 재현 모델 컴파일러 → C++ C_MCTS를 사용한다. 실행 시각은 원본 STN 선택을 유지하고, 목표가 참이면 진행 중인 배경 행동이 있어도 종료한다. 스크립트 상단의 탐색 설정은 여섯 도메인에 공통 적용하며, 원본 config의 실험 설정은 `symbols.json`에 별도 기록한다. config의 전이·작업 마감을 탐색 설정으로 덮어쓰지 않는다.
@@ -120,8 +120,8 @@ FO는 **완전관측**을 뜻하며 전이를 결정론적으로 바꾼다는 �
 각 도메인의 `provenance.json`에 원본 파일 해시와 변경 범위를 기록했다. 내보내기 도구는 `code/01_TP_MCTS_CPP/tp_mcts_cpp/export_po_benchmarks.py`이며 원본 자료를 읽어 YAML을 생성한다. 실행 때 원본 Python 도메인 생성기를 호출하지 않는다.
 
 ```bash
-./run/run_po.sh --benchmarks 03_pomdp/05_machine_shop 03_pomdp/06_prob_match_cellar --instances p1
-./run/run_po.sh --check-input --benchmarks 03_pomdp/05_machine_shop 03_pomdp/06_prob_match_cellar --instances all
+./run/run_pomdp.sh --benchmarks 03_pomdp/05_machine_shop 03_pomdp/06_prob_match_cellar --instances p1
+./run/run_pomdp.sh --check-input --benchmarks 03_pomdp/05_machine_shop 03_pomdp/06_prob_match_cellar --instances all
 ```
 
 새 도메인은 공통 random/tree POMCP 경로를 지원한다. Tomato 전용 rule rollout·reachable filter·PTRPG/STN PO 실험이 새 두 도메인에도 적용된 것은 아니다.
@@ -143,10 +143,10 @@ Tomato는 기존 수확·폐기 +10을 유지한다. Butler·Barman·Cafe는 각
 | 도메인 | +10을 주는 작업 진척 |
 |---|---|
 | Butler | 식사별 재료 준비·조리·담기, 세탁·건조, 의류별 수거·접기·수납, 장보기 수집·결제·수납, 세척·세척 후 그릇 수납, 방별 정리·진공청소·청소 완료 |
-| Barman | 주문 음료별 첫 재료 투입·둘째 재료 투입·혼합·서빙 |
+| Barman | 셰이커에 필요한 재료별 최초 투입, 칵테일별 최초 혼합, 주문 잔별 제공 |
 | Cafe | 문제에서 요구한 네 종류 젓기와 냅킨 준비 |
 
-Barman의 `grasp-needed` 작업 유도 flag는 PO 정의에서 제거했다. `can-grasp`·손 상태·물체 위치가 허용하면 잔과 셰이커를 내려놓았다가 다시 집을 수 있다. `serve-requested`의 주문 배정과 팔별 물리 제약은 유지한다. 2026-11-24에는 같은 재파지 수정과 Cafe의 순서 제한 제거·Tomato 운반 허용을 `01_offline`에도 반영했다. Machine Shop의 offline 변환에는 원본 컴파일러의 실행 충돌 제약을 복원했다. [offline 수정 범위](01_offline/README.md)를 따르며, 이번 수정에서 MDP/POMDP 입력은 바꾸지 않았다.
+Barman은 세 단계 모두 IPC 2011의 물리 행동을 사용한다. 주문은 최종 잔의 내용물로 지정한다. [Barman 시간 모델](01_offline/03_barman/temp_time.md)에 행동과 검증 결과의 위치를 정리했다. 2026-11-24에는 Cafe의 순서 제한 제거·Tomato 운반 허용을 `01_offline`에도 반영했다. Machine Shop의 offline 변환에는 원본 컴파일러의 실행 충돌 제약을 복원했다. [offline 수정 범위](01_offline/README.md)를 따르며, 이번 수정에서 MDP/POMDP 입력은 바꾸지 않았다.
 
 Cafe의 `return-spoon`은 전체 작업 완료를 기다리지 않고, 해당 손이 유휴 상태이며 숟가락을 들고 있으면 수행할 수 있다. 내려놓은 숟가락은 다시 집을 수 있다.
 
@@ -178,9 +178,9 @@ Butler의 `automatic: true` 과정은 로봇이 선택할 행동 목록에 나�
 ## 환경만 검사·재생
 
 ```bash
-./run/run_po.sh 03_pomdp/02_butler p1 --check-input
-./run/run_po.sh 03_pomdp/04_cafe p1 --replay <commands.json> --seed 0
-./run/run_po.sh 03_pomdp/02_butler p1 --replay <commands.json>
+./run/run_pomdp.sh 03_pomdp/02_butler p1 --check-input
+./run/run_pomdp.sh 03_pomdp/04_cafe p1 --replay <commands.json> --seed 0
+./run/run_pomdp.sh 03_pomdp/02_butler p1 --replay <commands.json>
 ```
 
 Replay는 제공한 명령을 환경에서 수행하며 행동을 탐색하지 않는다. 실패 분포는 원본 YAML을 따른다. 성공 경로 회귀용 확률 1 fixture는 테스트에서만 임시로 만든다.
