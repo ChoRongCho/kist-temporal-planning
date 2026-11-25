@@ -19,6 +19,8 @@ add_library(tp_mcts_core OBJECT
     src/model.cc
     src/stn.cc
     src/heuristic.cc
+    src/heuristic/til_relaxed.cc
+    src/heuristic/deadline_heuristics.cc
     src/heuristic/optic_relaxed_plan.cc
     src/heuristic/ptrpg.cc
     src/heuristic/temporal_landmark.cc
@@ -43,6 +45,9 @@ install(TARGETS tp_mcts RUNTIME DESTINATION bin)
 
 include(CTest)
 if(BUILD_TESTING)
+    add_executable(deadline_heuristics_test tests/deadline_heuristics.cc)
+    target_link_libraries(deadline_heuristics_test PRIVATE tp_mcts_core)
+    add_test(NAME deadline_heuristics COMMAND deadline_heuristics_test)
     add_executable(optic_relaxed_plan_test tests/optic_relaxed_plan.cc)
     target_link_libraries(optic_relaxed_plan_test PRIVATE tp_mcts_core)
     add_test(NAME optic_relaxed_plan COMMAND optic_relaxed_plan_test)

@@ -1,0 +1,139 @@
+#include "deadline_heuristics.h"
+#include "stn.h"
+#include "../src/heuristic/til_relaxed.h"
+#include "../src/heuristic/evaluators.h"
+#include <cmath>
+#include <iostream>
+#include <stdexcept>
+using namespace tp;
+using namespace tp::heuristics;
+
+namespace {
+Bits fact(int f) { return Bits{uint64_t(1) << f}; }
+Action endpoint() {
+    Action a;
+    a.pos = a.neg = a.add = a.del = Bits{0};
+    return a;
+}
+int pair(Model& model, int seconds, int execution) {
+    int id = model.actions.size();
+    Action start = endpoint(), end = endpoint();
+    start.kind = 1; end.kind = 2;
+    start.execution = end.execution = execution;
+    start.stn_duration = start.stn_duration_upper = seconds;
+    start.pair = id + 1; end.pair = id;
+    start.add = end.pos = end.del = fact(execution);
+    model.actions.push_back(start); model.actions.push_back(end);
+    return id;
+}
+void expect(double value, double target) {
+    if (!(value == target || std::abs(value - target) < 1e-10))
+        throw std::runtime_error("Expected " + std::to_string(target) + ", got " + std::to_string(value));
+}
+}
+
+int main() {
+    // Store is open 09–12 and 13–16. Collect takes 10 min, paying takes 1.
+    Model m("TPMCTS1 16 0 36000 .95\n0\n0\n0\n");
+    m.bounded_horizon = false;
+    int collect = pair(m, 600, 3), pay = pair(m, 60, 4);
+    m.actions[collect].pos = fact(0);
+    m.actions[pay].pos[0] = fact(0)[0] | fact(1)[0];
+    m.actions[collect+1].add = fact(1); m.actions[pay+1].add = fact(2);
+    m.actions[collect+1].pos[0] |= fact(0)[0]; m.actions[pay+1].pos[0] |= fact(0)[0];
+    m.goals = fact(2);
+    bool open = true;
+    int marker = 5;
+    for (int t : {3600, 14400, 18000, 28800}) {
+        int start = pair(m, t, marker++);
+        m.initial_starts.push_back(start);
+        auto& end = m.actions[start+1];
+        if (open) end.add = fact(0);
+        else {
+            end.del[0] |= fact(0)[0];
+            end.neg[0] |= fact(3)[0] | fact(4)[0];
+        }
+        open = !open;
+    }
+    auto graph = OpticRelaxedPlan(m);
+    auto calendar = DeadlineCalendar(m);
+    for (auto [time, slack] : {std::pair{27900, 240}, {28080, 60}, {28200, -60},
+                                {14340, 10140}, {16000, 10140}}) {
+        STN stn(36000);
+        stn.fix(1, time);
+        DeadlineStats stats;
+        stats.evaluate_til = true;
+        if (!graph.deadline_plan(Bits{0}, stn, calendar, stats))
+            throw std::runtime_error("Missing relaxed shopping plan");
+        expect(stats.min_slack, slack);
+        expect(stats.threatened.size(), slack < 0 ? 1 : 0);
+        expect(stats.duration_change, slack < 0 ? -slack : 0);
+        Random random;
+        EvaluationContext context{m, Bits{0}, stn, true, random, true, nullptr};
+        expect(DeadlineHeuristic(m, DeadlineMetric::MinSlack).evaluate(context),
+               .5 + .5 * slack / (36000. + std::abs(slack)));
+        expect(DeadlineHeuristic(m, DeadlineMetric::TimeThreats).evaluate(context),
+               slack < 0 ? .5 : 1.);
+        expect(DeadlineHeuristic(m, DeadlineMetric::TilRelaxed).evaluate(context),
+               1. / (1. + std::max(0, -slack)));
+    }
+    // While collecting, only the remaining duration counts. After payment
+    // the store window is irrelevant to unrelated remaining goals.
+    STN running(36000);
+    int started = running.update(m, collect, -1);
+    running.fix(started, 27900);
+    running.fix(1, 28200);
+    DeadlineStats active;
+    active.evaluate_til = true;
+    if (!graph.deadline_plan(fact(3), running, calendar, active))
+        throw std::runtime_error("Lost ongoing collection");
+    expect(active.min_slack, 240);
+    expect(active.duration_change, 0);
+
+    // Explicit goal checks at calendar endpoints may be earlier than the
+    // final goal deadline. The intermediate fact need not be a final goal.
+    Model timed("TPMCTS1 12 0 100 .95\n0\n0\n0\n");
+    int prep = pair(timed, 12, 5);
+    timed.actions[prep+1].add = fact(1);
+    int store = pair(timed, 10, 6);
+    timed.actions[store].pos = fact(1);
+    timed.actions[store+1].add = fact(2);
+    int check = pair(timed, 10, 7);
+    timed.actions[check+1].pos[0] |= fact(1)[0];
+    timed.initial_starts = {check};
+    timed.goals = fact(2);
+    STN prefix(100);
+    prefix.fix(prefix.update(timed, check, -1), 0);
+    DeadlineStats explicit_due;
+    explicit_due.evaluate_til = true;
+    if (!OpticRelaxedPlan(timed).deadline_plan(fact(7), prefix, DeadlineCalendar(timed), explicit_due))
+        throw std::runtime_error("Missing intermediate deadline");
+    expect(explicit_due.min_slack, -2);
+    expect(explicit_due.threatened.size(), 1);
+    expect(explicit_due.duration_change, 2);
+
+    timed.initial_starts.clear();
+    timed.bounded_horizon = false;
+    DeadlineStats untimed;
+    untimed.evaluate_til = true;
+    if (!OpticRelaxedPlan(timed).deadline_plan(Bits{0}, STN(100), DeadlineCalendar(timed), untimed))
+        throw std::runtime_error("Missing plan in unbounded model");
+    expect(untimed.min_slack, INF);
+    expect(untimed.threatened.size(), 0);
+    expect(untimed.duration_change, 0);
+
+    // One shared precursor can be shortened by 2s to meet both deadlines.
+    TemporalRelaxation network;
+    int common = network.vertex(0);
+    network.duration(0, common, 10, 10);
+    for (int i = 0; i < 2; ++i) {
+        int end = network.vertex(0);
+        network.duration(common, end, 3, 3);
+        network.order(end, 0, -11);
+    }
+    expect(network.minimum_change(), 2);
+    int late = network.vertex(15);
+    network.order(late, 0, -11);
+    expect(network.minimum_change(), INF);
+    std::cout << "Deadline heuristic regressions passed\n";
+}

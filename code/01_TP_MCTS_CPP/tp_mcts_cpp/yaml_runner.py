@@ -12,6 +12,12 @@ from .online_runner import NativeOnline, DecisionTimeout
 ROOT = Path(__file__).resolve().parents[3]
 BENCHMARKS = ('tomato_fo', 'butler_fo', 'barman_fo', 'cafe_fo', 'machine_shop_fo', 'prob_match_cellar_fo')
 PAPER_BENCHMARKS = BENCHMARKS[4:]
+HEURISTIC_ALIASES = {
+    'tl': 'temporal_landmark',
+    'sapa': 'sapa_min_slack',
+    'lpg': 'lpg_time_threats',
+    'til': 'til_relaxed',
+}
 BENCHMARK_FOLDERS = dict(zip(BENCHMARKS,
     ('02_mdp/01_tomato', '02_mdp/02_butler', '02_mdp/03_barman', '02_mdp/04_cafe', '02_mdp/05_machine_shop', '02_mdp/06_prob_match_cellar')))
 
@@ -120,7 +126,7 @@ def main(arguments=None):
     p.add_argument('--depth',type=int,default=40)
     p.add_argument('--steps',type=int,default=1000)
     p.add_argument('--selection-type',choices=('avg','rootInterval','max'),default='rootInterval')
-    p.add_argument('--heuristic', choices=('ptrpg','temporal_landmark','tl','optic'), default='ptrpg')
+    p.add_argument('--heuristic', choices=('ptrpg', 'optic', *HEURISTIC_ALIASES, *HEURISTIC_ALIASES.values()), default='ptrpg')
     p.add_argument('--exploration',type=float,default=10)
     p.add_argument('--discount',type=float,default=.95)
     p.add_argument('--decision-limit',type=float,default=5)
@@ -133,8 +139,7 @@ def main(arguments=None):
     p.add_argument('--native-trace',action='store_true')
     p.add_argument('--output',type=Path)
     args=p.parse_args(arguments)
-    if args.heuristic == 'tl':
-        args.heuristic = 'temporal_landmark'
+    args.heuristic = HEURISTIC_ALIASES.get(args.heuristic, args.heuristic)
     if not 0<=args.discount<=1:p.error('Discount must be in [0,1]')
     if args.episode_limit is not None and not args.episode_limit > 0:
         p.error('--episode-limit must be positive')

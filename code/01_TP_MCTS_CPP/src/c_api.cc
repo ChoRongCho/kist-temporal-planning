@@ -2,7 +2,7 @@
 #include "c_api.h"
 #include "search.h"
 #include "temporal_landmark.h"
-#include "optic_relaxed_plan.h"
+#include "deadline_heuristics.h"
 
 #include <cmath>
 #include <exception>
@@ -116,7 +116,13 @@ const char* tp_set_heuristic(void* handle, const char* name) {
             session.evaluator = std::make_unique<tp::heuristics::TemporalLandmarks>(session.model);
         else if (choice == "optic")
             session.evaluator = std::make_unique<tp::heuristics::OpticRelaxedPlan>(session.model);
-        else throw std::runtime_error("Unknown heuristic: " + choice);
+        else if (choice == "sapa_min_slack" || choice == "lpg_time_threats" || choice == "til_relaxed") {
+            using tp::heuristics::DeadlineMetric;
+            DeadlineMetric metric = DeadlineMetric::TilRelaxed;
+            if (choice == "sapa_min_slack") metric = DeadlineMetric::MinSlack;
+            if (choice == "lpg_time_threats") metric = DeadlineMetric::TimeThreats;
+            session.evaluator = std::make_unique<tp::heuristics::DeadlineHeuristic>(session.model, metric);
+        } else throw std::runtime_error("Unknown heuristic: " + choice);
         out << "{\"heuristic\":\"" << choice << "\"}";
     });
 }

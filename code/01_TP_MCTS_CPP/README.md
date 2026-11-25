@@ -204,3 +204,23 @@ python3 -B -m unittest discover -s code/01_TP_MCTS_CPP/tests -p test_online.py -
 확률적 효과는 **평가 안에서만** 조건별 최대 확률 결과를 선택한다. 동률이면 입력에서 먼저 나온 결과를 사용한다. 이 선택은 기존 원본 벤치마크의 offline 변환 규칙을 따른다. MCTS의 모의 전이와 환경 실행은 원래 분포에서 샘플링한다. 따라서 완화 그래프에서 도달 불가인 경우에도 실제 MDP에서는 낮은 확률의 결과로 목표를 달성할 수 있다.
 
 MCTS에는 짧은 계획일수록 큰 값이 되도록 `1 / (1 + h)`를 전달하며, 완화 목표가 도달 불가이면 0을 전달한다. 이 변환은 프로젝트의 MCTS 연결 규칙이다. PTRPG와 탐험 상수가 같아도 잎 점수의 크기는 다를 수 있다. `--native-trace`를 켜면 `optic_relaxed_plan_end`의 `length`에서 원래 행동 수(도달 불가는 `null`), `value`에서 변환값을 확인할 수 있다.
+
+### 마감과 영업시간을 반영하는 leaf 평가
+
+`run_mdp.sh --heuristic`에는 `sapa` (`sapa_min_slack`), `lpg` (`lpg_time_threats`), `til` (`til_relaxed`) 중 하나를 지정한다. 결과에는 정식 이름을 기록한다. 세 함수는 같은 상태와 STN에서 남은 작업의 temporal relaxed plan을 추출한다. 각 조건부 전이에서 확률이 가장 큰 결과를 사용한다. 점수는 MCTS가 큰 값을 선호하도록 변환한다.
+
+| 옵션 | 계산하는 값 | MCTS 점수 |
+|---|---|---|
+| `sapa_min_slack` | 달성할 목표와 선택된 중간 행동에 대해 마감에서 예상 달성 시각을 뺀 최솟값 s (초) | 0.5 + 0.5 × s / (D + abs(s)). D는 모델의 평가 시간 범위(최소 1초) |
+| `lpg_time_threats` | 현재 relaxed plan에서 시간 구간을 넘기는 작업 수 n. 같은 작업의 시작과 종료는 한 번 센다. | 1 / (1 + n) |
+| `til_relaxed` | 같은 relaxed plan의 window, 선후관계와 현재까지의 실행을 고정했을 때, 앞으로의 행동 duration 상·하한을 조정해야 하는 최소 총량 c (초) | 1 / (1 + c). 고정된 제약끼리 모순이면 0 |
+
+시간 구간은 달력만 변경할 수 있는 fact의 시작·종료 효과에서 읽는다. 각 행동에 대해 준비가 끝난 뒤 처음으로 들어맞는 구간을 고른다. 오전 영업시간이 부족하면 오후 영업시간도 후보가 된다. 모든 구간을 놓쳤으면 위반 시간을 계산한다. 근무 종료와 아직 검사할 개별 목표 마감도 포함한다. 마감·시간 구간이 없고 relaxed plan을 찾으면 세 함수 모두 1점을 준다. 따라서 그런 문제에서는 두 행동이 목표를 향해 얼마나 진척했는지 구별하기 어렵다. relaxed plan을 찾지 못하면 0점이다.
+
+이 구현은 논문의 평가 기준을 TP-MCTS의 leaf에 적용한 변형이다. Sapa의 목표별 min-slack을 선택된 중간 행동의 time window에도 적용한다. LPG-td의 time threat는 leaf에서 추출한 계획에 대해 센다. TIL-relaxed는 같은 계획의 causal supporter들로 시간 제약망을 만들고 고정된 window에서 duration 조정량을 계산한다. Allard 등의 원본은 내부 temporal planner로 계획을 구한 뒤 deordering을 수행한다. 여기서 구한 최소 조정량은 선택된 계획과 구간에 한정된다. [Sapa](https://cdn.aaai.org/ocs/7285/7285-37826-1-PB.pdf) · [LPG-td](https://lpg.unibs.it/lpg/pubblications/ijcai05.pdf) · [TIL-relaxed](https://doi.org/10.1609/icaps.v28i1.13884)
+
+```bash
+./run/run_mdp.sh --benchmarks 2 --instances p1 --heuristic sapa_min_slack --native-trace
+```
+
+`native_trace.jsonl`의 `deadline_heuristic_end`에서 `relaxed_plan_found`, `min_slack_seconds`, `threatened_tasks`, `duration_change_seconds`, `value`를 확인한다. `min_slack_seconds`가 null이면 유한한 마감 여유가 기록되지 않은 경우다. `duration_change_seconds`는 `til_relaxed`에서만 계산하며, 고정 제약의 충돌로 필요한 조정량이 무한대인 경우에도 null이다.

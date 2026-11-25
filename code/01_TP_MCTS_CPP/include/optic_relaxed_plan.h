@@ -4,13 +4,19 @@
 #include <optional>
 
 namespace tp::heuristics {
+class DeadlineCalendar;
+struct DeadlineStats;
 class OpticRelaxedPlan final : public LeafEvaluator {
 public:
     explicit OpticRelaxedPlan(const Model& model);
     std::optional<int> length(const Bits& state, const STN& stn) const;
+    bool deadline_plan(const Bits& state, const STN& stn, const DeadlineCalendar& calendar,
+                       DeadlineStats& stats) const;
     double evaluate(const EvaluationContext& context) const override;
 
 private:
+    struct Graph;
+    bool expand(Graph& graph, const Bits& state, const STN& stn, const DeadlineCalendar* calendar) const;
     struct Rule {
         int endpoint;
         std::vector<int> requires_facts, effects;
