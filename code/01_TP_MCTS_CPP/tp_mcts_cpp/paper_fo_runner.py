@@ -1,39 +1,33 @@
-"""Bounded original FO bundle execution through the unchanged reference compiler."""
+"""Run precompiled original FO models with the reference C_MCTS core."""
 import hashlib
 import json
 import time
 from types import SimpleNamespace
 
-from .bundle_adapter import Bundle
-from .cpp_backend import export_model
-from .model_compiler import load_model_compiler
 from .online_runner import NativeOnline, DecisionTimeout
+from .paper_fo_input import read_native_model, source_paths
 
 
 def run_one(args, name, instance, folder, output):
     output.mkdir(parents=True)
-    paths = (folder/'domain.pddl', folder/'instance'/f'{instance}.pddl',
-             folder/'instance'/f'{instance}.config.json')
+    paths = source_paths(folder, instance)
     begin = time.monotonic()
     heuristic = getattr(args, 'heuristic', 'ptrpg')
     report = dict(benchmark=name, instance=instance, observability='full',
         backend='reference C_MCTS in 01_TP_MCTS_CPP', input_format='tp-mcts-extensions-2',
         transition='unchanged original paper bundle', selection=args.selection_type, heuristic=heuristic,
-        discount=args.discount, seed=args.seed, decisions=0, events=0,
+        discount=args.discount, seed=args.seed, decisions=0, events=0, search_simulations=0,
         execution_semantics='original: goal may terminate with active actions; no final retiming')
     try:
-        report['source_sha256'] = {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
-        bundle = Bundle(*paths)
-        _, convert = load_model_compiler()
-        compiled = convert(bundle.to_tp_mcts()).converted_problem
-        payload = export_model(compiled, discount=args.discount)
+        input_data, payload, source_hashes = read_native_model(paths, args.discount)
+        report['source_sha256'] = source_hashes
         (output/'input.native').write_text(payload)
-        actions = list(compiled.actions)
+        actions = input_data['actions']
         (output/'symbols.json').write_text(json.dumps(dict(
-            actions=[a.name for a in actions], original_experiment=bundle.config.get('experiment', {})), indent=2)+'\n')
+            actions=actions, original_experiment=input_data['original_experiment']), indent=2)+'\n')
         report.update(input_sha256=hashlib.sha256(payload.encode()).hexdigest(),
-            ground_actions=len(bundle.actions), snap_actions=len(actions),
-            task_deadline=bundle.config['deadline'],
+            ground_actions=input_data['ground_actions'], snap_actions=len(actions),
+            task_deadline=input_data['task_deadline'],
             preprocessing_seconds=time.monotonic()-begin)
         model = SimpleNamespace(serialize=lambda: payload)
         with NativeOnline(model, args.seed, args.memory_gib, args.cpus,
@@ -62,6 +56,7 @@ def run_one(args, name, instance, folder, output):
                         choice = native.request(
                             f'DECIDE {args.depth} {args.exploration} {mode} {count} {min(args.planning_time,remaining)} 1\n',deadline)
                         report['decisions'] += 1
+                        report['search_simulations'] += choice['iterations']
                         action = choice['action']
                         if action < 0:
                             report.update(status='search_failed',reason='No consistent visited root action selected by reference C_MCTS',failed_decision=choice)
@@ -69,12 +64,12 @@ def run_one(args, name, instance, folder, output):
                         # Preserve the original STN-selected time, without overriding it with an event clock.
                         applied = native.request(f'APPLY {action} 0 0\n',deadline)
                         snapshot = native.request('SNAPSHOT 0\n',deadline)
-                        row = dict(event=step+1,action=actions[action].name,choice=choice,
+                        row = dict(event=step+1,action=actions[action],choice=choice,
                                    applied=applied,state=snapshot['state'],terminal=snapshot['terminal'])
                         trace.write(json.dumps(row)+'\n');trace.flush()
                         report['events'] += 1
                         report['model_time'] = applied['native_time']
-                        print(f'[{name}/{instance}] t={applied["native_time"]:.3f} {actions[action].name}',flush=True)
+                        print(f'[{name}/{instance}] t={applied["native_time"]:.3f} {actions[action]}',flush=True)
                     report['final_state'] = snapshot
                     if snapshot['terminal']: report['status']='solved'
     except DecisionTimeout as error:
@@ -82,7 +77,7 @@ def run_one(args, name, instance, folder, output):
     except KeyboardInterrupt:
         report.update(status='interrupted',reason='Interrupted by user')
     except Exception as error:
-        report.update(status='input_error' if 'compiled' not in locals() else 'execution_error',
+        report.update(status='input_error' if 'input_data' not in locals() else 'execution_error',
                       reason=f'{type(error).__name__}: {error}')
     report['wall_seconds']=time.monotonic()-begin
     (output/'result.json').write_text(json.dumps(report,indent=2)+'\n')

@@ -1,4 +1,6 @@
 #include "deadline_heuristics.h"
+#include "temporal_landmark.h"
+#include <stdexcept>
 #include "evaluators.h"
 #include "trace.h"
 #include <algorithm>
@@ -149,28 +151,53 @@ double DeadlineCalendar::goal_time(const std::vector<int>& literals, double earl
     return fit(guards, -1, earliest, &stats, -1, network, node);
 }
 
+double GoalSpanHeuristic::evaluate(const EvaluationContext& context) const {
+    return 1. / (1. + graph.goal_span(context.state, context.stn, span));
+}
+
+std::unique_ptr<LeafEvaluator> make_evaluator(const Model& model, std::string_view name) {
+    if (name == "ptrpg") return {};
+    if (name == "temporal_landmark") return std::make_unique<TemporalLandmarks>(model);
+    if (name == "optic") return std::make_unique<OpticRelaxedPlan>(model);
+    if (name == "sapa_maxspan" || name == "sapa_sumspan")
+        return std::make_unique<GoalSpanHeuristic>(model, name == "sapa_maxspan" ?
+            OpticRelaxedPlan::Span::Maximum : OpticRelaxedPlan::Span::Sum);
+    constexpr std::pair<std::string_view, DeadlineMetric> metrics[] = {
+        {"sapa_min_slack", DeadlineMetric::MinSlack},
+        {"lpg_time_threats", DeadlineMetric::TimeThreats},
+        {"til_relaxed", DeadlineMetric::TilRelaxed},
+        {"window_work", DeadlineMetric::WindowWork},
+        {"duration_work", DeadlineMetric::DurationWork},
+        {"work_slack", DeadlineMetric::WorkSlack},
+        {"work_threats", DeadlineMetric::WorkThreats},
+        {"work_til", DeadlineMetric::WorkTil},
+    };
+    for (const auto& [label, metric] : metrics)
+        if (name == label) return std::make_unique<DeadlineHeuristic>(model, metric);
+    throw std::runtime_error("Unknown heuristic: " + std::string(name));
+}
+
 double DeadlineHeuristic::evaluate(const EvaluationContext& context) const {
     DeadlineStats stats;
-    stats.evaluate_til = metric == DeadlineMetric::TilRelaxed;
-    bool reached = graph.deadline_plan(context.state, context.stn, calendar, stats);
+    stats.evaluate_til = metric == DeadlineMetric::TilRelaxed || metric == DeadlineMetric::WorkTil;
+    const bool reached = graph.deadline_plan(context.state, context.stn, calendar, stats);
+    const double scale = std::max(1., context.model.deadline);
+    const double slack = std::isfinite(stats.min_slack)
+        ? .5 + .5 * stats.min_slack / (scale + std::abs(stats.min_slack)) : 1.;
+    const double threats = 1. / (1. + stats.threatened.size());
+    const double til = 1. / (1. + stats.duration_change);
+    const double work = 1. / (1. + stats.work);
     const char* name = nullptr;
     double score = 1;
     switch (metric) {
-    case DeadlineMetric::MinSlack:
-        name = "sapa_min_slack";
-        if (std::isfinite(stats.min_slack)) {
-            double scale = std::max(1., context.model.deadline);
-            score = .5 + .5 * stats.min_slack / (scale + std::abs(stats.min_slack));
-        }
-        break;
-    case DeadlineMetric::TimeThreats:
-        name = "lpg_time_threats";
-        score = 1. / (1. + stats.threatened.size());
-        break;
-    case DeadlineMetric::TilRelaxed:
-        name = "til_relaxed";
-        score = 1. / (1. + stats.duration_change);
-        break;
+    case DeadlineMetric::MinSlack: name = "sapa_min_slack"; score = slack; break;
+    case DeadlineMetric::TimeThreats: name = "lpg_time_threats"; score = threats; break;
+    case DeadlineMetric::TilRelaxed: name = "til_relaxed"; score = til; break;
+    case DeadlineMetric::WindowWork: name = "window_work"; score = work; break;
+    case DeadlineMetric::DurationWork: name = "duration_work"; score = 1. / (1. + stats.duration_work); break;
+    case DeadlineMetric::WorkSlack: name = "work_slack"; score = work * slack; break;
+    case DeadlineMetric::WorkThreats: name = "work_threats"; score = work * threats; break;
+    case DeadlineMetric::WorkTil: name = "work_til"; score = work * til; break;
     }
     if (!reached) score = 0;
     if (context.trace) context.trace->emit("deadline_heuristic_end", [&](std::ostream& out) {
@@ -179,6 +206,7 @@ double DeadlineHeuristic::evaluate(const EvaluationContext& context) const {
         out << ",\"threatened_tasks\":" << stats.threatened.size()
             << ",\"duration_change_seconds\":";
         if (reached && stats.evaluate_til) trace_number(out, stats.duration_change); else out << "null";
+        out << ",\"work\":" << stats.work << ",\"duration_work_seconds\":" << stats.duration_work;
         out << ",\"value\":" << score;
     });
     return score;

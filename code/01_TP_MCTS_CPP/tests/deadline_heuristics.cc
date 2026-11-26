@@ -21,6 +21,7 @@ int pair(Model& model, int seconds, int execution) {
     start.kind = 1; end.kind = 2;
     start.execution = end.execution = execution;
     start.stn_duration = start.stn_duration_upper = seconds;
+    start.duration = end.duration = seconds;
     start.pair = id + 1; end.pair = id;
     start.add = end.pos = end.del = fact(execution);
     model.actions.push_back(start); model.actions.push_back(end);
@@ -77,6 +78,17 @@ int main() {
         expect(DeadlineHeuristic(m, DeadlineMetric::TilRelaxed).evaluate(context),
                1. / (1. + std::max(0, -slack)));
     }
+    STN near_close(36000);
+    near_close.fix(1, 28200);
+    Bits empty{0};
+    Random random;
+    const EvaluationContext shopping{m, empty, near_close, true, random, true, nullptr};
+    expect(make_evaluator(m, "window_work")->evaluate(shopping), 1. / 5);
+    expect(make_evaluator(m, "duration_work")->evaluate(shopping), 1. / 661);
+    expect(make_evaluator(m, "work_slack")->evaluate(shopping), (0.5 - 30. / 36060) / 5);
+    expect(make_evaluator(m, "work_threats")->evaluate(shopping), 1. / 10);
+    expect(make_evaluator(m, "work_til")->evaluate(shopping), 1. / 305);
+
     // While collecting, only the remaining duration counts. After payment
     // the store window is irrelevant to unrelated remaining goals.
     STN running(36000);
@@ -113,6 +125,11 @@ int main() {
     expect(explicit_due.duration_change, 2);
 
     timed.initial_starts.clear();
+    timed.goals[0] |= fact(1)[0];
+    STN from_start(100);
+    const EvaluationContext remaining{timed, empty, from_start, true, random, true, nullptr};
+    expect(make_evaluator(timed, "sapa_maxspan")->evaluate(remaining), 1. / 23);
+    expect(make_evaluator(timed, "sapa_sumspan")->evaluate(remaining), 1. / 35);
     timed.bounded_horizon = false;
     DeadlineStats untimed;
     untimed.evaluate_til = true;

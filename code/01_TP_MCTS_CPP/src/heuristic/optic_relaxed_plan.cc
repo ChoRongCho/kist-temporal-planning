@@ -210,6 +210,19 @@ std::optional<int> OpticRelaxedPlan::length(const Bits& state, const STN& stn) c
     return int(steps.size());
 }
 
+double OpticRelaxedPlan::goal_span(const Bits& state, const STN& stn, Span aggregate) const {
+    Graph graph;
+    if (!expand(graph, state, stn, nullptr)) return INF;
+    const double now = ExactTime(stn.exact_time(1) / model.stn_scale).convert_to<double>();
+    double span = 0;
+    for (int goal : goals) {
+        const double delay = graph.first[goal].first - now;
+        if (aggregate == Span::Maximum) span = std::max(span, delay);
+        else span += delay;
+    }
+    return span;
+}
+
 bool OpticRelaxedPlan::deadline_plan(const Bits& state, const STN& stn,
                                      const DeadlineCalendar& calendar, DeadlineStats& stats) const {
     if (model.terminal(state)) return true;
@@ -259,6 +272,7 @@ bool OpticRelaxedPlan::deadline_plan(const Bits& state, const STN& stn,
         }
     }
     std::set<int> duration_added;
+    std::set<std::pair<Layer, int>> work_durations;
     while (!work.empty()) {
         int id = work.back();
         work.pop_back();
@@ -271,6 +285,11 @@ bool OpticRelaxedPlan::deadline_plan(const Bits& state, const STN& stn,
         else if (net) {
             net->order(0, node, graph.latest[rule.endpoint]);
             net->order(node, 0, -graph.latest[rule.endpoint]);
+        }
+        if (action.kind == 2 && !calendar_end[rule.endpoint] &&
+            work_durations.emplace(graph.applied[id], rule.endpoint).second) {
+            const double started = graph.pending_start(rule.endpoint, ready_fact(rule.endpoint));
+            stats.duration_work += started < 0 ? action.duration : std::max(0., started + action.duration - now);
         }
         for (int lit : rule.requires_facts) {
             int parent = support(lit);
@@ -293,6 +312,7 @@ bool OpticRelaxedPlan::deadline_plan(const Bits& state, const STN& stn,
                 ExactTime(begin.stn_duration_upper / model.stn_scale).convert_to<double>());
         }
     }
+    stats.work = nodes.size();
     if (net) stats.duration_change = net->minimum_change();
     return true;
 }

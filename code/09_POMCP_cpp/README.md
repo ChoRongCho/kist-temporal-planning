@@ -372,3 +372,14 @@ Python 검사 26개·CTest 4개·원본 POMCP 코어 대조 54건이 통과했�
 동일한 stochastic Env에서 규칙 정책만 실행한 p1·p2는 전체 목표를 완료했다. 이는 filter/Env 통합 검사이며 POMCP 탐색 성공과 구분한다. 실제 POMCP p1 재실행(seed `12027729863868854456`, 환경 seed `7084549263406089312`)에서는 이전 실패 품질 관측을 통과하고 300번 갱신했다. 첫 위치 관측 후 서로 다른 state 수는 기존 tree의 2개에서 554개였으며, 전체 실행은 보상 30·300결정 `step_limit`으로 끝났다. 후반 이동 반복은 남아 있고 전체 계획 성공으로 보고하지 않는다. p2는 8결정 smoke test에서 첫 위치·숙도 관측 갱신을 통과했다. [설정·해시·범위·결과](reachable_filter_verification.json)를 따른다.
 
 PTRPG/STN 모드에서 모든 공개 상태의 물리 행동 후보와 시간 진행이 시간 제약으로 배제되면 `temporal_dead_end`로 종료한다. 미충족 마감과 남은 시간을 이유에 기록한다. 이는 마감 전에 이미 가능한 다음 행동이 없어진 상황이며, 환경에서 마감 위반이 실제로 발생한 `constraint_violation`이나 내부 `search_failed`와 구분한다. 시간창·행동 소요시간·전이 확률은 바꾸지 않는다.
+
+
+### 여섯 PO 도메인에서 temporal heuristic으로 평가
+
+```bash
+./run/run_pomdp.sh all p1 --heuristic work_til --sims 512 --steps 100 --trace-search
+```
+
+`--heuristic`은 `ptrpg`, `temporal_landmark`, `optic`, `sapa_min_slack`, `lpg_time_threats`, `til_relaxed`, `sapa_maxspan`, `sapa_sumspan`, `window_work`, `duration_work`, `work_slack`, `work_threats`, `work_til`을 받는다. 이 모드에서는 random rollout을 temporal leaf 평가로 교체한다. 환경 보상은 실행 로그에 기록한다. 실행 가능한 행동, 동시 실행, 관측에 따른 tree belief 갱신은 기존 PO 모델에서 처리한다. Leaf 추정에는 실제 환경에서 숨긴 값 대신 시뮬레이션의 particle 사실과 진행 중인 행동의 시각을 쓴다. 선택 옵션을 생략하면 기존 random rollout 모드로 실행한다.
+
+[계산식·비교 결과](../../docs/연구노트/20261126_temporal_heuristics.md)

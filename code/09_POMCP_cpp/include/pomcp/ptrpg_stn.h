@@ -9,7 +9,7 @@ struct PtrpgStnDiagnostics {
 // This first adapter supports sequential Tomato actions, not concurrent search.
 class PtrpgStnModel final : public Model {
 public:
-    PtrpgStnModel(const TemporalModel&, std::uint64_t seed);
+    PtrpgStnModel(const TemporalModel& model, std::uint64_t seed, const std::string& heuristic = "ptrpg", bool sequential = true);
     ~PtrpgStnModel();
     std::vector<Action> actions(const StatePtr&, const History&) const override;
     Step sample(const StatePtr&, const Action&, Random&) const override;

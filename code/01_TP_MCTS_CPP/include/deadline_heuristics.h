@@ -1,17 +1,24 @@
 #pragma once
 #include "optic_relaxed_plan.h"
 
+#include <memory>
 #include <set>
+#include <string_view>
 
 namespace tp::heuristics {
 class TemporalRelaxation;
-enum class DeadlineMetric { MinSlack, TimeThreats, TilRelaxed };
+enum class DeadlineMetric {
+    MinSlack, TimeThreats, TilRelaxed, WindowWork, DurationWork,
+    WorkSlack, WorkThreats, WorkTil
+};
 
 struct DeadlineStats {
     double min_slack = INF;
     std::set<int> threatened;
     bool evaluate_til = false;
     double duration_change = 0;
+    double duration_work = 0;
+    size_t work = 0;
     void record(int task, double deadline, double required_time);
 };
 
@@ -33,6 +40,17 @@ private:
     double fit(const std::vector<Need>& guards, int task, double earliest,
                DeadlineStats* stats, double pending_start, TemporalRelaxation* network, int node) const;
 };
+
+class GoalSpanHeuristic final : public LeafEvaluator {
+public:
+    GoalSpanHeuristic(const Model& model, OpticRelaxedPlan::Span span) : graph(model), span(span) {}
+    double evaluate(const EvaluationContext& context) const override;
+private:
+    OpticRelaxedPlan graph;
+    OpticRelaxedPlan::Span span;
+};
+
+std::unique_ptr<LeafEvaluator> make_evaluator(const Model& model, std::string_view name);
 
 class DeadlineHeuristic final : public LeafEvaluator {
 public:

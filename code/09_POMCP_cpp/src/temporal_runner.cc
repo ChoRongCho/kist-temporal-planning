@@ -27,7 +27,7 @@ void trace(std::ostream& out, int decision, const Action& action, const Feedback
 int run_temporal(std::istream& in, std::ostream& out, Config config, int steps, int particles,
                  std::uint64_t seed, double decision_limit, bool check_only, bool replay, bool trace_search,
                  const std::string& rollout_mode, int guide_prior_visits, const std::string& belief_update,
-                 std::uint64_t environment_seed, bool ptrpg_stn) {
+                 std::uint64_t environment_seed, bool ptrpg_stn, const std::string& heuristic) {
     if (particles <= 0 || steps <= 0) throw std::runtime_error("Particle/step counts must be positive");
     if (belief_update != "tree" && belief_update != "factorized" && belief_update != "reachable") throw std::runtime_error("Unknown belief update mode");
     auto input = read_temporal(in);
@@ -36,10 +36,12 @@ int run_temporal(std::istream& in, std::ostream& out, Config config, int steps, 
     const auto& d = model.definition();
     const auto& profile = environment_profile(input.domain_name);
     std::unique_ptr<PtrpgStnModel> temporal_search;
-    if (ptrpg_stn) {
-        if (input.domain_name!="tomato-po") throw std::runtime_error("First sequential PTRPG/STN adapter supports Tomato PO only");
-        if (rollout_mode!="random" || guide_prior_visits) throw std::runtime_error("PTRPG/STN replaces rollout; do not combine a rule rollout or action prior");
-        temporal_search=std::make_unique<PtrpgStnModel>(model,seed);
+    if (ptrpg_stn && (input.domain_name != "tomato-po" || !heuristic.empty()))
+        throw std::runtime_error("The original sequential --ptrpg-stn mode supports Tomato PO only and takes no --heuristic option");
+    if (ptrpg_stn || !heuristic.empty()) {
+        if (rollout_mode != "random" || guide_prior_visits)
+            throw std::runtime_error("Temporal leaf evaluation replaces rollout and cannot use an action prior");
+        temporal_search = std::make_unique<PtrpgStnModel>(model, seed, ptrpg_stn ? "ptrpg" : heuristic, ptrpg_stn);
     }
     if (check_only) {
         out << "{\"event\":\"result\",\"status\":\"input_valid\",\"ground_actions\":" << d.actions.size()
@@ -76,11 +78,13 @@ int run_temporal(std::istream& in, std::ostream& out, Config config, int steps, 
     POMCP planner(search_model, random, config, rollout_mode == "tomato" ? guide.policy() : RolloutPolicy{}, action_prior,leaf);
     out << "{\"event\":\"ready\",\"ground_actions\":" << d.actions.size()
         << ",\"particles\":" << particles << ",\"time_scale\":" << d.scale << ",\"rollout_policy\":";
-    string(out, ptrpg_stn ? "disabled" : rollout_mode); out << ",\"belief_update\":"; string(out, belief_update);
+    string(out, temporal_search ? "disabled" : rollout_mode); out << ",\"belief_update\":"; string(out, belief_update);
     out << ",\"prior_visits\":" << (rollout_mode == "tomato" ? guide_prior_visits : 0)
         << ",\"tree_action_order\":\"model\",\"tree_rejuvenation\":\"none\",\"extra_search_batches\":false,\"environment\":";
     string(out, env->profile().type); out << ",\"domain\":"; string(out, env->domain_name());
-    out << ",\"instance\":"; string(out, env->instance_name()); out << ",\"ptrpg_stn\":"<<(ptrpg_stn?"true":"false")<<'}' << std::endl;
+    out << ",\"instance\":"; string(out, env->instance_name());
+    out << ",\"leaf_heuristic\":"; string(out, ptrpg_stn ? "ptrpg" : heuristic);
+    out << ",\"ptrpg_stn\":" << (ptrpg_stn ? "true" : "false") << '}' << std::endl;
     double total_reward = 0;
     int decisions = 0, rejected = 0;
     std::string status = "step_limit", reason;
@@ -123,9 +127,15 @@ int run_temporal(std::istream& in, std::ostream& out, Config config, int steps, 
             if(temporal_search) {
                 const auto& stats=temporal_search->diagnostics();
                 out<<"{\"event\":\"temporal_search_diagnostics\",\"decision\":"<<i+1
-                   <<",\"ptrpg_evaluations\":"<<stats.evaluations<<",\"last_ptrpg_value\":"<<stats.last_value
+                   <<",\"leaf_evaluations\":"<<stats.evaluations<<",\"last_leaf_value\":"<<stats.last_value
                    <<",\"stn_checks\":"<<stats.stn_checks<<",\"stn_rejected\":"<<stats.stn_rejected
-                   <<",\"serial_rejected\":"<<stats.serial_rejected<<",\"tree_value\":\"ptrpg_only\"}"<<std::endl;
+                   <<",\"serial_rejected\":"<<stats.serial_rejected;
+                if (ptrpg_stn)
+                    out << ",\"ptrpg_evaluations\":" << stats.evaluations
+                        << ",\"last_ptrpg_value\":" << stats.last_value;
+                out << ",\"tree_value\":";
+                string(out, ptrpg_stn ? "ptrpg_only" : "leaf_only");
+                out << '}' << std::endl;
             }
             if (decision_limit > 0 && elapsed > decision_limit) { status = "decision_time_limit"; reason = "Planning response deadline exceeded"; break; }
             if (trace_search) {

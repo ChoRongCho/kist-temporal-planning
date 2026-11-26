@@ -33,6 +33,7 @@ struct Model {
     double epsilon = 0;
     ExactTime stn_deadline = 0, stn_scale = 1, stn_gap = 0;
     std::vector<int> initial_starts;
+    bool bounded_horizon = true;
     Bits initial_keys, initial, goals;
     std::vector<Action> actions;
 

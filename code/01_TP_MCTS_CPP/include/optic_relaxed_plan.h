@@ -10,6 +10,8 @@ class OpticRelaxedPlan final : public LeafEvaluator {
 public:
     explicit OpticRelaxedPlan(const Model& model);
     std::optional<int> length(const Bits& state, const STN& stn) const;
+    enum class Span { Maximum, Sum };
+    double goal_span(const Bits& state, const STN& stn, Span aggregate) const;
     bool deadline_plan(const Bits& state, const STN& stn, const DeadlineCalendar& calendar,
                        DeadlineStats& stats) const;
     double evaluate(const EvaluationContext& context) const override;

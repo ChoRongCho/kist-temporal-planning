@@ -1,4 +1,5 @@
 #include "heuristic.h"
+#include "evaluators.h"
 #include "stn.h"
 #include "trace.h"
 #include <algorithm>
@@ -6,11 +7,21 @@
 #include <stdexcept>
 
 namespace tp {
+namespace heuristics {
+double time_score(double t, double deadline) {
+    if (t > deadline) return 0;
+    if (t == 0) return 1;
+    const double z = std::log(t / (deadline + 1 - t));
+    return 1 / (1 + std::exp(-(-.5 * z + 1)));
+}
+}
+
 // A direct port of upstream TRPG.get_heuristic. The published implementation
 // samples outcomes inside its delete-relaxed graph; it is not an optimistic
 // union of every probabilistic outcome and not an expected-probability graph.
 double heuristic(const Model& model,const Bits& state,const STN& stn,bool has_parent,
-                 Random& random,bool use_lower_bounds,Trace* trace) {
+                 Random& random,bool use_lower_bounds,Trace* trace, const heuristics::LeafEvaluator* evaluator) {
+    if (evaluator) return evaluator->evaluate({model, state, stn, has_parent, random, use_lower_bounds, trace});
     double current=has_parent?stn.time(1):0,t=current;
     Bits positive=state,negative(model.words);
     for(int w=0;w<model.words;++w)negative[w]=model.initial_keys[w]&~state[w];

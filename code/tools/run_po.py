@@ -104,7 +104,10 @@ def run(arguments=None):
     parser.add_argument('--memory-gib', type=float, default=12)
     parser.add_argument('--trace-search', action='store_true')
     parser.add_argument('--ptrpg-stn', action='store_true')
+    parser.add_argument('--heuristic', help='Temporal leaf evaluator (replaces rollout)')
     args = parser.parse_args(arguments)
+    if args.heuristic and (args.ptrpg_stn or args.rollout != 'random' or args.replay):
+        parser.error('--heuristic requires planning without a rule rollout or --ptrpg-stn')
     if args.belief_update is None:
         args.belief_update = 'reachable' if args.ptrpg_stn else 'tree'
     try:
@@ -142,7 +145,10 @@ def run(arguments=None):
     mode = 'input_check' if args.check_input else ('environment_replay' if args.replay else 'pomcp')
     if args.ptrpg_stn and not args.check_input and not args.replay: mode = 'ptrpg_stn_sequential_po'
     rollout_label = 'disabled; PTRPG leaf evaluation' if args.ptrpg_stn else args.rollout
-    summary = {'mode': mode, 'rollout': rollout_label, 'belief_update': args.belief_update, 'runs': []}
+    if args.heuristic:
+        mode = 'pomcp_temporal_leaf' if not args.check_input else mode
+        rollout_label = f'disabled; {args.heuristic} leaf evaluation'
+    summary = {'heuristic': args.heuristic, 'mode': mode, 'rollout': rollout_label, 'belief_update': args.belief_update, 'runs': []}
     print(f'대상: {", ".join(names)} / {", ".join(args.instances)}', flush=True)
     print(f'모드: {mode}, rollout={rollout_label}, belief={args.belief_update}', flush=True)
     print(f'제한: 결정 {args.decision_limit:g}초 / 문제 {args.episode_limit:g}초, 최대 {args.steps}회 결정', flush=True)
@@ -161,6 +167,7 @@ def run(arguments=None):
         if args.check_input: command.append('--check-input')
         if args.trace_search: command.append('--trace-search')
         if args.ptrpg_stn: command.append('--ptrpg-stn')
+        if args.heuristic: command += ['--heuristic', args.heuristic]
         if args.replay: command += ['--replay', str(args.replay.resolve())]
         print(f'[{name}/{instance}] 시작', flush=True)
         try:

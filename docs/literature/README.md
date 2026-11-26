@@ -12,6 +12,7 @@
 
 ## 이번 연구 문제부터 읽기
 
+- [Symbolic MDP와 POMDP의 반복 행동](15_Repetition_in_Symbolic_MDP_POMDP/REVIEW.md)에서 정상적인 재시도, 진척 없는 실행 순환, 탐색 중복, 휴리스틱 plateau를 논문과 함께 볼 수 있다. 공개 PDF 23편을 추가했다.
 - [부분관측 온라인 시간계획과 휴리스틱 — 2026-11-17](13_Online_PO_Temporal_Heuristics/README.md): HCP·POMCP symbolic rollout·TraCE·HILP·SPARROW·SS-Replan·TP-MCTS·SDR·temporal landmark·cost partitioning의 [통합 정리](13_Online_PO_Temporal_Heuristics/REVIEW.md). 핵심 출판물 13개 항목 중 PDF 11편과 별도 2015 보충 원고 1편을 확보했다. HILP·IJRR 2017은 이번 체크아웃에서 미확보이며, 과거 기록과 구분한다.
 - [부분관측 temporal planning 여섯 편](12_Partially_Observable_Temporal_Planning/README.md): TraCE·durative POMDP(AIJ·AAAI 2023)·POSTNU·Dec-POSMDP·Garrett의 [통합 리뷰](12_Partially_Observable_Temporal_Planning/review.md). AIJ는 사용자 제공 24쪽 PDF로 확인했고 AAAI와 공통 HILP·이론 분석 차이를 기록했다. IJRR 2017은 원문 미확보다.
 - [확률적 시간 계획과 부분 관측 논문 6편](10_Temporal_and_Belief_Planning/README.md): 요청한 논문 묶음과 [본문 기반 한글 리뷰](10_Temporal_and_Belief_Planning/REVIEW.md). PDF 5편 확보, Bertoli 2006은 원문 미확보로 초록 검토만 포함.

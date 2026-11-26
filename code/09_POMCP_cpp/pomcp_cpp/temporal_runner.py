@@ -40,7 +40,10 @@ def run(arguments):
     parser.add_argument('--trace-search', action='store_true', help='Record root Q/visits and generative simulation counters')
     parser.add_argument('--ptrpg-stn', action='store_true', help='Sequential Tomato PO: original TP PTRPG leaf values and STN expansion filter')
     parser.add_argument('--replay', type=Path, help='JSON list of STEP action strings or ACTIONS')
+    parser.add_argument('--heuristic', help='Temporal leaf evaluator (replaces rollout)')
     args = parser.parse_args(arguments)
+    if args.heuristic and (args.ptrpg_stn or args.rollout != 'random' or args.replay):
+        parser.error('--heuristic requires planning without a rule rollout or --ptrpg-stn')
     if args.belief_update is None:
         args.belief_update = 'reachable' if args.ptrpg_stn else 'tree'
     seed_request = args.seed
@@ -86,6 +89,7 @@ def run(arguments):
     if args.check_input: command.append('--check-input')
     if args.trace_search: command.append('--trace-search')
     if args.ptrpg_stn: command.append('--ptrpg-stn')
+    if args.heuristic: command.extend(['--heuristic', args.heuristic])
     settings = {name: str(value) if isinstance(value, Path) else value for name, value in vars(args).items()}
     settings['seed_request'] = seed_request
     effective_prior = args.guide_prior_visits if args.rollout == 'tomato' else 0
@@ -102,6 +106,9 @@ def run(arguments):
         settings['concurrency'] = 'sequential'
         settings['rollout'] = 'disabled'
         settings['ptrpg_rng'] = 'separate_tp_numpy_compatible_stream'
+    if args.heuristic:
+        settings.update(experiment='temporal_leaf', leaf_evaluation=args.heuristic,
+                        tree_value='leaf_only', environment_rewards='record_only', rollout='disabled')
     settings['tree_action_order'] = 'model'
     settings['tree_rejuvenation'] = 'none'
     settings['extra_search_batches'] = False

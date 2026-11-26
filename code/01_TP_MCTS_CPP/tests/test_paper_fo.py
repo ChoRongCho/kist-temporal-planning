@@ -13,6 +13,7 @@ from tp_mcts_cpp.bundle_adapter import Bundle
 from tp_mcts_cpp.cpp_backend import CppPlanner, export_model
 from tp_mcts_cpp.export_paper_fo import FAMILIES
 from tp_mcts_cpp.model_compiler import load_model_compiler
+from tp_mcts_cpp.paper_fo_input import read_native_model, source_paths
 from tp_mcts_cpp.paper_fo_runner import run_one
 
 
@@ -33,9 +34,11 @@ class PaperFOTest(unittest.TestCase):
             for i,name in enumerate(sources,1):
                 source=ROOT/'code/data/paper'/name
                 original=Bundle(source/'domain.pddl',source/'problem.pddl',source/'config.json')
-                copied=Bundle(destination/'domain.pddl',destination/f'instance/p{i}.pddl',destination/f'instance/p{i}.config.json')
-                expected=export_model(convert(original.to_tp_mcts()).converted_problem)
-                self.assertEqual(export_model(convert(copied.to_tp_mcts()).converted_problem),expected)
+                compiled = convert(original.to_tp_mcts()).converted_problem
+                for discount in (.95, .2):
+                    data, payload, _ = read_native_model(source_paths(destination, f'p{i}'), discount)
+                    self.assertEqual(payload, export_model(compiled, discount=discount))
+                    self.assertEqual(data['actions'], [action.name for action in compiled.actions])
 
     def test_batch_matches_original_native_decisions_and_times(self):
         source=ROOT/'code/data/paper/21_prob_match_cellar_1'

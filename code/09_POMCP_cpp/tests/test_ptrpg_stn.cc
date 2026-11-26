@@ -81,6 +81,55 @@ int main(){try{
     TemporalModel nm(nd);PtrpgStnModel ng(nm,0);
     require(std::abs(ng.evaluate(nm.initial_particle(rng),{},rng)-value(2,60))<1e-12,"Bounded numeric state was frozen instead of relaxed with exact variants");
 
+    // In leaf-only mode physical applicability and concurrency stay with POMCP.
+    PtrpgStnModel parallel(sm, 0, "optic", false);
+    require(parallel.actions(active,{}) == sm.actions(active,{}), "Leaf mode changed available actions");
+    const char* evaluators[] = {
+        "ptrpg", "temporal_landmark", "optic", "sapa_min_slack", "lpg_time_threats",
+        "til_relaxed", "sapa_maxspan", "sapa_sumspan", "window_work", "duration_work",
+        "work_slack", "work_threats", "work_til"
+    };
+    for (const auto* name : evaluators) {
+        PtrpgStnModel leaf(model, 0, name, false);
+        const double score = leaf.evaluate(middle, {}, rng);
+        require(std::isfinite(score) && score > 0 && score <= 1, "Invalid running-action leaf value");
+        terminal->status = "solved";
+        require(leaf.evaluate(terminal, {}, rng) == 1, "Solved leaf scored incorrectly");
+        terminal->status = "constraint_violation";
+        require(leaf.evaluate(terminal, {}, rng) == 0, "Failed leaf scored incorrectly");
+    }
+    PtrpgStnModel maximum(model, 0, "sapa_maxspan", false);
+    require(std::abs(maximum.evaluate(middle,{},rng) - 1. / 6) < 1e-12,
+            "Running duration must contribute only its remaining five seconds");
+    PtrpgStnModel threats(dm, 0, "lpg_time_threats", false);
+    require(std::abs(threats.evaluate(ds,{},rng) - .5) < 1e-12,
+            "Per-goal deadline did not enter the PO temporal graph");
+
+    // One stochastic initiation: the nominal graph uses only the most
+    // probable outcome at a given leaf. A low-probability successful hold
+    // must not become a second deterministic way to reach the goal.
+    for (double success_probability : {.9, .1}) {
+        auto hd = definition();
+        hd->groups.clear();
+        hd->goals = {fact(3)};
+        auto& hold = hd->actions.front();
+        hold.transition_at_start = true;
+        hold.observe_outcome = true;
+        hold.end_effects.clear();
+        hold.outcomes.front().probability = success_probability;
+        hold.outcomes.front().effects = {set(3)};
+        TransitionOutcome failure;
+        failure.name = "failed";
+        failure.probability = 1 - success_probability;
+        failure.finish_at_start = true;
+        hold.outcomes.push_back(failure);
+        TemporalModel hold_model(hd);
+        PtrpgStnModel estimate(hold_model, 0, "optic", false);
+        require(estimate.evaluate(hold_model.initial_particle(rng),{},rng) ==
+                    (success_probability > .5 ? .5 : 0.),
+                "Start outcomes were not evaluated as a single distribution");
+    }
+
     // Environment reward 100 must not contaminate the new leaf-only backup.
     TableModel table;table.action_order={"a"};table.outcomes={{{{1,0,"o",100,1}}}};
     Agent agent(Particles{std::make_shared<IndexState>(0)});Config config;config.num_sims=8;config.max_depth=2;config.discount_factor=1;

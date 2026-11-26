@@ -90,16 +90,20 @@ TEMPORAL_DOCKER_IMAGE=tp-mcts:local ./run_docker.sh python3 -B code/tools/verify
 
 ### 원본 FO: Machine Shop·Probabilistic Match Cellar
 
-`benchmark/02_mdp/05_machine_shop`(p1–p3), `benchmark/02_mdp/06_prob_match_cellar`(p1–p5)는 원본 PDDL·config의 바이트 동일 복사본이다. `domain.pddl` + `instance/pN.pddl` + `instance/pN.config.json`을 읽는다. 확률표는 config에 있으므로 PDDL만 실행해서는 원본 전이를 재현할 수 없다.
+`benchmark/02_mdp/05_machine_shop`(p1–p3)과 `benchmark/02_mdp/06_prob_match_cellar`(p1–p5)는 원본 PDDL·config와 미리 변환한 `instance/pN.native.json`을 함께 제공한다. Native 입력에는 원본 config의 확률적 효과가 들어간다.
 
 ```bash
 ./run/run_mdp.sh --benchmarks 05_machine_shop_fo 06_prob_match_cellar_fo --instances all --check-input
 ./run/run_mdp.sh --benchmarks 06_prob_match_cellar_fo --instances p1
 ```
 
-공통 진입점 `main.py --fo`는 네 YAML에는 기존 변환기, 두 원본 FO에는 `paper_fo_runner.py`의 Bundle → 원본 모델 변환기 → native C_MCTS 경로를 선택한다. `--yaml-fo`는 기존 호환 옵션이다. 원본 FO에는 PO 검사·중간 보상을 추가하지 않고, STN이 선택한 시각과 실행 중 목표 종료 규칙을 유지한다. 자원·결정 watchdog은 공통으로 적용한다. 원본 config의 탐색 실험 설정과 현재 스크립트의 설정은 구분해 기록한다.
+공통 진입점 `main.py --fo`는 네 YAML에 기존 변환기를 사용한다. 두 원본 FO는 `paper_fo_runner.py`에서 저장된 native 입력을 C_MCTS에 직접 전달하므로 MDP 실행에는 NumPy가 필요 없다. 원본의 STN 시각 선택, 실행 중 목표 종료 규칙, 확률표를 유지한다. 실행기는 원본 파일의 SHA-256을 확인하고 실행 옵션의 할인율을 native 입력에 반영한다.
 
-파일을 재생성하려면 `PYTHONPATH=code/01_TP_MCTS_CPP python3 -m tp_mcts_cpp.export_paper_fo`를 실행한다. 이 작업은 입력 자료를 복사할 뿐 다른 구현 폴더에 의존하지 않는다.
+PDDL이나 config를 바꾼 뒤에는 원본 변환기의 Python 의존성이 설치된 환경에서 native 입력을 다시 생성한다.
+
+```bash
+PYTHONHASHSEED=0 PYTHONPATH=code/01_TP_MCTS_CPP python3 -m tp_mcts_cpp.export_paper_fo --native-only
+```
 
 ### 보관본의 결정론적 PDDL 비교
 
@@ -215,7 +219,7 @@ MCTS에는 짧은 계획일수록 큰 값이 되도록 `1 / (1 + h)`를 전달�
 | `lpg_time_threats` | 현재 relaxed plan에서 시간 구간을 넘기는 작업 수 n. 같은 작업의 시작과 종료는 한 번 센다. | 1 / (1 + n) |
 | `til_relaxed` | 같은 relaxed plan의 window, 선후관계와 현재까지의 실행을 고정했을 때, 앞으로의 행동 duration 상·하한을 조정해야 하는 최소 총량 c (초) | 1 / (1 + c). 고정된 제약끼리 모순이면 0 |
 
-시간 구간은 달력만 변경할 수 있는 fact의 시작·종료 효과에서 읽는다. 각 행동에 대해 준비가 끝난 뒤 처음으로 들어맞는 구간을 고른다. 오전 영업시간이 부족하면 오후 영업시간도 후보가 된다. 모든 구간을 놓쳤으면 위반 시간을 계산한다. 근무 종료와 아직 검사할 개별 목표 마감도 포함한다. 마감·시간 구간이 없고 relaxed plan을 찾으면 세 함수 모두 1점을 준다. 따라서 그런 문제에서는 두 행동이 목표를 향해 얼마나 진척했는지 구별하기 어렵다. relaxed plan을 찾지 못하면 0점이다.
+시간 구간은 달력만 변경할 수 있는 fact의 시작·종료 효과에서 읽는다. 각 행동에 대해 준비가 끝난 뒤 처음으로 들어맞는 구간을 고른다. 오전 영업시간이 부족하면 오후 영업시간도 후보가 된다. 모든 구간을 놓쳤으면 위반 시간을 계산한다. 근무 종료와 아직 검사할 개별 목표 마감도 포함한다. 유한한 마감이 없으면 Sapa는 1점을 준다. 위반이 0개이면 LPG도 1점이다. TIL 점수는 외부 마감이 없어도 진행 중 행동과 인과 순서가 요구하는 duration 조정량에 따라 달라진다. relaxed plan을 찾지 못하면 0점이다.
 
 이 구현은 논문의 평가 기준을 TP-MCTS의 leaf에 적용한 변형이다. Sapa의 목표별 min-slack을 선택된 중간 행동의 time window에도 적용한다. LPG-td의 time threat는 leaf에서 추출한 계획에 대해 센다. TIL-relaxed는 같은 계획의 causal supporter들로 시간 제약망을 만들고 고정된 window에서 duration 조정량을 계산한다. Allard 등의 원본은 내부 temporal planner로 계획을 구한 뒤 deordering을 수행한다. 여기서 구한 최소 조정량은 선택된 계획과 구간에 한정된다. [Sapa](https://cdn.aaai.org/ocs/7285/7285-37826-1-PB.pdf) · [LPG-td](https://lpg.unibs.it/lpg/pubblications/ijcai05.pdf) · [TIL-relaxed](https://doi.org/10.1609/icaps.v28i1.13884)
 
@@ -223,4 +227,17 @@ MCTS에는 짧은 계획일수록 큰 값이 되도록 `1 / (1 + h)`를 전달�
 ./run/run_mdp.sh --benchmarks 2 --instances p1 --heuristic sapa_min_slack --native-trace
 ```
 
-`native_trace.jsonl`의 `deadline_heuristic_end`에서 `relaxed_plan_found`, `min_slack_seconds`, `threatened_tasks`, `duration_change_seconds`, `value`를 확인한다. `min_slack_seconds`가 null이면 유한한 마감 여유가 기록되지 않은 경우다. `duration_change_seconds`는 `til_relaxed`에서만 계산하며, 고정 제약의 충돌로 필요한 조정량이 무한대인 경우에도 null이다.
+`native_trace.jsonl`의 `deadline_heuristic_end`에서 `relaxed_plan_found`, `min_slack_seconds`, `threatened_tasks`, `duration_change_seconds`, `value`를 확인한다. `min_slack_seconds`가 null이면 유한한 마감 여유가 기록되지 않은 경우다. `duration_change_seconds`는 `til_relaxed`와 `work_til`에서 계산하며, 고정 제약의 충돌로 필요한 조정량이 무한대인 경우에도 null이다.
+
+
+### p1 실험용 추가 leaf 평가
+
+- `sapa_maxspan`은 nominal temporal graph에서 목표별 가장 빠른 도달 지연의 최댓값을 쓴다. `sapa_sumspan`은 같은 지연의 합을 쓰는 이 프로젝트의 대조군이다.
+- `window_work`는 시간 창을 고려해 추출한 계획의 endpoint 수를 센다. `duration_work`는 선택된 durative action의 남은 duration을 합산한다.
+- `work_slack`, `work_threats`, `work_til`은 각각 `window_work` 점수에 Sapa, LPG, TIL의 마감 점수를 곱한다. 세 곱의 작업량은 같은 window-aware graph에서 구한다.
+
+```bash
+./run/run_mdp.sh --benchmarks all --instances p1 --iterations 512 --heuristic work_til
+```
+
+[계산식·비교 결과](../../docs/연구노트/20261126_temporal_heuristics.md) · [문헌 및 PDF](../../docs/literature/14_Temporal_Heuristic_Comparisons/README.md)

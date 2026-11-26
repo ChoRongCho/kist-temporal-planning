@@ -16,7 +16,7 @@ int main(int argc, char** argv) {
         double noise = 0.15;
         double decision_limit = 5;
         std::string rollout_mode = "random";
-        std::string belief_update = "tree";
+        std::string belief_update = "tree", heuristic;
         int guide_prior_visits = 0;
         bool temporal = false, check_only = false, replay = false, trace_search = false, ptrpg_stn = false;
         bool belief_update_given = false;
@@ -53,6 +53,7 @@ int main(int argc, char** argv) {
             else if (arg == "--discount") config.discount_factor = std::stof(value);
             else if (arg == "--exploration") config.exploration_const = std::stof(value);
             else if (arg == "--decision-limit") decision_limit = std::stod(value);
+            else if (arg == "--heuristic") heuristic = value;
             else if (arg == "--rollout") rollout_mode = value;
             else if (arg == "--guide-prior-visits") guide_prior_visits = std::stoi(value);
             else if (arg == "--belief-update") { belief_update = value; belief_update_given = true; }
@@ -61,7 +62,7 @@ int main(int argc, char** argv) {
         if (particles <= 0) throw std::runtime_error("--particles must be positive");
         if (ptrpg_stn && !belief_update_given) belief_update = "reachable";
         if (temporal) return pomcp::run_temporal(std::cin, std::cout, config, steps, particles,
-                                               seed, decision_limit, check_only, replay, trace_search, rollout_mode, guide_prior_visits, belief_update, environment_seed, ptrpg_stn);
+                                               seed, decision_limit, check_only, replay, trace_search, rollout_mode, guide_prior_visits, belief_update, environment_seed, ptrpg_stn, heuristic);
         pomcp::TigerModel model(noise);
         pomcp::PythonRandom random(seed);
         pomcp::Particles initial;

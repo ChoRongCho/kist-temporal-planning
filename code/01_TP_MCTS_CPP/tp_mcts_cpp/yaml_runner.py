@@ -12,6 +12,10 @@ from .online_runner import NativeOnline, DecisionTimeout
 ROOT = Path(__file__).resolve().parents[3]
 BENCHMARKS = ('tomato_fo', 'butler_fo', 'barman_fo', 'cafe_fo', 'machine_shop_fo', 'prob_match_cellar_fo')
 PAPER_BENCHMARKS = BENCHMARKS[4:]
+ADDITIONAL_HEURISTICS = (
+    'sapa_maxspan', 'sapa_sumspan', 'window_work', 'duration_work',
+    'work_slack', 'work_threats', 'work_til',
+)
 HEURISTIC_ALIASES = {
     'tl': 'temporal_landmark',
     'sapa': 'sapa_min_slack',
@@ -43,6 +47,7 @@ def run_one(args, name, instance, output):
                   transition='unchanged categorical distributions from paired PO benchmark',
                   backend='reference C_MCTS in 01_TP_MCTS_CPP', selection=args.selection_type, heuristic=heuristic,
                   code_sharing_between_planners=False, seed=args.seed, decisions=0, events=0,
+                  search_simulations=0,
                   source_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
                                  for p in (domain, problem)})
     try:
@@ -85,7 +90,9 @@ def run_one(args, name, instance, output):
                             mode={'avg':0,'rootInterval':1,'max':2}[args.selection_type]
                             count=args.iterations if args.iterations>0 else -1
                             choice=native.request(f'DECIDE {args.depth} {args.exploration} {mode} {count} {min(args.planning_time,left)} 1\n',deadline)
-                            action=choice['action'];report['decisions']+=1
+                            report['decisions'] += 1
+                            report['search_simulations'] += choice['iterations']
+                            action = choice['action']
                             if action<0:
                                 report.update(status='search_failed',reason='No consistent visited root action selected by reference C_MCTS',failed_decision=choice);break
                         applied=native.request(f'APPLY {action} {int(automatic_event)} {now}\n',deadline)
@@ -126,7 +133,7 @@ def main(arguments=None):
     p.add_argument('--depth',type=int,default=40)
     p.add_argument('--steps',type=int,default=1000)
     p.add_argument('--selection-type',choices=('avg','rootInterval','max'),default='rootInterval')
-    p.add_argument('--heuristic', choices=('ptrpg', 'optic', *HEURISTIC_ALIASES, *HEURISTIC_ALIASES.values()), default='ptrpg')
+    p.add_argument('--heuristic', choices=('ptrpg', 'optic', *ADDITIONAL_HEURISTICS, *HEURISTIC_ALIASES, *HEURISTIC_ALIASES.values()), default='ptrpg')
     p.add_argument('--exploration',type=float,default=10)
     p.add_argument('--discount',type=float,default=.95)
     p.add_argument('--decision-limit',type=float,default=5)

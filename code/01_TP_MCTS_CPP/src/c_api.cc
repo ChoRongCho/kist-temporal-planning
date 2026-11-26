@@ -111,18 +111,7 @@ const char* tp_set_heuristic(void* handle, const char* name) {
     return tp::respond([&](std::ostream& out) {
         auto& session = *static_cast<tp::Session*>(handle);
         const std::string choice(name);
-        if (choice == "ptrpg") session.evaluator.reset();
-        else if (choice == "temporal_landmark")
-            session.evaluator = std::make_unique<tp::heuristics::TemporalLandmarks>(session.model);
-        else if (choice == "optic")
-            session.evaluator = std::make_unique<tp::heuristics::OpticRelaxedPlan>(session.model);
-        else if (choice == "sapa_min_slack" || choice == "lpg_time_threats" || choice == "til_relaxed") {
-            using tp::heuristics::DeadlineMetric;
-            DeadlineMetric metric = DeadlineMetric::TilRelaxed;
-            if (choice == "sapa_min_slack") metric = DeadlineMetric::MinSlack;
-            if (choice == "lpg_time_threats") metric = DeadlineMetric::TimeThreats;
-            session.evaluator = std::make_unique<tp::heuristics::DeadlineHeuristic>(session.model, metric);
-        } else throw std::runtime_error("Unknown heuristic: " + choice);
+        session.evaluator = tp::heuristics::make_evaluator(session.model, choice);
         out << "{\"heuristic\":\"" << choice << "\"}";
     });
 }

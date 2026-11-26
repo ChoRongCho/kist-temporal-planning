@@ -186,5 +186,5 @@ int run_temporal(std::istream&, std::ostream&, Config, int steps, int particles,
                  std::uint64_t seed, double decision_limit, bool check_only, bool replay, bool trace_search = false,
                  const std::string& rollout_mode = "random", int guide_prior_visits = 0,
                  const std::string& belief_update = "tree", std::uint64_t environment_seed = 0,
-                 bool ptrpg_stn = false);
+                 bool ptrpg_stn = false, const std::string& heuristic = {});
 } // namespace pomcp

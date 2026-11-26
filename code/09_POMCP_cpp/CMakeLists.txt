@@ -14,7 +14,9 @@ add_library(pomcp_core src/model.cc src/random.cc src/tree.cc src/search.cc src/
 add_library(pomcp_temporal_components STATIC
     src/temporal_components/model.cc
     src/temporal_components/stn.cc
-    src/temporal_components/heuristic.cc)
+    src/temporal_components/heuristic.cc
+    src/temporal_components/optic_relaxed_plan.cc src/temporal_components/temporal_landmark.cc
+    src/temporal_components/deadline_heuristics.cc src/temporal_components/til_relaxed.cc)
 target_include_directories(pomcp_temporal_components PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src/temporal_components")
 target_include_directories(pomcp_temporal_components SYSTEM PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/third_party/boost")
 target_compile_features(pomcp_temporal_components PUBLIC cxx_std_17)

@@ -1,8 +1,11 @@
-"""Copy preserved upstream FO bundles without changing their model bytes."""
+"""Copy preserved upstream FO bundles or export their native execution inputs."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
 import shutil
+
+from .paper_fo_input import source_paths
 
 ROOT = Path(__file__).resolve().parents[3]
 FAMILIES = {
@@ -11,7 +14,7 @@ FAMILIES = {
 }
 
 
-def main():
+def export_sources():
     for folder, sources in FAMILIES.items():
         destination = ROOT / 'benchmark' / folder
         (destination / 'instance').mkdir(parents=True, exist_ok=True)
@@ -33,6 +36,40 @@ def main():
             observability='full', transformation='byte-for-byte copies; layout only',
             instances=rows), indent=2)+'\n')
         print(f'{folder}: {len(rows)} unchanged original bundles')
+
+
+def export_native_inputs():
+    from .bundle_adapter import Bundle
+    from .cpp_backend import export_model
+    from .model_compiler import load_model_compiler
+
+    _, convert = load_model_compiler()
+    for folder, sources in FAMILIES.items():
+        for i in range(1, len(sources) + 1):
+            paths = source_paths(ROOT / 'benchmark' / folder, f'p{i}')
+            bundle = Bundle(*paths)
+            compiled = convert(bundle.to_tp_mcts()).converted_problem
+            model = {
+                'source_sha256': {path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+                                  for path in paths},
+                'ground_actions': len(bundle.actions),
+                'actions': [action.name for action in compiled.actions],
+                'task_deadline': bundle.config['deadline'],
+                'original_experiment': bundle.config.get('experiment', {}),
+                'payload': export_model(compiled),
+            }
+            destination = paths[1].with_suffix('.native.json')
+            destination.write_text(json.dumps(model, indent=2) + '\n', encoding='utf-8')
+            print(destination.relative_to(ROOT))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--native-only', action='store_true')
+    if parser.parse_args().native_only:
+        export_native_inputs()
+    else:
+        export_sources()
 
 
 if __name__ == '__main__':
