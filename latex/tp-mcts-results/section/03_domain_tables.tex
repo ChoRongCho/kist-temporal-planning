@@ -1,0 +1,131 @@
+\Needspace{.66\textheight}
+\subsubsection{Tomato}
+
+벌통과 근무 종료 deadline이 있는 작업이다. 두 점수를 곱한 휴리스틱에서 decision 수와 탐색량이 어떻게 달라졌는지는 제~\ref{sec:discussion}절에서 살펴본다.
+
+\begin{domainresultstable}{Tomato의 탐색량과 Success rate}{tab:search-tomato}
+PTRPG & 70.90 & \iterationandexpansion{215,133.20}{88,717.00} & 355.47 & \iterationandexpansion{3,034.32}{1,251.30} & 1,652.34 & 0\% \\
+Temporal Landmark & 93.40 & \iterationandexpansion{401,656.20}{164,085.40} & 467.13 & \iterationandexpansion{4,300.39}{1,756.80} & 1,163.02 & 0\% \\
+OPTIC Plan Length & 133.30 & \iterationandexpansion{985,214.20}{620,833.60} & 666.62 & \iterationandexpansion{7,390.95}{4,657.42} & 676.62 & 0\% \\
+Sapa Min-Slack & 65.60 & \iterationandexpansion{762,812.00}{426,088.60} & 328.03 & \iterationandexpansion{11,628.23}{6,495.25} & 430.03 & 0\% \\
+LPG-td Threats & 174.20 & \iterationandexpansion{1,322,064.50}{821,547.30} & 871.17 & \iterationandexpansion{7,589.35}{4,716.12} & 658.95 & 0\% \\
+TIL-Relaxed & 175.20 & \iterationandexpansion{847,130.60}{539,889.70} & 876.26 & \iterationandexpansion{4,835.22}{3,081.56} & 1,034.38 & 0\% \\
+Sapa Max-Span & 85.00 & \iterationandexpansion{1,043,337.90}{599,573.00} & 425.05 & \iterationandexpansion{12,274.56}{7,053.80} & 407.39 & 0\% \\
+Sum of Goal Times & 130.10 & \iterationandexpansion{1,368,768.30}{800,123.10} & 650.59 & \iterationandexpansion{10,520.89}{6,150.06} & 475.31 & 0\% \\
+Window-Aware Length & 137.10 & \iterationandexpansion{1,244,595.90}{765,243.70} & 685.61 & \iterationandexpansion{9,078.02}{5,581.65} & 550.87 & 0\% \\
+Sapa Sum-Duration & 75.10 & \iterationandexpansion{891,072.60}{476,519.30} & 375.54 & \iterationandexpansion{11,865.15}{6,345.13} & 421.45 & 0\% \\
+\midrule
+Length \(\times\) Slack & 125.90 & \iterationandexpansion{1,172,724.70}{766,115.80} & 629.58 & \iterationandexpansion{9,314.73}{6,085.11} & 536.86 & \textbf{50\%} \\
+Length \(\times\) Threats & 182.20 & \iterationandexpansion{1,337,756.70}{869,453.80} & 911.19 & \iterationandexpansion{7,342.24}{4,771.97} & 681.13 & 0\% \\
+Length \(\times\) TIL-Relaxed & 172.80 & \iterationandexpansion{868,794.70}{560,741.60} & 864.23 & \iterationandexpansion{5,027.75}{3,245.03} & 994.75 & 0\% \\
+\end{domainresultstable}
+
+\Needspace{.66\textheight}
+\subsubsection{Butler}
+
+아침과 저녁 식사에 각각 deadline이 있고, 장보기에는 time window가 있다. 같은 도메인에서 Path sampling iterations per decision이 휴리스틱마다 크게 달랐다.
+
+\begin{domainresultstable}{Butler의 탐색량과 Success rate}{tab:search-butler}
+PTRPG & 200.00 & \iterationandexpansion{59,743.20}{58,719.30} & 1,002.01 & \iterationandexpansion{298.72}{293.60} & 16,771.91 & 0\% \\
+Temporal Landmark & 194.80 & \iterationandexpansion{705,700.60}{657,998.30} & 974.43 & \iterationandexpansion{3,622.69}{3,377.81} & 1,380.79 & 0\% \\
+OPTIC Plan Length & 180.90 & \iterationandexpansion{1,277,523.50}{1,246,058.40} & 904.69 & \iterationandexpansion{7,062.04}{6,888.11} & 708.16 & 0\% \\
+Sapa Min-Slack & 199.00 & \iterationandexpansion{1,146,906.10}{1,115,902.20} & 995.24 & \iterationandexpansion{5,763.35}{5,607.55} & 867.76 & 0\% \\
+LPG-td Threats & 198.80 & \iterationandexpansion{1,056,152.30}{1,029,988.70} & 994.25 & \iterationandexpansion{5,312.64}{5,181.03} & 941.39 & 0\% \\
+TIL-Relaxed & 190.70 & \iterationandexpansion{863,636.80}{862,284.30} & 953.73 & \iterationandexpansion{4,528.77}{4,521.68} & 1,104.32 & 0\% \\
+Sapa Max-Span & 190.20 & \iterationandexpansion{1,458,185.20}{1,454,898.90} & 951.20 & \iterationandexpansion{7,666.59}{7,649.31} & 652.31 & 0\% \\
+Sum of Goal Times & 190.50 & \iterationandexpansion{1,462,023.60}{1,459,125.70} & 952.69 & \iterationandexpansion{7,674.66}{7,659.45} & 651.63 & 0\% \\
+Window-Aware Length & 93.20 & \iterationandexpansion{1,008,507.30}{565,022.30} & 466.06 & \iterationandexpansion{10,820.89}{6,062.47} & 462.13 & 0\% \\
+Sapa Sum-Duration & 176.20 & \iterationandexpansion{1,128,146.00}{833,271.40} & 881.18 & \iterationandexpansion{6,402.64}{4,729.12} & 781.09 & 0\% \\
+\midrule
+Length \(\times\) Slack & 103.00 & \iterationandexpansion{1,097,357.50}{620,578.80} & 515.07 & \iterationandexpansion{10,653.96}{6,025.04} & 469.37 & 0\% \\
+Length \(\times\) Threats & 195.20 & \iterationandexpansion{1,191,307.60}{1,119,902.10} & 976.22 & \iterationandexpansion{6,103.01}{5,737.20} & 819.45 & 0\% \\
+Length \(\times\) TIL-Relaxed & 191.50 & \iterationandexpansion{854,811.50}{853,113.20} & 957.74 & \iterationandexpansion{4,463.77}{4,454.90} & 1,120.41 & 0\% \\
+\end{domainresultstable}
+
+\Needspace{.66\textheight}
+\subsubsection{Barman}
+
+양팔로 칵테일을 제조한다. 휴리스틱마다 Action length per run이 달라 이 값이 Search time per run에도 반영되었다.
+
+\begin{domainresultstable}{Barman의 탐색량과 Success rate}{tab:search-barman}
+PTRPG & 200.00 & \iterationandexpansion{2,686,150.30}{2,686,150.30} & 1,000.12 & \iterationandexpansion{13,430.75}{13,430.75} & 372.32 & 0\% \\
+Temporal Landmark & 200.00 & \iterationandexpansion{2,386,500.10}{2,386,500.10} & 1,000.10 & \iterationandexpansion{11,932.50}{11,932.50} & 419.07 & 0\% \\
+OPTIC Plan Length & 25.40 & \iterationandexpansion{772,123.70}{685,930.10} & 127.00 & \iterationandexpansion{30,398.57}{27,005.12} & 164.49 & \textbf{100\%} \\
+Sapa Min-Slack & 200.00 & \iterationandexpansion{2,679,169.20}{2,679,169.20} & 1,000.10 & \iterationandexpansion{13,395.85}{13,395.85} & 373.29 & 0\% \\
+LPG-td Threats & 200.00 & \iterationandexpansion{2,618,220.40}{2,618,220.40} & 1,000.10 & \iterationandexpansion{13,091.10}{13,091.10} & 381.98 & 0\% \\
+TIL-Relaxed & 200.00 & \iterationandexpansion{2,648,682.40}{2,648,682.40} & 1,000.10 & \iterationandexpansion{13,243.41}{13,243.41} & 377.58 & 0\% \\
+Sapa Max-Span & 200.00 & \iterationandexpansion{2,912,305.90}{2,912,305.90} & 1,000.10 & \iterationandexpansion{14,561.53}{14,561.53} & 343.40 & 0\% \\
+Sum of Goal Times & 200.00 & \iterationandexpansion{2,914,157.30}{2,914,157.30} & 1,000.10 & \iterationandexpansion{14,570.79}{14,570.79} & 343.19 & 0\% \\
+Window-Aware Length & 27.80 & \iterationandexpansion{909,927.20}{823,966.90} & 139.00 & \iterationandexpansion{32,731.19}{29,639.10} & 152.76 & \textbf{100\%} \\
+Sapa Sum-Duration & 47.00 & \iterationandexpansion{1,278,881.90}{1,201,651.90} & 235.01 & \iterationandexpansion{27,210.25}{25,567.06} & 183.76 & \textbf{100\%} \\
+\midrule
+Length \(\times\) Slack & 28.80 & \iterationandexpansion{932,486.20}{846,337.80} & 144.00 & \iterationandexpansion{32,377.99}{29,386.73} & 154.43 & \textbf{100\%} \\
+Length \(\times\) Threats & 28.20 & \iterationandexpansion{910,320.20}{819,501.20} & 141.00 & \iterationandexpansion{32,280.86}{29,060.33} & 154.90 & \textbf{100\%} \\
+Length \(\times\) TIL-Relaxed & 27.00 & \iterationandexpansion{789,318.20}{706,819.20} & 135.00 & \iterationandexpansion{29,234.01}{26,178.49} & 171.04 & \textbf{100\%} \\
+\end{domainresultstable}
+
+\Needspace{.66\textheight}
+\subsubsection{Cafe}
+
+양팔로 컵을 다루고 소모품을 준비한다. 같은 5초에서 얼마나 많은 path sampling iteration을 수행했는지와 한 run에서 몇 번 decision을 내렸는지를 함께 읽을 수 있다.
+
+\begin{domainresultstable}{Cafe의 탐색량과 Success rate}{tab:search-cafe}
+PTRPG & 200.00 & \iterationandexpansion{3,482,227.10}{3,481,229.00} & 1,000.12 & \iterationandexpansion{17,411.14}{17,406.15} & 287.21 & 0\% \\
+Temporal Landmark & 200.00 & \iterationandexpansion{2,916,584.10}{2,915,969.70} & 1,000.12 & \iterationandexpansion{14,582.92}{14,579.85} & 342.91 & 0\% \\
+OPTIC Plan Length & 18.90 & \iterationandexpansion{962,744.80}{710,204.40} & 94.50 & \iterationandexpansion{50,938.88}{37,576.95} & 98.16 & \textbf{100\%} \\
+Sapa Min-Slack & 200.00 & \iterationandexpansion{3,250,776.50}{3,249,901.50} & 1,000.12 & \iterationandexpansion{16,253.88}{16,249.51} & 307.66 & 0\% \\
+LPG-td Threats & 200.00 & \iterationandexpansion{3,253,560.60}{3,252,657.20} & 1,000.12 & \iterationandexpansion{16,267.80}{16,263.29} & 307.39 & 0\% \\
+TIL-Relaxed & 180.40 & \iterationandexpansion{3,332,539.20}{3,308,691.90} & 902.08 & \iterationandexpansion{18,473.06}{18,340.86} & 270.69 & 0\% \\
+Sapa Max-Span & 19.80 & \iterationandexpansion{1,133,036.10}{851,373.30} & 99.00 & \iterationandexpansion{57,224.05}{42,998.65} & 87.38 & \textbf{100\%} \\
+Sum of Goal Times & 19.60 & \iterationandexpansion{1,098,389.20}{812,898.30} & 98.00 & \iterationandexpansion{56,040.27}{41,474.40} & 89.22 & \textbf{100\%} \\
+Window-Aware Length & 19.50 & \iterationandexpansion{1,079,668.70}{799,571.80} & 97.50 & \iterationandexpansion{55,367.63}{41,003.68} & 90.31 & \textbf{100\%} \\
+Sapa Sum-Duration & 20.00 & \iterationandexpansion{1,079,812.30}{802,771.50} & 100.00 & \iterationandexpansion{53,990.61}{40,138.57} & 92.61 & \textbf{100\%} \\
+\midrule
+Length \(\times\) Slack & 20.80 & \iterationandexpansion{1,140,924.50}{840,452.40} & 104.00 & \iterationandexpansion{54,852.14}{40,406.37} & 91.16 & \textbf{100\%} \\
+Length \(\times\) Threats & 20.00 & \iterationandexpansion{1,065,979.50}{792,911.80} & 100.00 & \iterationandexpansion{53,298.97}{39,645.59} & 93.81 & \textbf{100\%} \\
+Length \(\times\) TIL-Relaxed & 21.00 & \iterationandexpansion{1,002,636.80}{741,130.70} & 105.00 & \iterationandexpansion{47,744.61}{35,291.94} & 104.73 & \textbf{100\%} \\
+\end{domainresultstable}
+
+\Needspace{.66\textheight}
+\subsubsection{Machine Shop}
+
+독립적인 가공 작업을 겹쳐 수행할 수 있다. Time per path sampling iteration은 휴리스틱 13개에서 약 94--114~\(\mu\mathrm{s}\) 범위였다.
+
+\begin{domainresultstable}{Machine Shop의 탐색량과 Success rate}{tab:search-machine-shop}
+PTRPG & 26.00 & \iterationandexpansion{1,266,459.00}{748,486.60} & 130.00 & \iterationandexpansion{48,709.96}{28,787.95} & 102.65 & \textbf{100\%} \\
+Temporal Landmark & 33.80 & \iterationandexpansion{1,522,738.00}{850,168.40} & 169.00 & \iterationandexpansion{45,051.42}{25,152.91} & 110.99 & \textbf{70\%} \\
+OPTIC Plan Length & 24.60 & \iterationandexpansion{1,164,569.70}{555,144.90} & 123.00 & \iterationandexpansion{47,340.23}{22,566.87} & 105.62 & \textbf{80\%} \\
+Sapa Min-Slack & 23.20 & \iterationandexpansion{1,116,371.60}{564,478.30} & 116.00 & \iterationandexpansion{48,119.47}{24,330.96} & 103.91 & \textbf{70\%} \\
+LPG-td Threats & 24.90 & \iterationandexpansion{1,239,728.00}{619,896.90} & 124.50 & \iterationandexpansion{49,788.27}{24,895.46} & 100.43 & \textbf{70\%} \\
+TIL-Relaxed & 22.60 & \iterationandexpansion{1,188,874.60}{528,066.00} & 113.00 & \iterationandexpansion{52,605.07}{23,365.75} & 95.05 & \textbf{90\%} \\
+Sapa Max-Span & 26.00 & \iterationandexpansion{1,269,410.10}{723,573.90} & 130.00 & \iterationandexpansion{48,823.47}{27,829.77} & 102.41 & \textbf{50\%} \\
+Sum of Goal Times & 27.40 & \iterationandexpansion{1,316,594.90}{729,634.30} & 137.00 & \iterationandexpansion{48,050.91}{26,628.99} & 104.06 & \textbf{70\%} \\
+Window-Aware Length & 23.30 & \iterationandexpansion{1,208,077.10}{531,949.40} & 116.50 & \iterationandexpansion{51,848.80}{22,830.45} & 96.44 & \textbf{40\%} \\
+Sapa Sum-Duration & 27.30 & \iterationandexpansion{1,454,029.60}{564,636.20} & 136.50 & \iterationandexpansion{53,261.16}{20,682.64} & 93.88 & 0\% \\
+\midrule
+Length \(\times\) Slack & 24.50 & \iterationandexpansion{1,294,449.50}{702,183.20} & 122.50 & \iterationandexpansion{52,834.67}{28,660.54} & 94.64 & \textbf{90\%} \\
+Length \(\times\) Threats & 22.30 & \iterationandexpansion{978,177.80}{562,628.30} & 111.50 & \iterationandexpansion{43,864.48}{25,229.97} & 113.99 & \textbf{90\%} \\
+Length \(\times\) TIL-Relaxed & 24.50 & \iterationandexpansion{1,179,626.70}{537,007.40} & 122.50 & \iterationandexpansion{48,148.03}{21,918.67} & 103.85 & \textbf{90\%} \\
+\end{domainresultstable}
+
+\Needspace{.66\textheight}
+\subsubsection{Prob Match Cellar}
+
+성냥불이 유지되는 동안 퓨즈를 수리한다. 한 run에 필요한 decision 수는 적었고, 한 decision에서 수행한 path sampling iteration 수는 많았다.
+
+\begin{domainresultstable}{Prob Match Cellar의 탐색량과 Success rate}{tab:search-prob-match-cellar}
+PTRPG & 3.90 & \iterationandexpansion{1,993,953.00}{26.40} & 19.50 & \iterationandexpansion{511,270.00}{6.77} & 9.78 & \textbf{90\%} \\
+Temporal Landmark & 3.60 & \iterationandexpansion{1,798,879.50}{25.40} & 18.00 & \iterationandexpansion{499,688.75}{7.06} & 10.01 & \textbf{100\%} \\
+OPTIC Plan Length & 3.70 & \iterationandexpansion{1,849,472.20}{25.60} & 18.50 & \iterationandexpansion{499,857.35}{6.92} & 10.00 & \textbf{90\%} \\
+Sapa Min-Slack & 4.00 & \iterationandexpansion{1,971,569.80}{26.60} & 20.00 & \iterationandexpansion{492,892.45}{6.65} & 10.14 & \textbf{80\%} \\
+LPG-td Threats & 3.60 & \iterationandexpansion{1,805,552.60}{25.40} & 18.00 & \iterationandexpansion{501,542.39}{7.06} & 9.97 & \textbf{100\%} \\
+TIL-Relaxed & 4.00 & \iterationandexpansion{2,093,010.60}{26.60} & 20.00 & \iterationandexpansion{523,252.65}{6.65} & 9.56 & \textbf{80\%} \\
+Sapa Max-Span & 3.60 & \iterationandexpansion{1,911,471.30}{25.40} & 18.00 & \iterationandexpansion{530,964.25}{7.06} & 9.42 & \textbf{100\%} \\
+Sum of Goal Times & 3.60 & \iterationandexpansion{1,900,935.60}{25.00} & 18.00 & \iterationandexpansion{528,037.67}{6.94} & 9.47 & \textbf{80\%} \\
+Window-Aware Length & 3.90 & \iterationandexpansion{2,017,023.80}{26.00} & 19.50 & \iterationandexpansion{517,185.59}{6.67} & 9.67 & \textbf{70\%} \\
+Sapa Sum-Duration & 3.40 & \iterationandexpansion{1,816,209.90}{24.60} & 17.00 & \iterationandexpansion{534,179.38}{7.24} & 9.36 & \textbf{100\%} \\
+\midrule
+Length \(\times\) Slack & 3.40 & \iterationandexpansion{1,824,143.50}{24.60} & 17.00 & \iterationandexpansion{536,512.79}{7.24} & 9.32 & \textbf{100\%} \\
+Length \(\times\) Threats & 4.10 & \iterationandexpansion{2,163,502.90}{27.20} & 20.50 & \iterationandexpansion{527,683.63}{6.63} & 9.48 & \textbf{90\%} \\
+Length \(\times\) TIL-Relaxed & 3.90 & \iterationandexpansion{2,033,981.90}{26.40} & 19.50 & \iterationandexpansion{521,533.82}{6.77} & 9.59 & \textbf{90\%} \\
+\end{domainresultstable}

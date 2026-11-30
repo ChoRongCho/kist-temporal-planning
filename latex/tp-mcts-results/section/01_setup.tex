@@ -1,0 +1,159 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+완전관측 MDP에서 시간 제약과 확률적 전이를 유지한 채,
+TP-MCTS의 leaf 평가가 목표 달성과 계산량에 어떤 차이를 만드는지 비교하였다.
+
+\subsection{Heuristic Definitions}
+
+각 heuristic은 leaf의 상태와 Simple Temporal Network (STN)를 받아
+목표까지의 진척을 점수로 계산한다. PTRPG를 기준선으로 두고
+표~\ref{tab:heuristic-definitions}의 이름을 본문과 부록에 사용한다.
+\textbf{Definition}은 이번 C++ 구현의 계산을, \textbf{Source}는 그 계산에
+사용한 아이디어의 출처를 가리킨다. \textbf{This study}는 이 실험에서 정의한 방식이다.
+
+\begin{table}[H]
+\centering
+\caption{Heuristic definitions and sources}
+\label{tab:heuristic-definitions}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.39\linewidth}Y
+                              >{\raggedright\arraybackslash}p{0.12\linewidth}@{}}
+\toprule
+\textbf{Heuristic} & \textbf{Definition} & \textbf{Source} \\
+\midrule
+PTRPG & 확률적 시간 완화 계획 그래프에서 행동 효과를 표본 추출해 모든 목표에 도달하는 시각을 추정한다. & \cite{tpmcts2025} \\
+\addlinespace[2pt]
+Temporal Landmark & 각 목표를 달성할 수 있는 행동들의 공통 전제조건을 바탕으로 목표 도달 시각을 추정한다. & \cite{landmark2015} \\
+\addlinespace[2pt]
+OPTIC Plan Length & OPTIC 방식으로 추출한 완화 계획에서 선택된 행동 이벤트를 센다. & \cite{optic2012} \\
+\addlinespace[2pt]
+Sapa Min-Slack & 각 요구의 마감 시각에서 예상 충족 시각을 뺀 뒤 그중 최솟값을 사용한다. & \cite{sapa2001,sapa2003} \\
+\addlinespace[2pt]
+LPG-td Threats & 완화 계획에서 마감을 하나라도 넘긴 작업을 한 번씩 센다. & \cite{lpg2006} \\
+\addlinespace[2pt]
+TIL-Relaxed & 고정된 시간 제약을 지키는 데 필요한 행동 지속시간 상·하한 조정량의 최소 합을 구한다. & \cite{til2018} \\
+\addlinespace[2pt]
+Sapa Max-Span & 현재 상태에서 각 목표까지 걸리는 예상 시간 중 최댓값을 사용한다. & \cite{sapa2001,sapa2003} \\
+\addlinespace[2pt]
+Sum of Goal Times & 현재 상태에서 각 목표까지 걸리는 예상 시간을 모두 더한다. & \textbf{This study}\newline\cite{sapa2003} \\
+\addlinespace[2pt]
+Window-Aware Length & 시간 창과 중간 목표 마감을 반영한 완화 계획에서 선택된 행동 이벤트를 센다. & \textbf{This study}\newline\cite{optic2012,lpg2005} \\
+\addlinespace[2pt]
+Sapa Sum-Duration & 시간 창을 반영한 완화 계획에 포함된 행동의 남은 지속시간을 모두 더한다. & \cite{sapa2001} \\
+\addlinespace[2pt]
+Length \(\times\) Slack & 같은 완화 계획에서 구한 길이 점수와 최소 마감 여유 점수를 곱한다. & \textbf{This study}\newline\cite{optic2012,sapa2001} \\
+\addlinespace[2pt]
+Length \(\times\) Threats & 같은 완화 계획에서 구한 길이 점수와 시간 위협 점수를 곱한다. & \textbf{This study}\newline\cite{optic2012,lpg2006} \\
+\addlinespace[2pt]
+Length \(\times\) TIL-Relaxed & 같은 완화 계획에서 구한 길이 점수와 지속시간 조정량 점수를 곱한다. & \textbf{This study}\newline\cite{optic2012,til2018} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+각 heuristic의 수식과 참고 문헌은 부록~\ref{app:heuristics}에 정리하였다.
+결합 방식의 Length는 Window-Aware Length 점수를 뜻한다.
+
+\subsection{문제와 입력 모델}
+
+처음 네 도메인은 프로젝트의 YAML MDP이고, 마지막 두 도메인은
+원본 TP-MCTS의 native 벤치마크다~\cite{tpmcts2025}.
+각 도메인의 \texttt{p1}을 사용하였다.
+
+\begin{table}[H]
+\centering
+\caption{비교한 여섯 도메인의 \texttt{p1} 작업과 시간 조건}
+\label{tab:domains}
+\small
+\renewcommand{\arraystretch}{1.17}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+\textbf{도메인} & \textbf{주요 작업} & \textbf{시간 조건} \\
+\midrule
+Tomato & 토마토 수확·포장, 급수, 벌통 개폐 & 벌통 개폐 시각과 4시간 근무 종료 \\
+Butler & 식사 준비, 장보기, 설거지, 빨래, 청소 & 식사 마감, 영업시간, 10시간 근무 종료 \\
+Barman & 두 팔과 잔·셰이커로 음료 제조 & 팔과 용기를 점유하는 action의 지속시간 \\
+Cafe & 컵을 지지하며 음료를 젓고 냅킨 준비 & 지지 구간 안에 젓기를 수행하는 조건 \\
+Machine Shop & 부품 이동, 도장, 연마 및 가공 & 가공 작업을 배치하여 27초 안에 완료 \\
+Prob Match Cellar & 성냥불이 유지되는 동안 퓨즈 수리 & 점화 구간과 10초 작업 마감 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+YAML 입력의 평가 horizon은 Tomato 14,400초, Butler 36,000초였다.
+Barman과 Cafe에는 평가 기본값 3,600초를 적용했다.
+이 시각은 벤치마크 안의 model time이다.
+
+\subsection{실행 설정}
+
+휴리스틱 하나의 seed 1--10을 서로 다른 물리 코어에서 병렬로 실행한 뒤
+다음 휴리스틱으로 넘어갔다. 6개 도메인, 13개 휴리스틱, seed 10개를
+조합해 총 780개 run을 수행하였다.
+표~\ref{tab:config}는 각 설정의 기호와 적용 대상을 보여준다.
+
+\begin{table}[H]
+\centering
+\caption{13개 휴리스틱에 공통으로 적용한 실행 설정}
+\label{tab:config}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{0.23\linewidth}lY@{}}
+\toprule
+\textbf{Notation} & \textbf{항목} & \textbf{값} & \textbf{정의} \\
+\midrule
+\(\tau_{\mathrm{search}}\) & Decision time limit & 5초
+  & 탐색을 시작한 뒤 이 시간이 지나면 새 path sampling iteration을 시작하지 않는다. \\
+\(\tau_{\mathrm{resp}}\) & Response timeout & 10초
+  & 실행기가 한 이벤트를 처리할 때 C++의 탐색 결과, action 적용, 다음 상태 응답을 받는 시간 한도다. \\
+\(E_{\max}\) & run당 실행 이벤트 상한 & 200
+  & run에서 환경 모델에 적용한 이벤트 수의 한도다. action의 시작·종료, 즉시 action, 자동 이벤트를 각각 센다. \\
+\(\tau_{\mathrm{run}}\) & run 전체 time limit & 미설정
+  & 한 run의 전체 실제 경과시간에 적용하는 종료 한도다. 미설정을 \(+\infty\)로 표기한다. \\
+\(d_{\max}\) & 탐색 깊이 기준 & 40
+  & root의 깊이는 0이고, 시뮬레이션에서 이벤트 하나를 따라갈 때마다 깊이가 1 증가한다. \\
+\(c_{\mathrm{UCT}}\) & UCT 탐색 상수 & 10
+  & 방문 횟수가 적은 후보를 더 탐색하도록 UCT의 exploration 항에 곱하는 값이다. \\
+\(\gamma\) & 할인율 & 0.95
+  & 탐색 경로에서 한 단계 뒤의 반환값을 현재 단계로 가져올 때 곱하는 값이다. \\
+\((a^\star,t^\star)\) & root 선택 방식 & \texttt{rootInterval}
+  & 첫 action의 실행 가능 시각에 따라 탐색 반환값을 모아 action과 실행 시각을 고른다. \\
+\(n_{\mathrm{CPU}}\) & worker당 CPU 할당 & 1
+  & worker마다 논리 CPU 하나에 고정하며, 동시에 실행하는 worker는 서로 다른 물리 코어에 배치한다. \\
+\(M_{\max}\) & 가상 주소 공간 상한 & 12 GiB
+  & C++ 프로세스 한 개의 가상 주소 공간 상한이다. \(12\,\mathrm{GiB}=12\times 2^{30}\)바이트다. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\Needspace{10\baselineskip}
+\subsubsection{탐색 깊이, 점수 갱신과 root 선택}
+
+깊이 \(d\)에서 이미 만든 경로를 계속 따라가다가 후보가 있는 노드에서
+\(d>d_{\max}\)이면 그 노드에서 휴리스틱을 계산한다.
+새 노드에 도달한 경우에는 그 지점에서 평가한다.
+반환값을 한 단계씩 역전파할 때는 현재 단계에서 얻은 보상 \(R\)과
+다음 단계의 반환값 \(G_{\mathrm{next}}\)를
+\(G=R+\gamma G_{\mathrm{next}}\)로 합친다. \(\gamma\)는 탐색 경로의
+한 단계마다 적용하며, model time의 경과 초는 이 식에 들어가지 않는다.
+
+\texttt{rootInterval}은 경로마다 얻은 반환값을 그 경로의 첫 이벤트를
+실행할 수 있는 시각 구간에 더한다. 구간이 겹치면 겹치는 부분에 반환값을
+누적한다. 노드 \(s\)의 방문 수를 \(N(s)\), 후보 \(a\)의 방문 수를
+\(N(s,a)\), 같은 후보에서 기록한 구간별 누적값 중 최댓값을 \(M(s,a)\)라 두면
+이 구현의 후보 점수 \(V\)와 방문한 후보에 대한 UCT 점수는 다음과 같다.
+아직 방문하지 않은 후보는 먼저 탐색한다.
+
+\[
+\begin{aligned}
+V(s,a) &= \frac{M(s,a)}{N(s,a)}, \\
+\mathrm{UCT}(s,a) &= \frac{V(s,a)}{N(s,a)}
+  + c_{\mathrm{UCT}}\sqrt{\frac{\ln N(s)}{N(s,a)}} .
+\end{aligned}
+\]
+
+탐색이 끝나면 root \(s_0\)에서 방문한 후보 가운데 \(V(s_0,a)\)가 가장 큰
+\(a^\star\)를 고른다. 실행 시각 \(t^\star\)는 그 후보에서 최댓값을
+기록한 구간의 시작 시각이다.

@@ -1,0 +1,60 @@
+% Point numbers follow the heuristic order in Table 1.
+\begin{figure}[H]
+\centering
+\newcommand{\heuristicpoint}[5]{%
+  \coordinate (point-#1) at (axis cs:#2,#3);
+  \node[font=\footnotesize\bfseries,text=ReferenceBlue,inner sep=1pt]
+    (number-#1) at ([xshift=#4,yshift=#5]point-#1) {#1};
+  \draw[gray!80,line width=.35pt,shorten <=1.4pt] (point-#1) -- (number-#1);
+  \fill[ReferenceBlue] (point-#1) circle[radius=1.1pt];
+}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=1.55cm, yticklabels at=edge left},
+  width=8.25cm,height=7.0cm,ymin=19,ymax=81,
+  ytick={20,30,40,50,60,70,80},
+  tick label style={font=\small},label style={font=\small},
+  grid=major,grid style={gray!18},axis line style={gray!55},
+  clip=false
+]
+\nextgroupplot[
+  xmin=3.7,xmax=11.6,xtick={4,5,6,7,8,9,10,11},
+  xlabel={Search time per run (min)},ylabel={Success rate (\%)}
+]
+\heuristicpoint{1}{9.7423}{31.6667}{-9pt}{10pt}
+\heuristicpoint{2}{10.0800}{28.3333}{0pt}{12pt}
+\heuristicpoint{3}{5.3731}{61.6667}{-8pt}{10pt}
+\heuristicpoint{4}{9.6097}{25.0000}{-9pt}{-8pt}
+\heuristicpoint{5}{11.1337}{28.3333}{5pt}{10pt}
+\heuristicpoint{6}{10.7366}{28.3333}{-3pt}{-10pt}
+\heuristicpoint{7}{7.2871}{41.6667}{0pt}{9pt}
+\heuristicpoint{8}{7.9344}{41.6667}{0pt}{9pt}
+\heuristicpoint{9}{4.2338}{51.6667}{0pt}{9pt}
+\heuristicpoint{10}{4.8479}{50.0000}{0pt}{9pt}
+\heuristicpoint{11}{4.2560}{73.3333}{13pt}{0pt}
+\heuristicpoint{12}{6.2789}{63.3333}{12pt}{5pt}
+\heuristicpoint{13}{6.1222}{63.3333}{-3pt}{11pt}
+\nextgroupplot[
+  xmin=190,xmax=390,xtick={200,240,280,320,360},
+  xlabel={Time per path sampling iteration ($\mu$s)}
+]
+\heuristicpoint{1}{361.4324}{31.6667}{0pt}{10pt}
+\heuristicpoint{2}{372.8695}{28.3333}{10pt}{8pt}
+\heuristicpoint{3}{275.8727}{61.6667}{0pt}{9pt}
+\heuristicpoint{4}{316.5838}{25.0000}{-7pt}{-8pt}
+\heuristicpoint{5}{354.8515}{28.3333}{8pt}{-9pt}
+\heuristicpoint{6}{352.2155}{28.3333}{-9pt}{7pt}
+\heuristicpoint{7}{269.6766}{41.6667}{-5pt}{9pt}
+\heuristicpoint{8}{283.9104}{41.6667}{6pt}{9pt}
+\heuristicpoint{9}{204.0997}{51.6667}{0pt}{9pt}
+\heuristicpoint{10}{228.1907}{50.0000}{0pt}{9pt}
+\heuristicpoint{11}{205.3263}{73.3333}{13pt}{0pt}
+\heuristicpoint{12}{295.5938}{63.3333}{0pt}{9pt}
+\heuristicpoint{13}{327.5263}{63.3333}{0pt}{9pt}
+\end{groupplot}
+\end{tikzpicture}
+}
+\caption{Success rate와 탐색 비용. 점 옆의 1–13번은 표~\ref{tab:search-all}의 휴리스틱 번호다.}
+\label{fig:heuristic-cost-success}
+\end{figure}

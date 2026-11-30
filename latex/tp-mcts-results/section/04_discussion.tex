@@ -1,0 +1,295 @@
+\Needspace{.53\textheight}
+\section{Discussion}
+\label{sec:discussion}
+
+고정된 5초 Decision time limit에서 성능 차이는 leaf 점수가 작업 진척을
+구분하는 방식과, 그 점수가 최종 action 선택에 반영되는 방식에서 나타났다.
+휴리스틱 결합의 성과, 탐색 지표의 해석, 도메인별로 선택이 갈린 원인을
+배치 실험과 동일 상태 진단을 근거로 분석한다.
+
+\subsection{완화 계획 길이와 마감 여유의 결합}
+
+\textbf{Length \(\times\) Slack은 Window-Aware Length와 거의 같은
+탐색 시간에 13개 run을 추가로 해결했다.} 두 휴리스틱은 같은 완화 계획에서
+\(W\)를 구하며, 결합 점수는 \(H_{\mathrm{work\text{-}slack}}=H_{\mathrm{window}}H_{\mathrm{slack}}\)이다.
+이 비교는 같은 \(W\)를 쓰는 평가에서 최소 마감 여유 \(S\)를 추가한 효과를 보여준다.
+
+그림~\ref{fig:heuristic-cost-success}의 각 점은 한 휴리스틱으로 Tomato,
+Butler, Barman, Cafe, Machine Shop, Prob Match Cellar의 \texttt{p1}을 각각
+seed 1–10으로 실행한 결과를 집계한 것이다. 휴리스틱당 run 수는
+\(n=6\times 10=60\)이며, 두 그래프의 1–13번은 표~\ref{tab:search-all}의
+휴리스틱 번호와 일치한다.
+
+두 그래프의 세로축은 Success rate다. 표~\ref{tab:metrics}의 표기에 따라
+\(T_r\)는 run \(r\)의 탐색 시간(초), \(I_r\)는 path sampling iteration 수를
+뜻한다. 왼쪽의 Search time per run은 \(\sum_r T_r/n\)을 분으로 환산한 값이다.
+오른쪽의 Time per path sampling iteration은 \(10^6\sum_r T_r/\sum_r I_r\)로
+계산한 값(\(\mu\mathrm{s}\))이다.
+
+\input{figures/heuristic_cost_success}
+
+\textbf{Length \(\times\) Slack(11번)은 44/60(73.3\%)으로 가장 높은
+Success rate를 기록했다.} Search time per run은 4.26분, Time per path sampling
+iteration은 205.33\,\(\mu\mathrm{s}\)였다. 총 탐색 시간 15,321.6초를
+각각 run 수 60개와 전체 path sampling iterations 74,620,859회로 나눈 값이다.
+
+3번 OPTIC Plan Length(61.7\%)의 \(L\)과 9번 Window-Aware Length(51.7\%)의
+\(W\)는 각 완화 계획에서 선택된 \((\ell,\mathrm{endpoint})\) 쌍의 개수다.
+\(\ell\)은 완화 그래프의 time layer다. 같은 action의 start와 end가 둘 다
+선택되면 각각 센다. 10번 Sapa Sum-Duration(50.0\%)은
+Window-Aware Length와 같은 완화 계획에서 action의 잔여 duration을 더한
+\(U\)를 쓴다. 각 기호와 점수식은 부록~\ref{app:heuristics}에 있다.
+
+Window-Aware Length(9번)와 Length \(\times\) Slack(11번)의 Search time per run은
+각각 254.03초와 255.36초였고,
+Path sampling iterations per decision은 각각 24,501회와 24,354회였다.
+\textbf{비슷한 탐색 시간에 Success rate는 31/60(51.7\%)에서
+44/60(73.3\%)으로 증가했다.} Window-Aware Length가 성공한 31개 도메인·seed
+조합은 Length \(\times\) Slack에서도 모두 성공했다. 추가 성공 13개는
+Tomato에서 5개, Machine Shop에서 5개, Prob Match Cellar에서 3개였다.
+
+Length \(\times\) Threats와 Length \(\times\) TIL-Relaxed는 각각 38/60이었다.
+두 방식에서 예상 마감 위반이 없고 duration bounds 조정도 필요 없는 leaf는
+각각 \(M=0\), \(C=0\)이므로 시간 항이 1이다. 이런 leaf끼리는 같은 \(W\)에
+같은 점수를 준다. Length \(\times\) Slack은 \(S\)가 양수인 구간에서도
+\(H_{\mathrm{slack}}\)이 증가하므로, 같은 \(W\)에서 마감까지 여유가 더 큰 leaf를
+높게 평가할 수 있다. Tomato에서 성공이 나온 결합은 Length \(\times\) Slack뿐이었다.
+\textbf{마감을 지킬 수 있는 후보들 사이에서도 남은 여유로 순위를 매길 수 있다는 점}이
+세 결합 방식의 기능적 차이다. 이 차이가 Tomato의 어느 decision에서 성공으로
+이어졌는지는 이번 배치의 성공률만으로 식별할 수 없다.
+
+\Needspace{.34\textheight}
+\subsection{종료 조건과 탐색 비용의 관계}
+
+\textbf{높은 Success rate와 짧은 Search time per run의 관계는 Barman과
+Cafe의 종료 양상에 크게 의존했다.} 두 도메인을 포함하면 순위 상관은
+\(-0.81\)이고, 두 도메인을 제외한 나머지 네 도메인만 집계하면 \(+0.27\)이었다.
+
+Success rate와 각 탐색 지표의 Spearman 순위 상관계수 \(\rho\)를 13개
+휴리스틱에 대해 계산했다. 표~\ref{tab:success-cost-correlation}의 전체 값은
+휴리스틱당 60개 run, 도메인별 값은 휴리스틱당 10개 run을 각각 집계한
+결과에 기반한다.
+
+\begin{table}[H]
+\centering
+\caption{휴리스틱별 Success rate와 탐색 지표의 Spearman 순위 상관계수 \(\rho\)}
+\label{tab:success-cost-correlation}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.18}
+\rowcolors{2}{white}{ResultTableStripe}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+\rowcolor{ResultTableHeader}
+\textbf{범위} &
+  \shortstack[r]{\textbf{Search time}\\\textbf{per run}} &
+  \shortstack[r]{\textbf{Time per path}\\\textbf{sampling iteration}} &
+  \shortstack[r]{\textbf{Path sampling}\\\textbf{iterations per decision}} &
+  \shortstack[r]{\textbf{State expansions}\\\textbf{per decision}} \\
+\midrule
+\textbf{6개 도메인 합산} & \(\mathbf{-0.81}\) & \(-0.60\) & \(+0.60\) & \(-0.12\) \\
+Tomato & \(-0.08\) & \(-0.15\) & \(+0.15\) & \(+0.15\) \\
+Butler & \textemdash & \textemdash & \textemdash & \textemdash \\
+Barman & \(-0.87\) & \(-0.87\) & \(+0.87\) & \(+0.87\) \\
+Cafe & \(-0.85\) & \(-0.85\) & \(+0.85\) & \(+0.85\) \\
+Machine Shop & \(-0.34\) & \(+0.23\) & \(-0.23\) & \(+0.35\) \\
+Prob Match Cellar & \(-0.70\) & \(-0.25\) & \(+0.25\) & \(+0.78\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Barman과 Cafe의 순위 상관은 각각 \(-0.87\), \(-0.85\)였다. action을 고른
+decision마다 약 5초를 사용했으므로, Search time per run의 차이는 주로
+종료까지의 decision 수에서 발생했다. 두 도메인의 성공 run은 목표에 도달하면
+종료했고, 실패 run의 대부분은 \(E_{\max}=200\)에 도달했다. Butler에서는
+목표 달성 전에 탐색을 중단한 경우도 비용을 줄였다. 따라서 이 상관은
+\textbf{한 decision이 빨라지는 효과보다, run이 어떤 조건에서 얼마나 일찍
+끝나는지를 반영한다.}
+
+Path sampling iterations per decision에 Time per path sampling iteration을
+초 단위로 곱하면 \(\sum_r T_r/\sum_r A_r\), 즉 decision당 탐색 시간이 된다. 이 값이 약
+5초이므로 두 지표가 Success rate와 각각 \(+0.60\), \(-0.60\)의 상관을 보인
+것은 같은 처리량 차이를 반대 방향에서 기록한 결과다. State expansions per
+decision과 Success rate의 상관은 \(-0.12\)였다. \textbf{전체 Success rate와
+함께 높아진 지표는 iteration 처리량이며, state expansion과의 순위 상관은 약했다.}
+
+같은 PTRPG에서도 Butler에서는 약 299 iterations 중 평균 293.60개가 새
+state node를 추가했고, Prob Match Cellar에서는 약 51만 iterations 중
+평균 6.77개만 추가했다. Time per path sampling iteration은 각각 16.77\,ms와
+9.78\,$\mu$s였다. 이 비용은 휴리스틱 함수의 연산량과 함께, iteration이
+\textbf{기존 경로를 재방문하는지, 새 state node를 만들고 평가하는지}의
+비율에 영향을 받는다.
+
+Path sampling iterations per decision과 Success rate의 순위 상관은
+Barman에서 \(+0.87\), Cafe에서 \(+0.85\), Machine Shop에서 \(-0.23\)이었다.
+Tomato에서는 Length \(\times\) Slack에서만 성공했고, Butler의 Success rate는
+모두 0\%여서 상관계수가 정의되지 않았다. Prob Match Cellar의 State expansions
+per decision은 6.63–7.24개 범위에 있었으며, Success rate와의 순위 상관은
+\(+0.78\)이었다.
+
+\Needspace{8\baselineskip}
+\subsection{도메인 제약과 작업 완료 결과}
+
+\textbf{개별 마감 준수나 중간 작업의 완료는 전체 목표 달성의 일부만 설명한다.}
+Tomato에서는 제시간에 벌통을 닫고도 출하에 이르지 못한 실행이 있었고,
+Butler에서는 아침 마감 준수와 오후 장보기 진입이 분리됐다. 나머지 도메인에서는
+재료 투입, 행동 구간의 중첩, 확률적 재시도가 성과를 가른 지점을 확인했다.
+Search time per run은 각 도메인·휴리스틱 조합에서 run 10개를 평균한 값이다.
+
+\subsubsection{Tomato의 벌통 마감과 수확·포장}
+
+\textbf{Tomato의 최종 성공을 가른 작업은 수확·포장·출하의 완료였다.}
+LPG-td Threats와 TIL-Relaxed는 각각 10개 run
+모두에서 벌통 닫기 시간 창을 지켰고, 출하는 0개였다. Length \(\times\) Slack은
+10개 중 9개에서 벌통을 제때 닫았으며, 그중 5개가 상자를 보내고 전체 목표까지
+충족했다. 벌통 닫기는 시작 후 3시간 30분부터 3시간 40분 사이에, 출하를
+포함한 전체 목표는 4시간 안에 완료해야 한다. \(M\)이나 \(C\)가 그대로인
+leaf에서는 수확·포장으로 \(W\)가 줄어들 때만 Length \(\times\) Threats와
+Length \(\times\) TIL-Relaxed의 결합 점수가 높아진다. Length \(\times\) Slack은
+\(W\)와 함께 \(S\)의 변화에도 반응한다. Search time per run은
+Length \(\times\) Slack 630초, Window-Aware Length 686초였다.
+
+같은 도메인에서 Sapa Min-Slack과 Length \(\times\) Slack을 비교하면,
+decision당 iterations는 11,628회에서 9,315회로 줄었지만 run당 iterations는
+약 76만 회에서 117만 회로 늘었다. Action length per run이 65.6에서
+125.9로 약 1.92배가 되면서 run당 총량이 증가했다.
+표~\ref{tab:metrics}의 \(A_r\)와 \(I_r\)로 표현한 관계는 다음과 같다.
+\[
+\frac{\sum_r I_r}{n}
+=
+\underbrace{\frac{\sum_r A_r}{n}}_{\text{Action length per run}}
+\cdot
+\underbrace{\frac{\sum_r I_r}{\sum_r A_r}}_{\text{Path sampling iterations per decision}} .
+\]
+이 두 휴리스틱의 Search time per run도 328초에서 630초로 늘었다.
+Length \(\times\) Slack의 Elapsed time per run은 성공한 다섯 run에서 501초,
+전체 열 개 run에서 676초였다.
+
+Length \(\times\) TIL-Relaxed는 Tomato의 예비 실험에서 2/2,
+이번 배치에서는 0/10이었다. 두 실험의 seed, Decision time limit,
+실행 이벤트 상한이 달라 개별 설정의 영향은 별도 비교가 필요하다.
+
+\subsubsection{Butler의 폐점과 저녁 준비 사이의 선후관계}
+
+\textbf{Butler의 병목은 마감 전에 장보기에 착수하도록 action을 선택하는
+단계였다.} 저녁은 16시 이후에 준비해 17시까지 접시에 담아야 한다.
+저녁 재료를 사려면 그 전에 가게를 방문해야 한다. 가게가 여는 시간은
+09–12시와 13–16시다. 아침 식사와 오후 장보기는 서로 다른 작업이고,
+가게에 갈 수 있는 시간에는 세탁·청소 같은 다른 작업도 진행할 수 있다.
+
+130개 run 중 \textbf{110개는 09시까지 아침을 접시에 담았고,
+가게에 도착한 run은 0개였다}. Length \(\times\) Slack은
+평균 515초에 끝났고 10개 모두 탐색 실패였다. PTRPG는 평균 1,002초를
+사용했고 10개 모두 \(E_{\max}\)에 도달했다. 두 방식 모두 목표 달성은 0/10이었다.
+별도 진단에서는 성공하는 action 결과를 선택해 전체 목표를 달성하는
+123 events 경로를 재생했다. seed와 decision 설정이 다른 추가 실험에서는
+240 events를 허용했을 때도 결제를 완료한 run은 없었다.
+
+별도의 동일 상태 진단에서는 13시 32분 25초에 장바구니를 들고 출발해
+13시 54분 25초에 결제할 수 있는 경로를 재생했다. 장바구니와 청소기를 드는
+후보에 Length \(\times\) Slack은 직후 leaf에서 각각 0.007844점을 줬다.
+이 상태에서는 \(W\)와 \(S\)가 두 후보를 구분하지 못했다. 같은 state와 STN에서
+LPG-td Threats로 2,128 iterations를 수행한 진단에서는 장바구니와 폐점으로
+시간을 진행하는 후보의 할인 후 평균이 각각 0.3212와 0.2372였다.
+\texttt{rootInterval}로 집계한 뒤에는 각각 0.2118과 0.2372로 순위가 바뀌었다.
+장바구니의 반환값은 여러 시작 가능 구간에 걸쳐 있었고, 폐점의 반환값은
+고정된 16시에 모였다. 이 진단은 \textbf{장보기와 청소의 평가가 동점인 leaf}와
+\textbf{장보기의 우위가 사라진 root 집계}를 각각 보여준다.
+
+\subsubsection{Barman의 제조 단계와 반복 가능한 조작}
+
+\textbf{Barman에서 성공한 길이 기반 평가의 실행은 재료 투입까지 이어졌고,
+PTRPG의 실행은 용기 조작에 집중됐다.} Barman의 집기와 내려놓기는 용기의
+상태를 되돌릴 수 있으며, 해당 조작을 반복해도 셰이커에 재료가 추가되지는
+않는다. PTRPG로 실행한 10개 run에서 물리 action의 시작 1,000회 중 977회가
+집기 또는 내려놓기였고, 셰이커에 진을 넣은 run은 0개였다.
+
+OPTIC Plan Length는 10개 run 모두에서 제조를 마쳤다. run당 평균
+25.4 decisions와 탐색 시간 127초를 사용했고, PTRPG의 200 decisions와
+1,000초에 비해 적었다. Window-Aware Length와 세 결합 방식도 10/10이었다.
+Barman에는 \(S\)를 계산할 유한한 마감이 없으므로 \(H_{\mathrm{slack}}=1\)이며,
+Length \(\times\) Slack과 Window-Aware Length는 같은 leaf 점수를 준다.
+이 도메인에서 두 방식이 성과를 공유한 것은 마감을 평가하는 항의 효과와
+구분된다.
+
+\subsubsection{Cafe의 컵 지지와 냅킨 준비}
+
+\textbf{Cafe에서는 냅킨 준비와 컵 지지 중 젓기의 완료가 분리됐다.}
+Cafe의 시간 제약은 두 action의 실행 구간에 걸려 있다. 컵을 지지하는
+8초 구간 안에 다른 팔로 2초 동안 젓는 작업을 끝내야 한다. 냅킨 준비는
+따로 완수해야 하는 목표다. TIL-Relaxed로 실행한 10개 모두 냅킨을 준비했지만,
+컵을 지지하면서 젓기까지 끝낸 run은 없었다. 평균 탐색 시간은 902초였다.
+
+OPTIC Plan Length는 10/10에 평균 95초, Sapa Max-Span은 10/10에
+평균 99초였다. Sapa Max-Span과 Sum of Goal Times는 Cafe에서 모두
+10/10을 달성했다. Barman에서는 두 휴리스틱 모두 0/10이었다.
+
+별도의 동일 상태 진단에서 52초에 냅킨 공급대가 비어 있을 때 두 후보를
+비교했다. \texttt{fetch-napkins}는 보관 중인 냅킨 팩을 가져와 공급대를
+채우는 action이다. \texttt{prepare-napkin}은 공급대에서 냅킨을 꺼내 컵에
+제공하는 action으로, 공급대가 비어 있으면 냅킨을 제공할 수 없다.
+팩을 가져오기 시작한 직후 OPTIC Plan Length의 \(L\)은 14였고,
+빈 공급대에서 냅킨을 꺼내려 한 직후에는 15였다. 같은 state와 STN에서
+1,024 iterations를 수행한 뒤 OPTIC Plan Length의 할인 후 평균은
+팩 가져오기 0.0607, 냅킨 꺼내기 0.0541이었다. PTRPG에서는 각각 0.7609,
+0.7689였다. 이 decision에서 OPTIC Plan Length는 냅킨 제공에 필요한
+선행 action의 진척을 점수에 반영했고, 탐색 후에도 팩을 가져오는 후보가 앞섰다.
+
+\subsubsection{Machine Shop의 병행 작업과 확률적 가공}
+
+\textbf{Machine Shop에서는 잔여 가공시간의 합 \(U\)와 27초 마감까지의
+완료 가능 시각이 서로 다른 정보를 제공한다.} 두 부품의 가공을 병행하면 같은
+\(U\)에서도 완료 시각을 앞당길 수 있다. Sapa Sum-Duration의 \(U\)는 병행하는
+action의 잔여 duration도 더한다. PTRPG의 점수는 확률 효과를 표본 추출한
+완화 그래프에서 전체 goal이 도달하는 시각에 따라 달라진다.
+PTRPG는 10/10에 평균 탐색 시간 130초, Sapa Sum-Duration은 0/10에 137초였다.
+
+Sapa Sum-Duration은 decision당 53,261회로 PTRPG의 48,710회보다
+많은 경로를 샘플링했다. 그 과정에서 추가한 state node는 각각 20,683개와
+28,788개였다. 13개 휴리스틱의 Time per path sampling iteration은
+94–114\,$\mu$s 범위에 있었다. \textbf{PTRPG는 Sapa Sum-Duration과 비슷한
+탐색 시간에 더 많은 state node를 확장했고, 성공률도 높았다.} 두 휴리스틱에서
+확률 효과 처리와 시간 집계 방식이 함께 달라졌으므로, 각 요소의 기여도는
+별도의 비교가 필요하다.
+
+\subsubsection{Prob Match Cellar의 짧은 기회와 적은 후보}
+
+\textbf{Prob Match Cellar의 \texttt{p1}에서는 점화 후 수리를 바로 재시도할
+수 있어 평가해야 할 action 순서가 짧다.} 성냥의 점화 구간은 5초이고 수리는
+2초가 걸린다. 두 번 연속 시도할 수 있고 각 시도가 독립적으로 0.7 확률로
+성공할 때, 적어도 한 번 성공할 확률은 \(1-(1-0.7)^2=0.91\)이다.
+13개 휴리스틱의 결과는 7–10/10, Search time per run은 17–21초였다.
+
+이 도메인은 decision당 약 49만–54만 번 경로를 샘플링하는 동안 평균 약
+7개의 state node만 추가했다. 여기서 큰 iteration 수는 이미 만들어진 작은
+트리를 여러 번 방문한 결과다. 이 문제에서는 같은 상태를 반복 샘플링해
+확률적 결과를 평가하는 과정이 탐색량의 대부분을 차지했다.
+
+\subsection{종합 결론}
+\label{sec:overall-conclusion}
+
+\textbf{완화 계획 길이에 최소 마감 여유를 함께 반영했을 때, 비슷한 탐색 비용으로
+더 많은 run에서 목표를 달성했다.} Window-Aware Length에서 Length \(\times\) Slack으로
+바꾸었을 때 Search time per run은 254초에서 255초로, Success rate는 31/60에서
+44/60으로 바뀌었다. 추가 성공 13개는 Tomato, Machine Shop, Prob Match Cellar에서
+나왔다.
+
+전체 작업 deadline이 없는 Barman과 Cafe에서는 OPTIC Plan Length가 각각
+10/10을 달성했다. Machine Shop과 Prob Match Cellar에는 각각 27초와 10초의
+전체 작업 deadline이 있으며, PTRPG로 각각 10/10과 9/10을 달성했다.
+Tomato와 Butler에는 여러 작업이 특정 시각에 열리거나 닫히는 시간 창에
+묶여 있다. Tomato에서는 LPG-td Threats와 TIL-Relaxed가 각각 10/10에서
+벌통을 제시간에 닫았고, 상자를 출하한 run은 각각 0개였다. Butler에서는
+13개 휴리스틱으로 수행한 130개 run 모두 가게에 도착하지 못했다.
+
+\textbf{남은 문제는 폐점 전에 장을 봐야 하는 상황에서 지금 장바구니를 드는
+action을 고르는 것이다.} Butler에서 Length \(\times\) Slack의 leaf 평가는
+장바구니 들기와 청소기 들기에 같은 점수를 줬다. 별도의 LPG-td Threats
+진단에서는 장바구니 들기가 16시 폐점까지 시간을 진행하는 후보보다 할인 후
+평균 점수가 높았다. \texttt{rootInterval}을 적용하자 폐점까지 시간을 진행하는
+후보의 점수가 더 높아졌다. 장보기의 첫 action이 두 단계에서 각각 어떻게
+평가되는지가 후속 검증의 대상이다.
+
+검증 범위는 6개 완전관측 MDP의 \texttt{p1}, 조합당 seed 10개,
+\(\tau_{\mathrm{search}}=5\,\mathrm{s}\), \(E_{\max}=200\)이다.
+더 큰 instance와 POMDP는 후속 실험의 대상이다.

@@ -137,7 +137,11 @@ class UpstreamTests(unittest.TestCase):
                             if py.snapshot()['terminal']:break
                             a=py.decide(iterations=16,selection=mode,details=True)
                             b=cpp.decide(iterations=16,selection=mode,details=True)
-                            for field in ('action','iterations','root_visits','actions'):self.assert_equivalent(a[field],b[field])
+                            for field in ('action','root_visits','actions'):
+                                self.assert_equivalent(a[field],b[field])
+                            # The Python loop counts calls that return immediately at an empty root.
+                            expected_iterations = a['iterations'] if a['actions'] else 0
+                            self.assertEqual(b['iterations'], expected_iterations)
                             if a['action']<0:break
                             self.assert_equivalent(py.apply(a['action']),cpp.apply(b['action']))
 

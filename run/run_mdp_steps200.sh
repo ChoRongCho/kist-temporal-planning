@@ -8,8 +8,8 @@ HEURISTICS=(
   sapa_maxspan sapa_sumspan window_work duration_work work_slack work_threats work_til
 )
 MAX_STEPS=200
-SEARCH_TIME=5       # 결정당 탐색 예산(초)
-SEARCH_ITERATIONS=0 # 0: 시간 예산 적용, 양수: 고정 탐색 횟수
+SEARCH_TIME=5       # Time limit per decision (s)
+SEARCH_ITERATIONS=0 # 0: use the time limit. Positive: fixed path-sampling iterations per decision.
 SEARCH_DEPTH=40
 SELECTION=rootInterval
 EXPLORATION=10

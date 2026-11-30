@@ -13,6 +13,7 @@ from .model_compiler import fact_index
 from .probability_compiler import compile_probability
 
 PROTOCOL = "TPMCTS_PROCESS1"
+SELECTION_MODES = dict(avg=0, rootInterval=1, max=2, rootIntervalConditional=3)
 
 
 def export_model(problem, discount=.95, time_scale=1, epsilon=0, initial_starts=()):
@@ -136,9 +137,9 @@ class CppPlanner:
         return self._request(f"SNAPSHOT {int(probe)}\n")
 
     def decide(self, depth=40, constant=10, selection="rootInterval", iterations=None, seconds=.1, details=False):
-        if selection not in ('avg','rootInterval','max'):raise ValueError(f'Unknown selection mode: {selection}')
+        if selection not in SELECTION_MODES:raise ValueError(f'Unknown selection mode: {selection}')
         return self._request(
-            f"DECIDE {int(depth)} {float(constant)} {dict(avg=0,rootInterval=1,max=2)[selection]} "
+            f"DECIDE {int(depth)} {float(constant)} {SELECTION_MODES[selection]} "
             f"{-1 if iterations is None else int(iterations)} {float(seconds)} {int(details)}\n")
 
     def apply(self, action, native_time=None):

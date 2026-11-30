@@ -4,6 +4,7 @@ import json
 import time
 from types import SimpleNamespace
 
+from .cpp_backend import SELECTION_MODES
 from .online_runner import NativeOnline, DecisionTimeout
 from .paper_fo_input import read_native_model, source_paths
 
@@ -51,7 +52,7 @@ def run_one(args, name, instance, folder, output):
                             report.update(status='episode_time_limit',reason='Episode wall-time budget exhausted')
                             break
                         deadline = time.monotonic()+min(args.decision_limit,remaining)
-                        mode = dict(avg=0,rootInterval=1,max=2)[args.selection_type]
+                        mode = SELECTION_MODES[args.selection_type]
                         count = args.iterations if args.iterations > 0 else -1
                         choice = native.request(
                             f'DECIDE {args.depth} {args.exploration} {mode} {count} {min(args.planning_time,remaining)} 1\n',deadline)

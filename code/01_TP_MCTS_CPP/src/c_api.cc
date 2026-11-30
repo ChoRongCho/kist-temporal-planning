@@ -58,9 +58,14 @@ const char* tp_decide(void* handle, int depth, double constant, int interval, in
             for (const auto& a : s.root->actions) {
                 if (!first) out << ','; first = false;
                 out << "{\"id\":" << a->action << ",\"visits\":" << a->stats.count << ",\"value\":";
-                if (a->stats.count) tp::number(out, a->stats.value(s.interval_mode)); else out << "null";
-                out << ",\"lower\":"; if (a->stats.count && s.interval_mode) tp::number(out, a->stats.best_lower); else out << "null";
-                out << ",\"upper\":"; if (a->stats.count && s.interval_mode) tp::number(out, a->stats.best_upper); else out << "null";
+                if (a->stats.count) tp::number(out, a->stats.value(s.interval_mode, s.conditional_interval_mode)); else out << "null";
+                const auto [lower, upper] = a->stats.bounds(s.conditional_interval_mode);
+                out << ",\"lower\":"; if (a->stats.count && s.interval_mode) tp::number(out, lower); else out << "null";
+                out << ",\"upper\":"; if (a->stats.count && s.interval_mode) tp::number(out, upper); else out << "null";
+                if (s.conditional_interval_mode) {
+                    const auto* best = a->stats.best_conditional_interval();
+                    out << ",\"compatible_visits\":" << (best ? best->compatible_visits : 0);
+                }
                 out << ",\"outcome_states\":[";bool first_child=true;
                 for(const auto& child:a->children){if(!first_child)out<<',';first_child=false;tp::bits(out,child->state,s.model.facts);}
                 out << ']';

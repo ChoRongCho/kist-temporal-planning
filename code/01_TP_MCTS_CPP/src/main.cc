@@ -91,7 +91,7 @@ int main(int argc, char** argv) {
                     input >> depth >> constant >> interval >> iterations >> seconds >> details;
                     end_of_command(input);
                     if (depth <= 0 || !std::isfinite(constant) || !std::isfinite(seconds)
-                        || constant < 0 || seconds < 0 || iterations < -1 || interval<0 || interval>2)
+                        || constant < 0 || seconds < 0 || iterations < -1 || interval<0 || interval>3)
                         throw std::runtime_error("Invalid search configuration");
                     response(tp_decide(session.get(), depth, constant, interval, iterations, seconds, details));
                 } else if (command == "APPLY") {

@@ -1,0 +1,54 @@
+\section{Experimental Result}
+\label{sec:results}
+
+780개 run 중 353개(45.3\%)가 목표를 달성하였다. 도메인별 종료 상태와
+목표 검증 결과를 정리하고, 78개 도메인·휴리스틱 조합의 경과시간,
+성공률, 탐색 지표를 비교한다.
+
+\subsection{종료 상태와 목표 검증}
+
+표~\ref{tab:outcomes}는 도메인별 run 130개가 어떻게 종료했는지 보여준다.
+탐색 실패 208개의 마지막 decision에는 일관된 root 후보가 없었다.
+200 events에 도달한 219개 run은 마지막 상태에서 목표를 충족하지 못했다.
+입력 오류, 실행 오류 및 response timeout은 0건이었다.
+
+\begin{table}[H]
+\centering
+\caption{도메인별 종료 상태}
+\label{tab:outcomes}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+\textbf{도메인} & \textbf{목표 달성} & \textbf{탐색 실패} &
+  \textbf{200 events 도달} & \textbf{Success rate} \\
+\midrule
+Tomato & 5 & 124 & 1 & 3.8\% \\
+Butler & 0 & 32 & 98 & 0.0\% \\
+Barman & 60 & 0 & 70 & 46.2\% \\
+Cafe & 80 & 0 & 50 & 61.5\% \\
+Machine Shop & 91 & 39 & 0 & 70.0\% \\
+Prob Match Cellar & 117 & 13 & 0 & 90.0\% \\
+\midrule
+합계 & 353 & 208 & 219 & 45.3\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+YAML 도메인에서 목표를 달성한 145개 run은 실행 재생 검사에서
+action 적용과 STN 시각을 확인하였으며, 최종 목표도 충족하였다.
+Machine Shop과 Prob Match Cellar에서 목표를 달성한 208개 run은
+원본 실행 의미론을 유지한 C++의 terminal 판정을 사용하였다.
+
+\input{section/03_overview_table}
+
+\subsection{도메인별 탐색 지표}
+
+각 도메인에서 13개 휴리스틱의 탐색량, 계산 시간, Success rate를 비교한다.
+두 줄로 표시한 탐색량 칸은 위가 Path sampling iterations, 아래가
+\textbf{State expansions}다. 두 수를 각각 run당, decision당 평균으로
+표시했다. Per iteration은 path sampling iteration 기준이다.
+표~\ref{tab:search-all}에서는 휴리스틱별로 6개 도메인의 결과를 합산한다.
+지표의 계산식과 단위는 제~\ref{sec:metric}절을 따른다.
+
+\input{section/03_domain_tables}

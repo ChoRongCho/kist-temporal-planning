@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 import time
+from .cpp_backend import SELECTION_MODES
 from .yaml_compiler import YamlInput
 from .yaml_validation import Replay
 from .online_runner import NativeOnline, DecisionTimeout
@@ -87,7 +88,7 @@ def run_one(args, name, instance, output):
                         if automatic:
                             action=automatic[0]
                         else:
-                            mode={'avg':0,'rootInterval':1,'max':2}[args.selection_type]
+                            mode=SELECTION_MODES[args.selection_type]
                             count=args.iterations if args.iterations>0 else -1
                             choice=native.request(f'DECIDE {args.depth} {args.exploration} {mode} {count} {min(args.planning_time,left)} 1\n',deadline)
                             report['decisions'] += 1
@@ -132,7 +133,7 @@ def main(arguments=None):
     p.add_argument('--planning-time',type=float,default=1)
     p.add_argument('--depth',type=int,default=40)
     p.add_argument('--steps',type=int,default=1000)
-    p.add_argument('--selection-type',choices=('avg','rootInterval','max'),default='rootInterval')
+    p.add_argument('--selection-type',choices=SELECTION_MODES,default='rootInterval')
     p.add_argument('--heuristic', choices=('ptrpg', 'optic', *ADDITIONAL_HEURISTICS, *HEURISTIC_ALIASES, *HEURISTIC_ALIASES.values()), default='ptrpg')
     p.add_argument('--exploration',type=float,default=10)
     p.add_argument('--discount',type=float,default=.95)

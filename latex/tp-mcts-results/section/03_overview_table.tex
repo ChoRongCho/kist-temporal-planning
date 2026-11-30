@@ -1,0 +1,54 @@
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\newcommand{\elapsedandsuccess}[2]{%
+  \shortstack[c]{\strut{\footnotesize\textcolor{ResultTableMuted}{#1}}\\[-1pt]
+    \strut\ifnum#2=0\relax\textcolor{ResultTableMuted}{#2\%}\else\textbf{#2\%}\fi}%
+}
+
+\Needspace{.73\textheight}
+\subsection{휴리스틱별 Elapsed time per run과 Success rate}
+
+각 도메인 칸의 위에는 10개 run의 Elapsed time per run (분:초),
+아래에는 Success rate를 표시했다. Successful runs는 여섯 도메인에서
+목표를 달성한 run의 수다. 지표 정의는 제~\ref{sec:metric}절,
+각 휴리스틱의 정의와 계산식은 부록~\ref{app:heuristics}을 참고한다.
+
+\begin{table}[H]
+\centering
+\caption{휴리스틱별 Elapsed time per run과 Success rate}
+\label{tab:overview}
+\small
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\renewcommand{\arraystretch}{1.24}
+\rowcolors{2}{white}{ResultTableStripe}
+\begin{tabularx}{\linewidth}{Y *{6}{C{.104\linewidth}} C{.088\linewidth}}
+\toprule
+\rowcolor{ResultTableHeader}
+\textbf{Heuristic} &
+{\footnotesize\bfseries Tomato} & {\footnotesize\bfseries Butler} &
+{\footnotesize\bfseries Barman} & {\footnotesize\bfseries Cafe} &
+{\footnotesize\bfseries\shortstack[c]{Machine\\Shop}} &
+{\footnotesize\bfseries\shortstack[c]{Prob Match\\Cellar}} &
+{\footnotesize\bfseries\shortstack[c]{Successful\\runs}} \\
+\midrule
+\hyperref[heuristic:ptrpg]{PTRPG} & \elapsedandsuccess{6:06}{0} & \elapsedandsuccess{16:48}{0} & \elapsedandsuccess{19:45}{0} & \elapsedandsuccess{21:06}{0} & \elapsedandsuccess{2:31}{100} & \elapsedandsuccess{0:20}{90} & 19/60 \\
+\hyperref[heuristic:landmark]{Temporal Landmark} & \elapsedandsuccess{8:01}{0} & \elapsedandsuccess{17:08}{0} & \elapsedandsuccess{19:26}{0} & \elapsedandsuccess{20:30}{0} & \elapsedandsuccess{3:15}{70} & \elapsedandsuccess{0:18}{100} & 17/60 \\
+\hyperref[heuristic:optic]{OPTIC Plan Length} & \elapsedandsuccess{11:50}{0} & \elapsedandsuccess{16:53}{0} & \elapsedandsuccess{2:25}{100} & \elapsedandsuccess{1:51}{100} & \elapsedandsuccess{2:19}{80} & \elapsedandsuccess{0:19}{90} & 37/60 \\
+\hyperref[heuristic:slack]{Sapa Min-Slack} & \elapsedandsuccess{5:51}{0} & \elapsedandsuccess{18:00}{0} & \elapsedandsuccess{19:40}{0} & \elapsedandsuccess{20:57}{0} & \elapsedandsuccess{2:13}{70} & \elapsedandsuccess{0:21}{80} & 15/60 \\
+\hyperref[heuristic:threats]{LPG-td Threats} & \elapsedandsuccess{15:32}{0} & \elapsedandsuccess{17:57}{0} & \elapsedandsuccess{19:41}{0} & \elapsedandsuccess{20:58}{0} & \elapsedandsuccess{2:21}{70} & \elapsedandsuccess{0:18}{100} & 17/60 \\
+\hyperref[heuristic:til]{TIL-Relaxed} & \elapsedandsuccess{15:17}{0} & \elapsedandsuccess{17:10}{0} & \elapsedandsuccess{19:36}{0} & \elapsedandsuccess{18:32}{0} & \elapsedandsuccess{2:06}{90} & \elapsedandsuccess{0:21}{80} & 17/60 \\
+\hyperref[heuristic:maxspan]{Sapa Max-Span} & \elapsedandsuccess{7:41}{0} & \elapsedandsuccess{17:56}{0} & \elapsedandsuccess{19:47}{0} & \elapsedandsuccess{1:59}{100} & \elapsedandsuccess{2:32}{50} & \elapsedandsuccess{0:18}{100} & 25/60 \\
+\hyperref[heuristic:sumspan]{Sum of Goal Times} & \elapsedandsuccess{11:44}{0} & \elapsedandsuccess{17:57}{0} & \elapsedandsuccess{19:48}{0} & \elapsedandsuccess{1:57}{100} & \elapsedandsuccess{2:38}{70} & \elapsedandsuccess{0:19}{80} & 25/60 \\
+\hyperref[heuristic:window]{Window-Aware Length} & \elapsedandsuccess{12:14}{0} & \elapsedandsuccess{8:17}{0} & \elapsedandsuccess{2:41}{100} & \elapsedandsuccess{1:55}{100} & \elapsedandsuccess{2:13}{40} & \elapsedandsuccess{0:21}{70} & 31/60 \\
+\hyperref[heuristic:duration]{Sapa Sum-Duration} & \elapsedandsuccess{6:43}{0} & \elapsedandsuccess{15:47}{0} & \elapsedandsuccess{4:35}{100} & \elapsedandsuccess{1:59}{100} & \elapsedandsuccess{2:35}{0} & \elapsedandsuccess{0:17}{100} & 30/60 \\
+\midrule
+\hyperref[heuristic:work-slack]{Length \(\times\) Slack} & \elapsedandsuccess{11:16}{50} & \elapsedandsuccess{9:09}{0} & \elapsedandsuccess{2:47}{100} & \elapsedandsuccess{2:03}{100} & \elapsedandsuccess{2:20}{90} & \elapsedandsuccess{0:17}{100} & \textbf{44/60} \\
+\hyperref[heuristic:work-threats]{Length \(\times\) Threats} & \elapsedandsuccess{16:12}{0} & \elapsedandsuccess{17:35}{0} & \elapsedandsuccess{2:43}{100} & \elapsedandsuccess{1:58}{100} & \elapsedandsuccess{2:07}{90} & \elapsedandsuccess{0:21}{90} & 38/60 \\
+\hyperref[heuristic:work-til]{Length \(\times\) TIL-Relaxed} & \elapsedandsuccess{15:06}{0} & \elapsedandsuccess{17:13}{0} & \elapsedandsuccess{2:34}{100} & \elapsedandsuccess{2:02}{100} & \elapsedandsuccess{2:17}{90} & \elapsedandsuccess{0:20}{90} & 38/60 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Length \(\times\) Slack이 44/60으로 가장 많이 목표를 달성했다.
+Butler의 Success rate는 모든 휴리스틱에서 0\%였다.
+다음 절에서는 각 도메인의 Search time과 Path sampling iterations를 함께 비교한다.

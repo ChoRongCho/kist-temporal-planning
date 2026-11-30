@@ -93,6 +93,27 @@ class ProcessTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("Truncated model transfer", json.loads(result.stdout.splitlines()[-1])["error"])
 
+    def test_empty_root_skips_fixed_and_timed_simulations(self):
+        binary, _ = binary_info()
+        model = "TPMCTS1 1 0 10 0.95\n0\n0\n1 0\n"
+        decisions = "".join(
+            f"DECIDE 4 10 {mode} {iterations} 30 1\n"
+            for mode in range(3) for iterations in (8, -1)
+        )
+        result = subprocess.run(
+            [str(binary), "--server"],
+            input=f"MODEL {len(model)}\n{model}{decisions}CLOSE\n",
+            capture_output=True, text=True, timeout=5, check=True,
+        )
+        responses = [json.loads(line) for line in result.stdout.splitlines()]
+        self.assertEqual(len(responses[2:-1]), 6)
+        for response in responses[2:-1]:
+            self.assertEqual(response["action"], -1)
+            self.assertEqual(response["actions"], [])
+            self.assertEqual(response["iterations"], 0)
+            self.assertEqual(response["root_visits"], 0)
+            self.assertEqual(response["heuristic_evaluations"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -158,8 +158,11 @@ Bits Model::step(const Bits& state, int id, Random& random,Trace* trace,const ch
     Bits result(words);
     const auto& a = actions[id];
     for (int i = 0; i < words; ++i) result[i] = (state[i] | a.add[i]) & ~a.del[i];
-    Bits add(words),del(words);sample_effects(state,id,random,add,del,trace,context);
-    for(int i=0;i<words;++i)result[i]=(result[i]|add[i])&~del[i];
+    if (!a.probabilistic.empty()) {
+        Bits add(words), del(words);
+        sample_effects(state, id, random, add, del, trace, context);
+        for (int i = 0; i < words; ++i) result[i] = (result[i] | add[i]) & ~del[i];
+    }
     if(trace)trace->emit("transition",[&](std::ostream& out){
         out<<",\"context\":\""<<context<<"\",\"action\":"<<id<<",\"before\":";trace_bits(out,state,facts);
         out<<",\"after\":";trace_bits(out,result,facts);

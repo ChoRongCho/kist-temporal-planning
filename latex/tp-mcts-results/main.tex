@@ -1,0 +1,130 @@
+% !TeX program = ./build.sh
+% Run ./build.sh to update the PDF, contents, and references.
+\documentclass[11pt,a4paper,onecolumn]{article}
+
+\usepackage[margin=25mm]{geometry}
+\usepackage{fontspec}
+\IfFileExists{kotex.sty}{%
+  \usepackage{kotex}
+  \setmainhangulfont{NanumMyeongjo}
+  \setsanshangulfont{NanumGothic}
+}{%
+  \setmainfont{NanumMyeongjo}
+  \setsansfont{NanumGothic}
+  \ifXeTeX
+    \XeTeXlinebreaklocale "ko"
+    \XeTeXlinebreakskip=0pt plus 1pt
+  \fi
+}
+\setmonofont{Noto Sans Mono CJK KR}[Scale=MatchLowercase]
+\usepackage{booktabs,tabularx,array}
+\usepackage{amsmath,amssymb}
+\usepackage{needspace}
+\usepackage{float}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\usepackage[unicode]{hyperref}
+\usepackage{bookmark}
+\definecolor{ReferenceBlue}{HTML}{164B8E}
+\definecolor{ResultTableHeader}{HTML}{E9F0F7}
+\definecolor{ResultTableStripe}{HTML}{F4F7FA}
+\definecolor{ResultTableMuted}{HTML}{4C5967}
+\hypersetup{
+  pdftitle={TP-MCTS 휴리스틱 비교 실험 결과},
+  linktoc=all,
+  bookmarksnumbered=true,
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=ReferenceBlue,
+  urlcolor=ReferenceBlue,
+  filecolor=ReferenceBlue
+}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\bookmarksetup{depth=3}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\contentsname}{목차}
+\renewcommand{\tablename}{표}
+\renewcommand{\figurename}{그림}
+\renewcommand{\refname}{참고문헌}
+
+\title{TP-MCTS 휴리스틱 비교 실험 결과}
+\author{}
+\date{2026년 11월 30일}
+
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}m{#1}}
+\newcommand{\iterationandexpansion}[2]{%
+  \shortstack[r]{\strut\textcolor{ResultTableMuted}{#1}\\[-1pt]\strut\textbf{#2}}%
+}
+
+\NewDocumentEnvironment{domainresultstable}{O{Per run} O{4pt} m m +b}{%
+  \setlength{\intextsep}{8pt}
+  \begin{table}[H]
+    \centering
+    \caption{#3}
+    \label{#4}
+    \small
+    \setlength{\tabcolsep}{#2}
+    \renewcommand{\tabularxcolumn}[1]{m{##1}}
+    \renewcommand{\arraystretch}{1.24}
+    \rowcolors{3}{white}{ResultTableStripe}
+    \begin{tabularx}{\linewidth}{Y R{.085\linewidth} R{.132\linewidth} R{.104\linewidth}
+                                R{.132\linewidth} R{.111\linewidth} R{.078\linewidth}}
+      \toprule
+      & \multicolumn{3}{c}{\footnotesize\bfseries #1}
+      & \multicolumn{1}{c}{\footnotesize\bfseries Per decision}
+      & \multicolumn{1}{c}{\footnotesize\bfseries Per iteration} & \\
+      \cmidrule(lr){2-4}\cmidrule(lr){5-5}\cmidrule(lr){6-6}
+      \rowcolor{ResultTableHeader}
+      \textbf{Heuristic}
+      & {\footnotesize\bfseries\shortstack[r]{Action\\length}}
+      & {\footnotesize\bfseries\shortstack[r]{Iterations\\Expansions}}
+      & {\footnotesize\bfseries\shortstack[r]{Search time\\(s)}}
+      & {\footnotesize\bfseries\shortstack[r]{Iterations\\Expansions}}
+      & {\footnotesize\bfseries\shortstack[r]{Time\\(\(\mu\mathrm{s}\))}}
+      & {\footnotesize\bfseries\shortstack[r]{Success\\rate}} \\
+      \midrule
+      #5
+      \bottomrule
+    \end{tabularx}
+  \end{table}
+}{}
+
+\begin{document}
+\maketitle
+
+완전관측 MDP의 6개 도메인에서 TP-MCTS~\cite{tpmcts2025}의 휴리스틱 13개를 비교하였다.
+표~\ref{tab:search-all}은 휴리스틱별로 60개 run의 결과를 합산한다.
+탐색량 칸은 위가 path sampling iterations, 아래가 \textbf{state expansions}다.
+Per decision과 Per iteration은 전체 합계에서 계산했다.
+
+\input{section/00_summary_table}
+
+각 도메인의 \texttt{p1}을 seed 1--10과 decision당 5초의 time limit으로 실행하였다.
+780개 run 중 353개(45.3\%)가 목표를 달성하였다. Length $\times$ Slack이 44/60으로
+가장 많이 성공했으며, Tomato에서 성공한 유일한 휴리스틱이었다. Butler의 130개 run은
+모두 목표에 도달하지 못했다.
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\input{section/01_setup}
+\input{section/02_metric}
+\input{section/03_result}
+\input{section/04_discussion}
+
+\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
+\appendix
+\input{appendix/heuristics}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{3}}
+\clearpage
+
+\pdfbookmark[1]{참고문헌}{references}
+\input{references}
+
+\end{document}

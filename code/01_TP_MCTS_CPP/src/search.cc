@@ -10,11 +10,12 @@ namespace tp {
 
 using Clock = std::chrono::steady_clock;
 
-static void trace_stats(std::ostream& out,const Values& stats,bool interval) {
+static void trace_stats(std::ostream& out,const Values& stats,bool interval,bool conditional=false) {
     out<<"{\"visits\":"<<stats.count<<",\"value\":";
-    if(stats.count)trace_number(out,stats.value(interval));else out<<"null";
-    out<<",\"best_lower\":";trace_bound(out,stats.best_lower);
-    out<<",\"best_upper\":";trace_bound(out,stats.best_upper);out<<'}';
+    if(stats.count)trace_number(out,stats.value(interval,conditional));else out<<"null";
+    const auto [lower, upper] = stats.bounds(conditional);
+    out<<",\"best_lower\":";trace_bound(out,lower);
+    out<<",\"best_upper\":";trace_bound(out,upper);out<<'}';
 }
 
 ActionNode::ActionNode(int a, int e, STN s) : action(a), event(e), stn(std::move(s)) {}
@@ -61,7 +62,7 @@ std::unique_ptr<StateNode> Session::node(Bits s, int depth, const STN* incoming,
             for(int f=0;f<model.facts;++f)if((a.neg[f/64]&result->state[f/64])&(uint64_t(1)<<(f%64))){if(sep)out<<',';sep=true;out<<f;}
             out<<"],\"otherwise\":\""<<(a.kind==3?"no_op_excluded":"start_relevance")<<"\"}";}
         out<<"]";});
-    if(initialize_max) {
+    if (initialize_max && (parent || !result->actions.empty())) {
         std::vector<int> indices;
         int size=int(result->actions.size());
         if(k<size)indices=random.python.sample(size,k);
@@ -104,10 +105,11 @@ ActionNode& Session::uct(StateNode& n) {
             return *action;
         }
         // Node.value is already averaged; keep the reference's second divide.
-        double value = stats.value(interval_mode) / stats.count
+        double exploitation = stats.value(interval_mode, conditional_interval_mode) / stats.count;
+        double value = exploitation
             + exploration * std::sqrt(std::log(double(n.stats.count)) / stats.count);
         trace.emit("uct_score",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"action\":"<<action->action<<",\"score\":";trace_number(out,value);
-            out<<",\"parent_visits\":"<<n.stats.count<<",\"exploitation\":";trace_number(out,stats.value(interval_mode)/stats.count);out<<",\"stats\":";trace_stats(out,stats,interval_mode);});
+            out<<",\"parent_visits\":"<<n.stats.count<<",\"exploitation\":";trace_number(out,exploitation);out<<",\"stats\":";trace_stats(out,stats,interval_mode,conditional_interval_mode);});
         if (value > best_value) { best_value = value; best = action.get(); }
     }
     if (!best) throw std::runtime_error("UCT could not choose an action");
@@ -171,43 +173,72 @@ Return Session::selection(StateNode& n, int root_event) {
     } else n.stats.update(reward, interval_mode, lower, upper);
     trace.emit("backup",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"action\":"<<a.action<<",\"backed_reward\":";trace_number(out,backed_reward);
         out<<",\"returned_reward\":";trace_number(out,reward);out<<",\"lower\":";trace_bound(out,lower);out<<",\"upper\":";trace_bound(out,upper);
-        out<<",\"action_stats\":";trace_stats(out,a.stats,interval_mode);out<<",\"node_stats\":";trace_stats(out,n.stats,interval_mode);});
+        out<<",\"action_stats\":";trace_stats(out,a.stats,interval_mode,conditional_interval_mode);out<<",\"node_stats\":";trace_stats(out,n.stats,interval_mode,conditional_interval_mode);});
     return {reward, lower, upper};
 }
 
 int Session::best() const {
     int result = -1; double value = -INF;
-    for (const auto& a : root->actions) if (a->stats.count && a->stats.value(interval_mode) > value) {
-        value = a->stats.value(interval_mode); result = a->action;
+    for (const auto& a : root->actions) {
+        if (!a->stats.count) continue;
+        const double candidate = a->stats.value(interval_mode, conditional_interval_mode);
+        if (candidate > value) {
+            value = candidate;
+            result = a->action;
+        }
     }
     return result;
 }
 
 Decision Session::decide(int depth, double constant, int mode, int iterations, double seconds) {
-    depth_limit = depth; exploration = constant; interval_mode = mode==1; max_mode=mode==2;
+    depth_limit = depth;
+    exploration = constant;
+    conditional_interval_mode = mode == 3;
+    interval_mode = mode == 1 || conditional_interval_mode;
+    max_mode = mode == 2;
     nodes = 0; evaluations = 0;
     ++trace.decision;trace.iteration=-1;
     trace.emit("decision_begin",[&](std::ostream& out){out<<",\"depth_limit\":"<<depth<<",\"constant\":"<<constant<<",\"mode\":"<<mode<<",\"fixed_iterations\":"<<iterations<<",\"seconds\":"<<seconds<<",\"state\":";
         trace_bits(out,state,model.facts);out<<",\"stn\":";trace_stn(out,stn,true);});
     auto began = Clock::now();
     root = node(state, 0, &stn, previous, false, max_mode);
-    auto search_start = Clock::now();
     int count = 0;
-    if (iterations >= 0) {
-        for (; count < iterations; ++count) {trace.iteration=count;Return r=selection(*root);
-            trace.emit("iteration_end",[&](std::ostream& out){out<<",\"reward\":";trace_number(out,r.reward);out<<",\"lower\":";trace_bound(out,r.lower);out<<",\"upper\":";trace_bound(out,r.upper);});}
-    } else {
-        while (std::chrono::duration<double>(Clock::now() - search_start).count() < seconds) {
-            trace.iteration=count;Return r=selection(*root);
-            trace.emit("iteration_end",[&](std::ostream& out){out<<",\"reward\":";trace_number(out,r.reward);out<<",\"lower\":";trace_bound(out,r.lower);out<<",\"upper\":";trace_bound(out,r.upper);});
+    // Only count simulations that can start along a root action.
+    if (!root->actions.empty()) {
+        const auto search_start = Clock::now();
+        auto simulate = [&] {
+            trace.iteration = count;
+            const Return r = selection(*root);
+            trace.emit("iteration_end", [&](std::ostream& out) {
+                out << ",\"reward\":"; trace_number(out, r.reward);
+                out << ",\"lower\":"; trace_bound(out, r.lower);
+                out << ",\"upper\":"; trace_bound(out, r.upper);
+            });
             ++count;
+        };
+        if (iterations >= 0) {
+            while (count < iterations) simulate();
+        } else {
+            while (std::chrono::duration<double>(Clock::now() - search_start).count() < seconds)
+                simulate();
         }
     }
     double elapsed = std::chrono::duration<double>(Clock::now() - began).count();
     int chosen = best();
     trace.emit("decision_end",[&](std::ostream& out){out<<",\"chosen\":"<<chosen<<",\"iterations\":"<<count<<",\"elapsed_seconds\":"<<elapsed<<",\"candidates\":[";bool first=true;
-        for(const auto& a:root->actions){if(!first)out<<',';first=false;out<<"{\"action\":"<<a->action<<",\"stats\":";trace_stats(out,a->stats,interval_mode);
-            out<<",\"intervals\":[";bool sep=false;for(const auto& i:a->stats.intervals){if(sep)out<<',';sep=true;out<<"{\"lower\":";trace_bound(out,i.lower);out<<",\"upper\":";trace_bound(out,i.upper);out<<",\"sum\":";trace_number(out,i.value);out<<'}';}out<<"]}";}
+        for(const auto& a:root->actions){if(!first)out<<',';first=false;out<<"{\"action\":"<<a->action<<",\"stats\":";trace_stats(out,a->stats,interval_mode,conditional_interval_mode);
+            out<<",\"intervals\":[";
+            bool sep=false;
+            for(const auto& i:a->stats.intervals) {
+                if(sep)out<<',';
+                sep=true;
+                out<<"{\"lower\":";trace_bound(out,i.lower);
+                out<<",\"upper\":";trace_bound(out,i.upper);
+                out<<",\"sum\":";trace_number(out,i.value);
+                if(conditional_interval_mode)out<<",\"compatible_visits\":"<<i.compatible_visits;
+                out<<'}';
+            }
+            out<<"]}";}
         out<<']';});
     return {chosen, count, elapsed};
 }
@@ -224,7 +255,10 @@ void Session::apply(int action, bool use_override, double override_time) {
     else if (interval_mode && root) {
         auto found = std::find_if(root->actions.begin(), root->actions.end(), [action](const auto& a) { return a->action == action; });
         if (found == root->actions.end() || !(*found)->stats.count) throw std::runtime_error("Action was not searched");
-        chosen_time = (*found)->stats.best_lower;
+        const auto& stats = (*found)->stats;
+        if (conditional_interval_mode && !stats.best_conditional_interval())
+            throw std::runtime_error("Action has no supported execution interval");
+        chosen_time = stats.bounds(conditional_interval_mode).first;
     }
     next.fix(event, chosen_time);
     trace.emit(next.consistent?"dispatch_fixed":"dispatch_stn_rejected",[&](std::ostream& out){out<<",\"action\":"<<action<<",\"time\":";trace_bound(out,chosen_time);out<<",\"stn\":";trace_stn(out,next,!next.consistent);});

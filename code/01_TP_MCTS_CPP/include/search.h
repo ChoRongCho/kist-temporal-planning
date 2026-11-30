@@ -45,6 +45,7 @@ struct Session {
     int previous = -1, depth_limit = 40;
     double exploration = 10;
     bool interval_mode = true;
+    bool conditional_interval_mode = false;
     bool max_mode = false;
     int k=10;
     Random random;
