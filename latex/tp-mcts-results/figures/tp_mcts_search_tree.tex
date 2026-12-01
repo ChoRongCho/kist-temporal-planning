@@ -1,0 +1,133 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta,calc}
+
+\definecolor{ink}{HTML}{172636}
+\definecolor{muted}{HTML}{53667A}
+\definecolor{rulecolor}{HTML}{CFD8E3}
+\definecolor{blue}{HTML}{19578A}
+\definecolor{bluewash}{HTML}{EDF5FC}
+\definecolor{teal}{HTML}{007D75}
+\definecolor{tealwash}{HTML}{E9F6F3}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\small, text=ink,
+  panel/.style={draw=rulecolor, rounded corners=3pt, line width=.6pt},
+  heading/.style={anchor=west,font=\sffamily\bfseries\large},
+  caption/.style={anchor=west,font=\sffamily\footnotesize,text=muted},
+  state/.style={draw=blue, fill=bluewash, rounded corners=3pt, minimum height=6.4mm,
+                minimum width=13mm, inner xsep=5pt, line width=.7pt},
+  action/.style={draw=blue, fill=white, minimum width=10mm, minimum height=5.9mm, line width=.7pt},
+  inactive/.style={draw=rulecolor, text=muted},
+  edge/.style={-{Latex[length=1.7mm]}, draw=blue, line width=.65pt},
+  note/.style={font=\sffamily\scriptsize, text=muted},
+  leaf/.style={draw=rulecolor, rounded corners=3pt, align=center, inner sep=5pt, font=\sffamily\footnotesize},
+]
+  \node[anchor=west,font=\sffamily\bfseries\LARGE] at (0,9.02) {TP-MCTS in one online decision};
+  \node[caption] at (0,8.56) {Root-interval variant \quad$\cdot$\quad Numerical example};
+  \draw[panel] (0,.55) rectangle (6.95,8.13);
+  \draw[panel] (7.16,.55) rectangle (14.19,8.13);
+  \draw[panel] (14.40,.55) rectangle (20.50,8.13);
+
+  \begin{scope}
+    \node[heading] at (.27,7.76) {(a) Search};
+    \node[caption] at (.27,7.31) {Choose an action and sample its outcome.};
+    \node[state] (root) at (3.0,6.68) {$x_0=(s_0,\mathcal N_0)$};
+    \node[action,fill=bluewash] (a1) at (2.38,5.58) {$a_1$};
+    \node[action,inactive] (a2) at (5.55,5.58) {$a_2$};
+    \draw[edge] (root) -- (a1);
+    \draw[edge,draw=rulecolor] (root) -- (a2);
+    \node[note,align=center] at (5.55,4.63) {Other paths\\[-1pt]$\cdots$};
+    \draw[draw=rulecolor,densely dashed] (a2) -- (5.55,4.98);
+
+    \node[state] (sp) at (1.28,4.27) {$x_+$};
+    \node[state] (sm) at (3.52,4.27) {$x_-$};
+    \draw[edge] (a1) -- node[note, left, xshift=-1pt] {success} (sp);
+    \draw[edge] (a1) -- node[note, right, xshift=1pt] {failure} (sm);
+    \node[action] (bp) at (1.28,3.32) {$b_+$};
+    \node[action] (bm) at (3.52,3.32) {$b_-$};
+    \node[state] (lp) at (1.28,2.36) {$x_{\ell,1}$};
+    \node[state] (lm) at (3.52,2.36) {$x_{\ell,2}$};
+    \draw[edge] (sp) -- (bp);
+    \draw[edge] (sm) -- (bm);
+    \draw[edge] (bp) -- (lp);
+    \draw[edge] (bm) -- (lm);
+    \node[leaf] at (1.28,1.44) {$H_1=.80$\\$I_1=[4,8]$};
+    \node[leaf] at (3.52,1.44) {$H_2=.60$\\$I_2=[6,10]$};
+    \node[note,anchor=west,align=left] at (4.70,1.45) {PTRPG gives $H_i$.\\The leaf STN\\gives $I_i$.};
+  \end{scope}
+
+  \begin{scope}[xshift=7.16cm]
+    \node[heading] at (.27,7.76) {(b) Score and schedule};
+    \node[caption] at (.27,7.31) {Aggregate the paths for the same first action.};
+    \node[anchor=west,font=\sffamily\footnotesize] at (.37,6.74)
+      {Feasible start times for \(a_1\), with \(N(a_1)=2\)};
+    \fill[tealwash] (3.25,5.88) rectangle (4.67,6.43);
+    \node[anchor=east] at (1.53,6.25) {$I_1$};
+    \node[anchor=east] at (1.53,5.95) {$I_2$};
+    \draw[blue, line width=2.0pt] (1.83,6.25) -- (4.67,6.25);
+    \draw[teal, line width=2.0pt] (3.25,5.95) -- (6.09,5.95);
+    \foreach \x/\y/\colorname in {1.83/6.25/blue,4.67/6.25/blue,3.25/5.95/teal,6.09/5.95/teal}
+      \fill[\colorname] (\x,\y) circle[radius=1.5pt];
+    \draw[rulecolor] (1.8,5.62) -- (6.3,5.62);
+    \foreach \x/\tick in {1.83/4,3.25/6,4.67/8,6.09/10} {
+      \draw[muted] (\x,5.62) -- ++(0,-.07);
+      \node[note,below] at (\x,5.53) {\tick};
+    }
+    \node[note,anchor=west] at (6.31,5.54) {$t$ (s)};
+    \node[anchor=west] at (.37,4.80)
+      {$\displaystyle Q_{\mathrm{RI}}(a_1,t)=\frac{\sum_{i:\,t\in I_i} H_i}{N(a_1)}$};
+    \fill[tealwash] (3.25,2.44) rectangle (4.67,4.10);
+    \draw[draw=rulecolor,-{Latex[length=1.6mm]}] (1.60,2.53) -- (6.40,2.53);
+    \draw[draw=rulecolor] (1.60,2.53) -- (1.60,4.10);
+    \node[note,anchor=east] at (1.49,3.93) {0.70};
+    \node[note,anchor=east] at (1.49,3.33) {0.40};
+    \node[note,anchor=east] at (1.49,3.13) {0.30};
+    \draw[blue, line width=1.15pt] (1.83,3.33) -- (3.25,3.33);
+    \draw[teal, line width=1.55pt] (3.25,3.93) -- (4.67,3.93);
+    \draw[blue, line width=1.15pt] (4.67,3.13) -- (6.09,3.13);
+    \foreach \x/\y in {1.83/3.33,6.09/3.13}
+      \fill[blue] (\x,\y) circle[radius=1.55pt];
+    \foreach \x/\y in {3.25/3.33,4.67/3.13}
+      \draw[blue,fill=white,line width=.55pt] (\x,\y) circle[radius=1.55pt];
+    \foreach \x in {3.25,4.67}
+      \fill[teal] (\x,3.93) circle[radius=1.65pt];
+    \draw[teal,densely dashed] (3.25,2.53) -- (3.25,3.84);
+    \foreach \x/\tick in {1.83/4,3.25/6,4.67/8,6.09/10}
+      \node[note,below] at (\x,2.52) {\tick};
+    \node[note,anchor=west] at (6.36,2.39) {$t$ (s)};
+    \node[anchor=west,font=\sffamily\footnotesize] at (.37,1.69)
+      {\(\max_t Q_{\mathrm{RI}}(a_1,t)=0.70 \;>\; \max_t Q_{\mathrm{RI}}(a_2,t)=0.55\)};
+    \node[anchor=west,font=\sffamily\footnotesize] at (.37,1.13)
+      {Earliest maximizer \(\;t^\star=6\) s.};
+  \end{scope}
+
+  \begin{scope}[xshift=14.40cm]
+    \node[heading] at (.27,7.76) {(c) Execute and update};
+    \node[caption] at (.27,7.31) {Observe the result and update the STN.};
+    \node[leaf,fill=tealwash,draw=teal,minimum width=35mm,minimum height=8mm]
+      (dispatch) at (3.05,6.53) {Execute \(a^\star=a_1\) at \(t^\star=6\) s};
+    \node[state,minimum width=30mm] (newroot) at (3.05,4.69) {$x_1=(s_+,\mathcal N_1)$};
+    \draw[edge,draw=teal] (dispatch) -- node[note,right,xshift=3pt] {actual outcome \(s_+\)} (newroot);
+    \draw[draw=rulecolor] (newroot.south) -- (3.05,3.80);
+    \node[note,anchor=west] at (3.15,4.07) {$\mathcal N_1$ fixes \(t(a_1)=6\) s.};
+    \node[action,inactive] (c1) at (1.82,2.96) {$b_+$};
+    \node[action,inactive] (c2) at (4.28,2.96) {$b'$};
+    \draw[edge,draw=rulecolor] (3.05,3.80) -- (c1);
+    \draw[edge,draw=rulecolor] (3.05,3.80) -- (c2);
+    \node[note] at (1.82,2.25) {$\cdots$};
+    \node[note] at (4.28,2.25) {$\cdots$};
+    \node[caption,anchor=center] at (3.05,1.13) {Search again from \(x_1\).};
+  \end{scope}
+
+  \node[caption] at (0,.15)
+    {Rounded nodes represent a state and its STN. Square nodes represent actions.
+     \(H_i\) is the leaf score. \(I_i\) is the feasible interval for the first action.};
+  \node[caption] at (0,-.30)
+    {Layout inspired by \href{https://proceedings.neurips.cc/paper_files/paper/2010/file/edfbe1afcf9246bb0d40eb4d8027d90f-Paper.pdf#page=4}{Silver and Veness (2010), Fig.~1}.
+     Algorithm from \href{https://www.ijcai.org/proceedings/2025/0941.pdf#page=5}{Berman et al.\ (2025), Algorithm~1}.};
+\end{tikzpicture}
+\end{document}
