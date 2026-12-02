@@ -89,49 +89,71 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.4}종합 결론}{18}{subsection.4.4}\protected@file@percent }
 \newlabel{sec:overall-conclusion}{{4.4}{18}{종합 결론}{subsection.4.4}{}}
 \@writefile{toc}{\setcounter {tocdepth}{0}}
-\@writefile{toc}{\contentsline {section}{\numberline {A}휴리스틱 계산 방법}{18}{appendix.A}\protected@file@percent }
-\newlabel{app:heuristics}{{A}{18}{휴리스틱 계산 방법}{appendix.A}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}공통 입력과 시간 조건}{18}{subsection.A.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {A}휴리스틱 계산 방법}{19}{appendix.A}\protected@file@percent }
+\newlabel{app:heuristics}{{A}{19}{휴리스틱 계산 방법}{appendix.A}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}공통 입력과 용어}{19}{subsection.A.1}\protected@file@percent }
+\newlabel{app:heuristic-input}{{A.1}{19}{공통 입력과 용어}{subsection.A.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Action과 snap.}{19}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{TIL과 time window.}{19}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Deadline과 평가 horizon.}{19}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Leaf 점수와 탐색 반환값.}{19}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2}Relaxed planning graph와 계획 추출}{19}{subsection.A.2}\protected@file@percent }
+\newlabel{app:heuristic-graph}{{A.2}{19}{Relaxed planning graph와 계획 추출}{subsection.A.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.2.1}Delete relaxation과 graph 확장}{20}{subsubsection.A.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{확률 효과 처리.}{20}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.2.2}Relaxed plan 추출}{20}{subsubsection.A.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.3}Time window를 사용하는 공통 완화 계획}{20}{subsection.A.3}\protected@file@percent }
+\newlabel{app:heuristic-calendar}{{A.3}{20}{Time window를 사용하는 공통 완화 계획}{subsection.A.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.3.1}Calendar와 중간 goal 읽기}{21}{subsubsection.A.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.3.2}가장 이른 실행 시각과 초과량 계산}{21}{subsubsection.A.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.3.3}선택한 완화 계획에서 계산하는 값}{21}{subsubsection.A.3.3}\protected@file@percent }
 \citation{tpmcts2025}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.2}휴리스틱별 계산식}{19}{subsection.A.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.2.1}PTRPG}{19}{subsubsection.A.2.1}\protected@file@percent }
-\newlabel{heuristic:ptrpg}{{A.2.1}{19}{PTRPG}{subsubsection.A.2.1}{}}
 \citation{landmark2015}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.4}휴리스틱별 계산}{22}{subsection.A.4}\protected@file@percent }
+\newlabel{app:heuristic-formulas}{{A.4}{22}{휴리스틱별 계산}{subsection.A.4}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.4.1}PTRPG}{22}{subsubsection.A.4.1}\protected@file@percent }
+\newlabel{heuristic:ptrpg}{{A.4.1}{22}{PTRPG}{subsubsection.A.4.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{개별 deadline이 빠지는 지점.}{22}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.4.2}Temporal Landmark}{22}{subsubsection.A.4.2}\protected@file@percent }
+\newlabel{heuristic:landmark}{{A.4.2}{22}{Temporal Landmark}{subsubsection.A.4.2}{}}
 \citation{optic2012}
 \citation{sapa2001}
 \citation{sapa2003}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.2.2}Temporal Landmark}{20}{subsubsection.A.2.2}\protected@file@percent }
-\newlabel{heuristic:landmark}{{A.2.2}{20}{Temporal Landmark}{subsubsection.A.2.2}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.2.3}OPTIC Plan Length}{20}{subsubsection.A.2.3}\protected@file@percent }
-\newlabel{heuristic:optic}{{A.2.3}{20}{OPTIC Plan Length}{subsubsection.A.2.3}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.2.4}Sapa Min-Slack}{20}{subsubsection.A.2.4}\protected@file@percent }
-\newlabel{heuristic:slack}{{A.2.4}{20}{Sapa Min-Slack}{subsubsection.A.2.4}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.4.3}OPTIC Plan Length}{23}{subsubsection.A.4.3}\protected@file@percent }
+\newlabel{heuristic:optic}{{A.4.3}{23}{OPTIC Plan Length}{subsubsection.A.4.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.4.4}Sapa Min-Slack}{23}{subsubsection.A.4.4}\protected@file@percent }
+\newlabel{heuristic:slack}{{A.4.4}{23}{Sapa Min-Slack}{subsubsection.A.4.4}{}}
+\citation{lpg2005}
 \citation{lpg2006}
 \citation{til2018}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.4.5}LPG-td Threats}{24}{subsubsection.A.4.5}\protected@file@percent }
+\newlabel{heuristic:threats}{{A.4.5}{24}{LPG-td Threats}{subsubsection.A.4.5}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.4.6}TIL-Relaxed}{24}{subsubsection.A.4.6}\protected@file@percent }
+\newlabel{heuristic:til}{{A.4.6}{24}{TIL-Relaxed}{subsubsection.A.4.6}{}}
 \citation{sapa2001}
 \citation{sapa2003}
 \citation{sapa2003}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.2.5}LPG-td Threats}{21}{subsubsection.A.2.5}\protected@file@percent }
-\newlabel{heuristic:threats}{{A.2.5}{21}{LPG-td Threats}{subsubsection.A.2.5}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.2.6}TIL-Relaxed}{21}{subsubsection.A.2.6}\protected@file@percent }
-\newlabel{heuristic:til}{{A.2.6}{21}{TIL-Relaxed}{subsubsection.A.2.6}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.2.7}Sapa Max-Span}{21}{subsubsection.A.2.7}\protected@file@percent }
-\newlabel{heuristic:maxspan}{{A.2.7}{21}{Sapa Max-Span}{subsubsection.A.2.7}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.2.8}Sum of Goal Times}{21}{subsubsection.A.2.8}\protected@file@percent }
-\newlabel{heuristic:sumspan}{{A.2.8}{21}{Sum of Goal Times}{subsubsection.A.2.8}{}}
+\@writefile{toc}{\contentsline {paragraph}{C++에서 최솟값을 구하는 방법.}{25}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.4.7}Sapa Max-Span}{25}{subsubsection.A.4.7}\protected@file@percent }
+\newlabel{heuristic:maxspan}{{A.4.7}{25}{Sapa Max-Span}{subsubsection.A.4.7}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.4.8}Sum of Goal Times}{25}{subsubsection.A.4.8}\protected@file@percent }
+\newlabel{heuristic:sumspan}{{A.4.8}{25}{Sum of Goal Times}{subsubsection.A.4.8}{}}
 \citation{optic2012}
 \citation{lpg2005}
 \citation{sapa2001}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.2.9}Window-Aware Length}{22}{subsubsection.A.2.9}\protected@file@percent }
-\newlabel{heuristic:window}{{A.2.9}{22}{Window-Aware Length}{subsubsection.A.2.9}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.2.10}Sapa Sum-Duration}{22}{subsubsection.A.2.10}\protected@file@percent }
-\newlabel{heuristic:duration}{{A.2.10}{22}{Sapa Sum-Duration}{subsubsection.A.2.10}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.2.11}Length \(\times \) Slack}{22}{subsubsection.A.2.11}\protected@file@percent }
-\newlabel{heuristic:work-slack}{{A.2.11}{22}{Length \texorpdfstring {\(\times \)}{×} Slack}{subsubsection.A.2.11}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.2.12}Length \(\times \) Threats}{22}{subsubsection.A.2.12}\protected@file@percent }
-\newlabel{heuristic:work-threats}{{A.2.12}{22}{Length \texorpdfstring {\(\times \)}{×} Threats}{subsubsection.A.2.12}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.2.13}Length \(\times \) TIL-Relaxed}{22}{subsubsection.A.2.13}\protected@file@percent }
-\newlabel{heuristic:work-til}{{A.2.13}{22}{Length \texorpdfstring {\(\times \)}{×} TIL-Relaxed}{subsubsection.A.2.13}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.4.9}Window-Aware Length}{26}{subsubsection.A.4.9}\protected@file@percent }
+\newlabel{heuristic:window}{{A.4.9}{26}{Window-Aware Length}{subsubsection.A.4.9}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.4.10}Sapa Sum-Duration}{26}{subsubsection.A.4.10}\protected@file@percent }
+\newlabel{heuristic:duration}{{A.4.10}{26}{Sapa Sum-Duration}{subsubsection.A.4.10}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.4.11}Length \(\times \) Slack}{26}{subsubsection.A.4.11}\protected@file@percent }
+\newlabel{heuristic:work-slack}{{A.4.11}{26}{Length \texorpdfstring {\(\times \)}{×} Slack}{subsubsection.A.4.11}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.4.12}Length \(\times \) Threats}{26}{subsubsection.A.4.12}\protected@file@percent }
+\newlabel{heuristic:work-threats}{{A.4.12}{26}{Length \texorpdfstring {\(\times \)}{×} Threats}{subsubsection.A.4.12}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {A.4.13}Length \(\times \) TIL-Relaxed}{27}{subsubsection.A.4.13}\protected@file@percent }
+\newlabel{heuristic:work-til}{{A.4.13}{27}{Length \texorpdfstring {\(\times \)}{×} TIL-Relaxed}{subsubsection.A.4.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.5}같은 완화 계획을 점수별로 읽는 예}{27}{subsection.A.5}\protected@file@percent }
+\newlabel{app:heuristic-worked-example}{{A.5}{27}{같은 완화 계획을 점수별로 읽는 예}{subsection.A.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces 같은 완화 계획에서 계산한 길이, 위반량과 leaf 점수}}{27}{table.15}\protected@file@percent }
 \@writefile{toc}{\setcounter {tocdepth}{3}}
 \bibcite{tpmcts2025}{1}
 \bibcite{landmark2015}{2}
@@ -141,4 +163,4 @@
 \bibcite{lpg2005}{6}
 \bibcite{lpg2006}{7}
 \bibcite{til2018}{8}
-\gdef \@abspage@last{23}
+\gdef \@abspage@last{28}

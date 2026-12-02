@@ -1,0 +1,18 @@
+# The model clock starts at 14:26. Shop closes at 15:00 and shift ends at 15:10.
+format: temporal-mdp-v1
+name: shopping-deadline-p1
+domain: butler-fo
+objects: []
+initial_state:
+  facts: [(at-home), (robot-idle), (shop-open), (shift-open)]
+  numeric_values: {}
+timed_initial_literals:
+- time: 2040
+  effect: (not (shop-open))
+- time: 2640
+  effect: (not (shift-open))
+goal: [(paid)]
+goal_deadlines:
+- name: paid-before-closing
+  time: 2040
+  condition: (paid)

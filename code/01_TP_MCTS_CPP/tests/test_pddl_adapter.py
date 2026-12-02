@@ -133,6 +133,9 @@ class AdapterTests(unittest.TestCase):
 
 class CustomDomainTests(unittest.TestCase):
     def benchmark(self, domain, problem):
+        if domain == 'cafe':
+            path = ROOT / 'benchmark/01_offline/04_cafe'
+            return Benchmark(path / 'domain.pddl', path / f'instance/p{problem}.pddl')
         path = ROOT / "benchmark" / domain
         return Benchmark(path / "domain.pddl", path / f"p{problem}.pddl")
 
@@ -232,14 +235,10 @@ class CustomDomainTests(unittest.TestCase):
         return self.events(benchmark, [
             ("pick-spoon", ["right", "spoon1"], "start"),
             ("pick-spoon", ["right", "spoon1"], "end"),
-            ("stir-fast", ["right", "spoon1", "cup1"], "start"),
-            ("stir-fast", ["right", "spoon1", "cup1"], "end"),
             ("hold-cup", ["left", "cup1"], "start"),
             ("stir-fast-held", ["right", "spoon1", "cup1"], "start"),
             ("stir-fast-held", ["right", "spoon1", "cup1"], "end"),
             ("hold-cup", ["left", "cup1"], "end"),
-            ("stir-slow", ["right", "spoon1", "cup1"], "start"),
-            ("stir-slow", ["right", "spoon1", "cup1"], "end"),
             ("stir-slow-task", ["right", "spoon1", "cup1"], "start"),
             ("prepare-napkin", ["left", "cup1"], "start"),
             ("prepare-napkin", ["left", "cup1"], "end"),
@@ -248,12 +247,14 @@ class CustomDomainTests(unittest.TestCase):
             ("return-spoon", ["right", "spoon1"], "end"),
         ])
 
-    def test_each_cafe_problem_requires_all_four_features(self):
+    def test_each_cafe_problem_requires_both_stir_jobs(self):
         for problem in (1, 2, 3):
             benchmark = self.benchmark("cafe", problem)
-            self.assertEqual(sum(t == "cup" for t in benchmark.objects.values()), problem)
-            self.assertEqual(sum(t == "spoon" for t in benchmark.objects.values()), 1)
-            for kind in ("fast", "fast-held", "slow", "slow-task"):
+            self.assertEqual(sum(f[0] == 'cup' for f in benchmark.initial), problem)
+            self.assertEqual(sum(f[0] == 'spoon' for f in benchmark.initial), 1)
+            self.assertEqual({a.schema for a in benchmark.actions.values() if a.schema.startswith('stir-')},
+                             {'stir-fast-held', 'stir-slow-task'})
+            for kind in ("fast-held", "slow-task"):
                 cups = {f[1] for f in benchmark.initial if f[0] == f"{kind}-requested"}
                 self.assertTrue(cups)
                 for cup in cups:
@@ -273,7 +274,7 @@ class CustomDomainTests(unittest.TestCase):
         self.assertLess(hold["start"], stir["start"])
         self.assertGreater(hold["end"], stir["end"])
 
-    def test_cafe_side_task_requires_another_hand_during_slow_stirring(self):
+    def test_cafe_napkin_uses_another_hand_when_overlapping_slow_stirring(self):
         benchmark = self.benchmark("cafe", 1)
         schedule, timed = retime(self.cafe_reference_events(benchmark), benchmark, 100)
         self.assertTrue(validate(timed, benchmark)["valid"])

@@ -29,20 +29,35 @@
 \contentsline {subsubsection}{\numberline {4.3.6}Prob Match Cellar의 짧은 기회와 적은 후보}{17}{subsubsection.4.3.6}%
 \contentsline {subsection}{\numberline {4.4}종합 결론}{18}{subsection.4.4}%
 \setcounter {tocdepth}{0}
-\contentsline {section}{\numberline {A}휴리스틱 계산 방법}{18}{appendix.A}%
-\contentsline {subsection}{\numberline {A.1}공통 입력과 시간 조건}{18}{subsection.A.1}%
-\contentsline {subsection}{\numberline {A.2}휴리스틱별 계산식}{19}{subsection.A.2}%
-\contentsline {subsubsection}{\numberline {A.2.1}PTRPG}{19}{subsubsection.A.2.1}%
-\contentsline {subsubsection}{\numberline {A.2.2}Temporal Landmark}{20}{subsubsection.A.2.2}%
-\contentsline {subsubsection}{\numberline {A.2.3}OPTIC Plan Length}{20}{subsubsection.A.2.3}%
-\contentsline {subsubsection}{\numberline {A.2.4}Sapa Min-Slack}{20}{subsubsection.A.2.4}%
-\contentsline {subsubsection}{\numberline {A.2.5}LPG-td Threats}{21}{subsubsection.A.2.5}%
-\contentsline {subsubsection}{\numberline {A.2.6}TIL-Relaxed}{21}{subsubsection.A.2.6}%
-\contentsline {subsubsection}{\numberline {A.2.7}Sapa Max-Span}{21}{subsubsection.A.2.7}%
-\contentsline {subsubsection}{\numberline {A.2.8}Sum of Goal Times}{21}{subsubsection.A.2.8}%
-\contentsline {subsubsection}{\numberline {A.2.9}Window-Aware Length}{22}{subsubsection.A.2.9}%
-\contentsline {subsubsection}{\numberline {A.2.10}Sapa Sum-Duration}{22}{subsubsection.A.2.10}%
-\contentsline {subsubsection}{\numberline {A.2.11}Length \(\times \) Slack}{22}{subsubsection.A.2.11}%
-\contentsline {subsubsection}{\numberline {A.2.12}Length \(\times \) Threats}{22}{subsubsection.A.2.12}%
-\contentsline {subsubsection}{\numberline {A.2.13}Length \(\times \) TIL-Relaxed}{22}{subsubsection.A.2.13}%
+\contentsline {section}{\numberline {A}휴리스틱 계산 방법}{19}{appendix.A}%
+\contentsline {subsection}{\numberline {A.1}공통 입력과 용어}{19}{subsection.A.1}%
+\contentsline {paragraph}{Action과 snap.}{19}{section*.2}%
+\contentsline {paragraph}{TIL과 time window.}{19}{section*.3}%
+\contentsline {paragraph}{Deadline과 평가 horizon.}{19}{section*.4}%
+\contentsline {paragraph}{Leaf 점수와 탐색 반환값.}{19}{section*.5}%
+\contentsline {subsection}{\numberline {A.2}Relaxed planning graph와 계획 추출}{19}{subsection.A.2}%
+\contentsline {subsubsection}{\numberline {A.2.1}Delete relaxation과 graph 확장}{20}{subsubsection.A.2.1}%
+\contentsline {paragraph}{확률 효과 처리.}{20}{section*.6}%
+\contentsline {subsubsection}{\numberline {A.2.2}Relaxed plan 추출}{20}{subsubsection.A.2.2}%
+\contentsline {subsection}{\numberline {A.3}Time window를 사용하는 공통 완화 계획}{20}{subsection.A.3}%
+\contentsline {subsubsection}{\numberline {A.3.1}Calendar와 중간 goal 읽기}{21}{subsubsection.A.3.1}%
+\contentsline {subsubsection}{\numberline {A.3.2}가장 이른 실행 시각과 초과량 계산}{21}{subsubsection.A.3.2}%
+\contentsline {subsubsection}{\numberline {A.3.3}선택한 완화 계획에서 계산하는 값}{21}{subsubsection.A.3.3}%
+\contentsline {subsection}{\numberline {A.4}휴리스틱별 계산}{22}{subsection.A.4}%
+\contentsline {subsubsection}{\numberline {A.4.1}PTRPG}{22}{subsubsection.A.4.1}%
+\contentsline {paragraph}{개별 deadline이 빠지는 지점.}{22}{section*.7}%
+\contentsline {subsubsection}{\numberline {A.4.2}Temporal Landmark}{22}{subsubsection.A.4.2}%
+\contentsline {subsubsection}{\numberline {A.4.3}OPTIC Plan Length}{23}{subsubsection.A.4.3}%
+\contentsline {subsubsection}{\numberline {A.4.4}Sapa Min-Slack}{23}{subsubsection.A.4.4}%
+\contentsline {subsubsection}{\numberline {A.4.5}LPG-td Threats}{24}{subsubsection.A.4.5}%
+\contentsline {subsubsection}{\numberline {A.4.6}TIL-Relaxed}{24}{subsubsection.A.4.6}%
+\contentsline {paragraph}{C++에서 최솟값을 구하는 방법.}{25}{section*.8}%
+\contentsline {subsubsection}{\numberline {A.4.7}Sapa Max-Span}{25}{subsubsection.A.4.7}%
+\contentsline {subsubsection}{\numberline {A.4.8}Sum of Goal Times}{25}{subsubsection.A.4.8}%
+\contentsline {subsubsection}{\numberline {A.4.9}Window-Aware Length}{26}{subsubsection.A.4.9}%
+\contentsline {subsubsection}{\numberline {A.4.10}Sapa Sum-Duration}{26}{subsubsection.A.4.10}%
+\contentsline {subsubsection}{\numberline {A.4.11}Length \(\times \) Slack}{26}{subsubsection.A.4.11}%
+\contentsline {subsubsection}{\numberline {A.4.12}Length \(\times \) Threats}{26}{subsubsection.A.4.12}%
+\contentsline {subsubsection}{\numberline {A.4.13}Length \(\times \) TIL-Relaxed}{27}{subsubsection.A.4.13}%
+\contentsline {subsection}{\numberline {A.5}같은 완화 계획을 점수별로 읽는 예}{27}{subsection.A.5}%
 \setcounter {tocdepth}{3}

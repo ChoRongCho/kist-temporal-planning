@@ -22,9 +22,7 @@ goal:
 - (cup-idle cup1)
 - (cup-idle cup2)
 - (cup-idle cup3)
-- (stirred-fast cup1)
 - (stirred-fast-held cup2)
-- (stirred-slow cup3)
 - (stirred-slow-task cup3)
 - (napkin-ready cup3)
 initial_state:
@@ -41,13 +39,9 @@ initial_state:
   - (cup-idle cup2)
   - (cup-on-table cup3)
   - (cup-idle cup3)
-  - (fast-requested cup1)
-  - (fast-pending cup1)
   - (fast-held-requested cup2)
   - (fast-held-pending cup2)
   - (hand-supportable cup2)
-  - (slow-requested cup3)
-  - (slow-pending cup3)
   - (slow-task-requested cup3)
   - (slow-task-pending cup3)
   - (napkin-pending cup3)
@@ -67,14 +61,8 @@ initial_state:
   - (pack-in-storage pack1)
   - (pack-in-storage pack2)
 reward_milestones:
-- name: (stirred-fast cup1)
-  condition: (stirred-fast cup1)
-  reward: 10
 - name: (stirred-fast-held cup2)
   condition: (stirred-fast-held cup2)
-  reward: 10
-- name: (stirred-slow cup3)
-  condition: (stirred-slow cup3)
   reward: 10
 - name: (stirred-slow-task cup3)
   condition: (stirred-slow-task cup3)

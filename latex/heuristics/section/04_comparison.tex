@@ -1,0 +1,55 @@
+\section{Comparison}
+표~\ref{tab:comparison}에서 각 휴리스틱이 leaf 평가에 쓰는 값과 계산 단계를 비교한다.
+정규화한 점수는 모두 값이 클수록 우선하지만, 어떤 state를 구별할 수 있는지는
+원래 평가량과 이를 얻기 위해 사용한 relaxation에 따라 달라진다.
+
+\begin{table}[H]
+\centering
+\caption{Heuristic values and shared computational procedures}\label{tab:comparison}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.32\linewidth}p{.17\linewidth}Y@{}}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Heuristic} & \textbf{Quantity} & \textbf{Computation}\\
+\midrule
+PTRPG & $T_{\mathrm{PTRPG}}$ & 확률적 효과를 표본 추출한 temporal reachability\\
+Temporal Landmark & $\max_g R(g)$ & 공통 precondition의 earliest reach time 전파\\
+OPTIC Plan Length & $L$ & Nominal TRPG 및 co-effect를 재사용한 plan extraction\\
+Sapa Min-Slack & $S$ & Window-aware relaxed plan의 최소 deadline 여유\\
+LPG-td Threats & $M$ & 같은 절차에서 deadline을 초과한 작업 수\\
+TIL-Relaxed & $C$ & 같은 절차와 duration bound의 최적화\\
+Sapa Max-Span & $\max_g(T_g-t)$ & Nominal TRPG의 goal 도달 시각\\
+Sum of Goal Times & $\sum_g(T_g-t)$ & 같은 goal 도달 시각의 합\\
+Window-Aware Length & $W$ & Window-aware relaxed plan의 snap step 수\\
+Sapa Sum-Duration & $U$ & 같은 절차에서 선택한 action의 잔여 duration 합\\
+Length \Product{} Slack & $W,S$ & Window-aware relaxed plan을 한 번 추출\\
+Length \Product{} Threats & $W,M$ & Window-aware relaxed plan을 한 번 추출\\
+Length \Product{} TIL-Relaxed & $W,C$ & Window-aware relaxed plan을 한 번 추출하고 시간 제약망을 최적화\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Reachability, Work, and Time Feasibility}
+PTRPG, Temporal Landmark, Sapa Max-Span, Sum of Goal Times는
+goal별 도달 추정치를 사용한다. OPTIC Plan Length와 Window-Aware Length는
+선택된 relaxed plan의 step 수로 잔여 작업을 센다.
+Sapa Sum-Duration은 선택된 action마다 duration을 더한다.
+Sapa Min-Slack과 LPG-td Threats는 각각 시간 요구의 가장 작은 여유와 초과 작업 수를 측정한다.
+TIL-Relaxed는 고정 시간 제약을 함께 만족시키기 위한 duration 조정량을 계산한다.
+Delete relaxation으로 구한 reachability나 선택한 relaxed plan의 시간 제약을 만족시켰다는 사실만으로
+원래 실행 모델에서 상호 배타적인 조건이나 확률적 결과까지 만족하는 계획이 존재한다고 결론지을 수 없다.
+
+\subsection{Overlapping Computation}
+Nominal TRPG를 공유하는 평가에서는 graph 확장과 plan extraction을 구분해야 한다.
+Sapa Max-Span과 Sum of Goal Times는 graph를 확장한 뒤 goal 도달 시각을 읽는다.
+OPTIC Plan Length는 graph에서 relaxed plan을 추가로 추출한다.
+Window-Aware Length와 Sapa Min-Slack 계열은 시간 제약을 반영하는 graph에서
+추출한 하나의 relaxed plan을 사용한다.
+Length \Product{} Slack과 Length \Product{} Threats에서 새로 필요한 작업은
+이미 얻은 통계값에 대한 점수 계산과 곱셈이다.
+TIL-Relaxed 항이 포함되는 두 평가는 시간 제약망 구성과 circulation 계산도 수행한다.
+실제 탐색의 path sampling iteration 비용에는 이 계산과 함께
+tree traversal, state transition, STN 갱신 비용이 들어간다.
+

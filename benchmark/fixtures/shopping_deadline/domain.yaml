@@ -1,0 +1,88 @@
+# Reduced Butler task for first-decision diagnostics.
+format: temporal-mdp-v1
+name: butler-fo
+time_unit: second
+observability: full
+transition_model: categorical
+execution_semantics:
+  endpoint_policy: finish_then_start
+  independent_events: simultaneous
+reward_model:
+  default: 0
+  failure_penalty: -100
+categories: []
+numeric_fluents: {}
+predicates:
+  at-home: []
+  at-shop: []
+  robot-idle: []
+  holding-bag: []
+  entryway-tidy: []
+  waiting: []
+  shop-open: []
+  shift-open: []
+  paid: []
+actions:
+  pick_up_bag:
+    parameters: []
+    duration: 120
+    conditions:
+      at_start: [(at-home), (robot-idle), (not (holding-bag))]
+    effects:
+      at_start: [(not (robot-idle))]
+      at_end: [(robot-idle)]
+    transition:
+      timing: at_end
+      outcomes:
+      - name: picked_up
+        probability: 0.9
+        effects: [(holding-bag)]
+      - name: failed
+        probability: 0.1
+        effects: []
+  tidy_entryway:
+    parameters: []
+    duration: 60
+    conditions:
+      at_start: [(at-home), (robot-idle), (not (entryway-tidy))]
+    effects:
+      at_start: [(not (robot-idle))]
+      at_end: [(robot-idle), (entryway-tidy)]
+    transition:
+      timing: at_end
+      outcomes: [{name: completed, probability: 1, effects: []}]
+  wait_one_minute:
+    parameters: []
+    duration: 60
+    conditions:
+      at_start: [(robot-idle), (not (waiting))]
+    effects:
+      at_start: [(not (robot-idle)), (waiting)]
+      at_end: [(robot-idle), (not (waiting))]
+    transition:
+      timing: at_end
+      outcomes: [{name: completed, probability: 1, effects: []}]
+  travel_to_shop:
+    parameters: []
+    duration: 1500
+    conditions:
+      at_start: [(at-home), (holding-bag), (robot-idle)]
+    effects:
+      at_start: [(not (at-home)), (not (robot-idle))]
+      at_end: [(at-shop), (robot-idle)]
+    transition:
+      timing: at_end
+      outcomes: [{name: arrived, probability: 1, effects: []}]
+  pay:
+    parameters: []
+    duration: 300
+    conditions:
+      at_start: [(at-shop), (robot-idle), (shop-open)]
+      over_all: [(shop-open)]
+      at_end: [(shop-open)]
+    effects:
+      at_start: [(not (robot-idle))]
+      at_end: [(paid), (robot-idle)]
+    transition:
+      timing: at_end
+      outcomes: [{name: paid, probability: 1, effects: []}]

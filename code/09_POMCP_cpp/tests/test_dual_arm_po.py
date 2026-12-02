@@ -229,9 +229,8 @@ class DualArmPOTest(unittest.TestCase):
         env = self.env('cafe_po', stock=True)
         env.perform('pick-spoon left spoon1')
         env.step('start:hold-cup right cup1')
-        for action in ['stir-fast-held left spoon1 cup1', 'stir-fast left spoon1 cup1',
-                       'stir-slow left spoon1 cup1']:
-            env.perform(action)
+        env.perform('stir-fast-held left spoon1 cup1')
+        env.step('__advance__')
         env.step('start:stir-slow-task left spoon1 cup1')
         ready = env.perform('prepare-napkin right cup1 supply1')
         self.assertTrue(self.values(ready)['(napkin-job-done)'])
@@ -286,13 +285,12 @@ class DualArmPOTest(unittest.TestCase):
                 measured = env.perform('inspect-napkins right supply1')
                 if not self.values(measured)['(napkin-stocked supply1)']:
                     env.perform('fetch-napkins right supply1 pack1')
-                fast, held, slow = {'p1': ('cup1', 'cup1', 'cup1'), 'p2': ('cup1', 'cup1', 'cup2'),
-                                    'p3': ('cup1', 'cup2', 'cup3')}[instance]
+                held, slow = {'p1': ('cup1', 'cup1'), 'p2': ('cup1', 'cup2'),
+                              'p3': ('cup2', 'cup3')}[instance]
                 env.perform('pick-spoon left spoon1')
                 env.step(f'start:hold-cup right {held}')
-                for action in [f'stir-fast-held left spoon1 {held}', f'stir-fast left spoon1 {fast}',
-                               f'stir-slow left spoon1 {slow}']:
-                    env.perform(action)
+                env.perform(f'stir-fast-held left spoon1 {held}')
+                env.step('__advance__')
                 env.step(f'start:stir-slow-task left spoon1 {slow}')
                 env.perform(f'prepare-napkin right {slow} supply1')
                 env.step('__advance__')

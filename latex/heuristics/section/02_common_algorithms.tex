@@ -1,0 +1,222 @@
+\section{Common Algorithms}
+Graph 확장과 relaxed plan extraction을 분리하면 어떤 휴리스틱이
+어떤 계산을 공유하는지 명확해진다. 여기서는 각 휴리스틱의 pseudocode에서
+호출하는 공통 절차를 먼저 정의한다.
+
+\subsection{Temporal Relaxed Planning Graph}
+Planning graph의 layer별 도달 가능성~\cite{graphplan1997}에 delete relaxation을 적용하면,
+이미 얻은 literal의 도달 지원을 유지하면서 새 효과를 추가할 수 있다~\cite{ff2001}.
+Temporal Relaxed Planning Graph (TRPG)는 이 과정에 action duration을
+반영한다~\cite{trpg2008,popf2010,sapa2003}. 이 구현은 $p$와 $\neg p$의 지원을 각각 유지한다.
+시각 $\tau$의 효과는 동일 시각에서 causal index $k$만 증가시켜 전파할 수 있다.
+상위 시각으로 진행하는 경우는 duration이나 time window의 시작 시각 등 모델에 주어진 시간 제약에 따른다.
+
+\paragraph{Nominal rules.}
+결정론적 graph에서 각 snap은 전제조건과 결정론적 효과를 가진 기본 규칙을 만든다.
+확률적 효과의 각 context $c$에는 최빈 결과
+$o_c^\star\in\arg\max_o P(o\mid c)$를 선택한 규칙을 별도로 만든다. 동률은 입력 순서로 처리한다.
+Context의 조건은 그 결과 규칙의 전제조건에 합친다.
+Start의 기본 규칙은 대응하는 end의 준비 정보를 duration 이후에 추가한다.
+고정 시각에 컴파일된 TIL의 start는 실행 prefix에 있으므로 graph에서 다시 생성하지 않는다.
+\begin{pseudocode}{Nominal rule construction}{alg:rules}
+\Function{NominalRules}{$A$}
+  \State $Q\gets\varnothing$
+  \ForAll{snap $a$ in $A$ except no-ops and fixed-time event starts}
+    \State $P\gets\operatorname{Pre}(a)$
+    \If{$a$ is an end snap}
+      \State $P\gets P\cup\{\operatorname{ready}(a)\}$
+    \EndIf
+    \State Add $(a,P,\operatorname{DetEffects}(a))$ to $Q$
+    \State For a start snap, attach the end readiness effect and duration to its base rule
+    \ForAll{nonempty effect contexts $c$ of $a$}
+      \State $o^\star\gets\operatorname{FirstArgMax}_{o} P(o\mid c)$
+      \State Add $(a,P\cup\operatorname{Pre}(c),\operatorname{Effects}(o^\star))$ to $Q$
+    \EndFor
+  \EndFor
+  \State Discard rules with neither literal effects nor readiness effects
+  \State \Return $Q$
+\EndFunction
+\end{pseudocode}
+
+\paragraph{Earliest support propagation.}
+각 literal의 최초 layer $\lambda[\ell]$와 achiever를 기록한다.
+Start가 layer $(\tau,k)$에서 적용되면 일반 효과는 $(\tau,k+1)$부터,
+양의 duration을 갖는 end의 준비 정보는 $(\tau+d_a,0)$부터 지원된다.
+이미 실행 중인 end의 준비 정보는 STN에서 직접 초기화한다.
+고정 시각 end는 STN이 정한 시각 이후에 적용하지 않는다.
+Time window를 사용하는 graph는 window가 있는 literal을 relaxed reachability에 초기 제공한 뒤,
+그 literal이 요구되는 시각을 규칙별로 계산한다.
+전체 task deadline 이후까지 graph를 확장하는 것은 이 평가에서 위반량도 산출하기 위해서다.
+
+\begin{pseudocode}{Temporal relaxed planning graph expansion}{alg:expand}
+\Function{ExpandTRPG}{$s,\mathcal N,Q,\mathit{windows}$}
+  \State $\mathit{targets}\gets G$.
+    If $\mathit{windows}$, add literals of pending goal deadlines
+  \State Initialize $\lambda[\ell]\gets(\Inf,0)$ and set all achievers to \textsc{None}
+  \State Insert the signed literals true in $s$ at $(t,0)$
+  \State Insert each pending end readiness at $(\max(t,\mathrm{LB}_{\mathcal N}(a_{\mathrm e})),0)$
+  \State If $\mathit{windows}$, insert literals with nonempty $\mathcal W(\ell)$ at $(t,0)$
+  \State Set each rule's counter to its number of distinct preconditions
+  \State Apply rules with counter zero at $(t,0)$
+  \While{priority queue contains an unprocessed literal}
+    \State Pop earliest $(\lambda',\ell)$. Skip if $\lambda'\ne\lambda[\ell]$
+    \State Mark target $\ell$ reached if present in $\mathit{targets}$
+    \If{all targets reached}
+      \State \Return first layers, achievers, and applied rule layers
+    \EndIf
+    \ForAll{rules $q$ requiring $\ell$}
+      \State Decrement the counter of $q$
+      \If{counter of $q$ is zero}
+        \State \Call{ApplyRule}{$q,\lambda',\mathit{windows}$}
+      \EndIf
+    \EndFor
+  \EndWhile
+  \State \Return current graph if targets are empty, otherwise \textsc{Unreachable}
+\EndFunction
+\end{pseudocode}
+
+\begin{pseudocode}{Rule application and first achiever update}{alg:apply}
+\Function{ApplyRule}{$q,(\tau,k),\mathit{windows}$}
+  \State $a\gets\operatorname{Snap}(q)$
+  \If{$a$ is a fixed-time end and $\tau$ exceeds its fixed time}
+    \State \Return
+  \EndIf
+  \If{$\mathit{windows}$ and $a$ is an ordinary snap}
+    \State $(x,\mathcal I)\gets$ \Call{SelectWindow}{$\operatorname{Guards}(a),\tau,\operatorname{PendingStart}(a)$}
+    \If{$x=\Inf$} \State \Return \EndIf
+    \If{$x>\tau$} \State $(\tau,k)\gets(x,0)$ \EndIf
+  \EndIf
+  \State Record layer $(\tau,k)$ for $q$
+  \State Insert each literal effect of $q$ at $(\tau,k+1)$ with achiever $q$
+  \State Insert readiness effects at $(\tau+d_a,0)$ if $d_a>0$, or $(\tau,k+1)$ otherwise
+\EndFunction
+\end{pseudocode}
+각 삽입은 기존 layer보다 앞설 때만 해당 literal의 최초 layer와 achiever를
+바꾸고 priority queue에 넣는다. Time window를 사용하지 않는 graph에서는
+전체 hard deadline이 지정된 경우 그 이후의 삽입을 제외한다.
+$\operatorname{PendingStart}(a)$는 end의 준비 정보가 실행 prefix에서 직접 공급될 때만 정의된다.
+
+\subsection{Relaxed Plan Extraction}
+\label{sec:extract}
+Goal에서 시작해 최초 achiever를 골라 역방향으로 precondition을 추적한다.
+Leaf에서 이미 확보한 literal과 STN에서 공급받은 end 준비 정보에는 graph achiever가 없다.
+계획 길이는 선택된 $(\lambda,a)$ 쌍의 수로 계산한다. 같은 layer에서 같은 snap이
+여러 규칙을 지원하면 한 step이고, start와 end가 모두 선택되면 각각 한 step이다.
+OPTIC Plan Length는 이미 선택한 규칙이 제공하는 co-effect를 재사용한다.
+Window-Aware Length 계열은 각 literal의 최초 achiever를 직접 추적한다.
+이 절차는 FF의 relaxed plan extraction과 temporal planning graph 계열을 따른다~\cite{ff2001,trpg2008,optic2012}.
+
+\begin{pseudocode}{Relaxed plan extraction}{alg:extract}
+\Function{ExtractPlan}{$\Gamma,\mathit{targets},\mathit{reuse}$}
+  \State $P\gets\varnothing,\ B\gets\varnothing,\ \operatorname{covered}[\cdot]\gets(\Inf,0)$
+  \State Insert each target $g$ with layer $\lambda[g]$ into a max-priority queue
+  \While{an unresolved pair $(\ell,\lambda')$ remains}
+    \State Pop the pair with the largest layer. Set $q\gets\operatorname{Achiever}[\ell]$
+    \If{$q=\textsc{None}$ or ($\mathit{reuse}$ and $\operatorname{covered}[\ell]\le\lambda'$)}
+      \State \textbf{continue}
+    \EndIf
+    \If{$q\in B$} \State \textbf{continue} \EndIf
+    \State Add $q$ to $B$ and $(\operatorname{Layer}(q),\operatorname{Snap}(q))$ to $P$
+    \If{$\mathit{reuse}$}
+      \State For each output of $q$, update $\operatorname{covered}$ to its minimum support layer
+    \EndIf
+    \State Queue each precondition $p$ of $q$ with layer $\lambda[p]$
+  \EndWhile
+  \State \Return $(P,B)$ \Comment{Selected unique snap steps and support rules}
+\EndFunction
+\end{pseudocode}
+
+\subsection{Time Windows and Temporal Requirements}
+\label{sec:windows}
+LPG-td와 TIL-Relaxed는 예측 가능한 외생 이벤트가 action을 실행할 수 있는 구간을
+제한하는 문제를 다룬다~\cite{lpg2005,lpg2006,til2018}.
+이 구현에서는 nominal TRPG를 확장할 때 timed condition마다
+사용할 window와 예상 충족 시각을 결정한다. Relaxed plan을 추출한 뒤
+선택된 step과 goal에 대해 같은 절차를 적용하여 정량적인 위반 정보를 얻는다.
+
+\begin{pseudocode}{Time window construction from TILs}{alg:windows}
+\Function{BuildWindows}{$s_0,A,\mathcal T$}
+  \State $\mathcal W[\cdot]\gets\langle\,\rangle$
+  \ForAll{$p$ affected by $\mathcal T$ with no possible effect on $p$ in ordinary $A$}
+    \State $v\gets(p\in s_0)$ and $b\gets0$
+    \ForAll{TIL assignments $(\tau,v')$ to $p$, in chronological order}
+      \If{$v\ne v'$}
+        \State Append $(b,\tau)$ to $\mathcal W[p]$ if $v$ is true, or to $\mathcal W[\neg p]$ otherwise
+        \State $(v,b)\gets(v',\tau)$
+      \EndIf
+    \EndFor
+    \State Append $(b,\Inf)$ to the list of the currently true literal
+  \EndFor
+  \State \Return $\mathcal W$
+\EndFunction
+\end{pseudocode}
+
+Snap 시각을 $x$라 하면 guard $(\ell_j,\alpha_j,\beta_j)$는
+$\ell_j$가 $[x+\alpha_j,x+\beta_j]$ 전체에서 필요하다는 뜻이다.
+Point condition은 $\alpha_j=\beta_j=0$이다. Over-all condition의 offset은
+start에서 $(0,d_a)$, end에서 $(-d_a,0)$이다.
+이미 실행 중인 end의 경우 필요한 구간의 시작에 실행 prefix에서 얻은 start 시각 하한을 쓴다.
+Guard가 요구되는 earliest time이 $e$일 때 검사할 후보 시각은 다음과 같다.
+\begin{equation}
+ X(e)=\{e\}\cup
+ \{b-\alpha_j\mid j,\ [b,c]\in\mathcal W(\ell_j),\ b-\alpha_j>e\}.
+\end{equation}
+시작 시각까지 열린 window 중 필요한 마지막 시각까지 유지되는 첫 window를 택한다.
+그런 window가 없으면 시작 시각까지 열린 마지막 window를 택하고 초과량을 계산한다.
+어느 window도 시작 시각까지 열리지 않았으면 해당 후보는 평가에서 제외한다.
+위반량의 합이 최소인 후보를 사용하고 동률이면 더 이른 시각을 쓴다.
+
+\begin{pseudocode}{Placement with timed conditions}{alg:fit}
+\Function{SelectWindow}{$\mathcal G,e,u$}
+  \State $\mathit{best}\gets(\Inf,\Inf)$ and $\mathcal I\gets\varnothing$
+  \ForAll{$x\in X(e)$ in ascending order}
+    \State $\mathcal I_x\gets\varnothing,\ c_x\gets0$
+    \ForAll{$j=(\ell_j,\alpha_j,\beta_j)\in\mathcal G$}
+      \State $b_j\gets u$ if $\alpha_j<0$ and $u$ is known, otherwise $x+\alpha_j$
+      \State $T_j\gets x+\beta_j$
+      \State Find windows for $\ell_j$ whose opening is at or before $b_j$
+      \If{none are found} \State $c_x\gets\Inf$. \textbf{break} \EndIf
+      \State Pick the earliest of them that covers $T_j$, or the last one if none does
+      \State Let $D_j$ be its closing time. Add $\max(0,T_j-D_j)$ to $c_x$
+      \State Store the chosen window and $T_j$ in $\mathcal I_x$
+    \EndFor
+    \If{$(c_x,x)<\mathit{best}$ and $c_x<\Inf$}
+      \State $\mathit{best}\gets(c_x,x),\ \mathcal I\gets\mathcal I_x$
+    \EndIf
+  \EndFor
+  \State \Return the time in $\mathit{best}$ and $\mathcal I$
+\EndFunction
+\end{pseudocode}
+
+선택된 배치에서 시간 요구를 $(i_j,D_j,T_j)$로 기록한다.
+$i_j$는 요구가 속한 grounded action 또는 goal의 식별자다.
+$D_j$는 window의 종료 시각 또는 goal deadline이고, $T_j$는 literal이 필요한
+마지막 시각 또는 goal의 예상 도달 시각이다. 최종 goal은 개별 goal의 최초 도달 시각의
+최댓값에서 출발해 timed goal literal의 동시 성립을 검사한다.
+중간 goal은 예정된 검사 시각이 남아 있을 때 graph의 목표에 포함하고,
+leaf에서 이미 성립하면 별도의 deadline 위반 항을 기록하지 않는다.
+\begin{pseudocode}{Window-aware relaxed plan and temporal requirements}{alg:window-plan}
+\Function{WindowRelaxedPlan}{$s,\mathcal N$}
+  \If{the execution model declares $s$ terminal}
+    \State \Return an empty plan and no requirements
+  \EndIf
+  \State $\Gamma\gets$ \Call{ExpandTRPG}{$s,\mathcal N,Q,\mathrm{true}$}
+  \If{$\Gamma$ is unreachable} \State \Return \textsc{Failure} \EndIf
+  \State $\mathcal M\gets$ pending pairs $(\ell_j,D_j^{\mathrm{goal}})$ from $\mathcal N$
+  \State $(P,B)\gets$ \Call{ExtractPlan}{$\Gamma,G\cup\{\ell_j:(\ell_j,D_j^{\mathrm{goal}})\in\mathcal M\},\mathrm{false}$}
+  \State Assign identifiers to grounded actions, the final goal, and intermediate literals
+  \State $e_G\gets\max(\{t\}\cup\{T_g:g\in G\})$
+  \State Place final goals together with \Call{SelectWindow}{$\operatorname{Timed}(G),e_G,\textsc{None}$}
+  \If{the final conjunction has no placement} \State \Return \textsc{Failure} \EndIf
+  \State Record the final goal's selected windows and any task-wide deadline
+  \ForAll{pending goal conditions $(\ell_j,D_j^{\mathrm{goal}})$ not yet true in $s$}
+    \State Place the timed literal from $T_{\ell_j}$ and record its window and deadline
+  \EndFor
+  \ForAll{ordinary selected steps $(\lambda,a)\in P$}
+    \State Reapply \Call{SelectWindow}{$\operatorname{Guards}(a),\timeof(\lambda),\operatorname{PendingStart}(a)$}
+    \State Record selected windows and temporal requirements, keyed by action
+  \EndFor
+  \State \Return $P$, $B$, first achievers, selected windows, and requirements
+\EndFunction
+\end{pseudocode}
+

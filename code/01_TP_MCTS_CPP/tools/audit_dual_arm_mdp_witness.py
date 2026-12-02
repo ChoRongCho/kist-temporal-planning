@@ -25,7 +25,7 @@ for name in (
     op(name)
 e.save('barman',sys.argv[1])
 e=Witness('04_cafe');op=e.perform
-for name in ('fetch-napkins left supply1 pack1','prepare-napkin right cup1 supply1','pick-spoon right spoon1','stir-fast right spoon1 cup1','stir-slow right spoon1 cup1','stir-slow-task right spoon1 cup1'):
+for name in ('fetch-napkins left supply1 pack1','prepare-napkin right cup1 supply1','pick-spoon right spoon1','stir-slow-task right spoon1 cup1'):
  op(name)
 i=next(i for i,a in enumerate(e.model.data['grounded']) if a['name']=='hold-cup left cup1');start=e.replay.now;e.start(i)
 op('stir-fast-held right spoon1 cup1');e.advance(start+8);op('return-spoon right spoon1');e.save('cafe',sys.argv[1])

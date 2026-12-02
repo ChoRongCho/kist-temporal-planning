@@ -1,0 +1,453 @@
+\section{Heuristic Definitions and Pseudocode}
+각 절은 선행연구에서 가져온 개념과 현재 평가값을 함께 정의한다.
+Nominal TRPG는 최대 확률 효과를 선택하고, PTRPG는 결과를 표본 추출하며,
+Temporal Landmark는 달성 가능성을 판단할 때 양의 확률을 가진 결과를 모두 고려한다.
+Graph에서 필요한 goal에 도달하지 못하면, 해당 graph를 사용하는 휴리스틱은 0을 반환한다.
+시간 범위를 합산할 때 빈 집합의 최댓값과 합은 0으로 둔다.
+
+\subsection{PTRPG}
+\label{sec:ptrpg}
+\textbf{Probabilistic Temporal Relaxed Planning Graph}는 TP-MCTS가 제안한
+leaf evaluation이다~\cite[p.~8470]{tpmcts2025}.
+Graph는 양의 literal과 음의 literal의 reachability를 별도로 저장한다.
+한 layer에서 전제조건을 검사할 때는 그 layer의 시작 시점까지 누적된 literal을 읽는다.
+효과를 적용할 때는 확장 중인 positive 집합을 읽어 각 effect group의
+첫 번째 적용 가능한 context를 찾고, 해당 분포에서 한 결과를 표본 추출한다.
+Deterministic effects와 sampled effects 양쪽 모두 새 도달 지원을 추가한다.
+
+$P_\tau$를 시각 $\tau$까지 도달한 positive literal의 집합이라고 하면
+\[
+  T_{\mathrm{PTRPG}}=\min\{\tau:G\subseteq P_\tau\},\qquad
+  H_{\mathrm{PTRPG}}=F_D(T_{\mathrm{PTRPG}}).
+\]
+하나의 평가에서 graph를 한 번 표본 추출하며, 시간 정규화는 식~\eqref{eq:time-score}를 따른다.
+확률적 end 효과는 그 action의 duration 간격을 두고 다시 표본 추출할 수 있다.
+
+\begin{pseudocode}{PTRPG}{alg:ptrpg}
+\Function{PTRPG}{$s,\mathcal N,A,D$}
+  \State $\tau\gets t$, $P\gets s$, $N\gets\{\neg p:p\notin s,\ p\text{ has an initial value}\}$
+  \State Set earliest times of ends to $\Inf$, using the STN bound for pending ends
+  \State $\mathit{unused}\gets A$, $\mathit{repeat}\gets\langle\,\rangle$
+  \While{$\tau\le D$ and $G\not\subseteq P$}
+    \State $(P',N')\gets(P,N)$
+    \ForAll{$a$ in $\mathit{repeat}$ eligible at $\tau$}
+      \State Union sampled effects of $a$ into $(P',N')$
+      \State If $a$ is an end, set $\operatorname{earliest}[a]\gets\tau+d_a$
+    \EndFor
+    \ForAll{$a$ in $\mathit{unused}$ in model order}
+      \If{$a$ meets its conditions in $(P,N)$ and any end bound is satisfied}
+        \State If $a$ is a start, set $\operatorname{earliest}[a_{\mathrm e}]
+          \gets\min(\operatorname{earliest}[a_{\mathrm e}],\tau+d_a)$
+        \State Union deterministic effects, then sampled effects, into $(P',N')$
+        \State Remove $a$ from $\mathit{unused}$
+        \If{$a$ has probabilistic effects}
+          \State Append $a$ to $\mathit{repeat}$
+          \State If $a$ is an end, set $\operatorname{earliest}[a]\gets\tau+d_a$
+        \EndIf
+      \EndIf
+    \EndFor
+    \If{$(P',N')\ne(P,N)$}
+      \State $(P,N)\gets(P',N')$
+    \Else
+      \State Advance $\tau$ to the least bound of an unused end with supported
+      \Statex \hspace{\algorithmicindent}\hspace{\algorithmicindent}conditions or an end in $\mathit{repeat}$, with default $\Inf$
+    \EndIf
+  \EndWhile
+  \State \Return $F_D(\tau)$
+\EndFunction
+\end{pseudocode}
+End가 실행 중이면 일반 설정에서는 STN의 종료 하한으로 초기화하고,
+root 또는 종료 하한을 사용하지 않는 설정에서는 현재 시각으로 초기화한다.
+PTRPG에서 고정 시각 end의 시각도 하한으로 쓰인다.
+따라서 해당 end의 조건이 고정 시각 이후에 처음 지원될 수 있고,
+TIL에 의해 실제 state에서 사라지는 literal도 graph에서 계속 지원될 수 있다.
+$T_{\mathrm{PTRPG}}\le D$는 이 relaxation에서 얻은 결과이며,
+개별 goal deadline과 timed condition의 실행 가능성은 별도로 판정해야 한다.
+
+\subsection{Temporal Landmark}
+\label{sec:landmark}
+Temporal landmark는 모든 유효한 계획에서 성립해야 하는 fact 또는 발생해야 하는 event에
+시간 제약을 부여한다~\cite{landmark2015}. 원 연구에서는 fact의 성립 구간과
+event 시각을 함께 추론하고, 후속 landmark의 deadline에서 latest time을 역전파한다.
+이 실험의 구현은 가능한 achiever들의 공통 전제조건으로 earliest achievement time을 계산한다.
+
+Literal $x$의 achiever 집합 $A_x$는 결정론적 효과와 양의 확률을 가진 결과에서 만든다.
+Context 조건은 achiever 집합을 만들 때 생략한다.
+$x$를 자기 전제조건으로 요구하는 snap은 $x$의 최초 achiever 후보에서 제외한다.
+$P_a$는 $a$의 전제조건과 각 조건이 뒷받침해야 하는 시간 간격이다.
+아직 시작되지 않은 end에는 start precondition과 duration 간격을 추가한다.
+$C_x=\bigcap_{a\in A_x}\operatorname{dom}(P_a)$이고,
+$\lambda_{a,p}$는 $P_a$가 정한 precondition $p$의 간격이다.
+End의 $d_a$는 원래 duration이고, start와 instantaneous action에서는 0이다.
+$\rho_a$는 진행 중인 end까지의 시간이고, 해당 end가 없으면 $\Inf$이다.
+\[
+\begin{aligned}
+ B_x &= \min_{a\in A_x}\min(d_a,\rho_a),&
+ \lambda_p &= \min_{a\in A_x}\lambda_{a,p},\\
+ R(x)&=\max\left(B_x,\max_{p\in C_x}\bigl(R(p)+\lambda_p\bigr)\right),&
+ H_{\mathrm{LM}}&=F_D\left(t+\max_{g\in G}R(g)\right).
+\end{aligned}
+\]
+현재 참인 literal의 $R(x)$는 0이다.
+필요한 literal을 달성할 후보가 없거나 아직 참이 아닌 필수 precondition만으로
+순환하는 재귀 경로에는 $\Inf$를 사용한다.
+
+\begin{pseudocode}{Temporal Landmark}{alg:landmark}
+\Function{TemporalLandmark}{$s,\mathcal N,G$}
+  \State Precompute $A_x$ from the model effects and initialize an empty memo
+  \State \Return $F_D(t+\max_{g\in G}\operatorname{Remaining}(g))$
+\EndFunction
+\Function{Remaining}{$x$}
+  \If{$s\models x$} \State \Return $0$ \EndIf
+  \If{$x$ has a memo entry} \State \Return $\operatorname{memo}[x]$ \EndIf
+  \State $\operatorname{memo}[x]\gets\Inf$ \Comment{Provisional value for recursive cycles}
+  \ForAll{$a\in A_x$}
+    \State Construct $P_a$ from snap conditions with lag zero
+    \If{$a$ is an end without a pending start}
+      \State Add start conditions to $P_a$ with lag $d_a$
+    \EndIf
+  \EndFor
+  \If{$A_x=\varnothing$} \State \Return $\Inf$ \EndIf
+  \State $\mathit{remaining}\gets B_x$ and $C_x\gets\bigcap_{a\in A_x}\operatorname{dom}(P_a)$
+  \ForAll{$p\in C_x$}
+    \State $\mathit{remaining}\gets\max(\mathit{remaining},
+       \operatorname{Remaining}(p)+\min_{a\in A_x}\lambda_{a,p})$
+  \EndFor
+  \State $\operatorname{memo}[x]\gets\mathit{remaining}$
+  \State \Return $\mathit{remaining}$
+\EndFunction
+\end{pseudocode}
+
+\subsection{OPTIC Plan Length}
+\label{sec:optic}
+\textbf{OPTIC}은 \textbf{Optimising Preferences and Time-Dependent Costs}의 약자다.
+Benton 등은 temporal relaxed plan의 길이를 후속 노드의 순위를 정하는 데 사용한다~\cite{optic2012}.
+여기서는 nominal TRPG를 최종 goal까지 확장한 뒤,
+Algorithm~\ref{alg:extract}의 co-effect 재사용으로 snap step 집합 $P$를 추출한다.
+전체 hard deadline이 있으면 그 이후의 literal을 graph에 추가하지 않는다.
+\[
+  L=|P|,\qquad H_{\mathrm{OPTIC}}=\phi(L).
+\]
+Start와 end를 각각 포함할 수 있으므로 $L$은 durative action의 개수와 다를 수 있다.
+이 leaf 평가에는 OPTIC의 preference나 time-dependent cost 항을 사용하지 않는다.
+
+\begin{pseudocode}{OPTIC Plan Length}{alg:optic}
+\Function{OpticPlanLength}{$s,\mathcal N$}
+  \If{the execution model declares $s$ terminal} \State \Return $1$ \EndIf
+  \State $\Gamma\gets$ \Call{ExpandTRPG}{$s,\mathcal N,Q,\mathrm{false}$}
+  \If{$\Gamma$ is unreachable} \State \Return $0$ \EndIf
+  \State $(P,B)\gets$ \Call{ExtractPlan}{$\Gamma,G,\mathrm{true}$}
+  \State $L\gets|P|$
+  \State \Return $\phi(L)$
+\EndFunction
+\end{pseudocode}
+
+\subsection{Sapa Min-Slack}
+\label{sec:slack}
+Sapa는 Do와 Kambhampati가 제안한 metric temporal planner다.
+\textbf{Min-Slack}은 \textbf{Minimum Slack}을 뜻한다.
+예상 goal 도달 시각과 deadline의 차이를 이용하는 Sapa의 기준~\cite{sapa2001,sapa2003}을
+timed precondition 및 중간 goal에도 적용한다.
+Algorithm~\ref{alg:window-plan}에서 얻은 시간 요구 집합을 $\mathcal E$라고 하면
+\begin{align}
+ S &= \min_{(i_j,D_j,T_j)\in\mathcal E:\,D_j<\Inf}(D_j-T_j),\\
+ \psi_D(S)&=
+ \begin{cases}
+  1, & \text{유한한 시간 요구가 없는 경우},\\[2pt]
+  \frac{1}{2}+\frac{S}{2(\max(1,D)+|S|)}, & \text{그 외}.
+ \end{cases}\label{eq:slack}\\[-1pt]
+ H_{\mathrm{slack}}&=\psi_D(S).
+\end{align}
+$S<0$이면 선택된 relaxed plan에서 가장 빠듯한 요구가 충족 시각을 초과했다.
+$S=0$이면 점수는 $1/2$이고 $S$가 클수록 점수가 높다.
+$\max(1,D)$가 클수록 같은 크기의 Slack 차이는 평가값을 적게 바꾼다.
+
+\begin{pseudocode}{Sapa Min-Slack}{alg:slack}
+\Function{SapaMinSlack}{$s,\mathcal N$}
+  \State $\mathcal R\gets$ \Call{WindowRelaxedPlan}{$s,\mathcal N$}
+  \If{$\mathcal R$ failed} \State \Return $0$ \EndIf
+  \State $S\gets\Inf$
+  \ForAll{finite requirements $(i_j,D_j,T_j)$ in $\mathcal R$}
+    \State $S\gets\min(S,D_j-T_j)$
+  \EndFor
+  \State \Return $\psi_D(S)$
+\EndFunction
+\end{pseudocode}
+
+\subsection{LPG-td Threats}
+\label{sec:threats}
+\textbf{LPG}는 \textbf{Local search for Planning Graphs}이고,
+\textbf{td}는 \textbf{timed initial literals and derived predicates}를 뜻한다~\cite{lpg2003,lpg2006}.
+LPG-td 논문에서 time threat는 부분 계획을 수정했을 때 예상되는 지연이
+영향을 받는 action의 Slack을 초과하는 경우다~\cite{lpg2005,lpg2006}.
+현재 구현은 선택된 relaxed plan의 시간 요구 중 초과가 있는 grounded action 또는 goal의 식별자를 센다.
+\[
+   M=\left|\{i_j:(i_j,D_j,T_j)\in\mathcal E,\ D_j<\Inf,\ T_j>D_j\}\right|,
+   \qquad H_{\mathrm{threats}}=\phi(M).
+\]
+하나의 action에 위반된 timed condition이 여럿 있으면 한 번 센다.
+개별 위반 시간의 크기 대신 위반이 생긴 작업의 수가 평가값을 정한다.
+
+\begin{pseudocode}{LPG-td Threats}{alg:threats}
+\Function{LPGThreats}{$s,\mathcal N$}
+  \State $\mathcal R\gets$ \Call{WindowRelaxedPlan}{$s,\mathcal N$}
+  \If{$\mathcal R$ failed} \State \Return $0$ \EndIf
+  \State $I\gets\varnothing$
+  \ForAll{finite requirements $(i_j,D_j,T_j)$ in $\mathcal R$}
+    \If{$T_j>D_j$} \State $I\gets I\cup\{i_j\}$ \EndIf
+  \EndFor
+  \State \Return $\phi(|I|)$
+\EndFunction
+\end{pseudocode}
+
+\subsection{TIL-Relaxed}
+\label{sec:til}
+Allard 등은 TIL을 상대적 순서가 정해진 instantaneous action으로 변환하고,
+발생 시각을 완화한 문제를 temporal planner로 푼다.
+선택된 계획에 원래 TIL 시각을 복원한 뒤, 시간 제약의 충돌에서
+duration bounds에 필요한 최소 완화량을 계산한다~\cite{til2018,yu2013}.
+현재 C++ 구현은 nominal duration으로 확장한 graph에서 achiever와 time window를 먼저 선택한다.
+선택한 plan을 시간 제약망으로 바꾼 뒤 duration bounds만 완화하는 최적화 문제를 푼다.
+
+\subsubsection{Temporal Network and Primal Formulation}
+선택된 snap과 goal에 시각 변수 $x_i$를 배정한다. $x_0=0$은 기준 시각이다.
+각 snap 및 goal의 기본 lower bound는 현재 시각 $t$이다.
+이미 실행을 시작한 action에는 STN에서 읽은 start 시각 하한을 별도 노드에 고정한다.
+선택된 achiever에서 그 효과를 사용하는 snap 또는 goal로 causal ordering을 추가한다.
+선택한 window의 opening과 closing은 graph에서 선택한 snap이나 goal의 시각에
+하한과 상한으로 각각 추가한다. 이미 실행 중인 action의 start 시각,
+TIL의 발생 시각 및 goal deadline도 고정 제약이다.
+
+각 실제 durative action의 시작과 끝을 $u_a,v_a$, duration bounds를 $d_a^-,d_a^+$로 둔다.
+$\delta_a^-$는 하한을 낮추는 양이고 $\delta_a^+$는 상한을 높이는 양이다.
+시간 제약망의 duration 완화량 $C$는 아래 선형계획법으로 정의한다.
+\begin{equation}
+\begin{aligned}
+ C&=\min_{x,\delta}\sum_a(\delta_a^-+\delta_a^+),\\
+ d_a^--\delta_a^-&\le v_a-u_a\le d_a^++\delta_a^+,&
+ v_a-u_a&\ge 0,\\
+ \delta_a^-,\delta_a^+&\ge 0,\qquad&
+ x_k-x_j&\ge b_{jk}\quad ((j,k)\in E_{\mathrm{hard}}).
+\end{aligned}
+\label{eq:til-primal}
+\end{equation}
+$E_{\mathrm{hard}}$는 고정 제약이고 $b_{jk}$는 해당 시각 차이의 하한이다.
+$H_{\mathrm{TIL}}=\phi(C)$이다. $C=0$이면 선택된 제약망에서 duration 조정이 필요 없다.
+고정 제약끼리 충돌하면 $C=\Inf$이다.
+다른 achiever나 time window는 식~\eqref{eq:til-primal}의 결정 변수에 포함되지 않는다.
+
+\begin{pseudocode}{TIL-Relaxed}{alg:til}
+\Function{TILRelaxed}{$s,\mathcal N$}
+  \State $\mathcal R\gets$ \Call{WindowRelaxedPlan}{$s,\mathcal N$}
+  \If{$\mathcal R$ failed} \State \Return $0$ \EndIf
+  \State $E\gets$ \Call{TemporalConstraints}{$\mathcal R,\mathcal N$}
+  \State $C\gets$ \Call{MinimumDurationChange}{$E$}
+  \State \Return $\phi(C)$
+\EndFunction
+\end{pseudocode}
+
+\begin{pseudocode}{Constraint construction for a selected relaxed plan}{alg:til-network}
+\Function{TemporalConstraints}{$\mathcal R,\mathcal N$}
+  \State $E\gets\varnothing$. Create origin, selected snap and goal nodes
+  \State Add $x_i\ge t$ for each selected snap and goal node
+  \State Add each causal ordering $x_j\ge x_i$ from achiever $i$ to consumer $j$
+  \State Exclude ordinary end readiness from those causal orderings
+  \State Add selected window bounds, active goal deadlines, and fixed TIL times
+  \ForAll{selected ordinary end nodes $v_a$}
+    \State Let $u_a$ be the node supporting readiness of $v_a$
+    \If{$a$ was already running in the execution prefix}
+      \State Create $u_a$ and fix it to the start lower bound from $\mathcal N$
+    \EndIf
+    \State Add hard $v_a-u_a\ge0$
+    \State Add soft $v_a-u_a\ge d_a^-$ and soft $u_a-v_a\ge-d_a^+$
+  \EndFor
+  \State \Return $E$
+\EndFunction
+\end{pseudocode}
+
+\subsubsection{Dual Optimization by Maximum-Cost Circulation}
+C++ 구현은 식~\eqref{eq:til-primal}의 dual을 maximum-cost circulation으로 푼다.
+제약 $x_k-x_j\ge b_{jk}$마다 비용 $b_{jk}$인 간선 $(j,k)$를 둔다.
+Soft bound는 primal에서 단위 비용으로 완화되므로 dual 간선의 용량은 1이다.
+고정 제약을 나타내는 간선에는 용량 상한을 두지 않는다.
+시각 변수에 대한 dual 조건이 각 정점의 flow conservation을 만든다.
+
+Zero flow에서 시작해 잔여 graph에 있는 positive-cost cycle로 흐름을 보낸다.
+이는 minimum-cost circulation의 cycle canceling을 비용 부호를 바꿔 적용하는 방식이다~\cite{goldberg1989}.
+양의 비용을 갖는 순환이 더 없으면 현재 순환 흐름이 최적이며,
+그때까지 누적한 목적함수의 값이 $C$가 된다.
+용량이 모두 무한인 양의 비용 순환은 고정 시간 제약의 모순을 나타낸다.
+\begin{pseudocode}{Minimum duration change}{alg:til-solve}
+\Function{MinimumDurationChange}{$E$}
+  \State For each constraint add a forward edge of cost $b_{jk}$
+  \State Set its capacity to $1$ if soft, otherwise to $\Inf$
+  \State Add the reverse edge of cost $-b_{jk}$ and capacity $0$
+  \State $C\gets0$
+  \While{the residual graph has a positive-cost cycle $Z$}
+    \State $f\gets\min_{e\in Z}\operatorname{capacity}(e)$
+    \If{$f=\Inf$} \State \Return $\Inf$ \EndIf
+    \State $C\gets C+f\sum_{e\in Z}\operatorname{cost}(e)$
+    \State Subtract $f$ from each cycle edge and add $f$ to its reverse edge
+  \EndWhile
+  \State \Return $C$
+\EndFunction
+\end{pseudocode}
+구현은 모든 정점의 거리값을 0으로 초기화한 뒤 Bellman--Ford의 longest-path 방향으로
+양의 잔여 용량이 있는 간선을 반복 완화한다.
+정점 수만큼 반복한 마지막 순회에서도 갱신이 발생하면 predecessor를 정점 수만큼
+거슬러 순환 내부로 들어간 뒤, 같은 정점으로 돌아올 때까지 간선을 모아 $Z$를 얻는다.
+
+\subsection{Sapa Max-Span}
+\label{sec:maxspan}
+Sapa는 temporal planning graph에서 시간에 따른 goal reachability와 cost를 전파한다~\cite{sapa2001,sapa2003}.
+여기서 Max-Span은 \textbf{Maximum Span}이며, nominal TRPG가 각 최종 goal에 기록한
+최초 도달 시각 중 가장 늦은 값을 사용한다. 현재 시각을 빼서 잔여 시간으로 평가한다.
+\[
+   H_{\mathrm{maxspan}}=\phi\left(\max_{g\in G}(T_g-t)\right).
+\]
+Goal별 reachability 표에서 값을 읽을 수 있으므로 backward plan extraction을 수행하지 않는다.
+
+\begin{pseudocode}{Sapa Max-Span}{alg:maxspan}
+\Function{SapaMaxSpan}{$s,\mathcal N$}
+  \State $\Gamma\gets$ \Call{ExpandTRPG}{$s,\mathcal N,Q,\mathrm{false}$}
+  \If{$\Gamma$ is unreachable} \State \Return $0$ \EndIf
+  \State $z\gets0$
+  \ForAll{$g\in G$} \State $z\gets\max(z,T_g-t)$ \EndFor
+  \State \Return $\phi(z)$
+\EndFunction
+\end{pseudocode}
+
+\subsection{Sum of Goal Times}
+\label{sec:sumspan}
+Sapa의 goal별 도달 시각 계산~\cite{sapa2003}에 합산을 적용한 실험용 변형이다.
+Sapa Max-Span과 같은 nominal TRPG에서 $T_g$를 읽고 각 goal의 잔여 시간을 더한다.
+\[
+   H_{\mathrm{sumspan}}=\phi\left(\sum_{g\in G}(T_g-t)\right).
+\]
+공통 achiever로 지원되는 goal이나 동시에 성립하는 goal도 각자 합산 항을 갖는다.
+이 수식은 goal별 도달 시간의 합을 정의하며, 최종 goal을 함께 충족하는 시각의 추정에는 Max-Span을 사용한다.
+
+\begin{pseudocode}{Sum of Goal Times}{alg:sumspan}
+\Function{SumOfGoalTimes}{$s,\mathcal N$}
+  \State $\Gamma\gets$ \Call{ExpandTRPG}{$s,\mathcal N,Q,\mathrm{false}$}
+  \If{$\Gamma$ is unreachable} \State \Return $0$ \EndIf
+  \State $z\gets0$
+  \ForAll{$g\in G$} \State $z\gets z+(T_g-t)$ \EndFor
+  \State \Return $\phi(z)$
+\EndFunction
+\end{pseudocode}
+
+\subsection{Window-Aware Length}
+\label{sec:window-length}
+OPTIC의 relaxed plan length와 LPG-td의 time window 처리를 연결해 정의한 실험용 변형이다~\cite{optic2012,lpg2005,lpg2006}.
+Algorithm~\ref{alg:window-plan}에서 최종 goal과 중간 goal deadline의 achiever를 추적하고,
+선택한 snap step 수 $W$를 구한다.
+\[
+   W=|P|,\qquad H_{\mathrm{window}}=\phi(W).
+\]
+예정된 TIL의 end가 필요한 literal을 제공했다면 그 step도 $P$에 포함된다.
+Time window 배치는 graph 탐색과 achiever 선택에 영향을 준다.
+$W$가 같은 두 계획의 정규화 점수는 같다.
+
+\begin{pseudocode}{Window-Aware Length}{alg:window-length}
+\Function{WindowAwareLength}{$s,\mathcal N$}
+  \State $\mathcal R\gets$ \Call{WindowRelaxedPlan}{$s,\mathcal N$}
+  \If{$\mathcal R$ failed} \State \Return $0$ \EndIf
+  \State $W\gets|\operatorname{Steps}(\mathcal R)|$
+  \State \Return $\phi(W)$
+\EndFunction
+\end{pseudocode}
+
+\subsection{Sapa Sum-Duration}
+\label{sec:duration}
+Sapa에서 relaxed plan에 포함된 action duration을 합하는 방식~\cite{sapa2001}을
+time window를 반영한 plan에 적용한다.
+선택된 고유 end snap step 가운데 일반 durative action에 해당하는 것만 합산한다.
+$u_a$는 이미 실행 중인 action의 start 시각 하한이다.
+\[
+  U_a=
+  \begin{cases}
+    d_a, & \text{아직 시작하지 않은 action},\\
+    \max(0,u_a+d_a-t), & \text{이미 실행 중인 action},
+  \end{cases}
+  \qquad U=\sum_a U_a,\qquad H_{\mathrm{duration}}=\phi(U).
+\]
+동시 실행되는 두 action도 각각 $U$에 기여한다.
+TIL이나 goal deadline을 표현하는 고정 시각 이벤트의 duration은 제외한다.
+
+\begin{pseudocode}{Sapa Sum-Duration}{alg:duration}
+\Function{SapaSumDuration}{$s,\mathcal N$}
+  \State $\mathcal R\gets$ \Call{WindowRelaxedPlan}{$s,\mathcal N$}
+  \If{$\mathcal R$ failed} \State \Return $0$ \EndIf
+  \State $U\gets0$
+  \ForAll{unique ordinary end steps $(\lambda,a_{\mathrm e})$ in $\mathcal R$}
+    \If{the selected end is supported by a start in the execution prefix}
+      \State $U\gets U+\max(0,u_a+d_a-t)$
+    \Else
+      \State $U\gets U+d_a$
+    \EndIf
+  \EndFor
+  \State \Return $\phi(U)$
+\EndFunction
+\end{pseudocode}
+
+\subsection{Length \Product{} Slack}
+\label{sec:work-slack}
+Window-Aware Length와 Sapa Min-Slack에서 정의한 두 점수를 곱하는 실험용 결합이다.
+각 항의 출발점은 OPTIC의 relaxed plan length와 Sapa의 deadline 평가다~\cite{optic2012,sapa2001,sapa2003}.
+하나의 window-aware relaxed plan에서 $W$와 $S$를 함께 구한다.
+\[
+       H_{\mathrm{Length}\times\mathrm{Slack}}=\phi(W)\psi_D(S).
+\]
+$W$가 같으면 $S$가 큰 계획을 높게 평가하고, $S$가 같으면 $W$가 작은 계획을 높게 평가한다.
+
+\begin{pseudocode}{Length \Product{} Slack}{alg:work-slack}
+\Function{LengthTimesSlack}{$s,\mathcal N$}
+  \State $\mathcal R\gets$ \Call{WindowRelaxedPlan}{$s,\mathcal N$}
+  \If{$\mathcal R$ failed} \State \Return $0$ \EndIf
+  \State $W\gets|\operatorname{Steps}(\mathcal R)|$
+  \State $S\gets\min\{D_j-T_j:(i_j,D_j,T_j)\in\mathcal R,\ D_j<\Inf\}$
+  \State \Return $\phi(W)\psi_D(S)$
+\EndFunction
+\end{pseudocode}
+
+\subsection{Length \Product{} Threats}
+\label{sec:work-threats}
+Window-Aware Length와 LPG-td Threats를 결합한다.
+OPTIC과 LPG-td가 사용하는 계획 길이와 time threat에 근거해 정의한 실험용 수식이다~\cite{optic2012,lpg2006}.
+\[
+       H_{\mathrm{Length}\times\mathrm{Threats}}=\phi(W)\phi(M).
+\]
+같은 $W$에서 위반 작업 수 $M$이 많을수록 평가가 낮아지고, $M=0$이면 $\phi(W)$를 반환한다.
+
+\begin{pseudocode}{Length \Product{} Threats}{alg:work-threats}
+\Function{LengthTimesThreats}{$s,\mathcal N$}
+  \State $\mathcal R\gets$ \Call{WindowRelaxedPlan}{$s,\mathcal N$}
+  \If{$\mathcal R$ failed} \State \Return $0$ \EndIf
+  \State $W\gets|\operatorname{Steps}(\mathcal R)|$
+  \State $M\gets|\{i_j:(i_j,D_j,T_j)\in\mathcal R,\ D_j<\Inf,\ T_j>D_j\}|$
+  \State \Return $\phi(W)\phi(M)$
+\EndFunction
+\end{pseudocode}
+
+\subsection{Length \Product{} TIL-Relaxed}
+\label{sec:work-til}
+Window-Aware Length와 TIL-Relaxed를 결합한다.
+OPTIC의 길이 기준과 TIL-Relaxed의 duration 조정량에서 출발한 실험용 수식이다~\cite{optic2012,til2018}.
+같은 relaxed plan에서 $W$를 세고, 그 plan의 시간 제약망으로 $C$를 구한다.
+\[
+       H_{\mathrm{Length}\times\mathrm{TIL}}=\phi(W)\phi(C).
+\]
+$C=0$이면 $\phi(W)$를 반환한다. 고정 제약끼리 충돌해 $C=\Inf$이면 0을 반환한다.
+
+\begin{pseudocode}{Length \Product{} TIL-Relaxed}{alg:work-til}
+\Function{LengthTimesTILRelaxed}{$s,\mathcal N$}
+  \State $\mathcal R\gets$ \Call{WindowRelaxedPlan}{$s,\mathcal N$}
+  \If{$\mathcal R$ failed} \State \Return $0$ \EndIf
+  \State $W\gets|\operatorname{Steps}(\mathcal R)|$
+  \State $E\gets$ \Call{TemporalConstraints}{$\mathcal R,\mathcal N$}
+  \State $C\gets$ \Call{MinimumDurationChange}{$E$}
+  \State \Return $\phi(W)\phi(C)$
+\EndFunction
+\end{pseudocode}
+

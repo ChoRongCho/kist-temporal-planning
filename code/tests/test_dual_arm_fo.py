@@ -12,19 +12,16 @@ from validate_fo_plan import parse, section
 
 class DualArmFOTest(unittest.TestCase):
     def cafe_plan(self, instance):
-        fast, held, slow = {1: ('cup1', 'cup1', 'cup1'),
-                            2: ('cup1', 'cup1', 'cup2'),
-                            3: ('cup1', 'cup2', 'cup3')}[instance]
+        held, slow = {1: ('cup1', 'cup1'), 2: ('cup1', 'cup2'),
+                      3: ('cup2', 'cup3')}[instance]
         # Integer timestamps are a witness schedule, not a new timing grid.
         return '\n'.join([
             '0: (pick-spoon left spoon1) [1]',
-            f'2: (stir-fast left spoon1 {fast}) [2]',
-            f'5: (hold-cup right {held}) [8]',
-            f'6: (stir-fast-held left spoon1 {held}) [2]',
-            f'9: (stir-slow left spoon1 {slow}) [6]',
-            f'16: (stir-slow-task left spoon1 {slow}) [6]',
-            f'17: (prepare-napkin right {slow}) [3]',
-            '23: (return-spoon left spoon1) [1]',
+            f'2: (hold-cup right {held}) [8]',
+            f'3: (stir-fast-held left spoon1 {held}) [2]',
+            f'11: (stir-slow-task left spoon1 {slow}) [6]',
+            f'12: (prepare-napkin right {slow}) [3]',
+            '18: (return-spoon left spoon1) [1]',
         ]) + '\n'
 
     def validate_cafe(self, instance, text):
@@ -39,32 +36,31 @@ class DualArmFOTest(unittest.TestCase):
             with self.subTest(instance=instance):
                 result = self.validate_cafe(instance, self.cafe_plan(instance))
                 self.assertTrue(result['concurrency_observed'])
-                self.assertEqual(result['action_count'], 8)
+                self.assertEqual(result['action_count'], 6)
 
     def test_cup_support_cannot_end_before_fast_held(self):
-        text = self.cafe_plan(1).replace('6: (stir-fast-held', '14: (stir-fast-held')
+        text = self.cafe_plan(1).replace('3: (stir-fast-held', '8.5: (stir-fast-held')
         with self.assertRaises(AssertionError):
             self.validate_cafe(1, text)
 
     def test_napkin_can_finish_after_slow_task(self):
-        text = self.cafe_plan(1).replace('17: (prepare-napkin', '21: (prepare-napkin')
+        text = self.cafe_plan(1).replace('12: (prepare-napkin', '16: (prepare-napkin')
         self.assertEqual(self.validate_cafe(1,text)['status'],'replayed')
 
     def test_napkin_can_be_prepared_before_any_stirring(self):
-        text=self.cafe_plan(1).replace('17: (prepare-napkin','0: (prepare-napkin')
+        text = self.cafe_plan(1).replace('12: (prepare-napkin', '0: (prepare-napkin')
+        text = text.replace('2: (hold-cup', '4: (hold-cup').replace('3: (stir-fast-held', '5: (stir-fast-held')
         self.assertEqual(self.validate_cafe(1,text)['status'],'replayed')
 
     def test_spoon_can_be_put_down_and_picked_up_mid_work(self):
         text='\n'.join(['0: (pick-spoon left spoon1) [1]',
-            '2: (stir-fast left spoon1 cup1) [2]',
-            '5: (hold-cup right cup1) [8]',
-            '6: (stir-fast-held left spoon1 cup1) [2]',
-            '9: (return-spoon left spoon1) [1]',
-            '11: (pick-spoon left spoon1) [1]',
-            '13: (stir-slow left spoon1 cup1) [6]',
-            '20: (stir-slow-task left spoon1 cup1) [6]',
+            '4: (hold-cup right cup1) [8]',
+            '5: (stir-fast-held left spoon1 cup1) [2]',
+            '8: (return-spoon left spoon1) [1]',
+            '10: (pick-spoon left spoon1) [1]',
+            '12: (stir-slow-task left spoon1 cup1) [6]',
             '0: (prepare-napkin right cup1) [3]',
-            '27: (return-spoon left spoon1) [1]'])+'\n'
+            '19: (return-spoon left spoon1) [1]'])+'\n'
         self.assertEqual(self.validate_cafe(1,text)['status'],'replayed')
 
     def test_barman_can_measure_in_another_shot_in_either_recipe_order(self):
@@ -95,7 +91,7 @@ class DualArmFOTest(unittest.TestCase):
             self.validate_cafe(1, text)
 
     def test_shared_spoon_does_not_allow_two_stirs(self):
-        text = self.cafe_plan(1).replace('9: (stir-slow', '7: (stir-slow')
+        text = self.cafe_plan(1).replace('11: (stir-slow-task', '4: (stir-slow-task')
         with self.assertRaises(AssertionError):
             self.validate_cafe(1, text)
 

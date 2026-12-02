@@ -80,11 +80,10 @@ def check(domain, problem, plan):
         assert all((body[1] if body[0] == 'not' else body)[0] != 'cup-on-table'
                    for fields in schemas.values() for _, _, body in fields[':effect'][1:])
         expected = collections.Counter()
-        for action, request in [('stir-fast', 'fast-requested'),
-                                ('stir-fast-held', 'fast-held-requested'),
-                                ('stir-slow', 'slow-requested'),
-                                ('stir-slow-task', 'slow-task-requested')]:
-            expected.update((action, f[1]) for f in initial if f[0] == request)
+        for action in schemas:
+            if action.startswith('stir-'):
+                request = action.removeprefix('stir-') + '-requested'
+                expected.update((action, f[1]) for f in initial if f[0] == request)
         actual = collections.Counter((r['action'], r['args'][-1]) for r in rows
                                      if r['action'].startswith('stir-'))
         assert actual == expected, ('all requested jobs exactly once', actual, expected)
@@ -95,7 +94,7 @@ def check(domain, problem, plan):
                            for h in rows), ('missing cup support', row)
         assert overlaps, 'Cafe must include arm overlap'
         checks += ['cup-on-table remains true despite redundant goal removal',
-                   'all four requested stir jobs', 'fast-held inside cup support',
+                   'all requested stir jobs', 'fast-held inside cup support',
                    'napkin preparation is independent of stirring']
     result.update(dual_arm_checks=checks, concurrent_pairs=overlaps,
                   concurrency_observed=bool(overlaps))

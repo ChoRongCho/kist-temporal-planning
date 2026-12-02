@@ -1,0 +1,70 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper,onecolumn]{article}
+
+\usepackage[margin=25mm]{geometry}
+\usepackage{fontspec}
+\IfFileExists{kotex.sty}{%
+  \usepackage{kotex}
+  \setmainhangulfont{NanumMyeongjo}
+  \setsanshangulfont{NanumGothic}
+}{%
+  \setmainfont{NanumMyeongjo}[
+    ItalicFont=NanumMyeongjo,ItalicFeatures={FakeSlant=0.16}
+  ]
+  \setsansfont{NanumGothic}
+  \XeTeXlinebreaklocale "ko"
+  \XeTeXlinebreakskip=0pt plus 1pt
+}
+\setmonofont{Noto Sans Mono CJK KR}[Scale=MatchLowercase]
+\usepackage{amsmath,amssymb,booktabs,tabularx,array}
+\usepackage{needspace,float,algorithm,algpseudocode}
+\usepackage[table]{xcolor}
+\usepackage[unicode]{hyperref}
+\usepackage{bookmark}
+\definecolor{ReferenceBlue}{HTML}{164B8E}
+\definecolor{TableHeader}{HTML}{E9F0F7}
+\hypersetup{
+  pdftitle={Temporal Planning Heuristics},
+  linktoc=all,bookmarksnumbered=true,colorlinks=true,
+  linkcolor=black,citecolor=ReferenceBlue,urlcolor=ReferenceBlue
+}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\bookmarksetup{depth=3}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\contentsname}{목차}
+\renewcommand{\tablename}{표}
+\renewcommand{\refname}{참고문헌}
+\floatname{algorithm}{Algorithm}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\Inf}{+\infty}
+\DeclareMathOperator{\timeof}{time}
+\newcommand{\Product}{\texorpdfstring{\(\times\)}{×}}
+\newenvironment{pseudocode}[2]{%
+  \begin{algorithm}[H]\caption{#1}\label{#2}\small
+  \let\textsc\textsf
+  \begin{algorithmic}[1]%
+}{\end{algorithmic}\end{algorithm}}
+
+\title{Temporal Planning Heuristics}
+\author{}
+\date{2026년 12월 2일}
+
+\begin{document}
+\maketitle
+
+TP-MCTS의 leaf evaluation을 비교할 때 사용한 temporal heuristic 13개의 정의와 계산 절차를 정리한다.
+각 절에는 원논문에서 사용한 아이디어, C++에서 실제로 계산하는 수식, 구현에 옮길 수 있는 pseudocode를 제시한다.
+공통으로 사용하는 temporal relaxed planning graph, relaxed plan extraction, time window 처리,
+duration bound 완화도 별도 알고리즘으로 정의한다.
+
+\tableofcontents
+
+\input{section/01_temporal_model}
+\input{section/02_common_algorithms}
+\input{section/03_heuristic_definitions}
+\input{section/04_comparison}
+
+\Needspace{9\baselineskip}
+\input{references}
+\end{document}

@@ -1,4 +1,4 @@
-; FO counterpart of the supplied typed input; task facts/goals/durations retained.
+; FO counterpart of the supplied typed input; ordinary fast and slow requests removed.
 ; cup-on-table is immutable true; its redundant goal is omitted for bundled OPTIC.
 (define (problem cafe-fo-p1)
   (:domain cafe-fo)
@@ -11,13 +11,9 @@
     (spoon-on-table spoon1)
     (cup-on-table cup1)
     (cup-idle cup1)
-    (fast-requested cup1)
-    (fast-pending cup1)
     (fast-held-requested cup1)
     (fast-held-pending cup1)
     (hand-supportable cup1)
-    (slow-requested cup1)
-    (slow-pending cup1)
     (slow-task-requested cup1)
     (slow-task-pending cup1)
     (napkin-pending cup1)
@@ -34,9 +30,7 @@
     (hand-idle right)
     (spoon-on-table spoon1)
     (cup-idle cup1)
-    (stirred-fast cup1)
     (stirred-fast-held cup1)
-    (stirred-slow cup1)
     (stirred-slow-task cup1)
     (napkin-ready cup1)
   ))
