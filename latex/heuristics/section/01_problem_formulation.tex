@@ -1,0 +1,281 @@
+\section{Problem Formulation}
+\label{sec:problem-formulation}
+
+Temporal planning에서는 \textbf{어떤 action을 실행할지}와
+\textbf{각 action을 언제 시작할지}를 함께 결정한다.
+두 action이 각각 실행 가능해도, 한 action의 effect가 다른 action의 실행 중 조건을 깨뜨리면
+두 action을 겹쳐 실행할 수 없다.
+먼저 주어진 action과 시간 제약으로부터 유효한 plan을 정의한다.
+그다음 action의 결과가 확률적으로 바뀌는 문제에서 policy가 무엇을 결정하는지 살펴본다.
+
+\subsection{State, Actions, and Goals}
+Action의 실행 가능성을 판단하려면 현재 무엇이 참인지, action이 언제 어떤 조건을 요구하는지,
+실행하면 무엇이 바뀌는지 알아야 한다. 이 정보를 초기 조건 및 목표와 묶어 하나의 planning problem으로 표현한다.
+
+강의에서 사용하는 결정론적 propositional temporal planning 문제는 다음과 같다.
+\begin{equation}
+  \Pi_{\mathrm{det}}=
+  (\mathcal P,\mathcal A,s_0,G,\mathcal T,\mathcal D,D_{\mathrm{hard}}).
+  \label{eq:temporal-problem}
+\end{equation}
+$\mathcal P$는 grounded proposition의 집합이고, $s_0\subseteq\mathcal P$는
+시각 $0$에 참인 proposition의 집합이다.
+임의의 state $s$에서 $p\in s$이면 $p$가 참이고, $p\notin s$이면 $\neg p$가 참이다.
+$p$와 $\neg p$를 각각 positive literal과 negative literal이라 한다.
+$s\models C$는 집합 $C$의 모든 literal이 $s$에서 참이라는 뜻이다.
+이 문서에서 $G\subseteq\mathcal P$는 최종 goal conjunction이므로 $s\models G$는 $G\subseteq s$와 같다.
+$\mathcal T$는 예정된 Timed Initial Literal의 집합,
+$\mathcal D$는 시각이 지정된 중간 goal 조건의 집합이다.
+$D_{\mathrm{hard}}$는 task 전체의 hard deadline이며, 생략된 경우 $\Inf$로 둔다.
+
+$\mathcal A$의 각 grounded durative action $a$에는 duration $d_a$와
+다섯 가지 조건 및 effect 집합을 지정한다. 이 문서는 duration이 미리 정해져 있고
+action effect는 두 endpoint에서 발생하는 모델을 다룬다~\cite[sec.~8]{pddl21}\cite[sec.~4]{tpmcts2025}.
+\begin{equation}
+  a=\bigl(P_{\mathrm{s}}(a),P_{\mathrm{o}}(a),P_{\mathrm{e}}(a),
+           E_{\mathrm{s}}(a),E_{\mathrm{e}}(a),d_a\bigr).
+  \label{eq:durative-action}
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{Durative action의 조건과 effect}\label{tab:action-model}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}p{.21\linewidth}p{.24\linewidth}Y@{}}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Notation} & \textbf{When} & \textbf{Definition}\\
+\midrule
+$P_{\mathrm{s}}(a)$ & At start & Start effect를 적용하기 전에 만족해야 하는 조건.\\
+$P_{\mathrm{o}}(a)$ & Over all & Start와 end 사이의 열린 구간 전체에서 유지해야 하는 조건.\\
+$P_{\mathrm{e}}(a)$ & At end & End effect를 적용하기 전에 만족해야 하는 조건.\\
+$E_{\mathrm{s}}(a)$ & Start effect & 시작할 때 state에 적용하는 변화.\\
+$E_{\mathrm{e}}(a)$ & End effect & 종료할 때 state에 적용하는 변화.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Effect $E$를 적용할 때는 삭제 집합 $\mathrm{Del}(E)$을 빼고
+추가 집합 $\mathrm{Add}(E)$을 합친다.
+\begin{equation}
+  F(s,E)=(s\setminus\mathrm{Del}(E))\cup\mathrm{Add}(E).
+  \label{eq:effect-update}
+\end{equation}
+예를 들어 end effect에만 들어 있는 literal은 해당 action의 end에서 지원된다.
+뒤따르는 action이 그 literal을 start condition으로 요구하면, 두 endpoint의 순서가 결정된다.
+
+\subsection{Timed Initial Literals and Goal Deadlines}
+\label{sec:til-def}
+시간에 따라 state가 바뀌는 경우와, 지정 시각에 조건을 만족해야 하는 경우를 구분한다.
+둘 다 시각이 주어지지만 전자는 state transition이고 후자는 plan validity를 검사하는 조건이다.
+
+\textbf{TIL}은 \textbf{Timed Initial Literal}의 약자다.
+PDDL 2.2에서 TIL $(\ell,\tau)\in\mathcal T$는 문제에 미리 주어진
+결정론적이고 조건 없는 외생 이벤트다.
+$\tau>0$에 해당 literal이 참이 되도록 state를 갱신하며,
+그 시각까지 어떤 action을 선택했는지와 관계없이 발생한다~\cite[sec.~3.2]{pddl22}.
+해당 TIL 한 건을 적용하면 state는 다음과 같이 바뀐다.
+\[
+  s(\tau^+)=
+  \begin{cases}
+    s(\tau^-)\cup\{p\}, & \ell=p,\\
+    s(\tau^-)\setminus\{p\}, & \ell=\neg p.
+  \end{cases}
+\]
+여기서 $s(\tau^-)$와 $s(\tau^+)$는 각각 같은 시각의 사건 적용 직전과 직후의 state다.
+일반 action이 값을 바꾸지 않는 proposition의 경우 초기값과 TIL을 시각순으로 읽으면
+literal $\ell$의 \textbf{time window} 집합 $\mathcal W(\ell)$을 얻을 수 있다.
+Action이 이 literal을 자신의 전체 duration 동안 요구하면,
+시작점과 끝점 사이의 열린 구간을 해당 window 안에 배치해야 한다.
+Start condition으로만 요구한다면 start가 일어나는 시각의 진릿값을 검사한다.
+
+중간 goal deadline $(g_j,D_j)\in\mathcal D$는 지정 시각 $D_j$의 조건 검사다.
+여기서는 $s(D_j^-)\models g_j$를 요구한다. 따라서 $D_j$ 전에 $g_j$를 한 번 달성했더라도
+검사 직전에 거짓이면 조건을 위반한다.
+$D_{\mathrm{hard}}$는 전체 task의 성공에 적용되는 시각 상한이고,
+$D_j$는 개별 조건을 검사하는 시각이다.
+
+\subsection{A Valid Temporal Plan}
+\label{sec:valid-plan}
+Plan의 출력은 action 이름과 각 실행의 시작 시각이다.
+시작 시각에 duration을 더하면 end가 결정된다.
+Action들의 실제 실행 구간이 겹칠 수 있는지는 state transition과 시간 제약으로 판정한다.
+
+Action occurrence $i$에 action $a_i$와 시작 시각 $u_i$를 배정한
+$\sigma=\langle(a_i,u_i)\rangle_{i=1}^m$를 temporal plan이라 하자.
+종료 시각은 $v_i=u_i+d_{a_i}$이다.
+실행 trace는 $s_0$에서 시작하여 action의 start와 end, 그리고 TIL의 시각순으로 state를 갱신한다.
+이 절의 결정론적 모델에서 plan의 유효성을 판단하는 조건은 다음과 같다~\cite[sec.~8, defs.~19--20]{pddl21}\cite[sec.~3.2]{pddl22}.
+\begin{enumerate}
+  \item 각 action의 start 및 end 직전에 해당 조건이 성립한다.
+  \[
+    s(u_i^-)\models P_{\mathrm{s}}(a_i),\qquad
+    s(v_i^-)\models P_{\mathrm{e}}(a_i).
+  \]
+  \item 다른 action과 TIL의 효과를 포함한 실행 trace에서, 모든 occurrence의
+  over-all condition이 실행 중에 성립하고, 같은 시각의 endpoint들은 적용하는
+  temporal semantics의 간섭 규칙을 만족한다.
+  \[
+    s(\tau)\models P_{\mathrm{o}}(a_i)
+    \qquad\text{for every }\tau\in(u_i,v_i).
+  \]
+  \item 지정된 중간 goal 조건을 각 검사 시각에서 만족한다.
+  모든 예정 action의 종료 및 모델이 요구하는 시각별 조건 검사를 마친 시점
+  $t_f$에서 $s(t_f)\models G$이고 $t_f\le D_{\mathrm{hard}}$이다.
+\end{enumerate}
+PDDL 2.1에서 같은 시각의 한 endpoint가 다른 endpoint가 읽는 proposition을 변경하면
+두 endpoint는 간섭한다. 예를 들어 한 action이 종료하면서 $p$를 추가하고,
+다른 action이 시작하면서 $p$를 읽어야 한다면 종료 effect가 먼저 발생해야 한다.
+이를 \emph{no moving targets} 규칙이라 한다~\cite[secs.~5, 7]{pddl21}.
+
+이 문서의 offline 예제에서는 위 조건을 만족하는 plan을 찾는 것이 목적이다.
+Makespan 최소화까지 요구하는 경우에는 유효한 plan 사이에서 $\max_i v_i$를 최소화하는
+별도의 objective를 지정한다.
+
+\subsection{Worked Example}
+\label{sec:worked-example}
+두 개의 가상 action으로 시작 시각, concurrency, deadline의 관계를 확인한다.
+$A$는 6초가 걸리고 end effect로 $g_A$를 만든다.
+$B$는 3초가 걸리고 end effect로 $g_B$를 만든다.
+초기 상태에서 두 action을 시작할 수 있고 서로의 조건을 깨는 effect가 없다고 하자.
+$G=\{g_A,g_B\}$이고 $D_{\mathrm{hard}}=8$초다.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.64cm,font=\small]
+  \draw[-stealth] (0,0) -- (8.75,0) node[right] {시각 (초)};
+  \foreach \t in {0,...,8}
+    \draw (\t,.08) -- (\t,-.08) node[below=2pt] {\t};
+  \draw[densely dashed,ReferenceBlue] (8,.15) -- (8,3.38);
+  \node[anchor=west,ReferenceBlue] at (8,3.42) {$D_{\mathrm{hard}}$};
+  \node[anchor=east] at (-.12,2.53) {Action $A$};
+  \node[anchor=east] at (-.12,1.23) {Action $B$};
+  \draw[fill=TableHeader,draw=ReferenceBlue] (1,2.23) rectangle (7,2.83);
+  \draw[fill=TableHeader,draw=ReferenceBlue] (3,.93) rectangle (6,1.53);
+  \node at (4,2.53) {$[1,7]$};
+  \node at (4.5,1.23) {$[3,6]$};
+  \node[anchor=west] at (7.04,2.53) {$g_A$};
+  \node[anchor=west] at (6.04,1.23) {$g_B$};
+\end{tikzpicture}
+\caption{두 action의 duration과 end effect. 두 구간은 시각 3부터 6까지 겹친다.}
+\label{fig:worked-timeline}
+\end{figure}
+
+그림~\ref{fig:worked-timeline}에서 $B$의 effect는 6초, $A$의 effect는 7초에 성립한다.
+삭제 효과가 없으므로 최종 goal은 7초에 함께 성립하고 8초 이내에 작업을 마친다.
+이제 $g_A$를 $B$의 start condition에 추가해 보자.
+$B$는 $A$의 end effect가 나온 뒤에 시작해야 하므로, $A$를 1초에 시작하면
+$B$의 종료 시각은 10초보다 늦다.
+$A$를 시각 0으로 앞당겨도 $6+3=9$초가 필요하다.
+따라서 새 선행 조건을 추가한 문제는 8초 안에 해결할 수 없다.
+
+\subsection{Stochastic Temporal Planning}
+결과가 확률적이면 같은 action을 같은 시각에 실행하더라도 여러 다음 state가 가능하다.
+따라서 의사결정의 출력은 실행 중에 확인한 state에 따라 다음에 할 일을 정하는 \textbf{policy}가 된다.
+TP-MCTS가 다루는 goal-oriented CoMDP+는 Concurrent Markov Decision Process
+(CoMDP)를 확장한 모델이다. Concurrent durative action과
+확률적 start/end effect를 갖는 완전관측 모델이다~\cite[secs.~4--5]{tpmcts2025}.
+
+각 endpoint의 적용 가능한 effect context $c$에
+결과 $o_k$와 확률 $p_k=P(o_k\mid c)$가 주어진다.
+$p_k\ge0$이고 $\sum_k p_k=1$이다.
+표본 추출한 결과 $o_k$의 effect와 endpoint에서 항상 적용하는 effect를 합쳐 $E_{o_k}$라 하자.
+이를 식~\eqref{eq:effect-update}에 넣으면 다음 state를 얻는다.
+하나의 effect context를 가진 endpoint $a_\eta$에서 서로 다른 결과가
+같은 state $s'$를 만들면 그 결과들의 확률을 더한다.
+\[
+  P(s'\mid s,a_\eta)=\sum_{k\,:\,F(s,E_{o_k})=s'}p_k,
+  \qquad \eta\in\{\mathrm{s},\mathrm{e}\}.
+\]
+고정 duration $d_a$는 어떤 결과가 나와도 유지된다.
+결과를 하나에 확률 1로 두면 해당 endpoint의 결정론적 효과를 표현할 수 있다.
+
+Decision state $x_t$에는 관측된 state $s(t)$, 현재 model time $t$,
+진행 중인 action과 그 endpoint의 시간 제약을 포함한다.
+정해진 시각의 effect와 검사도 문제 정의에서 읽을 수 있다.
+Policy는 주어진 $x_t$에서 다음에 실행할 수 있는 action과 그 실행 시각을 정한다.
+\[
+   \pi(x_t)=(a^\star,t^\star),\qquad t^\star\ge t.
+\]
+Goal-oriented 설정의 objective는 실행 모델이 정한 성공 조건을 만족할 확률을 최대화하는 것이다.
+\begin{equation}
+   \max_{\pi}\ \mathbb P_{\pi}\bigl(\mathsf{Success}\bigr).
+   \label{eq:policy-objective}
+\end{equation}
+$\mathsf{Success}$는 원래 temporal constraint를 지키는 실행에서
+$D_{\mathrm{hard}}$ 이내에 goal에 도달했다는 사건이다.
+앞 절의 offline 예제는 모든 action을 끝낸 뒤 최종 goal을 검사했다.
+TP-MCTS 논문에서는 진행 중인 action이 있어도 $s(t)\models G$가 되면 goal에 도달했다고 판정한다.
+앞으로도 검사해야 할 조건을 성공 판정에 포함하려는 모델에서는
+해당 검사의 완료를 goal 조건에 반영할 수 있다~\cite[sec.~5]{tpmcts2025}.
+
+\subsection{Snap Actions and the STN}
+\label{sec:stn-model}
+시간이 지정된 endpoint를 하나씩 탐색하면서도 concurrency를 허용하려면,
+어떤 endpoint가 먼저 일어나야 하는지와 둘 사이에 얼마만큼의 시간이 필요한지를 함께 저장해야 한다.
+TP-MCTS는 durative action을 start snap $a_{\mathrm{s}}$와 end snap $a_{\mathrm{e}}$로 컴파일하고,
+실행 경로의 시각 제약을 Simple Temporal Network (STN) $\mathcal N$에 추가한다~\cite[sec.~5.1]{tpmcts2025}.
+
+STN은 두 시각 변수의 차이에 하한과 상한을 둔다~\cite{stn1991}.
+\[
+  l_{ij}\le x_j-x_i\le u_{ij},\qquad
+  x_{a_{\mathrm{e}}}-x_{a_{\mathrm{s}}}=d_a .
+\]
+두 번째 식은 duration을 고정한다.
+어떤 start가 다른 end effect를 소비한다면 두 endpoint의 선후관계를 제약으로 추가할 수 있다.
+STN에 일관된 시각 배정이 존재하는지 검사하면, 지금까지 만든 경로의 endpoint들이
+주어진 시간 제약을 함께 만족할 수 있는지 알 수 있다.
+TP-MCTS는 TIL을 시각 0에서 이미 시작한 고정 duration의 내부 action으로도 표현할 수 있다.
+발생 시각이 $\tau$라면 duration을 $\tau$로 두고 TIL을 end effect에 넣는다.
+같은 방식으로 컴파일된 시각별 goal 검사는 end condition에 들어간다~\cite[sec.~4, n.~2]{tpmcts2025}.
+
+\subsection{What the Heuristic Estimates}
+\label{sec:heuristic-target}
+탐색에서 새로 확장한 leaf node에는 실행 경로 끝의 state $s$와 STN $\mathcal N$이 있다.
+남은 일을 끝까지 탐색하면 더 정확한 평가를 얻을 수 있지만, 각 leaf에서 그렇게 계산하기는 어렵다.
+Temporal heuristic $H(s,\mathcal N)$은 남은 goal에 도달하는 시각,
+필요한 action 수, 시간 제약 위반량 등을 근사해 leaf의 평가값을 반환한다.
+그다음 TP-MCTS의 backup이 여러 경로의 평가값을 root의 후보 action에 반영한다~\cite[sec.~5]{tpmcts2025}.
+
+표~\ref{tab:notation}은 공통 알고리즘과 13개 휴리스틱에서 사용하는 기호다.
+진행 중인 action의 end를 평가할 때는 STN이 허용하는 가장 이른 종료 시각을 사용할 수 있다.
+이후의 수식에서 $D$는 휴리스틱에 전달하는 evaluation horizon을 뜻한다.
+$D_{\mathrm{hard}}$가 유한하면 그 값을 쓴다.
+전체 hard deadline이 없는 문제는 평가에만 사용하는 $D$를 설정할 수 있다.
+
+\begin{table}[H]
+\centering
+\caption{휴리스틱에서 공통으로 사용하는 Notation}\label{tab:notation}
+\small
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}p{.21\linewidth}Y@{}}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Notation} & \textbf{Definition}\\
+\midrule
+$s,\ \mathcal N,\ t$ & Leaf state, 경로의 STN, STN에서 얻는 leaf의 현재 시각 하한.\\
+$D,\ G,\ T_g$ & Evaluation horizon, 최종 goal 집합, literal $g$의 추정 최초 도달 시각.\\
+$\mathcal W(\ell)$ & TIL로 진릿값이 정해지는 literal $\ell$의 time window 목록.\\
+$\lambda=(\tau,k)$ & Relaxed graph의 layer. $\tau$는 model time, $k$는 같은 시각 안의 인과 순서.\\
+$H(s,\mathcal N)$ & TP-MCTS가 leaf에서 계산하는 평가값.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+PTRPG와 Temporal Landmark는 절대 goal 도달 시각 $T$를
+원 논문의 시간 정규화 함수로 변환한다~\cite[p.~8470]{tpmcts2025}.
+\begin{equation}
+F_D(T)=
+\begin{cases}
+1, & T=0,\\[2pt]
+\dfrac{1}{1+\exp(-1)\sqrt{T/(D+1-T)}}, & 0<T\le D,\\[6pt]
+0, & T>D.
+\end{cases}
+\label{eq:time-score}
+\end{equation}
+길이, 잔여 시간, 위반 수를 평가하는 방식에는 주로 $\phi(z)=1/(1+z)$를 사용하고,
+$\phi(\Inf)=0$으로 둔다. Sapa Min-Slack의 정규화는 해당 절에서 정의한다.
+다음 절에서는 이런 평가값의 입력으로 쓰이는 earliest goal time과 relaxed plan을
+어떻게 계산하는지 살펴본다.

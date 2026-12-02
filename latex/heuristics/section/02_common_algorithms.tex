@@ -1,128 +1,211 @@
 \section{Common Algorithms}
-Graph 확장과 relaxed plan extraction을 분리하면 어떤 휴리스틱이
-어떤 계산을 공유하는지 명확해진다. 여기서는 각 휴리스틱의 pseudocode에서
-호출하는 공통 절차를 먼저 정의한다.
+절~\ref{sec:valid-plan}에서는 시간 제약을 지키는 plan이 무엇인지 정의했다.
+이 절에서는 계획 전체를 탐색하지 않고 남은 일을 추정하는 방법을 다룬다.
+먼저 graph를 확장해 각 literal의 최초 도달 시각을 구한다.
+그 뒤 goal에서 시작해 그 literal을 지원한 action을 역추적하면 relaxed plan을 얻을 수 있다.
+
+\paragraph{Pseudocode conventions.}
+$\bot$은 값이 정해지지 않았거나 함수가 결과를 구하지 못했음을 뜻한다.
+$\langle\,\rangle$은 빈 순서열이고, $\|$는 순서열의 연결이다.
+$\langle z\in J:\dots\rangle$은 순서열 $J$에서 조건에 맞는 원소를 순서대로 꺼낸 목록이다.
+집합 연산에서 순서열은 그 원소의 집합으로 해석하며, 남은 원소를 순회할 때는 원래 순서를 따른다.
+$f[\cdot]\gets v$는 표 $f$의 모든 항목을 $v$로 초기화한다.
+Tuple을 받는 대입식의 $\cdot$은 사용하지 않는 성분이다.
+$\min\varnothing=\Inf$이며, tuple의 비교는 왼쪽 항목부터 하는 사전식 비교다.
+$\operatorname{first}$와 $\operatorname{last}$는 비어 있지 않은 순서열의 첫 번째와 마지막 원소를 반환한다.
+함수에서 사용하는 상수나 자료를 인수 목록에서 생략한 경우, 그 자료는 위에서 정의한 모델 입력에 속한다.
 
 \subsection{Temporal Relaxed Planning Graph}
 Planning graph의 layer별 도달 가능성~\cite{graphplan1997}에 delete relaxation을 적용하면,
 이미 얻은 literal의 도달 지원을 유지하면서 새 효과를 추가할 수 있다~\cite{ff2001}.
 Temporal Relaxed Planning Graph (TRPG)는 이 과정에 action duration을
 반영한다~\cite{trpg2008,popf2010,sapa2003}. 이 구현은 $p$와 $\neg p$의 지원을 각각 유지한다.
-시각 $\tau$의 효과는 동일 시각에서 causal index $k$만 증가시켜 전파할 수 있다.
-상위 시각으로 진행하는 경우는 duration이나 time window의 시작 시각 등 모델에 주어진 시간 제약에 따른다.
+Layer $(\tau,k)$의 두 성분은 model time과 같은 시각 안의 인과 순서이며,
+$\timeof(\tau,k)=\tau$로 표기한다.
+
+\paragraph{Snap actions and effect contexts.}
+$A$는 컴파일된 snap action을 모델 순서로 열거한 목록이다.
+$A_{\mathrm{s}},A_{\mathrm{e}},A_{\mathrm{noop}}\subseteq A$는 각각 start, end, no-op의 집합이고,
+$A_{\mathrm{fix}}\subseteq A_{\mathrm{e}}$는 시각 0에 시작된 외생 이벤트의 고정 시각 end 집합이다.
+Start $a$에 대응하는 end를 $a_{\mathrm e}$, end $a$에 대응하는 start를 $a_{\mathrm s}$라 쓴다.
+Start 및 end에서 $d_a$는 원래 durative action의 duration을 뜻한다.
+End $a$의 준비를 나타내는 보조 literal은 $r_a$다. End가 아닌 snap에는 $r_a=\bot$을 사용한다.
+$\mathcal L=\mathcal P\cup\{\neg p:p\in\mathcal P\}$는 signed literal의 전체 집합이며,
+$\mathcal L(s)=s\cup\{\neg p:p\in\mathcal P\setminus s\}$는 state $s$에서 참인 literal 집합이다.
+개별 literal $\ell$에 대해 $s\models\ell$은 $\ell\in\mathcal L(s)$를 뜻한다.
+
+$\operatorname{Pre}(a)$와 $E_a^{\mathrm{det}}$는 snap $a$의 조건과 결정론적 효과를
+signed literal로 나타낸 집합이다. $\mathcal C_a$는 $a$의 확률적 effect context 목록이다.
+각 context $c$에는 조건 $\operatorname{Pre}(c)$, 결과 목록 $O_c$,
+결과 확률 $P(o\mid c)$, 결과 $o$가 만드는 literal 집합 $E(o)$가 있다.
+$\operatorname{firstargmax}$는 최대값을 갖는 결과 중 목록의 첫 번째 원소를 반환한다.
 
 \paragraph{Nominal rules.}
-결정론적 graph에서 각 snap은 전제조건과 결정론적 효과를 가진 기본 규칙을 만든다.
-확률적 효과의 각 context $c$에는 최빈 결과
-$o_c^\star\in\arg\max_o P(o\mid c)$를 선택한 규칙을 별도로 만든다. 동률은 입력 순서로 처리한다.
-Context의 조건은 그 결과 규칙의 전제조건에 합친다.
-Start의 기본 규칙은 대응하는 end의 준비 정보를 duration 이후에 추가한다.
-고정 시각에 컴파일된 TIL의 start는 실행 prefix에 있으므로 graph에서 다시 생성하지 않는다.
+규칙 $q=(a,P_q,E_q,r_q)$는 snap $a=a(q)$, 전제조건 $P_q$,
+즉시 도달 효과 $E_q$, duration 뒤에 지원할 준비 literal $r_q$로 구성된다.
+$A_{\mathrm{pre}}=\{a\in A_{\mathrm{s}}:a_{\mathrm e}\in A_{\mathrm{fix}}\}$는
+이미 실행 prefix에 들어 있는 고정 시각 이벤트의 start 집합이다.
+아래에서 $Q$는 규칙을 생성 순서로 저장하는 목록이며,
+$P$는 현재 snap의 기본 전제조건, $r$은 기본 규칙의 준비 literal 또는 $\bot$이다.
+$o^\star$는 context에서 확률이 가장 높은 결과다.
+
 \begin{pseudocode}{Nominal rule construction}{alg:rules}
 \Function{NominalRules}{$A$}
-  \State $Q\gets\varnothing$
-  \ForAll{snap $a$ in $A$ except no-ops and fixed-time event starts}
-    \State $P\gets\operatorname{Pre}(a)$
-    \If{$a$ is an end snap}
-      \State $P\gets P\cup\{\operatorname{ready}(a)\}$
+  \State $Q\gets\langle\,\rangle$
+  \ForAll{$a\in A\setminus(A_{\mathrm{noop}}\cup A_{\mathrm{pre}})$}
+    \State $P\gets\operatorname{Pre}(a),\quad r\gets\bot$
+    \If{$a\in A_{\mathrm{e}}$}
+      \State $P\gets P\cup\{r_a\}$
     \EndIf
-    \State Add $(a,P,\operatorname{DetEffects}(a))$ to $Q$
-    \State For a start snap, attach the end readiness effect and duration to its base rule
-    \ForAll{nonempty effect contexts $c$ of $a$}
-      \State $o^\star\gets\operatorname{FirstArgMax}_{o} P(o\mid c)$
-      \State Add $(a,P\cup\operatorname{Pre}(c),\operatorname{Effects}(o^\star))$ to $Q$
+    \If{$a\in A_{\mathrm{s}}$}
+      \State $r\gets r_{a_{\mathrm e}}$
+    \EndIf
+    \State $Q\gets Q\mathbin{\|}\langle(a,P,E_a^{\mathrm{det}},r)\rangle$
+    \ForAll{$c\in\mathcal C_a:\ O_c\ne\langle\,\rangle$}
+      \State $o^\star\gets\operatorname{firstargmax}_{o\in O_c} P(o\mid c)$
+      \State $Q\gets Q\mathbin{\|}\langle(a,P\cup\operatorname{Pre}(c),E(o^\star),\bot)\rangle$
     \EndFor
   \EndFor
-  \State Discard rules with neither literal effects nor readiness effects
-  \State \Return $Q$
+  \State \Return $\langle q\in Q:\ E_q\ne\varnothing\ \lor\ r_q\ne\bot\rangle$
 \EndFunction
 \end{pseudocode}
 
 \paragraph{Earliest support propagation.}
-각 literal의 최초 layer $\lambda[\ell]$와 achiever를 기록한다.
-Start가 layer $(\tau,k)$에서 적용되면 일반 효과는 $(\tau,k+1)$부터,
-양의 duration을 갖는 end의 준비 정보는 $(\tau+d_a,0)$부터 지원된다.
-이미 실행 중인 end의 준비 정보는 STN에서 직접 초기화한다.
-고정 시각 end는 STN이 정한 시각 이후에 적용하지 않는다.
-Time window를 사용하는 graph는 window가 있는 literal을 relaxed reachability에 초기 제공한 뒤,
-그 literal이 요구되는 시각을 규칙별로 계산한다.
-전체 task deadline 이후까지 graph를 확장하는 것은 이 평가에서 위반량도 산출하기 위해서다.
+Graph record $\Gamma=(\lambda,\chi,\eta)$는 literal $\ell$의 최초 layer $\lambda[\ell]$,
+그 achiever $\chi[\ell]$, 규칙 $q$가 적용된 layer $\eta[q]$를 담는다.
+$Q$는 Algorithm~\ref{alg:rules}에서 얻고, $\mathcal L^+=\mathcal L\cup\{r_a:a\in A_{\mathrm e}\}$로 둔다.
+$A_{\mathcal N}\subseteq A_{\mathrm e}$는 STN에서 처리할 end 집합이며,
+그 end $a$의 시작과 종료 시각 하한은 각각 $\underline u_a,\underline v_a$다.
+$\tau_a^{\mathrm{fix}}=\underline v_a$ if $a\in A_{\mathcal N}\cap A_{\mathrm{fix}}$이고,
+그 외의 경우 $\tau_a^{\mathrm{fix}}=\Inf$로 둔다.
+$\mathcal M(\mathcal N)$은 고정 시각 end에 연결된 아직 검사 전인 중간 goal 조건
+$(\ell,D_j)$들의 집합이다. 실행 상태 추적에만 쓰는 내부 proposition은 이 집합에서 제외한다.
+
+$\omega$는 time window를 사용할지 나타내는 Boolean이다.
+$\omega$가 참이면 $G_\omega=G\cup\{\ell:(\ell,D_j)\in\mathcal M(\mathcal N)\}$ 및
+$D_\omega=\Inf$를 사용한다. 거짓이면 $G_\omega=G$ 및 $D_\omega=D_{\mathrm{hard}}$다.
+$\mathcal L_{\mathcal W}=\{\ell:\mathcal W[\ell]\ne\langle\,\rangle\}$는 time window가 있는 literal 집합이다.
+$\mathcal J$는 layer와 literal ID 순으로 정렬하는 queue, $m[q]$는 아직 지원되지 않은
+전제조건 수, $G'$는 아직 처리하지 않은 target 집합이다.
+$\lambda'$는 queue에서 꺼낸 layer다.
+$\operatorname{ApplyRule}(q,\lambda')$는 현재 $\Gamma,\mathcal J$에서 규칙 $q$를 적용하고,
+$\operatorname{Achieve}(\ell,\lambda',q)$는 최초 지원을 갱신한다.
+두 함수는 $\Gamma,\mathcal J$를 공유한다. $\mathcal J$의 삽입과 최소 원소 삭제는 집합 연산으로 표기한다.
 
 \begin{pseudocode}{Temporal relaxed planning graph expansion}{alg:expand}
-\Function{ExpandTRPG}{$s,\mathcal N,Q,\mathit{windows}$}
-  \State $\mathit{targets}\gets G$.
-    If $\mathit{windows}$, add literals of pending goal deadlines
-  \State Initialize $\lambda[\ell]\gets(\Inf,0)$ and set all achievers to \textsc{None}
-  \State Insert the signed literals true in $s$ at $(t,0)$
-  \State Insert each pending end readiness at $(\max(t,\mathrm{LB}_{\mathcal N}(a_{\mathrm e})),0)$
-  \State If $\mathit{windows}$, insert literals with nonempty $\mathcal W(\ell)$ at $(t,0)$
-  \State Set each rule's counter to its number of distinct preconditions
-  \State Apply rules with counter zero at $(t,0)$
-  \While{priority queue contains an unprocessed literal}
-    \State Pop earliest $(\lambda',\ell)$. Skip if $\lambda'\ne\lambda[\ell]$
-    \State Mark target $\ell$ reached if present in $\mathit{targets}$
-    \If{all targets reached}
-      \State \Return first layers, achievers, and applied rule layers
-    \EndIf
-    \ForAll{rules $q$ requiring $\ell$}
-      \State Decrement the counter of $q$
-      \If{counter of $q$ is zero}
-        \State \Call{ApplyRule}{$q,\lambda',\mathit{windows}$}
-      \EndIf
+\Function{ExpandTRPG}{$s,\mathcal N,Q,\omega$}
+  \State $\lambda[\cdot]\gets(\Inf,0),\quad\chi[\cdot]\gets\bot,\quad\eta[\cdot]\gets(\Inf,0)$
+  \State $\mathcal J\gets\varnothing,\quad G'\gets G_\omega$
+  \ForAll{$\ell\in\mathcal L(s)$}
+    \State \Call{Achieve}{$\ell,(t,0),\bot$}
+  \EndFor
+  \If{$\omega$}
+    \ForAll{$\ell\in\mathcal L_{\mathcal W}$}
+      \State \Call{Achieve}{$\ell,(t,0),\bot$}
+    \EndFor
+  \EndIf
+  \ForAll{$a\in A_{\mathcal N}$}
+    \State \Call{Achieve}{$r_a,(\max(t,\underline v_a),0),\bot$}
+  \EndFor
+  \State $m[q]\gets |P_q|\quad(q\in Q)$
+  \ForAll{$q\in Q:\ m[q]=0$}
+    \State \Call{ApplyRule}{$q,(t,0)$}
+  \EndFor
+  \While{$\mathcal J\ne\varnothing$}
+    \State $(\lambda',\ell)\gets\min\mathcal J,\quad
+            \mathcal J\gets\mathcal J\setminus\{(\lambda',\ell)\}$
+    \If{$\lambda'\ne\lambda[\ell]$} \State \textbf{continue} \EndIf
+    \State $G'\gets G'\setminus\{\ell\}$
+    \If{$G'=\varnothing$} \State \Return $\Gamma$ \EndIf
+    \ForAll{$q\in Q:\ \ell\in P_q$}
+      \State $m[q]\gets m[q]-1$
+      \If{$m[q]=0$} \State \Call{ApplyRule}{$q,\lambda'$} \EndIf
     \EndFor
   \EndWhile
-  \State \Return current graph if targets are empty, otherwise \textsc{Unreachable}
+  \If{$G'=\varnothing$} \State \Return $\Gamma$ \EndIf
+  \State \Return $\bot$
 \EndFunction
 \end{pseudocode}
 
+Algorithm~\ref{alg:apply}에서는 $(\tau,k)$를 규칙의 적용 후보 layer로 사용한다.
+$\mathcal G_a$는 snap $a$의 timed condition 목록이다.
+$\operatorname{PendingStart}(a,\Gamma,\mathcal N)$은 $a\in A_{\mathcal N}$이고
+$\chi[r_a]=\bot$이면 $\underline u_a$, 그 외에는 $\bot$을 반환한다.
+$\operatorname{SelectWindow}(\mathcal G_a,\tau,u)$는 earliest time $\tau$와 이미 실행한 start 시각
+$u$를 받아, 평가 시각 $x$와 선택 window 자료를 반환한다
+(Algorithm~\ref{alg:fit}). $\operatorname{ApplyRule}$에서는 $x$만 사용한다.
+
+$O_q=E_q\cup(\{r_q\}\setminus\{\bot\})$는 규칙 $q$의 전체 효과 집합이다.
+$\theta(q,\ell)$은 규칙 $q$가 $\ell\in O_q$를 지원하는 layer다.
+$\eta[q]=(\tau,k)$일 때
+\[
+  \theta(q,\ell)=
+  \begin{cases}
+    (\tau+d_{a(q)},0), & \ell=r_q\ \land\ d_{a(q)}>0,\\
+    (\tau,k+1), & \text{otherwise}.
+  \end{cases}
+\]
+$\operatorname{Achieve}$에 전달된 $q=\bot$은 state 또는 STN이 graph 규칙을 거치지 않고
+literal을 지원한다는 뜻이다.
+
 \begin{pseudocode}{Rule application and first achiever update}{alg:apply}
-\Function{ApplyRule}{$q,(\tau,k),\mathit{windows}$}
-  \State $a\gets\operatorname{Snap}(q)$
-  \If{$a$ is a fixed-time end and $\tau$ exceeds its fixed time}
-    \State \Return
-  \EndIf
-  \If{$\mathit{windows}$ and $a$ is an ordinary snap}
-    \State $(x,\mathcal I)\gets$ \Call{SelectWindow}{$\operatorname{Guards}(a),\tau,\operatorname{PendingStart}(a)$}
+\Function{ApplyRule}{$q,(\tau,k)$}
+  \State $a\gets a(q)$
+  \If{$\tau>\tau_a^{\mathrm{fix}}$} \State \Return \EndIf
+  \If{$\omega\ \land\ a\notin A_{\mathrm{fix}}$}
+    \State $u\gets\operatorname{PendingStart}(a,\Gamma,\mathcal N)$
+    \State $(x,\cdot)\gets$ \Call{SelectWindow}{$\mathcal G_a,\tau,u$}
     \If{$x=\Inf$} \State \Return \EndIf
     \If{$x>\tau$} \State $(\tau,k)\gets(x,0)$ \EndIf
   \EndIf
-  \State Record layer $(\tau,k)$ for $q$
-  \State Insert each literal effect of $q$ at $(\tau,k+1)$ with achiever $q$
-  \State Insert readiness effects at $(\tau+d_a,0)$ if $d_a>0$, or $(\tau,k+1)$ otherwise
+  \State $\eta[q]\gets(\tau,k)$
+  \ForAll{$\ell\in O_q$}
+    \State \Call{Achieve}{$\ell,\theta(q,\ell),q$}
+  \EndFor
+\EndFunction
+\Function{Achieve}{$\ell,\lambda',q$}
+  \If{$\timeof(\lambda')\le D_\omega\ \land\ \lambda'<\lambda[\ell]$}
+    \State $\lambda[\ell]\gets\lambda',\quad\chi[\ell]\gets q$
+    \State $\mathcal J\gets\mathcal J\cup\{(\lambda',\ell)\}$
+  \EndIf
 \EndFunction
 \end{pseudocode}
-각 삽입은 기존 layer보다 앞설 때만 해당 literal의 최초 layer와 achiever를
-바꾸고 priority queue에 넣는다. Time window를 사용하지 않는 graph에서는
-전체 hard deadline이 지정된 경우 그 이후의 삽입을 제외한다.
-$\operatorname{PendingStart}(a)$는 end의 준비 정보가 실행 prefix에서 직접 공급될 때만 정의된다.
 
 \subsection{Relaxed Plan Extraction}
 \label{sec:extract}
 Goal에서 시작해 최초 achiever를 골라 역방향으로 precondition을 추적한다.
 Leaf에서 이미 확보한 literal과 STN에서 공급받은 end 준비 정보에는 graph achiever가 없다.
-계획 길이는 선택된 $(\lambda,a)$ 쌍의 수로 계산한다. 같은 layer에서 같은 snap이
-여러 규칙을 지원하면 한 step이고, start와 end가 모두 선택되면 각각 한 step이다.
-OPTIC Plan Length는 이미 선택한 규칙이 제공하는 co-effect를 재사용한다.
-Window-Aware Length 계열은 각 literal의 최초 achiever를 직접 추적한다.
 이 절차는 FF의 relaxed plan extraction과 temporal planning graph 계열을 따른다~\cite{ff2001,trpg2008,optic2012}.
 
+$G'$는 추출 대상 literal 집합, $\zeta$는 선택한 규칙의 co-effect를 재사용하는 Boolean이다.
+$\mathcal J$는 처리할 $(\lambda',\ell)$을 저장하는 max-priority queue다.
+$\operatorname{covered}[\ell]$에는 이미 선택한 규칙들이 $\ell$을 지원할 수 있는
+가장 이른 layer를 저장한다. $B$는 선택한 규칙 집합이고,
+$\sigma(q)=(\eta[q],a(q))$는 규칙 $q$에 해당하는 snap step이다.
+$P$는 중복을 제거한 snap step 집합이다. 같은 layer에서 같은 snap이
+조건이 다른 여러 규칙을 지원하면 $P$에서 한 원소로 센다.
+
 \begin{pseudocode}{Relaxed plan extraction}{alg:extract}
-\Function{ExtractPlan}{$\Gamma,\mathit{targets},\mathit{reuse}$}
-  \State $P\gets\varnothing,\ B\gets\varnothing,\ \operatorname{covered}[\cdot]\gets(\Inf,0)$
-  \State Insert each target $g$ with layer $\lambda[g]$ into a max-priority queue
-  \While{an unresolved pair $(\ell,\lambda')$ remains}
-    \State Pop the pair with the largest layer. Set $q\gets\operatorname{Achiever}[\ell]$
-    \If{$q=\textsc{None}$ or ($\mathit{reuse}$ and $\operatorname{covered}[\ell]\le\lambda'$)}
+\Function{ExtractPlan}{$\Gamma,G',\zeta$}
+  \State $P,B\gets\varnothing,\varnothing$
+  \State $\operatorname{covered}[\cdot]\gets(\Inf,0)$
+  \State $\mathcal J\gets\{(\lambda[g],g):g\in G'\}$
+  \While{$\mathcal J\ne\varnothing$}
+    \State $(\lambda',\ell)\gets\max\mathcal J,\quad
+      \mathcal J\gets\mathcal J\setminus\{(\lambda',\ell)\}$
+    \State $q\gets\chi[\ell]$
+    \If{$q=\bot\ \lor\ q\in B\ \lor\ (\zeta\ \land\ \operatorname{covered}[\ell]\le\lambda')$}
       \State \textbf{continue}
     \EndIf
-    \If{$q\in B$} \State \textbf{continue} \EndIf
-    \State Add $q$ to $B$ and $(\operatorname{Layer}(q),\operatorname{Snap}(q))$ to $P$
-    \If{$\mathit{reuse}$}
-      \State For each output of $q$, update $\operatorname{covered}$ to its minimum support layer
+    \State $B\gets B\cup\{q\},\quad P\gets P\cup\{\sigma(q)\}$
+    \If{$\zeta$}
+      \ForAll{$p\in O_q$}
+        \State $\operatorname{covered}[p]\gets\min(\operatorname{covered}[p],\theta(q,p))$
+      \EndFor
     \EndIf
-    \State Queue each precondition $p$ of $q$ with layer $\lambda[p]$
+    \State $\mathcal J\gets\mathcal J\cup\{(\lambda[p],p):p\in P_q\}$
   \EndWhile
-  \State \Return $(P,B)$ \Comment{Selected unique snap steps and support rules}
+  \State \Return $(P,B)$
 \EndFunction
 \end{pseudocode}
 
@@ -130,93 +213,141 @@ Window-Aware Length 계열은 각 literal의 최초 achiever를 직접 추적한
 \label{sec:windows}
 LPG-td와 TIL-Relaxed는 예측 가능한 외생 이벤트가 action을 실행할 수 있는 구간을
 제한하는 문제를 다룬다~\cite{lpg2005,lpg2006,til2018}.
-이 구현에서는 nominal TRPG를 확장할 때 timed condition마다
-사용할 window와 예상 충족 시각을 결정한다. Relaxed plan을 추출한 뒤
-선택된 step과 goal에 대해 같은 절차를 적용하여 정량적인 위반 정보를 얻는다.
+여기서는 TIL의 목록으로부터 time window를 구하고, timed condition이 요구되는
+구간과 대조해 평가 시각 및 deadline 위반량을 구한다.
+
+\paragraph{Window construction.}
+$\mathcal P_{\mathcal T}$는 하나 이상의 TIL이 값을 지정하고 일반 action의 효과로는
+값이 바뀌지 않는 proposition 집합이다.
+$\mathcal T_p$는 $\mathcal T$가 $p$에 부여하는 시각과 Boolean 값 $(\tau,v')$의 순서열이다.
+$\mathcal T_p$는 시각이 작은 순으로 정렬한다.
+$\ell(p,v)$는 $v=1$이면 $p$를, $v=0$이면 $\neg p$를 반환한다.
+$\mathbf 1[\cdot]$는 조건이 참이면 1, 거짓이면 0이다.
+$v$는 $p$의 현재 값, $b$는 그 값이 성립하기 시작한 시각이다.
+$\mathcal W[\ell]$은 literal $\ell$의 window를 opening 순서로 저장한 순서열이다.
 
 \begin{pseudocode}{Time window construction from TILs}{alg:windows}
 \Function{BuildWindows}{$s_0,A,\mathcal T$}
   \State $\mathcal W[\cdot]\gets\langle\,\rangle$
-  \ForAll{$p$ affected by $\mathcal T$ with no possible effect on $p$ in ordinary $A$}
-    \State $v\gets(p\in s_0)$ and $b\gets0$
-    \ForAll{TIL assignments $(\tau,v')$ to $p$, in chronological order}
+  \ForAll{$p\in\mathcal P_{\mathcal T}$}
+    \State $(v,b)\gets(\mathbf 1[p\in s_0],0)$
+    \ForAll{$(\tau,v')\in\mathcal T_p$}
       \If{$v\ne v'$}
-        \State Append $(b,\tau)$ to $\mathcal W[p]$ if $v$ is true, or to $\mathcal W[\neg p]$ otherwise
+        \State $\mathcal W[\ell(p,v)]\gets\mathcal W[\ell(p,v)]\mathbin{\|}\langle(b,\tau)\rangle$
         \State $(v,b)\gets(v',\tau)$
       \EndIf
     \EndFor
-    \State Append $(b,\Inf)$ to the list of the currently true literal
+    \State $\mathcal W[\ell(p,v)]\gets\mathcal W[\ell(p,v)]\mathbin{\|}\langle(b,\Inf)\rangle$
   \EndFor
   \State \Return $\mathcal W$
 \EndFunction
 \end{pseudocode}
 
-Snap 시각을 $x$라 하면 guard $(\ell_j,\alpha_j,\beta_j)$는
-$\ell_j$가 $[x+\alpha_j,x+\beta_j]$ 전체에서 필요하다는 뜻이다.
-Point condition은 $\alpha_j=\beta_j=0$이다. Over-all condition의 offset은
+\paragraph{Window placement.}
+$\mathcal G$는 timed condition의 목록이며, $j$번째 조건
+$(\ell_j,\alpha_j,\beta_j)$는 snap 시각 $x$에 $\ell_j$가
+$[x+\alpha_j,x+\beta_j]$에서 필요하다는 뜻이다.
+Point condition은 두 offset이 0이다. Over-all condition의 offset은
 start에서 $(0,d_a)$, end에서 $(-d_a,0)$이다.
-이미 실행 중인 end의 경우 필요한 구간의 시작에 실행 prefix에서 얻은 start 시각 하한을 쓴다.
-Guard가 요구되는 earliest time이 $e$일 때 검사할 후보 시각은 다음과 같다.
-\begin{equation}
- X(e)=\{e\}\cup
- \{b-\alpha_j\mid j,\ [b,c]\in\mathcal W(\ell_j),\ b-\alpha_j>e\}.
-\end{equation}
-시작 시각까지 열린 window 중 필요한 마지막 시각까지 유지되는 첫 window를 택한다.
-그런 window가 없으면 시작 시각까지 열린 마지막 window를 택하고 초과량을 계산한다.
-어느 window도 시작 시각까지 열리지 않았으면 해당 후보는 평가에서 제외한다.
-위반량의 합이 최소인 후보를 사용하고 동률이면 더 이른 시각을 쓴다.
+각 snap에 해당하는 목록은 $\mathcal G_a$이며, $\ell_j\in\mathcal L_{\mathcal W}$인 조건을 담는다.
+이미 진행 중인 end의 start 시각 $u$가 주어지면, 음수 start offset이 있는 요구의
+구간 시작은 $u$에 고정한다. $e$는 전제조건이 준비되는 earliest time이다.
+후보 시각 $X(e)$, 조건이 필요한 구간의 양끝 $b_j(x),T_j(x)$,
+그 시작까지 열린 window 목록 $O_j(x)$ 및 그 끝까지 유지되는 window 목록 $F_j(x)$를 정의한다.
+\[
+ X(e)=\{e\}\cup\{b-\alpha_j:(\ell_j,\alpha_j,\beta_j)\in\mathcal G,\,
+                              (b,c)\in\mathcal W[\ell_j],\,b-\alpha_j>e\}.
+\]
+\begin{align*}
+ b_j(x)&=
+ \begin{cases}
+   u, & \alpha_j<0\ \land\ u\ne\bot,\\
+   x+\alpha_j, & \text{otherwise},
+ \end{cases}
+ & T_j(x)&=x+\beta_j,\\
+ O_j(x)&=\langle(b,c)\in\mathcal W[\ell_j]:b\le b_j(x)\rangle,
+ & F_j(x)&=\langle(b,c)\in O_j(x):c\ge T_j(x)\rangle.
+\end{align*}
+$b,c$는 각 window의 opening과 closing이다.
+$I_x$는 후보 $x$에서 선택한 window 및 조건이 필요한 마지막 시각의 tuple $(b,c,T_j(x))$ 집합이다.
+$\kappa$는 후보의 총 초과량, $(\kappa^\star,x^\star,I^\star)$는
+지금까지 고른 초과량, 시각, window 자료다. $\kappa$가 같으면 더 이른 $x$를 고른다.
 
 \begin{pseudocode}{Placement with timed conditions}{alg:fit}
 \Function{SelectWindow}{$\mathcal G,e,u$}
-  \State $\mathit{best}\gets(\Inf,\Inf)$ and $\mathcal I\gets\varnothing$
-  \ForAll{$x\in X(e)$ in ascending order}
-    \State $\mathcal I_x\gets\varnothing,\ c_x\gets0$
-    \ForAll{$j=(\ell_j,\alpha_j,\beta_j)\in\mathcal G$}
-      \State $b_j\gets u$ if $\alpha_j<0$ and $u$ is known, otherwise $x+\alpha_j$
-      \State $T_j\gets x+\beta_j$
-      \State Find windows for $\ell_j$ whose opening is at or before $b_j$
-      \If{none are found} \State $c_x\gets\Inf$. \textbf{break} \EndIf
-      \State Pick the earliest of them that covers $T_j$, or the last one if none does
-      \State Let $D_j$ be its closing time. Add $\max(0,T_j-D_j)$ to $c_x$
-      \State Store the chosen window and $T_j$ in $\mathcal I_x$
+  \State $(\kappa^\star,x^\star,I^\star)\gets(\Inf,\Inf,\varnothing)$
+  \ForAll{$x\in X(e):\ \forall j,\ O_j(x)\ne\langle\,\rangle$}
+    \State $I_x\gets\varnothing,\quad\kappa\gets0$
+    \ForAll{$j$}
+      \If{$F_j(x)\ne\langle\,\rangle$}
+        \State $(b,c)\gets\operatorname{first}(F_j(x))$
+      \Else
+        \State $(b,c)\gets\operatorname{last}(O_j(x))$
+      \EndIf
+      \State $I_x\gets I_x\cup\{(b,c,T_j(x))\}$
+      \State $\kappa\gets\kappa+\max(0,T_j(x)-c)$
     \EndFor
-    \If{$(c_x,x)<\mathit{best}$ and $c_x<\Inf$}
-      \State $\mathit{best}\gets(c_x,x),\ \mathcal I\gets\mathcal I_x$
+    \If{$(\kappa,x)<(\kappa^\star,x^\star)$}
+      \State $(\kappa^\star,x^\star,I^\star)\gets(\kappa,x,I_x)$
     \EndIf
   \EndFor
-  \State \Return the time in $\mathit{best}$ and $\mathcal I$
+  \State \Return $(x^\star,I^\star)$
 \EndFunction
 \end{pseudocode}
 
-선택된 배치에서 시간 요구를 $(i_j,D_j,T_j)$로 기록한다.
-$i_j$는 요구가 속한 grounded action 또는 goal의 식별자다.
-$D_j$는 window의 종료 시각 또는 goal deadline이고, $T_j$는 literal이 필요한
-마지막 시각 또는 goal의 예상 도달 시각이다. 최종 goal은 개별 goal의 최초 도달 시각의
-최댓값에서 출발해 timed goal literal의 동시 성립을 검사한다.
-중간 goal은 예정된 검사 시각이 남아 있을 때 graph의 목표에 포함하고,
-leaf에서 이미 성립하면 별도의 deadline 위반 항을 기록하지 않는다.
+\paragraph{Relaxed plan and timing records.}
+휴리스틱에 전달하는 record는
+$\mathcal R=(P,B,\Gamma,\mathcal E,\mathcal B,\mathcal M')$이다.
+$\mathcal E$는 시간 요구 $(i,D',T')$의 집합이다. $i$는 grounded action 또는 goal의 ID,
+$D'$는 해당 요구의 시간 상한, $T'$는 조건이 필요한 마지막 시각 또는 추정 goal 도달 시각이다.
+개별 요구를 인덱스 $j$로 가리킬 때는 $(i_j,D_j,T_j)$로 표기한다.
+$\mathcal B$는 기호 $y$에 대해 선택된 window $(y,b,c)$의 집합이다.
+$y$는 snap step $(\lambda',a)$, 최종 goal을 나타내는 $f$, 또는 아직 충족하지 않은
+중간 goal 기록 $m=(\ell,D_j)$ 중 하나다.
+$\mathcal M'=\{(\ell,D_j)\in\mathcal M(\mathcal N):s\not\models\ell\}$는 그런 중간 goal의 집합이다.
+$\operatorname{id}(y)$는 $y$의 task ID를 반환한다. 같은 grounded action의 start와 end는
+같은 ID, 같은 중간 goal literal의 검사는 같은 ID를 쓰고, $f$에는 독립된 ID를 쓴다.
+
+$T_g=\timeof(\lambda[g])$는 literal $g$의 최초 도달 시각이다.
+$\operatorname{Timed}(S)=\{(\ell,0,0):\ell\in S\cap\mathcal L_{\mathcal W}\}$는
+literal 집합 $S$의 timed point condition을 뜻한다.
+$e_G=\max(\{t\}\cup\{T_g:g\in G\})$는 최종 goal의 earliest time이다.
+$\operatorname{SelectWindow}$가 반환하는 자료 $I$로부터 다음 두 기록을 만든다.
+\[
+ \operatorname{Req}(y,I)=\{(\operatorname{id}(y),c,T'):(b,c,T')\in I\},
+ \quad
+ \operatorname{Win}(y,I)=\{(y,b,c):(b,c,T')\in I\}.
+\]
+$T_f$는 최종 goal의 배치 시각, $T_m$은 중간 goal $m$의 배치 시각이다.
+$\mathcal R_0=(\varnothing,\varnothing,\bot,\varnothing,\varnothing,\varnothing)$은
+이미 goal state인 경우 사용하는 빈 record다.
+$\mathcal R.P$, $\mathcal R.\mathcal E$, $\Gamma.\lambda[g]$와 같이
+점 표기로 record의 성분에 접근한다.
+
 \begin{pseudocode}{Window-aware relaxed plan and temporal requirements}{alg:window-plan}
 \Function{WindowRelaxedPlan}{$s,\mathcal N$}
-  \If{the execution model declares $s$ terminal}
-    \State \Return an empty plan and no requirements
-  \EndIf
+  \If{$s\models G$} \State \Return $\mathcal R_0$ \EndIf
   \State $\Gamma\gets$ \Call{ExpandTRPG}{$s,\mathcal N,Q,\mathrm{true}$}
-  \If{$\Gamma$ is unreachable} \State \Return \textsc{Failure} \EndIf
-  \State $\mathcal M\gets$ pending pairs $(\ell_j,D_j^{\mathrm{goal}})$ from $\mathcal N$
-  \State $(P,B)\gets$ \Call{ExtractPlan}{$\Gamma,G\cup\{\ell_j:(\ell_j,D_j^{\mathrm{goal}})\in\mathcal M\},\mathrm{false}$}
-  \State Assign identifiers to grounded actions, the final goal, and intermediate literals
-  \State $e_G\gets\max(\{t\}\cup\{T_g:g\in G\})$
-  \State Place final goals together with \Call{SelectWindow}{$\operatorname{Timed}(G),e_G,\textsc{None}$}
-  \If{the final conjunction has no placement} \State \Return \textsc{Failure} \EndIf
-  \State Record the final goal's selected windows and any task-wide deadline
-  \ForAll{pending goal conditions $(\ell_j,D_j^{\mathrm{goal}})$ not yet true in $s$}
-    \State Place the timed literal from $T_{\ell_j}$ and record its window and deadline
+  \If{$\Gamma=\bot$} \State \Return $\bot$ \EndIf
+  \State $(P,B)\gets$ \Call{ExtractPlan}{$\Gamma,G_{\mathrm{true}},\mathrm{false}$}
+  \State $(T_f,I)\gets$ \Call{SelectWindow}{$\operatorname{Timed}(G),e_G,\bot$}
+  \If{$T_f=\Inf$} \State \Return $\bot$ \EndIf
+  \State $\mathcal E\gets\operatorname{Req}(f,I),\quad \mathcal B\gets\operatorname{Win}(f,I)$
+  \If{$D_{\mathrm{hard}}<\Inf$}
+    \State $\mathcal E\gets\mathcal E\cup\{(\operatorname{id}(f),D_{\mathrm{hard}},T_f)\}$
+  \EndIf
+  \ForAll{$m=(\ell,D_j)\in\mathcal M'$}
+    \State $(T_m,I)\gets$ \Call{SelectWindow}{$\operatorname{Timed}(\{\ell\}),T_\ell,\bot$}
+    \State $\mathcal E\gets\mathcal E\cup\operatorname{Req}(m,I)
+                       \cup\{(\operatorname{id}(m),D_j,T_m)\}$
+    \State $\mathcal B\gets\mathcal B\cup\operatorname{Win}(m,I)$
   \EndFor
-  \ForAll{ordinary selected steps $(\lambda,a)\in P$}
-    \State Reapply \Call{SelectWindow}{$\operatorname{Guards}(a),\timeof(\lambda),\operatorname{PendingStart}(a)$}
-    \State Record selected windows and temporal requirements, keyed by action
+  \ForAll{$y=(\lambda',a)\in P:\ a\notin A_{\mathrm{fix}}$}
+    \State $u\gets\operatorname{PendingStart}(a,\Gamma,\mathcal N)$
+    \State $(\cdot,I)\gets$ \Call{SelectWindow}{$\mathcal G_a,\timeof(\lambda'),u$}
+    \State $\mathcal E\gets\mathcal E\cup\operatorname{Req}(y,I)$
+    \State $\mathcal B\gets\mathcal B\cup\operatorname{Win}(y,I)$
   \EndFor
-  \State \Return $P$, $B$, first achievers, selected windows, and requirements
+  \State \Return $(P,B,\Gamma,\mathcal E,\mathcal B,\mathcal M')$
 \EndFunction
 \end{pseudocode}
-

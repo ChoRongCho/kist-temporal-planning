@@ -18,6 +18,7 @@
 \setmonofont{Noto Sans Mono CJK KR}[Scale=MatchLowercase]
 \usepackage{amsmath,amssymb,booktabs,tabularx,array}
 \usepackage{needspace,float,algorithm,algpseudocode}
+\usepackage{tikz}
 \usepackage[table]{xcolor}
 \usepackage[unicode]{hyperref}
 \usepackage{bookmark}
@@ -53,14 +54,15 @@
 \begin{document}
 \maketitle
 
-TP-MCTS의 leaf evaluation을 비교할 때 사용한 temporal heuristic 13개의 정의와 계산 절차를 정리한다.
-각 절에는 원논문에서 사용한 아이디어, C++에서 실제로 계산하는 수식, 구현에 옮길 수 있는 pseudocode를 제시한다.
-공통으로 사용하는 temporal relaxed planning graph, relaxed plan extraction, time window 처리,
-duration bound 완화도 별도 알고리즘으로 정의한다.
+주어진 action과 시간 제약으로부터 유효한 temporal plan을 정의하고,
+확률적 action의 결과를 관측하며 실행할 때 policy가 무엇을 결정하는지 살펴본다.
+이 문제에서 남은 goal까지의 시간과 작업량을 어떻게 추정하는지 공통 알고리즘으로 설명한다.
+이어서 TP-MCTS의 leaf evaluation에서 사용한 휴리스틱 13개를
+원논문, 계산식, pseudocode와 함께 다룬다.
 
 \tableofcontents
 
-\input{section/01_temporal_model}
+\input{section/01_problem_formulation}
 \input{section/02_common_algorithms}
 \input{section/03_heuristic_definitions}
 \input{section/04_comparison}
