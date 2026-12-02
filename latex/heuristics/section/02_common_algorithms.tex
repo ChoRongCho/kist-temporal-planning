@@ -1,69 +1,150 @@
+\Needspace{23\baselineskip}
 \section{Common Algorithms}
-절~\ref{sec:valid-plan}에서는 시간 제약을 지키는 plan이 무엇인지 정의했다.
-이 절에서는 계획 전체를 탐색하지 않고 남은 일을 추정하는 방법을 다룬다.
-먼저 graph를 확장해 각 literal의 최초 도달 시각을 구한다.
-그 뒤 goal에서 시작해 그 literal을 지원한 action을 역추적하면 relaxed plan을 얻을 수 있다.
+A relaxed planning graph estimates when each literal can first hold.
+Tracing the actions that support the goals yields a relaxed plan.
+Table~\ref{tab:algorithms-to-heuristics} shows which evaluators use each
+procedure and which step varies.
 
-\paragraph{Pseudocode conventions.}
-$\bot$은 값이 정해지지 않았거나 함수가 결과를 구하지 못했음을 뜻한다.
-$\langle\,\rangle$은 빈 순서열이고, $\|$는 순서열의 연결이다.
-$\langle z\in J:\dots\rangle$은 순서열 $J$에서 조건에 맞는 원소를 순서대로 꺼낸 목록이다.
-집합 연산에서 순서열은 그 원소의 집합으로 해석하며, 남은 원소를 순회할 때는 원래 순서를 따른다.
-$f[\cdot]\gets v$는 표 $f$의 모든 항목을 $v$로 초기화한다.
-Tuple을 받는 대입식의 $\cdot$은 사용하지 않는 성분이다.
-$\min\varnothing=\Inf$이며, tuple의 비교는 왼쪽 항목부터 하는 사전식 비교다.
-$\operatorname{first}$와 $\operatorname{last}$는 비어 있지 않은 순서열의 첫 번째와 마지막 원소를 반환한다.
-함수에서 사용하는 상수나 자료를 인수 목록에서 생략한 경우, 그 자료는 위에서 정의한 모델 입력에 속한다.
+\begin{table}[H]
+\centering
+\caption{Shared algorithms and the heuristics that use them}
+\label{tab:algorithms-to-heuristics}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.22\linewidth}
+  >{\raggedright\arraybackslash}p{.39\linewidth}Y@{}}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Subsection} & \textbf{Heuristics} & \textbf{What varies}\\
+\midrule
+\hyperref[sec:trpg]{\ref*{sec:trpg} Temporal Relaxed Planning Graph (TRPG)}
+  & PTRPG. \par
+    OPTIC Plan Length, Sapa Max-Span, Sum of Goal Times, and all eight
+    time-window evaluators below.
+  & PTRPG samples action effects. The nominal TRPG uses the most
+    probable outcome per context.\\
+\addlinespace
+\hyperref[sec:extract]{\ref*{sec:extract} Relaxed Plan Extraction}
+  & OPTIC Plan Length and all eight time-window evaluators below.
+  & OPTIC can reuse other effects of an already selected rule.
+    Time-window extraction traces the rule that first reaches each
+    required literal.\\
+\addlinespace
+\hyperref[sec:windows]{\ref*{sec:windows} Time Windows and Temporal Requirements}
+  & Window-Aware Length, Sapa Sum-Duration, Sapa Min-Slack, LPG-td
+    Threats, and TIL-Relaxed. \par
+    Length \Product{} Slack, Length \Product{} Threats,
+    and Length \Product{} TIL-Relaxed.
+  & Step count, remaining duration, minimum slack, threat count, or
+    duration adjustment. The three products pair length with the
+    corresponding timing score.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Temporal Landmark estimates goal times from preconditions shared by the
+actions that can establish a goal (Section~\ref{sec:landmark}).
+
+\begin{table}[H]
+\centering
+\caption{Pseudocode notation index}\label{tab:pseudocode-notation}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}Y@{}}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Notation} & \textbf{Meaning}\\
+\midrule
+$\bot$ & Undefined value or unsuccessful result.\\
+$\langle\,\rangle$, $J\mathbin{\|}K$ & Empty sequence and the concatenation of sequences $J$ and $K$.\\
+$\langle z\in J:C(z)\rangle$ & Elements $z$ of $J$ satisfying predicate $C(z)$, in their original order.\\
+$J\setminus S$, $S\cap J$ & Set operations use the elements of sequence $J$. Iteration over retained elements preserves their order in $J$.\\
+$f[\cdot]\gets v$ & Initialize every entry of table $f$ to $v$.\\
+$(x,\cdot)\gets(v_1,v_2)$ & Assign the first component to $x$ and discard the second component.\\
+$\min\varnothing$ & $+\infty$.\\
+$(x_1,x_2)<(y_1,y_2)$ & Lexicographic comparison, starting with the first component.\\
+$\operatorname{first}(J)$, $\operatorname{last}(J)$ & First and last elements of a nonempty sequence $J$.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The algorithm interfaces list their inputs and outputs. In a helper call, fixed
+model data such as the goals and time windows may be inherited from the caller.
 
 \subsection{Temporal Relaxed Planning Graph}
-Planning graph의 layer별 도달 가능성~\cite{graphplan1997}에 delete relaxation을 적용하면,
-이미 얻은 literal의 도달 지원을 유지하면서 새 효과를 추가할 수 있다~\cite{ff2001}.
-Temporal Relaxed Planning Graph (TRPG)는 이 과정에 action duration을
-반영한다~\cite{trpg2008,popf2010,sapa2003}. 이 구현은 $p$와 $\neg p$의 지원을 각각 유지한다.
-Layer $(\tau,k)$의 두 성분은 model time과 같은 시각 안의 인과 순서이며,
-$\timeof(\tau,k)=\tau$로 표기한다.
+\label{sec:trpg}
+A planning graph records which literals can be reached as actions become
+applicable~\cite{graphplan1997}. A literal has \emph{support} once the
+initial state or an action effect makes it reachable. Under
+\emph{delete relaxation}, the graph keeps earlier support as it adds new
+effects~\cite{ff2001}. A proposition $p$ and its negation $\neg p$ can
+therefore both have support in the graph.
+
+A Temporal Relaxed Planning Graph (TRPG) accounts for the duration between
+action starts and ends~\cite{trpg2008,popf2010,sapa2003}. A layer $(\tau,k)$
+stores model time $\tau$ and a within-time index $k$. The index lets an
+effect support a later graph rule at the same model time. The function
+$\timeof(\tau,k)=\tau$ returns just the model time.
 
 \paragraph{Snap actions and effect contexts.}
-$A$는 컴파일된 snap action을 모델 순서로 열거한 목록이다.
-$A_{\mathrm{s}},A_{\mathrm{e}},A_{\mathrm{noop}}\subseteq A$는 각각 start, end, no-op의 집합이고,
-$A_{\mathrm{fix}}\subseteq A_{\mathrm{e}}$는 시각 0에 시작된 외생 이벤트의 고정 시각 end 집합이다.
-Start $a$에 대응하는 end를 $a_{\mathrm e}$, end $a$에 대응하는 start를 $a_{\mathrm s}$라 쓴다.
-Start 및 end에서 $d_a$는 원래 durative action의 duration을 뜻한다.
-End $a$의 준비를 나타내는 보조 literal은 $r_a$다. End가 아닌 snap에는 $r_a=\bot$을 사용한다.
-$\mathcal L=\mathcal P\cup\{\neg p:p\in\mathcal P\}$는 signed literal의 전체 집합이며,
-$\mathcal L(s)=s\cup\{\neg p:p\in\mathcal P\setminus s\}$는 state $s$에서 참인 literal 집합이다.
-개별 literal $\ell$에 대해 $s\models\ell$은 $\ell\in\mathcal L(s)$를 뜻한다.
+The compiled action list $A$ contains snap actions in model order. The
+sets $A_{\mathrm{s}}$, $A_{\mathrm{e}}$, and $A_{\mathrm{noop}}$ identify
+start snaps, end snaps, and no-ops (steps with no state change),
+respectively. The set
+$A_{\mathrm{fix}}\subseteq A_{\mathrm{e}}$ contains the fixed-time ends
+of exogenous events that start at time zero. For a start snap $a$, the
+paired end is $a_{\mathrm e}$. For an end snap $a$, the paired start
+is $a_{\mathrm s}$. The symbol $d_a$ denotes the full duration of the
+original action at either endpoint. A start rule supports the auxiliary
+literal $r_a$ once the duration has elapsed, allowing the graph to
+consider end $a$. For any other snap, set $r_a=\bot$.
 
-$\operatorname{Pre}(a)$와 $E_a^{\mathrm{det}}$는 snap $a$의 조건과 결정론적 효과를
-signed literal로 나타낸 집합이다. $\mathcal C_a$는 $a$의 확률적 effect context 목록이다.
-각 context $c$에는 조건 $\operatorname{Pre}(c)$, 결과 목록 $O_c$,
-결과 확률 $P(o\mid c)$, 결과 $o$가 만드는 literal 집합 $E(o)$가 있다.
-$\operatorname{firstargmax}$는 최대값을 갖는 결과 중 목록의 첫 번째 원소를 반환한다.
+The signed literal set $\mathcal L=\mathcal P\cup\{\neg p:p\in\mathcal P\}$
+contains both signs of each proposition. The set
+$\mathcal L(s)=s\cup\{\neg p:p\in\mathcal P\setminus s\}$ contains the
+literals true in state $s$. We write $s\models\ell$ if literal $\ell$
+belongs to $\mathcal L(s)$.
+
+The precondition set $\operatorname{Pre}(a)$ and the deterministic effect
+set $E_a^{\mathrm{det}}$ describe snap $a$ using signed literals. The
+list $\mathcal C_a$ contains its probabilistic effect contexts. Each
+context $c$ gives the required conditions $\operatorname{Pre}(c)$,
+the outcome list $O_c$, and the probability $P(o\mid c)$ of each
+outcome $o$. The set $E(o)$ contains the signed effects of that outcome.
+The operator $\operatorname{firstargmax}$ selects the first maximizing
+element in list order.
 
 \paragraph{Nominal rules.}
-규칙 $q=(a,P_q,E_q,r_q)$는 snap $a=a(q)$, 전제조건 $P_q$,
-즉시 도달 효과 $E_q$, duration 뒤에 지원할 준비 literal $r_q$로 구성된다.
-$A_{\mathrm{pre}}=\{a\in A_{\mathrm{s}}:a_{\mathrm e}\in A_{\mathrm{fix}}\}$는
-이미 실행 prefix에 들어 있는 고정 시각 이벤트의 start 집합이다.
-아래에서 $Q$는 규칙을 생성 순서로 저장하는 목록이며,
-$P$는 현재 snap의 기본 전제조건, $r$은 기본 규칙의 준비 literal 또는 $\bot$이다.
-$o^\star$는 context에서 확률이 가장 높은 결과다.
+The \emph{nominal TRPG} uses the most probable outcome in each effect
+context. Each rule represents the deterministic effects or one of these
+selected outcomes. A rule $q=(a,P_q,E_q,r_q)$ stores its
+snap $a=a(q)$, the precondition set $P_q$, the immediate effect set $E_q$,
+and the delayed readiness literal $r_q$. The set
+$A_{\mathrm{pre}}=\{a\in A_{\mathrm{s}}:a_{\mathrm e}\in A_{\mathrm{fix}}\}$
+contains fixed-time event starts that the model treats as already executed.
+Algorithm~\ref{alg:rules} skips those starts and no-ops. The algorithm
+stores the generated rules in construction order in $Q$. For the current
+snap, the base precondition set is $P_{\mathrm{base}}$, and the readiness literal
+is $r$ or $\bot$. The selected outcome in a context is $o^\star$.
 
 \begin{pseudocode}{Nominal rule construction}{alg:rules}
+\Require Ordered compiled snap actions $A$
+\Ensure Ordered nominal rule list $Q$
 \Function{NominalRules}{$A$}
   \State $Q\gets\langle\,\rangle$
   \ForAll{$a\in A\setminus(A_{\mathrm{noop}}\cup A_{\mathrm{pre}})$}
-    \State $P\gets\operatorname{Pre}(a),\quad r\gets\bot$
+    \State $P_{\mathrm{base}}\gets\operatorname{Pre}(a),\quad r\gets\bot$
     \If{$a\in A_{\mathrm{e}}$}
-      \State $P\gets P\cup\{r_a\}$
+      \State $P_{\mathrm{base}}\gets P_{\mathrm{base}}\cup\{r_a\}$
     \EndIf
     \If{$a\in A_{\mathrm{s}}$}
       \State $r\gets r_{a_{\mathrm e}}$
     \EndIf
-    \State $Q\gets Q\mathbin{\|}\langle(a,P,E_a^{\mathrm{det}},r)\rangle$
+    \State $Q\gets Q\mathbin{\|}\langle(a,P_{\mathrm{base}},E_a^{\mathrm{det}},r)\rangle$
     \ForAll{$c\in\mathcal C_a:\ O_c\ne\langle\,\rangle$}
       \State $o^\star\gets\operatorname{firstargmax}_{o\in O_c} P(o\mid c)$
-      \State $Q\gets Q\mathbin{\|}\langle(a,P\cup\operatorname{Pre}(c),E(o^\star),\bot)\rangle$
+      \State $Q\gets Q\mathbin{\|}\langle(a,P_{\mathrm{base}}\cup\operatorname{Pre}(c),E(o^\star),\bot)\rangle$
     \EndFor
   \EndFor
   \State \Return $\langle q\in Q:\ E_q\ne\varnothing\ \lor\ r_q\ne\bot\rangle$
@@ -71,28 +152,40 @@ $o^\star$는 context에서 확률이 가장 높은 결과다.
 \end{pseudocode}
 
 \paragraph{Earliest support propagation.}
-Graph record $\Gamma=(\lambda,\chi,\eta)$는 literal $\ell$의 최초 layer $\lambda[\ell]$,
-그 achiever $\chi[\ell]$, 규칙 $q$가 적용된 layer $\eta[q]$를 담는다.
-$Q$는 Algorithm~\ref{alg:rules}에서 얻고, $\mathcal L^+=\mathcal L\cup\{r_a:a\in A_{\mathrm e}\}$로 둔다.
-$A_{\mathcal N}\subseteq A_{\mathrm e}$는 STN에서 처리할 end 집합이며,
-그 end $a$의 시작과 종료 시각 하한은 각각 $\underline u_a,\underline v_a$다.
-$\tau_a^{\mathrm{fix}}=\underline v_a$ if $a\in A_{\mathcal N}\cap A_{\mathrm{fix}}$이고,
-그 외의 경우 $\tau_a^{\mathrm{fix}}=\Inf$로 둔다.
-$\mathcal M(\mathcal N)$은 고정 시각 end에 연결된 아직 검사 전인 중간 goal 조건
-$(\ell,D_j)$들의 집합이다. 실행 상태 추적에만 쓰는 내부 proposition은 이 집합에서 제외한다.
+The graph records the earliest layer at which each literal becomes
+reachable. The record $\Gamma=(\lambda,\chi,\eta)$ stores that layer
+as $\lambda[\ell]$ for literal $\ell$. Its \emph{first achiever}
+$\chi[\ell]$ is the rule that established support at that layer. The
+record also stores the application layer
+$\eta[q]$ of rule $q$ from the nominal rule list $Q$. The literal domain
+$\mathcal L^+=\mathcal L\cup\{r_a:a\in A_{\mathrm e}\}$ also includes
+end readiness.
 
-$\omega$는 time window를 사용할지 나타내는 Boolean이다.
-$\omega$가 참이면 $G_\omega=G\cup\{\ell:(\ell,D_j)\in\mathcal M(\mathcal N)\}$ 및
-$D_\omega=\Inf$를 사용한다. 거짓이면 $G_\omega=G$ 및 $D_\omega=D_{\mathrm{hard}}$다.
-$\mathcal L_{\mathcal W}=\{\ell:\mathcal W[\ell]\ne\langle\,\rangle\}$는 time window가 있는 literal 집합이다.
-$\mathcal J$는 layer와 literal ID 순으로 정렬하는 queue, $m[q]$는 아직 지원되지 않은
-전제조건 수, $G'$는 아직 처리하지 않은 target 집합이다.
-$\lambda'$는 queue에서 꺼낸 layer다.
-$\operatorname{ApplyRule}(q,\lambda')$는 현재 $\Gamma,\mathcal J$에서 규칙 $q$를 적용하고,
-$\operatorname{Achieve}(\ell,\lambda',q)$는 최초 지원을 갱신한다.
-두 함수는 $\Gamma,\mathcal J$를 공유한다. $\mathcal J$의 삽입과 최소 원소 삭제는 집합 연산으로 표기한다.
+The set $A_{\mathcal N}\subseteq A_{\mathrm e}$ contains the
+\emph{pending ends} of ongoing actions. For each end $a$ in this set,
+the STN gives the start and end lower bounds $\underline u_a$ and
+$\underline v_a$. The latest permitted time $\tau_a^{\mathrm{fix}}$
+equals $\underline v_a$ for $a\in A_{\mathcal N}\cap A_{\mathrm{fix}}$
+and $\Inf$ otherwise. The set $\mathcal M(\mathcal N)$ lists the
+intermediate goal checks $(\ell,D_j)$ that remain.
+
+The window flag $\omega$ changes both the target set and the graph cutoff.
+With windows enabled, the graph targets the final goals and the pending
+intermediate goals in
+$G_\omega=G\cup\{\ell:(\ell,D_j)\in\mathcal M(\mathcal N)\}$. The cutoff
+$D_\omega=\Inf$ lets the graph estimate how late a requirement would be
+met. With windows disabled, $G_\omega=G$ and $D_\omega=D_{\mathrm{hard}}$.
+The set $\mathcal L_{\mathcal W}$ contains literals with a nonempty
+window list $\mathcal W[\ell]$. The queue $\mathcal J$ orders pairs
+of layer $\lambda'$ and literal $\ell$. The counter $m[q]$ and the
+set $G'$ track unprocessed preconditions of rule $q$ and remaining
+targets, respectively. The helpers $\operatorname{ApplyRule}(q,\lambda')$
+and $\operatorname{Achieve}(\ell,\lambda',q)$ update $\Gamma$ and
+$\mathcal J$. Set operations insert and remove queue entries.
 
 \begin{pseudocode}{Temporal relaxed planning graph expansion}{alg:expand}
+\Require State $s$, STN $\mathcal N$, rules $Q$, window flag $\omega$
+\Ensure Graph record $\Gamma$, or $\bot$ if a required literal is unreachable
 \Function{ExpandTRPG}{$s,\mathcal N,Q,\omega$}
   \State $\lambda[\cdot]\gets(\Inf,0),\quad\chi[\cdot]\gets\bot,\quad\eta[\cdot]\gets(\Inf,0)$
   \State $\mathcal J\gets\varnothing,\quad G'\gets G_\omega$
@@ -127,17 +220,24 @@ $\operatorname{Achieve}(\ell,\lambda',q)$는 최초 지원을 갱신한다.
 \EndFunction
 \end{pseudocode}
 
-Algorithm~\ref{alg:apply}에서는 $(\tau,k)$를 규칙의 적용 후보 layer로 사용한다.
-$\mathcal G_a$는 snap $a$의 timed condition 목록이다.
-$\operatorname{PendingStart}(a,\Gamma,\mathcal N)$은 $a\in A_{\mathcal N}$이고
-$\chi[r_a]=\bot$이면 $\underline u_a$, 그 외에는 $\bot$을 반환한다.
-$\operatorname{SelectWindow}(\mathcal G_a,\tau,u)$는 earliest time $\tau$와 이미 실행한 start 시각
-$u$를 받아, 평가 시각 $x$와 선택 window 자료를 반환한다
-(Algorithm~\ref{alg:fit}). $\operatorname{ApplyRule}$에서는 $x$만 사용한다.
+Rule application checks the candidate layer $(\tau,k)$ against the
+fixed-time bound of the snap. The window-based version also chooses a
+placement for its timed conditions (Algorithm~\ref{alg:apply}).
+The list $\mathcal G_a$ contains the timed conditions of snap $a$.
+The helper $\operatorname{PendingStart}(a,\Gamma,\mathcal N)$ returns
+the start bound $\underline u_a$ if $a\in A_{\mathcal N}$ and
+$\chi[r_a]=\bot$. Otherwise the helper returns $\bot$.
+The window selector $\operatorname{SelectWindow}(\mathcal G_a,\tau,u)$
+uses the earliest time $\tau$ and any prior start time $u$. The selector
+returns a candidate time $x$ and the selected windows
+(Algorithm~\ref{alg:fit}).
 
-$O_q=E_q\cup(\{r_q\}\setminus\{\bot\})$는 규칙 $q$의 전체 효과 집합이다.
-$\theta(q,\ell)$은 규칙 $q$가 $\ell\in O_q$를 지원하는 layer다.
-$\eta[q]=(\tau,k)$일 때
+The full effect set $O_q$ contains $E_q$ and the readiness literal $r_q$
+if that literal exists. The function $\theta(q,\ell)$ gives the support
+layer of each literal $\ell\in O_q$ for a rule applied at
+$\eta[q]=(\tau,k)$. A positive duration delays readiness until the start
+time plus the duration. Other effects advance only the within-time index.
+
 \[
   \theta(q,\ell)=
   \begin{cases}
@@ -145,10 +245,11 @@ $\eta[q]=(\tau,k)$일 때
     (\tau,k+1), & \text{otherwise}.
   \end{cases}
 \]
-$\operatorname{Achieve}$에 전달된 $q=\bot$은 state 또는 STN이 graph 규칙을 거치지 않고
-literal을 지원한다는 뜻이다.
+The achiever $q=\bot$ denotes direct support from the state or the STN.
 
 \begin{pseudocode}{Rule application and first achiever update}{alg:apply}
+\Require Graph $\Gamma$, queue $\mathcal J$, and either $(q,(\tau,k))$ or $(\ell,\lambda',q)$
+\Ensure Updated graph $\Gamma$ and queue $\mathcal J$
 \Function{ApplyRule}{$q,(\tau,k)$}
   \State $a\gets a(q)$
   \If{$\tau>\tau_a^{\mathrm{fix}}$} \State \Return \EndIf
@@ -173,19 +274,28 @@ literal을 지원한다는 뜻이다.
 
 \subsection{Relaxed Plan Extraction}
 \label{sec:extract}
-Goal에서 시작해 최초 achiever를 골라 역방향으로 precondition을 추적한다.
-Leaf에서 이미 확보한 literal과 STN에서 공급받은 end 준비 정보에는 graph achiever가 없다.
-이 절차는 FF의 relaxed plan extraction과 temporal planning graph 계열을 따른다~\cite{ff2001,trpg2008,optic2012}.
+Relaxed plan extraction works backward from the goals. For each required
+literal, the procedure selects its first achiever and adds the preconditions
+of that rule to the requirements. Direct support from the leaf state or STN
+ends that chain. The procedure follows the relaxed plan approach of
+Hoffmann and Nebel and its later temporal variants~\cite{ff2001,trpg2008,optic2012}.
 
-$G'$는 추출 대상 literal 집합, $\zeta$는 선택한 규칙의 co-effect를 재사용하는 Boolean이다.
-$\mathcal J$는 처리할 $(\lambda',\ell)$을 저장하는 max-priority queue다.
-$\operatorname{covered}[\ell]$에는 이미 선택한 규칙들이 $\ell$을 지원할 수 있는
-가장 이른 layer를 저장한다. $B$는 선택한 규칙 집합이고,
-$\sigma(q)=(\eta[q],a(q))$는 규칙 $q$에 해당하는 snap step이다.
-$P$는 중복을 제거한 snap step 집합이다. 같은 layer에서 같은 snap이
-조건이 다른 여러 규칙을 지원하면 $P$에서 한 원소로 센다.
+The target set $G'$ initializes the max-priority queue $\mathcal J$,
+whose entries pair a layer $\lambda'$ with a literal $\ell$. This queue
+processes later layers first. The flag $\zeta$ enables \emph{co-effect
+reuse}. A rule selected for one literal can then supply another literal
+if one of its other effects supports that literal by the required layer.
+The entry $\operatorname{covered}[\ell]$ records the earliest layer at
+which a selected rule can support $\ell$.
+
+Extraction records the selected rule set $B$ and the distinct snap step
+set $P$. The function $\operatorname{step}(q)=(\eta[q],a(q))$ associates
+rule $q$ with the snap and layer at which the rule applies. Multiple rules
+for the same snap in the same layer contribute one step to $P$.
 
 \begin{pseudocode}{Relaxed plan extraction}{alg:extract}
+\Require Graph $\Gamma$, target literals $G'$, co-effect reuse flag $\zeta$
+\Ensure Selected snap steps $P$ and selected rules $B$
 \Function{ExtractPlan}{$\Gamma,G',\zeta$}
   \State $P,B\gets\varnothing,\varnothing$
   \State $\operatorname{covered}[\cdot]\gets(\Inf,0)$
@@ -197,7 +307,7 @@ $P$는 중복을 제거한 snap step 집합이다. 같은 layer에서 같은 sna
     \If{$q=\bot\ \lor\ q\in B\ \lor\ (\zeta\ \land\ \operatorname{covered}[\ell]\le\lambda')$}
       \State \textbf{continue}
     \EndIf
-    \State $B\gets B\cup\{q\},\quad P\gets P\cup\{\sigma(q)\}$
+    \State $B\gets B\cup\{q\},\quad P\gets P\cup\{\operatorname{step}(q)\}$
     \If{$\zeta$}
       \ForAll{$p\in O_q$}
         \State $\operatorname{covered}[p]\gets\min(\operatorname{covered}[p],\theta(q,p))$
@@ -211,22 +321,28 @@ $P$는 중복을 제거한 snap step 집합이다. 같은 layer에서 같은 sna
 
 \subsection{Time Windows and Temporal Requirements}
 \label{sec:windows}
-LPG-td와 TIL-Relaxed는 예측 가능한 외생 이벤트가 action을 실행할 수 있는 구간을
-제한하는 문제를 다룬다~\cite{lpg2005,lpg2006,til2018}.
-여기서는 TIL의 목록으로부터 time window를 구하고, timed condition이 요구되는
-구간과 대조해 평가 시각 및 deadline 위반량을 구한다.
+Exogenous events can restrict when an action can execute. Local Search
+for Planning Graphs with timed initial literals and derived predicates
+(LPG-td) and TIL-Relaxed account for those
+restrictions~\cite{lpg2003,lpg2005,lpg2006,til2018}. The procedures below build
+time windows from TILs, compare them with the intervals required by
+actions, and record any deadline overrun.
 
 \paragraph{Window construction.}
-$\mathcal P_{\mathcal T}$는 하나 이상의 TIL이 값을 지정하고 일반 action의 효과로는
-값이 바뀌지 않는 proposition 집합이다.
-$\mathcal T_p$는 $\mathcal T$가 $p$에 부여하는 시각과 Boolean 값 $(\tau,v')$의 순서열이다.
-$\mathcal T_p$는 시각이 작은 순으로 정렬한다.
-$\ell(p,v)$는 $v=1$이면 $p$를, $v=0$이면 $\neg p$를 반환한다.
-$\mathbf 1[\cdot]$는 조건이 참이면 1, 거짓이면 0이다.
-$v$는 $p$의 현재 값, $b$는 그 값이 성립하기 시작한 시각이다.
-$\mathcal W[\ell]$은 literal $\ell$의 window를 opening 순서로 저장한 순서열이다.
+The window builder scans the event times for propositions whose values
+only TILs can change. The set $\mathcal P_{\mathcal T}$ contains each
+such proposition $p$ assigned by at least one TIL. The chronological
+sequence $\mathcal T_p$ contains assignments $(\tau,v')$ to $p$ in
+$\mathcal T$. The function $\ell(p,v)$ gives the signed literal
+corresponding to truth value $v$. It returns $p$ if $v=1$ and $\neg p$
+if $v=0$. The indicator $\mathbf 1[C]$ is one if condition $C$ holds
+and zero otherwise. The scan tracks the current value $v$ and the
+time $b$ at which that value began to hold. Each map entry
+$\mathcal W[\ell]$ lists the windows of literal $\ell$ in opening-time order.
 
 \begin{pseudocode}{Time window construction from TILs}{alg:windows}
+\Require Initial state $s_0$, compiled snaps $A$, TILs $\mathcal T$
+\Ensure Window map $\mathcal W$ for signed literals
 \Function{BuildWindows}{$s_0,A,\mathcal T$}
   \State $\mathcal W[\cdot]\gets\langle\,\rangle$
   \ForAll{$p\in\mathcal P_{\mathcal T}$}
@@ -244,16 +360,26 @@ $\mathcal W[\ell]$은 literal $\ell$의 window를 opening 순서로 저장한 �
 \end{pseudocode}
 
 \paragraph{Window placement.}
-$\mathcal G$는 timed condition의 목록이며, $j$번째 조건
-$(\ell_j,\alpha_j,\beta_j)$는 snap 시각 $x$에 $\ell_j$가
-$[x+\alpha_j,x+\beta_j]$에서 필요하다는 뜻이다.
-Point condition은 두 offset이 0이다. Over-all condition의 offset은
-start에서 $(0,d_a)$, end에서 $(-d_a,0)$이다.
-각 snap에 해당하는 목록은 $\mathcal G_a$이며, $\ell_j\in\mathcal L_{\mathcal W}$인 조건을 담는다.
-이미 진행 중인 end의 start 시각 $u$가 주어지면, 음수 start offset이 있는 요구의
-구간 시작은 $u$에 고정한다. $e$는 전제조건이 준비되는 earliest time이다.
-후보 시각 $X(e)$, 조건이 필요한 구간의 양끝 $b_j(x),T_j(x)$,
-그 시작까지 열린 window 목록 $O_j(x)$ 및 그 끝까지 유지되는 window 목록 $F_j(x)$를 정의한다.
+Window placement searches for a time at which the required intervals fit
+inside their windows. A candidate is skipped if a required window has
+yet to open at the beginning of its required interval. Among the
+remaining candidates, the procedure minimizes the total time beyond
+the closing bounds. A placement with zero overrun fits all required
+windows.
+The $j$th timed condition $(\ell_j,\alpha_j,\beta_j)$ in list $\mathcal G$
+requires $\ell_j$ over $[x+\alpha_j,x+\beta_j]$ for a snap at time $x$.
+A condition checked at one endpoint uses zero offsets. An over-all
+condition uses offsets $(0,d_a)$ measured from the start or $(-d_a,0)$
+measured from the end. Both refer to the same execution interval.
+The list $\mathcal G_a$ for snap $a$ includes conditions whose literals
+have windows in $\mathcal L_{\mathcal W}$.
+If the start time $u$ of an ongoing action is known, the end check uses
+that time for an interval with a negative start offset. Let $e$ denote the earliest
+time allowed by precondition support. The set $X(e)$ contains the candidate
+times. For condition $j$ at time $x$, $b_j(x)$ and $T_j(x)$ bound the
+required interval, $O_j(x)$ lists windows open by its start, and $F_j(x)$
+lists those that also cover its end.
+
 \[
  X(e)=\{e\}\cup\{b-\alpha_j:(\ell_j,\alpha_j,\beta_j)\in\mathcal G,\,
                               (b,c)\in\mathcal W[\ell_j],\,b-\alpha_j>e\}.
@@ -268,12 +394,19 @@ start에서 $(0,d_a)$, end에서 $(-d_a,0)$이다.
  O_j(x)&=\langle(b,c)\in\mathcal W[\ell_j]:b\le b_j(x)\rangle,
  & F_j(x)&=\langle(b,c)\in O_j(x):c\ge T_j(x)\rangle.
 \end{align*}
-$b,c$는 각 window의 opening과 closing이다.
-$I_x$는 후보 $x$에서 선택한 window 및 조건이 필요한 마지막 시각의 tuple $(b,c,T_j(x))$ 집합이다.
-$\kappa$는 후보의 총 초과량, $(\kappa^\star,x^\star,I^\star)$는
-지금까지 고른 초과량, 시각, window 자료다. $\kappa$가 같으면 더 이른 $x$를 고른다.
+The bounds $b$ and $c$ give the opening and closing times of a window.
+For each condition, the procedure selects the first window that covers the
+interval, or the latest one that has opened if none covers the interval.
+At candidate time $x$, the data $I_x$ store the opening time $b$,
+closing time $c$, and required end time $T_j(x)$ for each chosen window.
+The total overrun $\kappa$ sums the positive differences between required
+end and closing times. The tuple
+$(\kappa^\star,x^\star,I^\star)$ stores the best candidate so far. Equal
+overruns favor the earlier time.
 
 \begin{pseudocode}{Placement with timed conditions}{alg:fit}
+\Require Timed conditions $\mathcal G$, earliest time $e$, prior start $u$ or $\bot$, windows $\mathcal W$
+\Ensure Chosen time $x^\star$ and window data $I^\star$, with $x^\star=\Inf$ if none exists
 \Function{SelectWindow}{$\mathcal G,e,u$}
   \State $(\kappa^\star,x^\star,I^\star)\gets(\Inf,\Inf,\varnothing)$
   \ForAll{$x\in X(e):\ \forall j,\ O_j(x)\ne\langle\,\rangle$}
@@ -296,35 +429,46 @@ $\kappa$는 후보의 총 초과량, $(\kappa^\star,x^\star,I^\star)$는
 \end{pseudocode}
 
 \paragraph{Relaxed plan and timing records.}
-휴리스틱에 전달하는 record는
-$\mathcal R=(P,B,\Gamma,\mathcal E,\mathcal B,\mathcal M')$이다.
-$\mathcal E$는 시간 요구 $(i,D',T')$의 집합이다. $i$는 grounded action 또는 goal의 ID,
-$D'$는 해당 요구의 시간 상한, $T'$는 조건이 필요한 마지막 시각 또는 추정 goal 도달 시각이다.
-개별 요구를 인덱스 $j$로 가리킬 때는 $(i_j,D_j,T_j)$로 표기한다.
-$\mathcal B$는 기호 $y$에 대해 선택된 window $(y,b,c)$의 집합이다.
-$y$는 snap step $(\lambda',a)$, 최종 goal을 나타내는 $f$, 또는 아직 충족하지 않은
-중간 goal 기록 $m=(\ell,D_j)$ 중 하나다.
-$\mathcal M'=\{(\ell,D_j)\in\mathcal M(\mathcal N):s\not\models\ell\}$는 그런 중간 goal의 집합이다.
-$\operatorname{id}(y)$는 $y$의 task ID를 반환한다. 같은 grounded action의 start와 end는
-같은 ID, 같은 중간 goal literal의 검사는 같은 ID를 쓰고, $f$에는 독립된 ID를 쓴다.
+The relaxed plan record $\mathcal R=(P,B,\Gamma,\mathcal E,\mathcal B,\mathcal M')$
+collects the plan and the timing data used to evaluate it. The temporal
+requirement set $\mathcal E$ stores tuples $(i,D',T')$. Each tuple gives
+a task identifier $i$, an upper bound $D'$, and an estimated time $T'$.
+The estimate gives the last time at which an action needs a condition
+or the goal achievement time after window placement.
+We write the $j$th requirement as $(i_j,D_j,T_j)$.
 
-$T_g=\timeof(\lambda[g])$는 literal $g$의 최초 도달 시각이다.
-$\operatorname{Timed}(S)=\{(\ell,0,0):\ell\in S\cap\mathcal L_{\mathcal W}\}$는
-literal 집합 $S$의 timed point condition을 뜻한다.
-$e_G=\max(\{t\}\cup\{T_g:g\in G\})$는 최종 goal의 earliest time이다.
-$\operatorname{SelectWindow}$가 반환하는 자료 $I$로부터 다음 두 기록을 만든다.
+The set $\mathcal B$ stores selected windows $(y,b,c)$. The record key
+$y$ identifies a snap step $(\lambda',a)$, the final goal $f$, or
+an intermediate goal record $m=(\ell,D_j)$ from
+$\mathcal M'=\{(\ell,D_j)\in\mathcal M(\mathcal N):s\not\models\ell\}$.
+The function $\operatorname{id}(y)$ returns the task identifier. The
+two endpoints of one grounded action share an identifier. Multiple
+checks of one intermediate literal also share an identifier. The
+final goal uses a separate identifier.
+
+The first achievement time of literal $g$ is $T_g=\timeof(\lambda[g])$.
+For a literal set $S$,
+$\operatorname{Timed}(S)=\{(\ell,0,0):\ell\in S\cap\mathcal L_{\mathcal W}\}$
+is the set of its timed point conditions.
+The earliest time to test for the final goal is
+$e_G=\max(\{t\}\cup\{T_g:g\in G\})$. The window data $I$ returned by
+$\operatorname{SelectWindow}$ give two types of records.
+
 \[
  \operatorname{Req}(y,I)=\{(\operatorname{id}(y),c,T'):(b,c,T')\in I\},
  \quad
  \operatorname{Win}(y,I)=\{(y,b,c):(b,c,T')\in I\}.
 \]
-$T_f$는 최종 goal의 배치 시각, $T_m$은 중간 goal $m$의 배치 시각이다.
-$\mathcal R_0=(\varnothing,\varnothing,\bot,\varnothing,\varnothing,\varnothing)$은
-이미 goal state인 경우 사용하는 빈 record다.
-$\mathcal R.P$, $\mathcal R.\mathcal E$, $\Gamma.\lambda[g]$와 같이
-점 표기로 record의 성분에 접근한다.
+The selected time is $T_f$ for the final goal and $T_m$ for intermediate
+goal $m$. The algorithm returns the empty record
+$\mathcal R_0=(\varnothing,\varnothing,\bot,\varnothing,\varnothing,\varnothing)$
+at a goal state. Dot notation accesses individual fields, as in
+$\mathcal R.P$, $\mathcal R.\mathcal E$, and
+$\Gamma.\lambda[g]$.
 
 \begin{pseudocode}{Window-aware relaxed plan and temporal requirements}{alg:window-plan}
+\Require Leaf state $s$, path STN $\mathcal N$, nominal rules $Q$, windows $\mathcal W$
+\Ensure Window-aware relaxed plan record $\mathcal R$, or $\bot$ on failure
 \Function{WindowRelaxedPlan}{$s,\mathcal N$}
   \If{$s\models G$} \State \Return $\mathcal R_0$ \EndIf
   \State $\Gamma\gets$ \Call{ExpandTRPG}{$s,\mathcal N,Q,\mathrm{true}$}
