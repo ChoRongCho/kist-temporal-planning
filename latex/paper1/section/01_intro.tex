@@ -1,0 +1,48 @@
+\section{Introduction}
+
+Robots in care and household settings must perform tasks with different
+deadlines and priorities within a bounded operating interval. In a single
+shift, a robot might serve a meal, collect supplies, and clean a room.
+Action outcomes can change which tasks still need attention, and the
+robot may only observe part of the work state. The robot must use new
+observations to decide which action to execute next and when to start it.
+
+A deadline can constrain a prerequisite several actions before the task
+is complete. Suppose a robot must finish paying by $15{:}00$ and can leave
+for the store only after picking up a basket. The trip and payment take
+$30\,\mathrm{min}$ in total, and each basket pickup attempt takes
+$2\,\mathrm{min}$ and succeeds independently with probability $0.9$.
+At $14{:}26$, the robot has time for two attempts, with a $99\%$ chance of
+paying on time. At $14{:}28$, one attempt remains, with a $90\%$ chance.
+At $14{:}29$, the same action in the same symbolic work state has zero
+chance of meeting the deadline. Search must value the time left to retry
+as well as the time needed for a successful attempt.
+
+Online temporal planning over long horizons must evaluate how early
+choices affect later tasks within a fixed computation budget at each
+decision. Tree search can assign similar values to actions that advance
+a goal and actions that bring the robot back to a prior work state.
+Under partial observability, the planner must also track uncertainty
+about facts that determine which prerequisites remain and whether time
+for a retry is still available.
+
+We formulate the fully observable problem as a Markov decision process
+(MDP) and extend it to a partially observable Markov decision process
+(POMDP). We use the MDP to study action values and deadline reasoning
+before examining how belief approximation affects the same decisions
+under partial observability. We ask three research questions.
+
+\begin{enumerate}
+    \item \textbf{Value estimation in MDPs.}
+    How can tree search distinguish actions that advance a goal from
+    actions that return the robot to a prior work state, so that it
+    reduces unnecessary repetitions while preserving useful retries?
+    \item \textbf{Deadline-aware heuristic search.}
+    How can tree search reason backward from each task deadline to
+    identify necessary actions and estimate the latest time each action
+    can start?
+    \item \textbf{Belief-space scalability in POMDPs.}
+    How can the planner approximate a belief over many possible hidden
+    states while retaining the information needed to choose an action
+    and its start time within a fixed computation budget?
+\end{enumerate}

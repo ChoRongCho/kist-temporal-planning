@@ -1,0 +1,65 @@
+\section{Problem Formulation}
+\label{sec:problem}
+
+We model a single robot that schedules durative actions during execution.
+The model distinguishes the operating horizon, individual task deadlines,
+and the computation budget for choosing an action and its start time.
+Full and partial observability share the same execution model and differ
+in the information available to the planner.
+
+\subsection{Tasks and Execution}
+
+The robot operates over a bounded interval $[0,H]$. The instance gives
+a set $J$ of required tasks. Each task $j\in J$ has a completion
+condition and a hard deadline $D_j\le H$.
+
+Each durative action has a fixed duration and may impose conditions
+at its start, throughout its execution, and at its end. The transition
+model specifies the probabilities of action outcomes and how outcomes
+change the symbolic state. Known calendar events can impose time
+windows, such as the opening hours of a store. Temporal commitments
+record scheduled action starts and the timing constraints of actions
+in progress.
+
+At model time $t$, the planner can schedule an action $a$ to start at
+time $u\in[t,H]$, or wait for a later decision point. The execution
+model checks the action conditions and temporal constraints along the
+realized trajectory. The planner has a wall-clock budget of
+$\tau_{\mathrm{search}}$ per decision. The operating horizon $H$ and
+deadlines $D_j$ refer to modeled execution time.
+
+\subsection{State and Observations}
+
+The planner always knows the current model time $t$ and the temporal
+commitments $\mathcal{N}_t$. The world state $s_t$ contains the symbolic
+facts and the recorded completion times of tasks completed so far.
+
+With full observability, the planner observes the decision state
+$z_t=(s_t,t,\mathcal{N}_t)$. Under partial observability, an observation
+model assigns likelihoods to the observations emitted during execution.
+Let $h_t$ denote the history of scheduled actions and observations up to
+time $t$, with their timestamps. The planner uses the belief
+$b_t(s)=\Pr(s_t=s\mid h_t)$ together with $t$ and $\mathcal{N}_t$ to
+choose its next action and start time.
+
+\subsection{Objective and Reference Values}
+
+The objective is to maximize the probability of completing all required
+tasks on time while satisfying the execution constraints. Let $\tau_j$
+be the first time the completion condition for task $j$ holds and set
+$\tau_j=+\infty$ if the task remains unfinished. Let $F$ denote the
+event that the execution satisfies its action and temporal constraints.
+Among policies $\pi$ that respect the per-decision computation budget,
+we maximize
+\begin{equation}
+    \Pr_{\pi}\!\left(F \cap \bigcap_{j\in J} \{\tau_j \le D_j\}\right).
+    \label{eq:deadline-success}
+\end{equation}
+
+On finite benchmark instances, we use exact success probabilities as
+reference values. In the fully observable model, $Q^*(z_t,a,u)$ is the
+maximum probability of success after committing to $(a,u)$ and then
+following an optimal continuation policy. The corresponding reference
+under partial observability conditions on the exact belief and uses only
+information available to the robot. These references allow us to assess
+the value lost by choosing a different action or start time.

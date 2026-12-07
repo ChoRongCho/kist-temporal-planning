@@ -1,0 +1,87 @@
+\section{Related Work}
+
+Multi-robot scheduling, offline temporal planning, and timeline-based
+planning offer different ways to represent time and task dependencies.
+Work on online search and temporal heuristics provides a basis for
+selecting and timing actions during execution.
+
+\subsection{Temporal Planning and Scheduling}
+
+The three lines of work differ in their planning decisions. Scheduling
+assigns and times given tasks, action-based planning constructs a sequence
+of actions from state and goal descriptions, and timeline-based planning
+synchronizes state variables over time.
+
+Multi-robot scheduling uses a time-oriented formulation. Given a set of
+tasks, the planner assigns them to robots and schedules them subject to
+time windows and precedence constraints \citep{nunes2017taxonomy}.
+
+Offline temporal planning searches for actions that transform an initial
+state into a goal state and schedules those actions before execution.
+Version 2.1 of the Planning Domain Definition Language represents
+durative actions, including conditions and effects at their start and
+end \citep{fox2003pddl}. Offline planners can also account for temporal
+preferences and time-dependent costs \citep{benton2012optic}.
+
+Timeline-based planning uses a time-oriented representation in which
+state variables take values over intervals. Synchronization rules specify
+how intervals on different timelines must relate, allowing the planner
+to model interactions between system components
+\citep{mayer2016timelines}.
+
+\subsection{Challenges in Long-Horizon Online Planning}
+
+Long-horizon online temporal planning with uncertain outcomes and
+multiple task deadlines has received little attention. In this setting,
+the evolving symbolic state determines which actions are needed and
+which start times still allow the robot to finish on time. Temporal
+Planning Monte Carlo Tree Search (TP-MCTS) addresses both action
+selection and timing for fully observable models with stochastic
+durative actions \citep{berman2025tpmcts}.
+
+Repeated visits to the same work state are a recurring problem in
+real-time heuristic search and online planning
+\citep{sturtevant2014scrubbing,bonet2017completeness}. In a stochastic
+model, a retry can improve the chance of success even if the previous
+attempt left the symbolic state unchanged. The value estimate must
+account for what another attempt can achieve in the remaining time.
+
+Partially Observable Monte Carlo Planning estimates action values by
+sampling hidden states and simulating future action and observation
+sequences \citep{silver2010pomcp}. Symbolic rollout heuristics can
+exploit the structure of the planning task and the value of obtaining
+information \citep{blumenthal2025rollout}. For actions with deadlines,
+the value of an observation depends on its reliability and on whether
+the robot still has time to act on the information after accounting
+for stochastic outcomes. Heuristics that jointly evaluate these factors
+and temporal constraints remain limited.
+
+Long horizons also increase the number of reachable symbolic states and
+temporal commitments. Concurrent temporal planning is computationally
+hard even offline \citep{rintanen2007complexity}. Partial observability
+adds a distribution over hidden states at each history, so the planner
+must decide which parts of the belief to preserve under a per-decision
+time limit.
+
+\subsection{Deadline-Aware Search Heuristics}
+
+Temporal heuristics can identify necessary events, detect time window
+violations, or estimate how much longer an action can be deferred. Each
+signal addresses a different part of deciding what to dispatch and when.
+
+Temporal landmarks associate necessary facts and action events with
+time intervals and time points \citep{karpas2015landmarks}. The time
+threats heuristic in LPG-td detects changes that would push an action
+outside its time window \citep{gerevini2006lpg}. The TIL-Relaxed
+heuristic relaxes timed initial literals and measures time window
+violations in the resulting plan \citep{allard2018til}.
+Dispatch-dependent evaluation uses
+relaxed plans to estimate latest start times for decisions made during
+concurrent planning and execution \citep{coles2025dispatch}.
+
+In TP-MCTS, a leaf evaluator scores a continuation, and the
+Root-interval procedure groups sampled returns by compatible start
+times \citep{berman2025tpmcts}. A deadline-aware leaf must detect if a
+prerequisite is already too late. The search must also estimate how
+the proposed start time changes the outcomes and continuations that
+can meet the deadline.

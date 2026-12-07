@@ -1,0 +1,108 @@
+\section{Experiments}
+\label{sec:experiments}
+
+\endinput % Remove to include the draft below.
+
+We report diagnostic experiments with existing planners and use them to
+define tests for the proposed method. The diagnostics cover observed
+action reversals, start-time selection near a deadline, and particle
+depletion in partial observation.
+
+\subsection{Benchmark Settings}
+
+The fully observable TP-MCTS comparison used one instance from each
+of six domains: Tomato, Butler, Barman, Cafe, Machine Shop, and
+Probabilistic Match Cellar. The baseline comparisons covered 13 leaf
+evaluators with ten seeds per domain and evaluator. We tested the
+original Root-interval, Earliest, and a Root-interval variant that
+averages returns conditionally on their compatible start intervals.
+Each combination ran with a decision time limit of five seconds,
+depth setting $d_{\max}=40$, $c_{\mathrm{UCT}}=10$, $\gamma=0.95$,
+and a maximum of 200 execution events. The small shopping model and
+the partially observable pilot are separate experiments with their
+own budgets.
+
+\subsection{RQ1. Value Estimation and Action Reversals}
+
+In Barman we count consecutive pairs of completed physical actions that
+return the entire symbolic fact set to its prior state without an
+intervening event. Among the 60 successful runs for each selection
+rule, the original Root-interval exhibited 52 such pairs in 17 runs.
+Earliest exhibited three pairs in three runs, and conditional
+Root-interval exhibited 58 pairs in 16 runs. These counts concern
+two-action reversals in successful runs.
+
+All 39 replays in Tomato, Barman, and Cafe reached their goals after
+removing 116 reversal pairs in total and retaining the original
+timestamps and observed outcomes of the remaining actions.
+In contrast, in Probabilistic Match Cellar a failed repair
+can leave the same symbolic facts while another attempt still has a
+chance of succeeding. To test the proposed value criterion, we will
+measure goal success and physical action counts together and verify
+whether actions removed by the new policy were reversals or useful
+retries.
+
+\subsection{RQ2. Deadline-Aware Evaluation}
+
+The shopping model isolates the value of starting a prerequisite
+before its latest start time. Picking up the basket takes two minutes
+and succeeds with probability $0.9$ per attempt. Travel and payment take
+30 minutes in total, and payment is due at 15:00. The overall horizon
+extends to 15:10. From four decision times with identical physical
+facts, we compute the exact success probability after each first
+action by dynamic programming. Table~\ref{tab:shopping} reports the
+results after committing to that action at the indicated time.
+
+\begin{table}[t]
+    \centering
+    \begin{tabular}{lrrr}
+        \toprule
+        Start time & Pick up basket & Tidy first & Wait \\
+        \midrule
+        14:26 & 0.99 & 0.90 & 0.90 \\
+        14:27 & 0.90 & 0.90 & 0.90 \\
+        14:28 & 0.90 & 0 & 0 \\
+        14:29 & 0 & 0 & 0 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Exact probability of completing payment by 15:00 after
+    committing to the first action at the specified time and following
+    an optimal continuation. Tidying and waiting each take one minute.}
+    \label{tab:shopping}
+\end{table}
+
+At 14:28, the baseline TP-MCTS picked up the basket immediately in all
+ten runs with 512 path sampling iterations per decision. Nevertheless,
+the first PTRPG leaf for tidying assigned a score of $0.5798$ to a
+relaxed trajectory that paid at 15:01. The execution model rejected
+that completion time. Thus the baseline selected the correct action in
+this test even though its leaf estimator assigned positive value to a
+candidate with zero success probability.
+
+The full Butler instance illustrates a separate search effect.
+Length $\times$ Slack gave equal leaf scores to picking up the basket
+and picking up the vacuum cleaner. In a separate LPG-td Threats
+diagnostic, picking up the basket led waiting until closing time in
+mean path returns ($0.3212$ versus $0.2372$), but ranked below it after
+Root-interval aggregation ($0.2118$ versus $0.2372$). The planned
+comparison will test deadline propagation and fixed-time evaluation
+independently, measuring false positive leaf scores at infeasible
+starts and the success-probability loss of the selected action and
+start-time pair relative to $Q^*$.
+
+\subsection{RQ3. Belief-Space Scalability}
+
+The partially observable pilot used six domains, two seeds per
+evaluator and domain, 1,024 initial particles, and 512 path sampling
+iterations per decision. In the two Tomato runs with
+Length $\times$ TIL-Relaxed, the particle filter found no particle
+compatible with the observed outcome and execution stopped. This
+diagnostic identifies a belief-update failure before any comparison of
+action ranking at that history can be made.
+
+The planned comparison uses matched histories and exact belief updates
+on tractable instances to distinguish particle depletion from changes
+in action values. It varies the number of particles and the reliability
+of observations, and measures action-ranking agreement, the value lost
+by committing to the approximate planner's choice, and the fraction
+of decisions exceeding a wall-clock budget of five seconds.

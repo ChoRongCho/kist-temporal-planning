@@ -1,0 +1,84 @@
+\section{Method}
+\label{sec:method}
+
+\endinput % Remove to include the draft below.
+
+We use TP-MCTS \citep{berman2025tpmcts} as the fully observable baseline.
+Its leaf evaluator and its aggregation of path returns by start time
+are separate places where a timing or progress signal can be lost.
+The proposed evaluation changes each component separately and then
+examines how the resulting action comparisons behave under partial
+observability.
+
+\subsection{Value Estimation and Repeated Actions}
+
+A reversal returns the robot to the same symbolic work state, although
+time may have passed and ongoing actions may have changed. We detect
+candidate reversals in the execution trace and replay the remaining
+actions at their recorded times after removing the reversal. The replay
+tests whether the reversal was needed in that execution. In a stochastic
+model, a retry can still be valuable because it changes the probability
+of completing a required task.
+
+For each candidate $(a,u)$, we compare the estimated probability of
+success and the expected number of physical actions started. Success
+probability is the primary criterion, while action count breaks ties
+between candidates with equal success probability. In the finite
+reference problems, we obtain the two quantities by dynamic
+programming. In tree search, the corresponding estimates let us test
+whether the planner can prefer an action that advances the goal without
+discouraging retries that improve the chance of success.
+
+\subsection{Deadline Propagation and Start-Time Evaluation}
+
+We propose to propagate each task deadline backward along verified
+prerequisite relations. A prerequisite can be a required fact or an event,
+such as the start or end of an action. We use the temporal-landmark
+view of necessary conditions and events \citep{karpas2015landmarks}
+and relate their timing to latest-start estimates
+\citep{coles2025dispatch}.
+
+Suppose event $\ell$ must precede task $j$ and at least
+$d_{\ell j}^{\min}$ time must elapse between the event and task
+completion. Let $E_{\ell}(z_t)$ be a lower bound on the time at which
+$\ell$ can occur from $z_t$. Define
+\begin{align}
+    L_{\ell} &= \min_{j:\,\ell\prec j}(D_j-d_{\ell j}^{\min}),\\
+    S_{\ell}(z_t) &= L_{\ell}-E_{\ell}(z_t).
+\end{align}
+Negative slack rules out on-time completion when the prerequisite is
+necessary and the elapsed-time and reachability bounds are valid.
+Nonnegative slack leaves open the question of whether the rest of
+the plan is feasible, including whether another attempt fits after a
+stochastic failure. We start with verified prerequisites in the small
+reference models so that the evaluation can distinguish errors in
+deadline propagation from errors in discovering prerequisites.
+
+To isolate start-time effects, we compare path returns from simulations
+that fix the first action to a candidate start time $u$ with the
+baseline Root-interval aggregation. The fixed-time estimate includes
+all sampled outcomes from that start, including failures and missed
+deadlines. For leaf evaluation, we compare the original PTRPG, a
+version that preserves individual deadlines and time windows, and a
+version that also propagates deadlines to prerequisites. Combining these
+evaluators with both start-time estimators isolates which change affects
+the selected action and its timing.
+
+\subsection{Belief Approximation}
+
+Under partial observability, the planner must evaluate actions from
+the information available to it at a decision, including the time
+remaining to observe or retry. We use exact belief updates on small
+instances as a reference and compare them with particle beliefs as in
+POMCP \citep{silver2010pomcp}. Simulations sharing the same action and
+observation history use the same action choice at that history.
+This lets an observation influence subsequent choices without granting
+the simulated policy access to the hidden state.
+
+The comparison holds the time constraints, evaluation function, and
+decision history fixed while varying belief representation and particle
+count. We measure agreement in the ranking of action and start-time
+pairs, the loss in success probability relative to the exact reference,
+and the time spent updating the belief and searching. This separates
+errors caused by the belief approximation from those caused by the
+temporal evaluator.

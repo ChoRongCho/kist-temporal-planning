@@ -1,85 +1,51 @@
-\documentclass{article}
-
-% ---------- 기본 세팅 ----------
-\usepackage[margin=1in]{geometry}
-\usepackage{setspace}
-\usepackage{hyperref}
-\usepackage[table]{xcolor}
+\documentclass[letterpaper]{article}
+\usepackage[submission]{aaai2027}
+\usepackage[hyphens]{url}
 \usepackage{graphicx}
-\usepackage{comment}
-\usepackage{subcaption}
-\usepackage{booktabs}
+\urlstyle{rm}
+\def\UrlFont{\rm}
+\usepackage{natbib}
+\usepackage{caption}
+\frenchspacing
 
-% ---------- 수학 관련 패키지 ----------
 \usepackage{amsmath}
 \usepackage{amssymb}
-\usepackage{amsfonts}
-\usepackage{bm}
-\usepackage{mathtools}
-\usepackage{amsthm}
-\usepackage{algorithm}
-% \usepackage{algorithmic}
-\usepackage{algpseudocode}
+\usepackage{booktabs}
 
-
-% ---------- 글자색 설정 ----------
-\newcommand{\qedm}{\hfill $\square$}
-\newcommand\cp[1]{{\color{blue}{#1}}}
-
-% ---------- theorem / definition 환경 설정 ----------
-\theoremstyle{definition}
-\newtheorem{definition}{Definition}[section]
-
-\theoremstyle{plain}
-\newtheorem{theorem}[definition]{Theorem}
-\newtheorem{lemma}[definition]{Lemma}
-\newtheorem{corollary}[definition]{Corollary}
-\newtheorem{proposition}[definition]{Proposition}
-
-\theoremstyle{remark}
-\newtheorem{remark}[definition]{Remark}
-\newtheorem{example}[definition]{Example}
-
-% ---------- 참조용 ----------
-\usepackage{cleveref}
-\crefname{definition}{Definition}{Definitions}
-\crefname{theorem}{Theorem}{Theorems}
-\crefname{lemma}{Lemma}{Lemmas}
-\crefname{corollary}{Corollary}{Corollaries}
-\crefname{proposition}{Proposition}{Propositions}
-
-% ---------- 링크 스타일 ----------
-\hypersetup{
-    colorlinks=true,
-    linkcolor=blue!60!black,
-    citecolor=blue!60!black,
-    urlcolor=blue!70!black
+\pdfinfo{
+/TemplateVersion (2027.1)
 }
+\setcounter{secnumdepth}{0}
 
-\onehalfspacing
+\title{Deadline-Aware Online Temporal Planning for Long-Horizon Robotic Tasks}
+\author{Anonymous Submission}
+\affiliations{}
 
-% ---------- 문서 시작 ----------
 \begin{document}
-
-\title{\textbf{Paper Title}}
-\author{Changmin Park, Changjoo Nam}
-\date{}
 \maketitle
 
 \begin{abstract}
-
+Service robots must complete multiple tasks with distinct deadlines within
+a bounded operating interval. Actions take time, outcomes are uncertain,
+and observations may reveal only part of the work state. We formulate an
+online temporal planning problem in which the robot selects an action and
+its start time under a fixed computation budget per decision. We examine
+how to distinguish progress from repeated actions, infer the latest start
+times of prerequisites, and approximate beliefs while preserving the
+information needed for action selection. In a shopping example, delaying
+a prerequisite by $1\,\mathrm{min}$ from its latest feasible start reduces
+the exact probability of on-time completion from $90\%$ to zero, even
+though the symbolic facts are identical. This example shows why search
+must evaluate an action jointly with its proposed start time.
 \end{abstract}
 
-\input{section/01_intro.tex}
-\input{section/02_related.tex}
+\input{section/01_intro}
+\input{section/02_related}
+\input{section/03_problem}
+\input{section/04_method}
+\input{section/05_experiments}
+\input{section/06_conclusion}
 
-
-\section*{Acknowledgement}
-% \vspace{-5pt}
-
-
-\bibliographystyle{IEEEtran}
-\bibliography{IEEEabrv, ref}
+\bibliography{ref}
 
 \end{document}
-

@@ -1,0 +1,14 @@
+\section{Conclusion}
+
+\endinput % Remove to include the draft below.
+
+Long-horizon online temporal planning requires the planner to recognize
+which actions advance a task and how long it can defer them. The
+diagnostics show that a planner can revisit the same work state without
+advancing a task, assign positive value to a trajectory that misses a
+deadline, or change an action ranking when returns are aggregated by
+start time. Partial observability adds a further requirement because
+the belief update must retain possible states that matter for the
+decision. The proposed evaluation tests these effects separately before
+combining deadline propagation, start-time evaluation, and belief
+approximation in one planner.
