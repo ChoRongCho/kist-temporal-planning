@@ -15,7 +15,6 @@ import tempfile
 import threading
 import time
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from benchmark_catalog import OFFLINE_BENCHMARKS
 
 ALL_DOMAINS = ('all', '01_offline', 'offline')

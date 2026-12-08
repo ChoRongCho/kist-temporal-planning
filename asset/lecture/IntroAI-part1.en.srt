@@ -1,0 +1,4481 @@
+1
+00:00:00,000 --> 00:00:03,070
+Today I'm going to talk about AI planning.
+
+2
+00:00:03,760 --> 00:00:09,230
+And it's a topic that is
+very important in automation.
+
+3
+00:00:09,920 --> 00:00:15,210
+And it's basically, planning is what you
+would think of as planning in the real world.
+
+4
+00:00:15,220 --> 00:00:21,440
+So you want to decide what you're going to do and
+when you're going to do it in order to achieve some
+
+5
+00:00:21,440 --> 00:00:27,280
+goals that you have been given. And what we
+want to do here is to do this automatically.
+
+6
+00:00:27,760 --> 00:00:31,180
+Now, I've been asked to go through
+this kind of from a very basic level,
+
+7
+00:00:31,180 --> 00:00:36,460
+so not really assuming any knowledge, so we're
+going to start from the very basics and build you up
+
+8
+00:00:36,460 --> 00:00:44,040
+in this first half to understanding how you could
+build a planner to do this planning for a simple
+
+9
+00:00:44,040 --> 00:00:48,340
+language, and then I'm going to talk about how
+you can make that language more complicated later
+
+10
+00:00:48,340 --> 00:00:51,730
+and develop it to solve
+more realistic problems.
+
+11
+00:00:52,240 --> 00:00:57,420
+So the first half is going to be quite theoretical
+and then the second half will have a bit more
+
+12
+00:00:57,420 --> 00:01:01,010
+application stuff in it.
+
+13
+00:01:02,920 --> 00:01:10,470
+These are the topics I'm going to cover. First, what
+is AI planning and what does the problem look like?
+
+14
+00:01:10,680 --> 00:01:14,730
+I'll briefly talk about agents and planning,
+
+15
+00:01:16,440 --> 00:01:22,490
+then describe techniques for
+doing planning automatically.
+
+16
+00:01:24,500 --> 00:01:27,360
+So what does a planning
+problem look like then?
+
+17
+00:01:27,360 --> 00:01:30,850
+So this is a basic problem
+called STRIPS planning problem.
+
+18
+00:01:32,080 --> 00:01:38,810
+We start with an initial state, a set of
+propositions that tell us the state of the world.
+
+19
+00:01:38,960 --> 00:01:40,450
+In this logistics example,
+
+20
+00:01:42,940 --> 00:01:44,430
+my DVD is at Amazon.
+
+21
+00:01:45,520 --> 00:01:48,890
+There's a truck at Amazon,
+and the driver is at home.
+
+22
+00:01:49,120 --> 00:01:53,950
+There's a path from his house to Amazon
+and a road link from Amazon to London.
+
+23
+00:01:57,190 --> 00:02:03,080
+There's a link from London to my house. That's
+the state of the world when we start planning.
+
+24
+00:02:04,240 --> 00:02:08,950
+We also have a goal state: I want
+
+25
+00:02:11,660 --> 00:02:13,710
+the DVD to be at my house.
+
+26
+00:02:15,480 --> 00:02:18,870
+Notice that we don't have to
+specify the goal state completely.
+
+27
+00:02:22,120 --> 00:02:25,860
+I care that my DVD is at my house. I don't
+care where the truck or the driver is.
+
+28
+00:02:25,860 --> 00:02:26,750
+So the goal only specifies part of
+
+29
+00:02:29,880 --> 00:02:30,770
+a
+
+30
+00:02:33,320 --> 00:02:37,430
+state. Any state that satisfies it is fine.
+
+31
+00:02:39,830 --> 00:02:45,220
+And what we have as well is some actions.
+So we have to specify the rules.
+
+32
+00:02:45,310 --> 00:02:52,120
+So what can happen in the world? And these actions
+are defined, they form what we call a domain.
+
+33
+00:02:52,390 --> 00:02:58,380
+So each domain has a set of actions.
+And here are just some example actions.
+
+34
+00:02:58,410 --> 00:03:00,520
+So what could you do in this
+world when you think about it?
+
+35
+00:03:00,730 --> 00:03:07,600
+You could load my DVD onto a truck at the depot.
+The driver can walk from his house to Amazon.
+
+36
+00:03:08,170 --> 00:03:11,500
+He can board the truck and
+he can drive the truck, etc.
+
+37
+00:03:11,710 --> 00:03:18,080
+And these actions, you'll notice, have parameters
+for which objects in the world they correspond to.
+
+38
+00:03:19,730 --> 00:03:26,080
+So each action, we need to know when we can
+apply it and what happens when we apply it.
+
+39
+00:03:26,640 --> 00:03:33,930
+So each action has preconditions and effects.
+So this now is an action as we would specify it.
+
+40
+00:03:33,930 --> 00:03:39,360
+You notice in the previous slide we had grounded
+object instances. Here we have variables.
+
+41
+00:03:39,390 --> 00:03:45,980
+So we load some DVD onto some truck at some
+depot. So this is a compact way of writing it.
+
+42
+00:03:46,220 --> 00:03:49,470
+And what has to be true in
+order for us to do that?
+
+43
+00:03:49,620 --> 00:03:55,030
+Well, the truck has to be at the depot
+and the DVD has to be at the depot.
+
+44
+00:03:55,040 --> 00:03:59,330
+We don't want to allow loading DVDs onto
+trucks if they're in different places.
+
+45
+00:03:59,460 --> 00:04:05,250
+Okay, so in order to apply this action, these
+things must be true. Those are its preconditions.
+
+46
+00:04:06,120 --> 00:04:08,790
+And then if we apply this action...
+
+47
+00:04:09,070 --> 00:04:16,360
+The effect that we get is the DVD is no
+longer at the depot and it's now in the truck.
+
+48
+00:04:16,870 --> 00:04:21,680
+Now you might say, well, hang on a minute, it's
+still really at the depot and in the truck.
+
+49
+00:04:22,090 --> 00:04:27,040
+But if we didn't do this delete here, so if we
+didn't delete the fact that it was at the depot,
+
+50
+00:04:27,190 --> 00:04:32,570
+then actually what we could do is we could load it
+onto another truck that happens to be at the depot as
+
+51
+00:04:32,570 --> 00:04:39,410
+well. So we need to make sure that we delete it at
+the depot so we can't load it into two trucks at once.
+
+52
+00:04:39,820 --> 00:04:42,430
+And also it makes it a bit
+easier when we come to unload.
+
+53
+00:04:42,460 --> 00:04:46,330
+If we say the truck's no longer at that depot
+and we come to unload it somewhere else,
+
+54
+00:04:46,340 --> 00:04:50,940
+we don't have to remember where it came from all
+that time ago to delete the fact that it was there.
+
+55
+00:04:50,940 --> 00:04:54,970
+So this is a simpler and nicer
+model of loading onto a truck.
+
+56
+00:04:56,630 --> 00:05:01,820
+So a planner is effectively,
+it's a software system.
+
+57
+00:05:02,270 --> 00:05:09,290
+It takes all of these things, so initial state,
+goal state, action set, and it gives us a plan.
+
+58
+00:05:09,770 --> 00:05:15,160
+And what's a plan is a sequence of actions
+taken from A, so those that were specified,
+
+59
+00:05:16,010 --> 00:05:22,480
+that will turn I, our initial state,
+into A state which satisfies G.
+
+60
+00:05:23,730 --> 00:05:26,760
+A plan tells us what to do and when.
+
+61
+00:05:29,480 --> 00:05:31,830
+A planner searches through the different
+possible plans until it finds a
+
+62
+00:05:37,200 --> 00:05:44,380
+state in which the goal G holds.
+
+63
+00:05:44,990 --> 00:05:50,830
+Now one thing you would need to know if you ever
+wanted to use a planner is the language that we use
+
+64
+00:05:50,830 --> 00:05:54,280
+to write planning domains in,
+such as trying to find a problem.
+
+65
+00:05:54,770 --> 00:05:57,730
+Now you've seen a little bit of
+it, so what I showed you before,
+
+66
+00:05:57,730 --> 00:06:02,440
+the action definition and those fact
+definitions, were written completely out.
+
+67
+00:06:03,030 --> 00:06:10,590
+So PDDL is the language of planning and
+it was first introduced in 1998 by Drew
+
+68
+00:06:10,590 --> 00:06:16,620
+McDermott and he rather likes Lisp
+so it's got syntax based on Lisp.
+
+69
+00:06:16,730 --> 00:06:21,100
+So if any of you have ever seen Lisp, PDDL
+would have looked quite familiar to you.
+
+70
+00:06:22,250 --> 00:06:26,020
+And each PDDL problem is defined in two parts.
+
+71
+00:06:26,110 --> 00:06:30,280
+There's a domain file, which as
+we saw, it defines the actions.
+
+72
+00:06:30,610 --> 00:06:35,050
+And in order to define the actions, it
+has to define also abstract predicates.
+
+73
+00:06:35,050 --> 00:06:42,450
+So for example, in truck or package. So a package
+can be in a truck. A truck can be at a location.
+
+74
+00:06:42,450 --> 00:06:46,100
+So it defines the predicates that you
+can have, and it defines the actions.
+
+75
+00:06:46,130 --> 00:06:48,080
+So they're like the rules of the world.
+
+76
+00:06:49,110 --> 00:06:55,440
+And then we have a separate file, which is a problem
+file, which has an initial state and a goal state.
+
+77
+00:06:55,670 --> 00:07:02,540
+So what we can actually do is, for one domain,
+we can specify many different problems.
+
+78
+00:07:03,400 --> 00:07:08,180
+So if you think back to our logistics problem,
+we can specify many trucks at many locations,
+
+79
+00:07:08,180 --> 00:07:13,970
+any different places, different maps,
+etc. All with one domain definition.
+
+80
+00:07:15,320 --> 00:07:20,210
+Now this language has been extended many
+times, mostly during planning competitions,
+
+81
+00:07:20,400 --> 00:07:26,570
+and it was extended in 2002, 2004, and 2008.
+
+82
+00:07:26,640 --> 00:07:29,390
+So it's been developed
+over the years since then.
+
+83
+00:07:30,430 --> 00:07:34,020
+And why do we have a standard language?
+Well, the standard language is very good.
+
+84
+00:07:34,560 --> 00:07:38,570
+It's good for users of planners because
+it means if they can write one model,
+
+85
+00:07:38,660 --> 00:07:41,210
+then they can run any planner to solve it.
+
+86
+00:07:42,020 --> 00:07:46,890
+It's good for us because it means that
+if somebody writes a benchmark problem,
+
+87
+00:07:47,000 --> 00:07:51,450
+we can run all the different plans
+on it and see which one is better,
+
+88
+00:07:51,540 --> 00:07:53,460
+and that gives us fairer benchmarking.
+
+89
+00:07:53,460 --> 00:07:56,550
+If each planner has a slightly
+different description of the problem,
+
+90
+00:07:56,720 --> 00:08:02,020
+how do you know if one's been given slightly more
+information than the other or things like that?
+
+91
+00:08:02,020 --> 00:08:06,550
+So if you give it exactly the same input,
+you know that you are comparing fairly.
+
+92
+00:08:06,920 --> 00:08:09,650
+So it's really good to have
+this standard language.
+
+93
+00:08:10,500 --> 00:08:13,280
+And I'm not going to spend
+a long time on this slide,
+
+94
+00:08:13,280 --> 00:08:17,850
+but I wanted to put this up so that you can
+follow up if you look at the slides online later.
+
+95
+00:08:18,000 --> 00:08:24,200
+And these are all the references for the various
+versions of PDDL and their definitions of their grammar
+
+96
+00:08:24,200 --> 00:08:28,270
+in these papers. So if you want to find
+out about PDDL, you can look at those.
+
+97
+00:08:28,900 --> 00:08:32,300
+I wanted to give you some
+brief tips for developing PDDL.
+
+98
+00:08:32,300 --> 00:08:36,870
+So at the end of this tutorial,
+I hope you will go away and say,
+
+99
+00:08:36,940 --> 00:08:39,910
+I can really use a planner
+to help solve my problem.
+
+100
+00:08:39,920 --> 00:08:46,120
+And if you want to do that, I would say the best
+way to go about writing PDDL is to start from
+
+101
+00:08:46,120 --> 00:08:53,570
+an example. So every two years, roughly, we
+have an international planning competition.
+
+102
+00:08:53,880 --> 00:08:59,250
+And each of these planning competitions produces
+a set of problem domains and a set of problems.
+
+103
+00:08:59,600 --> 00:09:02,880
+And so if you want to write PDDL,
+
+104
+00:09:02,880 --> 00:09:08,860
+I would recommend you download the problem set that's
+relevant to your subset of the language you're able
+
+105
+00:09:08,860 --> 00:09:12,310
+to use and start looking from one of those.
+
+106
+00:09:13,420 --> 00:09:17,270
+If you're just looking at STRIPS models,
+which is what I'll talk about today,
+
+107
+00:09:18,040 --> 00:09:20,390
+IPC 2002 will give you some good examples.
+
+108
+00:09:20,390 --> 00:09:26,200
+In later competitions you
+find more expressive problems.
+
+109
+00:09:26,200 --> 00:09:34,050
+This slide tells you which competition
+to look at for each subset of PDDL.
+
+110
+00:09:34,300 --> 00:09:39,590
+You'll see things about time, numbers, and time initial,
+et cetera, in the second month of this tutorial.
+
+111
+00:09:39,740 --> 00:09:42,350
+So I don't expect you to know
+what these are right now.
+
+112
+00:09:42,940 --> 00:09:45,670
+And you can get the links to the
+competition website from here.
+
+113
+00:09:47,460 --> 00:09:54,820
+Two things you must do with developing PDDL. One is
+get the plan validator because it has a PDDL parser.
+
+114
+00:09:54,820 --> 00:10:00,050
+If you try and write PDDL without a parser, it's
+like trying to write a program without a compiler.
+
+115
+00:10:00,140 --> 00:10:05,990
+So this is a really useful tool for debugging
+your PDDL. It has a type checker built in.
+
+116
+00:10:06,800 --> 00:10:09,910
+And also you can use planners
+to run them on your problems.
+
+117
+00:10:10,960 --> 00:10:15,890
+So these are just three example planners. FF is the
+one I'm going to explain to you how it works today.
+
+118
+00:10:16,680 --> 00:10:22,090
+LARMA is in the current state of the art fastest
+planner. So if you're looking for speed, go for LARMA.
+
+119
+00:10:22,380 --> 00:10:25,590
+And I put OPTIC on here because
+OPTIC handles everything.
+
+120
+00:10:25,680 --> 00:10:29,020
+So if you want a planner, it's not
+as fast, it's not as fast as planner,
+
+121
+00:10:29,020 --> 00:10:32,510
+but if you want a planner that can handle
+the preferences, have initial literals.
+
+122
+00:10:34,430 --> 00:10:36,898
+OPTIC is a good, expressive planner.
+
+123
+00:10:36,898 --> 00:10:43,410
+To debug a PDDL model,
+
+124
+00:10:43,640 --> 00:10:45,910
+start with a simple model and build it up.
+
+125
+00:10:45,920 --> 00:10:49,900
+That's a standard programming tip, and you'll see
+how to do that later. If you're scratching your head,
+
+126
+00:10:49,900 --> 00:10:52,370
+thinking, why can't this planner find a plan?
+
+127
+00:10:52,540 --> 00:10:58,840
+It's worth building a plan by hand, and then
+using the plan validator to validate that plan.
+
+128
+00:10:58,840 --> 00:11:03,270
+And it will tell you things like, this
+precondition at this time is not satisfied.
+
+129
+00:11:03,420 --> 00:11:05,550
+So then you can work out
+the problem with your model.
+
+130
+00:11:06,730 --> 00:11:09,240
+And finally, if your goal is not achievable,
+
+131
+00:11:09,750 --> 00:11:13,790
+what you can try doing is just setting goals
+to achieve the preconditions of actions.
+
+132
+00:11:13,790 --> 00:11:16,400
+So say you know this action will
+be the first step in your plan.
+
+133
+00:11:16,510 --> 00:11:18,840
+Can I achieve the
+preconditions of that action?
+
+134
+00:11:19,110 --> 00:11:23,000
+And carry on working forwards and
+you'll find out where the problem is.
+
+135
+00:11:25,930 --> 00:11:30,720
+So that's about all for syntax and PDDL.
+
+136
+00:11:35,840 --> 00:11:39,190
+Many problems can be expressed in PDDL.
+
+137
+00:11:45,200 --> 00:11:48,430
+I could write a specific planner for
+logistics, and it would only do logistics.
+
+138
+00:11:49,280 --> 00:11:54,090
+What we're interested in is a domain-independent
+planner that can plan regardless of the situation.
+
+139
+00:11:54,180 --> 00:12:00,180
+All we're going to assume is that
+the problem can be specified in PDDL.
+
+140
+00:12:01,330 --> 00:12:05,370
+So lots of problems can be specified in
+that way, and this is kind of linked to,
+
+141
+00:12:05,370 --> 00:12:12,320
+you've probably heard of CSP solvers, SAT solvers,
+they're the same, generic AI problem solvers,
+
+142
+00:12:12,470 --> 00:12:17,760
+linear programming solvers as well. So what
+we want is to make a domain-independent plan.
+
+143
+00:12:17,770 --> 00:12:22,890
+So that is one solver that can solve any
+problem that can be expressed in this form.
+
+144
+00:12:22,890 --> 00:12:26,200
+So we don't know what the problem
+is before we start solving.
+
+145
+00:12:28,090 --> 00:12:32,970
+So this is just to give you an idea of what other
+types of problems we might be able to encounter
+
+146
+00:12:32,970 --> 00:12:37,160
+in PDDO. We've looked at logistics. So first
+of all, this will be totally different.
+
+147
+00:12:37,350 --> 00:12:41,180
+So this is a Hotsler benchmark,
+the game of free cell.
+
+148
+00:12:41,830 --> 00:12:46,530
+I played this game of FreeCell especially for this
+tutorial to get this useful screenshot and I did
+
+149
+00:12:46,530 --> 00:12:47,860
+win, you'll be pleased to know.
+
+150
+00:12:48,930 --> 00:12:52,560
+So we can specify this in PDDL,
+so how might we go about this?
+
+151
+00:12:52,810 --> 00:12:55,600
+Well, what we can do is specify
+the positions of the card,
+
+152
+00:12:55,710 --> 00:13:00,280
+so we can say that the six of diamonds is
+on the seven clubs, which is true here,
+
+153
+00:13:00,450 --> 00:13:05,060
+and we can have a fact that says home ace
+of spades, which says the ace of spades.
+
+154
+00:13:05,280 --> 00:13:12,890
+If at home, and you can see just using those
+facts, you can build up the picture of this state.
+
+155
+00:13:12,980 --> 00:13:18,270
+You can use more facts as well to say it's used
+for free cells and the tops of rows and so on.
+
+156
+00:13:19,300 --> 00:13:25,110
+And we have a gold state, and the gold basically
+says the cards are stacked in order up here.
+
+157
+00:13:26,530 --> 00:13:29,620
+Now the actions, well what
+can we do in this game?
+
+158
+00:13:29,630 --> 00:13:35,140
+We can move a card onto another card as long as
+it's one number less and it's the opposite colour.
+
+159
+00:13:36,100 --> 00:13:40,750
+We can move a card into a free sale or
+we can send a card up to here to home.
+
+160
+00:13:44,050 --> 00:13:47,018
+These actions specify the rules of FreeCell.
+
+161
+00:13:47,018 --> 00:13:50,800
+You can specify a different
+
+162
+00:13:51,850 --> 00:13:56,780
+initial state for each game, using one
+domain file with one set of actions.
+
+163
+00:13:57,910 --> 00:14:03,560
+Any game of FreeCell. So that's
+having one domain and many problems.
+
+164
+00:14:03,770 --> 00:14:06,320
+You could have different goal
+states as well if you wanted.
+
+165
+00:14:06,450 --> 00:14:11,700
+Naturally in FreeCell you probably wouldn't, but
+again you could have any goal state you could specify.
+
+166
+00:14:13,410 --> 00:14:17,060
+So this is what planning looked
+like when it first started.
+
+167
+00:14:17,550 --> 00:14:21,760
+We had a domain called Blocks
+World and we all loved it.
+
+168
+00:14:28,420 --> 00:14:36,050
+You start with the blocks arranged as on the left
+and want to end with them arranged as on the right.
+
+169
+00:14:36,300 --> 00:14:39,150
+This toy problem
+
+170
+00:14:40,660 --> 00:14:47,830
+taught us an important lesson.
+It's called the Sussmann anomaly.
+
+171
+00:14:48,740 --> 00:14:51,790
+So suppose we have two goals in this problem.
+
+172
+00:14:52,100 --> 00:14:58,650
+The goals are that B is on C and that A is
+on B. That's how we specify the problem.
+
+173
+00:14:59,480 --> 00:15:05,900
+And so suppose we achieve B on C first. So
+we want to achieve the goal in that order.
+
+174
+00:15:05,900 --> 00:15:13,720
+So we pick up B, we take it over, and we put it
+on C. Now, in order to solve this problem now,
+
+175
+00:15:14,230 --> 00:15:19,310
+We have to undo what we did, because we
+can only pick up one block at a time.
+
+176
+00:15:19,310 --> 00:15:21,080
+We have to put B back on the table,
+
+177
+00:15:30,050 --> 00:15:32,560
+put C on the table, then stack them
+back up in order. If we achieve A on B
+
+178
+00:15:33,520 --> 00:15:38,990
+first, we also have to undo
+that before solving the problem.
+
+179
+00:15:40,100 --> 00:15:43,553
+It's tempting to solve each goal separately, but
+many planning problems can't be decomposed that way.
+
+180
+00:15:43,553 --> 00:15:48,950
+We need to reason about the goals together.
+Let's now look at some applications of planning.
+
+181
+00:16:07,570 --> 00:16:09,920
+But first of all, why is planning important?
+
+182
+00:16:10,780 --> 00:16:17,110
+Well, it's domain-independent, so one
+solver can be used to solve any problem,
+
+183
+00:16:17,260 --> 00:16:23,410
+a small print here, the problem must be
+expressible as a state transition system,
+
+184
+00:16:23,460 --> 00:16:27,410
+so if you don't have a clue what's going to
+happen when you apply an action in the world,
+
+185
+00:16:27,980 --> 00:16:32,090
+the planner's not going to help you. In
+general, planning isn't going to help you.
+
+186
+00:16:32,090 --> 00:16:35,190
+If you don't know what's going to
+happen when you take certain actions,
+
+187
+00:16:35,190 --> 00:16:40,160
+you can't possibly plan
+effectively to work out what to do.
+
+188
+00:16:41,620 --> 00:16:45,070
+So planning can save money and
+time if you're a big company.
+
+189
+00:16:45,720 --> 00:16:52,980
+So you don't have to employ a team to write a big
+solver every time you have a problem to solve in your
+
+190
+00:16:52,980 --> 00:16:57,910
+company. And you can get things up and running
+quicker, even if it's just a prototype.
+
+191
+00:16:58,200 --> 00:17:03,550
+So you don't end up writing very similar
+solvers again and again and again and again.
+
+192
+00:17:04,350 --> 00:17:07,650
+If you do need to write a
+specialist solver, so...
+
+193
+00:17:07,650 --> 00:17:13,230
+A domain independent solver isn't necessarily as
+fast as a specialist solver because you can embed
+
+194
+00:17:13,230 --> 00:17:15,230
+certain techniques into that specific problem.
+
+195
+00:17:15,230 --> 00:17:17,390
+So if you do need to
+write a specialist solver,
+
+196
+00:17:17,390 --> 00:17:22,670
+you can at least use techniques that have been
+developed in generalised planning to support
+
+197
+00:17:22,670 --> 00:17:27,060
+that and steal them for
+your particular domain.
+
+198
+00:17:28,320 --> 00:17:33,980
+I think the real beauty comes is if you're a small
+company or if you're a researcher with a problem
+
+199
+00:17:33,980 --> 00:17:38,040
+that you want to solve, you don't have a big
+team. You can't afford to pay a big team.
+
+200
+00:17:38,040 --> 00:17:42,920
+So it's a good way of getting something working
+without having to write your own commentatorial problem
+
+201
+00:17:42,920 --> 00:17:47,740
+solving. So if you're making an agent and you wanted
+to plan in the world to do something and that's not
+
+202
+00:17:47,740 --> 00:17:52,130
+really your focus but you need it to be
+able to plan, then you could use a planner.
+
+203
+00:17:52,180 --> 00:17:58,630
+All you have to do is write a model. And have your agent
+planning and concentrate on what it is you want to do.
+
+204
+00:17:59,760 --> 00:18:05,710
+And domain independence is really, I think,
+one of the key things to intelligence.
+
+205
+00:18:06,060 --> 00:18:10,170
+So if you're a robot, or some kind of agent,
+
+206
+00:18:11,860 --> 00:18:15,180
+It's no use if you can only
+reason about one specific task,
+
+207
+00:18:15,180 --> 00:18:19,710
+unless you're a very specific robot on
+an assembly line that does this all day.
+
+208
+00:18:19,820 --> 00:18:23,770
+But if you want to be able to
+generally interact with the world,
+
+209
+00:18:23,860 --> 00:18:29,250
+you need to be able to reason with lots of
+different situations that are given to you.
+
+210
+00:18:29,640 --> 00:18:33,910
+And our brains are
+domain-independent problem solvers.
+
+211
+00:18:34,220 --> 00:18:39,800
+Now, today, I am certainly not going to claim that
+planning has reached the stage of the human brain.
+
+212
+00:18:39,800 --> 00:18:47,700
+We're certainly far from that. But it's
+still analogous that our brain can give us
+
+213
+00:18:47,700 --> 00:18:49,980
+any problem. We can solve
+different types of problems.
+
+214
+00:18:49,980 --> 00:18:56,370
+We're not hard-wired to solve only one type of
+problem. So it's an important step forward in AI.
+
+215
+00:18:59,310 --> 00:19:03,660
+So this is where I kind of convince you
+a bit more that planning is important.
+
+216
+00:19:03,690 --> 00:19:06,220
+So you see Blocksville, you
+see it's playing Freesdale.
+
+217
+00:19:06,530 --> 00:19:09,700
+This is what applications
+of planning look like today.
+
+218
+00:19:09,770 --> 00:19:16,840
+Every single one of these pictures here represents
+some application to which planning has been applied.
+
+219
+00:19:16,930 --> 00:19:23,560
+So there are things like energy in
+wind farms, managing renewable energy,
+
+220
+00:19:24,070 --> 00:19:25,180
+search and rescue,
+
+221
+00:19:26,690 --> 00:19:30,260
+Robotics, if you want a home health
+robot, it needs to know where to go.
+
+222
+00:19:31,210 --> 00:19:37,220
+And various things, so space exploration,
+remote vehicles, underwater vehicles.
+
+223
+00:19:37,470 --> 00:19:40,560
+So all of these problems, you
+can see this common thing.
+
+224
+00:19:40,970 --> 00:19:45,780
+You know the state of the world now,
+so you know where your rover is,
+
+225
+00:19:45,830 --> 00:19:51,060
+you know that if you're doing power generation
+that your network is currently stable.
+
+226
+00:19:52,890 --> 00:19:57,740
+You know what you want. So you might want some
+science data if you're going to your Mars rover.
+
+227
+00:19:58,790 --> 00:20:03,280
+You might want a continued adequate
+power supply in an electricity domain.
+
+228
+00:20:03,620 --> 00:20:08,530
+Or you might want to move the
+package to a certain location, etc.
+
+229
+00:20:08,840 --> 00:20:14,890
+And we also know what sort of actions we can carry
+out and which conditions we can carry them out under.
+
+230
+00:20:15,340 --> 00:20:21,250
+So we have all the recipes for creating and
+planning problems and model each of these.
+
+231
+00:20:21,660 --> 00:20:27,330
+And what we want to know in all of these
+problems is what to do and when to do it.
+
+232
+00:20:27,860 --> 00:20:31,950
+So today, we are going to
+look at three applications.
+
+233
+00:20:31,960 --> 00:20:34,750
+These will be in the second part
+of the talk, which Andrew's giving.
+
+234
+00:20:35,100 --> 00:20:38,560
+So we'll be looking at
+scheduling for greenhouses,
+
+235
+00:20:38,560 --> 00:20:42,090
+big automated greenhouses that move
+around the plants on conveyor belts.
+
+236
+00:20:42,200 --> 00:20:48,650
+We'll be looking at maintaining voltage
+levels in a power distribution system.
+
+237
+00:20:49,220 --> 00:20:53,690
+And we will be looking at
+global shipping logistics.
+
+238
+00:20:55,380 --> 00:20:58,230
+So this is what planning looks like now.
+
+239
+00:20:58,380 --> 00:21:04,770
+This is where we've got to, and you'll see
+that it has a lot of application potential now,
+
+240
+00:21:05,790 --> 00:21:12,640
+which is really great. There's a
+slight snag. So planning is hard.
+
+241
+00:21:13,410 --> 00:21:17,360
+For those of you who know about
+complexity, it's piece-based hard.
+
+242
+00:21:18,210 --> 00:21:21,580
+For those of you who don't, I'll
+illustrate later how hard it is.
+
+243
+00:21:22,850 --> 00:21:25,620
+But, let's just look
+intuitively at the problem.
+
+244
+00:21:26,110 --> 00:21:32,680
+So, there's a planning domain called Logistics, and
+we've got actions called Drive, Load, Unload, etc.
+
+245
+00:21:33,670 --> 00:21:39,660
+How would you solve these problems? Well, what you're
+going to do is you're going to drive trucks around,
+
+246
+00:21:39,670 --> 00:21:44,240
+load packages in, drive packages to goal
+locations and unload the packages, right?
+
+247
+00:21:44,290 --> 00:21:45,940
+That's fairly simple to you.
+
+248
+00:21:47,770 --> 00:21:51,570
+But you did use a lot of human
+intuition in knowing that.
+
+249
+00:21:51,570 --> 00:21:58,920
+You knew what driving is, what truck is, what loading
+means. So let's look at another planning problem.
+
+250
+00:21:59,010 --> 00:22:03,770
+So here's another planning problem
+that, it's complete nonsense, right,
+
+251
+00:22:03,770 --> 00:22:05,820
+but it is a valid planning problem.
+
+252
+00:22:05,930 --> 00:22:11,080
+So initial state, cabbage, monkey, tasty
+pancake, and the goal is jam donut.
+
+253
+00:22:11,960 --> 00:22:15,640
+So here are your set of actions,
+here are their preconditions,
+
+254
+00:22:15,640 --> 00:22:20,070
+so these actions are named after people
+in our group and people at Kings.
+
+255
+00:22:20,300 --> 00:22:23,990
+So these are the preconditions of
+the actions, these are the effects.
+
+256
+00:22:24,640 --> 00:22:28,460
+Now this problem doesn't have as much
+search in it, it's quite a small problem,
+
+257
+00:22:28,460 --> 00:22:32,900
+so if I left you to think about it for a while
+you could probably come up with a solution to this
+
+258
+00:22:32,900 --> 00:22:34,530
+problem. I'm fairly confident.
+
+259
+00:22:39,780 --> 00:22:46,270
+Pressing a red button opens one door and closes
+the other. His goal is to be in the third room.
+
+260
+00:22:49,720 --> 00:22:50,610
+In
+
+261
+00:22:51,260 --> 00:22:57,340
+the initial state, the right door
+is open and he's in the first room.
+
+262
+00:22:57,340 --> 00:22:59,590
+We can encode both the initial
+state and the goal in PDDL.
+
+263
+00:23:00,740 --> 00:23:04,130
+Well, I could call the fact that the
+right door is over the taste of pancake,
+
+264
+00:23:04,440 --> 00:23:09,420
+the fact that I'm in the first room, cabbage
+monkey, and the goal is standing in the right room,
+
+265
+00:23:09,420 --> 00:23:13,390
+jam donuts, and give these names
+to the actions for the bunnies.
+
+266
+00:23:14,660 --> 00:23:18,650
+So the lesson from that is that
+intuition is a powerful tool.
+
+267
+00:23:18,660 --> 00:23:24,590
+You solved that in less than a second
+when I showed you the picture of this.
+
+268
+00:23:25,150 --> 00:23:30,680
+So what I want you to remember throughout this talk,
+and remember whenever you're seeing a planner,
+
+269
+00:23:31,540 --> 00:23:35,520
+the domain to the planner looks like this.
+It looks like cabbage-wunky-tasty-pack.
+
+270
+00:23:35,520 --> 00:23:38,010
+It doesn't know what a
+truck is, what driving is.
+
+271
+00:23:38,160 --> 00:23:43,140
+So although you might think, oh, that problem's
+really easy to solve, it's actually not.
+
+272
+00:23:43,140 --> 00:23:48,860
+You're actually using quite a lot of human
+intuition when solving these problems.
+
+273
+00:23:50,640 --> 00:23:56,730
+So the second thing then, why might an agent
+need a planner? Well, this is actually one slide.
+
+274
+00:23:57,100 --> 00:24:01,000
+So this is a slide, I didn't
+make this slide, okay?
+
+275
+00:24:01,000 --> 00:24:08,760
+This slide is taken from the Agent's Lecture Course
+here at King's and it was made by Elizabeth Black
+
+276
+00:24:08,760 --> 00:24:14,910
+and she wrote this about agents. So what
+is an agent? Software or a physical agent?
+
+277
+00:24:15,240 --> 00:24:18,970
+The main point about agents
+is that they are autonomous.
+
+278
+00:24:19,360 --> 00:24:25,300
+So the main thing she says about agents is that they
+can decide for themselves what to do and they're
+
+279
+00:24:25,300 --> 00:24:30,790
+intelligent so they can work out the best way
+to act in a complex, unpredictable environment.
+
+280
+00:24:32,070 --> 00:24:34,920
+Now this is gold dust for
+a planning researcher.
+
+281
+00:24:35,050 --> 00:24:40,610
+We want to delegate goals to the agent without having
+to worry about specifying exactly how those goals
+
+282
+00:24:40,610 --> 00:24:48,550
+should be achieved. And an agent should work out
+for itself what to do in order to achieve its goals.
+
+283
+00:24:48,860 --> 00:24:52,830
+Well when I read this slide I thought
+I've got a pretty easy job here.
+
+284
+00:24:53,020 --> 00:24:56,750
+So that is just what planning does.
+
+285
+00:24:57,520 --> 00:24:59,770
+You tell it the world, you tell it your goals,
+
+286
+00:24:59,780 --> 00:25:03,670
+and it tells you what to do in
+order to achieve those goals.
+
+287
+00:25:03,860 --> 00:25:09,410
+So if you have an agent and you want it to be intelligent
+and work out yourself how to achieve its goals,
+
+288
+00:25:09,660 --> 00:25:12,690
+one way to do this would be
+to give your agent a plan.
+
+289
+00:25:17,310 --> 00:25:23,750
+So this is sort of now the second part of the talk
+where we get into the kind of nitty-gritty of how
+
+290
+00:25:23,750 --> 00:25:27,520
+does a plan work? How does it do what it does?
+
+291
+00:25:30,260 --> 00:25:35,270
+So we're going to concentrate on forward-chaining
+plans. So this is a forward-search plan.
+
+292
+00:25:35,520 --> 00:25:39,960
+So I is our initial state, which we
+start, we're told this initial state,
+
+293
+00:25:39,960 --> 00:25:43,810
+which facts are true in which
+state. And what we can do...
+
+294
+00:25:43,970 --> 00:25:51,290
+is we can look at the initial state and see which
+action's preconditions are satisfied by that initial
+
+295
+00:25:51,290 --> 00:25:56,480
+state. And any action whose preconditions are
+satisfied by that initial state, we can apply them.
+
+296
+00:25:57,110 --> 00:26:04,870
+And they will generate a new state
+which is updated with its add effects
+
+297
+00:26:04,870 --> 00:26:09,600
+added and its delete effects
+deleted from that state.
+
+298
+00:26:09,690 --> 00:26:13,140
+So we can now create two
+new royal states here.
+
+299
+00:26:13,650 --> 00:26:18,100
+And then once we get to those states, well
+a new set of actions will be applicable.
+
+300
+00:26:18,960 --> 00:26:24,880
+And from those states, you can apply some more actions
+through exactly the same procedure and generate
+
+301
+00:26:24,880 --> 00:26:26,030
+some more states.
+
+302
+00:26:27,280 --> 00:26:30,370
+And we can keep going and
+going down this search tree.
+
+303
+00:26:30,880 --> 00:26:33,990
+And eventually, I've taken
+a shortcut to the side,
+
+304
+00:26:34,100 --> 00:26:40,070
+we will get to some stage by keep applying
+actions which satisfies our goal state.
+
+305
+00:26:40,220 --> 00:26:45,150
+And from that state, we can just go
+backwards through this search graph.
+
+306
+00:26:45,580 --> 00:26:50,790
+So the initial state and pick up which actions
+we applied on the way to reach that state.
+
+307
+00:26:52,260 --> 00:26:58,870
+So that's the intuition and here's the plan that you
+would get from doing this procedure on this problem.
+
+308
+00:26:58,880 --> 00:27:01,330
+This is our example we used at the start.
+
+309
+00:27:03,500 --> 00:27:11,390
+So I'm going to very briefly introduce you to some
+AI search strategies now. So this is my search space.
+
+310
+00:27:12,380 --> 00:27:16,990
+It's an imaginary search space just
+to demonstrate search strategies.
+
+311
+00:27:17,180 --> 00:27:22,610
+It's got an initial state and
+it's got two goal states here.
+
+312
+00:27:22,640 --> 00:27:26,830
+So in planning there can be many different
+plans, many different ways of reaching the goal.
+
+313
+00:27:27,030 --> 00:27:31,320
+So it's rare that our search space only
+has one goal state, and it will have a lot.
+
+314
+00:27:31,710 --> 00:27:36,880
+Now conveniently, I may each state
+here have only two successes.
+
+315
+00:27:37,030 --> 00:27:41,340
+Obviously that's not very realistic,
+but it helps me to draw it, at least.
+
+316
+00:27:41,350 --> 00:27:44,940
+So this is quite a small search
+space to do our example on.
+
+317
+00:27:46,060 --> 00:27:51,570
+So the first obvious Brave Dead search
+strategy is breadth-first search.
+
+318
+00:27:51,660 --> 00:27:57,520
+And what we're going to do here is generate all the
+children of the current node and expand the nodes
+
+319
+00:27:57,520 --> 00:28:01,130
+in the order that they were generated.
+So we begin from our initial state,
+
+320
+00:28:01,520 --> 00:28:08,490
+we find all the actions that are applicable, we generate
+these two nodes, and then we carry on expanding,
+
+321
+00:28:08,680 --> 00:28:11,530
+keep expanding the first
+node that we came across.
+
+322
+00:28:12,560 --> 00:28:17,940
+And keep going. You can see this is
+going sideways across the search space.
+
+323
+00:28:17,940 --> 00:28:23,140
+That's what's called breadth-first search. And
+we can stop when we reach a state that satisfies
+
+324
+00:28:23,140 --> 00:28:28,550
+the goal. So that's fairly straightforward
+intuitive search algorithm.
+
+325
+00:28:30,930 --> 00:28:36,160
+A kind of sister search algorithm to
+breadth-first search is depth-first search.
+
+326
+00:28:36,190 --> 00:28:41,490
+And in some ways, this is the opposite. Instead
+of expanding the first node we came across,
+
+327
+00:28:41,490 --> 00:28:44,280
+we're going to expand the
+deepest node down in the tree.
+
+328
+00:28:44,390 --> 00:28:50,370
+So we start from the initial state
+and we expand its first chart.
+
+329
+00:28:51,000 --> 00:28:53,920
+And then because we're going depth-first,
+we're going to keep going downwards.
+
+330
+00:28:53,920 --> 00:28:59,150
+So we're going to expand its first child, and
+expand its first child, and expand its first child.
+
+331
+00:28:59,160 --> 00:29:03,430
+You can see now, this node at
+the bottom here has no children.
+
+332
+00:29:03,680 --> 00:29:10,760
+So now we need to backtrack to effectively the deepest
+node in the search space that we haven't expanded
+
+333
+00:29:10,760 --> 00:29:14,200
+because we're going depth-first. So
+backtrack to the most recent node.
+
+334
+00:29:14,200 --> 00:29:17,490
+It's also the one we've seen the most
+recently with unexpanded children.
+
+335
+00:29:17,770 --> 00:29:23,300
+So, we're going to backtrack to this node here,
+because it's got unexpanded children, and go to there.
+
+336
+00:29:23,750 --> 00:29:30,500
+Now we'll use a backtrack again, the most recent node
+with unexpanded children, and carry on down here,
+
+337
+00:29:30,890 --> 00:29:38,650
+backtrack, and you can see the search strategy
+just keeps going until eventually you come
+
+338
+00:29:38,650 --> 00:29:41,840
+to a state that satisfies the goal.
+
+339
+00:29:42,630 --> 00:29:48,750
+Now one thing to notice, the difference between
+breadth-first and depth-first search is that they found
+
+340
+00:29:48,750 --> 00:29:51,120
+different solutions.
+
+341
+00:29:51,210 --> 00:29:57,500
+So breadth-first search found this goal over here,
+depth-first search found this goal down here.
+
+342
+00:29:57,910 --> 00:30:03,800
+Now, if your optimality criterion was
+number of actions in the plan, so here,
+
+343
+00:30:04,290 --> 00:30:09,200
+then breadth-first search would give you an
+optimal solution because it keeps going across.
+
+344
+00:30:09,230 --> 00:30:13,780
+So it will find the first goal at
+the highest level in the search tree.
+
+345
+00:30:13,890 --> 00:30:17,960
+If you like depth-first search, obviously,
+we've just seen a counter example.
+
+346
+00:30:18,090 --> 00:30:21,880
+It's not always guaranteed to
+find you the best solution.
+
+347
+00:30:22,110 --> 00:30:26,500
+But it might be a bit faster if you know
+your goal is a long way down the tree.
+
+348
+00:30:26,590 --> 00:30:30,770
+There's no point spending all your time
+exhaustively expanding the top part.
+
+349
+00:30:30,770 --> 00:30:35,460
+So you might find a solution a bit
+faster by doing depth-first search.
+
+350
+00:30:35,530 --> 00:30:40,040
+You also might get stuck down an infinitely
+long path down here or something.
+
+351
+00:30:40,110 --> 00:30:47,580
+So you've got to be careful. But in general,
+those are two ways we could search for a plan.
+
+352
+00:30:49,780 --> 00:30:51,670
+There's just a slight problem with that.
+
+353
+00:30:53,150 --> 00:30:56,020
+As I said, planning problems are hard.
+
+354
+00:30:57,260 --> 00:31:03,130
+There are lots of potential solution plans
+and the search space is absolutely huge.
+
+355
+00:31:03,140 --> 00:31:10,700
+So suppose we have 20 actions to choose from at
+each state. And a solution plan is 20 steps long.
+
+356
+00:31:10,750 --> 00:31:17,100
+Now this is not a particularly long plan. Planners
+can generate plans of hundreds of steps long.
+
+357
+00:31:17,250 --> 00:31:21,140
+So 20 steps long is not
+really pushing things here.
+
+358
+00:31:21,390 --> 00:31:26,950
+So in a worst case, the goal state
+is the last state we come across.
+
+359
+00:31:27,380 --> 00:31:31,770
+So we would need to search through
+all 20 to the 20 possibilities.
+
+360
+00:31:34,690 --> 00:31:38,200
+That's greater than 10 to the 26 states.
+
+361
+00:31:39,130 --> 00:31:42,740
+And as I said, this isn't particularly
+a January planning problem.
+
+362
+00:31:43,670 --> 00:31:48,900
+Well, this is the estimated age of the
+universe in seconds, 4.35 times 10 to the 17.
+
+363
+00:31:49,250 --> 00:31:54,460
+Obviously, there's some error in that,
+but this is the middle of the range.
+
+364
+00:31:54,790 --> 00:32:00,320
+So even if we do millions
+of states a second, Which,
+
+365
+00:32:00,770 --> 00:32:06,380
+actually, a more realistic estimate of how we state
+a planner could expand the second is perhaps, say,
+
+366
+00:32:06,430 --> 00:32:11,700
+100,000, even if it wasn't calculated
+in heuristic, subsisting, blind-search.
+
+367
+00:32:12,600 --> 00:32:18,250
+So, basically, we've got no hope of doing an
+exhaustive search to solve a planning problem.
+
+368
+00:32:19,490 --> 00:32:25,550
+So what we actually need to do is find a way of
+searching through only the most promising-looking plans
+
+369
+00:32:25,550 --> 00:32:27,000
+in this search book.
+
+370
+00:32:28,820 --> 00:32:31,810
+That's where heuristics come in.
+
+371
+00:32:35,620 --> 00:32:40,120
+A heuristic is a function that takes a state
+
+372
+00:32:40,120 --> 00:32:48,890
+and returns an estimate of how
+far that state is from the goal.
+
+373
+00:32:50,100 --> 00:32:54,050
+So I'm going to talk later about
+how we can generate heuristics,
+
+374
+00:32:54,240 --> 00:33:01,510
+but for now I'm going to see how we can use them. So
+heuristics are only guidelines, bear this in mind.
+
+375
+00:33:01,800 --> 00:33:03,810
+They're not precise answers.
+
+376
+00:33:04,220 --> 00:33:10,760
+So if the heuristic told us exactly how far we were
+from the goals today, then we'd never need to search,
+
+377
+00:33:10,760 --> 00:33:15,590
+because we'd know which way to go, which state was
+nearest, and we'd just go to that one all the time.
+
+378
+00:33:17,430 --> 00:33:20,600
+So a heuristic is only a best guess.
+
+379
+00:33:21,930 --> 00:33:28,410
+So let's assume that in our planning column,
+in our state space, we have some function,
+
+380
+00:33:28,410 --> 00:33:32,470
+a heuristic function, that gives us a
+return to single number for each state,
+
+381
+00:33:32,470 --> 00:33:37,860
+and that's our best estimate of the number of
+actions to go from that state to each goal.
+
+382
+00:33:38,860 --> 00:33:43,030
+So if the state is a goal state,
+the heuristic value will be zero.
+
+383
+00:33:44,240 --> 00:33:49,040
+And if we reach a state where you
+can't get to the goal from that state,
+
+384
+00:33:49,040 --> 00:33:56,690
+so you've done something irrecoverably bad, the
+heuristic fault value for the state may be infinite.
+
+385
+00:33:56,960 --> 00:34:03,330
+I'm not promising you it will be, but if I
+see a state with an infinite heuristic value,
+
+386
+00:34:03,380 --> 00:34:06,070
+there is no way of reaching
+a goal from that state.
+
+387
+00:34:07,290 --> 00:34:09,980
+And we also have a concept of G-value,
+
+388
+00:34:10,470 --> 00:34:15,530
+which is basically the distance of
+that state from the initial state.
+
+389
+00:34:15,530 --> 00:34:20,010
+And you know that exactly because you've
+applied the actions to get to that state.
+
+390
+00:34:20,010 --> 00:34:23,680
+So you know exactly how much work you've
+done to get from the initial state,
+
+391
+00:34:23,690 --> 00:34:28,280
+and you have an estimate of how
+far you are from the goal state.
+
+392
+00:34:28,510 --> 00:34:36,460
+So now we can do a bit more of an intelligent
+search. So here I've labelled my search tree now.
+
+393
+00:34:36,750 --> 00:34:39,860
+These are just arbitrary numbers
+that I made up, by the way.
+
+394
+00:34:40,070 --> 00:34:46,180
+So the H values are just a number, our estimate
+of how far that search is from the goal.
+
+395
+00:34:46,270 --> 00:34:51,040
+The G values you'll notice, G in the
+initial state is zero, we did no work.
+
+396
+00:34:51,190 --> 00:34:54,740
+G for everything on this line is one,
+we applied one action to get here.
+
+397
+00:34:54,960 --> 00:35:01,200
+Everything on the second line too, et cetera,
+et cetera. So now can we do a better search?
+
+398
+00:35:01,590 --> 00:35:03,980
+Oh, I'll just point out our goal.
+
+399
+00:35:04,830 --> 00:35:12,000
+State has a heuristic value zero, as we say, and
+where I put H equals I, that stands for infinity.
+
+400
+00:35:12,150 --> 00:35:17,010
+So if you see H equals I, that means the heuristic
+value is infinite, there's no goal state under there.
+
+401
+00:35:17,010 --> 00:35:23,180
+And as I said, I promise always that the heuristic value
+is infinite if there's no goal state, the lowest state.
+
+402
+00:35:24,960 --> 00:35:32,130
+So now, we can do best-first search, which is
+a bit more of an advanced search algorithm.
+
+403
+00:35:32,530 --> 00:35:36,190
+So what we do is start by putting
+the initial state on the open list.
+
+404
+00:35:36,190 --> 00:35:40,760
+And we've calculated its G value to
+zero and its H value, which is five.
+
+405
+00:35:41,960 --> 00:35:46,320
+And then we're going to recursively
+go through the open list.
+
+406
+00:35:46,320 --> 00:35:52,390
+And what we're going to do is pick the node on
+the open list with the best H value, pull it off,
+
+407
+00:35:52,940 --> 00:35:58,860
+generate all its children, and put them on the open
+list. So in the initial state, well, it's quite easy.
+
+408
+00:35:59,010 --> 00:36:02,160
+So if it's got a red ring around
+it, it's a state in the open list.
+
+409
+00:36:02,190 --> 00:36:06,160
+We've only got one state in the open
+list now, so that must be the best one.
+
+410
+00:36:06,370 --> 00:36:11,680
+So that's the state with the best H value. So it'll
+generate its children, remove it from the open list,
+
+411
+00:36:11,710 --> 00:36:15,420
+and put these two new states, which
+are its children, on the open list.
+
+412
+00:36:16,570 --> 00:36:20,800
+Now these states both have
+a heuristic value of four.
+
+413
+00:36:21,800 --> 00:36:27,550
+So, you'll notice that, in some cases, we
+do actually need a tie-breaking scheme.
+
+414
+00:36:28,230 --> 00:36:32,270
+Now, it doesn't really matter how you break
+ties, or when I say it doesn't really matter,
+
+415
+00:36:32,270 --> 00:36:38,190
+it can actually affect your performance, but there's
+no real principled way in which to break ties,
+
+416
+00:36:38,190 --> 00:36:41,950
+so I am going to break ties here,
+you've just got to choose how to do it,
+
+417
+00:36:41,950 --> 00:36:47,280
+I'm going to break ties by first, stay expanded,
+so I'm assuming I'm expanding from left to right.
+
+418
+00:36:47,670 --> 00:36:53,690
+I'll break the tie by picking the first state
+I encountered with the best heuristic value.
+
+419
+00:36:53,690 --> 00:36:58,180
+I remove it from the open list
+and generate its children.
+
+420
+00:36:58,840 --> 00:37:06,610
+Now the open list contains
+h = 2, h = 3 and h = 4.
+
+421
+00:37:14,150 --> 00:37:18,760
+I expand the state with h = 2. And then
+I can just keep going in the same way.
+
+422
+00:37:18,810 --> 00:37:26,760
+I've got 2 with h equals 3 here. But I generated this
+one first. So I'm going to use my tiebreaker again.
+
+423
+00:37:27,550 --> 00:37:28,680
+Expand that.
+
+424
+00:37:30,210 --> 00:37:35,600
+And now this one's got heuristic
+value 2. So I can expand that.
+
+425
+00:37:35,790 --> 00:37:42,580
+And now I have reached a goal state. So now
+I've reached a goal state, I can stop searching.
+
+426
+00:37:42,630 --> 00:37:45,400
+That's why I'm not going to put
+my goal state on the openness.
+
+427
+00:37:46,160 --> 00:37:50,290
+So in general, I could hope,
+if my heuristic is any good,
+
+428
+00:37:50,720 --> 00:37:56,250
+to expand far fewer states in this
+case and still find a goal state.
+
+429
+00:37:58,940 --> 00:38:05,600
+A* is related to greedy best-first
+search, but we also use g,
+
+430
+00:38:05,600 --> 00:38:09,920
+the cost so far.
+
+431
+00:38:09,920 --> 00:38:16,050
+We put the initial state on the open list.
+
+432
+00:38:16,580 --> 00:38:21,730
+This time, when we remove a node for expansion,
+we choose the one with the lowest g + h.
+
+433
+00:38:24,560 --> 00:38:31,140
+Remove that node and put its children on the open
+list. The termination criterion is slightly different.
+
+434
+00:38:31,210 --> 00:38:35,280
+We terminate when a goal state
+is selected for expansion.
+
+435
+00:38:37,250 --> 00:38:41,100
+Let's try A*. Initially the only state
+on the open list is the initial state,
+
+436
+00:38:43,010 --> 00:38:44,060
+so we expand it.
+
+437
+00:38:46,990 --> 00:38:51,750
+We have another tie. I'll break it by
+choosing the state generated first.
+
+438
+00:38:51,750 --> 00:38:57,828
+After expanding it,
+
+439
+00:38:57,828 --> 00:39:03,900
+there are three states on the open list.
+
+440
+00:39:03,900 --> 00:39:11,920
+We need to find the one with the lowest
+g + h. Sorry, the lowest G plus H value.
+
+441
+00:39:12,130 --> 00:39:14,700
+And it's over there, so
+I'm going to expand that.
+
+442
+00:39:15,570 --> 00:39:19,000
+And now we have these states on the open list,
+
+443
+00:39:19,540 --> 00:39:24,850
+and this one has a heuristic value
+of, well, a G plus H value of 5.
+
+444
+00:39:25,680 --> 00:39:30,300
+So did this one, but this one was
+expanded later, so, well, generated later,
+
+445
+00:39:30,300 --> 00:39:36,390
+so we're going to expand this one. And then,
+this is now our new best state, expand that one.
+
+446
+00:39:36,920 --> 00:39:39,410
+We've now got the goal state,
+
+447
+00:39:39,740 --> 00:39:45,620
+but we still need to carry on going, and
+actually, we've not got much extra work,
+
+448
+00:39:45,620 --> 00:39:50,060
+because the next state we'll be
+selected for expansion here is this one,
+
+449
+00:39:50,060 --> 00:39:54,670
+because it's got three plus zeros, that's
+a total of three, it's the lowest cost.
+
+450
+00:39:56,450 --> 00:40:01,710
+So, we've done A*, we can terminate,
+and we've got a solution.
+
+451
+00:40:01,710 --> 00:40:07,580
+And again, we can hope to expand fewer
+nodes than if we did an exhaustive search.
+
+452
+00:40:08,290 --> 00:40:13,660
+Again, notice that A* has found a different goal
+state to the one that best-first search found.
+
+453
+00:40:15,050 --> 00:40:22,800
+Let's talk about admissibility and optimality.
+
+454
+00:40:26,770 --> 00:40:32,840
+We can look for an optimal plan,
+guaranteed to have the lowest cost, or
+
+455
+00:40:33,410 --> 00:40:40,060
+a satisficing plan, which achieves the
+goal without guaranteeing optimality.
+
+456
+00:40:41,100 --> 00:40:43,070
+An admissible heuristic
+
+457
+00:40:44,440 --> 00:40:52,330
+never overestimates the cost to reach the goal. The
+true remaining cost is at least the heuristic value.
+
+458
+00:40:52,330 --> 00:40:56,110
+In this setting,
+
+459
+00:40:56,110 --> 00:41:02,850
+A* with an admissible
+heuristic can find an optimal
+
+460
+00:41:02,850 --> 00:41:05,500
+solution.
+
+461
+00:41:06,440 --> 00:41:08,410
+Because upon termination,
+
+462
+00:41:08,760 --> 00:41:14,670
+A* has found a path that is lower cost
+than the path through any open node.
+
+463
+00:41:15,380 --> 00:41:18,690
+But those estimates are optimistic,
+so the cost can't be any better.
+
+464
+00:41:18,850 --> 00:41:21,780
+I'll say a bit more about
+that later to clarify it.
+
+465
+00:41:22,470 --> 00:41:27,900
+But the nice thing about A* is if
+we have an admissible heuristic,
+
+466
+00:41:28,030 --> 00:41:30,880
+we can use this to perform optimal planning.
+
+467
+00:41:31,270 --> 00:41:34,860
+And a lot of the state-of-the-art
+optimal planners, as of right now,
+
+468
+00:41:34,950 --> 00:41:39,540
+use A* with an admissible heuristic.
+
+469
+00:41:41,470 --> 00:41:46,748
+We're going to focus in the rest of this tutorial
+actually on In the rest of the tutorial we'll focus on
+
+470
+00:41:46,748 --> 00:41:47,638
+satisficing planning.
+
+471
+00:41:52,390 --> 00:41:56,030
+Finding a plan at all is already hard
+given the size of the search space.
+
+472
+00:41:56,030 --> 00:41:56,920
+We don't have to prove that the plan is
+
+473
+00:42:03,190 --> 00:42:04,080
+optimal.
+
+474
+00:42:09,750 --> 00:42:14,600
+So here's just a very brief explanation
+of why we must expand the goal in A*.
+
+475
+00:42:14,850 --> 00:42:20,890
+I'm going to, for the sake of a small example,
+let's assume these actions now have cost.
+
+476
+00:42:20,890 --> 00:42:24,880
+So this action has cost one
+and this action has cost three.
+
+477
+00:42:25,030 --> 00:42:26,980
+So that's going to be
+reflected in the cheap hour.
+
+478
+00:42:28,340 --> 00:42:32,650
+So when we generate the search
+space, it's a very small problem.
+
+479
+00:42:32,780 --> 00:42:36,050
+Heuristic is 2 here in the
+initial state, it's 1 here,
+
+480
+00:42:36,500 --> 00:42:40,190
+0 here, so this is a goal,
+and 0 here, so this is a goal.
+
+481
+00:42:41,250 --> 00:42:43,840
+So we're solving this problem,
+we're going to start from high,
+
+482
+00:42:43,850 --> 00:42:48,300
+and we're going to generate all its
+children. So all its children are S and G1.
+
+483
+00:42:49,300 --> 00:42:52,000
+And now we've found a goal state.
+
+484
+00:42:52,000 --> 00:42:59,830
+So if we stop now, what we say is we return G1
+and that's an optimal solution and it's cost 3.
+
+485
+00:43:00,940 --> 00:43:05,130
+But as you can see, if we continue
+until the goal is expanded,
+
+486
+00:43:05,420 --> 00:43:10,300
+then what we're going to do is now
+we'll expand the lowest cost state,
+
+487
+00:43:10,300 --> 00:43:16,270
+which here is S. We get G2,
+
+488
+00:43:17,210 --> 00:43:22,840
+we generate all its children,
+we'll expand the lowest cost state,
+
+489
+00:43:23,560 --> 00:43:25,690
+and we'll get G2.
+
+490
+00:43:28,400 --> 00:43:36,050
+And then once we pick the lowest cost
+state to expand, now because G2 has cost 2,
+
+491
+00:43:36,200 --> 00:43:39,350
+1, 2, G1 has cost 3.
+
+492
+00:43:40,200 --> 00:43:47,160
+So now the lowest cost state is G2, we'll expand
+that, and now we know that we can terminate,
+
+493
+00:43:47,160 --> 00:43:50,160
+because we have expanded the goal node.
+
+494
+00:43:50,160 --> 00:43:55,890
+So if we didn't wait to expand the goal node,
+we would have said that G1's not small,
+
+495
+00:43:55,900 --> 00:44:01,830
+and it's clearly not. So that is
+why we must expand the goal node.
+
+496
+00:44:01,920 --> 00:44:09,720
+And we do have this guarantee because
+everything that is on the A* open list has
+
+497
+00:44:09,720 --> 00:44:16,940
+a higher G of N plus H of N than the node you've
+just expanded because it was selected as the lowest
+
+498
+00:44:16,940 --> 00:44:18,990
+point node on the open list to expand.
+
+499
+00:44:19,770 --> 00:44:26,600
+Now since our heuristic is an underestimate, so if
+there's a goal state below any node on the open list,
+
+500
+00:44:26,610 --> 00:44:31,540
+it's going to have at least cost G of N plus
+H of N, because that is an underestimate.
+
+501
+00:44:32,410 --> 00:44:37,870
+So any goal below that node are guaranteed
+to be worse than the goal we've got,
+
+502
+00:44:37,870 --> 00:44:40,560
+so we can safely stop searching.
+
+503
+00:44:42,250 --> 00:44:46,140
+Of course that is, I should say,
+only if you care about optimality.
+
+504
+00:44:46,330 --> 00:44:51,740
+If you don't care about optimality, then you've got
+to stop searching as soon as you've seen a goal state.
+
+505
+00:44:53,770 --> 00:45:01,270
+So I've done a lot of assuming that
+we have some function that can take
+
+506
+00:45:01,270 --> 00:45:09,440
+a plan or a state and give us a number for
+how far away that state is from the goal.
+
+507
+00:45:10,000 --> 00:45:17,080
+So what I'm going to talk about now is how we
+can generate a heuristic for our planning graph.
+
+508
+00:45:18,460 --> 00:45:23,490
+So a heuristic will give us an estimate of how many
+more actions in the plan leads to reach the goal.
+
+509
+00:45:24,000 --> 00:45:28,780
+Obviously, if we knew that, it would
+be quite easy to plan, but we don't.
+
+510
+00:45:28,780 --> 00:45:30,870
+So we're going to take our best guess.
+
+511
+00:45:31,200 --> 00:45:35,990
+So here's our search, well, our pretend
+search phase that we looked at earlier.
+
+512
+00:45:36,060 --> 00:45:38,150
+And this is what we want from our heuristics.
+
+513
+00:45:38,240 --> 00:45:44,770
+So broadly, we want the heuristic values to go down
+along this path that architect goes to the goal.
+
+514
+00:45:45,670 --> 00:45:49,870
+And the closer we get to the goal, the
+lower the heuristic value we want it to be,
+
+515
+00:45:49,870 --> 00:45:52,500
+because it's got to tell us
+there are fewer actions to go.
+
+516
+00:45:53,490 --> 00:45:58,970
+The other thing we quite like is we like high heuristic
+values over here because if the heuristic values
+
+517
+00:45:58,970 --> 00:46:03,280
+are high over here, we won't need to
+explore that part of the search phase.
+
+518
+00:46:03,510 --> 00:46:09,740
+Our heuristic will guide us down this way.
+So this is what we want from a heuristic.
+
+519
+00:46:11,090 --> 00:46:18,510
+And basically, very classical technique
+in AI for generating heuristics
+
+520
+00:46:18,510 --> 00:46:21,200
+is to do problem relaxation.
+
+521
+00:46:23,170 --> 00:46:28,840
+So this is the 15 puzzle. Many
+of you will have seen it before.
+
+522
+00:46:28,850 --> 00:46:31,720
+It's a sliding tile puzzle where
+you can slide the tiles around.
+
+523
+00:46:31,810 --> 00:46:39,280
+And you start from some initial configuration and you
+want to get the tiles into this goal configuration here.
+
+524
+00:46:45,510 --> 00:46:51,870
+The initial state describes the tile positions,
+and the goal says where we want them.
+
+525
+00:46:51,870 --> 00:46:59,910
+A compact action model is to move the gap up,
+
+526
+00:46:59,910 --> 00:47:05,240
+down, left or right. Only tiles
+adjacent to the gap can move.
+
+527
+00:47:06,180 --> 00:47:12,750
+The question is, how far is this
+state here from this gold state here?
+
+528
+00:47:14,470 --> 00:47:22,280
+So one thing that we could say is, well, let's count
+the number of tiles that are in the wrong place.
+
+529
+00:47:22,640 --> 00:47:27,490
+That will give us a rough estimate
+of how far we are from the goal.
+
+530
+00:47:27,660 --> 00:47:34,010
+So here the seven tiles in the wrong place, and
+the nine tiles in the wrong place, etc, etc.
+
+531
+00:47:34,040 --> 00:47:36,370
+We count them all up, we get six.
+
+532
+00:47:36,500 --> 00:47:44,450
+So that's a firm estimate, and a configuration that's
+nearer to a goal state will generally have a lower.
+
+533
+00:47:46,770 --> 00:47:49,560
+Not always, but quite often.
+
+534
+00:47:50,700 --> 00:47:56,710
+We can do slightly better. So this is
+a classic relaxation of this puzzle.
+
+535
+00:47:57,340 --> 00:47:59,630
+This is a Manhattan distance heuristic.
+
+536
+00:48:00,260 --> 00:48:06,170
+So we ask for each tile, how many squares would
+we need to move it to get it to its goal location?
+
+537
+00:48:06,810 --> 00:48:08,990
+Assume no other tiles are in the way.
+
+538
+00:48:08,990 --> 00:48:14,360
+For tile seven, move it two
+squares across and one down,
+
+539
+00:48:14,370 --> 00:48:21,300
+so it needs three moves.
+
+540
+00:48:21,570 --> 00:48:25,880
+A tile already in the right place
+needs none. Repeat for every tile.
+
+541
+00:48:27,220 --> 00:48:33,720
+And we sum these to get a heuristic value. So
+now the distance of this to the goal is 14.
+
+542
+00:48:33,720 --> 00:48:39,030
+And that's actually a much better heuristic
+estimate than the 6 we had earlier.
+
+543
+00:48:39,340 --> 00:48:41,330
+Is this heuristic admissible?
+
+544
+00:48:43,510 --> 00:48:50,360
+Yes, it is. Because putting tiles in the way
+is not going to make this any easier problem.
+
+545
+00:48:51,050 --> 00:48:56,620
+We're not going to get the 7 to that correct position
+in any fewer moves than if we could do it directly.
+
+546
+00:48:58,410 --> 00:48:59,360
+So that's nice.
+
+547
+00:49:00,400 --> 00:49:05,530
+And we can write a search algorithm to solve the
+15-puzzle and use this heuristic and it would be great.
+
+548
+00:49:05,700 --> 00:49:07,790
+But we have a bit of a challenge.
+
+549
+00:49:10,740 --> 00:49:15,040
+Yes, it was. Yes. Because that was,
+
+550
+00:49:15,150 --> 00:49:20,500
+the challenge was that if I want
+to move the seven to its position,
+
+551
+00:49:20,590 --> 00:49:26,180
+I actually have to move it at least one move if
+it's in the wrong position. So that's smaller.
+
+552
+00:49:27,070 --> 00:49:30,800
+If you've got an admissible heuristic,
+because you know it's an underestimate,
+
+553
+00:49:31,310 --> 00:49:35,100
+the bigger your heuristic value,
+the better that heuristic is.
+
+554
+00:49:35,510 --> 00:49:42,410
+If you have several admissible
+heuristics, you can take their maximum.
+
+555
+00:49:42,410 --> 00:49:47,497
+A larger lower bound is more informative,
+
+556
+00:49:47,497 --> 00:49:53,920
+but that isn't necessarily true
+of inadmissible heuristics.
+
+557
+00:49:57,590 --> 00:50:02,610
+So the challenge we have in planning is that
+we don't know what problem we're solving.
+
+558
+00:50:02,610 --> 00:50:08,150
+So we can't cleverly come up with the relaxation of
+this problem because we don't know what problem we're
+
+559
+00:50:08,150 --> 00:50:10,440
+going to be given. We could
+be given any sort of problem.
+
+560
+00:50:12,290 --> 00:50:19,320
+So how can we evaluate an incomplete plan? Now
+an incomplete plan we can think of as a state.
+
+561
+00:50:19,430 --> 00:50:22,740
+So we've built a sequence of
+action that's taken us to a state.
+
+562
+00:50:23,890 --> 00:50:26,260
+So the first state is the initial state.
+
+563
+00:50:26,890 --> 00:50:34,020
+And from a state we can apply an action, as I said
+before, if that state satisfies its preconditions.
+
+564
+00:50:34,200 --> 00:50:38,610
+And when we apply that action, we know
+what state we're going to end up in.
+
+565
+00:50:39,460 --> 00:50:46,420
+So the next state, we'll call it S', is the state
+we're in before minus the delete effect of A,
+
+566
+00:50:46,420 --> 00:50:50,350
+so any not effect, plus the add effect of A.
+
+567
+00:50:53,720 --> 00:51:01,880
+We want to estimate the number of
+actions needed to reach a goal state.
+
+568
+00:51:06,500 --> 00:51:09,470
+How can we relax the planning problem?
+
+569
+00:51:10,140 --> 00:51:14,390
+One reason planning is difficult is the
+
+570
+00:51:15,800 --> 00:51:23,860
+delete effects. If there are no
+bad moves, Problem solving is easy.
+
+571
+00:51:24,850 --> 00:51:29,840
+So what we're going to do is all those
+effects we saw that were not something,
+
+572
+00:51:29,890 --> 00:51:35,500
+we're going to get rid of them. And that
+will give us a relaxed planning problem.
+
+573
+00:51:35,550 --> 00:51:40,800
+So if we drive from A to B, we're going to be
+still at A and we're going to be at B as well.
+
+574
+00:51:41,210 --> 00:51:46,000
+So if we load our package onto our truck, it's
+still in the location and it's still on the truck.
+
+575
+00:51:46,190 --> 00:51:54,050
+Now obviously that gives us some problems
+with semantics for our real planning
+
+576
+00:51:54,050 --> 00:51:59,750
+problem. We don't want to return a solution to this
+relaxed problem as a real problem, as a real plan,
+
+577
+00:51:59,750 --> 00:52:06,140
+but we can use it as a heuristic. So a solution to
+a relaxed planning problem is called a relaxed plan.
+
+578
+00:52:07,190 --> 00:52:12,860
+And the length of the relaxed plan
+from a given state is an approximation
+
+579
+00:52:13,480 --> 00:52:18,030
+Of the length of the real
+plan, so the non-relaxed plan.
+
+580
+00:52:19,270 --> 00:52:24,800
+So the question is then, can we use
+relaxed planning to make a heuristic?
+
+581
+00:52:25,660 --> 00:52:28,350
+And you'll be pleased to
+know that the answer is yes.
+
+582
+00:52:30,120 --> 00:52:34,160
+What we can build is a structure.
+It's called a relaxed planning graph.
+
+583
+00:52:34,160 --> 00:52:37,090
+So I'm going to tell you first
+algorithmically how to make it.
+
+584
+00:52:37,400 --> 00:52:43,520
+Don't worry if this is not clear because I'll show
+you an example later with a real planning graph so you
+
+585
+00:52:43,520 --> 00:52:50,330
+can get a feel for it. So the relaxed planning graph
+is made of alternate fact layers and action layers.
+
+586
+00:52:50,930 --> 00:52:54,010
+So when we have a fact layer,
+
+587
+00:52:54,440 --> 00:53:00,090
+We use that fact layer to determine which
+actions can appear in the next action layer.
+
+588
+00:53:01,020 --> 00:53:08,980
+So any action whose preconditions are satisfied in
+the previous fact layer can be applied in the next
+
+589
+00:53:08,980 --> 00:53:09,970
+action layer.
+
+590
+00:53:11,670 --> 00:53:15,060
+And when we expand graph forwards,
+
+591
+00:53:15,790 --> 00:53:20,960
+the fact layer M plus 1 is the
+fact that we're in fact layer M.
+
+592
+00:53:21,590 --> 00:53:29,600
+Plus all the facts that were ad-effects
+of the actions in action layer n plus 1.
+
+593
+00:53:30,210 --> 00:53:34,110
+So these fact layers, because
+we've ignored delete-effects,
+
+594
+00:53:34,110 --> 00:53:37,580
+these fact layers
+monotonically increase in size.
+
+595
+00:53:38,040 --> 00:53:44,340
+More and more actions become applicable and also our
+action layers increase in size because if the fact
+
+596
+00:53:44,340 --> 00:53:49,510
+was true in one state, it's true in the other state,
+so actions that it supported is still applicable.
+
+597
+00:53:49,940 --> 00:53:53,970
+So if we want to build a relaxed
+planning graph for a given state,
+
+598
+00:53:54,400 --> 00:54:00,230
+well we'll start with fact layer 0
+being facts that are true in that state.
+
+599
+00:54:01,350 --> 00:54:04,580
+So here is a very simple
+relaxed planning graph.
+
+600
+00:54:04,670 --> 00:54:10,550
+I have to draw you a small one because these
+things get horribly big and ugly if you do them for
+
+601
+00:54:10,550 --> 00:54:18,250
+realistic-sized problems. This is a very simple
+planning problem. It's a logistics problem.
+
+602
+00:54:18,340 --> 00:54:25,180
+We've got a truck at some location called A and a
+package at some location called B. And our goal is
+
+603
+00:54:25,180 --> 00:54:32,410
+going to be to have our package at
+location A. So this is our initial state.
+
+604
+00:54:32,520 --> 00:54:37,610
+We'll assume that we have some links from
+A to B as well. I've not drawn those on.
+
+605
+00:54:39,570 --> 00:54:42,730
+Because they're static facts.
+So when I say static facts,
+
+606
+00:54:42,730 --> 00:54:44,910
+it's a fact that's true and
+nothing's going to delete it.
+
+607
+00:54:44,910 --> 00:54:51,040
+So you can just assume that's true and get rid of
+it as a pre-condition on any action if you want to.
+
+608
+00:54:51,310 --> 00:54:58,760
+So, tracks at A, packages at B. So what
+actions can we apply in this state?
+
+609
+00:54:59,480 --> 00:55:02,370
+Well, in fact, there's only one
+action applicable in this state,
+
+610
+00:55:02,440 --> 00:55:06,550
+and that action is we can
+move the truck from A to B.
+
+611
+00:55:08,100 --> 00:55:11,270
+And what facts does that generate for us?
+
+612
+00:55:11,400 --> 00:55:17,450
+Well, now that adds the fact
+that the truck is at B. Okay,
+
+613
+00:55:17,820 --> 00:55:19,830
+now notice this is relaxed planning.
+
+614
+00:55:20,220 --> 00:55:23,780
+The truck is also still at A because
+we've not got any delete effects.
+
+615
+00:55:23,780 --> 00:55:28,440
+We're not deleting the fact that it was A. And the
+package is still at B because we've not done anything
+
+616
+00:55:28,440 --> 00:55:32,130
+to it. So you can copy that
+across into the next layer.
+
+617
+00:55:32,140 --> 00:55:36,110
+So everything that was in that first layer is now
+in the second layer and the natural fact as well.
+
+618
+00:55:36,240 --> 00:55:38,620
+So truck is at A, truck is at B,
+
+619
+00:55:38,620 --> 00:55:42,550
+and the package is at A. Well now the
+package is at B and the truck's at B.
+
+620
+00:55:43,030 --> 00:55:47,520
+We can load the package into
+the truck at location B.
+
+621
+00:55:48,310 --> 00:55:55,650
+We can also move the truck from B to A. Now this
+is an action that you probably know is a bit
+
+622
+00:55:55,650 --> 00:55:59,560
+stupid to do because you've just moved the
+truck from A to B to L and packed into it.
+
+623
+00:55:59,990 --> 00:56:06,270
+But Antoine doesn't know that. So it doesn't know
+what a truck is or what moving it means or anything
+
+624
+00:56:06,270 --> 00:56:12,710
+like that. So that is an action that is applicable
+in this state so it appears in the relaxed planning
+
+625
+00:56:12,710 --> 00:56:17,850
+graph. So now we have these
+actions, what have we got?
+
+626
+00:56:18,020 --> 00:56:25,390
+Well, we've got all the facts that we had before and
+the package is now also in the truck because that's
+
+627
+00:56:25,390 --> 00:56:28,080
+an effect of loading the
+package into the truck.
+
+628
+00:56:29,620 --> 00:56:31,610
+And now we have another action layer.
+
+629
+00:56:32,000 --> 00:56:36,140
+There's no room to put all these actions that
+are in the second layer into the third layer,
+
+630
+00:56:36,140 --> 00:56:39,060
+but you can imagine they're all there
+off the side of the screen, okay?
+
+631
+00:56:39,060 --> 00:56:41,810
+So these actions that are in the second
+layer are also in the third layer.
+
+632
+00:56:42,160 --> 00:56:45,270
+And what we can do when
+we've got all these in fact,
+
+633
+00:56:45,600 --> 00:56:51,250
+well, we can unload the package at A because the
+truck is at A and the package is in the truck.
+
+634
+00:56:51,550 --> 00:56:56,920
+And we've not loaded the package at B because
+the truck's at B and the package is in the truck.
+
+635
+00:56:57,750 --> 00:57:00,860
+So we're having a bit of teleportation here,
+
+636
+00:57:00,970 --> 00:57:08,460
+but we can do this and we've built the real-life
+plan and then... Finally, final fact player.
+
+637
+00:57:08,590 --> 00:57:12,740
+Again, all these facts are copied into this
+layer. That's what the dot or dot is for.
+
+638
+00:57:12,910 --> 00:57:20,160
+And we get the fact that's in our goal,
+which is that the package is at A.
+
+639
+00:57:23,030 --> 00:57:30,810
+We've built this relaxed planning graph and we've seen
+which actions we can apply and that we can achieve
+
+640
+00:57:30,810 --> 00:57:34,000
+our goals. So what can we do with this graph?
+
+641
+00:57:34,230 --> 00:57:37,880
+Well, actually, first I'll talk about
+when can we stop building this graph.
+
+642
+00:57:38,300 --> 00:57:44,660
+So if you notice we stopped building the relaxed
+planning graph when we had a fat layer that achieved all
+
+643
+00:57:44,660 --> 00:57:49,410
+of our goals. Now in this problem we only had one
+goal but in general we might have several goals.
+
+644
+00:57:49,460 --> 00:57:54,570
+So once all our goals appear we can stop
+building the relaxed planning graph.
+
+645
+00:57:56,520 --> 00:58:00,840
+But in some cases, our goals might not
+appear in the relaxed planning graph.
+
+646
+00:58:00,840 --> 00:58:06,260
+So if we've got ourselves into our situation from
+which we can't reach the goal even in the relaxed
+
+647
+00:58:06,260 --> 00:58:10,130
+problem, our goals aren't going to
+appear. So we need to stop some time.
+
+648
+00:58:10,220 --> 00:58:13,630
+But if nothing new appeared
+in this back layer,
+
+649
+00:58:14,320 --> 00:58:19,020
+Nothing new is ever going to appear because all
+we're going to do is keep copying this back layer,
+
+650
+00:58:19,020 --> 00:58:22,980
+copying the same actions that just appeared, and
+we're going to get the same back layer again,
+
+651
+00:58:22,980 --> 00:58:27,070
+and we keep going. So if we generate
+two layers that are identical,
+
+652
+00:58:27,340 --> 00:58:31,730
+we can stop expanding the graph.
+
+653
+00:58:33,400 --> 00:58:35,580
+And one neat little trick,
+
+654
+00:58:35,580 --> 00:58:40,770
+you can also use this reachability analysis
+in a planner before you start planning.
+
+655
+00:58:41,180 --> 00:58:44,920
+To restrict which action instances you create,
+
+656
+00:58:44,920 --> 00:58:50,360
+so which variables you make parameters
+to actions from the initial state.
+
+657
+00:58:50,360 --> 00:58:53,440
+So if an action instance is never
+reachable from the initial state,
+
+658
+00:58:53,440 --> 00:58:56,310
+you don't need to put that set
+of parameters into the action.
+
+659
+00:59:00,340 --> 00:59:05,380
+So once we've got this planning graph, remember
+we didn't want a relaxed planning graph,
+
+660
+00:59:05,380 --> 00:59:09,750
+we wanted a relaxed plan, we wanted a
+solution to this relaxed planning problem.
+
+661
+00:59:10,510 --> 00:59:15,520
+So our planning graph has given us
+facts and has given us achievements,
+
+662
+00:59:15,570 --> 00:59:17,900
+so actions that achieve those facts.
+
+663
+00:59:18,990 --> 00:59:23,260
+If we want to get a solution to
+the relaxed planning problem,
+
+664
+00:59:23,350 --> 00:59:27,030
+then what we can do is we can work backwards
+through the relaxed planning graph.
+
+665
+00:59:27,030 --> 00:59:30,300
+So by backwards, I mean from the
+goal, starting from the goal.
+
+666
+00:59:31,130 --> 00:59:37,280
+So at a fact layer end, We
+have a set of goals to achieve.
+
+667
+00:59:37,310 --> 00:59:40,760
+So we'll call these G of N, the
+goals to achieve the fact layer N.
+
+668
+00:59:41,570 --> 00:59:45,440
+This is nothing to do with G values in
+A*, my way. It's G we're calling them.
+
+669
+00:59:46,290 --> 00:59:50,740
+And we're going to start with G
+of N containing the problem goals.
+
+670
+00:59:50,810 --> 00:59:56,470
+I'm going to start with N being the first
+fact layer in which all the goals achieve.
+
+671
+00:59:56,470 --> 01:00:01,730
+So the last fact layer that we do.
+And then for each fact in G of N,
+
+672
+01:00:02,620 --> 01:00:05,390
+If it was true in the previous fact layer,
+
+673
+01:00:05,560 --> 01:00:08,570
+then we're just going to say achieve
+it at the previous fact layer.
+
+674
+01:00:08,740 --> 01:00:11,290
+So we're not going to do anything,
+we just say we'll achieve it earlier.
+
+675
+01:00:11,960 --> 01:00:19,270
+Otherwise, we're going to choose an action from
+the action layer that was just before that.
+
+676
+01:00:19,800 --> 01:00:24,840
+And we're going to add its preconditions to g of n
+minus 1. So we're going to say we're going to use this
+
+677
+01:00:24,840 --> 01:00:29,530
+action to achieve this fact, but now we need to
+achieve its preconditions at the previous layer.
+
+678
+01:00:30,170 --> 01:00:33,540
+And we stop when we get to G of 0.
+
+679
+01:00:33,970 --> 01:00:40,800
+Now anything in G of 0 is true in the current state
+because that's what we've filled in the fact layer.
+
+680
+01:00:40,830 --> 01:00:48,630
+It's in F of 0. So we know that we can always
+find a relaxed plan without having to do
+
+681
+01:00:48,630 --> 01:00:51,080
+any search. So that is guaranteed.
+
+682
+01:00:52,180 --> 01:00:54,790
+So let's go through the example again.
+
+683
+01:00:56,160 --> 01:01:00,350
+So we've got this goal, the working
+backwards, the packages at N.
+
+684
+01:01:01,310 --> 01:01:07,110
+And we're looking for an action that achieves at
+package A. So we've recorded all the achieves with these
+
+685
+01:01:07,110 --> 01:01:10,200
+arrows. You can see there's
+one arrow coming into here,
+
+686
+01:01:10,610 --> 01:01:16,110
+and so we're going to unload the package
+at truck A. Now, just to say at this point,
+
+687
+01:01:16,110 --> 01:01:18,780
+because I don't think this
+occurred to this problem,
+
+688
+01:01:18,850 --> 01:01:26,780
+if you have two actions that you could choose to
+achieve a given fact, you just pick arbitrarily. Okay?
+
+689
+01:01:28,270 --> 01:01:32,790
+That's if they're within the same layer.
+If they're not in the same layer,
+
+690
+01:01:32,790 --> 01:01:35,200
+then you pick the earliest
+one at the earliest layer.
+
+691
+01:01:35,310 --> 01:01:39,940
+Because remember, if we could postpone a
+goal factor to an earlier layer, we do.
+
+692
+01:01:40,350 --> 01:01:45,740
+So if you had two actions in the same layer,
+we're just going to pick arbitrarily.
+
+693
+01:01:45,790 --> 01:01:49,260
+And that saves us from having to
+do search over which one of those.
+
+694
+01:01:49,550 --> 01:01:52,480
+So we're going to pick unload package.k.
+
+695
+01:01:55,220 --> 01:02:00,620
+And, well, what we need to do now is add the
+preconditions of this action that we chose at the previous
+
+696
+01:02:00,620 --> 01:02:06,010
+action layer. And those preconditions were the
+truck was at A and the package was in the truck.
+
+697
+01:02:06,720 --> 01:02:12,270
+So that's good. And now we need to
+achieve these two goals at this layer.
+
+698
+01:02:12,280 --> 01:02:15,230
+So that's the next thing we're
+going to do to achieve those.
+
+699
+01:02:15,960 --> 01:02:22,050
+And, well, first of all, at truck A was
+in the previous layer. So we'll just...
+
+700
+01:02:22,230 --> 01:02:29,830
+Say we'll achieve that earlier. The packages
+in the truck was achieved by load package into
+
+701
+01:02:29,830 --> 01:02:32,180
+the truck at B.
+
+702
+01:02:34,110 --> 01:02:41,930
+So we're going to choose this action to achieve that
+and add its preconditions at this layer as goals
+
+703
+01:02:41,930 --> 01:02:44,620
+to achieve further.
+
+704
+01:02:46,040 --> 01:02:50,010
+Now the next stage, at
+truck A and at package B,
+
+705
+01:02:50,080 --> 01:02:54,150
+we're going to postpone to an earlier layer
+because we already have those in an earlier layer.
+
+706
+01:02:54,160 --> 01:03:01,030
+And that leaves us with move truck from A
+to B, which is the achiever for at truck B.
+
+707
+01:03:02,210 --> 01:03:09,210
+Okay, so it's just the process of looking backwards
+from the goals until you find something that is
+
+708
+01:03:09,210 --> 01:03:14,780
+there. And because of the way we built this structure,
+there is always a supporter for every package,
+
+709
+01:03:14,910 --> 01:03:18,040
+because the facts came from the
+fact that some supported it.
+
+710
+01:03:20,330 --> 01:03:26,800
+So that now gives us a relaxed plan, and
+this is our relaxed solution to the problem.
+
+711
+01:03:27,670 --> 01:03:30,480
+So we move the truck from A to B,
+
+712
+01:03:30,850 --> 01:03:34,380
+we load the package onto the truck at B,
+
+713
+01:03:34,510 --> 01:03:42,230
+and then we unload the package off the truck
+at A. And so this gives us a heuristic value
+
+714
+01:03:42,230 --> 01:03:49,490
+estimate for our state of three actions to
+the goal. Now, this is not perfect, right?
+
+715
+01:03:49,580 --> 01:03:57,380
+Because we've lost the fact that we do actually
+need to move the truck back from B to A before we
+
+716
+01:03:57,380 --> 01:04:01,030
+unload the package. But
+it's a pretty good estimate.
+
+717
+01:04:01,160 --> 01:04:07,410
+So we can use this as a guideline of
+how far each state is from the goal.
+
+718
+01:04:07,680 --> 01:04:13,570
+And the great thing about this procedure is you can
+calculate these relaxed plans in polynomial time.
+
+719
+01:04:13,760 --> 01:04:16,650
+So we can do this at every stage,
+
+720
+01:04:16,820 --> 01:04:22,050
+generate a relaxed plan and get a reasonably
+good estimate of our heuristic balance.
+
+721
+01:04:24,520 --> 01:04:32,140
+Another nice thing about this heuristic, so one
+thing that people often say about heuristics is,
+
+722
+01:04:32,140 --> 01:04:34,620
+oh this is to guide you
+in the way to the goal,
+
+723
+01:04:34,620 --> 01:04:40,830
+to tell you how near you are to the goal and to
+guide you down the right places in the search space.
+
+724
+01:04:41,300 --> 01:04:47,290
+Actually, one of the most important jobs for
+heuristic, in fact, probably more important,
+
+725
+01:04:47,740 --> 01:04:52,470
+is telling you when you've gone
+the wrong way and doing so quickly.
+
+726
+01:04:53,260 --> 01:04:58,090
+Because if you're going the wrong way in a piece of
+the search space which has got no solution in it,
+
+727
+01:04:58,180 --> 01:05:00,810
+you need it to tell you to
+get out of there. Otherwise,
+
+728
+01:05:00,960 --> 01:05:08,000
+you're going to waste all your time in there and
+not find it. So, this heuristic is nice because...
+
+729
+01:05:08,000 --> 01:05:15,460
+If the goals facts never appear in the relaxed
+planning graph, then no relaxed plan can be found.
+
+730
+01:05:15,610 --> 01:05:18,300
+So we've applied every action we possibly can,
+
+731
+01:05:19,350 --> 01:05:24,740
+we've not applied any delete effects,
+and we've still not got the goals facts.
+
+732
+01:05:26,790 --> 01:05:29,920
+The state in that case is a dead end.
+
+733
+01:05:30,410 --> 01:05:36,270
+If we can't find a relaxed plan, adding
+delete effects, so deleting facts on the way,
+
+734
+01:05:36,270 --> 01:05:38,100
+is not going to make the
+planning curve easier.
+
+735
+01:05:39,310 --> 01:05:45,340
+So if the actions, if the goals do not
+appear in the relaxed planning graph,
+
+736
+01:05:45,390 --> 01:05:48,340
+then we're going to say the heuristic
+value of the state is infinite,
+
+737
+01:05:48,350 --> 01:05:50,600
+and we're not going to bother
+expanding it any further.
+
+738
+01:05:51,550 --> 01:05:54,800
+So that's a very useful
+property of the heuristic.
+
+739
+01:05:56,670 --> 01:06:03,430
+But it's not perfect. So if you remember right at
+the start I was saying your heuristic will tell you
+
+740
+01:06:03,430 --> 01:06:08,880
+the state has heuristic value of
+infinity if you can't reach your goal.
+
+741
+01:06:09,570 --> 01:06:12,940
+But it may do that or it may not do.
+
+742
+01:06:13,870 --> 01:06:17,830
+The relaxed planning graph heuristic
+can detect dead-end soundly.
+
+743
+01:06:17,830 --> 01:06:23,170
+So the relaxed planning graph heuristic says, this
+state is a dead-end, this state is a dead-end,
+
+744
+01:06:23,170 --> 01:06:27,340
+that's true, so it's sound. But
+unfortunately, it's not complete.
+
+745
+01:06:27,410 --> 01:06:35,070
+So there are some cases of dead-end states which
+the relaxed planning graph heuristic cannot find,
+
+746
+01:06:35,070 --> 01:06:39,020
+and that's because of complex interactions
+of delete effects, which it's ignoring.
+
+747
+01:06:39,350 --> 01:06:40,240
+The heuristic detects many dead ends, but
+
+748
+01:06:41,230 --> 01:06:46,650
+it doesn't detect all of them.
+
+749
+01:06:46,680 --> 01:06:49,610
+Domains with these undetected dead ends can be
+
+750
+01:06:50,380 --> 01:06:58,680
+difficult for planners.
+
+751
+01:07:00,320 --> 01:07:01,210
+Now,
+
+752
+01:07:05,750 --> 01:07:09,420
+is the relaxed-plan heuristic admissible?
+
+753
+01:07:10,580 --> 01:07:17,590
+Well, so when we wanted to do optimal planning,
+we wanted to find an admissible heuristic.
+
+754
+01:07:18,360 --> 01:07:26,180
+And in its standard form, the RPG heuristic is
+not admissible. Now you might think, why not?
+
+755
+01:07:26,180 --> 01:07:33,820
+It's ignoring the delete effect, it's easier. Remember
+that relaxed-plan extraction is greedy. We choose
+
+756
+01:07:33,820 --> 01:07:40,930
+an earliest achiever and
+can break ties arbitrarily.
+
+757
+01:07:41,940 --> 01:07:48,590
+The length of an optimal relaxed
+plan, called h+, is admissible.
+
+758
+01:07:49,430 --> 01:07:55,850
+But finding an optimal
+relaxed plan is NP-hard.
+
+759
+01:07:56,560 --> 01:08:02,710
+We can't solve an NP-hard problem at
+every state in a large search space.
+
+760
+01:08:02,920 --> 01:08:07,340
+So what we'd have to do if we wanted to do that
+is when we had the choice of achievers we'd have
+
+761
+01:08:07,340 --> 01:08:10,910
+to search over which achiever
+was the best one to use.
+
+762
+01:08:12,620 --> 01:08:17,590
+So we can't afford to do that at
+every state just to get an estimate.
+
+763
+01:08:17,890 --> 01:08:20,600
+So we've got an inadmissible heuristic.
+
+764
+01:08:28,440 --> 01:08:29,330
+We can
+
+765
+01:08:30,070 --> 01:08:34,140
+get a simple admissible heuristic
+from the relaxed planning graph.
+
+766
+01:08:35,580 --> 01:08:36,820
+Count the number of action layers up to the first
+fact layer containing the goals. The goals couldn't be
+
+767
+01:08:36,820 --> 01:08:40,340
+reached in fewer steps,
+
+768
+01:08:40,340 --> 01:08:46,450
+or they would appear earlier.
+
+769
+01:08:47,800 --> 01:08:54,070
+So that's admissible, but it's a lot less informative
+than the relaxed-plan heuristic in general.
+
+770
+01:08:54,640 --> 01:09:01,070
+That is a price often paid by admissible heuristics.
+But fortunately, we can do a bit better than that.
+
+771
+01:09:01,520 --> 01:09:05,390
+That is a whole other tutorial, so
+I'm not going to talk about that now.
+
+772
+01:09:05,710 --> 01:09:11,190
+But there is a lot of exciting research going
+on now in logistics for optimal planning.
+
+773
+01:09:11,190 --> 01:09:13,780
+It's a real boom area in planning mode.
+
+774
+01:09:13,790 --> 01:09:21,360
+So if you're interested in that, I can put up
+some links on the website to get you reading about
+
+775
+01:09:22,740 --> 01:09:30,210
+that. So it's honesty time. This mainly
+applies to optimal planning here.
+
+776
+01:09:31,860 --> 01:09:34,590
+There is a trade-off in heuristic computation.
+
+777
+01:09:35,040 --> 01:09:38,250
+So the planet FF, which we're
+going to see in a moment,
+
+778
+01:09:38,680 --> 01:09:44,690
+spends about 80 % of its search time
+performing heuristic computation.
+
+779
+01:09:48,290 --> 01:09:54,600
+A heuristic must allow us to prove enough of the
+search space to make calculating it worthwhile.
+
+780
+01:09:55,630 --> 01:09:59,160
+And in 2008, for optimal planning,
+
+781
+01:09:59,470 --> 01:10:04,370
+breadth-first search was competitive with heuristic
+optimal planets just because it took so long
+
+782
+01:10:04,370 --> 01:10:06,500
+to compute the heuristics.
+
+783
+01:10:07,730 --> 01:10:11,520
+Fortunately, this is not true any month,
+so the new heuristics are better.
+
+784
+01:10:11,590 --> 01:10:16,500
+If you're not looking for an
+optimal solution, then you're...
+
+785
+01:10:18,940 --> 01:10:23,980
+Going to do much better with the heuristic because
+you don't need to extract in so many states anyway
+
+786
+01:10:23,980 --> 01:10:29,510
+to prove that your solution is optimal.
+
+787
+01:10:31,480 --> 01:10:36,230
+So the final topic for today then is
+the planner FF. How long have we got?
+
+788
+01:10:38,220 --> 01:10:39,510
+15 minutes. Okay.
+
+789
+01:10:40,740 --> 01:10:46,140
+FF (Fast Forward) is a planner
+built around these ideas.
+
+790
+01:10:46,140 --> 01:10:49,630
+Jörg Hoffmann wrote it around
+
+791
+01:10:52,460 --> 01:10:59,560
+2000. It was an outstanding performer
+at IPC 2000 and a top performer
+
+792
+01:10:59,560 --> 01:11:06,950
+in 2002. It's still popular because
+it's fast. It's also robust.
+
+793
+01:11:08,040 --> 01:11:13,780
+FF is a satisficing planner and uses
+the relaxed-plan length heuristic.
+
+794
+01:11:13,780 --> 01:11:20,930
+In enforced hill climbing,
+
+795
+01:11:24,500 --> 01:11:26,690
+a lower heuristic value is better.
+
+796
+01:11:27,790 --> 01:11:30,200
+We want to get to a goal state quickly.
+
+797
+01:11:31,470 --> 01:11:38,550
+So what we're going to do is we're going to greedily
+always try and find a state with a better heuristic
+
+798
+01:11:38,550 --> 01:11:44,500
+value than the one we've seen so far. So best
+is going to be the value of our best heuristic.
+
+799
+01:11:44,610 --> 01:11:48,880
+We're going to start with the best equal to
+the heuristic value of the initial state,
+
+800
+01:11:48,990 --> 01:11:53,470
+as computed relaxed planning, and
+aim to get to best equals zero.
+
+801
+01:11:53,470 --> 01:11:56,600
+When best equals zero,
+we've reached a goal state.
+
+802
+01:11:58,230 --> 01:12:03,600
+Expand S, initially the initial state I.
+
+803
+01:12:05,540 --> 01:12:10,130
+If a successor S' has a lower heuristic value
+
+804
+01:12:11,920 --> 01:12:17,130
+than the best so far, set S
+to S' and return to step one.
+
+805
+01:12:18,000 --> 01:12:23,950
+So when I say expand S, we only keep expanding it
+until we find one with a better heuristic value.
+
+806
+01:12:24,000 --> 01:12:27,940
+Then we take that and we carry on from there.
+That's why it's called enforced hill climbing.
+
+807
+01:12:27,940 --> 01:12:31,580
+So it's a hill climbing where we're really
+going to, as soon as we find a better state,
+
+808
+01:12:31,580 --> 01:12:33,130
+we're going to be greedy,
+we're going to take it.
+
+809
+01:12:34,410 --> 01:12:40,590
+Now it's possible that we've expanded all the children
+of this state and there's not been a child with
+
+810
+01:12:40,590 --> 01:12:41,860
+a better heuristic value.
+
+811
+01:12:44,300 --> 01:12:46,660
+This arises in the relaxed planning graph.
+
+812
+01:12:46,660 --> 01:12:51,510
+For example, remember when we didn't know that
+we had to move the truck back from B to A?
+
+813
+01:12:51,580 --> 01:12:56,480
+As soon as we've moved to B, we will now know that
+in the relaxed plan that we need to move the truck
+
+814
+01:12:56,480 --> 01:12:59,970
+back from B to A because we didn't have
+the fact that the truck was at A anymore.
+
+815
+01:13:00,320 --> 01:13:02,510
+So relaxed plans, they're good heuristics,
+
+816
+01:13:02,520 --> 01:13:07,430
+but there's no guarantee that the value
+won't go up or the value won't stay the same.
+
+817
+01:13:08,090 --> 01:13:12,883
+If we haven't found a better successor, do
+breadth-first search until we find a state with a better
+
+818
+01:13:12,883 --> 01:13:19,490
+heuristic. Here's what it looks like.
+
+819
+01:13:19,490 --> 01:13:25,670
+The initial state has a heuristic value of 9.
+
+820
+01:13:27,010 --> 01:13:31,960
+What we're going to do is we're going to expand its
+successes. So this one has a heuristic value 10.
+
+821
+01:13:32,030 --> 01:13:37,810
+That's no good. This one has a heuristic value 9.
+We're looking for a state with strictly less than
+
+822
+01:13:37,810 --> 01:13:42,400
+the heuristic value. So that's no good.
+This one has a heuristic value of 8. Great.
+
+823
+01:13:42,770 --> 01:13:46,080
+Forget any other heuristic, any
+other successes it might have had.
+
+824
+01:13:46,310 --> 01:13:52,050
+I'm going to pick that state with heuristic value
+8. And now I'm going to carry on my algorithm from
+
+825
+01:13:52,050 --> 01:13:56,160
+here. So expand its successes,
+9, 9, 8, still no good.
+
+826
+01:13:56,590 --> 01:14:03,700
+So carry on now doing a breadth-first search,
+9, 10, 8, 9, 9, still no good, 9, 9, 7. Right,
+
+827
+01:14:03,790 --> 01:14:09,440
+I've now got a better solution. So whatever
+path through here took me to that 7th state,
+
+828
+01:14:09,570 --> 01:14:16,220
+I'm going to commit to that path, and I'm going
+to now restart EHC from this 7th state here,
+
+829
+01:14:16,570 --> 01:14:20,680
+carry on looking at its successes,
+found one at 6. And carry on going.
+
+830
+01:14:20,680 --> 01:14:25,310
+So it's a very greedy search strategy
+to try and get us to a goal quickly.
+
+831
+01:14:27,790 --> 01:14:33,200
+So what are the good and bad things about EHC
+then? The good thing about EHC is it's fast.
+
+832
+01:14:33,570 --> 01:14:40,510
+It's a greedy algorithm and it jumps straight to
+better states when it's found and that means it really
+
+833
+01:14:40,510 --> 01:14:47,580
+is a quick search algorithm for finding solutions.
+The downside is that EHC is incomplete.
+
+834
+01:14:48,180 --> 01:14:54,300
+It's possible that the solution was down one of these
+branches that we had to take the worst heuristic
+
+835
+01:14:54,300 --> 01:14:58,060
+value to get better. It's possible that it was down
+one of those chunks and we never expanded because we
+
+836
+01:14:58,060 --> 01:15:00,110
+thought this one works better.
+
+837
+01:15:02,120 --> 01:15:05,440
+I'm probably not going to
+sell my planner to you,
+
+838
+01:15:05,440 --> 01:15:09,940
+or Jörg's not going to sell his planner
+to you in this case, if I say, well,
+
+839
+01:15:09,940 --> 01:15:13,970
+it might find a solution or it might not.
+So we don't really like incomplete planners.
+
+840
+01:15:14,180 --> 01:15:17,450
+So what we're going to do is if EHC fails,
+
+841
+01:15:17,480 --> 01:15:21,850
+then we can start again from the
+initial state using best-first search.
+
+842
+01:15:22,700 --> 01:15:27,820
+Generally, this takes longer to find a
+solution, but on the plus side, it's complete.
+
+843
+01:15:31,820 --> 01:15:38,960
+EHC solves enough problems to be worth trying first.
+If it fails, we fall back to best-first search.
+
+844
+01:15:38,960 --> 01:15:42,070
+Using that fallback makes
+the planner complete.
+
+845
+01:15:47,670 --> 01:15:52,900
+Another trick in FF is helpful actions.
+
+846
+01:15:54,100 --> 01:15:56,970
+So when we've been expanding a state,
+
+847
+01:15:57,420 --> 01:16:02,050
+we've said we'll consider all actions whose
+preconditions are satisfied in that state.
+
+848
+01:16:02,750 --> 01:16:06,660
+But not all actions are very interesting.
+
+849
+01:16:06,850 --> 01:16:12,490
+So if you're unloading a package that has
+just been loaded, that's a bit pointless.
+
+850
+01:16:12,780 --> 01:16:20,610
+So not all the applicable actions are helpful.
+And if you have a big problem with...
+
+851
+01:16:21,600 --> 01:16:24,140
+A big logistics problem, the
+trucks all over the place.
+
+852
+01:16:24,140 --> 01:16:27,940
+Now I can get very distracted by moving
+some trucks around over here and over here,
+
+853
+01:16:27,940 --> 01:16:31,910
+nothing to do with what you're trying to do
+up here. So it's good to give it some focus.
+
+854
+01:16:33,600 --> 01:16:38,820
+So remember when we got the relaxed plan,
+we've kind of been ignoring it a bit.
+
+855
+01:16:38,820 --> 01:16:41,050
+We got its length, we said
+great, and we threw it away.
+
+856
+01:16:41,480 --> 01:16:45,840
+But actually we've got something there that
+looks a bit like a solution to the problem,
+
+857
+01:16:45,840 --> 01:16:47,890
+so let's make some use of it.
+
+858
+01:16:49,370 --> 01:16:51,920
+So let's define helpful actions.
+
+859
+01:16:52,170 --> 01:16:59,150
+They are any action that could achieve a
+goal in the first layer of the relaxed plan.
+
+860
+01:16:59,150 --> 01:17:02,380
+So not layer zero, layer
+one of the relaxed plan.
+
+861
+01:17:03,530 --> 01:17:06,790
+So the first actions in the relaxed plan,
+
+862
+01:17:06,790 --> 01:17:09,740
+so the actions that were in the
+first layer of the relaxed plan.
+
+863
+01:17:10,070 --> 01:17:14,220
+Are helpful actions, and also
+any other actions like them.
+
+864
+01:17:14,230 --> 01:17:18,500
+So you can load the package into truck A,
+you can also maybe load it into truck B.
+
+865
+01:17:19,170 --> 01:17:27,320
+So any action in this relaxed plan that achieves
+one of these facts, in this relaxed planning graph,
+
+866
+01:17:27,330 --> 01:17:32,000
+sorry, achieves these facts here,
+is going to become a helpful action.
+
+867
+01:17:33,420 --> 01:17:36,390
+So in this example, there is only one.
+
+868
+01:17:37,070 --> 01:17:39,630
+There's only one action in here,
+
+869
+01:17:39,630 --> 01:17:47,210
+but hypothetically there could be several actions
+in the general problem that we could use as
+
+870
+01:17:47,210 --> 01:17:53,490
+helpful actions. So now that's reduced all
+the applicable actions to fewer of them.
+
+871
+01:17:53,830 --> 01:17:55,880
+And how can we use these in search?
+
+872
+01:17:59,250 --> 01:18:01,340
+Instead of generating all
+successors, we consider just the
+
+873
+01:18:03,170 --> 01:18:04,260
+helpful actions.
+
+874
+01:18:05,890 --> 01:18:12,020
+This reduces the branching and
+can help reach a goal faster.
+
+875
+01:18:12,890 --> 01:18:15,420
+It also risks losing completeness.
+
+876
+01:18:17,330 --> 01:18:20,580
+EHC itself was already incomplete.
+
+877
+01:18:22,520 --> 01:18:25,470
+If breadth-first search with
+helpful-action pruning can't find
+
+878
+01:18:26,220 --> 01:18:31,810
+a better heuristic value, retry the search
+
+879
+01:18:37,440 --> 01:18:39,270
+using all applicable actions.
+
+880
+01:18:40,610 --> 01:18:45,930
+When you say you can't find a better state when you're
+doing breadth-first search, how far down do you,
+
+881
+01:18:45,930 --> 01:18:49,130
+How far down do you search? Do you choose an
+arbitrary point at which to stop breadth-first search?
+
+882
+01:18:49,130 --> 01:18:52,060
+In general, you will exhaust it.
+
+883
+01:18:52,890 --> 01:18:56,320
+The search may fail because we've
+restricted the search space to
+
+884
+01:18:58,050 --> 01:18:59,040
+helpful actions.
+
+885
+01:19:00,450 --> 01:19:04,848
+If all branches still available are dead ends,
+
+886
+01:19:04,848 --> 01:19:09,520
+we may need an action that was pruned
+because it wasn't marked helpful.
+
+887
+01:19:17,540 --> 01:19:19,940
+If retrying fails, fall
+back to best-first search.
+
+888
+01:19:19,940 --> 01:19:25,370
+Don't prune the other actions in that
+search if you want to maintain completeness.
+
+889
+01:19:27,910 --> 01:19:33,480
+Many more recent planners
+use best-first search or A*.
+
+890
+01:19:33,480 --> 01:19:38,680
+With two open lists, non-helpful actions can be
+placed in a separate queue instead of discarded.
+
+891
+01:19:38,680 --> 01:19:43,820
+They can still be expanded
+
+892
+01:19:44,890 --> 01:19:48,540
+and completeness can be
+preserved. FF does not use that
+
+893
+01:19:50,730 --> 01:19:53,380
+approach.
+
+894
+01:19:54,940 --> 01:20:00,170
+They talk about FF, and indeed, so this
+is the end of my half of the tutorial.
+
+895
+01:20:00,420 --> 01:20:05,410
+So we've seen that FF is a forward search
+planner, so you've now seen how, under the hood,
+
+896
+01:20:05,440 --> 01:20:09,450
+a forward search planner works.
+It's very efficient and robust.
+
+897
+01:20:10,010 --> 01:20:12,770
+It's also free, you can
+download it from the web,
+
+898
+01:20:12,770 --> 01:20:18,260
+so there was a link on one of my
+earliest slides to downloading FF,
+
+899
+01:20:18,350 --> 01:20:21,960
+so you can download it and
+run it on your computer.
+
+900
+01:20:23,050 --> 01:20:27,820
+It's relatively simple to understand as far
+as plans go, it's quite straightforward ideas,
+
+901
+01:20:27,870 --> 01:20:33,280
+we've got relaxed plan, we've got heuristic, we've got
+forward-search, and it's very widely used, very popular.
+
+902
+01:20:36,170 --> 01:20:40,820
+EHC is a very fast search strategy,
+but it's not always complete,
+
+903
+01:20:40,990 --> 01:20:47,550
+so we have this best-first search
+fullback to maintain completeness.
+
+904
+01:20:49,760 --> 01:20:53,820
+So this is a kind of balancing slide.
+
+905
+01:20:53,820 --> 01:21:01,250
+I would like to put this in as a kind of honesty
+slide at the end of my tutorial. So when do I plan?
+
+906
+01:21:01,260 --> 01:21:05,180
+So you might say, well... You've
+said a plan can solve every problem.
+
+907
+01:21:05,180 --> 01:21:07,990
+I do not claim that a plan can
+solve every problem in the world.
+
+908
+01:21:08,420 --> 01:21:11,850
+So in order to be able to
+usefully create a plan,
+
+909
+01:21:11,860 --> 01:21:17,130
+you've got to have some idea what is going
+to happen when you carry out your actions.
+
+910
+01:21:17,980 --> 01:21:25,590
+So if you don't have any information about the
+world or what will happen when you do your action,
+
+911
+01:21:25,640 --> 01:21:27,890
+then you can't really create a plan.
+
+912
+01:21:28,530 --> 01:21:33,860
+Now, if you have some idea of what
+will happen, but things might go wrong,
+
+913
+01:21:34,290 --> 01:21:37,300
+there is work into planning under uncertainty.
+
+914
+01:21:38,050 --> 01:21:41,680
+So, there's work that says actions
+have unpredictable outcomes.
+
+915
+01:21:41,710 --> 01:21:44,500
+So, for example, if I'm a
+robot, I try to pick up a cup,
+
+916
+01:21:44,610 --> 01:21:48,370
+then there's an 80 % chance that I
+will be standing holding that cup,
+
+917
+01:21:48,370 --> 01:21:52,540
+and there's a 20 % chance that that
+cup will be spilled on the floor.
+
+918
+01:21:53,150 --> 01:21:59,550
+And there is working planning that allows you to do
+that and there is conformant planning where you build
+
+919
+01:21:59,550 --> 01:22:06,990
+a plan that will work whatever happens to the uncertainty
+or you can build contingency plans so well if I
+
+920
+01:22:06,990 --> 01:22:12,040
+drop the cup of water I'll pick up another
+one or I'll go and fill it up at the tap.
+
+921
+01:22:13,270 --> 01:22:19,080
+And the other type of uncertainty you can have is
+that your activity might take longer than expected.
+
+922
+01:22:19,250 --> 01:22:25,200
+So if you get stuck in a traffic jam on the way
+to Birmingham, you might take longer to get there,
+
+923
+01:22:25,210 --> 01:22:28,440
+and there are plans that can
+be reasonable about that.
+
+924
+01:22:29,840 --> 01:22:35,610
+So if we can predict reasonably well what will
+happen, we can always re-plan or build contingencies.
+
+925
+01:22:36,260 --> 01:22:40,350
+But if you really don't have any
+information about what's going to happen,
+
+926
+01:22:40,960 --> 01:22:47,090
+don't try and use a plan because it
+can't tell you much that's useful.
+
+927
+01:22:48,530 --> 01:22:55,040
+And I think on that note, I will
+finish. So planning is important.
+
+928
+01:22:55,730 --> 01:23:02,510
+I would say that. But you can get one system and it
+can solve lots of different problems and we can do
+
+929
+01:23:02,510 --> 01:23:04,560
+lots of real world applications.
+
+930
+01:23:05,790 --> 01:23:08,140
+Underlyingly, it's an AI search problem.
+
+931
+01:23:08,450 --> 01:23:14,150
+And in the second half, Andrew's going to talk
+about how you can reason with more expressive models
+
+932
+01:23:14,150 --> 01:23:20,120
+of the world and some real application
+problems that planning has been applied.
+
+933
+01:23:21,110 --> 01:23:23,160
+So thank you very much. Thank you.

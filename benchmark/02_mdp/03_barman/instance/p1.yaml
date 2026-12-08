@@ -1,25 +1,26 @@
+# Order, initial facts and serving windows from the matching offline shot_roles problem.
 format: temporal-mdp-v1
 name: barman-fo-p1
 domain: barman-fo
 objects:
 - left
 - right
-- shot1
-- shot2
+- jigger1
+- glass1
 - shaker1
+- rinser1
+- plate1
 - gin
 - tonic
-- drink1
-- l0
-- l1
-- l2
-- gin-open
-- gin-spare
-- tonic-open
-- tonic-spare
-timed_initial_literals: []
+- gin-tonic
+- gin-dispenser
+- tonic-dispenser
+timed_initial_literals:
+- time: 60
+  effect: (not (serving-open plate1))
 goal:
-- (contains shot1 drink1)
+- (contains glass1 gin-tonic)
+- (on-plate glass1 plate1)
 initial_state:
   numeric_values: {}
   facts:
@@ -31,73 +32,52 @@ initial_state:
   - (hand-idle right)
   - (different-hand left right)
   - (different-hand right left)
-  - (shot shot1)
-  - (container shot1)
-  - (clean shot1)
-  - (empty shot1)
-  - (ontable shot1)
-  - (container-idle shot1)
-  - (shot shot2)
-  - (container shot2)
-  - (clean shot2)
-  - (empty shot2)
-  - (ontable shot2)
-  - (container-idle shot2)
-  - (shaker shaker1)
+  - (container jigger1)
+  - (shot jigger1)
+  - (jigger jigger1)
+  - (open-top jigger1)
+  - (clean jigger1)
+  - (empty jigger1)
+  - (ontable jigger1)
+  - (container-idle jigger1)
+  - (container glass1)
+  - (shot glass1)
+  - (glass glass1)
+  - (empty glass1)
+  - (ontable glass1)
+  - (container-idle glass1)
   - (container shaker1)
+  - (shaker shaker1)
+  - (lid-closed shaker1)
   - (clean shaker1)
   - (empty shaker1)
   - (ontable shaker1)
   - (container-idle shaker1)
-  - (level l0)
-  - (level l1)
-  - (level l2)
-  - (shaker-level shaker1 l0)
-  - (shaker-empty-level shaker1 l0)
-  - (next l0 l1)
-  - (next l1 l2)
+  - (rinser rinser1)
+  - (rinser-empty rinser1)
+  - (rinser-idle rinser1)
   - (ingredient gin)
   - (beverage gin)
   - (ingredient tonic)
   - (beverage tonic)
-  - (cocktail drink1)
-  - (beverage drink1)
-  - (cocktail-part1 drink1 gin)
-  - (cocktail-part2 drink1 tonic)
-  - (bottle gin-open)
-  - (bottle gin-spare)
-  - (dispenses gin-open gin)
-  - (dispenses gin-spare gin)
-  - (active-bottle gin-open)
-  - (bottle-in-storage gin-spare)
-  - (bottle-idle gin-open)
-  - (bottle-idle gin-spare)
-  - (bottle-dose2 gin-spare)
-  - (bottle tonic-open)
-  - (bottle tonic-spare)
-  - (dispenses tonic-open tonic)
-  - (dispenses tonic-spare tonic)
-  - (active-bottle tonic-open)
-  - (bottle-in-storage tonic-spare)
-  - (bottle-idle tonic-open)
-  - (bottle-idle tonic-spare)
-  - (bottle-dose2 tonic-spare)
-  - (dispenser gin-open)
-  - (dispenser gin-spare)
-  - (dispenser tonic-open)
-  - (dispenser tonic-spare)
-  - (bottle-dose0 gin-open)
-  - (bottle-dose1 tonic-open)
+  - (cocktail gin-tonic)
+  - (beverage gin-tonic)
+  - (shake-recipe gin-tonic)
+  - (dispenser gin-dispenser)
+  - (dispenser-idle gin-dispenser)
+  - (dispenser tonic-dispenser)
+  - (dispenser-idle tonic-dispenser)
+  - (dispenses gin-dispenser gin)
+  - (dispenses tonic-dispenser tonic)
+  - (recipe gin-tonic gin tonic)
+  - (recipe gin-tonic tonic gin)
+  - (plate plate1)
+  - (order glass1 gin-tonic plate1)
+  - (serving-open plate1)
 reward_milestones:
-- name: (contains shaker1 gin)
-  condition: (contains shaker1 gin)
+- name: mixed-gin-tonic
+  condition: (and (mixed shaker1) (contains shaker1 gin-tonic))
   reward: 10
-- name: (contains shaker1 tonic)
-  condition: (contains shaker1 tonic)
-  reward: 10
-- name: (contains shaker1 drink1)
-  condition: (contains shaker1 drink1)
-  reward: 10
-- name: (contains shot1 drink1)
-  condition: (contains shot1 drink1)
+- name: served-glass1
+  condition: (on-plate glass1 plate1)
   reward: 10

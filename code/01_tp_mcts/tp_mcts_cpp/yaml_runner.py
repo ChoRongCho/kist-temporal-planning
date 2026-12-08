@@ -1,0 +1,172 @@
+"""Bounded, fully observed YAML experiments using the reference C_MCTS core."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import time
+from .cpp_backend import SELECTION_MODES
+from .yaml_compiler import YamlInput
+from .yaml_validation import Replay
+from .online_runner import NativeOnline, DecisionTimeout
+
+ROOT = Path(__file__).resolve().parents[3]
+BENCHMARKS = ('tomato_fo', 'butler_fo', 'barman_fo', 'cafe_fo', 'machine_shop_fo', 'prob_match_cellar_fo')
+PAPER_BENCHMARKS = BENCHMARKS[4:]
+LEGACY_HEURISTICS = (
+    'temporal_landmark', 'optic', 'sapa_min_slack', 'lpg_time_threats',
+    'til_relaxed', 'sapa_maxspan', 'sapa_sumspan', 'window_work', 'duration_work',
+    'work_slack', 'work_threats', 'work_til',
+)
+HEURISTICS = ('ptrpg', 'sapa_maxspan', 'sapa_sumduration', 'sapa_min_slack', *(f'legacy:{name}' for name in LEGACY_HEURISTICS))
+BENCHMARK_FOLDERS = dict(zip(BENCHMARKS,
+    ('02_mdp/01_tomato', '02_mdp/02_butler', '02_mdp/03_barman', '02_mdp/04_cafe', '02_mdp/05_machine_shop', '02_mdp/06_prob_match_cellar')))
+
+
+def benchmark_name(value):
+    aliases = {folder: name for name, folder in BENCHMARK_FOLDERS.items()}
+    aliases.update({str(i): name for i, name in enumerate(BENCHMARKS, 1)})
+    aliases.update({f'{i:02d}_{name}': name for i,name in enumerate(BENCHMARKS,1)})
+    aliases.update({folder.replace('02_mdp/','mdp/'):name for name,folder in BENCHMARK_FOLDERS.items()})
+    return aliases.get(value, value)
+
+
+def run_one(args, name, instance, output):
+    folder = ROOT/'benchmark'/BENCHMARK_FOLDERS[name]
+    if name in PAPER_BENCHMARKS:
+        from .paper_fo_runner import run_one as run_paper
+        return run_paper(args, name, instance, folder, output)
+    domain, problem = folder/'domain.yaml', folder/'instance'/f'{instance}.yaml'
+    output.mkdir(parents=True)
+    begin = time.monotonic()
+    heuristic = getattr(args, 'heuristic', 'ptrpg')
+    report = dict(benchmark=name, instance=instance, observability='full',
+                  transition='categorical distributions declared in the MDP domain YAML',
+                  backend='reference C_MCTS in tp_mcts', selection=args.selection_type, heuristic=heuristic,
+                  code_sharing_between_planners=False, seed=args.seed, decisions=0, events=0,
+                  search_simulations=0,
+                  source_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
+                                 for p in (domain, problem)})
+    try:
+        model = YamlInput(domain, problem, args.evaluation_horizon,args.discount)
+        (output/'symbols.json').write_text(json.dumps(model.symbols(), indent=2)+'\n')
+        payload = model.serialize()
+        (output/'input.native').write_text(payload)
+        report.update(input_sha256=hashlib.sha256(payload.encode()).hexdigest(),
+                      ground_actions=len(model.data['grounded']), snap_actions=len(model.actions),
+                      bounded_task_horizon=model.bounded,
+                      ptrpg_evaluation_horizon=float(model.horizon),
+                      discount=args.discount,
+                      timing='STN start/end with zero added event separation',
+                      preprocessing_seconds=time.monotonic()-begin)
+        with NativeOnline(model, args.seed, args.memory_gib, args.cpus,
+                          server='--server', protocol='TPMCTS_PROCESS1',
+                          trace_path=output/'native_trace.jsonl' if args.native_trace else None) as native:
+            if heuristic != 'ptrpg':
+                native.request(f'HEURISTIC {heuristic}\n', time.monotonic()+5)
+            native.request(f'CONFIG {args.seed} 10\n', time.monotonic()+5)
+            snapshot=native.request('SNAPSHOT 0\n',time.monotonic()+5)
+            if args.check_input:
+                report.update(status='input_checked',root_candidates=len(snapshot['mdp_legal']))
+            else:
+                episode_deadline = time.monotonic() + args.episode_limit if args.episode_limit is not None else float('inf')
+                now=0.;report['status']='step_limit';validator=Replay(model)
+                with (output/'trace.jsonl').open('w') as trace:
+                    for step in range(args.steps):
+                        if snapshot['terminal']:
+                            report.update(status='solved',makespan=now);break
+                        left=episode_deadline-time.monotonic()
+                        if left<=0:report.update(status='episode_time_limit',reason='Episode wall-time budget exhausted');break
+                        deadline=time.monotonic()+min(args.decision_limit,left)
+                        automatic=[i for i in snapshot['mdp_legal'] if model.actions[i]['automatic']]
+                        automatic_event=bool(automatic)
+                        choice=None
+                        if automatic:
+                            action=automatic[0]
+                        else:
+                            mode=SELECTION_MODES[args.selection_type]
+                            count=args.iterations if args.iterations>0 else -1
+                            choice=native.request(f'DECIDE {args.depth} {args.exploration} {mode} {count} {min(args.planning_time,left)} 1\n',deadline)
+                            report['decisions'] += 1
+                            report['search_simulations'] += choice['iterations']
+                            action = choice['action']
+                            if action<0:
+                                report.update(status='search_failed',reason='No consistent visited root action selected by reference C_MCTS',failed_decision=choice);break
+                        applied=native.request(f'APPLY {action} {int(automatic_event)} {now}\n',deadline)
+                        now=applied['native_time']
+                        snapshot=native.request('SNAPSHOT 0\n',deadline)
+                        row=dict(event=step+1,action_id=action,action=model.metadata[action],time=now,
+                                 automatic=automatic_event,choice=choice,state=snapshot['state'],terminal=snapshot['terminal'])
+                        validator.step(row)
+                        trace.write(json.dumps(row)+'\n');trace.flush()
+                        report['events']+=1
+                        report['model_time']=now
+                        report['validation']=validator.report()
+                        label=model.metadata[action]
+                        print(f'[{name}/{instance}] t={now:.3f} {label.get("stage")}:{label.get("action",label.get("kind"))}'+(' [automatic]' if automatic_event else ''),flush=True)
+                    if snapshot['terminal']:report.update(status='solved',makespan=now)
+                    report['model_time']=now
+                    report['validation']=validator.report()
+    except DecisionTimeout as error:
+        report.update(status='decision_time_limit',reason=str(error))
+    except KeyboardInterrupt:
+        report.update(status='interrupted',reason='Interrupted by user')
+    except Exception as error:
+        report.update(status='input_error' if 'model' not in locals() else 'execution_error',reason=f'{type(error).__name__}: {error}')
+    report['wall_seconds']=time.monotonic()-begin
+    (output/'result.json').write_text(json.dumps(report,indent=2)+'\n')
+    print(f'[{name}/{instance}] {report["status"]} ({report["wall_seconds"]:.2f}s)',flush=True)
+    if report.get('reason'):print('  '+report['reason'],flush=True)
+    return report
+
+
+def main(arguments=None):
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--benchmarks',nargs='+',type=benchmark_name,choices=(*BENCHMARKS,'all'),default=['tomato_fo','butler_fo'])
+    p.add_argument('--instances',nargs='+',default=['p1'])
+    p.add_argument('--check-input',action='store_true')
+    p.add_argument('--iterations',type=int,default=0)
+    p.add_argument('--planning-time',type=float,default=1)
+    p.add_argument('--depth',type=int,default=40)
+    p.add_argument('--steps',type=int,default=1000)
+    p.add_argument('--selection-type',choices=SELECTION_MODES,default='rootInterval')
+    p.add_argument('--heuristic', choices=HEURISTICS, default='ptrpg')
+    p.add_argument('--exploration',type=float,default=10)
+    p.add_argument('--discount',type=float,default=.95)
+    p.add_argument('--decision-limit',type=float,default=5)
+    p.add_argument('--episode-limit',type=float,help='Optional wall-time limit per instance in seconds (default: unlimited)')
+    p.add_argument('--evaluation-horizon',type=float,default=3600,
+                   help='PTRPG evaluation horizon for tasks WITHOUT a deadline; never becomes a hard STN/task deadline')
+    p.add_argument('--cpus',type=int,default=2)
+    p.add_argument('--memory-gib',type=int,default=12)
+    p.add_argument('--seed',type=int,default=0)
+    p.add_argument('--native-trace',action='store_true')
+    p.add_argument('--output',type=Path)
+    args=p.parse_args(arguments)
+    if not 0<=args.discount<=1:p.error('Discount must be in [0,1]')
+    if args.episode_limit is not None and not args.episode_limit > 0:
+        p.error('--episode-limit must be positive')
+    if min(args.planning_time,args.depth,args.steps,args.decision_limit,args.evaluation_horizon,args.cpus,args.memory_gib)<=0 or args.iterations<0:
+        p.error('Search/resource limits must be positive')
+    benchmarks=BENCHMARKS if args.benchmarks==['all'] else args.benchmarks
+    inputs=[]
+    for name in benchmarks:
+        folder=ROOT/'benchmark'/BENCHMARK_FOLDERS[name]/'instance'
+        extension='pddl' if name in PAPER_BENCHMARKS else 'yaml'
+        names=[f.stem for f in sorted(folder.glob('p*.'+extension))] if args.instances==['all'] else args.instances
+        for instance in names:
+            if not (folder/f'{instance}.{extension}').is_file():p.error(f'Unknown input: {name}/{instance}')
+            inputs.append((name,instance))
+    if len(set(inputs))!=len(inputs):p.error('Duplicate benchmark instance')
+    root=args.output
+    if root is None:
+        destination=ROOT/'results/tp_mcts_mdp';destination.mkdir(parents=True,exist_ok=True)
+        root=Path(tempfile.mkdtemp(prefix='fo_',dir=destination))
+    root.mkdir(parents=True,exist_ok=True)
+    print('결과: '+str(root),flush=True)
+    reports=[]
+    for name,instance in inputs:
+        reports.append(run_one(args,name,instance,root/name/instance))
+        if reports[-1]['status']=='interrupted':break
+    (root/'summary.json').write_text(json.dumps({'settings':{k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},'runs':reports},indent=2)+'\n')
+    return 0 if all(r['status'] in ('solved','input_checked') for r in reports) else 2

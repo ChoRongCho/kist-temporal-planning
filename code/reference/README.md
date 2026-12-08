@@ -1,6 +1,6 @@
 # 이전 비교 구현과 원본
 
-현재 실험은 [루트 benchmark의 PO 4개](../../benchmark/README.md)와 [C++ POMCP](../09_POMCP_cpp/README.md)를 사용한다. 이 폴더는 원본 대조·이전 연구용 비교를 위해 보존한다.
+현재 PO 실험의 입력은 [루트 benchmark](../../benchmark/README.md)에 있고, 실행기는 [C++ POMCP](../02_pomcp/README.md)에 있다. 이 폴더에는 원본 대조와 이전 비교에 쓰인 구현을 보관한다.
 
 | 폴더 | 내용 |
 |---|---|

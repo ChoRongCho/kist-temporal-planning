@@ -1,17 +1,19 @@
 # Barman
 
-양손 로봇이 재료를 잔에 계량하고 셰이커에서 섞어 주문된 잔에 따른다. Offline 모델은 IPC 2011 Barman의 12개 행동과 인자 순서, 물리적 전제조건과 효과를 사용한다. 프로젝트 방식에 맞춰 타입을 단항 fact로 풀고, 각 행동에 지속시간과 손·용기의 점유 구간을 부여했다. p1–p3은 프로젝트용 소형 주문이다. [IPC 2011 Barman 원본](https://github.com/aibasel/downward-benchmarks/blob/master/barman-opt11-strips/domain.pddl)
+양손 로봇이 디스펜서에서 `jigger`로 재료를 계량하고, 셰이커에서 섞어 `glass`에 따른 뒤 주문에 지정된 plate에 서빙한다. `fill-jigger`는 jigger, 재료, 조작하는 손, 디스펜서의 네 인자를 받고, 그 손 하나만 사용한다. 다른 손은 별도 용기를 집거나 셰이커 뚜껑을 여는 작업을 동시에 할 수 있다. [도메인](domain.pddl)
 
-| 문제 | 주문 | OPTIC 계획 행동 수 | 계획 종료 시각 | 시간상 겹친 행동 쌍 |
-|---|---|---:|---:|---:|
-| p1 | shot1에 drink1 | 13 | 28.010초 | 2 |
-| p2 | shot1에 drink1, shot2에 drink2 | 27 | 55.021초 | 5 |
-| p3 | shot1과 shot2에 각각 drink1 | 14 | 30.011초 | 2 |
+셰이커는 뚜껑을 닫은 채 시작한다. 재료를 붓거나 `stir`할 때는 뚜껑을 열고 `shake`할 때는 닫는다. 빈 jigger나 열린 빈 셰이커는 rinser에 놓고 버튼을 누른 뒤 다시 가져온다. 셰이커 한 배치로 한 잔을 만든다.
 
-2026-11-25에 OPTIC `-N`으로 구한 계획을 프로젝트 검사기로 재생해 목표와 시간 조건을 확인했다. 표의 시간은 계획 안에서 로봇이 작업을 끝낸 시각이다. p2에서는 shot3으로 두 주문의 재료를 계량했고, p3에서는 셰이커를 한 번 흔들어 두 잔에 나눠 따랐다. 이전 커스텀 Barman에서 측정한 값과 구분한다.
+| 문제 | `plate1`에 60초 전에 서빙 완료 | `plate2`가 열린 뒤 서빙 |
+|---|---|---|
+| p1 | 진토닉 `shake` | |
+| p2 | 진토닉 `shake` | 토닉 주스 `stir` |
+| p3 | 진토닉 `shake` | 진 주스 `shake`, 토닉 주스 `stir` |
+
+60초에 `plate1`이 닫히고 p2·p3의 `plate2`가 열린다. 세 문제는 공통 `serve`를 사용한다.
 
 ```bash
-./run/run_offline.sh 3 all
+./run/run_offline.sh 3 p1
 ```
 
-[행동별 시간과 자원](temp_time.md) · [완전관측 MDP](../../02_mdp/03_barman/domain.yaml) · [부분관측 POMDP](../../03_pomdp/03_barman/domain.yaml)
+[MDP 입력](../../02_mdp/03_barman/domain.yaml) · [이전 IPC 기반 offline 입력](../../reference/barman_ipc_offline/README.md)

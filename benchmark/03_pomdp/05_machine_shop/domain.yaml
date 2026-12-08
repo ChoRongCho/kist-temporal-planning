@@ -69,6 +69,8 @@ predicates:
   - ?piece
   - ?machine1
   - ?machine2
+  operation-idle:
+  - ?machine
   inspection-idle: []
 numeric_fluents: {}
 actions:
@@ -83,13 +85,16 @@ actions:
       - (machine ?machine)
       - (canpolpaint ?machine)
       - (allowed-polish ?piece ?machine)
+      - (operation-idle ?machine)
       over_all:
       - (on ?piece ?machine)
       - (at ?piece ?machine)
       at_end: []
     effects:
-      at_start: []
-      at_end: []
+      at_start:
+      - (not (operation-idle ?machine))
+      at_end:
+      - (operation-idle ?machine)
     transition:
       timing: at_end
       observe_outcome: false
@@ -127,13 +132,16 @@ actions:
       - (machine ?machine)
       - (canpolpaint ?machine)
       - (allowed-spraypaint ?piece ?machine)
+      - (operation-idle ?machine)
       over_all:
       - (on ?piece ?machine)
       - (at ?piece ?machine)
       at_end: []
     effects:
-      at_start: []
-      at_end: []
+      at_start:
+      - (not (operation-idle ?machine))
+      at_end:
+      - (operation-idle ?machine)
     transition:
       timing: at_end
       observe_outcome: false
@@ -158,6 +166,7 @@ actions:
       - (canpolpaint ?machine)
       - (hasimmersion ?machine)
       - (allowed-immersionpaint ?piece ?machine)
+      - (operation-idle ?machine)
       over_all:
       - (on ?piece ?machine)
       - (at ?piece ?machine)
@@ -165,7 +174,9 @@ actions:
     effects:
       at_start:
       - (not (hasimmersion ?machine))
-      at_end: []
+      - (not (operation-idle ?machine))
+      at_end:
+      - (operation-idle ?machine)
     transition:
       timing: at_end
       observe_outcome: false
@@ -200,15 +211,18 @@ actions:
       - (machine ?machine)
       - (canlatroll ?machine)
       - (allowed-lathe ?piece ?machine)
+      - (operation-idle ?machine)
       over_all:
       - (on ?piece ?machine)
       - (at ?piece ?machine)
       at_end: []
     effects:
-      at_start: []
+      at_start:
+      - (not (operation-idle ?machine))
       at_end:
       - (not (painted ?piece))
       - (not (smooth ?piece))
+      - (operation-idle ?machine)
     transition:
       timing: at_end
       observe_outcome: false
@@ -232,13 +246,16 @@ actions:
       - (machine ?machine)
       - (cangrind ?machine)
       - (allowed-grind ?piece ?machine)
+      - (operation-idle ?machine)
       over_all:
       - (on ?piece ?machine)
       - (at ?piece ?machine)
       at_end: []
     effects:
-      at_start: []
-      at_end: []
+      at_start:
+      - (not (operation-idle ?machine))
+      at_end:
+      - (operation-idle ?machine)
     transition:
       timing: at_end
       observe_outcome: false

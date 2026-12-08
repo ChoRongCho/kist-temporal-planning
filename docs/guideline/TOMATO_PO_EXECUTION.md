@@ -1,6 +1,6 @@
 # Tomato PO 실행 규칙 초안
 
-2026-11-17 작성, 2026-11-18 실패 벌점 추가, 2026-11-19 인위적인 최소 시간 간격 제거 및 행동별 전이분포 추가. 벤치마크와 `09_POMCP_cpp`의 Tomato Env·생성 모델에 반영한 실행 규칙이다. 환경의 수동 실행과 POMCP 전체 실행을 각각 검증하며, 아래에 범위를 구분한다.
+2026-11-17 작성, 2026-11-18 실패 벌점 추가, 2026-11-19 인위적인 최소 시간 간격 제거 및 행동별 전이분포 추가. 벤치마크와 `pomcp`의 Tomato Env·생성 모델에 반영한 실행 규칙이다. 환경의 수동 실행과 POMCP 전체 실행을 각각 검증하며, 아래에 범위를 구분한다.
 
 ## 1. 숙도를 관측해야 수확 가능
 
@@ -56,7 +56,7 @@
 
 초기 품질은 `population_groups`의 클래스별 공개 개수에 맞는 균등 결합분포다. 독립 1/3 배정으로 상품 물량이 부족하거나 상자 용량을 초과하는 초기 세계를 제거했다. 위치 분포는 유지한다. C++은 결합분포의 남은 클래스 개수에 대한 동적계획법으로 조건부 질량과 표본을 계산한다. 이 계산은 모델 샘플링이며, 탐색 휴리스틱·rollout 우선순위·원본 tree 갱신 변경이 아니다.
 
-`code/09_POMCP_cpp/src/temporal.cc`의 Env와 생성 모델이 동일한 전이·관측·완료 보상 엔진을 공유한다. Env는 실제 hidden state를 사용하고, 생성 모델은 전달받은 particle만 사용한다. YAML grounding은 `pomcp_cpp/temporal_input.py`, 실제 환경·계획·관측·belief 갱신 루프는 `src/temporal_runner.cc`에 있다. POMCP의 UCT·rollout·역전파·particle 갱신 코어는 변경하지 않았다.
+`code/02_pomcp/src/temporal/temporal.cc`의 Env와 생성 모델이 동일한 전이·관측·완료 보상 엔진을 공유한다. Env는 실제 hidden state를 사용하고, 생성 모델은 전달받은 particle만 사용한다. YAML grounding은 `pomcp_cpp/temporal_input.py`, 실제 환경·계획·관측·belief 갱신 루프는 `src/temporal_runner.cc`에 있다. POMCP의 UCT·rollout·역전파·particle 갱신 코어는 변경하지 않았다.
 
 알 수 없는 전제조건을 만족한다고 간주해 행동을 제시하지 않는다. 명령 `start:<행동>`은 시작 효과와 종료 예약만 수행하고, `__advance__`가 다음 행동 종료·공개 달력 변경·예약된 cooldown 종료 시각으로 진행한다. 급수 envelope 보조행동은 제거했다. 성공한 버튼 종료에서만 YAML의 delayed effect로 1800초 뒤 `water-ready`를 예약한다. 명령당 POMCP `nsteps=1`이며, 실제 duration 초는 상태의 모델 시각에 반영한다. 종료 이후의 가상 전이는 보상 0의 absorbing state다.
 
@@ -68,11 +68,11 @@
 
 시간 제약 위반이나 관측 가지/particle 부족은 먼저 실패로 기록한다. 입력 모델과 구현을 검증해 오류·누락이 확인되면 고친다. 원본의 유한 표본·예산·rollout 때문에 발생한 한계를 성공시키기 위한 기본 변경으로 덮지 않는다.
 
-이전에 보고한 prior·순서 변경·입자 보충·추가 탐색을 함께 사용한 p1 성공 및 factorized 갱신의 p2 성공은 별도 확장 이력이다. 현재 원본 기준선 또는 rollout만의 효과를 보여 주는 결과가 아니다. [현재 설정과 검증](../../code/09_POMCP_cpp/README.md)을 따른다.
+이전에 보고한 prior·순서 변경·입자 보충·추가 탐색을 함께 사용한 p1 성공 및 factorized 갱신의 p2 성공은 별도 확장 이력이다. 현재 원본 기준선 또는 rollout만의 효과를 보여 주는 결과가 아니다. [현재 설정과 검증](../../code/02_pomcp/README.md)을 따른다.
 
 ## 6. 관측 조합 증가 시 belief 갱신
 
-2026-11-19 p2의 첫 위치 관측 후 particle 부족을 재현했다. 현재 기본에서 제외한 별도 확장 `--belief-update factorized`는 공개 초기 prior를 받은 관측에 조건화해 particle을 생성한다. 기존 `--belief-update tree`는 원본의 관측 subtree particle 갱신을 사용한다. 이 설정은 rollout 정책과 독립적이다. 도메인의 위치·숙도·상품성 정보와 시간·보상·목표는 변경하지 않는다. factorized 모드의 적용 가정과 검증 범위는 [POMCP C++ 설명](../../code/09_POMCP_cpp/README.md)을 따른다.
+2026-11-19 p2의 첫 위치 관측 후 particle 부족을 재현했다. 현재 기본에서 제외한 별도 확장 `--belief-update factorized`는 공개 초기 prior를 받은 관측에 조건화해 particle을 생성한다. 기존 `--belief-update tree`는 원본의 관측 subtree particle 갱신을 사용한다. 이 설정은 rollout 정책과 독립적이다. 도메인의 위치·숙도·상품성 정보와 시간·보상·목표는 변경하지 않는다. factorized 모드의 적용 가정과 검증 범위는 [POMCP C++ 설명](../../code/02_pomcp/README.md)을 따른다.
 
 ## 7. 행동별 전이분포와 종료 직후 관측
 
@@ -93,10 +93,10 @@
 
 전이·관측 엔진의 검사와 POMCP가 문제를 푸는지는 구분한다. Native 검사에서는 물리 행동별 실패 효과, 종료 결과 관측, 재시도, 성공한 급수 종료 +1800초, 목표 급수량, 동시 작업 결과 보존과 Env/시뮬레이터의 일치를 확인한다. nominal p1–p5 수동 실행은 전체 물리 목표의 feasibility 검사다. 각 경로는 바구니 없이 먼저 수확하고 돌아와 바닥 바구니에 넣는 복구를 포함한다. 이 검사를 확률적 POMCP의 성공률로 보고하지 않는다.
 
-Butler도 현재 공통 C++ 환경과 POMCP에 연결돼 있다. 앞 절의 과거 envelope 실패·12620.001초 기록은 이전 모델의 이력이다. 현재 검증은 [C++ 설명](../../code/09_POMCP_cpp/README.md)과 검증 JSON을 따른다.
+Butler도 현재 공통 C++ 환경과 POMCP에 연결돼 있다. 앞 절의 과거 envelope 실패·12620.001초 기록은 이전 모델의 이력이다. 현재 검증은 [C++ 설명](../../code/02_pomcp/README.md)과 검증 JSON을 따른다.
 
 ## 10. 모델 기반 particle 갱신 — 2026-11-19
 
 현재 shell 기본은 `BELIEF_UPDATE="reachable"`다. 이전 belief 전체에서 관측된 전이 결과·관측 likelihood를 반영하고, 미변경 초기 속성은 선언된 prior와 누적 관측으로 조건화해 재표본화한다. 결과 후보의 가중치는 정규화한 뒤 systematic resampling한다. MAP 확정이나 정답 주입은 없다. 이 조건부 proposal은 유한 표본에 없던 상태도 공개 prior/history가 허용하면 생성하므로, 단순한 tree 입자 복제와 구분한다.
 
-POMCP 검색 코어는 유지하지만 belief 갱신은 명시적 확장이다. 원본 비교는 `--belief-update tree`로 실행한다. 현재의 정확 관측·관측되는 전이 결과·초기 위치 독립 분포 및 품질 수량 결합분포의 가정과 제한은 [C++ 설명](../../code/09_POMCP_cpp/README.md)을 따른다. 검색 성능과 갱신의 정확성 검증은 구분한다.
+POMCP 검색 코어는 유지하지만 belief 갱신은 명시적 확장이다. 원본 비교는 `--belief-update tree`로 실행한다. 현재의 정확 관측·관측되는 전이 결과·초기 위치 독립 분포 및 품질 수량 결합분포의 가정과 제한은 [C++ 설명](../../code/02_pomcp/README.md)을 따른다. 검색 성능과 갱신의 정확성 검증은 구분한다.

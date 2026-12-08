@@ -19,7 +19,7 @@
 | Machine Shop | [05_machine_shop](01_offline/05_machine_shop/domain.pddl), p1–p3 | [05_machine_shop](02_mdp/05_machine_shop/domain.pddl), p1–p3 | [05_machine_shop](03_pomdp/05_machine_shop/domain.yaml), p1–p3 |
 | Prob Match Cellar | [06_prob_match_cellar](01_offline/06_prob_match_cellar/domain.pddl), p1–p5 | [06_prob_match_cellar](02_mdp/06_prob_match_cellar/domain.pddl), p1–p5 | [06_prob_match_cellar](03_pomdp/06_prob_match_cellar/domain.yaml), p1–p5 |
 
-총 **01_offline 24개 + 02_mdp 24개 + 03_pomdp 24개 = 72개 문제**다. 원본 두 도메인의 offline은 각 확률 조건에서 가장 확률이 높은 결과를 고정한 결정론적 버전이며, 선택 기준과 원본 대응은 `provenance.json`에 기록한다. `reference/`의 과거 MDP 6개와 `fixtures/`, 원본 paper 25개는 이 수에서 제외한다.
+실행 스크립트가 선택하는 문제는 **01_offline 24개 + 02_mdp 24개 + 03_pomdp 24개 = 72개**다. Machine Shop과 Prob Match Cellar의 offline 입력은 각 확률 조건에서 가장 확률이 높은 결과를 사용한다. 선택 기준은 해당 도메인의 `provenance.json`에 있다.
 
 ```text
 benchmark/
@@ -63,7 +63,7 @@ benchmark/
 ./run/run_pomdp.sh 03_pomdp/01_tomato p1 --rollout tomato --belief-update reachable
 ```
 
-2026-11-24의 별도 실험 `./run/run_tp_mcts_po.sh`는 Tomato PO에 TP-MCTS의 PTRPG leaf 평가와 STN 후보 확장 검사를 연결한다. 선택 행동은 순차 실행이며, 환경 보상은 기록하고 트리에는 PTRPG 값만 역전파한다. 이 실험의 기본 belief는 이전 particle 전체를 전파하고 관측으로 조건화하는 `reachable`이며, 원본 `tree` 갱신은 비교 옵션으로 유지한다. 다른 도메인·원본 random/tree 기준선에는 자동 적용하지 않는다. [실험 범위와 입력 연결](../code/09_POMCP_cpp/README.md)을 따른다.
+2026-11-24의 별도 실험 `./run/run_tp_mcts_po.sh`는 Tomato PO에 TP-MCTS의 PTRPG leaf 평가와 STN 후보 확장 검사를 연결한다. 선택 행동은 순차 실행이며, 환경 보상은 기록하고 트리에는 PTRPG 값만 역전파한다. 이 실험의 기본 belief는 이전 particle 전체를 전파하고 관측으로 조건화하는 `reachable`이며, 원본 `tree` 갱신은 비교 옵션으로 유지한다. 다른 도메인·원본 random/tree 기준선에는 자동 적용하지 않는다. [실험 범위와 입력 연결](../code/02_pomcp/docs/HISTORY.md)을 따른다.
 
 번호 없는 논리 이름(`tomato_po` 등)도 실행기에서 사용할 수 있다. 기존 번호 `03_tomato_po`, `04_butler_po`, `03_pomdp/03_barman`, `03_pomdp/04_cafe`는 공통 실행기에서만 별칭으로 받는다. 파일 복제나 이전 폴더 symlink는 두지 않는다. 예전 절대 파일 경로는 새 위치로 수정해야 한다.
 
@@ -73,7 +73,7 @@ benchmark/
 
 ## MDP와 POMDP 대응본
 
-MDP/POMDP 부분은 **6개 작업 도메인, 12개 폴더, 48개 문제**다. FO 24개·PO 24개이며, 기존 네 도메인의 대응본 32개와 원본 두 도메인의 FO/PO 16개다. `reference/`와 원본 `code/data/paper/` 자료는 이 수에 포함하지 않는다.
+MDP와 POMDP에는 각각 여섯 도메인과 24개 문제가 있다. 아래 표는 도메인 번호를 대응시킨다. Cafe는 세 단계에서 같은 쟁반 서빙 주문을 사용한다. [Cafe MDP](02_mdp/04_cafe/README.md) · [Cafe POMDP](03_pomdp/04_cafe/README.md)
 
 | FO 폴더 | 대응 PO | 문제 |
 |---|---|---|
@@ -84,7 +84,7 @@ MDP/POMDP 부분은 **6개 작업 도메인, 12개 폴더, 48개 문제**다. FO
 | [02_mdp/05_machine_shop](02_mdp/05_machine_shop/domain.pddl) | 03_pomdp/05_machine_shop | p1–p3 |
 | [02_mdp/06_prob_match_cellar](02_mdp/06_prob_match_cellar/domain.pddl) | 03_pomdp/06_prob_match_cellar | p1–p5 |
 
-FO는 **완전관측**을 뜻하며 전이를 결정론적으로 바꾼다는 의미가 아니다. 첫 네 YAML 대응본은 공개/비공개 초기 사실을 `initial_state.facts`로 합치고, 초기 belief를 제거하고 `observability: full`로 설정했다. 행동·확률·duration·검사 완료 fact·목표·시간창·자동 과정·cooldown·보상은 유지한다. 검사 행동도 삭제하지 않는다. 기존 `reference/01_tomato_fo` 등 결정론적 PDDL 보관본과 구분한다.
+Tomato, Butler, Barman의 MDP YAML은 POMDP와 같은 행동·목표를 사용하고, 초기 상태를 완전히 관측한다. Cafe POMDP는 MDP의 물리 행동에 티슈 위치 검사 행동을 추가한다. 이전 젓기·냅킨 문제는 보관 경로에서 확인할 수 있다. [참조 입력](reference/README.md)
 
 ```bash
 ./run/run_mdp.sh --check-input --instances all
@@ -92,11 +92,11 @@ FO는 **완전관측**을 뜻하며 전이를 결정론적으로 바꾼다는 �
 ./run/run_mdp.sh --benchmarks 02_mdp/02_butler --instances p1
 ```
 
-이 스크립트는 `code/01_TP_MCTS_CPP/main.py --fo`를 실행한다. 상단의 도메인·문제·탐색 예산·선택 방식·할인율을 수정할 수 있다. Barman/Cafe에는 원래 작업 마감이 없어 새 마감을 추가하지 않는다. `EVALUATION_HORIZON=3600`은 이 두 입력의 PTRPG 평가에만 사용하며 STN 실행 상한이 아니다. 기본 할인율은 원본 TP-MCTS의 0.95이며, 현재 PO 스크립트의 1과 다르므로 비교 실험에서 명시적으로 맞춘다.
+이 스크립트는 `code/01_tp_mcts/main.py --fo`를 실행한다. 상단의 도메인·문제·탐색 예산·선택 방식·할인율을 수정할 수 있다. Barman/Cafe에는 원래 작업 마감이 없어 새 마감을 추가하지 않는다. `EVALUATION_HORIZON=3600`은 이 두 입력의 PTRPG 평가에만 사용하며 STN 실행 상한이 아니다. 기본 할인율은 원본 TP-MCTS의 0.95이며, 현재 PO 스크립트의 1과 다르므로 비교 실험에서 명시적으로 맞춘다.
 
 ## 원본 FO 두 도메인
 
-`02_mdp/05_machine_shop`와 `02_mdp/06_prob_match_cellar`는 보존된 원본 bundle의 바이트 동일 복사본이다. 공통 `domain.pddl`, `instance/pN.pddl`, `instance/pN.config.json`, 출처를 기록한 `provenance.json`을 둔다. PDDL에 없는 확률 효과·허용 grounding·마감은 config에 있으므로 함께 읽는다. 원본 타입 선언·물리 전이·시간·목표·terminal +1 평가를 유지하며, PO용 검사 행동이나 +10 중간 보상을 넣지 않는다.
+`02_mdp/05_machine_shop`과 `02_mdp/06_prob_match_cellar`는 원본 bundle 형식을 사용한다. PDDL에 없는 확률 효과·허용 grounding·deadline은 문제별 `pN.config.json`에서 읽는다. Machine Shop은 같은 기계에서 한 번에 하나의 가공만 수행한다. Prob Match Cellar는 원본과 바이트 단위로 일치한다. [Machine Shop 출처](02_mdp/05_machine_shop/provenance.json) · [Prob Match Cellar 출처](02_mdp/06_prob_match_cellar/provenance.json)
 
 ```bash
 ./run/run_mdp.sh --benchmarks 02_mdp/05_machine_shop 02_mdp/06_prob_match_cellar --instances all --check-input
@@ -106,7 +106,7 @@ FO는 **완전관측**을 뜻하며 전이를 결정론적으로 바꾼다는 �
 
 원본 Bundle → 원본 재현 모델 컴파일러 → C++ C_MCTS를 사용한다. 실행 시각은 원본 STN 선택을 유지하고, 목표가 참이면 진행 중인 배경 행동이 있어도 종료한다. 스크립트 상단의 탐색 설정은 여섯 도메인에 공통 적용하며, 원본 config의 실험 설정은 `symbols.json`에 별도 기록한다. config의 전이·작업 마감을 탐색 설정으로 덮어쓰지 않는다.
 
-기존 YAML 16개에는 별도 YAML replay를 수행하고, 원본 FO 8개에는 원본과 파일·native 입력 동일성을 검사한다. 두 검증을 같은 재생 인증이라고 부르지 않는다. 이전의 `--yaml-fo` 옵션도 호환되지만 현재 공통 진입점은 `--fo`다.
+YAML 16개에는 별도 YAML replay를 수행한다. Machine Shop과 Prob Match Cellar의 native 입력은 각 문제의 PDDL과 config를 현재 컴파일러로 재생성한 결과와 대조한다. 공통 진입점은 `--fo`다.
 
 ## 원본에서 파생한 PO 두 도메인
 
@@ -117,7 +117,7 @@ FO는 **완전관측**을 뜻하며 전이를 결정론적으로 바꾼다는 �
 
 검사 행동·관측 모델·중간 목표 +10 보상은 프로젝트의 PO 실험 설정으로 추가했다. 원본의 물리 행동·전이 분포와 구분한다. 보상은 현재 history 관측 키에 포함하지 않고 기존 POMCP처럼 평가값/실행 점수로 사용한다. 원본 `MDP.is_terminal`에 맞춰 `goal_requires_idle: false`로 목표 fact가 참이면 종료하며, 예를 들어 켜진 성냥이 다 타기를 기다리지 않는다. `goal_deadlines`는 같은 시각의 완료 효과를 반영한 뒤 검사해 27초/10초 끝점의 목표 완료를 허용한다.
 
-각 도메인의 `provenance.json`에 원본 파일 해시와 변경 범위를 기록했다. 내보내기 도구는 `code/01_TP_MCTS_CPP/tp_mcts_cpp/export_po_benchmarks.py`이며 원본 자료를 읽어 YAML을 생성한다. 실행 때 원본 Python 도메인 생성기를 호출하지 않는다.
+각 도메인의 `provenance.json`에 원본 파일 해시와 변경 범위를 기록했다. 내보내기 도구는 `code/01_tp_mcts/tp_mcts_cpp/export_po_benchmarks.py`이며 원본 자료를 읽어 YAML을 생성한다. 실행 때 원본 Python 도메인 생성기를 호출하지 않는다.
 
 ```bash
 ./run/run_pomdp.sh --benchmarks 03_pomdp/05_machine_shop 03_pomdp/06_prob_match_cellar --instances p1
@@ -136,21 +136,23 @@ FO는 **완전관측**을 뜻하며 전이를 결정론적으로 바꾼다는 �
 - 부분관측의 원인은 숨은 상태다. 확률 전이의 결과를 정확히 보고하더라도 미관측 재고·방 상태를 전부 공개하는 것은 아니다.
 - 공통 실행기는 외생 목표 추가, 랜드마크, 새 휴리스틱을 넣지 않는다.
 
-실제 환경의 C++ 구성은 `code/09_POMCP_cpp/src/envs/`에 있다. `TomatoEnv`, `ButlerEnv`, `BarmanEnv`, `CafeEnv`, `MachineShopEnv`, `ProbMatchCellarEnv`가 각 YAML 모델과 인스턴스를 공통 실행기에 연결한다. 상태·시각·환경 RNG는 Env 인스턴스마다 독립적이다. `ready`/입력 검사 기록의 `environment`, `domain`, `instance`로 선택된 환경을 확인할 수 있다. [환경 코드 구조](../code/09_POMCP_cpp/README.md#구조)를 따른다.
+실제 환경의 C++ 구성은 `code/02_pomcp/src/envs/`에 있다. `TomatoEnv`, `ButlerEnv`, `BarmanEnv`, `CafeEnv`, `MachineShopEnv`, `ProbMatchCellarEnv`가 각 YAML 모델과 인스턴스를 공통 실행기에 연결한다. 상태·시각·환경 RNG는 Env 인스턴스마다 독립적이다. `ready`/입력 검사 기록의 `environment`, `domain`, `instance`로 선택된 환경을 확인할 수 있다. [환경 코드 구조](../code/02_pomcp/README.md#구조)를 따른다.
 
-Tomato는 기존 수확·폐기 +10을 유지한다. Butler·Barman·Cafe는 각 문제의 `reward_milestones`에 명시한 중간 작업 목표를 처음 달성할 때 각각 +10을 준다. 최초 상태에서 이미 참인 항목에는 점수를 주지 않고, 이후 그 fact를 지웠다가 다시 달성해도 같은 항목에 중복 지급하지 않는다. 이동·집기·내려놓기·검사·대기 자체에는 보상이 없다. 선언된 목표 전체의 충족 여부로 성공을 판정하며, 제약 위반은 −100이다. 누적 보상만으로 성공을 판정하지 않는다.
+Tomato는 수확·폐기에 +10을 준다. Butler·Barman·Cafe는 각 문제의 `reward_milestones`에 명시한 fact를 처음 달성할 때 +10을 준다. 최초 상태에서 이미 참인 항목과 한 번 보상을 받은 항목은 추가 점수를 주지 않는다. 선언된 목표 전체의 충족 여부로 성공을 판정하며 제약 위반은 −100이다.
 
 | 도메인 | +10을 주는 작업 진척 |
 |---|---|
 | Butler | 식사별 재료 준비·조리·담기, 세탁·건조, 의류별 수거·접기·수납, 장보기 수집·결제·수납, 세척·세척 후 그릇 수납, 방별 정리·진공청소·청소 완료 |
 | Barman | 셰이커에 필요한 재료별 최초 투입, 칵테일별 최초 혼합, 주문 잔별 제공 |
-| Cafe | 문제에서 요구한 네 종류 젓기와 냅킨 준비 |
+| Cafe | 주문한 컵, 쿠키, 티슈를 각각 쟁반에 올리기 |
 
-Barman은 세 단계 모두 IPC 2011의 물리 행동을 사용한다. 주문은 최종 잔의 내용물로 지정한다. [Barman 시간 모델](01_offline/03_barman/temp_time.md)에 행동과 검증 결과의 위치를 정리했다. 2026-11-24에는 Cafe의 순서 제한 제거·Tomato 운반 허용을 `01_offline`에도 반영했다. Machine Shop의 offline 변환에는 원본 컴파일러의 실행 충돌 제약을 복원했다. [offline 수정 범위](01_offline/README.md)를 따르며, 이번 수정에서 MDP/POMDP 입력은 바꾸지 않았다.
+Barman의 offline과 MDP는 한 손 계량, 셰이커 뚜껑, rinser와 plate 서빙을 사용한다. 진토닉은 60초 전에 서빙해야 한다. POMDP의 Barman은 병 잔량과 관측을 포함하는 버전이다. [현재 offline Barman](01_offline/03_barman/README.md), [이전 offline 입력](reference/barman_ipc_offline/README.md)
+
+2026-11-24에는 Cafe의 순서 제한 제거·Tomato 운반 허용을 `01_offline`에도 반영했다. Machine Shop의 offline 변환에는 원본 컴파일러의 실행 충돌 제약을 복원했다. 당시 변경 범위는 offline 입력이었다. [offline 수정 범위](01_offline/README.md)
 
 Cafe의 `return-spoon`은 전체 작업 완료를 기다리지 않고, 해당 손이 유휴 상태이며 숟가락을 들고 있으면 수행할 수 있다. 내려놓은 숟가락은 다시 집을 수 있다.
 
-냅킨 준비는 젓기와 독립된 작업이다. 미리 준비하거나 다른 팔의 젓기와 병행할 수 있고, 젓기가 시작돼도 준비 상태를 지우지 않는다. 냅킨 재고 부족은 준비 미완료 관측과 보충·재시도로 처리한다. 젓기 종료의 냅킨 필수 조건은 제거했다. 컵 지지가 필요한 `stir-fast-held`의 실제 지지·손 자원 조건은 유지한다.
+Cafe에서는 각 컵을 집기 전에 빠른 젓기 2초와 느린 젓기 6초를 완료한다. 빠른 젓기는 반대 손의 컵 지지 구간에 수행한다. POMDP는 티슈의 초기 위치를 숨기며 `inspect-tissue`로 관측할 수 있다. [Cafe 양팔 자원](01_offline/04_cafe/temp_time.md)
 
 Tomato는 토마토 한 개를 든 채 이동할 수 있다. `navigate`는 빈손 대신 `(not (basket-in-hand))`를 요구한다. `basket-in-hand`는 `unload_basket` 성공 시 참, `place_basket` 성공 시 거짓이며 실패하면 기존 상태를 유지한다. 로봇에 적재한 바구니는 이동을 막지 않는다. 운반 중 토마토의 위치는 로봇 위치와 `holding-tomato`로 표현하고, `tomato-at`은 수확 전 원래 위치를 유지한다. `place_in_ground_basket ?t ?b ?l`은 같은 장소의 바닥 바구니에 토마토를 넣는다. 적재 바구니에 넣기와 같은 10초·성공 0.9/실패 0.1이며, 성공하면 손이 비어 바구니를 적재할 수 있다. 가득 찬 바구니 옆에서 토마토를 들고 있는 경우에는 포장대로 이동해 `place_tomato_on_table`(10초)로 임시 보관하고, 바구니를 처리한 뒤 `pick_up_tomato`(15초)로 다시 집을 수 있다. 두 행동도 성공 0.9/실패 0.1이며 기존 넣기·집기의 시간을 사용한다. 임시 보관·다시 집기는 수확 보상을 추가로 주지 않는다. 포장대에서만 임시 보관하며, 토마토를 맨바닥에 내려놓는 행동은 추가하지 않았다.
 

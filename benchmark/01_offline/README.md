@@ -16,7 +16,7 @@ python3 code/tools/validate_fo_plan.py <domain.pddl> <instance.pddl> <plan.txt> 
 
 Machine Shop p1–p3, Prob Match Cellar p1–p5는 원본 PDDL/config의 **조건별 최대 확률 결과 고정** 버전이다. 수리 성공 0.7을 성공으로, 침지 도장은 0.57 결과(도장 성공·도료 잔여 있음)로 고정한다. 이동은 각 탑재 조건에서 0.9의 의도한 목적지 도착을 선택한다. 선택한 결과의 효과를 PDDL에 포함하므로 실행 시 config가 필요하지 않다. 이는 원본 확률 모델 자체가 아니다.
 
-원본 duration·효과·자원·목표·허용 grounding·마감 27/10을 유지한다. `:types` 없이 category fact로 구분한다. 원본 이동의 상태별 분포는 종료 조건별 행동으로 나눴다. OPTIC이 음수 종료 조건을 거부하므로 `not-on`이라는 명시적 반대 fact를 두고, `on`을 변경할 때 함께 갱신한다. 조건을 삭제한 것이 아니다. 마감은 hard `within` 제약이며 무시하거나 뒤로 옮기지 않는다.
+원본 duration·목표·허용 grounding·deadline 27/10초를 사용한다. Machine Shop에는 기계별 가공 점유 조건을 추가했다. 객체 유형은 category fact로 구분한다. 원본 이동의 상태별 분포는 종료 조건별 행동으로 나누고, `on`의 반대 fact인 `not-on`을 함께 갱신한다. Deadline은 hard `within` 제약이다.
 
 2026-11-24 감사에서 원본 컴파일러가 추가하던 `inExecution` 실행 제약이 offline 변환에서 빠진 것을 수정했다. 원본의 시작·종료 제약을 그대로 추출해 ground operation별 수치 카운터와 정적 binding fact로 표현한다. 동일 작업의 중복 실행과 원본에서 금지한 작업 충돌을 막고, 독립 작업의 병행은 허용한다. `grind_x0_m0`처럼 이름에 grounding이 포함되지만 실제 객체·작업시간·목표는 같다. 별도 스케줄 정책이나 가상 물리 객체를 추가하지 않는다. `provenance.json`의 `execution_guards`에서 원본과 대조할 수 있다.
 
@@ -24,4 +24,4 @@ Machine Shop p1–p3, Prob Match Cellar p1–p5는 원본 PDDL/config의 **조�
 
 새 8개는 OPTIC 해 발견과 독립 재생 검사 모두 통과했다. 이 결과가 MDP/POMDP의 확률적 성공을 보장하지는 않는다. 기존 네 Offline과 MDP에는 일부 작업 인코딩 차이가 남아 있으므로 정보·전이 조건만의 효과를 비교할 때는 이를 통제한다.
 
-재생성: `PYTHONPATH=code/01_TP_MCTS_CPP python3 -m tp_mcts_cpp.export_offline_paper`. 원본은 수정하지 않는다. 도메인별 `provenance.json`에 모든 조건·ground action의 결과 선택과 원본 해시를 기록한다.
+재생성: `PYTHONPATH=code/01_tp_mcts python3 -m tp_mcts_cpp.export_offline_paper`. 원본은 수정하지 않는다. 도메인별 `provenance.json`에 모든 조건·ground action의 결과 선택과 원본 해시를 기록한다.

@@ -261,7 +261,7 @@ KIST-temporalPlanning@KIST-temporalPlanning:/workspace$
 
 2026-11-09, 호스트에서 빌드한 TP-MCTS C++ 실행 파일이 Debian bookworm 컨테이너의 glibc와 맞지 않아 첫 결정 전에 종료됐다. 모든 인스턴스의 `execution_error`, 결정 0회는 이 공통 바이너리 시작 실패였다.
 
-**적용한 수정:** Zig로 정적 musl 바이너리를 빌드해 `code/01_TP_MCTS_CPP/build/portable/tp_mcts`에 두고 온라인 실행기가 우선 선택하도록 변경했다. 배치 시작 전에 실행 파일의 온라인 프로토콜을 검사하며, 호환성 오류는 실험 전에 한 번 출력한다. Docker 이미지 재빌드나 시스템 glibc 교체는 필요 없다.
+**적용한 수정:** Zig로 정적 musl 바이너리를 빌드해 `code/01_tp_mcts/build/portable/tp_mcts`에 두고 온라인 실행기가 우선 선택하도록 변경했다. 배치 시작 전에 실행 파일의 온라인 프로토콜을 검사하며, 호환성 오류는 실험 전에 한 번 출력한다. Docker 이미지 재빌드나 시스템 glibc 교체는 필요 없다.
 
 ```bash
 # 호환 바이너리가 이미 있으면 현재 컨테이너에서 바로 실행
@@ -269,11 +269,11 @@ KIST-temporalPlanning@KIST-temporalPlanning:/workspace$
 
 # 새 체크아웃 또는 C++ 소스 변경 후: 빌드 도구를 한 번 설치하고 빌드
 python3 -m pip install --target asset/cache/tp_mcts_cpp/build-tools \
-  -r code/01_TP_MCTS_CPP/requirements-build.txt
+  -r code/01_tp_mcts/requirements-build.txt
 ./run/build_tp_mcts_cpp.sh
 ```
 
-빌드 도구와 바이너리는 프로젝트 마운트 안에 있으므로 컨테이너 종료 뒤에도 남는다. 같은 Linux CPU 아키텍처의 호스트·Docker에서 사용할 수 있다. 실제 프로젝트 이미지 안에서 검사 17개와 토마토 p1 전체 실행·계획 재생 검사를 통과했다. [실행·빌드 안내](../code/01_TP_MCTS_CPP/README.md).
+빌드 도구와 바이너리는 프로젝트 마운트 안에 있으므로 컨테이너 종료 뒤에도 남는다. 같은 Linux CPU 아키텍처의 호스트·Docker에서 사용할 수 있다. 실제 프로젝트 이미지 안에서 검사 17개와 토마토 p1 전체 실행·계획 재생 검사를 통과했다. [실행·빌드 안내](../code/01_tp_mcts/README.md).
 
 ### 6.7. POMCP 실행 시 PyYAML 누락
 

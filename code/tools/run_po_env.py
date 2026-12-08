@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '09_POMCP_cpp'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '02_pomcp'))
 from pomcp_cpp.env_runner import main
 
 if __name__ == '__main__':

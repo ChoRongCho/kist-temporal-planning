@@ -21,7 +21,7 @@ import time
 
 ROOT=Path(__file__).resolve().parents[2]
 UPSTREAM=ROOT/'code/reference/01_TP_MCTS_UPSTREAM'
-CPP=ROOT/'code/01_TP_MCTS_CPP'
+CPP=ROOT/'code/01_tp_mcts'
 MANIFEST=ROOT/'code/data/paper/manifest.json'
 
 

@@ -14,7 +14,6 @@ import time
 
 CODE = Path(__file__).resolve().parents[1]
 ROOT = CODE.parent
-sys.path.insert(0, str(CODE))
 from benchmark_catalog import PO_BENCHMARKS, canonical_name, benchmark_inputs, instance_names
 
 
@@ -159,7 +158,7 @@ def run(arguments=None):
     for name, instance, (domain, problem) in inputs:
         destination = output / name / instance
         destination.mkdir(parents=True)
-        command = [sys.executable, '-B', str(CODE/'09_POMCP_cpp/main.py'),
+        command = [sys.executable, '-B', str(CODE/'02_pomcp/main.py'),
                    '--domain', str(domain), '--problem', str(problem), '--output', str(destination)]
         for flag in flags:
             command += ['--' + flag.replace('_', '-'), str(getattr(args, flag))]

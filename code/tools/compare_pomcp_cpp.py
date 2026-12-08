@@ -15,7 +15,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = ROOT / "code/09_POMCP_cpp"
+BASE = ROOT / "code/02_pomcp"
 sys.path.insert(0, str(BASE))
 from pomcp_cpp.cpp_backend import binary_path
 
@@ -252,7 +252,7 @@ def main():
     args = parser.parse_args()
     try: version = importlib.metadata.version("pomdp-py")
     except importlib.metadata.PackageNotFoundError:
-        parser.error("원본 참조 설치 필요: python3 -m pip install -r code/09_POMCP_cpp/requirements-test.txt")
+        parser.error("원본 참조 설치 필요: python3 -m pip install -r code/02_pomcp/requirements-test.txt")
     if version != "1.3.5.1": parser.error("Reference must be pomdp-py==1.3.5.1")
     binary = args.binary or binary_path()
     results = []

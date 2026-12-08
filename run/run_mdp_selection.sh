@@ -3,10 +3,7 @@
 BENCHMARKS=(1 2 3 4 5 6)              # Tomato / Butler / Barman / Cafe / Machine Shop / Prob Match Cellar
 INSTANCES=(p1)
 SEEDS=({1..10})                        # 두 선택 방식에 공통으로 적용
-HEURISTICS=(
-  ptrpg temporal_landmark optic sapa_min_slack lpg_time_threats til_relaxed
-  sapa_maxspan sapa_sumspan window_work duration_work work_slack work_threats work_til
-)
+HEURISTICS=(ptrpg) # Historical comparisons use explicit legacy:<name> selectors.
 SELECTIONS=(avg rootIntervalConditional) # Earliest / Root-interval (conditional mean)
 MAX_STEPS=200
 SEARCH_TIME=5                         # Decision time limit (s)

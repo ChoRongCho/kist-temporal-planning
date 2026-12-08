@@ -12,20 +12,17 @@ from validate_fo_plan import parse, section
 
 class DualArmFOTest(unittest.TestCase):
     def cafe_plan(self, instance):
-        held, slow = {1: ('cup1', 'cup1'), 2: ('cup1', 'cup2'),
-                      3: ('cup2', 'cup3')}[instance]
-        # Integer timestamps are a witness schedule, not a new timing grid.
-        return '\n'.join([
-            '0: (pick-spoon left spoon1) [1]',
-            f'2: (hold-cup right {held}) [8]',
-            f'3: (stir-fast-held left spoon1 {held}) [2]',
-            f'11: (stir-slow-task left spoon1 {slow}) [6]',
-            f'12: (prepare-napkin right {slow}) [3]',
-            '18: (return-spoon left spoon1) [1]',
-        ]) + '\n'
+        cups = {1: ('cup1',), 2: ('cup1', 'cup2'), 3: ('cup2', 'cup3')}[instance]
+        actions = ['0: (pick-spoon left spoon1) [1]']
+        for i, cup in enumerate(cups):
+            actions.extend([f'{4+9*i}: (hold-cup right {cup}) [8]',
+                            f'{5+9*i}: (stir left spoon1 {cup}) [6]'])
+        actions.extend([f'{13+9*(len(cups)-1)}: (prepare-napkin right {cups[-1]}) [3]',
+                        f'{13+9*(len(cups)-1)}: (return-spoon left spoon1) [1]'])
+        return '\n'.join(actions) + '\n'
 
     def validate_cafe(self, instance, text):
-        folder = ROOT / 'benchmark/01_offline/04_cafe'
+        folder = ROOT / 'benchmark/reference/cafe_stir_offline'
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'plan.txt'
             path.write_text(text)
@@ -36,29 +33,27 @@ class DualArmFOTest(unittest.TestCase):
             with self.subTest(instance=instance):
                 result = self.validate_cafe(instance, self.cafe_plan(instance))
                 self.assertTrue(result['concurrency_observed'])
-                self.assertEqual(result['action_count'], 6)
+                self.assertEqual(result['action_count'], 5 if instance == 1 else 7)
 
-    def test_cup_support_cannot_end_before_fast_held(self):
-        text = self.cafe_plan(1).replace('3: (stir-fast-held', '8.5: (stir-fast-held')
+    def test_cup_support_cannot_end_before_stir(self):
+        text = self.cafe_plan(1).replace('5: (stir', '8: (stir')
         with self.assertRaises(AssertionError):
             self.validate_cafe(1, text)
 
-    def test_napkin_can_finish_after_slow_task(self):
-        text = self.cafe_plan(1).replace('12: (prepare-napkin', '16: (prepare-napkin')
+    def test_napkin_can_finish_after_stir(self):
+        text = self.cafe_plan(1).replace('13: (prepare-napkin', '16: (prepare-napkin')
         self.assertEqual(self.validate_cafe(1,text)['status'],'replayed')
 
     def test_napkin_can_be_prepared_before_any_stirring(self):
-        text = self.cafe_plan(1).replace('12: (prepare-napkin', '0: (prepare-napkin')
-        text = text.replace('2: (hold-cup', '4: (hold-cup').replace('3: (stir-fast-held', '5: (stir-fast-held')
+        text = self.cafe_plan(1).replace('13: (prepare-napkin', '0: (prepare-napkin')
         self.assertEqual(self.validate_cafe(1,text)['status'],'replayed')
 
     def test_spoon_can_be_put_down_and_picked_up_mid_work(self):
         text='\n'.join(['0: (pick-spoon left spoon1) [1]',
+            '2: (return-spoon left spoon1) [1]',
+            '4: (pick-spoon left spoon1) [1]',
             '4: (hold-cup right cup1) [8]',
-            '5: (stir-fast-held left spoon1 cup1) [2]',
-            '8: (return-spoon left spoon1) [1]',
-            '10: (pick-spoon left spoon1) [1]',
-            '12: (stir-slow-task left spoon1 cup1) [6]',
+            '6: (stir left spoon1 cup1) [6]',
             '0: (prepare-napkin right cup1) [3]',
             '19: (return-spoon left spoon1) [1]'])+'\n'
         self.assertEqual(self.validate_cafe(1,text)['status'],'replayed')
@@ -78,7 +73,7 @@ class DualArmFOTest(unittest.TestCase):
 30: (shake drink1 gin tonic shaker1 right left) [4]
 35: (pour-shaker-to-shot drink1 shot1 right shaker1 l2 l1) [2]
 """
-        folder = ROOT / 'benchmark/01_offline/03_barman'
+        folder = ROOT / 'benchmark/reference/barman_ipc_offline'
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'plan.txt'
             path.write_text(plan)
@@ -86,18 +81,19 @@ class DualArmFOTest(unittest.TestCase):
             self.assertTrue(result['concurrency_observed'])
 
     def test_busy_stirring_hand_cannot_prepare_napkin(self):
-        text = self.cafe_plan(1).replace('prepare-napkin right', 'prepare-napkin left')
+        text = self.cafe_plan(1).replace('13: (prepare-napkin right', '7: (prepare-napkin left')
         with self.assertRaises(AssertionError):
             self.validate_cafe(1, text)
 
     def test_shared_spoon_does_not_allow_two_stirs(self):
-        text = self.cafe_plan(1).replace('11: (stir-slow-task', '4: (stir-slow-task')
+        text = self.cafe_plan(2).replace('14: (stir left spoon1 cup2)', '6: (stir left spoon1 cup2)')
         with self.assertRaises(AssertionError):
-            self.validate_cafe(1, text)
+            self.validate_cafe(2, text)
 
     def test_category_guards_replace_all_parameter_types(self):
         categories = {'hand', 'container', 'beverage', 'shot', 'shaker',
-                      'ingredient', 'cocktail', 'cup', 'spoon', 'level', 'dispenser'}
+                      'ingredient', 'cocktail', 'cup', 'spoon', 'level', 'dispenser',
+                      'servable-item', 'surface', 'jigger', 'glass', 'rinser', 'plate'}
         for name in ('05_barman_fo', '06_cafe_fo'):
             folder = ROOT / 'benchmark/01_offline' / {'05_barman_fo':'03_barman','06_cafe_fo':'04_cafe'}[name]
             domain = parse(folder / 'domain.pddl')

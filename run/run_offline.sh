@@ -3,7 +3,7 @@
 PYTHON="${PYTHON:-python3}"
 # 1 Tomato / 2 Butler / 3 Barman / 4 Cafe / 5 Machine Shop / 6 Prob Match Cellar
 BENCHMARKS=(3) # 하나만 (1), 여러 개 (1 3), 전체 (all)
-INSTANCES=("p1") # ("p1" "p2") / ("all")
+INSTANCES=("p2") # ("p1" "p2") / ("all")
 PLANNER="planners/optic-cplex"
 PLANNER_OPTIONS=(-N) # 예: (-N -h)
 TIME_LIMIT_SECONDS=300 # 문제당 OPTIC 탐색 시간(초)

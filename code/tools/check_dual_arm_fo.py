@@ -16,10 +16,11 @@ def check(domain, problem, plan):
     result = replay(domain, problem, plan)
     d, p = parse(domain), parse(problem)
     name = section(d, 'domain')[1]
-    assert name in ('barman-fo', 'cafe-fo'), name
+    barman = name in ('barman-fo', 'barman-roles-fo')
+    assert barman or name == 'cafe-fo', name
     assert not any(x[0] == ':types' for x in d[2:])
     assert '-' not in section(p, ':objects')[1:]
-    initial = {tuple(f) for f in section(p, ':init')[1:]}
+    initial = {tuple(f) for f in section(p, ':init')[1:] if f[0] != 'at'}
     hands = {f[1] for f in initial if f[0] == 'hand'}
     assert len(hands) == 2, ('expected two hands', hands)
     schemas = {}
@@ -32,7 +33,7 @@ def check(domain, problem, plan):
 
     # Complement compilation must preserve the negative-condition meaning.
     positive, negative, category = (
-        ('clean', 'not-clean', 'shot') if name == 'barman-fo'
+        ('clean', 'not-clean', 'shot') if barman
         else ('cup-held', 'not-cup-held', 'cup'))
     has_complement = name == 'cafe-fo' or any(
         entry[0] == negative for entry in section(d, ':predicates')[1:])
@@ -65,37 +66,43 @@ def check(domain, problem, plan):
             if min(a['end'], b['end']) - max(a['start'], b['start']) <= 1e-7:
                 continue
             assert not set(a['hands']).intersection(b['hands']), ('hand conflict', a, b)
-            if name == 'barman-fo':
+            if barman:
                 assert not containers.intersection(a['args'], b['args']), ('container conflict', a, b)
             overlaps.append(dict(first=a, second=b))
 
     checks = ['per-hand action exclusion']
-    if name == 'barman-fo':
+    if barman:
         checks.append('per-container action exclusion')
     if has_complement:
         checks.append('complement facts and effects')
     if name == 'cafe-fo':
         cups = {f[1] for f in initial if f[0] == 'cup'}
         assert all(('cup-on-table', c) in initial for c in cups)
-        assert all((body[1] if body[0] == 'not' else body)[0] != 'cup-on-table'
-                   for fields in schemas.values() for _, _, body in fields[':effect'][1:])
-        expected = collections.Counter()
-        for action in schemas:
-            if action.startswith('stir-'):
-                request = action.removeprefix('stir-') + '-requested'
-                expected.update((action, f[1]) for f in initial if f[0] == request)
-        actual = collections.Counter((r['action'], r['args'][-1]) for r in rows
-                                     if r['action'].startswith('stir-'))
-        assert actual == expected, ('all requested jobs exactly once', actual, expected)
+        if 'pick-cup' in schemas:
+            jobs = {'stir-fast-held': 'fast-held-pending', 'stir-slow-task': 'slow-task-pending'}
+            for pickup in (row for row in rows if row['action'] == 'pick-cup'):
+                for stir in jobs:
+                    assert any(row['action'] == stir and row['args'][-1] == pickup['args'][-1]
+                               and row['end'] <= pickup['start'] for row in rows), (
+                        'cup picked before completing both stirs', pickup, stir)
+            checks.append('both requested stirs finish before cup pickup')
+        else:
+            jobs = {'stir': 'stir-pending'}
+            assert all((body[1] if body[0] == 'not' else body)[0] != 'cup-on-table'
+                       for fields in schemas.values() for _, _, body in fields[':effect'][1:])
+            checks.append('cup-on-table remains true')
+        for stir, pending in jobs.items():
+            expected = collections.Counter(f[1] for f in initial if f[0] == pending)
+            actual = collections.Counter(r['args'][-1] for r in rows if r['action'] == stir)
+            assert actual == expected, ('all requested jobs exactly once', stir, actual, expected)
         for row in rows:
-            if row['action'] == 'stir-fast-held':
+            if row['action'] in ('stir', 'stir-fast-held'):
                 assert any(h['action'] == 'hold-cup' and h['args'][-1] == row['args'][-1]
+                           and h['hands'] != row['hands']
                            and h['start'] <= row['start'] and row['end'] <= h['end']
                            for h in rows), ('missing cup support', row)
         assert overlaps, 'Cafe must include arm overlap'
-        checks += ['cup-on-table remains true despite redundant goal removal',
-                   'all requested stir jobs', 'fast-held inside cup support',
-                   'napkin preparation is independent of stirring']
+        checks += ['each requested stir is performed once', 'supported stir fits in other-hand support']
     result.update(dual_arm_checks=checks, concurrent_pairs=overlaps,
                   concurrency_observed=bool(overlaps))
     return result

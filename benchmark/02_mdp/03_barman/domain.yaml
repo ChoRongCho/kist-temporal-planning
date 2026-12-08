@@ -1,3 +1,4 @@
+# Fully observed stochastic counterpart of benchmark/01_offline/03_barman.
 format: temporal-mdp-v1
 name: barman-fo
 observability: full
@@ -11,16 +12,45 @@ reward_model:
   failure_penalty: -100
 categories:
 - hand
-- level
-- beverage
-- dispenser
 - container
+- shot
+- jigger
+- glass
+- shaker
 - ingredient
 - cocktail
-- shot
-- shaker
-- bottle
+- beverage
+- dispenser
+- rinser
+- plate
 predicates:
+  hand:
+  - ?h
+  container:
+  - ?c
+  shot:
+  - ?c
+  jigger:
+  - ?c
+  glass:
+  - ?c
+  shaker:
+  - ?c
+  ingredient:
+  - ?i
+  cocktail:
+  - ?b
+  dispenser:
+  - ?d
+  dispenser-idle:
+  - ?d
+  dispenses:
+  - ?d
+  - ?i
+  recipe:
+  - ?b
+  - ?first
+  - ?second
   ontable:
   - ?c
   holding:
@@ -33,51 +63,40 @@ predicates:
   contains:
   - ?c
   - ?b
+  unshaken:
+  - ?s
+  mixed:
+  - ?s
+  shake-recipe:
+  - ?b
+  stir-recipe:
+  - ?b
+  lid-closed:
+  - ?s
+  open-top:
+  - ?c
   clean:
   - ?c
-  used:
+  rinser:
+  - ?r
+  rinser-empty:
+  - ?r
+  rinser-idle:
+  - ?r
+  on-rinser:
   - ?c
+  - ?r
+  plate:
+  - ?p
+  order:
+  - ?g
   - ?b
-  dispenses:
-  - ?d
-  - ?i
-  shaker-empty-level:
-  - ?s
-  - ?l
-  shaker-level:
-  - ?s
-  - ?l
-  next:
-  - ?l1
-  - ?l2
-  unshaked:
-  - ?s
-  shaked:
-  - ?s
-  cocktail-part1:
-  - ?c
-  - ?i
-  cocktail-part2:
-  - ?c
-  - ?i
-  hand:
-  - ?o
-  level:
-  - ?o
-  beverage:
-  - ?o
-  dispenser:
-  - ?o
-  container:
-  - ?o
-  ingredient:
-  - ?o
-  cocktail:
-  - ?o
-  shot:
-  - ?o
-  shaker:
-  - ?o
+  - ?p
+  serving-open:
+  - ?p
+  on-plate:
+  - ?g
+  - ?p
   hand-idle:
   - ?h
   container-idle:
@@ -85,24 +104,8 @@ predicates:
   different-hand:
   - ?h1
   - ?h2
-  bottle:
+  beverage:
   - ?b
-  active-bottle:
-  - ?b
-  bottle-in-storage:
-  - ?b
-  bottle-idle:
-  - ?b
-  bottle-dose0:
-  - ?b
-  bottle-dose1:
-  - ?b
-  bottle-dose2:
-  - ?b
-  dispense-operated:
-  - ?s
-  dispense-mechanical-failed:
-  - ?s
 numeric_fluents: {}
 actions:
   grasp:
@@ -180,179 +183,34 @@ actions:
         restore_start: true
         effects: []
         reward: 0
-  fill-shot:
+  fill-jigger:
     parameters:
-    - ?s
+    - ?j
     - ?i
-    - ?h1
-    - ?h2
-    - ?d
-    duration: 3
-    conditions:
-      at_start:
-      - (shot ?s)
-      - (ingredient ?i)
-      - (hand ?h1)
-      - (hand ?h2)
-      - (dispenser ?d)
-      - (different-hand ?h1 ?h2)
-      - (holding ?h1 ?s)
-      - (handempty ?h2)
-      - (dispenses ?d ?i)
-      - (empty ?s)
-      - (clean ?s)
-      - (hand-idle ?h1)
-      - (hand-idle ?h2)
-      - (container-idle ?s)
-      - (active-bottle ?d)
-      - (bottle-idle ?d)
-      over_all: []
-      at_end: []
-    effects:
-      at_start:
-      - (not (hand-idle ?h1))
-      - (not (hand-idle ?h2))
-      - (not (container-idle ?s))
-      - (not (bottle-idle ?d))
-      at_end: []
-    transition:
-      timing: at_end
-      observe_outcome: true
-      outcomes:
-      - name: operated
-        probability: 0.9
-        effects:
-        - (when (bottle-dose1 ?d) (not (empty ?s)))
-        - (when (bottle-dose1 ?d) (contains ?s ?i))
-        - (when (bottle-dose1 ?d) (not (clean ?s)))
-        - (when (bottle-dose1 ?d) (used ?s ?i))
-        - (when (bottle-dose1 ?d) (not (bottle-dose1 ?d)))
-        - (when (bottle-dose1 ?d) (bottle-dose0 ?d))
-        - (when (bottle-dose2 ?d) (not (empty ?s)))
-        - (when (bottle-dose2 ?d) (contains ?s ?i))
-        - (when (bottle-dose2 ?d) (not (clean ?s)))
-        - (when (bottle-dose2 ?d) (used ?s ?i))
-        - (when (bottle-dose2 ?d) (not (bottle-dose2 ?d)))
-        - (when (bottle-dose2 ?d) (bottle-dose1 ?d))
-        - (dispense-operated ?s)
-        - (not (dispense-mechanical-failed ?s))
-        - (hand-idle ?h1)
-        - (hand-idle ?h2)
-        - (container-idle ?s)
-        - (bottle-idle ?d)
-        reward: 0
-      - name: failed
-        probability: 0.1
-        restore_start: true
-        effects:
-        - (not (dispense-operated ?s))
-        - (dispense-mechanical-failed ?s)
-        reward: 0
-    observation:
-      timing: at_end
-      model: exact_boolean_values
-      fluents:
-      - (used ?s ?i)
-      - (contains ?s ?i)
-      - (empty ?s)
-      - (clean ?s)
-      - (dispense-operated ?s)
-      - (dispense-mechanical-failed ?s)
-  refill-shot:
-    parameters:
-    - ?s
-    - ?i
-    - ?h1
-    - ?h2
-    - ?d
-    duration: 3
-    conditions:
-      at_start:
-      - (shot ?s)
-      - (ingredient ?i)
-      - (hand ?h1)
-      - (hand ?h2)
-      - (dispenser ?d)
-      - (different-hand ?h1 ?h2)
-      - (holding ?h1 ?s)
-      - (handempty ?h2)
-      - (dispenses ?d ?i)
-      - (empty ?s)
-      - (used ?s ?i)
-      - (hand-idle ?h1)
-      - (hand-idle ?h2)
-      - (container-idle ?s)
-      - (active-bottle ?d)
-      - (bottle-idle ?d)
-      over_all: []
-      at_end: []
-    effects:
-      at_start:
-      - (not (hand-idle ?h1))
-      - (not (hand-idle ?h2))
-      - (not (container-idle ?s))
-      - (not (bottle-idle ?d))
-      at_end: []
-    transition:
-      timing: at_end
-      observe_outcome: true
-      outcomes:
-      - name: operated
-        probability: 0.9
-        effects:
-        - (when (bottle-dose1 ?d) (not (empty ?s)))
-        - (when (bottle-dose1 ?d) (contains ?s ?i))
-        - (when (bottle-dose1 ?d) (not (bottle-dose1 ?d)))
-        - (when (bottle-dose1 ?d) (bottle-dose0 ?d))
-        - (when (bottle-dose2 ?d) (not (empty ?s)))
-        - (when (bottle-dose2 ?d) (contains ?s ?i))
-        - (when (bottle-dose2 ?d) (not (bottle-dose2 ?d)))
-        - (when (bottle-dose2 ?d) (bottle-dose1 ?d))
-        - (dispense-operated ?s)
-        - (not (dispense-mechanical-failed ?s))
-        - (hand-idle ?h1)
-        - (hand-idle ?h2)
-        - (container-idle ?s)
-        - (bottle-idle ?d)
-        reward: 0
-      - name: failed
-        probability: 0.1
-        restore_start: true
-        effects:
-        - (not (dispense-operated ?s))
-        - (dispense-mechanical-failed ?s)
-        reward: 0
-    observation:
-      timing: at_end
-      model: exact_boolean_values
-      fluents:
-      - (used ?s ?i)
-      - (contains ?s ?i)
-      - (empty ?s)
-      - (clean ?s)
-      - (dispense-operated ?s)
-      - (dispense-mechanical-failed ?s)
-  empty-shot:
-    parameters:
     - ?h
-    - ?p
-    - ?b
-    duration: 2
+    - ?d
+    duration: 3
     conditions:
       at_start:
       - (hand ?h)
-      - (shot ?p)
-      - (beverage ?b)
-      - (holding ?h ?p)
-      - (contains ?p ?b)
+      - (shot ?j)
+      - (jigger ?j)
+      - (ingredient ?i)
+      - (holding ?h ?j)
+      - (dispenser ?d)
+      - (dispenses ?d ?i)
+      - (dispenser-idle ?d)
+      - (empty ?j)
+      - (clean ?j)
       - (hand-idle ?h)
-      - (container-idle ?p)
+      - (container-idle ?j)
       over_all: []
       at_end: []
     effects:
       at_start:
       - (not (hand-idle ?h))
-      - (not (container-idle ?p))
+      - (not (container-idle ?j))
+      - (not (dispenser-idle ?d))
       at_end: []
     transition:
       timing: at_end
@@ -361,34 +219,183 @@ actions:
       - name: succeeded
         probability: 0.9
         effects:
-        - (not (contains ?p ?b))
-        - (empty ?p)
+        - (not (empty ?j))
+        - (not (clean ?j))
+        - (contains ?j ?i)
         - (hand-idle ?h)
-        - (container-idle ?p)
+        - (container-idle ?j)
+        - (dispenser-idle ?d)
         reward: 0
       - name: failed
         probability: 0.1
         restore_start: true
         effects: []
         reward: 0
-  clean-shot:
+  empty-shot:
     parameters:
-    - ?s
+    - ?h
+    - ?c
     - ?b
-    - ?h1
-    - ?h2
-    duration: 3
+    duration: 2
     conditions:
       at_start:
-      - (shot ?s)
+      - (hand ?h)
       - (beverage ?b)
+      - (shot ?c)
+      - (holding ?h ?c)
+      - (contains ?c ?b)
+      - (hand-idle ?h)
+      - (container-idle ?c)
+      over_all: []
+      at_end: []
+    effects:
+      at_start:
+      - (not (hand-idle ?h))
+      - (not (container-idle ?c))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.9
+        effects:
+        - (not (contains ?c ?b))
+        - (empty ?c)
+        - (hand-idle ?h)
+        - (container-idle ?c)
+        reward: 0
+      - name: failed
+        probability: 0.1
+        restore_start: true
+        effects: []
+        reward: 0
+  pour-first-ingredient:
+    parameters:
+    - ?h
+    - ?j
+    - ?s
+    - ?i
+    duration: 2
+    conditions:
+      at_start:
+      - (hand ?h)
+      - (shot ?j)
+      - (jigger ?j)
+      - (shaker ?s)
+      - (open-top ?s)
+      - (ingredient ?i)
+      - (holding ?h ?j)
+      - (contains ?j ?i)
+      - (empty ?s)
+      - (clean ?s)
+      - (hand-idle ?h)
+      - (container-idle ?j)
+      - (container-idle ?s)
+      over_all: []
+      at_end: []
+    effects:
+      at_start:
+      - (not (hand-idle ?h))
+      - (not (container-idle ?j))
+      - (not (container-idle ?s))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.9
+        effects:
+        - (not (contains ?j ?i))
+        - (empty ?j)
+        - (not (empty ?s))
+        - (not (clean ?s))
+        - (contains ?s ?i)
+        - (hand-idle ?h)
+        - (container-idle ?j)
+        - (container-idle ?s)
+        reward: 0
+      - name: failed
+        probability: 0.1
+        restore_start: true
+        effects: []
+        reward: 0
+  pour-second-ingredient:
+    parameters:
+    - ?h
+    - ?j
+    - ?s
+    - ?first
+    - ?second
+    - ?b
+    duration: 2
+    conditions:
+      at_start:
+      - (hand ?h)
+      - (cocktail ?b)
+      - (shot ?j)
+      - (jigger ?j)
+      - (shaker ?s)
+      - (open-top ?s)
+      - (ingredient ?first)
+      - (ingredient ?second)
+      - (recipe ?b ?first ?second)
+      - (holding ?h ?j)
+      - (contains ?j ?second)
+      - (contains ?s ?first)
+      - (hand-idle ?h)
+      - (container-idle ?j)
+      - (container-idle ?s)
+      over_all: []
+      at_end: []
+    effects:
+      at_start:
+      - (not (hand-idle ?h))
+      - (not (container-idle ?j))
+      - (not (container-idle ?s))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.9
+        effects:
+        - (not (contains ?j ?second))
+        - (empty ?j)
+        - (not (contains ?s ?first))
+        - (contains ?s ?b)
+        - (unshaken ?s)
+        - (hand-idle ?h)
+        - (container-idle ?j)
+        - (container-idle ?s)
+        reward: 0
+      - name: failed
+        probability: 0.1
+        restore_start: true
+        effects: []
+        reward: 0
+  shake:
+    parameters:
+    - ?h1
+    - ?h2
+    - ?s
+    - ?b
+    duration: 4
+    conditions:
+      at_start:
       - (hand ?h1)
       - (hand ?h2)
+      - (shaker ?s)
+      - (cocktail ?b)
+      - (shake-recipe ?b)
+      - (lid-closed ?s)
       - (different-hand ?h1 ?h2)
       - (holding ?h1 ?s)
       - (handempty ?h2)
-      - (empty ?s)
-      - (used ?s ?b)
+      - (contains ?s ?b)
+      - (unshaken ?s)
       - (hand-idle ?h1)
       - (hand-idle ?h2)
       - (container-idle ?s)
@@ -407,8 +414,8 @@ actions:
       - name: succeeded
         probability: 0.9
         effects:
-        - (not (used ?s ?b))
-        - (clean ?s)
+        - (not (unshaken ?s))
+        - (mixed ?s)
         - (hand-idle ?h1)
         - (hand-idle ?h2)
         - (container-idle ?s)
@@ -418,39 +425,36 @@ actions:
         restore_start: true
         effects: []
         reward: 0
-  pour-shot-to-clean-shaker:
+  stir:
     parameters:
-    - ?s
-    - ?i
-    - ?d
     - ?h1
-    - ?l
-    - ?l1
-    duration: 2
+    - ?h2
+    - ?s
+    - ?b
+    duration: 4
     conditions:
       at_start:
-      - (shot ?s)
-      - (ingredient ?i)
-      - (shaker ?d)
       - (hand ?h1)
-      - (level ?l)
-      - (level ?l1)
+      - (hand ?h2)
+      - (shaker ?s)
+      - (cocktail ?b)
+      - (stir-recipe ?b)
+      - (open-top ?s)
+      - (different-hand ?h1 ?h2)
       - (holding ?h1 ?s)
-      - (contains ?s ?i)
-      - (empty ?d)
-      - (clean ?d)
-      - (shaker-level ?d ?l)
-      - (next ?l ?l1)
+      - (handempty ?h2)
+      - (contains ?s ?b)
+      - (unshaken ?s)
       - (hand-idle ?h1)
+      - (hand-idle ?h2)
       - (container-idle ?s)
-      - (container-idle ?d)
       over_all: []
       at_end: []
     effects:
       at_start:
       - (not (hand-idle ?h1))
+      - (not (hand-idle ?h2))
       - (not (container-idle ?s))
-      - (not (container-idle ?d))
       at_end: []
     transition:
       timing: at_end
@@ -459,55 +463,46 @@ actions:
       - name: succeeded
         probability: 0.9
         effects:
-        - (not (contains ?s ?i))
-        - (empty ?s)
-        - (contains ?d ?i)
-        - (not (empty ?d))
-        - (not (clean ?d))
-        - (unshaked ?d)
-        - (not (shaker-level ?d ?l))
-        - (shaker-level ?d ?l1)
+        - (not (unshaken ?s))
+        - (mixed ?s)
         - (hand-idle ?h1)
+        - (hand-idle ?h2)
         - (container-idle ?s)
-        - (container-idle ?d)
         reward: 0
       - name: failed
         probability: 0.1
         restore_start: true
         effects: []
         reward: 0
-  pour-shot-to-used-shaker:
+  pour-into-glass:
     parameters:
+    - ?h
     - ?s
-    - ?i
-    - ?d
-    - ?h1
-    - ?l
-    - ?l1
+    - ?g
+    - ?b
     duration: 2
     conditions:
       at_start:
-      - (shot ?s)
-      - (ingredient ?i)
-      - (shaker ?d)
-      - (hand ?h1)
-      - (level ?l)
-      - (level ?l1)
-      - (holding ?h1 ?s)
-      - (contains ?s ?i)
-      - (unshaked ?d)
-      - (shaker-level ?d ?l)
-      - (next ?l ?l1)
-      - (hand-idle ?h1)
+      - (hand ?h)
+      - (shaker ?s)
+      - (open-top ?s)
+      - (shot ?g)
+      - (glass ?g)
+      - (cocktail ?b)
+      - (holding ?h ?s)
+      - (mixed ?s)
+      - (contains ?s ?b)
+      - (empty ?g)
+      - (hand-idle ?h)
       - (container-idle ?s)
-      - (container-idle ?d)
+      - (container-idle ?g)
       over_all: []
       at_end: []
     effects:
       at_start:
-      - (not (hand-idle ?h1))
+      - (not (hand-idle ?h))
       - (not (container-idle ?s))
-      - (not (container-idle ?d))
+      - (not (container-idle ?g))
       at_end: []
     transition:
       timing: at_end
@@ -516,14 +511,14 @@ actions:
       - name: succeeded
         probability: 0.9
         effects:
-        - (not (contains ?s ?i))
-        - (contains ?d ?i)
+        - (not (contains ?s ?b))
+        - (not (mixed ?s))
         - (empty ?s)
-        - (not (shaker-level ?d ?l))
-        - (shaker-level ?d ?l1)
-        - (hand-idle ?h1)
+        - (not (empty ?g))
+        - (contains ?g ?b)
+        - (hand-idle ?h)
         - (container-idle ?s)
-        - (container-idle ?d)
+        - (container-idle ?g)
         reward: 0
       - name: failed
         probability: 0.1
@@ -535,21 +530,15 @@ actions:
     - ?h
     - ?s
     - ?b
-    - ?l
-    - ?l1
     duration: 2
     conditions:
       at_start:
       - (hand ?h)
+      - (beverage ?b)
       - (shaker ?s)
-      - (cocktail ?b)
-      - (level ?l)
-      - (level ?l1)
+      - (open-top ?s)
       - (holding ?h ?s)
       - (contains ?s ?b)
-      - (shaked ?s)
-      - (shaker-level ?s ?l)
-      - (shaker-empty-level ?s ?l1)
       - (hand-idle ?h)
       - (container-idle ?s)
       over_all: []
@@ -566,10 +555,9 @@ actions:
       - name: succeeded
         probability: 0.9
         effects:
-        - (not (shaked ?s))
-        - (not (shaker-level ?s ?l))
-        - (shaker-level ?s ?l1)
         - (not (contains ?s ?b))
+        - (not (unshaken ?s))
+        - (not (mixed ?s))
         - (empty ?s)
         - (hand-idle ?h)
         - (container-idle ?s)
@@ -579,139 +567,25 @@ actions:
         restore_start: true
         effects: []
         reward: 0
-  clean-shaker:
+  open-lid:
     parameters:
-    - ?h1
-    - ?h2
-    - ?s
-    duration: 3
-    conditions:
-      at_start:
-      - (hand ?h1)
-      - (hand ?h2)
-      - (shaker ?s)
-      - (different-hand ?h1 ?h2)
-      - (holding ?h1 ?s)
-      - (handempty ?h2)
-      - (empty ?s)
-      - (hand-idle ?h1)
-      - (hand-idle ?h2)
-      - (container-idle ?s)
-      over_all: []
-      at_end: []
-    effects:
-      at_start:
-      - (not (hand-idle ?h1))
-      - (not (hand-idle ?h2))
-      - (not (container-idle ?s))
-      at_end: []
-    transition:
-      timing: at_end
-      observe_outcome: true
-      outcomes:
-      - name: succeeded
-        probability: 0.9
-        effects:
-        - (clean ?s)
-        - (hand-idle ?h1)
-        - (hand-idle ?h2)
-        - (container-idle ?s)
-        reward: 0
-      - name: failed
-        probability: 0.1
-        restore_start: true
-        effects: []
-        reward: 0
-  shake:
-    parameters:
-    - ?b
-    - ?d1
-    - ?d2
-    - ?s
-    - ?h1
-    - ?h2
-    duration: 4
-    conditions:
-      at_start:
-      - (cocktail ?b)
-      - (ingredient ?d1)
-      - (ingredient ?d2)
-      - (shaker ?s)
-      - (hand ?h1)
-      - (hand ?h2)
-      - (different-hand ?h1 ?h2)
-      - (holding ?h1 ?s)
-      - (handempty ?h2)
-      - (contains ?s ?d1)
-      - (contains ?s ?d2)
-      - (cocktail-part1 ?b ?d1)
-      - (cocktail-part2 ?b ?d2)
-      - (unshaked ?s)
-      - (hand-idle ?h1)
-      - (hand-idle ?h2)
-      - (container-idle ?s)
-      over_all: []
-      at_end: []
-    effects:
-      at_start:
-      - (not (hand-idle ?h1))
-      - (not (hand-idle ?h2))
-      - (not (container-idle ?s))
-      at_end: []
-    transition:
-      timing: at_end
-      observe_outcome: true
-      outcomes:
-      - name: succeeded
-        probability: 0.9
-        effects:
-        - (not (unshaked ?s))
-        - (not (contains ?s ?d1))
-        - (not (contains ?s ?d2))
-        - (shaked ?s)
-        - (contains ?s ?b)
-        - (hand-idle ?h1)
-        - (hand-idle ?h2)
-        - (container-idle ?s)
-        reward: 0
-      - name: failed
-        probability: 0.1
-        restore_start: true
-        effects: []
-        reward: 0
-  pour-shaker-to-shot:
-    parameters:
-    - ?b
-    - ?d
     - ?h
     - ?s
-    - ?l
-    - ?l1
     duration: 2
     conditions:
       at_start:
-      - (beverage ?b)
-      - (shot ?d)
       - (hand ?h)
       - (shaker ?s)
-      - (level ?l)
-      - (level ?l1)
-      - (holding ?h ?s)
-      - (shaked ?s)
-      - (empty ?d)
-      - (clean ?d)
-      - (contains ?s ?b)
-      - (shaker-level ?s ?l)
-      - (next ?l1 ?l)
+      - (ontable ?s)
+      - (handempty ?h)
+      - (lid-closed ?s)
       - (hand-idle ?h)
-      - (container-idle ?d)
       - (container-idle ?s)
       over_all: []
       at_end: []
     effects:
       at_start:
       - (not (hand-idle ?h))
-      - (not (container-idle ?d))
       - (not (container-idle ?s))
       at_end: []
     transition:
@@ -721,13 +595,9 @@ actions:
       - name: succeeded
         probability: 0.9
         effects:
-        - (not (clean ?d))
-        - (not (empty ?d))
-        - (contains ?d ?b)
-        - (shaker-level ?s ?l1)
-        - (not (shaker-level ?s ?l))
+        - (not (lid-closed ?s))
+        - (open-top ?s)
         - (hand-idle ?h)
-        - (container-idle ?d)
         - (container-idle ?s)
         reward: 0
       - name: failed
@@ -735,36 +605,26 @@ actions:
         restore_start: true
         effects: []
         reward: 0
-  fetch-new-bottle:
+  close-lid:
     parameters:
     - ?h
-    - ?i
-    - ?old
-    - ?new
-    duration: 10
+    - ?s
+    duration: 2
     conditions:
       at_start:
       - (hand ?h)
-      - (ingredient ?i)
-      - (bottle ?old)
-      - (bottle ?new)
-      - (dispenses ?old ?i)
-      - (dispenses ?new ?i)
-      - (active-bottle ?old)
-      - (bottle-in-storage ?new)
-      - (bottle-idle ?old)
-      - (bottle-idle ?new)
+      - (shaker ?s)
+      - (ontable ?s)
       - (handempty ?h)
+      - (open-top ?s)
       - (hand-idle ?h)
+      - (container-idle ?s)
       over_all: []
       at_end: []
     effects:
       at_start:
-      - (not (handempty ?h))
       - (not (hand-idle ?h))
-      - (not (bottle-idle ?old))
-      - (not (bottle-idle ?new))
-      - (not (bottle-in-storage ?new))
+      - (not (container-idle ?s))
       at_end: []
     transition:
       timing: at_end
@@ -773,51 +633,184 @@ actions:
       - name: succeeded
         probability: 0.9
         effects:
-        - (not (active-bottle ?old))
-        - (active-bottle ?new)
-        - (bottle-idle ?old)
-        - (bottle-idle ?new)
-        - (handempty ?h)
+        - (not (open-top ?s))
+        - (lid-closed ?s)
         - (hand-idle ?h)
+        - (container-idle ?s)
         reward: 0
       - name: failed
         probability: 0.1
         restore_start: true
         effects: []
         reward: 0
-  inspect-bottle:
+  place-on-rinser:
     parameters:
     - ?h
-    - ?b
-    duration: 1
+    - ?c
+    - ?r
+    duration: 2
     conditions:
       at_start:
       - (hand ?h)
-      - (bottle ?b)
-      - (handempty ?h)
+      - (container ?c)
+      - (holding ?h ?c)
+      - (empty ?c)
+      - (open-top ?c)
+      - (rinser ?r)
+      - (rinser-empty ?r)
       - (hand-idle ?h)
-      - (bottle-idle ?b)
+      - (container-idle ?c)
+      - (rinser-idle ?r)
       over_all: []
       at_end: []
     effects:
       at_start:
       - (not (hand-idle ?h))
-      - (not (bottle-idle ?b))
-      at_end:
-      - (hand-idle ?h)
-      - (bottle-idle ?b)
+      - (not (container-idle ?c))
+      - (not (rinser-idle ?r))
+      at_end: []
     transition:
       timing: at_end
       observe_outcome: true
       outcomes:
-      - name: completed
-        probability: 1
+      - name: succeeded
+        probability: 0.9
+        effects:
+        - (not (holding ?h ?c))
+        - (handempty ?h)
+        - (not (rinser-empty ?r))
+        - (on-rinser ?c ?r)
+        - (hand-idle ?h)
+        - (rinser-idle ?r)
+        reward: 0
+      - name: failed
+        probability: 0.1
+        restore_start: true
         effects: []
         reward: 0
-    observation:
+  press-rinser:
+    parameters:
+    - ?h
+    - ?r
+    - ?c
+    duration: 3
+    conditions:
+      at_start:
+      - (hand ?h)
+      - (container ?c)
+      - (rinser ?r)
+      - (handempty ?h)
+      - (on-rinser ?c ?r)
+      - (hand-idle ?h)
+      - (rinser-idle ?r)
+      over_all: []
+      at_end: []
+    effects:
+      at_start:
+      - (not (hand-idle ?h))
+      - (not (rinser-idle ?r))
+      at_end: []
+    transition:
       timing: at_end
-      model: exact_boolean_values
-      fluents:
-      - (bottle-dose0 ?b)
-      - (bottle-dose1 ?b)
-      - (bottle-dose2 ?b)
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.9
+        effects:
+        - (clean ?c)
+        - (hand-idle ?h)
+        - (rinser-idle ?r)
+        reward: 0
+      - name: failed
+        probability: 0.1
+        restore_start: true
+        effects: []
+        reward: 0
+  take-from-rinser:
+    parameters:
+    - ?h
+    - ?c
+    - ?r
+    duration: 2
+    conditions:
+      at_start:
+      - (hand ?h)
+      - (container ?c)
+      - (rinser ?r)
+      - (handempty ?h)
+      - (on-rinser ?c ?r)
+      - (hand-idle ?h)
+      - (rinser-idle ?r)
+      over_all: []
+      at_end: []
+    effects:
+      at_start:
+      - (not (hand-idle ?h))
+      - (not (rinser-idle ?r))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.9
+        effects:
+        - (not (on-rinser ?c ?r))
+        - (not (handempty ?h))
+        - (holding ?h ?c)
+        - (rinser-empty ?r)
+        - (container-idle ?c)
+        - (hand-idle ?h)
+        - (rinser-idle ?r)
+        reward: 0
+      - name: failed
+        probability: 0.1
+        restore_start: true
+        effects: []
+        reward: 0
+  serve:
+    parameters:
+    - ?h
+    - ?g
+    - ?b
+    - ?p
+    duration: 2
+    conditions:
+      at_start:
+      - (hand ?h)
+      - (cocktail ?b)
+      - (glass ?g)
+      - (plate ?p)
+      - (holding ?h ?g)
+      - (contains ?g ?b)
+      - (order ?g ?b ?p)
+      - (hand-idle ?h)
+      - (container-idle ?g)
+      - (serving-open ?p)
+      over_all:
+      - (serving-open ?p)
+      at_end:
+      - (serving-open ?p)
+    effects:
+      at_start:
+      - (not (hand-idle ?h))
+      - (not (container-idle ?g))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.9
+        effects:
+        - (not (holding ?h ?g))
+        - (handempty ?h)
+        - (on-plate ?g ?p)
+        - (hand-idle ?h)
+        - (container-idle ?g)
+        reward: 0
+      - name: failed
+        probability: 0.1
+        restore_start: true
+        effects: []
+        reward: 0

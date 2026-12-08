@@ -1,0 +1,354 @@
+# Fully observed counterpart: only the observation/initial-information regime changes.
+format: temporal-mdp-v1
+name: cafe-fo
+observability: full
+time_unit: second
+transition_model: categorical
+execution_semantics:
+  endpoint_policy: finish_then_start
+  independent_events: simultaneous
+reward_model:
+  default: 0
+  failure_penalty: -100
+categories:
+- hand
+- cup
+- spoon
+- napkin-supply
+- napkin-pack
+predicates:
+  handempty:
+  - ?h
+  hand-idle:
+  - ?h
+  spoon-on-table:
+  - ?s
+  holding-spoon:
+  - ?h
+  - ?s
+  cup-on-table:
+  - ?c
+  cup-idle:
+  - ?c
+  hand-supportable:
+  - ?c
+  cup-held:
+  - ?c
+  stir-pending:
+  - ?c
+  stirred:
+  - ?c
+  napkin-pending:
+  - ?c
+  napkin-ready:
+  - ?c
+  napkin-job-done: []
+  hand:
+  - ?o
+  cup:
+  - ?o
+  spoon:
+  - ?o
+  not-cup-held:
+  - ?c
+  napkin-supply:
+  - ?n
+  napkin-pack:
+  - ?p
+  napkin-stocked:
+  - ?n
+  napkin-supply-idle:
+  - ?n
+  pack-in-storage:
+  - ?p
+  napkin-operated:
+  - ?c
+  napkin-mechanical-failed:
+  - ?c
+numeric_fluents: {}
+actions:
+  pick-spoon:
+    parameters:
+    - ?h
+    - ?s
+    duration: 1
+    conditions:
+      at_start:
+      - (hand ?h)
+      - (spoon ?s)
+      - (handempty ?h)
+      - (hand-idle ?h)
+      - (spoon-on-table ?s)
+      over_all: []
+      at_end: []
+    effects:
+      at_start:
+      - (not (handempty ?h))
+      - (not (hand-idle ?h))
+      - (not (spoon-on-table ?s))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.9
+        effects:
+        - (holding-spoon ?h ?s)
+        - (hand-idle ?h)
+        reward: 0
+      - name: failed
+        probability: 0.1
+        restore_start: true
+        effects: []
+        reward: 0
+  return-spoon:
+    parameters:
+    - ?h
+    - ?s
+    duration: 1
+    conditions:
+      at_start:
+      - (hand ?h)
+      - (spoon ?s)
+      - (holding-spoon ?h ?s)
+      - (hand-idle ?h)
+      over_all: []
+      at_end: []
+    effects:
+      at_start:
+      - (not (holding-spoon ?h ?s))
+      - (not (hand-idle ?h))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.9
+        effects:
+        - (spoon-on-table ?s)
+        - (handempty ?h)
+        - (hand-idle ?h)
+        reward: 0
+      - name: failed
+        probability: 0.1
+        restore_start: true
+        effects: []
+        reward: 0
+  hold-cup:
+    parameters:
+    - ?h
+    - ?c
+    duration: 8
+    conditions:
+      at_start:
+      - (hand ?h)
+      - (cup ?c)
+      - (handempty ?h)
+      - (hand-idle ?h)
+      - (not-cup-held ?c)
+      over_all:
+      - (cup-on-table ?c)
+      - (hand-supportable ?c)
+      at_end: []
+    effects:
+      at_start:
+      - (not (handempty ?h))
+      - (not (hand-idle ?h))
+      at_end:
+      - (handempty ?h)
+      - (hand-idle ?h)
+    transition:
+      timing: at_start
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.9
+        effects:
+        - (cup-held ?c)
+        - (not (not-cup-held ?c))
+        completion_effects:
+        - (not (cup-held ?c))
+        - (not-cup-held ?c)
+        reward: 0
+      - name: failed
+        probability: 0.1
+        effects: []
+        completion_effects: []
+        finish_at_start: true
+        reward: 0
+  stir:
+    parameters:
+    - ?h
+    - ?s
+    - ?c
+    duration: 6
+    conditions:
+      at_start:
+      - (hand ?h)
+      - (spoon ?s)
+      - (cup ?c)
+      - (hand-idle ?h)
+      - (cup-idle ?c)
+      - (stir-pending ?c)
+      - (cup-held ?c)
+      over_all:
+      - (holding-spoon ?h ?s)
+      - (cup-on-table ?c)
+      - (cup-held ?c)
+      at_end: []
+    effects:
+      at_start:
+      - (not (hand-idle ?h))
+      - (not (cup-idle ?c))
+      - (not (stir-pending ?c))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.9
+        effects:
+        - (stirred ?c)
+        - (hand-idle ?h)
+        - (cup-idle ?c)
+        reward: 0
+      - name: failed
+        probability: 0.1
+        restore_start: true
+        effects: []
+        reward: 0
+  prepare-napkin:
+    parameters:
+    - ?h
+    - ?c
+    - ?n
+    duration: 3
+    conditions:
+      at_start:
+      - (hand ?h)
+      - (cup ?c)
+      - (handempty ?h)
+      - (hand-idle ?h)
+      - (napkin-pending ?c)
+      - (napkin-supply ?n)
+      - (napkin-supply-idle ?n)
+      over_all: []
+      at_end: []
+    effects:
+      at_start:
+      - (not (handempty ?h))
+      - (not (hand-idle ?h))
+      - (not (napkin-pending ?c))
+      - (not (napkin-supply-idle ?n))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: operated
+        probability: 0.9
+        effects:
+        - (handempty ?h)
+        - (hand-idle ?h)
+        - (napkin-supply-idle ?n)
+        - (when (napkin-stocked ?n) (napkin-ready ?c))
+        - (when (napkin-stocked ?n) (napkin-job-done))
+        - (when (napkin-stocked ?n) (not (napkin-stocked ?n)))
+        - (when (not (napkin-stocked ?n)) (napkin-pending ?c))
+        - (napkin-operated ?c)
+        - (not (napkin-mechanical-failed ?c))
+        reward: 0
+      - name: failed
+        probability: 0.1
+        restore_start: true
+        effects:
+        - (not (napkin-operated ?c))
+        - (napkin-mechanical-failed ?c)
+        reward: 0
+    observation:
+      timing: at_end
+      model: exact_boolean_values
+      fluents:
+      - (napkin-ready ?c)
+      - (napkin-pending ?c)
+      - (napkin-job-done)
+      - (napkin-operated ?c)
+      - (napkin-mechanical-failed ?c)
+  fetch-napkins:
+    parameters:
+    - ?h
+    - ?n
+    - ?p
+    duration: 4
+    conditions:
+      at_start:
+      - (hand ?h)
+      - (napkin-supply ?n)
+      - (napkin-pack ?p)
+      - (pack-in-storage ?p)
+      - (napkin-supply-idle ?n)
+      - (handempty ?h)
+      - (hand-idle ?h)
+      over_all: []
+      at_end: []
+    effects:
+      at_start:
+      - (not (handempty ?h))
+      - (not (hand-idle ?h))
+      - (not (pack-in-storage ?p))
+      - (not (napkin-supply-idle ?n))
+      at_end: []
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.9
+        effects:
+        - (napkin-stocked ?n)
+        - (napkin-supply-idle ?n)
+        - (handempty ?h)
+        - (hand-idle ?h)
+        reward: 0
+      - name: failed
+        probability: 0.1
+        restore_start: true
+        effects: []
+        reward: 0
+  inspect-napkins:
+    parameters:
+    - ?h
+    - ?n
+    duration: 1
+    conditions:
+      at_start:
+      - (hand ?h)
+      - (napkin-supply ?n)
+      - (napkin-supply-idle ?n)
+      - (handempty ?h)
+      - (hand-idle ?h)
+      over_all: []
+      at_end: []
+    effects:
+      at_start:
+      - (not (hand-idle ?h))
+      - (not (napkin-supply-idle ?n))
+      at_end:
+      - (hand-idle ?h)
+      - (napkin-supply-idle ?n)
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: completed
+        probability: 1
+        effects: []
+        reward: 0
+    observation:
+      timing: at_end
+      model: exact_boolean_values
+      fluents:
+      - (napkin-stocked ?n)

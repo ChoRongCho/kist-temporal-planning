@@ -14,9 +14,8 @@ from unittest.mock import patch
 
 CODE = Path(__file__).resolve().parents[1]
 ROOT = CODE.parent
-sys.path.insert(0, str(CODE))
-from benchmark_catalog import PO_BENCHMARKS, FO_BENCHMARKS, BENCHMARK_FOLDERS, benchmark_directory, benchmark_inputs, instance_names
 sys.path.insert(0, str(CODE/'tools'))
+from benchmark_catalog import PO_BENCHMARKS, FO_BENCHMARKS, BENCHMARK_FOLDERS, benchmark_directory, benchmark_inputs, instance_names
 from run_po import stream_process
 
 

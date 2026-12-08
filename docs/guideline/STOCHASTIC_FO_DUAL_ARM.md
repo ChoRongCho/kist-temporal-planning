@@ -69,7 +69,7 @@ napkin-pending = true
 
 ## 현재 구현 범위와 실행
 
-YAML grounding은 `code/09_POMCP_cpp/pomcp_cpp/temporal_input.py`, 실제 전이는 같은 모듈의 C++ `TemporalModel`·`Environment`를 재사용한다. 즉시 종료 결과가 있는 Cafe는 `TEMPORAL_MDP2`, Barman은 기존 `TEMPORAL_MDP1`로 컴파일한다. reader는 이전 MDP/PO version 1과 Tomato의 `TOMATO_PO5`도 계속 읽는다. YAML 형식 이름은 그대로 `temporal-mdp-v1`이다. POMCP의 selection·expansion·backup·rollout 코어는 변경하지 않았다.
+YAML grounding은 `code/02_pomcp/pomcp_cpp/temporal_input.py`, 실제 전이는 같은 모듈의 C++ `TemporalModel`·`Environment`를 재사용한다. 즉시 종료 결과가 있는 Cafe는 `TEMPORAL_MDP2`, Barman은 기존 `TEMPORAL_MDP1`로 컴파일한다. reader는 이전 MDP/PO version 1과 Tomato의 `TOMATO_PO5`도 계속 읽는다. YAML 형식 이름은 그대로 `temporal-mdp-v1`이다. POMCP의 selection·expansion·backup·rollout 코어는 변경하지 않았다.
 
 현재는 **환경 입력 검사와 행동 목록 재생**까지 연결했다. MDP 탐색 planner나 새 rollout을 만들지 않았다. 별도 PO 모델·particle 갱신도 추가하지 않았다. 기존 `__advance__`는 다음 행동 종료/달력/타이머로 이동하며 임의 중간 시각을 선택하는 기능은 그대로 미구현이다.
 

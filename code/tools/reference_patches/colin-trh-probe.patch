@@ -1,0 +1,49 @@
+diff --git a/src/VALfiles/TimSupport.cpp b/src/VALfiles/TimSupport.cpp
+index c0b6195..4867de1 100644
+--- a/src/VALfiles/TimSupport.cpp
++++ b/src/VALfiles/TimSupport.cpp
+@@ -1347,0 +1348,5 @@ struct getConditionally {
++    typedef std::input_iterator_tag iterator_category;
++    typedef Property * value_type;
++    typedef std::ptrdiff_t difference_type;
++    typedef Property ** pointer;
++    typedef Property * reference;
+diff --git a/src/colin/FFSolver.cpp b/src/colin/FFSolver.cpp
+index 7c42f3a..2c40c0d 100755
+--- a/src/colin/FFSolver.cpp
++++ b/src/colin/FFSolver.cpp
+@@ -4795,0 +4796,5 @@ list<FFEvent> * FF::doBenchmark(bool & reachedGoal, list<FFEvent> * oldSoln, con
++        if (std::getenv("KIST_TRH_PROBE_EVENT")) {
++            setenv("KIST_TRH_PROBE_CURRENT_EVENT", std::to_string(i).c_str(), 1);
++        }
++
++
+diff --git a/src/colin/TRH/TRH.cpp b/src/colin/TRH/TRH.cpp
+index 17d4171..415c116 100755
+--- a/src/colin/TRH/TRH.cpp
++++ b/src/colin/TRH/TRH.cpp
+@@ -30 +30 @@ const char * TRH::H_CMD = "./lib/colin-clp";
+-const string TRH::TEMP_FILE_PATH = "/mnt/ramdisk/";//"/tmp/";
++const string TRH::TEMP_FILE_PATH = "./";
+@@ -124,0 +125,8 @@ pair<double, int> TRH::getHeuristic(Planner::ExtendedMinimalState & theState,
++    const char *probe = std::getenv("KIST_TRH_PROBE_EVENT");
++    const char *replay = std::getenv("KIST_TRH_PROBE_CURRENT_EVENT");
++    if (probe && std::string(probe) == (replay ? replay : "0")) {
++        std::cerr << "KIST_TRH_RAW " << probe << " "
++                  << std::setprecision(17) << hVal.first << std::endl;
++        std::exit(EXIT_SUCCESS);
++    }
++
+diff --git a/src/colin/executor/PlanExecutor.cpp b/src/colin/executor/PlanExecutor.cpp
+index 15ba5bd..84db3a8 100644
+--- a/src/colin/executor/PlanExecutor.cpp
++++ b/src/colin/executor/PlanExecutor.cpp
+@@ -0,0 +1 @@
++#include <cstdint>
+@@ -110,2 +111,4 @@ void PlanExecutor::createMinimalSTN(stn::ColinSTNImpl & stn,
+-								if (((aTOc < 0) && (aTOb < 0)) ||
+-									((aTOc >= 0) && (bTOc >= 0))) {
++								if (((reinterpret_cast<std::intptr_t>(aTOc) < 0) &&
++                                 (reinterpret_cast<std::intptr_t>(aTOb) < 0)) ||
++                                ((reinterpret_cast<std::intptr_t>(aTOc) >= 0) &&
++                                 (reinterpret_cast<std::intptr_t>(bTOc) >= 0))) {

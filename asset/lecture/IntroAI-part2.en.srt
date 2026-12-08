@@ -1,0 +1,3106 @@
+1
+00:00:01,620 --> 00:00:06,570
+In the second part of this tutorial,
+I'll focus on modelling problems in PDDL.
+
+2
+00:00:08,500 --> 00:00:16,380
+We'll move from the propositional
+representation in Part 1 to richer
+
+3
+00:00:16,380 --> 00:00:18,570
+models involving time and numbers.
+
+4
+00:00:19,000 --> 00:00:19,890
+We'll look at how to
+
+5
+00:00:21,460 --> 00:00:24,650
+model a specific problem in PDDL and
+
+6
+00:00:26,040 --> 00:00:26,930
+what
+
+7
+00:00:28,220 --> 00:00:32,050
+a planner does to support
+the additional features.
+
+8
+00:00:33,240 --> 00:00:37,930
+So the planning fundamentals, just to
+recap, starting from some initial state,
+
+9
+00:00:38,320 --> 00:00:41,930
+using some actions, we have
+available, we have to reach a goal,
+
+10
+00:00:42,440 --> 00:00:46,130
+we want to do it quickly
+or cheaply or somehow,
+
+11
+00:00:46,140 --> 00:00:50,230
+so there's some quality measure
+there which you have in mind.
+
+12
+00:00:50,420 --> 00:00:53,890
+And the way we model things in the planning...
+
+13
+00:00:54,060 --> 00:00:59,540
+As we saw in Part 1, there are two
+parts: the domain and the problem.
+
+14
+00:00:59,540 --> 00:01:05,950
+The domain stays the same across a class of
+problems. Each problem file describes one instance.
+
+15
+00:01:08,920 --> 00:01:13,910
+So the actual constructs that we use to write a
+planning problem, well in the domain file we have types.
+
+16
+00:01:14,320 --> 00:01:16,430
+So we say we have trucks, we have packages,
+
+17
+00:01:16,760 --> 00:01:21,920
+we have cards, we have oranges, which can be a
+sort of class of food and so on and so forth.
+
+18
+00:01:21,920 --> 00:01:25,400
+So we have a type language
+there. We have predicates,
+
+19
+00:01:25,400 --> 00:01:29,130
+which allow us to define relationships
+between these typed objects.
+
+20
+00:01:29,300 --> 00:01:33,970
+And we have functions, which are
+numeric quantities in the world.
+
+21
+00:01:36,790 --> 00:01:40,040
+We can also have constants such
+as north, south, east and west.
+
+22
+00:01:40,290 --> 00:01:44,240
+Those appear across instances, so
+they can go in the domain file.
+
+23
+00:01:46,400 --> 00:01:52,400
+The domain defines the types, and the
+problem file specifies the typed objects,
+
+24
+00:01:52,400 --> 00:01:57,450
+the particular trucks or
+packages in the instance.
+
+25
+00:01:59,000 --> 00:02:01,650
+In the problem file, we then
+will have the initial state,
+
+26
+00:02:01,740 --> 00:02:08,220
+which is some predicates and some function
+values specified using these typed objects.
+
+27
+00:02:08,220 --> 00:02:13,140
+So this is where the propositions come in,
+so we define some propositions and the class
+
+28
+00:02:13,140 --> 00:02:17,250
+of the propositions that we define are those
+which use our predicates and use our type objects.
+
+29
+00:02:19,090 --> 00:02:24,290
+The domain file also has
+action templates. For example,
+
+30
+00:02:24,290 --> 00:02:27,520
+we can load a package onto a truck
+if the two are at the same location.
+
+31
+00:02:28,240 --> 00:02:34,560
+For a particular problem, we instantiate the
+template with the objects in that problem. This gives
+
+32
+00:02:34,560 --> 00:02:40,440
+a ground action with particular
+propositions as preconditions and
+
+33
+00:02:40,440 --> 00:02:52,590
+effects.
+
+34
+00:02:53,950 --> 00:02:56,520
+And then the final thing in
+the problem file is the goal.
+
+35
+00:02:56,630 --> 00:03:03,270
+So we would take it from this initial state to that
+goal using the action defined by these templates
+
+36
+00:03:03,270 --> 00:03:06,040
+and using these other objects in the world.
+
+37
+00:03:06,720 --> 00:03:10,830
+And the other thing in the problem file
+is the metrics or our quality measure.
+
+38
+00:03:10,900 --> 00:03:12,910
+So this doesn't actually need to be the same.
+
+39
+00:03:13,340 --> 00:03:17,770
+In different problem piles in the same domain you
+can have, for instance, if you're doing logistics,
+
+40
+00:03:17,840 --> 00:03:23,060
+in some problems you might be concerned about
+minimising the total length of the time it took to do
+
+41
+00:03:23,060 --> 00:03:26,870
+things. In other problems you might have a
+cost measure to do with fuel consumption.
+
+42
+00:03:26,960 --> 00:03:30,850
+In other problems you might be trying to minimise
+the number of different trucks you have to use,
+
+43
+00:03:30,920 --> 00:03:33,310
+for instance, if you're doing
+resource constraint planning.
+
+44
+00:03:33,400 --> 00:03:39,370
+So you can change all this stuff
+and keep the domain stuff the same.
+
+45
+00:03:40,820 --> 00:03:44,670
+So here's an example of, it's
+a nice problem, which is,
+
+46
+00:03:45,140 --> 00:03:49,750
+it's nice in many ways, but what I've
+been to the purposes of this tutorial,
+
+47
+00:03:50,140 --> 00:03:56,300
+this only needs the sort of PDDL and the sort of
+planning models which you saw in the first half of this
+
+48
+00:03:56,300 --> 00:04:03,340
+tutorial. It's called the Scanalyzer domain,
+and it comes from a paper from ICAPS 2010,
+
+49
+00:04:03,530 --> 00:04:08,520
+where it's looking at managing the
+operations of the greenhouse using a planner.
+
+50
+00:04:08,790 --> 00:04:13,780
+So we have this large hydroponic greenhouse,
+where on the right-hand side here,
+
+51
+00:04:13,790 --> 00:04:19,980
+we have the batches of plants are on conveyor
+belts, so A, B, C, D, E, F, and we have those.
+
+52
+00:04:20,700 --> 00:04:23,210
+Indicate the directions in
+which your conveyor belts move.
+
+53
+00:04:23,240 --> 00:04:27,230
+So these at the top will move to the left, and
+these at the bottom will move to the right.
+
+54
+00:04:27,600 --> 00:04:32,990
+And then the ones at the side, you can see sort
+of form a circuit which goes round and clockwise.
+
+55
+00:04:34,390 --> 00:04:38,810
+If you move a batch of plants around
+it clockwise, over here to the left,
+
+56
+00:04:38,810 --> 00:04:44,010
+it goes into what's called the imaging area. So we
+can take images of the plants to measure things like
+
+57
+00:04:44,010 --> 00:04:47,920
+chlorophyll levels, to measure how well
+they're growing and so on and so forth.
+
+58
+00:04:48,310 --> 00:04:53,820
+So you can do essentially large-scale scientific
+evaluation of different crop production methods,
+
+59
+00:04:53,830 --> 00:04:58,250
+or if you're actually trying to grow crops, then
+you can monitor how they're developing over time,
+
+60
+00:04:58,250 --> 00:05:02,910
+maybe you need to tweak the nutritions. Which
+are going into the hydroponic substances.
+
+61
+00:05:04,960 --> 00:05:08,490
+And this is actually a real product.
+
+62
+00:05:08,840 --> 00:05:12,280
+So this is, as you can see, this is the
+greenhouse that was on the previous slide.
+
+63
+00:05:12,280 --> 00:05:18,590
+We have three sets of conveyors here. And we have
+three sets of conveyors from here on the right.
+
+64
+00:05:18,960 --> 00:05:24,270
+So here we have the plants on the conveyor
+belt. And they're moving around there.
+
+65
+00:05:25,010 --> 00:05:29,780
+And you can see, that's the screenshot I took, so
+they're moving around the south side ring here,
+
+66
+00:05:30,050 --> 00:05:33,640
+so that's, if you remember, that was
+the first batch F on the bottom there,
+
+67
+00:05:33,710 --> 00:05:35,640
+so that's now moving around anti-clockwise.
+
+68
+00:05:35,930 --> 00:05:39,820
+You can see, the greenhouse has all the
+necessary equipment, it needs to be monitored,
+
+69
+00:05:40,090 --> 00:05:42,520
+such as RFID tags and things like that.
+
+70
+00:05:44,040 --> 00:05:47,740
+So they're all individually labelled,
+they're done within batches,
+
+71
+00:05:47,740 --> 00:05:51,940
+but they're individually labelled just to make sure
+you know which plant we've measured and so on and so
+
+72
+00:05:51,940 --> 00:05:58,910
+forth. Then they go into this imaging area,
+one at once, so they go in there, they're
+
+73
+00:06:01,990 --> 00:06:07,270
+fixed into place, and then some
+sort of complex analysis is done.
+
+74
+00:06:07,270 --> 00:06:11,420
+So it's proper high tech
+stuff here, and the planning.
+
+75
+00:06:11,870 --> 00:06:17,090
+The problem is essentially how do we move these
+plants around in order to be able to monitor their
+
+76
+00:06:17,090 --> 00:06:22,140
+growth. So we need to analyze the plants, and
+we have this arrangement of conveyor belts,
+
+77
+00:06:22,210 --> 00:06:27,130
+how do we actually then shuffle the
+plants around so they've all been imaged,
+
+78
+00:06:27,130 --> 00:06:31,430
+so they've all passed through this imaging area,
+and then we ought to get them back to where they
+
+79
+00:06:31,430 --> 00:06:33,940
+started, so we have these
+consistent growth conditions.
+
+80
+00:06:35,550 --> 00:06:40,880
+If we wanted to model this as a planning problem,
+well, what types and predicates are we going to use?
+
+81
+00:06:40,890 --> 00:06:45,100
+So the standard, fundamentals, well, we have conveyor
+belts, so we're going to call those segments.
+
+82
+00:06:45,170 --> 00:06:50,360
+So you can imagine we have six
+segments, A, B, C, D, F in our problem.
+
+83
+00:06:51,320 --> 00:06:53,720
+And we have the batches
+of the plants in there.
+
+84
+00:06:53,720 --> 00:06:58,540
+As I mentioned briefly, as an operational constraint,
+we need to move plants a batch at a time.
+
+85
+00:06:58,540 --> 00:07:03,250
+So we move everything off one conveyor belt from
+where it is to somewhere else in the greenhouse.
+
+86
+00:07:05,000 --> 00:07:09,790
+What predicates are we going to use? Well,
+a batch of plants is on a given segment.
+
+87
+00:07:09,960 --> 00:07:14,350
+So it's just like in the blocks roll domain,
+where a block will be on another block.
+
+88
+00:07:15,830 --> 00:07:21,100
+A batch of plants is on a segment. So a batch
+of plants as a whole is on some conveyor.
+
+89
+00:07:22,680 --> 00:07:27,710
+And we also have an etiquette to say whether
+or not a batch of plants is being analysed.
+
+90
+00:07:29,920 --> 00:07:34,800
+And then to link together these segments,
+we have these things called cycles.
+
+91
+00:07:34,800 --> 00:07:41,700
+I'll illustrate those with an example. So this is the
+initial statement. And we have several cycles here.
+
+92
+00:07:42,270 --> 00:07:45,040
+And if we go back to the study we
+started with at the bottom right.
+
+93
+00:07:45,730 --> 00:07:49,530
+Each opportunity we have to
+move these plants, for instance,
+
+94
+00:07:49,530 --> 00:07:53,700
+we can move all of these plants from
+A down to the left and then down here.
+
+95
+00:07:53,930 --> 00:07:56,040
+And then we can push them onto this.
+
+96
+00:07:56,390 --> 00:08:00,500
+D, but when we're doing that, then the
+plants which are on D have to go somewhere,
+
+97
+00:08:00,610 --> 00:08:05,470
+so they will come back up here, and they will take
+place for ones with A. So that's the sort of swapping
+
+98
+00:08:05,470 --> 00:08:10,580
+operation you can do. So any pair on here where we
+have one going to the left and one going to the right,
+
+99
+00:08:11,090 --> 00:08:15,580
+well that leads to the cycle here. You can
+see these enumerate all the possibilities.
+
+100
+00:08:16,260 --> 00:08:22,240
+And then we have this one cycle of analysis that's
+a special case, which is A to F. Because remember,
+
+101
+00:08:22,240 --> 00:08:26,100
+if you push something from A, it goes to
+the left, it goes to the imaging area,
+
+102
+00:08:26,100 --> 00:08:28,860
+and it comes back into the
+bottom of F. And of course,
+
+103
+00:08:28,860 --> 00:08:33,650
+anything that was on F will have gone back to
+the side here, back up, and then gone to A.
+
+104
+00:08:34,520 --> 00:08:36,810
+So the goal of the task is
+
+105
+00:08:38,390 --> 00:08:42,830
+saving. Not the goal yet. So this is the
+initial state of the initial position.
+
+106
+00:08:43,000 --> 00:08:46,670
+So batch one of plants on conveyor belt A,
+
+107
+00:08:47,120 --> 00:08:50,670
+batch two of plants on conveyor
+belt B, and so on and so forth.
+
+108
+00:08:51,740 --> 00:08:56,780
+The term Amanda mentioned in part one of this
+tutorial was static facts of either things which never
+
+109
+00:08:56,780 --> 00:09:01,280
+change. So we never change the
+actual mechanics of the greenhouse.
+
+110
+00:09:01,350 --> 00:09:05,560
+We never change which direction the conveyor
+belts can go and so on and so forth.
+
+111
+00:09:05,870 --> 00:09:09,650
+So those factors are static. But
+where things are, that's not static.
+
+112
+00:09:09,650 --> 00:09:11,630
+So that's essentially what
+the planner's playing with.
+
+113
+00:09:11,630 --> 00:09:17,970
+It's moving these things around and it's going to add
+some analysed factors as well to note where things
+
+114
+00:09:17,970 --> 00:09:19,220
+include the imaging area.
+
+115
+00:09:20,410 --> 00:09:24,620
+So the actions, well, the simplest
+action is just swap two things around.
+
+116
+00:09:25,310 --> 00:09:30,120
+So we have some, we have, this is called
+Rotate, so it swaps two batches of plants.
+
+117
+00:09:30,430 --> 00:09:34,590
+It takes some typed parameters, so we have
+some segments, so some conveyor belts,
+
+118
+00:09:34,590 --> 00:09:35,820
+and we have some plants.
+
+119
+00:09:36,890 --> 00:09:40,280
+And two batches of plants
+have to be on those conveyors.
+
+120
+00:09:41,670 --> 00:09:46,090
+And we have to have this cycle
+relationship between those two segments.
+
+121
+00:09:46,090 --> 00:09:49,870
+So it has to be one going to the left
+and one conveyor going to the right.
+
+122
+00:09:49,870 --> 00:09:54,910
+So we have to be able to swap them down. If we
+apply this action, essentially we do this swap.
+
+123
+00:09:55,760 --> 00:10:03,460
+So batch 2 is no longer on segment 2, and
+afterwards batch 1 is on segment 2 and vice versa.
+
+124
+00:10:03,460 --> 00:10:09,150
+So you can see we essentially swap, so batch 1
+moves from segment 1 to segment 2 and vice versa.
+
+125
+00:10:09,820 --> 00:10:14,000
+And then this thing here at the bottom, I'll
+come back to this in a minute, but you know,
+
+126
+00:10:14,000 --> 00:10:18,470
+but we've said this operation
+has some nominal cost of one.
+
+127
+00:10:18,760 --> 00:10:23,140
+And in this problem, they mean it
+takes, essentially, it's one time unit.
+
+128
+00:10:23,140 --> 00:10:27,220
+We're trying to do things quickly. So you can
+say, well, this is going to take one time unit,
+
+129
+00:10:27,220 --> 00:10:30,620
+so our cost measure is going to be,
+it's going to be timely to say,
+
+130
+00:10:30,620 --> 00:10:33,010
+we're going to increase our cost by one.
+
+131
+00:10:35,880 --> 00:10:40,870
+Our action that actually analyzes the plans, it's
+based on the similar to the one on the previous slide,
+
+132
+00:10:41,080 --> 00:10:45,690
+but instead of just having cycle two,
+we have cycle two with analysis.
+
+133
+00:10:45,740 --> 00:10:51,610
+So it has to be a swap, where if you swap the amount,
+they will pass through the imaging area on the way.
+
+134
+00:10:51,740 --> 00:10:55,230
+So there's only one of these in this problem,
+there's A at the top and F on the bottom,
+
+135
+00:10:55,780 --> 00:10:57,990
+and we swap A and F, then...
+
+136
+00:10:58,130 --> 00:11:02,380
+B, what was on A, we'll get moved to the left,
+and we'll come down through the imaging area,
+
+137
+00:11:02,430 --> 00:11:08,460
+and we'll come back on the bottom. Now,
+if we do this, well, two things to notice.
+
+138
+00:11:08,570 --> 00:11:13,100
+First, we get this analysed pack, so
+we've now analysed that batch of plants.
+
+139
+00:11:13,770 --> 00:11:16,260
+And second thing is this has cost three.
+
+140
+00:11:16,330 --> 00:11:22,010
+So this is more work than just swapping two batches
+around because you've got to allow time to remember
+
+141
+00:11:22,010 --> 00:11:26,660
+the radio, you've got to lift all those plants up,
+take images off and get the lighting right and so on.
+
+142
+00:11:26,990 --> 00:11:29,760
+So that takes more time than just
+doing a swap until you compare that.
+
+143
+00:11:32,880 --> 00:11:38,770
+So our goal, so moving from our initial state,
+using these actions, what are we trying to do?
+
+144
+00:11:39,200 --> 00:11:41,350
+Well, we're trying to
+have everything analysed.
+
+145
+00:11:41,870 --> 00:11:45,040
+And then we're trying to return things
+back to their initial positions.
+
+146
+00:11:45,210 --> 00:11:50,280
+Now, if you didn't care about this latter
+part, you just have a goal, which is to say,
+
+147
+00:11:50,410 --> 00:11:55,250
+we've analysed everything. So this second
+part, returning to initial positions,
+
+148
+00:11:55,250 --> 00:11:58,620
+it's an extra complication. So
+what you might see plans doing,
+
+149
+00:11:59,090 --> 00:12:02,280
+if we were to find plans,
+just name them, EASSS Baywood.
+
+150
+00:12:02,680 --> 00:12:06,670
+How to do some cycles, do
+some cycles with analysis,
+
+151
+00:12:07,120 --> 00:12:09,790
+and then at the end of the plan,
+having analyzed everything,
+
+152
+00:12:10,160 --> 00:12:12,470
+just finish off with two
+or three extra cycles,
+
+153
+00:12:12,540 --> 00:12:16,830
+just to swap things around to get them
+back into the order in which they started.
+
+154
+00:12:18,990 --> 00:12:23,850
+And because we have... This text line
+written at the bottom of our problem file,
+
+155
+00:12:23,850 --> 00:12:29,360
+which says we've gone to our metric. Our quality
+measure is to minimize the total cost of the plan.
+
+156
+00:12:29,710 --> 00:12:34,920
+Remember, rotating two segments, so
+swapping two segments at a cost one.
+
+157
+00:12:35,390 --> 00:12:38,060
+Rotating and analyzing two
+segments at a cost three.
+
+158
+00:12:38,310 --> 00:12:43,480
+So more or less, if possible, the
+plan is going to prefer to use
+
+159
+00:12:43,940 --> 00:12:47,510
+Rotate actions, so there's
+this 3 to 1 ratio there.
+
+160
+00:12:47,580 --> 00:12:52,010
+If there's two ways of doing things, then
+it's going to go for the one with the rotate,
+
+161
+00:12:52,180 --> 00:12:54,210
+rather than rotate and analyse.
+
+162
+00:12:56,270 --> 00:13:03,600
+So, I have a surf planner, and I've got this nice
+little screen plan here, and exactly as I've suggested,
+
+163
+00:13:03,870 --> 00:13:06,240
+it starts by doing some analysis operations.
+
+164
+00:13:06,720 --> 00:13:10,690
+To do the other analysis operation, it
+ends up having to do some rotations,
+
+165
+00:13:11,400 --> 00:13:15,250
+so you have to sort things around a bit, then it
+can do some more analysis, and so on and so forth.
+
+166
+00:13:15,820 --> 00:13:18,970
+This is the last analysis action here.
+
+167
+00:13:19,420 --> 00:13:23,830
+So at a time 0.010, it does
+our last analysis action,
+
+168
+00:13:24,420 --> 00:13:31,310
+and then after that, to get things back to where it
+started, it's got to do some rotation actions there.
+
+169
+00:13:32,110 --> 00:13:39,850
+So this analysis action will lead to some
+batch of plants ending up on second F,
+
+170
+00:13:39,900 --> 00:13:45,810
+but that batch of plants didn't start at second
+F, we got to do the extra rotate to essentially,
+
+171
+00:13:45,920 --> 00:13:48,260
+it's a bit like working with
+a sliding block possibly,
+
+172
+00:13:48,260 --> 00:13:53,290
+got to push links from one conveyor belt onto
+another to get everything back to where it started.
+
+173
+00:13:56,240 --> 00:13:59,050
+Well, does this stuff actually work?
+
+174
+00:13:59,120 --> 00:14:05,090
+We have questions, some people ask questions after
+the first tutorial about the performance of planners.
+
+175
+00:14:05,220 --> 00:14:11,790
+So this is a table comparing various relaxation-based
+plans, so delete relaxation-based planners,
+
+176
+00:14:12,080 --> 00:14:17,130
+from the International Planning Competition,
+so IPC, and just comparing those two.
+
+177
+00:14:18,080 --> 00:14:24,350
+Essentially, a plan-like approach that had been
+written by hand, so an inadmissible heuristic,
+
+178
+00:14:24,400 --> 00:14:29,130
+which just works on this one problem, so something
+a bit like Manhattan distance, you might imagine,
+
+179
+00:14:29,160 --> 00:14:32,250
+which just works on the
+15 puzzle or the 8 puzzle.
+
+180
+00:14:32,700 --> 00:14:35,110
+Well, you can write a heuristic
+that just works on the Scanalyzer,
+
+181
+00:14:35,180 --> 00:14:37,770
+and you're going to use it with A*.
+
+182
+00:14:38,490 --> 00:14:43,960
+So if we look at this table here, and we
+look at the quality of the plans produced,
+
+183
+00:14:43,990 --> 00:14:48,260
+so this is the cost of the plans. Well, you can
+see depending on the layout of the greenhouse,
+
+184
+00:14:48,890 --> 00:14:51,550
+in layout one, it's neck and neck.
+
+185
+00:14:51,550 --> 00:14:57,050
+There's no difference between using a domain-specific
+solver and using a plan from the planning
+
+186
+00:14:57,050 --> 00:15:00,330
+competition. Over here in layout two,
+
+187
+00:15:00,670 --> 00:15:07,440
+Well, the domain-specific solver has the edge in
+terms of the quality up to size 16 of the problem,
+
+188
+00:15:07,730 --> 00:15:10,600
+but then it stops working whereas
+the planner continues going.
+
+189
+00:15:11,870 --> 00:15:19,660
+And then over here, on the far right in layout
+4, you can see that this planner on size 8
+
+190
+00:15:20,000 --> 00:15:27,390
+The planner is able to get a cost of 30, whereas for
+the main specific solver, it had a quality of 32.
+
+191
+00:15:27,540 --> 00:15:30,610
+And that's because it's using
+an inadmissible heuristic,
+
+192
+00:15:30,640 --> 00:15:33,840
+so it's not guaranteeing that
+it will find the optimal plan.
+
+193
+00:15:33,840 --> 00:15:37,270
+So these little stars mean it was
+optimal, so you can see in this case,
+
+194
+00:15:37,300 --> 00:15:43,140
+because it's not using an inadmissible heuristic,
+it's finished, it's returned a solution,
+
+195
+00:15:43,140 --> 00:15:47,620
+but that solution isn't optimal. And we
+know it's definitely not optimal because A,
+
+196
+00:15:47,630 --> 00:15:53,540
+a planner has found a better one, and B, an
+optimal planner has found a solution, in this case,
+
+197
+00:15:53,570 --> 00:15:58,320
+the re-looking paper. That lets us know
+that that is indeed the best possible plan.
+
+198
+00:15:58,860 --> 00:16:03,850
+You can see these larger ones at the bottom
+right-hand corner of the table, this triangle here,
+
+199
+00:16:04,280 --> 00:16:09,070
+these numbers don't have stars by them,
+so these haven't been proved as optimal.
+
+200
+00:16:09,240 --> 00:16:11,970
+It may be that, for instance, in layout 4,
+
+201
+00:16:12,740 --> 00:16:18,540
+Size 24, there is a solution of cost better
+than 128, but with the plans we have,
+
+202
+00:16:18,540 --> 00:16:22,050
+128 is the best we've managed to find so far.
+
+203
+00:16:22,460 --> 00:16:30,200
+Maybe it might be optimal, but proving optimality is
+much harder than finding a plan which happens to be
+
+204
+00:16:30,200 --> 00:16:35,510
+optimal. You've got to do an extra proof step in
+there. So it might be optimal, we don't know yet.
+
+205
+00:16:36,610 --> 00:16:37,500
+That's
+
+206
+00:16:39,010 --> 00:16:43,800
+the Scanalyzer domain. The key point is that
+it just needs the PDDL we've already seen.
+
+207
+00:16:43,800 --> 00:16:46,400
+[Question.] Size refers to
+
+208
+00:16:50,450 --> 00:16:58,140
+the number of batches and conveyors. We add conveyors
+in pairs, one at the top and one at the bottom.
+
+209
+00:16:58,350 --> 00:17:00,960
+There's initially one batch per conveyor.
+
+210
+00:17:02,480 --> 00:17:05,350
+Everything starts fully loaded,
+there's no slack in the system,
+
+211
+00:17:05,540 --> 00:17:08,030
+because we want to get as many
+plants into there as possible.
+
+212
+00:17:08,720 --> 00:17:15,010
+Remember different layouts are, so I've shown one
+layout where you have the imaging area on the left,
+
+213
+00:17:15,120 --> 00:17:17,870
+you might imagine you could have
+an imaging area in the middle,
+
+214
+00:17:17,900 --> 00:17:20,060
+and then have sets of
+conveyors either side of that,
+
+215
+00:17:20,060 --> 00:17:22,830
+so you can do different layouts
+and that's what they are there.
+
+216
+00:17:25,850 --> 00:17:32,410
+Okay, so Scanalyzer, it shows that actually sometimes
+you just need simple planning languages based on
+
+217
+00:17:32,410 --> 00:17:36,040
+propositions, essentially
+predicate-based logic.
+
+218
+00:17:36,430 --> 00:17:38,950
+And if you can get away with using that,
+
+219
+00:17:38,950 --> 00:17:42,960
+that gives you a model which is realistic
+enough to be able to solve your problem.
+
+220
+00:17:43,130 --> 00:17:46,660
+By all means do that because you have
+plenty of planners to choose from.
+
+221
+00:17:46,850 --> 00:17:52,220
+A lot of essentially fundamental planning
+research looks at these propositional problems.
+
+222
+00:17:53,430 --> 00:17:56,940
+But sometimes we need more than that.
+
+223
+00:17:57,250 --> 00:18:03,040
+So sometimes we can't write a model which is exactly
+what we want by referring just to propositions.
+
+224
+00:18:04,040 --> 00:18:10,010
+And one way in which we can extend
+PDDL is by adding numbers to it.
+
+225
+00:18:11,180 --> 00:18:12,070
+A precondition
+
+226
+00:18:15,060 --> 00:18:21,980
+can be a fact, or it can be a comparison
+involving numeric variables that we store
+
+227
+00:18:21,980 --> 00:18:25,210
+in the state alongside the propositions.
+
+228
+00:18:25,320 --> 00:18:32,350
+Let's start with the examples
+at the bottom of the slide.
+
+229
+00:18:32,780 --> 00:18:39,840
+So we might say that the amount of fuel we have is
+greater than or equal to five times the distance
+
+230
+00:18:39,840 --> 00:18:46,180
+between two places. So say this was the number
+of litres of fuel we're going to use per hundred
+
+231
+00:18:46,180 --> 00:18:50,830
+kilometres, and this is how many hundred
+kilometres there are from one place to another.
+
+232
+00:18:51,280 --> 00:18:54,110
+But essentially that's saying we have
+enough fuel to make that journey.
+
+233
+00:18:55,210 --> 00:18:57,940
+Or we might say we have a
+truck and we have some barrier,
+
+234
+00:18:58,070 --> 00:19:01,270
+and then to be able to move
+the truck into the depot,
+
+235
+00:19:01,270 --> 00:19:04,520
+then the height of the truck has to be less
+than equal to the height of the barrier.
+
+236
+00:19:05,210 --> 00:19:09,610
+Or at the bottom here, let's say we ought to ship
+an order to a customer and they've ordered three
+
+237
+00:19:09,610 --> 00:19:15,130
+widgets, but we might say the number of widgets we
+have produced is greater than equal to three for us
+
+238
+00:19:15,130 --> 00:19:18,420
+to be able to then ship
+it. So in a general form,
+
+239
+00:19:19,570 --> 00:19:23,700
+PDDL numeric preconditions
+comprise some comparison operator,
+
+240
+00:19:24,090 --> 00:19:27,400
+so here for instance greater than
+equal to, less than or equal to,
+
+241
+00:19:27,930 --> 00:19:31,840
+or it could be greater than or less
+than, or this straightforward equality.
+
+242
+00:19:32,820 --> 00:19:38,570
+And then a left-hand side and a right-hand
+side is specified for that comparison operator.
+
+243
+00:19:39,100 --> 00:19:42,510
+Now because PDDL is written in in prefix form,
+
+244
+00:19:43,470 --> 00:19:47,320
+It looks like they're both on the right-hand side,
+but you can imagine that it was an infix form.
+
+245
+00:19:47,370 --> 00:19:53,120
+Here, the left-hand side is fuel, and the
+right-hand side is five times the distance from two.
+
+246
+00:19:53,930 --> 00:20:00,270
+And then these components, which are on the left
+and right-hand side, we can use plus, minus, times,
+
+247
+00:20:00,270 --> 00:20:05,340
+and divide. So there's no totometric
+operators there. There's no square root.
+
+248
+00:20:05,390 --> 00:20:09,240
+There's no sine, cos, so on and so forth.
+
+249
+00:20:10,070 --> 00:20:15,580
+This is the language for
+numeric preconditions.
+
+250
+00:20:24,280 --> 00:20:29,240
+We also need to change variables,
+so we have numeric effects.
+
+251
+00:20:29,240 --> 00:20:36,070
+For example, increasing total-cost by one
+or by three is a simple numeric effect.
+
+252
+00:20:36,430 --> 00:20:41,620
+In general, we can say numeric effect comprises
+some variable they're going to change.
+
+253
+00:20:42,280 --> 00:20:46,340
+How are they going to change it? So the
+keywords, language keywords are things like,
+
+254
+00:20:46,340 --> 00:20:50,460
+we're going to assign it some value, or
+we're going to increase its value, which is,
+
+255
+00:20:50,460 --> 00:20:55,710
+it's like doing plus equals in Java
+or C, or we can decrease its value,
+
+256
+00:20:55,820 --> 00:20:59,590
+we can multiply it by some amount,
+we can divide it by some amount.
+
+257
+00:21:00,470 --> 00:21:04,120
+Once we've specified the
+variable and the update operator,
+
+258
+00:21:04,370 --> 00:21:10,760
+we specify the expression that gives
+the value to use in the update.
+
+259
+00:21:11,300 --> 00:21:16,950
+We're going to decrease the amount of fuel by five
+times the distance between one place and another.
+
+260
+00:21:17,280 --> 00:21:21,750
+You'll know this is essentially paired with
+the precondition on the previous slide.
+
+261
+00:21:21,760 --> 00:21:26,780
+So the previous slide I said the amount of fuel
+we have is greater than or equal to five times
+
+262
+00:21:26,780 --> 00:21:32,420
+the distance from two. We can then have that as
+a precondition of an action and then as an effect
+
+263
+00:21:32,420 --> 00:21:35,030
+of the action say we're going to
+then decrease the amount of fuel.
+
+264
+00:21:35,060 --> 00:21:38,350
+It's more or less that precondition saying
+The precondition says we have enough fuel.
+
+265
+00:21:38,640 --> 00:21:40,830
+The effect records that applying
+the action uses that fuel.
+
+266
+00:21:43,410 --> 00:21:47,930
+Think about number of widgets, we can have an
+action that will increase the number of widgets by
+
+267
+00:21:47,930 --> 00:21:53,340
+the capacity of some production machine, or if we
+have some battery, which we're doing, for instance,
+
+268
+00:21:53,370 --> 00:21:58,800
+some Martian burning planning, we might have
+some action for recharging and sunlight,
+
+269
+00:21:59,010 --> 00:22:04,290
+but at the end of it, we'd say we're going to assign
+the battery charge back up to the maximum capacity
+
+270
+00:22:04,290 --> 00:22:07,350
+of the battery. So these are
+our three sorts of operators.
+
+271
+00:22:07,740 --> 00:22:13,630
+They all take some variable they're going to update,
+so fuel, number of widgets, or battery charge,
+
+272
+00:22:13,820 --> 00:22:16,470
+and they all state how
+they're going to be updated.
+
+273
+00:22:16,540 --> 00:22:19,430
+So it can be some functions,
+so five times distance,
+
+274
+00:22:19,580 --> 00:22:24,850
+or it can just be whatever the value some other
+variable happens to hold in the current state.
+
+275
+00:22:26,420 --> 00:22:29,450
+Now I said in principle, it
+was a bit of a weasel word.
+
+276
+00:22:29,640 --> 00:22:34,410
+In practice, most planners assume that
+we're working with linear formulas,
+
+277
+00:22:34,440 --> 00:22:36,910
+so we're written in linear normal form.
+
+278
+00:22:37,060 --> 00:22:44,780
+In other words, the preconditions we say
+that some weighted sum of the variable values
+
+279
+00:22:44,780 --> 00:22:51,910
+in the current state is either greater than or
+equal to or equal to some real valued constant.
+
+280
+00:22:52,630 --> 00:22:56,230
+So we assume that preconditions
+can be translated into LNF.
+
+281
+00:22:56,230 --> 00:22:59,750
+You don't necessarily have to
+write them in LNF in the planner,
+
+282
+00:22:59,750 --> 00:23:05,560
+but we assume they can be translated into LNF. It's
+a fairly easy process to automate if it can be done.
+
+283
+00:23:07,010 --> 00:23:11,960
+Similarly, we assume that effects on
+linear, and to guarantee linearity,
+
+284
+00:23:12,210 --> 00:23:19,280
+we straightaway say you can't do the multiply by some
+constant, or divide by some constant, for instance.
+
+285
+00:23:19,760 --> 00:23:22,310
+We restrict effects to increasing, decreasing,
+
+286
+00:23:24,100 --> 00:23:26,500
+or assigning a value.
+
+287
+00:23:26,500 --> 00:23:29,790
+The expression used in the update is linear:
+
+288
+00:23:38,050 --> 00:23:41,540
+a weighted sum of the current
+variable values plus a constant.
+
+289
+00:23:41,800 --> 00:23:48,560
+So everything on the previous slide conveniently
+enough can be written in this form and it's an easy
+
+290
+00:23:48,560 --> 00:23:49,790
+enough process to automate.
+
+291
+00:23:51,470 --> 00:23:54,980
+So here's an example problem
+where we need numbers.
+
+292
+00:23:55,380 --> 00:24:01,740
+And it's quite compelling being based in London and
+working with computers which notoriously need a fair
+
+293
+00:24:01,740 --> 00:24:07,120
+amount of power to keep them going. So this is a
+map of the UK if you're wondering what the country
+
+294
+00:24:07,120 --> 00:24:10,890
+you're in looks like at the
+moment. And London is here.
+
+295
+00:24:11,340 --> 00:24:14,210
+And from a power distribution point of view,
+
+296
+00:24:14,700 --> 00:24:19,590
+London's quite interesting because there's
+very little power generation in London.
+
+297
+00:24:19,810 --> 00:24:24,120
+All the power generation is around London.
+You can see these blue lines here.
+
+298
+00:24:24,330 --> 00:24:30,020
+These are all power transmission lines. And
+you can see it's kind of a radial structure.
+
+299
+00:24:30,230 --> 00:24:35,780
+The power generation is all somewhere around London.
+So out of the city where the land's a bit cheaper.
+
+300
+00:24:36,710 --> 00:24:41,280
+And then there's all power lines which come
+into the capital to supply power to it.
+
+301
+00:24:42,800 --> 00:24:47,950
+The example is Grendon substation,
+
+302
+00:24:51,160 --> 00:24:53,830
+northwest of London.
+
+303
+00:24:56,700 --> 00:24:58,730
+Power comes in from several sources.
+
+304
+00:24:58,820 --> 00:25:05,370
+The substation has equipment we can operate.
+
+305
+00:25:06,040 --> 00:25:13,100
+Well the task of planning is to operate that equipment
+so that the voltage coming into London lies within
+
+306
+00:25:13,100 --> 00:25:15,170
+some acceptable range.
+
+307
+00:25:15,380 --> 00:25:19,910
+So say nominally the overhead
+voltage lines run at 132 kilovolts,
+
+308
+00:25:19,960 --> 00:25:27,100
+then we operate the equipment in the substation such
+that that voltage coming out is 132 kilovolts plus
+
+309
+00:25:27,100 --> 00:25:33,690
+or minus 5%. In terms of use in the
+industry is that we normalise by 132,
+
+310
+00:25:33,740 --> 00:25:41,370
+and we say we've gone through between 0.95 and 1.05
+per unit volt, so you normalise everything to 1,
+
+311
+00:25:41,380 --> 00:25:45,750
+and so we're in the range plus
+or minus 5%, so 0.95 to 1.05.
+
+312
+00:25:47,420 --> 00:25:52,830
+The thing which makes it an interesting problem
+is that our electricity demand is not constant.
+
+313
+00:25:53,020 --> 00:25:58,900
+If electricity demand is the same, you dispel the
+power generation plants to roughly what you need
+
+314
+00:25:58,900 --> 00:26:01,130
+and sit back and enjoy.
+
+315
+00:26:01,990 --> 00:26:07,670
+In the UK, we have this slightly off phenomenon for
+people who might have travelled from further away
+
+316
+00:26:07,670 --> 00:26:14,320
+that we use a lot more power in winter than we do
+in summer. So this is the worst case for winter.
+
+317
+00:26:14,410 --> 00:26:17,260
+This is the best case for
+summer in terms of power demand.
+
+318
+00:26:17,330 --> 00:26:20,980
+And you can see there's a factor
+of two or so difference there.
+
+319
+00:26:21,010 --> 00:26:23,760
+And it's because we need heating in winter.
+
+320
+00:26:26,420 --> 00:26:31,360
+I was working with a colleague in Arizona who took
+a lot of this because their power demands go up
+
+321
+00:26:31,360 --> 00:26:36,440
+in summer because of all the air conditioning. So it's
+a slightly opposite situation to what you might be
+
+322
+00:26:36,440 --> 00:26:40,770
+used to, but actually at the moment the air
+conditioning in buildings do very nicely indeed.
+
+323
+00:26:41,530 --> 00:26:44,620
+So given the fact that the
+demand varies across today,
+
+324
+00:26:45,350 --> 00:26:49,200
+we need to come up with a plan
+that as this demand changes,
+
+325
+00:26:49,390 --> 00:26:56,410
+we'll operate the equipment in the substation to be
+able to keep the output voltage within an acceptable
+
+326
+00:26:56,410 --> 00:27:03,630
+range. And the two main pieces of equipment
+in the substation that we have to do that are
+
+327
+00:27:03,630 --> 00:27:06,260
+mechanically switched capacitors.
+
+328
+00:27:06,540 --> 00:27:09,320
+Which can either be
+switched in or switched out,
+
+329
+00:27:09,320 --> 00:27:14,600
+so they're either connected to the power line or
+they're not. There'll be no capacities from electronics.
+
+330
+00:27:14,600 --> 00:27:19,490
+Imagine the little capacities you see on
+a circuit board, but the size of a car.
+
+331
+00:27:20,020 --> 00:27:25,850
+And they take power in from the line on the
+upswing of the sine curve within with AC,
+
+332
+00:27:26,000 --> 00:27:28,070
+and then they release it from the downswing.
+
+333
+00:27:28,140 --> 00:27:33,070
+And the net effect is roughly, you could say,
+if we're going to switch in a capacitor bank,
+
+334
+00:27:33,100 --> 00:27:40,790
+it will increase the circuit voltage by 0.02 per
+unit volt, so about 2%. This is a ballpark figure.
+
+335
+00:27:41,630 --> 00:27:45,400
+And then the other piece of
+equipment are transformers.
+
+336
+00:27:45,430 --> 00:27:48,900
+So the transformers where you
+can change the tap settings.
+
+337
+00:27:48,930 --> 00:27:54,530
+So you can change the ratio of the windings between
+the primary side of the transformer and the secondary
+
+338
+00:27:54,530 --> 00:27:58,480
+side of the transformer. So as
+well with an AC transformer,
+
+339
+00:27:58,650 --> 00:28:03,220
+if you have twice as many turns on the
+primary side as you do on the secondary side,
+
+340
+00:28:03,270 --> 00:28:05,460
+then you'll have the voltage going across.
+
+341
+00:28:05,860 --> 00:28:09,910
+If you can change that ratio, you can
+change the voltage on the secondary side.
+
+342
+00:28:10,080 --> 00:28:16,010
+So we have large transformers. Which
+typically have about 30 positions.
+
+343
+00:28:16,100 --> 00:28:23,550
+So you have a choice of 30 tap settings. It's
+usually some normal value is plus 10 minus 20.
+
+344
+00:28:23,660 --> 00:28:31,420
+And each one of those steps will have a small effect
+on the circuit voltage in the region of say 0.008
+
+345
+00:28:31,420 --> 00:28:34,270
+per unit volts. It's the ballpark figure.
+
+346
+00:28:34,480 --> 00:28:38,790
+The actual value is more complex than that, but
+I'll come back to that point a bit later on.
+
+347
+00:28:39,990 --> 00:28:44,960
+So how are we going to model this? Well,
+we need to have variables in our state.
+
+348
+00:28:45,090 --> 00:28:50,960
+The PDDL term for variable is a function. So we
+need to know what the voltage is on each circuit.
+
+349
+00:28:51,110 --> 00:28:58,220
+So this nominal 1 per unit volt figure, or 0.95
+or 0.05. But we need to know what that number is.
+
+350
+00:28:58,710 --> 00:29:02,120
+For the transformers, well,
+if they have 30 tap positions,
+
+351
+00:29:02,390 --> 00:29:04,550
+we need to know what the
+current tap position is,
+
+352
+00:29:04,550 --> 00:29:09,720
+because we can't allow our actions to use tap
+settings on the transformer that don't really exist.
+
+353
+00:29:10,250 --> 00:29:13,120
+If we can only dial it
+up to the 30th position,
+
+354
+00:29:13,570 --> 00:29:18,510
+we need to have some precondition that says you can't
+dial up the setting on the transformer if you're
+
+355
+00:29:18,510 --> 00:29:23,880
+already at position 30. Similarly, you can't dial
+it down again if you're already at position 0.
+
+356
+00:29:27,050 --> 00:29:31,610
+For each piece of substation equipment,
+whether a capacitor or a transformer,
+
+357
+00:29:31,610 --> 00:29:32,500
+we also need to know what
+effect operating it has.
+
+358
+00:29:37,000 --> 00:29:40,930
+For a transformer, what's the
+voltage change per tap step?
+
+359
+00:29:44,240 --> 00:29:48,490
+For a mechanically switched capacitor, what's the
+voltage change when we connect or disconnect it?
+
+360
+00:29:53,680 --> 00:29:57,320
+And I'll approximate it to linear
+for now because, as I've mentioned,
+
+361
+00:29:57,320 --> 00:30:00,390
+we need to assume that we have
+linear effects on actions.
+
+362
+00:30:01,500 --> 00:30:04,570
+So here's what the action would look
+like for stepping up the transformer.
+
+363
+00:30:05,130 --> 00:30:09,700
+You might have guessed what some of this would look
+like by now. So here's the precondition I mentioned.
+
+364
+00:30:10,090 --> 00:30:15,290
+The current setting has
+to be below the maximum.
+
+365
+00:30:15,290 --> 00:30:21,830
+If the maximum is 30 and we're at
+29 or below, we can step it up.
+
+366
+00:30:21,830 --> 00:30:29,760
+The transformer must also
+be connected to the circuit.
+
+367
+00:30:29,760 --> 00:30:34,050
+That static fact encodes the
+topology of the substation.
+
+368
+00:30:34,420 --> 00:30:39,760
+And the reason we need to know the relationship
+between the transformer and the circuit it is connected
+
+369
+00:30:39,760 --> 00:30:43,910
+to is because if we apply
+this action, it has an effect.
+
+370
+00:30:43,920 --> 00:30:49,370
+It's going to increase the voltage on
+that circuit by 0.008 per unit volts.
+
+371
+00:30:50,570 --> 00:30:54,600
+It also has some other effects, so it increases
+the number of turns on the transformer,
+
+372
+00:30:54,610 --> 00:30:58,160
+so we've recorded, but we've now
+set the transformer up a notch,
+
+373
+00:30:58,230 --> 00:31:00,740
+so we've got less headroom if
+we want to step it up further.
+
+374
+00:31:01,390 --> 00:31:07,500
+And again, we're doing cost minimisation, so we want
+to increase the total cost of our operations by one,
+
+375
+00:31:07,550 --> 00:31:10,440
+because really you want to minimise
+the wear and tear on the equipment,
+
+376
+00:31:10,470 --> 00:31:15,760
+you want to try and find a cheap way of operating
+the equipment, so that your voltage is...
+
+377
+00:31:16,030 --> 00:31:17,340
+We want the voltage at the right
+level while minimizing cost. But
+
+378
+00:31:24,380 --> 00:31:26,250
+demand changes over
+
+379
+00:31:27,380 --> 00:31:34,220
+the day. The plan needs a model
+of time to decide when to change
+
+380
+00:31:34,220 --> 00:31:40,970
+a transformer setting or
+switch a mechanically switched
+
+381
+00:31:40,970 --> 00:31:48,330
+capacitor. We use a discrete model of time.
+Divide the day into 30-minute intervals.
+
+382
+00:31:48,740 --> 00:31:51,450
+At each interval
+
+383
+00:31:55,820 --> 00:32:02,120
+we can decide whether to operate equipment. We
+model the passage of time with a dummy action called
+
+384
+00:32:02,120 --> 00:32:08,710
+advance_time. And it has the effect of changing
+the voltage on the circuits by what would happen
+
+385
+00:32:08,710 --> 00:32:11,780
+in reality when the demand
+changed at that point.
+
+386
+00:32:11,990 --> 00:32:17,760
+So if the demand is going to go up
+from, say, midday to half-pass midday,
+
+387
+00:32:18,330 --> 00:32:21,950
+an advancing time at that point
+would decrease the circuit voltage.
+
+388
+00:32:21,950 --> 00:32:24,060
+If the demand goes up, the
+circuit voltage goes down.
+
+389
+00:32:24,290 --> 00:32:26,960
+If the demand fell, then the
+circuit voltage would go up.
+
+390
+00:32:28,320 --> 00:32:33,460
+The advance_time action can check the voltage.
+
+391
+00:32:33,460 --> 00:32:41,140
+It has two preconditions that allow
+time to advance only if voltage is
+
+392
+00:32:41,140 --> 00:32:48,890
+between 0.95 and 1.05 per
+
+393
+00:32:48,890 --> 00:32:54,360
+unit. And then advance time, and then
+go to advance time a few more times.
+
+394
+00:32:54,630 --> 00:32:58,850
+Then you have to do some more actual actions,
+and then you have to advance time some more,
+
+395
+00:32:58,850 --> 00:33:05,740
+and so on and so forth. And the goal is to
+have managed to advance time to midnight.
+
+396
+00:33:05,950 --> 00:33:08,780
+So if we're doing 24, if we're
+doing planning for the day ahead,
+
+397
+00:33:09,030 --> 00:33:12,580
+once you've managed to advance time enough to
+go down the clock and get back to midnight,
+
+398
+00:33:12,850 --> 00:33:15,120
+you know you've planned a day's operations.
+
+399
+00:33:16,950 --> 00:33:19,030
+Here's the advance_time action.
+
+400
+00:33:19,030 --> 00:33:27,960
+Its preconditions include that voltage is greater
+than or equal to 0.95 and less than or equal to 1.05.
+
+401
+00:33:31,370 --> 00:33:35,700
+The voltage changes by the amount
+associated with the change in demand.
+
+402
+00:33:35,810 --> 00:33:42,210
+That can be negative, so an increase
+effect can lower the voltage.
+
+403
+00:33:42,210 --> 00:33:50,170
+The before relation here is a common
+
+404
+00:33:50,170 --> 00:33:51,760
+idiom in PDDL.
+
+405
+00:33:55,300 --> 00:33:58,520
+Which when we're going to plan with this,
+we'll have to say we have two objects.
+
+406
+00:33:58,520 --> 00:34:05,370
+So we have an object 3am of type time
+and an object 3.30am of type time.
+
+407
+00:34:05,740 --> 00:34:13,290
+And then we can put in the initial state this
+static fact that says 3am comes before 3.30am.
+
+408
+00:34:13,990 --> 00:34:16,930
+Why do you need to be able to say that? Well,
+
+409
+00:34:16,930 --> 00:34:22,000
+we need to change which time step we
+are at after we execute this action.
+
+410
+00:34:22,260 --> 00:34:28,250
+So T1 comes before T2, and when we apply
+this action, we are no longer at time T1,
+
+411
+00:34:28,280 --> 00:34:30,890
+and we are at time T2.
+
+412
+00:34:31,220 --> 00:34:36,270
+And you can see, if we put the goal to then get
+the current time back to midnight the next day,
+
+413
+00:34:36,620 --> 00:34:39,230
+then we've managed to advance
+time throughout the day.
+
+414
+00:34:39,440 --> 00:34:41,950
+And if we've managed to advance
+time throughout the day,
+
+415
+00:34:42,120 --> 00:34:47,650
+then necessarily we have checked this pair of
+voltage conditions each half hour throughout the day.
+
+416
+00:34:50,350 --> 00:34:52,120
+How do we plan with this?
+
+417
+00:34:54,630 --> 00:35:01,380
+The relaxed planning graph heuristic
+ignored propositional delete effects.
+
+418
+00:35:01,850 --> 00:35:03,240
+A move action removes the fact that the object
+is at the old location. In the relaxation, we
+
+419
+00:35:09,230 --> 00:35:14,900
+ignore that deletion and
+keep the positive effect.
+
+420
+00:35:15,860 --> 00:35:22,090
+Well, what do we do now if we have numbers? Let's
+say that move action also uses a bit of fuel.
+
+421
+00:35:22,720 --> 00:35:26,610
+So we can say we have a precondition that the
+amount of fuel is greater than or equal to 1,
+
+422
+00:35:26,680 --> 00:35:32,610
+and we're going to have an effect that we're
+going to decrease that same amount of fuel by 1.
+
+423
+00:35:33,180 --> 00:35:39,710
+Well, if we strike out that fuel usage
+effect, is that a relaxation of that action?
+
+424
+00:35:41,200 --> 00:35:42,470
+Be aware of me.
+
+425
+00:35:43,610 --> 00:35:52,130
+For advance_time, we need voltage high enough
+to be at least 0.95 and low enough to be
+
+426
+00:35:52,130 --> 00:36:00,560
+at most 1.05.
+
+427
+00:36:00,560 --> 00:36:06,040
+Ignoring decrease effects
+helps with the lower limit.
+
+428
+00:36:06,960 --> 00:36:09,100
+If we ignore decreases, the voltage cannot go down
+in the relaxation. That makes the condition voltage
+
+429
+00:36:09,100 --> 00:36:15,148
+greater than or equal to 0.95
+
+430
+00:36:15,148 --> 00:36:22,980
+easier to satisfy.
+
+431
+00:36:25,370 --> 00:36:27,840
+However, on the other side of the coin,
+
+432
+00:36:27,870 --> 00:36:33,430
+ignoring decrease effects is bad for the
+second precondition here, because actually,
+
+433
+00:36:33,430 --> 00:36:38,830
+if we suppose the voltage was 1.1, then we want
+those decrease effects, because we want to go 1.1,
+
+434
+00:36:38,830 --> 00:36:45,180
+1.09, 1.08, etc, etc, until we get to something
+which is back to being less than 1.05.
+
+435
+00:36:46,420 --> 00:36:52,940
+So slightly annoying, we can't just say arbitrarily
+that decrease effects are the things we want
+
+436
+00:36:52,940 --> 00:36:56,990
+to ignore, and also because, as I
+said, if you have a negative constant,
+
+437
+00:36:57,140 --> 00:37:01,690
+but you decrease by a negative amount, you've
+increased anyway, so it's not even obvious there.
+
+438
+00:37:02,580 --> 00:37:07,010
+So the solution for the purpose of the heuristic
+is we're going to be really optimistic.
+
+439
+00:37:10,660 --> 00:37:15,030
+So we're going to keep an upper
+and a lower bound on each variable.
+
+440
+00:37:15,420 --> 00:37:20,930
+And we say if you're going to decrease the value
+of a variable, you don't change the upper bound,
+
+441
+00:37:21,200 --> 00:37:24,890
+It changes the lower bound.
+
+442
+00:37:25,510 --> 00:37:31,060
+An increase effect changes the
+upper bound but not the lower bound.
+
+443
+00:37:31,110 --> 00:37:32,860
+If you want to lower the voltage, a
+decrease effect can lower the lower bound.
+
+444
+00:37:45,490 --> 00:37:52,580
+It doesn't make the upper bound lower.
+We then relax the preconditions, too.
+
+445
+00:37:53,020 --> 00:38:00,700
+By being optimistic about which of the upper bound
+or the lower bound we use for looking at the specific
+
+446
+00:38:00,700 --> 00:38:03,370
+precondition, picking the one
+which makes our life easy.
+
+447
+00:38:03,930 --> 00:38:09,730
+So for instance, fuel greater than or equal to
+5. So for this one, use the upper bound, right,
+
+448
+00:38:09,730 --> 00:38:10,660
+because bigger is better.
+
+449
+00:38:12,010 --> 00:38:17,770
+If we want to have, for instance, that the
+weight limit on a bridge is greater than or equal
+
+450
+00:38:17,770 --> 00:38:22,550
+to the weight of the truck, then we can try and make
+that true optimistically by taking the upper bound
+
+451
+00:38:22,550 --> 00:38:27,460
+on the weight limit on the bridge and the
+lower bound of the weight of the truck.
+
+452
+00:38:27,750 --> 00:38:30,980
+If we take those two, essentially, the
+thing on the left you want to be big,
+
+453
+00:38:31,030 --> 00:38:35,590
+the thing on the right you want to be small, that's
+going to make it more likely that your greater than
+
+454
+00:38:35,590 --> 00:38:37,740
+or equal to precondition is true.
+
+455
+00:38:38,660 --> 00:38:43,130
+And the voltage constraints, well, one of
+them you would use the upper bound for,
+
+456
+00:38:43,440 --> 00:38:47,670
+so if we're trying to get the voltage greater
+than or equal to 0.95, we'd use the upper bound.
+
+457
+00:38:47,840 --> 00:38:51,940
+If we're trying to get the voltage less
+than 1.05, we'd use the lower bound.
+
+458
+00:38:51,940 --> 00:38:55,460
+So even within the same action, you can
+use both the upper and the lower bound.
+
+459
+00:38:55,460 --> 00:38:57,270
+That's how optimistic it is.
+
+460
+00:38:58,750 --> 00:38:59,760
+More formally,
+
+461
+00:39:01,430 --> 00:39:05,240
+If you recall that preconditions
+are written in linear normal form,
+
+462
+00:39:05,570 --> 00:39:10,900
+they are the weighted sum of our set of
+variables greater than or equal to a constant.
+
+463
+00:39:11,830 --> 00:39:14,800
+And we can say that if our weight is positive,
+
+464
+00:39:15,210 --> 00:39:19,320
+then we're going to use the upper
+bound on the associated variable.
+
+465
+00:39:20,070 --> 00:39:23,780
+Otherwise, we're going to use the
+lower bound on the associated variable.
+
+466
+00:39:24,070 --> 00:39:27,140
+Probably most easily
+explained with an example.
+
+467
+00:39:27,530 --> 00:39:32,390
+Is the bridge's weight limit at least
+
+468
+00:39:32,390 --> 00:39:38,220
+the weight of the truck? Let's
+rewrite the prefix expression
+
+469
+00:39:38,290 --> 00:39:42,880
+in a notation that is easier to read.
+
+470
+00:39:44,530 --> 00:39:50,460
+We can rewrite that in linear normal form by pushing
+all the variables over to the left-hand side.
+
+471
+00:39:51,050 --> 00:39:54,370
+So we have a limit minus weight is
+greater than or equal to naught,
+
+472
+00:39:54,370 --> 00:39:56,260
+and naught is our constant in this case.
+
+473
+00:39:57,650 --> 00:39:59,970
+We can rewrite that back again,
+which is still not changed,
+
+474
+00:39:59,970 --> 00:40:06,360
+and I think it's saying 1 times limit plus minus
+1 times weight is greater than or equal to naught.
+
+475
+00:40:06,510 --> 00:40:10,440
+And now we can use our rule here. So if the
+weight is positive, we use the upper bound.
+
+476
+00:40:11,300 --> 00:40:13,110
+Otherwise we're going to use the lower bound.
+
+477
+00:40:14,240 --> 00:40:19,010
+So what I sort of said informally on the previous
+slide was you would use the upper bound on limit,
+
+478
+00:40:19,140 --> 00:40:23,110
+and you would use the lower bound on weight,
+well that's exactly what we get more formally.
+
+479
+00:40:23,760 --> 00:40:27,820
+So you can see that if the upper bound minus
+the lower bound is greater than equals 0,
+
+480
+00:40:27,820 --> 00:40:32,390
+we can say in the heuristic, for
+the purposes of relaxed planning,
+
+481
+00:40:32,740 --> 00:40:36,190
+we would say this precondition is satisfied.
+
+482
+00:40:37,210 --> 00:40:39,980
+So those preconditions, we
+also have numeric effects,
+
+483
+00:40:40,050 --> 00:40:42,980
+and we need to think about
+the facts in those as well.
+
+484
+00:40:43,670 --> 00:40:50,640
+So is decrease V by W a decrease or increase
+effect? Now, you've already preempted me there.
+
+485
+00:40:50,930 --> 00:40:55,560
+Well, it depends on the value
+of W. So if W is greater than 0,
+
+486
+00:40:56,170 --> 00:41:00,100
+then decreasing V by W will
+decrease the value of V.
+
+487
+00:41:02,220 --> 00:41:06,520
+If w is less than 0, then we're
+decreasing by a negative number,
+
+488
+00:41:06,520 --> 00:41:11,570
+which is the same as increasing by a positive
+number. So what do we do in the heuristic?
+
+489
+00:41:11,960 --> 00:41:17,470
+Well, this variable here, as in all other
+variables, it has upper and lower bounds.
+
+490
+00:41:17,800 --> 00:41:21,210
+If it never changes, its value
+might always be, say, minus 3.
+
+491
+00:41:21,610 --> 00:41:27,390
+Let's say we're going to change the weight of the
+truck by the weight of the cargo which is currently
+
+492
+00:41:27,390 --> 00:41:32,560
+loaded onto it, then that cargo level will change
+depending on what actions we apply in the plan.
+
+493
+00:41:34,160 --> 00:41:38,930
+So the solution, when we're trying to work out
+what the upper bounds are in the heuristic,
+
+494
+00:41:39,200 --> 00:41:42,160
+so we're going to apply an action,
+and we ought to know, well,
+
+495
+00:41:42,160 --> 00:41:46,390
+what's that going to do to
+our variable bounds if...
+
+496
+00:41:46,560 --> 00:41:49,640
+The upper bound on this right-hand side here,
+
+497
+00:41:49,640 --> 00:41:56,110
+so if the upper bound on this variable w is
+greater than 0, and it's a decrease effect,
+
+498
+00:41:56,780 --> 00:41:59,450
+then we know, okay, we're
+decreasing by a positive amount,
+
+499
+00:42:00,190 --> 00:42:06,640
+so we're going to decrease our lower
+bound on v. Use the upper bound on W
+
+500
+00:42:07,010 --> 00:42:14,700
+to get the biggest possible decrease in V. We also
+consider the other side: if the lower bound on W
+
+501
+00:42:28,020 --> 00:42:32,270
+is negative, I.e., if in
+fact, if we pick and choose,
+
+502
+00:42:32,270 --> 00:42:35,260
+we can flip this round and effectively
+make it an increase effect,
+
+503
+00:42:35,490 --> 00:42:38,020
+by saying we're going to
+decrease by a negative number,
+
+504
+00:42:38,490 --> 00:42:44,000
+then we will decrease the upper
+bound by this lower bound.
+
+505
+00:42:44,130 --> 00:42:47,200
+That seems slightly backwards, but
+don't forget, this is negative.
+
+506
+00:42:47,750 --> 00:42:53,440
+So effectively, we're going to decrease the upper
+bound by a negative number, or in other words,
+
+507
+00:42:53,570 --> 00:42:58,100
+we're going to increase the upper
+bound. So this is very optimistic.
+
+508
+00:42:58,490 --> 00:43:03,040
+We will take whatever value we like,
+and in fact we will take both.
+
+509
+00:43:03,450 --> 00:43:09,530
+So simultaneously we might have one action that
+both makes a variable bigger and it makes a variable
+
+510
+00:43:09,530 --> 00:43:13,980
+smaller by picking and choosing which
+value W is going to take as input.
+
+511
+00:43:14,890 --> 00:43:20,959
+For an expression with several variables,
+
+512
+00:43:20,959 --> 00:43:22,710
+select the lower or upper bound for each term
+according to its coefficient. This gives a minimum and
+
+513
+00:43:22,710 --> 00:43:30,760
+maximum for the expression. We can then
+build a heuristic with a small change to
+
+514
+00:43:33,900 --> 00:43:41,510
+the relaxed planning graph,
+
+515
+00:43:42,170 --> 00:43:47,540
+which we saw in the first
+half of this tutorial.
+
+516
+00:43:48,030 --> 00:43:51,020
+So just to recap, in the propositional case,
+
+517
+00:43:51,350 --> 00:43:56,220
+fact layer 0 is our current state, so the
+state we want to find a heuristic value for.
+
+518
+00:43:56,770 --> 00:44:03,360
+Action layer 1 is all the actions which are
+applicable in that state, so in this case,
+
+519
+00:44:03,390 --> 00:44:07,880
+all the actions are applicable in
+fact layer 0. And in fact layer 1,
+
+520
+00:44:09,670 --> 00:44:14,360
+Fact layer one contains the facts from
+layer zero and all the positive effects of
+
+521
+00:44:15,550 --> 00:44:17,740
+action layer one. In general,
+
+522
+00:44:18,350 --> 00:44:25,880
+fact layer i contains all the facts from
+layer i minus one and the positive effects
+
+523
+00:44:25,880 --> 00:44:28,070
+of action layer i.
+
+524
+00:44:29,850 --> 00:44:32,560
+So that's the propositional
+case and the numeric case,
+
+525
+00:44:32,590 --> 00:44:35,600
+but instead of just recording
+facts and fact layers,
+
+526
+00:44:35,690 --> 00:44:39,800
+we also now record these upper and lower
+bounds on the value of each variable.
+
+527
+00:44:40,390 --> 00:44:42,540
+So in fact layer naught,
+
+528
+00:44:42,940 --> 00:44:44,890
+Well, we haven't done anything yet,
+
+529
+00:44:44,920 --> 00:44:51,470
+so actually the maximum value in fact layer 0
+variable V is the same as the minimum value,
+
+530
+00:44:51,780 --> 00:44:55,510
+which is actually the value holds
+in the state we're evaluating.
+
+531
+00:44:55,660 --> 00:44:59,140
+So if we have 10 units of
+fuel, then in fact layer 0,
+
+532
+00:44:59,140 --> 00:45:03,620
+the lower and upper bounds of the amount of fuel we
+have is 10, because we haven't done anything yet,
+
+533
+00:45:03,620 --> 00:45:04,830
+so that hasn't changed.
+
+534
+00:45:06,360 --> 00:45:10,670
+What we then say in the next
+fact layer, the amount of...
+
+535
+00:45:10,910 --> 00:45:15,940
+The new upper bound on V
+is the previous upper bound
+
+536
+00:45:17,930 --> 00:45:25,380
+plus all the possible increases
+from the previous action layer.
+
+537
+00:45:25,590 --> 00:45:26,830
+Optimistically, we add the
+
+538
+00:45:26,830 --> 00:45:34,390
+largest possible increase
+
+539
+00:45:34,390 --> 00:45:37,260
+from each applicable action.
+
+540
+00:45:38,360 --> 00:45:43,410
+Likewise, the new lower bound
+is the previous lower bound
+
+541
+00:45:43,960 --> 00:45:47,600
+plus the largest possible
+decreases in magnitude.
+
+542
+00:45:48,160 --> 00:45:52,490
+We can make on V using the
+actions in the previous layer.
+
+543
+00:45:53,060 --> 00:45:59,150
+And again, bear in mind that one action might
+both decrease and increase V, but that's okay,
+
+544
+00:45:59,400 --> 00:46:02,770
+because at this first stage here, when
+we're trying to get increase effects,
+
+545
+00:46:03,100 --> 00:46:05,450
+we would get as big as possible increase,
+
+546
+00:46:06,100 --> 00:46:09,270
+and then if we wanted to get the
+lower bounds, we'd get it to this.
+
+547
+00:46:10,500 --> 00:46:15,790
+Biggest possible in magnitude decrease.
+So it's smallest possible number there.
+
+548
+00:46:17,560 --> 00:46:23,170
+To give you an idea of what this looks like in
+practice, we're going to expand planning graph.
+
+549
+00:46:23,240 --> 00:46:29,250
+Here's a simple little problem. We're trying to
+get these items to target from here over here.
+
+550
+00:46:30,040 --> 00:46:32,010
+We have, in our store,
+
+551
+00:46:32,620 --> 00:46:39,050
+we have one unit of cargo to start with, so the
+lower bound on the amount of cargo we have is one,
+
+552
+00:46:39,060 --> 00:46:42,970
+and the upper bound is one, because we haven't
+done anything yet, so those values are the same.
+
+553
+00:46:43,570 --> 00:46:47,960
+The map of cargo we have over
+here at our destination site,
+
+554
+00:46:48,010 --> 00:46:51,440
+that's also between 0 and 0 because
+we haven't done anything yet.
+
+555
+00:46:51,610 --> 00:46:56,900
+We don't have anything on the lorry, as you say
+for people who aren't British, a lorry is a truck,
+
+556
+00:46:57,080 --> 00:47:04,490
+and this lorry is at the store. So we have a
+proposition and we have several variable bands there.
+
+557
+00:47:06,710 --> 00:47:11,900
+So let's expand this planning graph. Well,
+we have some actions which we can apply.
+
+558
+00:47:11,900 --> 00:47:17,030
+So these are the actions to which preconditions
+are satisfied in the first fact layer.
+
+559
+00:47:17,260 --> 00:47:19,330
+So we can produce some stuff.
+
+560
+00:47:19,920 --> 00:47:26,470
+It's an action which says we're going to increase
+the amount of produce we have in our store by one.
+
+561
+00:47:27,430 --> 00:47:30,140
+We can load some produce onto our truck.
+
+562
+00:47:31,440 --> 00:47:34,650
+And we can drive our truck
+from the store to the site.
+
+563
+00:47:34,680 --> 00:47:38,390
+See, because we lift the trucks at the
+store, we can drive it to the site.
+
+564
+00:47:38,780 --> 00:47:43,750
+So this gives us a new map layer. You can
+see now the truck's in two places at once.
+
+565
+00:47:44,580 --> 00:47:49,370
+The amount of goods we have in our store,
+well, that's the increase on the upper side.
+
+566
+00:47:49,400 --> 00:47:54,430
+The upper bound of it is now two. Because we say,
+well, we can have what we had before, which was one.
+
+567
+00:47:54,860 --> 00:47:58,177
+After applying the produce
+action optimistically,
+
+568
+00:47:58,177 --> 00:48:02,730
+the upper bound on the amount of produce in the
+store is two. But the other thing we could do is this
+
+569
+00:48:02,730 --> 00:48:06,760
+load action. So it would load some
+goods from our store onto the truck.
+
+570
+00:48:07,010 --> 00:48:12,110
+We would decrease the amount of goods in our store
+and increase the amount of goods that were on
+
+571
+00:48:12,110 --> 00:48:17,260
+the truck. So you can see that the amount of
+goods on the truck on the upper bound is now 1.
+
+572
+00:48:18,390 --> 00:48:23,420
+The lower bound is still 0 because we don't have any
+way of decreasing the amount of goods on the truck.
+
+573
+00:48:23,510 --> 00:48:28,530
+So we would ignore the fact. But you can increase
+it by one because that's not relevant to the lower
+
+574
+00:48:28,530 --> 00:48:32,880
+bound. We'd only look at the increase by
+one for the purpose of the other bound.
+
+575
+00:48:33,490 --> 00:48:36,440
+And sites stay the same because
+we haven't got to the site yet.
+
+576
+00:48:38,060 --> 00:48:42,690
+In the next action layer where we can do several
+things now, we have all the actions we had before.
+
+577
+00:48:43,490 --> 00:48:45,980
+But now we also have these unload actions,
+
+578
+00:48:46,350 --> 00:48:51,160
+so we can unload our goods from the truck,
+we can unload them back to the store,
+
+579
+00:48:51,250 --> 00:48:57,820
+because we're at the store and we have some goods
+in the truck, or we can unload them at the site,
+
+580
+00:48:57,850 --> 00:49:01,640
+which we've now driven to, because
+we're now at the site as well.
+
+581
+00:49:02,890 --> 00:49:06,020
+And if we do that, well,
+these are our bounds here.
+
+582
+00:49:06,850 --> 00:49:12,650
+And the interesting thing is that you now know
+that we can actually get negative amounts of goods.
+
+583
+00:49:12,650 --> 00:49:19,250
+You can simultaneously be in the store to unload
+goods at the store and be at the site to unload goods
+
+584
+00:49:19,250 --> 00:49:24,780
+at the site. I mean, it's nonsensical to say you've
+got negative two amount of goods in your truck
+
+585
+00:49:24,780 --> 00:49:27,290
+anyway, but this is what
+the relaxation allows.
+
+586
+00:49:29,200 --> 00:49:34,490
+If our goal is one unit of produce at the
+site, the relaxed goal has now been reached.
+
+587
+00:49:34,660 --> 00:49:38,430
+We didn't actually need to
+produce any goods in this
+
+588
+00:49:38,900 --> 00:49:43,290
+example, because we started with a unit in
+
+589
+00:49:45,360 --> 00:49:51,380
+the store. Then we would drive to the site and then
+we would unload the goods at the site and we could do
+
+590
+00:49:51,380 --> 00:49:57,600
+that there. And we'll just expand the planning graph
+a bit further just to be able to reinforce this idea
+
+591
+00:49:57,600 --> 00:50:00,330
+of what preconditions are satisfied.
+
+592
+00:50:03,120 --> 00:50:10,550
+Another action is now applicable:
+loading goods at the site.
+
+593
+00:50:10,680 --> 00:50:16,400
+It would be counterproductive
+because we want the goods
+
+594
+00:50:16,400 --> 00:50:22,880
+there, but the model allows it,
+
+595
+00:50:22,880 --> 00:50:25,070
+so it appears in the relaxed planning graph.
+
+596
+00:50:25,330 --> 00:50:30,100
+And because we now have a way of
+loading goods onto a truck at the site,
+
+597
+00:50:30,270 --> 00:50:34,800
+we can theoretically get a negative
+amount of goods at the site too.
+
+598
+00:50:34,870 --> 00:50:38,220
+Because the lower bound from the
+goods at the site before was 0,
+
+599
+00:50:38,470 --> 00:50:44,520
+now we have a way of decreasing the amount of goods
+at the site so that our lower bound is now minus 1.
+
+600
+00:50:45,230 --> 00:50:47,660
+So, even though you get these negative values,
+
+601
+00:50:47,770 --> 00:50:51,960
+and even though things go a bit
+crazy and it looks like junk,
+
+602
+00:50:52,250 --> 00:50:56,600
+it's actually remarkably good
+heuristic in a wide range of problems.
+
+603
+00:50:56,690 --> 00:51:00,620
+I'm not going to go through solution
+and extraction to keep things simple,
+
+604
+00:51:00,690 --> 00:51:03,750
+but it's the same basic idea
+as in the propositional case.
+
+605
+00:51:03,750 --> 00:51:09,460
+You work backwards from the goal, but now we might
+need to say, if we have this numeric precondition,
+
+606
+00:51:09,820 --> 00:51:12,790
+For a numeric precondition,
+choose actions that increase
+
+607
+00:51:14,000 --> 00:51:15,193
+or decrease variable values to satisfy it. Then push
+those actions' preconditions back into the previous
+
+608
+00:51:15,193 --> 00:51:16,570
+layer. As in
+
+609
+00:51:29,240 --> 00:51:34,150
+the propositional case, we work
+backward through the goal layers.
+
+610
+00:51:37,020 --> 00:51:43,610
+One thing I mentioned is linearity. Well,
+why are we so obsessed with linearity?
+
+611
+00:51:43,720 --> 00:51:47,900
+Because, unfortunately, real life
+isn't as linear as we'd like it to be.
+
+612
+00:51:48,190 --> 00:51:52,260
+Well, it comes back to this issue,
+which in the propositional case you met,
+
+613
+00:51:52,310 --> 00:51:55,540
+of when can we stop expanding
+the relaxed planning graph?
+
+614
+00:51:56,660 --> 00:52:00,760
+Well, we can start with the goals of
+it, because if we've got the goals,
+
+615
+00:52:00,760 --> 00:52:03,390
+we can start there and
+extract our relaxed plan.
+
+616
+00:52:04,270 --> 00:52:08,740
+We can also stop if a
+new layer is identical to
+
+617
+00:52:16,730 --> 00:52:20,218
+the preceding one.
+
+618
+00:52:20,218 --> 00:52:25,780
+Now consider two actions:
+
+619
+00:52:25,870 --> 00:52:30,480
+one increases W by one,
+
+620
+00:52:30,880 --> 00:52:39,445
+and the other assigns V the value one
+divided by W. As W grows, V approaches
+
+621
+00:52:39,445 --> 00:52:45,860
+zero. It never reaches zero in a finite layer.
+
+622
+00:52:46,430 --> 00:52:49,280
+We don't want the graph to
+keep expanding indefinitely.
+
+623
+00:52:49,660 --> 00:52:54,610
+So to guarantee that we can terminate
+the relaxed planning graph expansion,
+
+624
+00:52:55,100 --> 00:52:59,270
+we make this restriction to linear
+preconditions and linear effects.
+
+625
+00:53:00,870 --> 00:53:04,220
+If you're not working with linear
+preconditions and linear effects,
+
+626
+00:53:04,900 --> 00:53:11,170
+there's been some recent work by one of
+our PhD students here, Chiara Piacentini,
+
+627
+00:53:11,820 --> 00:53:14,690
+on using a mixed approach.
+
+628
+00:53:14,800 --> 00:53:20,610
+So if you can come up with an approximation,
+Which is good enough for a heuristic.
+
+629
+00:53:20,700 --> 00:53:23,410
+Because remember, a heuristic
+is just the best guess.
+
+630
+00:53:23,620 --> 00:53:27,910
+If you can come up with an approximation,
+just use the approximation for the heuristic.
+
+631
+00:53:28,720 --> 00:53:33,230
+During search itself, so when you're
+actually applying actions to your real state,
+
+632
+00:53:33,440 --> 00:53:37,910
+you can link into an external solver
+to tell you what would really happen.
+
+633
+00:53:38,180 --> 00:53:41,490
+So this problem we might say in the heuristic.
+
+634
+00:53:42,000 --> 00:53:49,744
+For the heuristic, stepping up the transformer
+can be approximated as an increase of 0.008 per
+
+635
+00:53:49,744 --> 00:53:56,445
+unit. When search actually
+applies transformer_step_up,
+
+636
+00:53:56,445 --> 00:54:00,410
+it can pass the variable values
+
+637
+00:54:02,240 --> 00:54:04,430
+to an external solver.
+
+638
+00:54:04,950 --> 00:54:12,440
+The solver computes the real change using specialized
+mathematics, here the power-flow equations.
+
+639
+00:54:15,160 --> 00:54:22,570
+The real plan doesn't depend on the
+approximation that the voltage change is 0.008.
+
+640
+00:54:23,880 --> 00:54:29,710
+But the heuristic can still use that approximation
+to point search in the right direction.
+
+641
+00:54:29,900 --> 00:54:35,880
+Actually, that's often good enough. So the nice thing
+about this is that you get a plan at the end of it
+
+642
+00:54:35,880 --> 00:54:42,810
+which has been checked against the real power
+flow equation models using an external solver,
+
+643
+00:54:42,980 --> 00:54:47,810
+but you still manage to use a nice
+generic domain-independent heuristic.
+
+644
+00:54:48,090 --> 00:54:51,780
+By just giving it a linear
+approximation for the heuristic sake.

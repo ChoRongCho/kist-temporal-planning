@@ -1,4 +1,4 @@
-# Fully observed counterpart: only the observation/initial-information regime changes.
+# Cafe serving model from ../cafe/domain.pddl and ../cafe/domain.mdp.yaml.
 format: temporal-mdp-v1
 name: cafe-fo
 observability: full
@@ -16,7 +16,39 @@ categories:
 - spoon
 - napkin-supply
 - napkin-pack
+- servable-item
+- surface
 predicates:
+  reachable:
+  - ?h
+  - ?target
+  serving-tray:
+  - ?t
+  tissue:
+  - ?n
+  tissue-box:
+  - ?box
+  transfer-point:
+  - ?spot
+  cookie:
+  - ?k
+  cookie-plate:
+  - ?plate
+  pick-site:
+  - ?item
+  - ?source
+  place-site:
+  - ?item
+  - ?dest
+  item-at:
+  - ?item
+  - ?source
+  holding:
+  - ?h
+  - ?item
+  on-tray:
+  - ?item
+  - ?t
   handempty:
   - ?h
   hand-idle:
@@ -81,6 +113,10 @@ predicates:
   - ?c
   napkin-mechanical-failed:
   - ?c
+  servable-item:
+  - ?item
+  surface:
+  - ?o
 numeric_fluents: {}
 actions:
   pick-spoon:
@@ -91,6 +127,7 @@ actions:
     conditions:
       at_start:
       - (hand ?h)
+      - (reachable ?h ?s)
       - (spoon ?s)
       - (handempty ?h)
       - (hand-idle ?h)
@@ -112,12 +149,12 @@ actions:
         effects:
         - (holding-spoon ?h ?s)
         - (hand-idle ?h)
-        reward: 0
       - name: failed
         probability: 0.1
-        restore_start: true
-        effects: []
-        reward: 0
+        effects:
+        - (handempty ?h)
+        - (hand-idle ?h)
+        - (spoon-on-table ?s)
   return-spoon:
     parameters:
     - ?h
@@ -126,6 +163,7 @@ actions:
     conditions:
       at_start:
       - (hand ?h)
+      - (reachable ?h ?s)
       - (spoon ?s)
       - (holding-spoon ?h ?s)
       - (hand-idle ?h)
@@ -146,12 +184,11 @@ actions:
         - (spoon-on-table ?s)
         - (handempty ?h)
         - (hand-idle ?h)
-        reward: 0
       - name: failed
         probability: 0.1
-        restore_start: true
-        effects: []
-        reward: 0
+        effects:
+        - (holding-spoon ?h ?s)
+        - (hand-idle ?h)
   hold-cup:
     parameters:
     - ?h
@@ -160,6 +197,7 @@ actions:
     conditions:
       at_start:
       - (hand ?h)
+      - (reachable ?h ?c)
       - (cup ?c)
       - (handempty ?h)
       - (hand-idle ?h)
@@ -169,12 +207,8 @@ actions:
       - (hand-supportable ?c)
       at_end: []
     effects:
-      at_start:
-      - (not (handempty ?h))
-      - (not (hand-idle ?h))
-      at_end:
-      - (handempty ?h)
-      - (hand-idle ?h)
+      at_start: []
+      at_end: []
     transition:
       timing: at_start
       observe_outcome: true
@@ -184,16 +218,16 @@ actions:
         effects:
         - (cup-held ?c)
         - (not (not-cup-held ?c))
+        - (not (handempty ?h))
+        - (not (hand-idle ?h))
         completion_effects:
         - (not (cup-held ?c))
         - (not-cup-held ?c)
-        reward: 0
+        - (handempty ?h)
+        - (hand-idle ?h)
       - name: failed
         probability: 0.1
         effects: []
-        completion_effects: []
-        finish_at_start: true
-        reward: 0
   stir-fast-held:
     parameters:
     - ?h
@@ -203,6 +237,7 @@ actions:
     conditions:
       at_start:
       - (hand ?h)
+      - (reachable ?h ?c)
       - (spoon ?s)
       - (cup ?c)
       - (hand-idle ?h)
@@ -233,12 +268,13 @@ actions:
         - (fast-held-job-done)
         - (hand-idle ?h)
         - (cup-idle ?c)
-        reward: 0
       - name: failed
         probability: 0.1
-        restore_start: true
-        effects: []
-        reward: 0
+        effects:
+        - (hand-idle ?h)
+        - (cup-idle ?c)
+        - (fast-held-pending ?c)
+        - (not (stirring-fast ?c))
   stir-slow-task:
     parameters:
     - ?h
@@ -248,6 +284,7 @@ actions:
     conditions:
       at_start:
       - (hand ?h)
+      - (reachable ?h ?c)
       - (spoon ?s)
       - (cup ?c)
       - (hand-idle ?h)
@@ -279,7 +316,6 @@ actions:
         - (slow-task-job-done)
         - (hand-idle ?h)
         - (cup-idle ?c)
-        reward: 0
       - name: failed
         probability: 0.1
         effects:
@@ -288,7 +324,6 @@ actions:
         - (slow-task-pending ?c)
         - (not (stirring-slow ?c))
         - (not (stirring-slow-task ?c))
-        reward: 0
   prepare-napkin:
     parameters:
     - ?h
@@ -298,6 +333,8 @@ actions:
     conditions:
       at_start:
       - (hand ?h)
+      - (reachable ?h ?n)
+      - (reachable ?h ?c)
       - (cup ?c)
       - (handempty ?h)
       - (hand-idle ?h)
@@ -323,29 +360,21 @@ actions:
         - (handempty ?h)
         - (hand-idle ?h)
         - (napkin-supply-idle ?n)
+        - (napkin-operated ?c)
+        - (not (napkin-mechanical-failed ?c))
+        - (when (not (napkin-stocked ?n)) (napkin-pending ?c))
         - (when (napkin-stocked ?n) (napkin-ready ?c))
         - (when (napkin-stocked ?n) (napkin-job-done))
         - (when (napkin-stocked ?n) (not (napkin-stocked ?n)))
-        - (when (not (napkin-stocked ?n)) (napkin-pending ?c))
-        - (napkin-operated ?c)
-        - (not (napkin-mechanical-failed ?c))
-        reward: 0
       - name: failed
         probability: 0.1
-        restore_start: true
         effects:
         - (not (napkin-operated ?c))
         - (napkin-mechanical-failed ?c)
-        reward: 0
-    observation:
-      timing: at_end
-      model: exact_boolean_values
-      fluents:
-      - (napkin-ready ?c)
-      - (napkin-pending ?c)
-      - (napkin-job-done)
-      - (napkin-operated ?c)
-      - (napkin-mechanical-failed ?c)
+        - (handempty ?h)
+        - (hand-idle ?h)
+        - (napkin-pending ?c)
+        - (napkin-supply-idle ?n)
   fetch-napkins:
     parameters:
     - ?h
@@ -355,6 +384,8 @@ actions:
     conditions:
       at_start:
       - (hand ?h)
+      - (reachable ?h ?p)
+      - (reachable ?h ?n)
       - (napkin-supply ?n)
       - (napkin-pack ?p)
       - (pack-in-storage ?p)
@@ -381,12 +412,13 @@ actions:
         - (napkin-supply-idle ?n)
         - (handempty ?h)
         - (hand-idle ?h)
-        reward: 0
       - name: failed
         probability: 0.1
-        restore_start: true
-        effects: []
-        reward: 0
+        effects:
+        - (handempty ?h)
+        - (hand-idle ?h)
+        - (pack-in-storage ?p)
+        - (napkin-supply-idle ?n)
   inspect-napkins:
     parameters:
     - ?h
@@ -395,6 +427,7 @@ actions:
     conditions:
       at_start:
       - (hand ?h)
+      - (reachable ?h ?n)
       - (napkin-supply ?n)
       - (napkin-supply-idle ?n)
       - (handempty ?h)
@@ -415,9 +448,115 @@ actions:
       - name: completed
         probability: 1
         effects: []
-        reward: 0
-    observation:
+  pick:
+    parameters:
+    - ?h
+    - ?item
+    - ?source
+    duration: 1
+    conditions:
+      at_start:
+      - (hand ?h)
+      - (servable-item ?item)
+      - (surface ?source)
+      - (handempty ?h)
+      - (hand-idle ?h)
+      - (pick-site ?item ?source)
+      - (item-at ?item ?source)
+      - (reachable ?h ?source)
+      over_all: []
+      at_end: []
+    effects:
+      at_start:
+      - (not (item-at ?item ?source))
+      - (not (handempty ?h))
+      - (not (hand-idle ?h))
+      at_end:
+      - (hand-idle ?h)
+    transition:
       timing: at_end
-      model: exact_boolean_values
-      fluents:
-      - (napkin-stocked ?n)
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.9
+        effects:
+        - (holding ?h ?item)
+      - name: failed
+        probability: 0.1
+        effects:
+        - (item-at ?item ?source)
+        - (handempty ?h)
+  pick-cup:
+    parameters:
+    - ?h
+    - ?item
+    duration: 2
+    conditions:
+      at_start:
+      - (hand ?h)
+      - (handempty ?h)
+      - (hand-idle ?h)
+      - (cup ?item)
+      - (cup-on-table ?item)
+      - (cup-idle ?item)
+      - (not-cup-held ?item)
+      - (reachable ?h ?item)
+      - (stirred-fast-held ?item)
+      - (stirred-slow-task ?item)
+      over_all: []
+      at_end: []
+    effects:
+      at_start:
+      - (not (cup-on-table ?item))
+      - (not (cup-idle ?item))
+      - (not (handempty ?h))
+      - (not (hand-idle ?h))
+      at_end:
+      - (hand-idle ?h)
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: succeeded
+        probability: 0.9
+        effects:
+        - (holding ?h ?item)
+      - name: failed
+        probability: 0.1
+        effects:
+        - (cup-on-table ?item)
+        - (cup-idle ?item)
+        - (handempty ?h)
+  place:
+    parameters:
+    - ?h
+    - ?item
+    - ?dest
+    duration: 3
+    conditions:
+      at_start:
+      - (hand ?h)
+      - (servable-item ?item)
+      - (surface ?dest)
+      - (hand-idle ?h)
+      - (holding ?h ?item)
+      - (place-site ?item ?dest)
+      - (reachable ?h ?dest)
+      over_all: []
+      at_end: []
+    effects:
+      at_start:
+      - (not (hand-idle ?h))
+      at_end:
+      - (not (holding ?h ?item))
+      - (handempty ?h)
+      - (hand-idle ?h)
+    transition:
+      timing: at_end
+      observe_outcome: true
+      outcomes:
+      - name: completed
+        probability: 1
+        effects:
+        - (when (serving-tray ?dest) (on-tray ?item ?dest))
+        - (when (not (serving-tray ?dest)) (item-at ?item ?dest))

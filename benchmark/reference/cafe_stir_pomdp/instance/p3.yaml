@@ -1,0 +1,87 @@
+# hidden_facts is environment truth; the planner receives public_facts and initial_belief.
+format: temporal-po-v1
+name: cafe-po-p3
+domain: cafe-po
+objects:
+- left
+- right
+- cup1
+- cup2
+- cup3
+- spoon1
+- supply1
+- pack1
+- pack2
+timed_initial_literals: []
+goal:
+- (handempty left)
+- (hand-idle left)
+- (handempty right)
+- (hand-idle right)
+- (spoon-on-table spoon1)
+- (cup-idle cup1)
+- (cup-idle cup2)
+- (cup-idle cup3)
+- (stirred cup2)
+- (stirred cup3)
+- (napkin-ready cup3)
+initial_state:
+  public_facts:
+  - (handempty left)
+  - (hand-idle left)
+  - (handempty right)
+  - (hand-idle right)
+  - (spoon-on-table spoon1)
+  - (cup-on-table cup1)
+  - (cup-idle cup1)
+  - (cup-on-table cup2)
+  - (cup-idle cup2)
+  - (cup-on-table cup3)
+  - (cup-idle cup3)
+  - (stir-pending cup2)
+  - (hand-supportable cup2)
+  - (hand-supportable cup3)
+  - (stir-pending cup3)
+  - (napkin-pending cup3)
+  - (not-cup-held cup1)
+  - (not-cup-held cup2)
+  - (not-cup-held cup3)
+  - (hand left)
+  - (hand right)
+  - (cup cup1)
+  - (cup cup2)
+  - (cup cup3)
+  - (spoon spoon1)
+  - (napkin-supply supply1)
+  - (napkin-supply-idle supply1)
+  - (napkin-pack pack1)
+  - (napkin-pack pack2)
+  - (pack-in-storage pack1)
+  - (pack-in-storage pack2)
+  hidden_facts: []
+  numeric_values: {}
+initial_belief:
+  independent_groups:
+  - parameter: ?n
+    objects:
+    - supply1
+    fluents:
+    - (napkin-stocked ?n)
+    alternatives:
+    - probability: 1/2
+      true_fluents: []
+    - probability: 1/2
+      true_fluents:
+      - (napkin-stocked ?n)
+
+# Task progress: each milestone pays +10 once per episode; initial truths pay nothing.
+reward_milestones:
+- name: (stirred cup2)
+  condition: (stirred cup2)
+  reward: 10
+- name: (stirred cup3)
+  condition: (stirred cup3)
+  reward: 10
+- name: (napkin-ready cup3)
+  condition: (napkin-ready cup3)
+  reward: 10

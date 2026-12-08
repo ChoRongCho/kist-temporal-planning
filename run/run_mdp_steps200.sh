@@ -3,10 +3,7 @@
 BENCHMARKS=(all) # 1 Tomato / 2 Butler / 3 Barman / 4 Cafe / 5 Machine Shop / 6 Prob Match Cellar
 INSTANCES=(p1)
 SEEDS=({1..10})
-HEURISTICS=(
-  ptrpg temporal_landmark optic sapa_min_slack lpg_time_threats til_relaxed
-  sapa_maxspan sapa_sumspan window_work duration_work work_slack work_threats work_til
-)
+HEURISTICS=(ptrpg) # Historical comparisons use explicit legacy:<name> selectors.
 MAX_STEPS=200
 SEARCH_TIME=5       # Time limit per decision (s)
 SEARCH_ITERATIONS=0 # 0: use the time limit. Positive: fixed path-sampling iterations per decision.

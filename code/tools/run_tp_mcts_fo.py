@@ -13,7 +13,7 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from validate_fo_plan import replay
-sys.path.insert(0, str(ROOT / 'code/01_TP_MCTS_CPP'))
+sys.path.insert(0, str(ROOT / 'code/01_tp_mcts'))
 from tp_mcts_cpp.native_binary import probe_online_binary
 from tp_mcts_cpp.pddl_adapter import InputError
 
@@ -71,7 +71,7 @@ def main():
     for benchmark, name, (domain, problem) in inputs:
         destination = output / benchmark / name
         destination.mkdir(parents=True)
-        command = [sys.executable, '-B', str(ROOT / 'code/01_TP_MCTS_CPP/main.py'),
+        command = [sys.executable, '-B', str(ROOT / 'code/01_tp_mcts/main.py'),
                    '--online', '--domain', str(domain), '--problem', str(problem),
                    '--output', str(destination)]
         if args.native_trace:

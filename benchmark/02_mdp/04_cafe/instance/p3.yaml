@@ -1,4 +1,4 @@
-# Same actual world, actions, goals, probabilities and timing as cafe_po/p3.yaml; every state fact is observed.
+# Reference layout 1 from ../../cafe/p3.pddl.
 format: temporal-mdp-v1
 name: cafe-fo-p3
 domain: cafe-fo
@@ -7,66 +7,93 @@ objects:
 - right
 - cup1
 - cup2
-- cup3
 - spoon1
-- supply1
-- pack1
-- pack2
+- tissuebox1
+- cookieplate1
+- cookie1
+- cookie2
+- tray1
+- counter1
+- napkin1
 timed_initial_literals: []
 goal:
 - (handempty left)
-- (hand-idle left)
 - (handempty right)
-- (hand-idle right)
-- (spoon-on-table spoon1)
-- (cup-idle cup1)
-- (cup-idle cup2)
-- (cup-idle cup3)
-- (stirred-fast-held cup2)
-- (stirred-slow-task cup3)
-- (napkin-ready cup3)
+- (on-tray napkin1 tray1)
+- (on-tray cup1 tray1)
+- (on-tray cup2 tray1)
+- (on-tray cookie1 tray1)
+- (on-tray cookie2 tray1)
 initial_state:
   numeric_values: {}
   facts:
+  - (hand left)
   - (handempty left)
   - (hand-idle left)
+  - (hand right)
   - (handempty right)
   - (hand-idle right)
+  - (spoon spoon1)
   - (spoon-on-table spoon1)
+  - (serving-tray tray1)
+  - (tissue-box tissuebox1)
+  - (cookie-plate cookieplate1)
+  - (transfer-point counter1)
+  - (tissue napkin1)
+  - (item-at napkin1 tissuebox1)
+  - (pick-site napkin1 tissuebox1)
+  - (pick-site napkin1 counter1)
+  - (place-site napkin1 counter1)
+  - (place-site napkin1 tray1)
+  - (cup cup1)
+  - (place-site cup1 tray1)
   - (cup-on-table cup1)
   - (cup-idle cup1)
+  - (not-cup-held cup1)
+  - (hand-supportable cup1)
+  - (fast-held-requested cup1)
+  - (fast-held-pending cup1)
+  - (slow-task-requested cup1)
+  - (slow-task-pending cup1)
+  - (reachable left cup1)
+  - (reachable right cup1)
+  - (cup cup2)
+  - (place-site cup2 tray1)
   - (cup-on-table cup2)
   - (cup-idle cup2)
-  - (cup-on-table cup3)
-  - (cup-idle cup3)
+  - (not-cup-held cup2)
+  - (hand-supportable cup2)
   - (fast-held-requested cup2)
   - (fast-held-pending cup2)
-  - (hand-supportable cup2)
-  - (slow-task-requested cup3)
-  - (slow-task-pending cup3)
-  - (napkin-pending cup3)
-  - (not-cup-held cup1)
-  - (not-cup-held cup2)
-  - (not-cup-held cup3)
-  - (hand left)
-  - (hand right)
-  - (cup cup1)
-  - (cup cup2)
-  - (cup cup3)
-  - (spoon spoon1)
-  - (napkin-supply supply1)
-  - (napkin-supply-idle supply1)
-  - (napkin-pack pack1)
-  - (napkin-pack pack2)
-  - (pack-in-storage pack1)
-  - (pack-in-storage pack2)
-reward_milestones:
-- name: (stirred-fast-held cup2)
-  condition: (stirred-fast-held cup2)
-  reward: 10
-- name: (stirred-slow-task cup3)
-  condition: (stirred-slow-task cup3)
-  reward: 10
-- name: (napkin-ready cup3)
-  condition: (napkin-ready cup3)
-  reward: 10
+  - (slow-task-requested cup2)
+  - (slow-task-pending cup2)
+  - (reachable left cup2)
+  - (reachable right cup2)
+  - (cookie cookie1)
+  - (item-at cookie1 cookieplate1)
+  - (pick-site cookie1 cookieplate1)
+  - (pick-site cookie1 counter1)
+  - (place-site cookie1 counter1)
+  - (place-site cookie1 tray1)
+  - (cookie cookie2)
+  - (item-at cookie2 cookieplate1)
+  - (pick-site cookie2 cookieplate1)
+  - (pick-site cookie2 counter1)
+  - (place-site cookie2 counter1)
+  - (place-site cookie2 tray1)
+  - (reachable left tissuebox1)
+  - (reachable left cookieplate1)
+  - (reachable right cookieplate1)
+  - (reachable left counter1)
+  - (reachable right counter1)
+  - (reachable right spoon1)
+  - (reachable right tray1)
+  - (surface tray1)
+  - (surface tissuebox1)
+  - (surface cookieplate1)
+  - (surface counter1)
+  - (servable-item napkin1)
+  - (servable-item cup1)
+  - (servable-item cup2)
+  - (servable-item cookie1)
+  - (servable-item cookie2)

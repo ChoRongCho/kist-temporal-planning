@@ -89,7 +89,7 @@ Stuck Car는 자동차와 돌 상태에 따라 확률이 달라지고, Machine S
 C++ 실행기로도 세 파일을 함께 읽을 수 있다. `config.json`은 `problem.pddl` 옆에서 자동으로 찾는다.
 
 ```bash
-TEMPORAL_DOCKER_IMAGE=tp-mcts:local ./run_docker.sh python3 -B code/01_TP_MCTS_CPP/main.py \
+TEMPORAL_DOCKER_IMAGE=tp-mcts:local ./run_docker.sh python3 -B code/01_tp_mcts/main.py \
   --problem code/data/paper/16_prob_conc_7/problem.pddl \
   --search-iterations 8 --seed 0
 

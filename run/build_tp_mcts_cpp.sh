@@ -2,7 +2,7 @@
 
 # ===== 여기만 수정 =====
 PYTHON="python3"
-BUILD_DIR="code/01_TP_MCTS_CPP/build/portable"
+BUILD_DIR="code/01_tp_mcts/build/portable"
 BUILD_JOBS=2
 # ======================
 
@@ -15,7 +15,7 @@ if [[ -d "$local_tools" ]]; then
 fi
 if ! "$PYTHON" -c 'import cmake, ninja, ziglang' 2>/dev/null; then
   echo 'C++ 빌드 도구가 필요합니다. 한 번 설치한 후 다시 실행하세요:' >&2
-  echo "$PYTHON -m pip install --target asset/cache/tp_mcts_cpp/build-tools -r code/01_TP_MCTS_CPP/requirements-build.txt" >&2
+  echo "$PYTHON -m pip install --target asset/cache/tp_mcts_cpp/build-tools -r code/01_tp_mcts/requirements-build.txt" >&2
   exit 1
 fi
 cmake_binary="$("$PYTHON" -c 'import cmake; print(cmake.CMAKE_BIN_DIR + "/cmake")')"
@@ -23,9 +23,9 @@ ninja_binary="$("$PYTHON" -c 'import pathlib,ninja; candidates=[pathlib.Path(nin
 # Zig's standard-library probe can write a file named "-" in the current directory.
 mkdir -p "$BUILD_DIR"
 build_path="$(cd -- "$BUILD_DIR" && pwd)"
-"$cmake_binary" -E chdir "$build_path" "$cmake_binary" --fresh -S "$project_root/code/01_TP_MCTS_CPP" -B "$build_path" -G Ninja \
+"$cmake_binary" -E chdir "$build_path" "$cmake_binary" --fresh -S "$project_root/code/01_tp_mcts" -B "$build_path" -G Ninja \
   -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_TOOLCHAIN_FILE="$project_root/code/01_TP_MCTS_CPP/cmake/zig-toolchain.cmake" \
+  -DCMAKE_TOOLCHAIN_FILE="$project_root/code/01_tp_mcts/cmake/zig-toolchain.cmake" \
   -DPython3_EXECUTABLE="$(command -v "$PYTHON")" \
   -DCMAKE_MAKE_PROGRAM="$ninja_binary" -DTP_MCTS_PORTABLE=ON
 "$cmake_binary" --build "$BUILD_DIR" --parallel "$BUILD_JOBS"

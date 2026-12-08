@@ -10,8 +10,8 @@
 | Offline 실행 설정 | [run/run_offline.sh](run/run_offline.sh) — OPTIC |
 | MDP 실행 설정 | [run/run_mdp.sh](run/run_mdp.sh) — TP-MCTS |
 | 공통 PO 실행 설정 | [run/run_pomdp.sh](run/run_pomdp.sh) — 상단 변수 수정 |
-| POMCP C++·시간 환경 | [code/09_POMCP_cpp/](code/09_POMCP_cpp/README.md) |
-| TP-MCTS C++ | [code/01_TP_MCTS_CPP/](code/01_TP_MCTS_CPP/README.md) |
+| TP-MCTS C++ | [code/01_tp_mcts/](code/01_tp_mcts/README.md) |
+| POMCP C++·시간 환경 | [code/02_pomcp/](code/02_pomcp/README.md) |
 | 코드 역할 안내 | [code/README.md](code/README.md) |
 | 연구 기록 | [docs/연구노트/](docs/연구노트/) |
 | 이전 비교 구현·원본 | [code/reference/](code/reference/README.md) |
@@ -51,8 +51,8 @@ Butler·Barman·Cafe는 같은 C++ 환경과 POMCP에 연결돼 있다. 실행 �
 ```text
 benchmark/                 # offline / mdp / pomdp 단계, reference 보관 자료, 테스트 fixture
 code/
-  09_POMCP_cpp/             # 현재 PO 실행 환경과 POMCP
-  01_TP_MCTS_CPP/           # TP-MCTS 이식 구현
+  01_tp_mcts/              # TP-MCTS 이식 구현
+  02_pomcp/                # 현재 PO 실행 환경과 POMCP
   tools/                   # 배치 실행·검증·분석 Python
   tests/                   # 공통 회귀 검사
   reference/               # 이전 비교 구현·원본·리뷰·검증 이력
@@ -71,11 +71,11 @@ docs/                      # 연구노트·가이드·문헌
 
 ```bash
 python3 -m pip install -r requirements.txt
-python3 -m unittest discover -s code/09_POMCP_cpp/tests -v
+python3 -m unittest discover -s code/02_pomcp/tests -v
 python3 -m unittest discover -s code/tests -v
 ```
 
-Native 바이너리는 실행 시 자동 다운로드·빌드하지 않는다. 시스템 CMake/C++ 또는 저장소의 Zig toolchain 설정으로 빌드한다. [POMCP 빌드 안내](code/09_POMCP_cpp/README.md)와 [Docker 레시피](docs/DOCKER_RECIPE.md)를 확인한다. 기존 이미지가 있으면 코드·벤치마크 경로 변경만으로 Docker 재빌드할 필요는 없다.
+Native 바이너리는 실행 시 자동 다운로드·빌드하지 않는다. 시스템 CMake/C++ 또는 저장소의 Zig toolchain 설정으로 빌드한다. [POMCP 빌드 안내](code/02_pomcp/README.md)와 [Docker 레시피](docs/DOCKER_RECIPE.md)를 확인한다. 기존 이미지가 있으면 코드·벤치마크 경로 변경만으로 Docker 재빌드할 필요는 없다.
 
 ## run/에 남긴 실행 스크립트
 

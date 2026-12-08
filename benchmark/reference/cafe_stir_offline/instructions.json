@@ -1,0 +1,64 @@
+{
+  "status": "custom_synthetic_integrated_problem_specifications",
+  "problems": [
+    {
+      "file": "instance/p1.pddl",
+      "instruction": "요청된 컵마다 한 손으로 컵을 지지하는 동안 다른 손으로 한 번 젓는다. 냅킨을 준비하고, 작업이 끝나면 숟가락을 반환한다.",
+      "cups": [
+        "cup1"
+      ],
+      "spoons": [
+        "spoon1"
+      ],
+      "jobs": [
+        {
+          "kind": "stir",
+          "cup": "cup1"
+        }
+      ]
+    },
+    {
+      "file": "instance/p2.pddl",
+      "instruction": "요청된 컵마다 한 손으로 컵을 지지하는 동안 다른 손으로 한 번 젓는다. 냅킨을 준비하고, 작업이 끝나면 숟가락을 반환한다.",
+      "cups": [
+        "cup1",
+        "cup2"
+      ],
+      "spoons": [
+        "spoon1"
+      ],
+      "jobs": [
+        {
+          "kind": "stir",
+          "cup": "cup1"
+        },
+        {
+          "kind": "stir",
+          "cup": "cup2"
+        }
+      ]
+    },
+    {
+      "file": "instance/p3.pddl",
+      "instruction": "요청된 컵마다 한 손으로 컵을 지지하는 동안 다른 손으로 한 번 젓는다. 냅킨을 준비하고, 작업이 끝나면 숟가락을 반환한다.",
+      "cups": [
+        "cup1",
+        "cup2",
+        "cup3"
+      ],
+      "spoons": [
+        "spoon1"
+      ],
+      "jobs": [
+        {
+          "kind": "stir",
+          "cup": "cup2"
+        },
+        {
+          "kind": "stir",
+          "cup": "cup3"
+        }
+      ]
+    }
+  ]
+}

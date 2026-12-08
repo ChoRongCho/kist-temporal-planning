@@ -1,5 +1,5 @@
 (define (problem instance-08_machine_shop_3)
   (:domain machine_shop)
   (:objects x0 - type-piece x1 - type-piece x2 - type-piece m0 - type-machine m1 - type-machine m2 - type-machine)
-  (:init (at x0 m0) (at x1 m0) (at x2 m2) (cangrind m0) (cangrind m2) (canlatroll m0) (canlatroll m2) (canpolpaint m1) (free m0) (free m1) (free m2))
+  (:init (operation-idle m0) (operation-idle m1) (operation-idle m2) (at x0 m0) (at x1 m0) (at x2 m2) (cangrind m0) (cangrind m2) (canlatroll m0) (canlatroll m2) (canpolpaint m1) (free m0) (free m1) (free m2))
   (:goal (and (free m0) (free m1) (free m2) (painted x1) (polished x1) (shaped x0) (shaped x2) (smooth x0) (smooth x2))))

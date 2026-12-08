@@ -55,3 +55,14 @@
 | `run/run_po.sh` | `run/run_pomdp.sh` | POMCP, `03_pomdp` |
 
 과거 연구노트·실험 기록의 이전 이름은 이 표로 해석한다. `run_tp_mcts_po.sh`는 별도 PTRPG/STN 실험이며 기본 POMDP 실행과 구분한다. `build_tp_mcts_cpp.sh`는 빌드 도우미다.
+
+## 2026-12-03 C++ 플래너 폴더
+
+| 이전 | 현재 |
+| --- | --- |
+| `code/01_TP_MCTS_CPP/` | [`code/01_tp_mcts/`](../code/01_tp_mcts/README.md) |
+| `code/09_POMCP_cpp/` | [`code/02_pomcp/`](../code/02_pomcp/README.md) |
+| `code/benchmark_catalog.py` | [`code/tools/benchmark_catalog.py`](../code/tools/benchmark_catalog.py) |
+| 이전 MDP Cafe 모델 | [`benchmark/reference/cafe_stir_mdp/`](../benchmark/reference/cafe_stir_mdp/domain.yaml) |
+
+각 플래너의 README에서 실행 명령과 소스 위치를 찾을 수 있다. 구현 내부의 이전 비교 결과와 이식 기록은 각 플래너의 `docs/`에 있다. 기존 연구노트와 실행 기록에 적힌 경로는 당시 위치다.
