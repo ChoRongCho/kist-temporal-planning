@@ -13,7 +13,7 @@ import subprocess
 import time
 
 from .cpp_backend import PLANNER
-from .pddl_adapter import InputError
+from .pddl_adapter import InputError, UnsupportedModel
 from .online_model import OnlineModel
 from .native_binary import online_binary
 
@@ -39,6 +39,8 @@ class NativeOnline:
             os.sched_setaffinity(0, self.cpu_ids)
             resource.setrlimit(resource.RLIMIT_AS, (memory_gb * 1024**3, memory_gb * 1024**3))
             resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+        self.limits = limits
+        self.pddl_replay = None
         import tempfile
         self.stderr = tempfile.TemporaryFile()
         environment = None
@@ -72,6 +74,8 @@ class NativeOnline:
         line, self.buffer = self.buffer.split(b'\n', 1)
         result = json.loads(line)
         if 'error' in result:
+            if result['error'].startswith('Sapa RTPG input outside the supported paper model:'):
+                raise UnsupportedModel(result['error'])
             raise RuntimeError(result['error'])
         return result
 
@@ -80,7 +84,18 @@ class NativeOnline:
             raise DecisionTimeout('Online decision deadline exceeded before dispatch')
         self.process.stdin.write(command.encode())
         self.process.stdin.flush()
-        return self.read(deadline)
+        result = self.read(deadline)
+        while 'pddl_prefix' in result:
+            if self.pddl_replay is None:
+                raise InputError('Native search requested a reference value without a PDDL replay evaluator')
+            try:
+                raw = self.pddl_replay.evaluate(result['pddl_prefix'], deadline, self.limits)
+            except TimeoutError as exc:
+                raise DecisionTimeout(str(exc)) from exc
+            self.process.stdin.write(f"PDDL_H {'dead_end' if raw is None else raw}\n".encode())
+            self.process.stdin.flush()
+            result = self.read(deadline)
+        return result
 
     def close(self):
         if self.process is not None:

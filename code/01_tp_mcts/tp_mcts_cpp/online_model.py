@@ -6,7 +6,7 @@ The native event executor, not the planner, schedules declared timing envelopes.
 from dataclasses import dataclass
 from itertools import product
 import math
-from .pddl_adapter import InputError, sexpr, conjunction
+from .pddl_adapter import InputError, UnsupportedModel, sexpr, conjunction
 
 
 def section(tree, name):
@@ -26,13 +26,16 @@ class Action:
 
 
 class OnlineModel:
-    def __init__(self, domain_path, problem_path, max_groundings=200000):
+    def __init__(self, domain_path, problem_path, max_groundings=200000, reference_horizon=None):
         d, p = sexpr(domain_path), sexpr(problem_path)
         self.domain, self.name = d[1][1], p[1][1]
         if any(s[0] not in (':requirements', ':predicates', ':functions', ':durative-action') for s in d[2:]):
             raise InputError('Unsupported online domain section')
-        if any(s[0] not in (':domain', ':objects', ':init', ':goal', ':metric') for s in p[2:]):
-            raise InputError('Unsupported online problem section')
+        for entry in p[2:]:
+            if entry[0] not in (':domain', ':objects', ':init', ':goal', ':metric'):
+                form = entry[1][0] if len(entry) > 1 and isinstance(entry[1], list) and entry[1] else ''
+                error = UnsupportedModel if entry[0] == ':constraints' else InputError
+                raise error(f"Unsupported online problem section: {entry[0]} {form}".rstrip())
         if section(p, ':domain')[1] != self.domain:
             raise InputError('Problem domain mismatch')
         supported = {':strips', ':durative-actions', ':fluents', ':numeric-fluents',
@@ -41,7 +44,7 @@ class OnlineModel:
             raise InputError('Online mode supports the untyped conjunctive numeric temporal subset')
         if any(x[0] in (':types', ':constants', ':constraints') for x in d[2:]):
             raise InputError('Online subset uses category predicates, not types/constraints')
-        self.objects = section(p, ':objects')[1:]
+        self.objects = next((s[1:] for s in p[2:] if s[0] == ':objects'), [])
         if any(not isinstance(x, str) or x == '-' for x in self.objects):
             raise InputError('Online subset requires untyped objects')
         self.facts, self.fact_ids, self.numbers, self.number_ids = [], {}, [], {}
@@ -49,7 +52,7 @@ class OnlineModel:
         for f in section(p, ':init')[1:]:
             if f[0] == '=':
                 initial_numbers[tuple(f[1])] = float(f[2])
-            elif f[0] == 'at' and len(f) == 3:
+            elif f[0] == 'at' and len(f) == 3 and isinstance(f[2], list):
                 self.calendar.append((float(f[1]), conjunction(f[2])))
             else:
                 initial_facts.add(tuple(f))
@@ -139,6 +142,18 @@ class OnlineModel:
         if not self.actions:
             raise InputError('No online actions after grounding')
         self.grounding_candidates = candidates
+        self.goals = conjunction(section(p, ':goal')[1])
+        closing = [t for t, effects in self.calendar if ['not', ['shift-open']] in effects]
+        self.has_shift_deadline = bool(closing)
+        if reference_horizon is not None:
+            if len(closing) > 1:
+                raise InputError('Multiple shift closing times in the reference PDDL model')
+            self.horizon = closing[0] if closing else reference_horizon
+            if not math.isfinite(self.horizon) or self.horizon <= 0:
+                raise InputError('The PDDL search horizon must be finite and positive')
+            # FiniteInput encodes every grounded start/end directly. The
+            # dispatch metadata below is used by the historical numeric runner.
+            return
         # Explicit adaptation of tomato's existing PDDL timing envelopes.
         # They are not new decision points or freely postponable end actions.
         by_key = {(a.schema, a.arguments): i for i, a in enumerate(self.actions)}
@@ -175,8 +190,6 @@ class OnlineModel:
         unsupported = {a.schema for a in self.actions if not a.robot and a.schema not in allowed_background}
         if unsupported:
             raise InputError(f'Online automatic process rules not registered: {sorted(unsupported)}')
-        self.goals = conjunction(section(p, ':goal')[1])
-        closing = [t for t, effects in self.calendar if ['not', ['shift-open']] in effects]
         if len(closing) != 1 or not math.isfinite(closing[0]) or closing[0] <= 0:
             raise InputError('Online model requires one fixed positive shift closing time')
         self.horizon = closing[0]

@@ -3,6 +3,7 @@
 #include "search.h"
 #include "temporal_landmark.h"
 #include "heuristic.h"
+#include "../heuristic/evaluators.h"
 
 #include <cmath>
 #include <exception>
@@ -118,6 +119,22 @@ const char* tp_set_heuristic(void* handle, const char* name) {
         const std::string choice(name);
         session.evaluator = tp::heuristics::make_evaluator(session.model, choice);
         out << "{\"heuristic\":\"" << choice << "\"}";
+    });
+}
+const char* tp_evaluate(void* handle) {
+    return tp::respond([&](std::ostream& out) {
+        auto& s = *static_cast<tp::Session*>(handle);
+        auto random = s.random; // A diagnostic must not consume a future outcome sample.
+        tp::heuristics::EvaluationContext context{s.model, s.state, s.stn, s.execution_step != 0,
+                                                   random, true, nullptr};
+        tp::heuristics::PaperValue value;
+        if (s.evaluator) value = s.evaluator->paper_value(context);
+        else {
+            const double raw = tp::heuristics::ptrpg(context);
+            value = {raw, raw}; // PTRPG already returns the paper's bounded value.
+        }
+        out << "{\"raw\":"; tp::number(out, value.raw);
+        out << ",\"score\":"; tp::number(out, value.score); out << '}';
     });
 }
 const char* tp_configure(void* handle,unsigned long long seed,int k) {

@@ -1,0 +1,19 @@
+--- a/src/VALfiles/TimSupport.cpp
++++ b/src/VALfiles/TimSupport.cpp
+@@ -1347,0 +1348,5 @@
++    typedef std::input_iterator_tag iterator_category;
++    typedef Property * value_type;
++    typedef std::ptrdiff_t difference_type;
++    typedef Property ** pointer;
++    typedef Property * reference;
+--- a/src/VALfiles/parsing/ptree.h
++++ b/src/VALfiles/parsing/ptree.h
+@@ -349 +349 @@
+-		insert(std::make_pair(name,sym));
++		this->insert(std::make_pair(name,sym));
+@@ -392 +392 @@
+-		insert(std::make_pair(name,sym));
++		this->insert(std::make_pair(name,sym));
+@@ -416 +416 @@
+-		insert(std::make_pair(name,sym));
++		this->insert(std::make_pair(name,sym));

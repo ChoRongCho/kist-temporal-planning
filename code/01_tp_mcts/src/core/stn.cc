@@ -49,12 +49,17 @@ void STN::chosen_after(int previous, int node) {
 }
 int STN::update(const Model& model, int id, int previous) {
     const auto& a = model.actions[id];
+    const auto remember = [&](int vertex) {
+        if (record_prefix && consistent)
+            prefix = std::make_shared<PrefixEndpoint>(PrefixEndpoint{id, vertex, prefix});
+        return vertex;
+    };
     if (a.kind == 0 || a.kind == 3) {
         int instant = vertex();
         if (previous >= 0) chosen_after(previous, instant);
         else { remove_end(0); add(0, instant, 0); add(instant, 1, 0); }
         if(a.same_time_as_previous)add(instant,previous>=0?previous:0,0);
-        return instant;
+        return remember(instant);
     }
     if (a.kind == 1) {
         int start = vertex();
@@ -64,7 +69,7 @@ int STN::update(const Model& model, int id, int previous) {
         int end = vertex();
         add(start, end, -a.stn_duration); add(end, start, a.stn_duration_upper);
         pending.push_back({a.pair, start, end});
-        return start;
+        return remember(start);
     }
     auto found = std::find_if(pending.begin(), pending.end(), [id](const Pending& p) { return p.action == id; });
     if (found == pending.end()) throw std::runtime_error("End without a pending start");
@@ -73,7 +78,7 @@ int STN::update(const Model& model, int id, int previous) {
     add(end, 1, 0);
     for (const auto& p : pending) add(end, p.end, -epsilon);
     if (start != previous) chosen_after(previous, end);
-    return end;
+    return remember(end);
 }
 ExactTime STN::exact_time(int node) const { return -distances.at(node); }
 double STN::time(int node) const {

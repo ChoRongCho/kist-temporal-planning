@@ -11,7 +11,7 @@ from fractions import Fraction
 import hashlib
 from pathlib import Path
 
-from .pddl_adapter import InputError
+from .pddl_adapter import InputError, UnsupportedModel
 from .online_model import OnlineModel
 from .model_compiler import load_model_compiler, fact_index
 from .cpp_backend import export_model
@@ -39,8 +39,8 @@ class Variant:
 
 
 class FiniteInput:
-    def __init__(self, domain, problem, max_groundings=200000):
-        self.physical = m = OnlineModel(domain, problem, max_groundings)
+    def __init__(self, domain, problem, max_groundings=200000, reference_horizon=None):
+        self.physical = m = OnlineModel(domain, problem, max_groundings, reference_horizon)
         self.scale = 1000
         self.bounds = {}
         changed = {tuple(e[1]) for a in m.actions for effects in a.effects.values()
@@ -238,6 +238,22 @@ class FiniteInput:
         if not hasattr(self,'converted'): self.compile()
         return export_model(self.converted, time_scale=self.scale, epsilon=Fraction(1,1000),
             initial_starts=[f'start_{v.name}' for v in self.variants if v.calendar])
+
+    def sapa_pddl_facts(self):
+        # The ECP 2001 propositional RTPG checks conditions at the start and
+        # queues delayed effects. Identify compiler bookkeeping only after
+        # checking the original action conditions and effects.
+        if self.physical.calendar:
+            raise UnsupportedModel("Sapa's propositional RTPG does not model exogenous timed initial literals")
+        for action in self.physical.actions:
+            if action.conditions['end'] or action.conditions['overall']:
+                raise UnsupportedModel("Sapa's propositional RTPG requires start-only preconditions")
+            if any(term[0] in ('not', '=', '<', '<=', '>', '>=')
+                   for term in action.conditions['start']):
+                raise UnsupportedModel("Sapa's propositional RTPG requires positive fact preconditions")
+            if any(term[0] in ('increase', 'decrease') for terms in action.effects.values() for term in terms):
+                raise UnsupportedModel("Numeric action effects require Sapa's resource model")
+        return sorted(i for i, fact in self.decode_ids.items() if not fact[0].startswith('@'))
 
     def decode(self, state):
         fs={self.decode_ids[i] for i in state if i in self.decode_ids}

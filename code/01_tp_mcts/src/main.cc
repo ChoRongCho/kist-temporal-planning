@@ -3,6 +3,9 @@
 #include "c_api.h"
 #include "online.h"
 #include "heuristic/paper_metrics.h"
+#include "heuristic/pddl_replay.h"
+#include "heuristic/sapa_rtpg.h"
+#include "search.h"
 
 #include <cmath>
 #include <iostream>
@@ -89,6 +92,31 @@ int main(int argc, char** argv) {
                     input >> name;
                     end_of_command(input);
                     response(tp_set_heuristic(session.get(), name.c_str()));
+                } else if (command == "SAPA_PDDL") {
+                    auto& native = *static_cast<tp::Session*>(session.get());
+                    std::string name;
+                    int count;
+                    if (!(input >> name >> count) || count < 0 || count > native.model.facts)
+                        throw std::invalid_argument("Invalid PDDL fact list for Sapa");
+                    tp::Bits facts(native.model.words);
+                    for (int i = 0; i < count; ++i) {
+                        int fact;
+                        if (!(input >> fact) || fact < 0 || fact >= native.model.facts)
+                            throw std::invalid_argument("Invalid PDDL fact ID for Sapa");
+                        facts[fact / 64] |= uint64_t{1} << (fact % 64);
+                    }
+                    end_of_command(input);
+                    native.evaluator = tp::heuristics::make_pddl_sapa_evaluator(native.model, name, facts);
+                    std::cout << "{\"heuristic\":\"" << name << "\"}" << std::endl;
+                } else if (command == "PDDL_REPLAY") {
+                    std::string name;
+                    input >> name;
+                    end_of_command(input);
+                    tp::heuristics::use_pddl_replay(*static_cast<tp::Session*>(session.get()), name, std::cin, std::cout);
+                    std::cout << "{\"heuristic\":\"" << name << "\"}" << std::endl;
+                } else if (command == "EVALUATE") {
+                    end_of_command(input);
+                    response(tp_evaluate(session.get()));
                 } else if (command == "SNAPSHOT") {
                     int probe = 0;
                     input >> probe;

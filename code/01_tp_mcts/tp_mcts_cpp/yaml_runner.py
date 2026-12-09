@@ -1,24 +1,26 @@
 """Bounded, fully observed YAML experiments using the reference C_MCTS core."""
 import argparse
+from copy import copy
 import hashlib
+from itertools import product
 import json
 from pathlib import Path
+import sys
 import tempfile
 import time
 from .cpp_backend import SELECTION_MODES
+from .experiment_selection import (
+    LEGACY_HEURISTICS as LEGACY_HEURISTICS, MDP_HEURISTICS as HEURISTICS,
+    add_selection_arguments, selected_heuristics, selected_seeds,
+)
 from .yaml_compiler import YamlInput
 from .yaml_validation import Replay
 from .online_runner import NativeOnline, DecisionTimeout
+from .pddl_adapter import UnsupportedModel
 
 ROOT = Path(__file__).resolve().parents[3]
 BENCHMARKS = ('tomato_fo', 'butler_fo', 'barman_fo', 'cafe_fo', 'machine_shop_fo', 'prob_match_cellar_fo')
 PAPER_BENCHMARKS = BENCHMARKS[4:]
-LEGACY_HEURISTICS = (
-    'temporal_landmark', 'optic', 'sapa_min_slack', 'lpg_time_threats',
-    'til_relaxed', 'sapa_maxspan', 'sapa_sumspan', 'window_work', 'duration_work',
-    'work_slack', 'work_threats', 'work_til',
-)
-HEURISTICS = ('ptrpg', 'sapa_maxspan', 'sapa_sumduration', 'sapa_min_slack', *(f'legacy:{name}' for name in LEGACY_HEURISTICS))
 BENCHMARK_FOLDERS = dict(zip(BENCHMARKS,
     ('02_mdp/01_tomato', '02_mdp/02_butler', '02_mdp/03_barman', '02_mdp/04_cafe', '02_mdp/05_machine_shop', '02_mdp/06_prob_match_cellar')))
 
@@ -107,6 +109,8 @@ def run_one(args, name, instance, output):
                     if snapshot['terminal']:report.update(status='solved',makespan=now)
                     report['model_time']=now
                     report['validation']=validator.report()
+    except UnsupportedModel as error:
+        report.update(status='unsupported_input',reason=str(error))
     except DecisionTimeout as error:
         report.update(status='decision_time_limit',reason=str(error))
     except KeyboardInterrupt:
@@ -120,7 +124,7 @@ def run_one(args, name, instance, output):
     return report
 
 
-def main(arguments=None):
+def parse_arguments(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--benchmarks',nargs='+',type=benchmark_name,choices=(*BENCHMARKS,'all'),default=['tomato_fo','butler_fo'])
     p.add_argument('--instances',nargs='+',default=['p1'])
@@ -130,7 +134,7 @@ def main(arguments=None):
     p.add_argument('--depth',type=int,default=40)
     p.add_argument('--steps',type=int,default=1000)
     p.add_argument('--selection-type',choices=SELECTION_MODES,default='rootInterval')
-    p.add_argument('--heuristic', choices=HEURISTICS, default='ptrpg')
+    add_selection_arguments(p, heuristic='ptrpg', seed=0)
     p.add_argument('--exploration',type=float,default=10)
     p.add_argument('--discount',type=float,default=.95)
     p.add_argument('--decision-limit',type=float,default=5)
@@ -139,15 +143,27 @@ def main(arguments=None):
                    help='PTRPG evaluation horizon for tasks WITHOUT a deadline; never becomes a hard STN/task deadline')
     p.add_argument('--cpus',type=int,default=2)
     p.add_argument('--memory-gib',type=int,default=12)
-    p.add_argument('--seed',type=int,default=0)
+    p.add_argument('--dry-run',action='store_true', help='선택한 조합을 출력하고 종료합니다.')
     p.add_argument('--native-trace',action='store_true')
     p.add_argument('--output',type=Path)
-    args=p.parse_args(arguments)
+    args=p.parse_args(argv)
+    args.heuristics = selected_heuristics(p, 'mdp', args.heuristics)
+    args.seeds = selected_seeds(p, args.seeds)
+    # The per-run API and existing single-run summary use the scalar fields.
+    if len(args.heuristics) == 1:
+        args.heuristic = args.heuristics[0]
+    if len(args.seeds) == 1:
+        args.seed = args.seeds[0]
     if not 0<=args.discount<=1:p.error('Discount must be in [0,1]')
     if args.episode_limit is not None and not args.episode_limit > 0:
         p.error('--episode-limit must be positive')
     if min(args.planning_time,args.depth,args.steps,args.decision_limit,args.evaluation_horizon,args.cpus,args.memory_gib)<=0 or args.iterations<0:
         p.error('Search/resource limits must be positive')
+    return args
+
+
+def main(arguments=None):
+    args=parse_arguments(arguments)
     benchmarks=BENCHMARKS if args.benchmarks==['all'] else args.benchmarks
     inputs=[]
     for name in benchmarks:
@@ -155,9 +171,20 @@ def main(arguments=None):
         extension='pddl' if name in PAPER_BENCHMARKS else 'yaml'
         names=[f.stem for f in sorted(folder.glob('p*.'+extension))] if args.instances==['all'] else args.instances
         for instance in names:
-            if not (folder/f'{instance}.{extension}').is_file():p.error(f'Unknown input: {name}/{instance}')
+            if not (folder/f'{instance}.{extension}').is_file():
+                print(f'Unknown input: {name}/{instance}', file=sys.stderr)
+                return 2
             inputs.append((name,instance))
-    if len(set(inputs))!=len(inputs):p.error('Duplicate benchmark instance')
+    if not inputs or len(set(inputs)) != len(inputs):
+        print('Choose at least one unique benchmark instance.', file=sys.stderr)
+        return 2
+    combinations = len(args.heuristics) * len(args.seeds)
+    print(f'휴리스틱 {len(args.heuristics)}종 × 문제 {len(inputs)}개 × seed {len(args.seeds)}개 = {combinations * len(inputs)}건')
+    print('휴리스틱:', ', '.join(args.heuristics))
+    print('문제:', ', '.join(f'{name}/{instance}' for name, instance in inputs))
+    print('seed:', ', '.join(map(str, args.seeds)), flush=True)
+    if args.dry_run:
+        return 0
     root=args.output
     if root is None:
         destination=ROOT/'results/tp_mcts_mdp';destination.mkdir(parents=True,exist_ok=True)
@@ -165,8 +192,14 @@ def main(arguments=None):
     root.mkdir(parents=True,exist_ok=True)
     print('결과: '+str(root),flush=True)
     reports=[]
-    for name,instance in inputs:
-        reports.append(run_one(args,name,instance,root/name/instance))
+    for heuristic, seed, (name, instance) in product(args.heuristics, args.seeds, inputs):
+        case = copy(args)
+        case.heuristic, case.seed = heuristic, seed
+        folder = root
+        if combinations > 1:
+            folder = root / f'seed{seed}' / heuristic
+            print(f'[{heuristic} · seed {seed}] {name}/{instance}', flush=True)
+        reports.append(run_one(case, name, instance, folder/name/instance))
         if reports[-1]['status']=='interrupted':break
     (root/'summary.json').write_text(json.dumps({'settings':{k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},'runs':reports},indent=2)+'\n')
     return 0 if all(r['status'] in ('solved','input_checked') for r in reports) else 2

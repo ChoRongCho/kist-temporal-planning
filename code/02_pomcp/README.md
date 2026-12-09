@@ -9,10 +9,11 @@ ctest --test-dir code/02_pomcp/build/portable --output-on-failure
 
 ./run/run_pomdp.sh 4 p1 --heuristic ptrpg
 ./run/run_pomdp.sh --check-input --instances all
-./run/run_pomdp_batch.sh
+./run/run_pomdp.sh batch
+./run/run_pomdp.sh ptrpg-stn
 ```
 
-`4`는 Cafe다. `--heuristic`을 생략하면 random rollout을 사용한다. 배치 스크립트 상단에서 도메인, seed, heuristic, decision time limit을 설정한다. 직접 빌드한 실행 파일은 `POMCP_CPP_BINARY`로 지정할 수 있다. 시스템 C++ 컴파일러가 없는 경우 [Zig toolchain](cmake/zig-toolchain.cmake)과 [빌드 의존성](requirements-build.txt)을 사용한다. [POMDP 입력과 실행](../../benchmark/03_pomdp/README.md)
+`4`는 Cafe다. 기본 실행에서 `--heuristic`을 생략하면 random rollout을 사용한다. `batch`의 도메인, seed, heuristic, decision time limit은 `run_pomdp.sh` 상단의 `BATCH_*` 변수로 설정한다. 기존 배치는 `batch --output <결과 폴더> --resume`으로 재개한다. `ptrpg-stn`은 Tomato의 순차 PTRPG/STN 모드다. 직접 빌드한 실행 파일은 `POMCP_CPP_BINARY`로 지정할 수 있다. 시스템 C++ 컴파일러가 없는 경우 [Zig toolchain](cmake/zig-toolchain.cmake)과 [빌드 의존성](requirements-build.txt)을 사용한다. [POMDP 입력과 실행](../../benchmark/03_pomdp/README.md)
 
 `sapa_maxspan`은 결정론적 positive propositional 입력을 지원한다. 과거 실험의 평가기는 `legacy:<이름>`으로 선택한다. [원논문 대조와 지원 범위](../../docs/연구노트/20261208.md)
 

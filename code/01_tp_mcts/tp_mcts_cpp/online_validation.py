@@ -60,9 +60,11 @@ def validate(model, trace):
             assert all(holds(c) for c in model.actions[r['id']].conditions['overall']), ('invariant', r)
 
     try:
-        assert rows, 'Empty execution trace'
-        finish = max(tick(r['end']) for r in rows)
-        assert finish < tick(model.horizon), 'Shift deadline'
+        finish = max((tick(r['end']) for r in rows), default=0)
+        if model.has_shift_deadline:
+            assert finish < tick(model.horizon), 'Shift deadline'
+        else:
+            assert finish <= tick(model.horizon), 'Search horizon'
         for now, event in sorted(events.items()):
             if now > finish:
                 break

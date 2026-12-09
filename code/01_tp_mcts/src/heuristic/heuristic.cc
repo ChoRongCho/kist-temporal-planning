@@ -12,6 +12,8 @@ std::unique_ptr<heuristics::LeafEvaluator> heuristics::make_evaluator(
     if (name == "ptrpg") return {};
     if (name == "sapa_maxspan") return make_sapa_evaluator(model, SapaMetric::MaxSpan);
     if (name == "sapa_min_slack") return make_sapa_evaluator(model, SapaMetric::MinSlack);
+    if (name == "legacy:sapa_deadline_minus_slack")
+        return make_sapa_evaluator(model, SapaMetric::DeadlineMinusMinSlack);
     if (name == "sapa_sumduration") return make_sapa_evaluator(model, SapaMetric::SumDuration);
     constexpr std::string_view prefix = "legacy:";
     if (name.substr(0, prefix.size()) == prefix)

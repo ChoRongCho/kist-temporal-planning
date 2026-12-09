@@ -1,0 +1,66 @@
+diff --git a/src/optic/FFSolver.cpp b/src/optic/FFSolver.cpp
+index e4e24d5..c4495b7 100644
+--- a/src/optic/FFSolver.cpp
++++ b/src/optic/FFSolver.cpp
+@@ -6689,8 +6689,15 @@ namespace Planner
+     }
+ 
++    // Optional replay adapter. Every recorded step has happened at this time.
++    // Unexecuted ends keep the duration and scheduling constraints of the domain.
++    std::map<int, double> committedReplayTimes;
++
+     bool FF::planMustSucceed = false;
+ 
+     list<FFEvent> *FF::doBenchmark(bool &reachedGoal, list<FFEvent> *oldSoln, const bool doLoops)
+     {
++        const char *requestedPrefix = std::getenv("TP_MCTS_OPTIC_PREFIX_LENGTH");
++        const int prefixLength = requestedPrefix ? std::stoi(requestedPrefix) : -1;
++        committedReplayTimes.clear();
+         static bool initCSBase = false;
+ 
+@@ -6953,4 +6960,5 @@ namespace Planner
+         }
+ 
++        if (prefixLength == 0) { cout.flush(); std::exit(0); }
+         for (int i = 1; osItr != osEnd; ++osItr, ++i)
+         {
+@@ -6982,4 +6990,5 @@ namespace Planner
+             {
+                 cout << "\tIs the end of a skippable action\n";
++                if (i == prefixLength) { cout.flush(); std::exit(0); }
+                 continue;
+             }
+@@ -7293,4 +7302,5 @@ namespace Planner
+             // const int dsSize = newDummySteps.size();
+ 
++            if (requestedPrefix) committedReplayTimes[stepID] = osItr->lpTimestamp;
+             pairDummyStepsWithRealSteps(succ->state()->getEditableInnerState(), currStepID, succ->plan,
+                                         nowList, newDummySteps);
+@@ -7597,4 +7607,5 @@ namespace Planner
+ 
+                 succ->heuristicValue = h1;
++                if (i == prefixLength) { cout.flush(); std::exit(0); }
+             }
+ 
+diff --git a/src/optic/lpscheduler.cpp b/src/optic/lpscheduler.cpp
+index a99e085..bdb9905 100644
+--- a/src/optic/lpscheduler.cpp
++++ b/src/optic/lpscheduler.cpp
+@@ -65,4 +65,5 @@ namespace Planner
+ {
+ 
++    extern std::map<int, double> committedReplayTimes;
+     bool ignoreABedges = false;
+     bool checkSanity = false;
+@@ -9256,4 +9257,11 @@ namespace Planner
+         }
+ 
++        // A replay supplies observations about the past. Intersect these
++        // equalities with the original LP, leaving all future steps free.
++        for (const auto &entry : committedReplayTimes) {
++            vector<pair<int, double>> column(1, make_pair(numVars + entry.first, 1.0));
++            lp->addRow(column, entry.second, entry.second);
++        }
++
+         if (lpDebug & 1)
+         {

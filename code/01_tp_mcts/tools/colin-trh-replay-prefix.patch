@@ -1,0 +1,155 @@
+diff --git a/src/VALfiles/TimSupport.cpp b/src/VALfiles/TimSupport.cpp
+index c0b6195..4867de1 100644
+--- a/src/VALfiles/TimSupport.cpp
++++ b/src/VALfiles/TimSupport.cpp
+@@ -1346,4 +1346,9 @@ void doExamine::operator()(PropertySpace * p)
+ template<class TI>
+ struct getConditionally {
++    typedef std::input_iterator_tag iterator_category;
++    typedef Property * value_type;
++    typedef std::ptrdiff_t difference_type;
++    typedef Property ** pointer;
++    typedef Property * reference;
+ 	bool cond;
+ 	Property * prop;
+diff --git a/src/colin/FFSolver.cpp b/src/colin/FFSolver.cpp
+index 7c42f3a..05e4c04 100755
+--- a/src/colin/FFSolver.cpp
++++ b/src/colin/FFSolver.cpp
+@@ -1,2 +1,3 @@
++#include <iomanip>
+ /************************************************************************
+  * Copyright 2012; Planning, Agents and Intelligent Systems Group,
+@@ -4651,7 +4652,23 @@ StateHash* FF::getStateHash() {
+ bool FF::planMustSucceed = false;
+ 
++// Observed endpoint times supplied only by the TP-MCTS replay caller.
++std::map<int, double> committedReplayTimes;
++double replayTrhRaw = std::numeric_limits<double>::quiet_NaN();
++
++static void reportTrh(int index, double timestamp, int requested, bool skipped = false) {
++    if (requested < 0) return;
++    const std::streamsize precision = cout.precision();
++    cout << "TP_MCTS_TRH_RESULT " << index << " " << std::setprecision(17);
++    if (skipped) cout << "skipped";
++    else cout << timestamp;
++    cout << " " << replayTrhRaw << std::setprecision(precision) << std::endl;
++    if (requested == index) std::exit(0);
++}
++
+ list<FFEvent> * FF::doBenchmark(bool & reachedGoal, list<FFEvent> * oldSoln, const bool doLoops)
+ {
+ 
++    const char *prefixLength = std::getenv("TP_MCTS_TRH_PREFIX_LENGTH");
++    const int requested = prefixLength ? std::stoi(prefixLength) : -1;
+     static bool initCSBase = false;
+ 
+@@ -4792,4 +4809,5 @@ list<FFEvent> * FF::doBenchmark(bool & reachedGoal, list<FFEvent> * oldSoln, con
+     }
+ 
++    reportTrh(0, 0.0, requested);
+     for (int i = 1; osItr != osEnd; ++osItr, ++i) {
+ 
+@@ -4809,4 +4827,5 @@ list<FFEvent> * FF::doBenchmark(bool & reachedGoal, list<FFEvent> * oldSoln, con
+                 cout << "TIL " << actID.divisionID;
+             }
++            if (requested >= 0) cout << ", originally at " << osItr->lpTimestamp;
+             cout << COLOUR_default << "\n";
+         }
+@@ -4814,6 +4833,12 @@ list<FFEvent> * FF::doBenchmark(bool & reachedGoal, list<FFEvent> * oldSoln, con
+         if (ignoreStep.find(i - 1) != ignoreStep.end()) {
+             cout << "\tIs the end of a skippable action\n";
++            reportTrh(i, osItr->lpTimestamp, requested, true);
+             continue;
+         }
++        if (requested >= 0 && actID.first && RPGBuilder::rogueActions[actID.first->getID()]) {
++            cerr << "COLIN-TRH preprocessing removed " << *actID.first
++                 << "; the requested prefix has no reference heuristic value." << endl;
++            std::exit(2);
++        }
+ 
+         #ifndef NDEBUG
+@@ -4995,4 +5020,8 @@ list<FFEvent> * FF::doBenchmark(bool & reachedGoal, list<FFEvent> * oldSoln, con
+         }
+ 
++        if (requested >= 0) {
++            committedReplayTimes[stepID] = osItr->lpTimestamp;
++            replayTrhRaw = std::numeric_limits<double>::quiet_NaN();
++        }
+         FFcache_upToDate = false;
+ 
+@@ -5187,4 +5216,6 @@ list<FFEvent> * FF::doBenchmark(bool & reachedGoal, list<FFEvent> * oldSoln, con
+ 
+ 
++        if (requested >= 0)
++            reportTrh(i, reusedEndEvent ? reusedEndEvent->lpMinTimestamp : extraEvent.lpMinTimestamp, requested);
+         currSQI = succ;
+         if (rawDebug) cout << "Now done up to " << currSQI->plan.size() << " steps\n";
+diff --git a/src/colin/TRH/TRH.cpp b/src/colin/TRH/TRH.cpp
+index 17d4171..f39def4 100755
+--- a/src/colin/TRH/TRH.cpp
++++ b/src/colin/TRH/TRH.cpp
+@@ -23,4 +23,6 @@
+ #include "../temporalanalysis.h"
+ 
++namespace Planner { extern double replayTrhRaw; }
++
+ namespace TRH {
+ 
+@@ -28,5 +30,5 @@ TRH * TRH::INSTANCE = NULL;
+ 
+ const char * TRH::H_CMD = "./lib/colin-clp";
+-const string TRH::TEMP_FILE_PATH = "/mnt/ramdisk/";//"/tmp/";
++const string TRH::TEMP_FILE_PATH = "./";//"/tmp/";
+ const string TRH::TEMP_FILE_PREFIX = "temp";
+ const string TRH::TEMP_DOMAIN_SUFFIX = "-domain";
+@@ -110,4 +112,5 @@ pair<double, int> TRH::getHeuristic(Planner::ExtendedMinimalState & theState,
+ 
+ 	if (!reader.isSolutionFound()) {
++        Planner::replayTrhRaw = -1;
+ 		TRH::TRH::TIME_SPENT_IN_HEURISTIC += double( clock () - begin_time ) /  CLOCKS_PER_SEC;
+ 		return std::make_pair (-1.0,  -1);
+@@ -123,4 +126,5 @@ pair<double, int> TRH::getHeuristic(Planner::ExtendedMinimalState & theState,
+ 		reader.getRelaxedPlanLength());
+ 
++	Planner::replayTrhRaw = hVal.first;
+ 	// cout << hVal.first << endl;
+ 	// exit(0);
+diff --git a/src/colin/executor/PlanExecutor.cpp b/src/colin/executor/PlanExecutor.cpp
+index 15ba5bd..84db3a8 100644
+--- a/src/colin/executor/PlanExecutor.cpp
++++ b/src/colin/executor/PlanExecutor.cpp
+@@ -1,2 +1,3 @@
++#include <cstdint>
+ /*
+  * PlanExecutor.cpp
+@@ -108,6 +109,8 @@ void PlanExecutor::createMinimalSTN(stn::ColinSTNImpl & stn,
+ 							//Triangle equality is satisfied
+ 							if (aTOb->second + bTOc->second == aTOc->second) {
+-								if (((aTOc < 0) && (aTOb < 0)) ||
+-									((aTOc >= 0) && (bTOc >= 0))) {
++								if (((reinterpret_cast<std::intptr_t>(aTOc) < 0) &&
++                                 (reinterpret_cast<std::intptr_t>(aTOb) < 0)) ||
++                                ((reinterpret_cast<std::intptr_t>(aTOc) >= 0) &&
++                                 (reinterpret_cast<std::intptr_t>(bTOc) >= 0))) {
+ 									//A to C is dominated
+ 									markedForRemoval.insert(aTOc);
+diff --git a/src/colin/lpscheduler.cpp b/src/colin/lpscheduler.cpp
+index dc084f3..34143db 100644
+--- a/src/colin/lpscheduler.cpp
++++ b/src/colin/lpscheduler.cpp
+@@ -63,4 +63,5 @@ bool ignoreABedges = false;
+ bool checkSanity = false;
+ 
++extern std::map<int, double> committedReplayTimes;
+ bool LPScheduler::hybridBFLP = true;
+ bool LPScheduler::optimiseOrdering = true;
+@@ -3947,4 +3948,8 @@ LPScheduler::LPScheduler(const MinimalState & theState,
+     }
+ 
++    for (const auto &entry : committedReplayTimes) {
++        vector<pair<int, double>> row(1, make_pair(numVars + entry.first, 1.0));
++        lp->addRow(row, entry.second, entry.second);
++    }
+     if (lpDebug & 1) cout << "LP complete, " << lp->getNumCols() << " columns, " << lp->getNumRows() << " rows\n";
+ 

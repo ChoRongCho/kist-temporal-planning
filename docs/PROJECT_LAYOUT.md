@@ -42,7 +42,7 @@
 
 ## run/ 정리
 
-현재 단계에 필요한 shell 5개만 남긴다: `run_offline.sh`, `run_mdp.sh`, `run_pomdp.sh`, `run_tp_mcts_po.sh`, `build_tp_mcts_cpp.sh`. 비교 wrapper 3개·과거 MDP 환경 wrapper·과거 Tomato online wrapper·중복 POMCP wrapper·별도 PO 환경 wrapper를 제거했다. Python 비교·재생 도구는 그대로 두고, PO 재생은 공통 `run_pomdp.sh --replay`로 통합한다.
+`run/`에는 Offline, MDP, POMDP 실행 스크립트와 TP-MCTS 빌드 스크립트가 있다. PO 재생에는 `run_pomdp.sh --replay`를 사용한다.
 
 ## 2026-11-25 실행 스크립트 이름
 
@@ -54,7 +54,7 @@
 | `run/run_tp_mcts_fo.sh` | `run/run_mdp.sh` | TP-MCTS, `02_mdp` |
 | `run/run_po.sh` | `run/run_pomdp.sh` | POMCP, `03_pomdp` |
 
-과거 연구노트·실험 기록의 이전 이름은 이 표로 해석한다. `run_tp_mcts_po.sh`는 별도 PTRPG/STN 실험이며 기본 POMDP 실행과 구분한다. `build_tp_mcts_cpp.sh`는 빌드 도우미다.
+과거 연구노트·실험 기록의 이전 이름은 이 표로 해석한다. `build_tp_mcts_cpp.sh`는 빌드 도우미다.
 
 ## 2026-12-03 C++ 플래너 폴더
 
@@ -66,3 +66,13 @@
 | 이전 MDP Cafe 모델 | [`benchmark/reference/cafe_stir_mdp/`](../benchmark/reference/cafe_stir_mdp/domain.yaml) |
 
 각 플래너의 README에서 실행 명령과 소스 위치를 찾을 수 있다. 구현 내부의 이전 비교 결과와 이식 기록은 각 플래너의 `docs/`에 있다. 기존 연구노트와 실행 기록에 적힌 경로는 당시 위치다.
+
+## 2026-12-09 실행 스크립트
+
+| 이전 스크립트 | 현재 명령 |
+| --- | --- |
+| `run_tp_mcts_heuristics.sh` | `./run/run_mdp.sh mdp <휴리스틱>` 또는 `./run/run_mdp.sh pddl <휴리스틱>` |
+| `run_mdp_steps200.sh` | `./run/run_mdp.sh batch ptrpg --seeds 1-10` |
+| `run_mdp_selection.sh` | `./run/run_mdp.sh batch ptrpg --seeds 1-10 --selections avg rootIntervalConditional` |
+| `run_pomdp_batch.sh` | `./run/run_pomdp.sh batch` |
+| `run_tp_mcts_po.sh` | `./run/run_pomdp.sh ptrpg-stn` |

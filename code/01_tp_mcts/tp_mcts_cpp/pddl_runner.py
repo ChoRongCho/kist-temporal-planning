@@ -9,6 +9,7 @@ import sys
 import time
 
 from .pddl_adapter import Benchmark, InputError
+from .experiment_selection import PDDL_HEURISTICS
 from .pddl_schedule import RETIMING_POLICY, retime, validate
 
 
@@ -25,10 +26,18 @@ def arguments(argv):
     parser.add_argument("--search-iterations", type=int, help="Fixed MCTS iterations per decision; overrides --search-time for parity/speed comparisons")
     parser.add_argument("--trace-search", action="store_true", help="Save candidate visits and values for each decision")
     parser.add_argument("--native-trace", action="store_true", help="FO --online: record every explored C++ branch and PTRPG layer to native_trace.jsonl")
+    parser.add_argument("--heuristic", choices=PDDL_HEURISTICS,
+                        help="Leaf heuristic for deterministic PDDL with --online")
+    parser.add_argument("--optic-binary", type=Path, help="Debug OPTIC with -r replay support (or set OPTIC_REPLAY_BINARY)")
+    parser.add_argument("--trh-binary", type=Path, help="COLIN-TRH with the committed-prefix replay interface")
+    parser.add_argument("--colin-binary", type=Path, help="Standard COLIN for TIL-Relaxed's relaxed subproblem")
+    parser.add_argument("--evaluate-initial", action="store_true", help="Report raw h and its TP-MCTS score at the initial PDDL state")
     parser.add_argument("--exploration-constant", type=float, help="Bundle experiment constant; otherwise 10")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--max-steps", type=int, default=200)
-    parser.add_argument("--time-limit", type=float, default=60, help="Wall-clock solver limit in seconds")
+    time_limit = parser.add_mutually_exclusive_group()
+    time_limit.add_argument("--time-limit", type=float, default=60, help="Wall-clock solver limit in seconds")
+    time_limit.add_argument("--no-episode-limit", action="store_true", help="With --online, use the decision time and event limits only")
     parser.add_argument("--max-groundings", type=int, default=200000)
     parser.add_argument("--check-input", action="store_true", help="Parse, ground and compile without planning")
     mode = parser.add_mutually_exclusive_group()
@@ -39,6 +48,10 @@ def arguments(argv):
     parser.add_argument("--cpu-cores", type=int, default=2, help="Online: native CPU affinity count")
     parser.add_argument("--output", type=Path, help="Result directory; existing files are replaced")
     args = parser.parse_args(argv)
+    if args.no_episode_limit:
+        if not args.online:
+            parser.error("--no-episode-limit requires --online")
+        args.time_limit = None
     if any(v is not None and v <= 0 for v in (args.deadline, args.search_time, args.search_depth,
             args.exploration_constant, args.max_steps, args.time_limit, args.max_groundings)):
         parser.error("Time, depth, grounding and step limits must be positive")
@@ -56,6 +69,14 @@ def arguments(argv):
         parser.error("Use bundle input without --online/--experimental-online")
     if args.native_trace and not args.online:
         parser.error("--native-trace requires --online")
+    if args.heuristic and not args.online:
+        parser.error("--heuristic requires --online for PDDL inputs")
+    if args.evaluate_initial and (not args.online or args.check_input):
+        parser.error("--evaluate-initial needs --online and evaluates the state after input checking")
+    if args.optic_binary and args.heuristic != 'optic':
+        parser.error("--optic-binary requires --heuristic optic")
+    if (args.trh_binary or args.colin_binary) and args.heuristic != 'til_relaxed':
+        parser.error("--trh-binary and --colin-binary require --heuristic til_relaxed")
     if args.config is None:
         args.deadline = args.deadline if args.deadline is not None else 200
         args.search_depth = args.search_depth if args.search_depth is not None else 40

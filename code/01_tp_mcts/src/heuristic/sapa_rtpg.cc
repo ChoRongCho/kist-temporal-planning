@@ -25,10 +25,8 @@ struct PositiveAction {
 // this rule. Graph effects are positive under the paper's delete relaxation.
 class SapaRTPG final : public LeafEvaluator {
 public:
-    SapaRTPG(const Model& model, SapaMetric metric) : metric(metric) {
+    SapaRTPG(const Model& model, SapaMetric metric) : metric(metric), goals(model.goals) {
         if (!model.automatic_starts.empty()) unsupported("automatic processes");
-        if (metric != SapaMetric::MinSlack && !model.initial_starts.empty())
-            unsupported("compiled timed events");
         deadline_end.resize(model.actions.size(), Bits(model.words));
         std::vector<bool> deadline_endpoint(model.actions.size());
         for (const int start_id : model.initial_starts) {
@@ -37,7 +35,8 @@ public:
             Bits execution(model.words);
             execution[end.execution / 64] = uint64_t{1} << (end.execution % 64);
             const Bits empty(model.words);
-            if (end.add != empty || end.del != execution || end.neg != empty ||
+            if (start.add != execution || start.del != empty || !start.probabilistic.empty() ||
+                end.add != empty || end.del != execution || end.neg != empty ||
                 !end.probabilistic.empty() || start.stn_duration != start.stn_duration_upper)
                 unsupported("timed effects or non-propositional goal deadlines");
             deadline_end[start.pair] = end.pos;
@@ -46,7 +45,7 @@ public:
             latest_deadline = std::max(latest_deadline, start.stn_duration);
         }
         if (model.bounded_horizon) latest_deadline = std::max(latest_deadline, model.stn_deadline);
-        if (metric == SapaMetric::MinSlack && !model.bounded_horizon && model.initial_starts.empty())
+        if (uses_slack() && !model.bounded_horizon && model.initial_starts.empty())
             unsupported("a finite goal deadline is required for Min-Slack");
         delayed.resize(model.actions.size(), Bits(model.words));
         const Bits empty(model.words);
@@ -77,6 +76,10 @@ public:
     }
 
     double evaluate(const EvaluationContext& context) const override {
+        return paper_value(context).score;
+    }
+
+    PaperValue paper_value(const EvaluationContext& context) const override {
         const auto& model = context.model;
         const auto& stn = context.stn;
         const ExactTime now = stn.exact_time(1);
@@ -84,25 +87,29 @@ public:
         const auto seconds = [&](const ExactTime& value) {
             return ExactTime(value / model.stn_scale).convert_to<double>();
         };
-        const bool min_slack = metric == SapaMetric::MinSlack;
-        const double h = raw_cost ? seconds(min_slack ? ExactTime(latest_deadline - *raw_cost) : *raw_cost) : INF;
+        const bool inverted = metric == SapaMetric::DeadlineMinusMinSlack;
+        const double h = raw_cost ? seconds(inverted ? ExactTime(latest_deadline - *raw_cost) : *raw_cost) : INF;
         const double score = 1. / (1. + h);
         if (context.trace) context.trace->emit("sapa_heuristic_end", [&](std::ostream& out) {
-            const char* name = min_slack ? "sapa_min_slack" :
+            const char* name = inverted ? "legacy:sapa_deadline_minus_slack" : uses_slack() ? "sapa_min_slack" :
                 (metric == SapaMetric::MaxSpan ? "sapa_maxspan" : "sapa_sumduration");
             out << ",\"heuristic\":\"" << name << "\",\"raw_cost_seconds\":";
             trace_number(out, h);
-            if (min_slack) {
+            if (uses_slack()) {
                 out << ",\"raw_slack_seconds\":";
                 trace_number(out, raw_cost ? seconds(*raw_cost) : -INF);
             }
             out << ",\"value\":";
             trace_number(out, score);
         });
-        return score;
+        return {raw_cost ? seconds(*raw_cost) : (uses_slack() ? -INF : INF), score};
     }
 
 private:
+    bool uses_slack() const {
+        return metric == SapaMetric::MinSlack || metric == SapaMetric::DeadlineMinusMinSlack;
+    }
+
     static void unsupported(const char* reason) {
         throw std::invalid_argument(std::string("Sapa RTPG input outside the supported paper model: ") + reason);
     }
@@ -114,7 +121,7 @@ private:
         Bits reached = context.state;
         std::vector<bool> marked(actions.size());
         const auto bit_at = [](int fact) { return uint64_t{1} << (fact % 64); };
-        Bits targets = model.goals;
+        Bits targets = goals;
         std::vector<std::optional<ExactTime>> due(model.facts), reached_at(model.facts);
         auto add_deadline = [&](const Bits& facts, const ExactTime& deadline) {
             for (int f = 0; f < model.facts; ++f) {
@@ -123,13 +130,11 @@ private:
                 if (!due[f] || deadline < *due[f]) due[f] = deadline;
             }
         };
-        if (metric == SapaMetric::MinSlack) {
-            if (model.bounded_horizon) add_deadline(model.goals, model.stn_deadline);
-            for (const auto& pending : stn.pending)
-                add_deadline(deadline_end[pending.action], stn.exact_time(pending.end));
-            for (int f = 0; f < model.facts; ++f)
-                if (reached[f / 64] & bit_at(f)) reached_at[f] = now;
-        }
+        if (model.bounded_horizon) add_deadline(goals, model.stn_deadline);
+        for (const auto& pending : stn.pending)
+            add_deadline(deadline_end[pending.action], stn.exact_time(pending.end));
+        for (int f = 0; f < model.facts; ++f)
+            if (reached[f / 64] & bit_at(f)) reached_at[f] = now;
         struct Support {
             int reached_by = -1;
             int queued_by = -1;
@@ -146,7 +151,7 @@ private:
                 if (at == time) {
                     reached[word] |= bit;
                     supporters[fact].reached_by = action_id;
-                    if (metric == SapaMetric::MinSlack) reached_at[fact] = time;
+                    reached_at[fact] = time;
                 } else if (!queued[fact] || at < *queued[fact]) {
                     queued[fact] = at;
                     supporters[fact].queued_by = action_id;
@@ -158,13 +163,11 @@ private:
             add(delayed[pending.action], std::max(now, stn.exact_time(pending.end)), -1);
 
         while (!model.bounded_horizon || time <= model.stn_deadline) {
-            if (metric == SapaMetric::MinSlack) {
-                for (int f = 0; f < model.facts; ++f)
-                    if (due[f] && (reached_at[f] ? *reached_at[f] : time) > *due[f])
-                        return std::nullopt;
-            }
+            for (int f = 0; f < model.facts; ++f)
+                if (due[f] && reached_at[f].value_or(time) > *due[f])
+                    return std::nullopt;
             if (subset(targets, reached)) {
-                if (metric == SapaMetric::MinSlack) {
+                if (uses_slack()) {
                     std::optional<ExactTime> slack;
                     for (int f = 0; f < model.facts; ++f) {
                         if (!due[f]) continue;
@@ -182,7 +185,7 @@ private:
                             needed.push_back(fact);
                     }
                 };
-                regress(model.goals);
+                regress(targets);
                 ExactTime total = 0;
                 while (!needed.empty()) {
                     const int id = supporters[needed.back()].reached_by;
@@ -217,7 +220,7 @@ private:
                 if (!(reached[fact / 64] & mask)) {
                     reached[fact / 64] |= mask;
                     supporters[fact].reached_by = supporters[fact].queued_by;
-                    if (metric == SapaMetric::MinSlack) reached_at[fact] = time;
+                    reached_at[fact] = time;
                 }
                 events.pop();
             }
@@ -226,6 +229,7 @@ private:
     }
 
     const SapaMetric metric;
+    const Bits goals;
     std::vector<PositiveAction> actions;
     std::vector<Bits> delayed, deadline_end;
     ExactTime latest_deadline = 0;
@@ -234,5 +238,30 @@ private:
 
 std::unique_ptr<LeafEvaluator> make_sapa_evaluator(const Model& model, SapaMetric metric) {
     return std::make_unique<SapaRTPG>(model, metric);
+}
+std::unique_ptr<LeafEvaluator> make_pddl_sapa_evaluator(const Model& model, std::string_view name,
+                                                       const Bits& pddl_facts) {
+    if (name != "sapa_sumduration" && name != "sapa_maxspan" && name != "sapa_min_slack")
+        throw std::invalid_argument("Unknown Sapa RTPG metric");
+    // Only the heuristic sees the source PDDL facts without the @idle or mutex
+    // bits that the endpoint compiler introduced for search and execution.
+    Model physical = model;
+    for (int w = 0; w < model.words; ++w) physical.goals[w] &= pddl_facts[w];
+    for (auto& action : physical.actions) {
+        for (int w = 0; w < model.words; ++w) {
+            action.pos[w] &= pddl_facts[w];
+            action.neg[w] &= pddl_facts[w];
+            action.add[w] &= pddl_facts[w];
+            action.del[w] &= pddl_facts[w];
+        }
+        if (action.kind == 2) {
+            const auto bit = uint64_t{1} << (action.execution % 64);
+            action.pos[action.execution / 64] |= bit;
+            action.del[action.execution / 64] |= bit;
+        } else if (action.kind == 1) {
+            action.add[action.execution / 64] |= uint64_t{1} << (action.execution % 64);
+        }
+    }
+    return make_evaluator(physical, name);
 }
 } // namespace tp::heuristics

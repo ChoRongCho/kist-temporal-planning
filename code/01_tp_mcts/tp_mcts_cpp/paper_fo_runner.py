@@ -6,6 +6,7 @@ from types import SimpleNamespace
 
 from .cpp_backend import SELECTION_MODES
 from .online_runner import NativeOnline, DecisionTimeout
+from .pddl_adapter import UnsupportedModel
 from .paper_fo_input import read_native_model, source_paths
 
 
@@ -73,6 +74,8 @@ def run_one(args, name, instance, folder, output):
                         print(f'[{name}/{instance}] t={applied["native_time"]:.3f} {actions[action]}',flush=True)
                     report['final_state'] = snapshot
                     if snapshot['terminal']: report['status']='solved'
+    except UnsupportedModel as error:
+        report.update(status='unsupported_input',reason=str(error))
     except DecisionTimeout as error:
         report.update(status='decision_time_limit',reason=str(error))
     except KeyboardInterrupt:

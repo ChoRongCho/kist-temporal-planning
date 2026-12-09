@@ -2,17 +2,26 @@
 #pragma once
 
 #include "model.h"
+#include <memory>
 #include <utility>
 #include <vector>
 
 namespace tp {
 struct Edge { int dst; ExactTime bound; };
 struct Pending { int action, start, end; };
+// Retain endpoint identity on branches only when evaluating a PDDL prefix.
+// Vertices refer to this branch's STN, so later temporal tightening is visible.
+struct PrefixEndpoint {
+    int action, vertex;
+    std::shared_ptr<const PrefixEndpoint> previous;
+};
 
 struct STN {
     std::vector<std::vector<Edge>> adjacency;
     std::vector<ExactTime> distances;
     std::vector<Pending> pending;
+    bool record_prefix = false;
+    std::shared_ptr<const PrefixEndpoint> prefix;
     bool consistent = true;
     ExactTime epsilon = 0;
 

@@ -63,7 +63,7 @@ benchmark/
 ./run/run_pomdp.sh 03_pomdp/01_tomato p1 --rollout tomato --belief-update reachable
 ```
 
-2026-11-24의 별도 실험 `./run/run_tp_mcts_po.sh`는 Tomato PO에 TP-MCTS의 PTRPG leaf 평가와 STN 후보 확장 검사를 연결한다. 선택 행동은 순차 실행이며, 환경 보상은 기록하고 트리에는 PTRPG 값만 역전파한다. 이 실험의 기본 belief는 이전 particle 전체를 전파하고 관측으로 조건화하는 `reachable`이며, 원본 `tree` 갱신은 비교 옵션으로 유지한다. 다른 도메인·원본 random/tree 기준선에는 자동 적용하지 않는다. [실험 범위와 입력 연결](../code/02_pomcp/docs/HISTORY.md)을 따른다.
+`./run/run_pomdp.sh ptrpg-stn`은 Tomato PO에 TP-MCTS의 PTRPG leaf 평가와 STN 후보 검사를 연결한다. 선택 행동은 순차 실행하며, 환경 보상은 기록하고 트리에는 PTRPG 값만 역전파한다. 이 실험의 기본 belief는 이전 particle 전체를 전파하고 관측으로 조건화하는 `reachable`이며, 원본 `tree` 갱신은 비교 옵션으로 유지한다. [실험 범위와 입력 연결](../code/02_pomcp/docs/HISTORY.md)
 
 번호 없는 논리 이름(`tomato_po` 등)도 실행기에서 사용할 수 있다. 기존 번호 `03_tomato_po`, `04_butler_po`, `03_pomdp/03_barman`, `03_pomdp/04_cafe`는 공통 실행기에서만 별칭으로 받는다. 파일 복제나 이전 폴더 symlink는 두지 않는다. 예전 절대 파일 경로는 새 위치로 수정해야 한다.
 

@@ -10,6 +10,7 @@ from pathlib import Path
 import signal
 from statistics import mean
 import subprocess
+import sys
 import tempfile
 
 from report_mdp_search_volume import write_report
@@ -67,7 +68,7 @@ def run_heuristic(command, batch_dir, heuristic, cpu_by_seed):
         for seed, process, log in workers:
             status = process.wait()
             # The runner returns 2 for benchmark outcomes other than solved.
-            if status not in (0, 2):
+            if status not in (0, 2) or not log.with_name("summary.json").is_file():
                 print(f"  seed {seed} 실행 오류 ({status}) · {log}", flush=True)
                 success = False
         return success
@@ -121,22 +122,51 @@ def write_selection_report(batch_dir, selections):
 
 
 def run():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(prog="run/run_mdp.sh batch", allow_abbrev=False,
+                                     usage="%(prog)s [all|HEURISTIC ...] [--seeds 1-10|random|N ...] [--selections NAME ...] [worker options]",
+                                     description="각 seed를 별도 코어에서 실행합니다. --benchmarks, --instances, --steps 등은 각 MDP 실행에 적용합니다.")
     parser.add_argument("--output-prefix", type=Path, required=True)
-    parser.add_argument("--seeds", type=int, nargs="+", required=True)
-    parser.add_argument("--heuristics", nargs="+", required=True)
+    parser.add_argument("--seeds", "--seed", nargs="+", required=True)
+    parser.add_argument("--heuristics", "--heuristic", nargs="+", required=True)
     parser.add_argument("--selections", nargs="+", choices=SELECTION_NAMES)
-    parser.add_argument("command", nargs=argparse.REMAINDER)
-    args = parser.parse_args()
-    command = args.command[1:] if args.command[:1] == ["--"] else args.command
+    parser.add_argument("--heuristic-catalog", type=Path, help=argparse.SUPPRESS)
+    parser.add_argument("--dry-run", action="store_true", help="확장한 seed와 휴리스틱을 확인합니다.")
+    arguments = sys.argv[1:]
+    if "--" in arguments:
+        split = arguments.index("--")
+        args, worker_options = parser.parse_known_args(arguments[:split])
+        command = [*arguments[split + 1:], *worker_options]
+    else:
+        parser.add_argument("command", nargs=argparse.REMAINDER)
+        args = parser.parse_args(arguments)
+        command = args.command
     if not command:
         parser.error("MDP 실행 명령이 필요합니다.")
+    if args.heuristic_catalog:
+        catalog = subprocess.run(
+            [sys.executable, "-B", str(args.heuristic_catalog), "mdp", "--resolve-selection",
+             "--heuristics", *args.heuristics, "--seeds", *args.seeds],
+            stdout=subprocess.PIPE, text=True,
+        )
+        if catalog.returncode:
+            return catalog.returncode
+        selection = json.loads(catalog.stdout)
+        args.heuristics, args.seeds = selection["heuristics"], selection["seeds"]
+    else:
+        try:
+            args.seeds = [int(s) for s in args.seeds]
+        except ValueError:
+            parser.error("seed 범위와 random을 사용하려면 ./run/run_mdp.sh batch로 실행하세요.")
     if len(set(args.seeds)) != len(args.seeds):
         parser.error("SEEDS에 중복된 값이 있습니다.")
     if len(set(args.heuristics)) != len(args.heuristics):
         parser.error("HEURISTICS에 중복된 값이 있습니다.")
     if args.selections and len(set(args.selections)) != len(args.selections):
         parser.error("SELECTIONS에 중복된 값이 있습니다.")
+    print("휴리스틱:", ", ".join(args.heuristics))
+    print("seed:", ", ".join(map(str, args.seeds)), flush=True)
+    if args.dry_run:
+        return 0
     try:
         cpus = physical_cpu_ids()
     except OSError as error:
@@ -144,6 +174,7 @@ def run():
     if len(cpus) < len(args.seeds):
         parser.error(f"배정 가능한 물리 코어가 {len(cpus)}개이고 seed는 {len(args.seeds)}개입니다.")
     cpu_by_seed = dict(zip(args.seeds, cpus))
+    args.output_prefix.parent.mkdir(parents=True, exist_ok=True)
     batch_dir = Path(tempfile.mkdtemp(prefix=args.output_prefix.name, dir=args.output_prefix.parent))
     (batch_dir / "seed_cpu_map.json").write_text(json.dumps(cpu_by_seed, indent=2) + "\n")
     print(f"결과 폴더 {batch_dir}", flush=True)

@@ -10,6 +10,11 @@ if(NOT CMAKE_CXX_COMPILER AND NOT CMAKE_TOOLCHAIN_FILE AND "$ENV{CXX}" STREQUAL 
 endif()
 
 project(tp_mcts VERSION 1.0 LANGUAGES CXX)
+# Require the same ISO C++ mode for the library, CLI and test translation units.
+# GCC's default GNU dialect enables optional quadmath headers in Boost.
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
 endif()
@@ -40,7 +45,7 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(tp_mcts_core PRIVATE -ffp-contract=off)
 endif()
 
-add_executable(tp_mcts src/main.cc src/heuristic/paper_metrics.cc)
+add_executable(tp_mcts src/main.cc src/heuristic/paper_metrics.cc src/heuristic/pddl_replay.cc)
 target_link_libraries(tp_mcts PRIVATE tp_mcts_core)
 install(TARGETS tp_mcts RUNTIME DESTINATION bin)
 

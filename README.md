@@ -8,7 +8,7 @@
 |---|---|
 | offline·mdp·pomdp 벤치마크 | [benchmark/](benchmark/README.md) |
 | Offline 실행 설정 | [run/run_offline.sh](run/run_offline.sh) — OPTIC |
-| MDP 실행 설정 | [run/run_mdp.sh](run/run_mdp.sh) — TP-MCTS |
+| MDP 실행·여섯 도메인의 휴리스틱 비교 | [run/run_mdp.sh](run/run_mdp.sh) — TP-MCTS |
 | 공통 PO 실행 설정 | [run/run_pomdp.sh](run/run_pomdp.sh) — 상단 변수 수정 |
 | TP-MCTS C++ | [code/01_tp_mcts/](code/01_tp_mcts/README.md) |
 | POMCP C++·시간 환경 | [code/02_pomcp/](code/02_pomcp/README.md) |
@@ -63,7 +63,7 @@ planners/                  # OPTIC 실행 파일
 docs/                      # 연구노트·가이드·문헌
 ```
 
-결정론적 계획 입력은 [01_offline/](benchmark/01_offline/README.md), 완전관측 확률 모델은 [02_mdp/](benchmark/02_mdp/README.md), 부분관측 모델은 [03_pomdp/](benchmark/03_pomdp/README.md)에 있다. OPTIC은 `./run/run_offline.sh 05_barman_fo all`, POMDP 환경 재생은 `./run/run_pomdp.sh <도메인> <문제> --replay <commands.json>`을 사용한다. [PO 입력·관측·실행 계약](benchmark/README.md)을 따른다.
+결정론적 계획 입력은 [01_offline/](benchmark/01_offline/README.md), 완전관측 확률 모델은 [02_mdp/](benchmark/02_mdp/README.md), 부분관측 모델은 [03_pomdp/](benchmark/03_pomdp/README.md)에 있다. OPTIC은 `./run/run_offline.sh 3 all`, POMDP 환경 재생은 `./run/run_pomdp.sh <도메인> <문제> --replay <commands.json>`을 사용한다. [PO 입력·관측·실행 계약](benchmark/README.md)을 따른다.
 
 [이전 경로 → 현재 경로 이동표](docs/PROJECT_LAYOUT.md). 과거 연구노트·실험 JSON은 당시 경로를 보존한다.
 
@@ -77,16 +77,27 @@ python3 -m unittest discover -s code/tests -v
 
 Native 바이너리는 실행 시 자동 다운로드·빌드하지 않는다. 시스템 CMake/C++ 또는 저장소의 Zig toolchain 설정으로 빌드한다. [POMCP 빌드 안내](code/02_pomcp/README.md)와 [Docker 레시피](docs/DOCKER_RECIPE.md)를 확인한다. 기존 이미지가 있으면 코드·벤치마크 경로 변경만으로 Docker 재빌드할 필요는 없다.
 
-## run/에 남긴 실행 스크립트
+## 실행 스크립트
 
 | 스크립트 | 용도 |
 |---|---|
-| `run_offline.sh` | 01_offline: OPTIC으로 결정론적 계획 확인 |
-| `run_mdp.sh` | 02_mdp: 완전관측 확률 입력을 TP-MCTS로 실행 |
-| `run_pomdp.sh` | 03_pomdp: 공통 POMCP 실행·입력 검사·환경 재생 |
-| `run_tp_mcts_po.sh` | 03_pomdp: 현재 Tomato PTRPG/STN 연구 실험 |
-| `build_tp_mcts_cpp.sh` | TP-MCTS native 실행기 빌드 |
+| [run_offline.sh](run/run_offline.sh) | OPTIC으로 결정론적 계획 확인 |
+| [run_mdp.sh](run/run_mdp.sh) | TP-MCTS 실행, 휴리스틱 비교, seed 병렬 실행과 action selection 비교 |
+| [run_pomdp.sh](run/run_pomdp.sh) | POMCP 실행, 입력 검사·재생, seed 병렬 실행, Tomato PTRPG/STN 실험 |
+| [build_tp_mcts_cpp.sh](run/build_tp_mcts_cpp.sh) | TP-MCTS 실행 파일 빌드 |
 
-설정은 각 스크립트 상단에서 수정한다. 원본 비교는 필요할 때 `code/tools/compare_tp_mcts_upstream.py`, `compare_tp_mcts_fo.py`, `compare_pomcp_cpp.py`를 직접 실행한다. 중복·과거 환경 전용 shell은 제거했다.
+기본 설정은 각 스크립트 상단에 있다. 여섯 도메인의 p1에 같은 휴리스틱을 적용하는 예다.
 
-OPTIC의 `BENCHMARK="01_offline"`은 모든 offline 도메인을 선택한다. `INSTANCES=("p3")`은 도메인별 p3, `("all")`은 전체 24개 문제다. `./run/run_offline.sh 01_offline all`로도 지정할 수 있다. 단계 실행의 로그와 계획은 도메인별로 분리하고 전체 `summary.json`에 결과를 모은다.
+```bash
+./run/run_mdp.sh --list
+./run/run_mdp.sh ptrpg                      # 확률적 MDP 6개, PTRPG
+./run/run_mdp.sh legacy                     # 같은 MDP 6개, 과거 비교 13종
+./run/run_mdp.sh pddl optic                 # 결정론적 PDDL, OPTIC의 h를 사용하는 TP-MCTS
+./run/run_mdp.sh batch ptrpg --seeds 1-10 --selections avg rootIntervalConditional
+./run/run_pomdp.sh batch                    # POMDP seed 병렬 실행
+./run/run_pomdp.sh ptrpg-stn                # Tomato PO 순차 PTRPG/STN
+```
+
+MDP 스크립트 상단에서 `HEURISTIC=("all")`과 `SEED=("2-10")`을 지정하면 선택한 도메인마다 전체 휴리스틱을 seed 2부터 10까지 실행한다. `SEED=("random")`은 공통 seed 하나를 추첨한다. 설정한 조합은 `./run/run_mdp.sh --dry-run`으로 확인할 수 있다. [TP-MCTS 실행 안내](code/01_tp_mcts/README.md#여섯-도메인의-휴리스틱-비교)
+
+OPTIC은 `./run/run_offline.sh all p3`으로 여섯 도메인의 p3을, `./run/run_offline.sh all all`로 각 도메인에 있는 모든 문제를 실행한다. 로그와 계획은 도메인별로 저장하고 전체 결과는 `summary.json`에 모은다.

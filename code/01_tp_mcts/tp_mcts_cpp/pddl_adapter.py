@@ -13,6 +13,10 @@ class InputError(ValueError):
     pass
 
 
+class UnsupportedModel(InputError):
+    """The model uses a feature the selected adapter or heuristic cannot represent."""
+
+
 def sexpr(path):
     tokens = re.findall(r"\(|\)|[^\s()]+", re.sub(r";[^\n]*", "", Path(path).read_text()).lower())
     stack, roots = [], []
