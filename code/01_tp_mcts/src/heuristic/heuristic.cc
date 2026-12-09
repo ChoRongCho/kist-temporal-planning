@@ -9,6 +9,10 @@ namespace tp {
 
 std::unique_ptr<heuristics::LeafEvaluator> heuristics::make_evaluator(
         const Model& model, std::string_view name) {
+    if (!std::isfinite(model.deadline) &&
+        (name == "ptrpg" || name == "legacy:temporal_landmark" ||
+         name == "legacy:sapa_min_slack" || name == "legacy:work_slack"))
+        throw std::invalid_argument("Heuristic requires a finite deadline: " + std::string(name));
     if (name == "ptrpg") return {};
     if (name == "sapa_maxspan") return make_sapa_evaluator(model, SapaMetric::MaxSpan);
     if (name == "sapa_min_slack") return make_sapa_evaluator(model, SapaMetric::MinSlack);

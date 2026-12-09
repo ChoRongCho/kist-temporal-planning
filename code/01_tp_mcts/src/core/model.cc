@@ -37,7 +37,7 @@ Model::Model(const char* data) {
         || facts < 0 || count < 0)
         throw std::runtime_error("Invalid native model header");
     deadline=std::stod(deadline_token);
-    stn_deadline=fraction_token(deadline_token);
+    if (version != "TPMCTS5") stn_deadline=fraction_token(deadline_token);
     if (version != "TPMCTS1") {
         int starts;
         if (!(input >> epsilon >> starts) || epsilon < 0 || starts < 0 || starts > count)
@@ -59,6 +59,8 @@ Model::Model(const char* data) {
         int bounded;
         if(!(input>>bounded) || bounded<0 || bounded>1)throw std::runtime_error("Invalid horizon policy");
         bounded_horizon=bounded;
+        if (bounded_horizon && !std::isfinite(deadline))
+            throw std::runtime_error("A bounded model requires a finite deadline");
     }
     words = (facts + 63) / 64;
     initial_keys = read_bits(input); initial = read_bits(input); goals = read_bits(input);

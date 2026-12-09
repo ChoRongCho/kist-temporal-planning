@@ -74,7 +74,8 @@ class NativeOnline:
         line, self.buffer = self.buffer.split(b'\n', 1)
         result = json.loads(line)
         if 'error' in result:
-            if result['error'].startswith('Sapa RTPG input outside the supported paper model:'):
+            if result['error'].startswith(('Sapa RTPG input outside the supported paper model:',
+                                           'Heuristic requires a finite deadline:')):
                 raise UnsupportedModel(result['error'])
             raise RuntimeError(result['error'])
         return result

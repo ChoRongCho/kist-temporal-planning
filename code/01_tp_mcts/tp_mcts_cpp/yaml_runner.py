@@ -50,21 +50,21 @@ def run_one(args, name, instance, output):
                   source_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
                                  for p in (domain, problem)})
     try:
-        model = YamlInput(domain, problem, args.evaluation_horizon,args.discount)
+        model = YamlInput(domain, problem, discount=args.discount)
         (output/'symbols.json').write_text(json.dumps(model.symbols(), indent=2)+'\n')
         payload = model.serialize()
         (output/'input.native').write_text(payload)
         report.update(input_sha256=hashlib.sha256(payload.encode()).hexdigest(),
                       ground_actions=len(model.data['grounded']), snap_actions=len(model.actions),
                       bounded_task_horizon=model.bounded,
-                      ptrpg_evaluation_horizon=float(model.horizon),
+                      ptrpg_evaluation_horizon=float(model.horizon) if model.bounded else None,
                       discount=args.discount,
                       timing='STN start/end with zero added event separation',
                       preprocessing_seconds=time.monotonic()-begin)
         with NativeOnline(model, args.seed, args.memory_gib, args.cpus,
                           server='--server', protocol='TPMCTS_PROCESS1',
                           trace_path=output/'native_trace.jsonl' if args.native_trace else None) as native:
-            if heuristic != 'ptrpg':
+            if heuristic != 'ptrpg' or not args.check_input:
                 native.request(f'HEURISTIC {heuristic}\n', time.monotonic()+5)
             native.request(f'CONFIG {args.seed} 10\n', time.monotonic()+5)
             snapshot=native.request('SNAPSHOT 0\n',time.monotonic()+5)
@@ -139,8 +139,6 @@ def parse_arguments(argv=None):
     p.add_argument('--discount',type=float,default=.95)
     p.add_argument('--decision-limit',type=float,default=5)
     p.add_argument('--episode-limit',type=float,help='Optional wall-time limit per instance in seconds (default: unlimited)')
-    p.add_argument('--evaluation-horizon',type=float,default=3600,
-                   help='PTRPG evaluation horizon for tasks WITHOUT a deadline; never becomes a hard STN/task deadline')
     p.add_argument('--cpus',type=int,default=2)
     p.add_argument('--memory-gib',type=int,default=12)
     p.add_argument('--dry-run',action='store_true', help='선택한 조합을 출력하고 종료합니다.')
@@ -157,7 +155,7 @@ def parse_arguments(argv=None):
     if not 0<=args.discount<=1:p.error('Discount must be in [0,1]')
     if args.episode_limit is not None and not args.episode_limit > 0:
         p.error('--episode-limit must be positive')
-    if min(args.planning_time,args.depth,args.steps,args.decision_limit,args.evaluation_horizon,args.cpus,args.memory_gib)<=0 or args.iterations<0:
+    if min(args.planning_time,args.depth,args.steps,args.decision_limit,args.cpus,args.memory_gib)<=0 or args.iterations<0:
         p.error('Search/resource limits must be positive')
     return args
 

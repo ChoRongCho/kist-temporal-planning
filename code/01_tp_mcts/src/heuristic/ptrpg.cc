@@ -11,6 +11,8 @@ namespace tp::heuristics {
 // union of every probabilistic outcome and not an expected-probability graph.
 double ptrpg(const EvaluationContext& context) {
     const Model& model = context.model;
+    if (!std::isfinite(model.deadline))
+        throw std::invalid_argument("Heuristic requires a finite deadline: ptrpg");
     const Bits& state = context.state;
     const STN& stn = context.stn;
     Trace* trace = context.trace;

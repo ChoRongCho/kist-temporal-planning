@@ -16,7 +16,7 @@ class ImpossibleBinding(Exception):
 
 
 class YamlInput:
-    def __init__(self, domain, problem, evaluation_horizon=3600, discount=.95):
+    def __init__(self, domain, problem, *, discount=.95):
         self.data = d = compile_yaml(domain, problem, normalized=True)
         if d['domain']['format'] != 'temporal-mdp-v1':
             raise ValueError('TP-MCTS YAML input requires full observability')
@@ -83,8 +83,9 @@ class YamlInput:
         self.auxiliary.difference_update(self.numeric_ids)
         shift=[t for t,e in d['tils'] if e==['not',['shift-open']]]
         self.bounded=bool(shift)
-        self.horizon=min(shift) if shift else Fraction(str(evaluation_horizon))
-        if self.horizon<=0:raise ValueError('Evaluation horizon must be positive')
+        self.horizon = min(shift) if shift else None
+        if self.horizon is not None and self.horizon <= 0:
+            raise ValueError('Task deadline must be positive')
         self.idles=[self.fact(f'(__idle {i})') for i in range(len(d['grounded']))]
         self.initial.update(self.idles)
         self.goals.update(self.idles)
@@ -323,8 +324,11 @@ class YamlInput:
         def bits(xs):return str(len(xs))+' '+ ' '.join(map(str,sorted(xs)))
         def exact(x):return str(x.numerator)+'/'+str(x.denominator)
         def ticks(x):return Fraction(x)*self.scale
-        header=f'TPMCTS5 {len(self.fact_names)} {len(self.actions)} {float(self.horizon)} {float(self.discount)} 0 {len(self.initial_starts)} '
-        header+=' '.join(map(str,self.initial_starts))+f' {exact(ticks(self.horizon))} {self.scale}/1 0/1 {int(self.bounded)}'
+        deadline = float(self.horizon) if self.bounded else 'inf'
+        # The exact STN field is unused when bounded_horizon is false.
+        exact_deadline = exact(ticks(self.horizon)) if self.bounded else '0/1'
+        header=f'TPMCTS5 {len(self.fact_names)} {len(self.actions)} {deadline} {float(self.discount)} 0 {len(self.initial_starts)} '
+        header+=' '.join(map(str,self.initial_starts))+f' {exact_deadline} {self.scale}/1 0/1 {int(self.bounded)}'
         out=[header,bits(range(len(self.fact_names))),bits(self.initial),bits(self.goals)]
         for a in self.actions:
             out.append(f'{a["kind"]} {a["pair"]} {float(a["duration"])} {a["execution"]} {exact(ticks(a["duration"]))} {exact(ticks(a["duration"]))} {int(a["automatic"])} {int(a["same_time"])}')
@@ -344,5 +348,5 @@ class YamlInput:
 
     def symbols(self):
         return dict(facts=self.fact_names,actions=self.metadata,scale=self.scale,bounded_horizon=self.bounded,
-                    evaluation_horizon=float(self.horizon),numeric_bounds=self.bounds,
+                    evaluation_horizon=float(self.horizon) if self.bounded else None,numeric_bounds=self.bounds,
                     projected_write_only_counters=sorted(self.projected))

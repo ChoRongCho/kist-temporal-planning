@@ -15,7 +15,6 @@ DECISION_LIMIT=5  # 결정 1회의 응답 제한(초)
 MAX_STEPS=200     # 인스턴스당 최대 실행 스텝. 행동 시작·종료와 자동 이벤트를 각각 1회로 계산
 CPU_CORES=2
 MEMORY_GIB=12
-EVALUATION_HORIZON=3600 # 작업 마감이 없는 Barman/Cafe의 PTRPG 평가용; 작업 제약을 추가하지 않음
 NATIVE_TRACE=0
 # 휴리스틱 비교 기본값 (mdp / pddl / batch)
 COMPARE_BENCHMARKS=(all)
@@ -65,7 +64,7 @@ common=(--benchmarks "${BENCHMARKS[@]}" --instances "${INSTANCES[@]}"
         --cpus "$CPU_CORES" --memory-gib "$MEMORY_GIB"
         --depth "$SEARCH_DEPTH" --selection-type "$SELECTION" --exploration "$EXPLORATION")
 if (( NATIVE_TRACE )); then common+=(--native-trace); fi
-if [[ $mode != pddl ]]; then common+=(--discount "$DISCOUNT" --evaluation-horizon "$EVALUATION_HORIZON"); fi
+if [[ $mode != pddl ]]; then common+=(--discount "$DISCOUNT"); fi
 
 if [[ $mode == mdp || $mode == pddl ]]; then
   if [[ $mode == pddl && -z ${PYTHON:-} && -x "$planner/build/pddl-python/bin/python" ]] &&

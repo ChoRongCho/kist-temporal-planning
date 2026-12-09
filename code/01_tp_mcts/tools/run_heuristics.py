@@ -37,6 +37,7 @@ def show_heuristics():
     print(f"all은 해당 입력에 등록된 전체 휴리스틱을 선택합니다 (mdp {len(REGISTERED['mdp'])}종, pddl {len(REGISTERED['pddl'])}종).")
     print("paper는 선택한 입력에 등록된 위 휴리스틱을 실행합니다.")
     print("  현재 여섯 MDP에서 PTRPG는 확률적 효과를 사용합니다. Sapa 3종은 결정론적 명제 모델만 지원합니다.")
+    print("  전체 종료 시각이 없는 MDP에서 원본 PTRPG의 유한한 점수를 계산할 수 없습니다.")
     print("  optic은 OPTIC, til_relaxed는 COLIN-TRH와 표준 COLIN이 필요합니다.")
     print("  Machine Shop과 Prob Match Cellar p1의 PDDL3 within 조건은 현재 입력기에서 미지원입니다.")
     print("Temporal Landmarks와 LPG-td TimeThreats의 원 논문 계산은 TP-MCTS 탐색에 아직 연결되지 않았습니다.")
@@ -70,7 +71,7 @@ def run_case(args, heuristic, seed, name, problem, output):
             "--iterations", str(args.iterations), "--steps", str(args.steps), "--decision-limit", str(args.decision_limit),
             "--cpus", str(args.cpus), "--memory-gib", str(args.memory_gib), "--depth", str(args.depth),
             "--selection-type", args.selection_type, "--exploration", str(args.exploration),
-            "--discount", str(args.discount), "--evaluation-horizon", str(args.evaluation_horizon), *trace,
+            "--discount", str(args.discount), *trace,
         ])
         return yaml_runner.run_one(options, name, problem.stem, output)
 
@@ -106,7 +107,6 @@ def main():
     parser.add_argument("--exploration", type=float, default=10)
     parser.add_argument("--native-trace", action="store_true")
     parser.add_argument("--discount", type=float, help="MDP only.")
-    parser.add_argument("--evaluation-horizon", type=float, help="MDP only, for tasks without a deadline.")
     parser.add_argument("--cpus", type=int, default=1)
     parser.add_argument("--memory-gib", type=int, default=12)
     parser.add_argument("--results-dir", type=Path, default=ROOT/"results/tp_mcts_heuristics",
@@ -128,12 +128,10 @@ def main():
         native_defaults = yaml_runner.parse_arguments([])
         if args.discount is None:
             args.discount = native_defaults.discount
-        if args.evaluation_horizon is None:
-            args.evaluation_horizon = native_defaults.evaluation_horizon
-        if not 0 <= args.discount <= 1 or not (math.isfinite(args.evaluation_horizon) and args.evaluation_horizon > 0):
-            parser.error("discount는 0~1, evaluation-horizon은 양의 유한한 값이어야 합니다.")
-    elif args.discount is not None or args.evaluation_horizon is not None or args.selection_type == "rootIntervalConditional":
-        parser.error("--discount, --evaluation-horizon, rootIntervalConditional은 mdp에서 사용하세요.")
+        if not 0 <= args.discount <= 1:
+            parser.error("discount는 0~1이어야 합니다.")
+    elif args.discount is not None or args.selection_type == "rootIntervalConditional":
+        parser.error("--discount와 rootIntervalConditional은 mdp에서 사용하세요.")
     for items in (args.benchmarks, args.instances):
         if len(set(items)) != len(items) or ("all" in items and len(items) != 1):
             parser.error("중복 항목을 제거하고 all은 단독으로 지정하세요.")

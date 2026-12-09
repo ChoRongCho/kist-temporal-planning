@@ -134,13 +134,24 @@ class YamlInputTest(unittest.TestCase):
                     env.perform(f'pick-cup right {cup}')
                     env.perform(f'place right {cup} tray1')
                 self.assertTrue(env.snapshot['terminal'])
-    def test_evaluation_horizon_does_not_limit_cafe_execution(self):
+    def test_cafe_without_deadline_can_execute_at_a_late_time(self):
         model=self.model('cafe_fo');self.assertFalse(model.bounded)
         self.assertFalse(model.data['tils']);self.assertFalse(model.data['deadlines'])
-        self.assertEqual(model.horizon,3600)
+        self.assertIsNone(model.horizon)
         e=self.witness('cafe_fo');e.now=4001
         e.start('pick left napkin1 tissuebox1')
         self.assertEqual(e.replay.now,4001)
+
+    def test_missing_deadline_is_reported_by_ptrpg(self):
+        from time import monotonic
+        from tp_mcts_cpp.pddl_adapter import UnsupportedModel
+
+        env = self.witness('cafe_fo')
+        with self.assertRaisesRegex(UnsupportedModel, 'finite deadline: ptrpg'):
+            env.native.request('EVALUATE\n', monotonic() + 5)
+        env.native.request('HEURISTIC legacy:optic\n', monotonic() + 5)
+        decision = env.native.request('DECIDE 40 10 1 8 1 0\n', monotonic() + 5)
+        self.assertGreaterEqual(decision['action'], 0)
 
     def test_barman_plate_windows_switch_at_60_seconds(self):
         for instance, orders in (('p1', 1), ('p2', 2), ('p3', 3)):

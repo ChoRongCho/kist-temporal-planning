@@ -44,6 +44,8 @@ SEED=("1-10")        # 양 끝을 포함한 10개. ("2-10")은 9개, ("1" "2" "3
 | `pddl paper` | `01_offline` PDDL로 PTRPG, OPTIC, TIL-Relaxed, Sapa Max-Span·Sum-Duration·Minimum Slack을 평가. 문제별 지원 범위는 아래에 설명 |
 | `pddl optic` 또는 `pddl til_relaxed` | TP-MCTS가 해당 원 구현으로 탐색 중 상태를 평가. 독립 빌드와 Python 환경 설치는 다음 절 참고 |
 
+MDP의 PTRPG는 벤치마크에 명시된 전체 종료 시각을 사용한다. 전체 종료 시각이 없는 Barman·Cafe에서는 원본 점수식이 유한한 값을 제공할 수 없어 `unsupported_input`을 기록한다. Barman의 접시별 서빙 시간 제약은 모델에 그대로 적용된다. 기존 실험에서 사용한 3,600초는 당시 YAML 실행기의 평가 설정이다. [실험 기록](../../docs/연구노트/20261124_MDP_p1_실험보고서.md)
+
 ```bash
 ./run/run_mdp.sh --list
 ./run/run_mdp.sh ptrpg
