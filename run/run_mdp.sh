@@ -3,7 +3,7 @@
 # 1 Tomato / 2 Butler / 3 Barman / 4 Cafe / 5 Machine Shop / 6 Prob Match Cellar
 BENCHMARKS=(3) # 인수 없이 실행할 도메인
 INSTANCES=("p1") # ("all")
-HEURISTIC=("ptrpg") # ("all") / ("ptrpg" "legacy:optic"). 목록은 ./run/run_mdp.sh --list
+HEURISTIC=("ptrpg") # ("all") / ("ptrpg" "optic"). 목록은 ./run/run_mdp.sh --list
 SEED=("0") # ("random") / ("1-10") / ("2-10") / ("1" "2" "3")
 SEARCH_TIME=1  # 한 번의 행동 선택에 사용하는 탐색 시간(초)
 SEARCH_ITERATIONS=0 # 0: 시간 기반, 양수: 고정 탐색 횟수
@@ -32,7 +32,7 @@ case ${1:-} in
     cat <<'HELP'
 ./run/run_mdp.sh [--benchmarks 3 --instances p1 --heuristics all --seeds 1-10] [--dry-run]
 ./run/run_mdp.sh --list
-./run/run_mdp.sh [mdp|pddl] [all|paper|legacy|휴리스틱 ...] [--seeds random] [--dry-run]
+./run/run_mdp.sh [mdp|pddl] [all|paper|variants|legacy|휴리스틱 ...] [--seeds random] [--dry-run]
 ./run/run_mdp.sh batch [휴리스틱 ...] [--seeds 2-10] [--selections avg rootIntervalConditional]
 
 모든 모드가 상단 HEURISTIC과 SEED 배열을 읽습니다. 명령행에서 지정한 값이 우선합니다.

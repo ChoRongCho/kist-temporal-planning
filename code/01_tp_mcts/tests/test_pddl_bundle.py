@@ -48,12 +48,12 @@ class PddlBundleTests(unittest.TestCase):
                           '--exploration-constant', '3'])
         self.assertEqual((args.deadline, args.search_depth, args.exploration_constant), (40, 12, 3))
 
-    def test_standalone_and_fo_cli_keep_existing_defaults(self):
+    def test_online_pddl_uses_only_an_explicit_deadline(self):
         with tempfile.TemporaryDirectory() as temporary:
-            for flags in ([], ['--online']):
+            for flags, deadline in (([], 200), (['--online'], None), (['--online', '--deadline', '80'], 80)):
                 args = arguments(['--problem', str(Path(temporary) / 'p1.pddl'), *flags])
                 self.assertIsNone(args.config)
-                self.assertEqual((args.deadline, args.search_depth, args.exploration_constant), (200, 40, 10))
+                self.assertEqual((args.deadline, args.search_depth, args.exploration_constant), (deadline, 40, 10))
 
     def test_pddl_and_config_changes_drive_model_without_source_regeneration(self):
         paths = self.files('03_hosting_1')

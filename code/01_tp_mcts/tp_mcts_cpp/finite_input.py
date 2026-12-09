@@ -11,7 +11,7 @@ from fractions import Fraction
 import hashlib
 from pathlib import Path
 
-from .pddl_adapter import InputError, UnsupportedModel
+from .pddl_adapter import InputError, UnsupportedModel, PDDL_ENDPOINT_SEPARATION
 from .online_model import OnlineModel
 from .model_compiler import load_model_compiler, fact_index
 from .cpp_backend import export_model
@@ -40,7 +40,8 @@ class Variant:
 
 class FiniteInput:
     def __init__(self, domain, problem, max_groundings=200000, reference_horizon=None):
-        self.physical = m = OnlineModel(domain, problem, max_groundings, reference_horizon)
+        self.pddl_paths = (Path(domain).resolve(), Path(problem).resolve())
+        self.physical = m = OnlineModel(domain, problem, max_groundings, reference_horizon, reference=True)
         self.scale = 1000
         self.bounds = {}
         changed = {tuple(e[1]) for a in m.actions for effects in a.effects.values()
@@ -166,12 +167,16 @@ class FiniteInput:
                 {'start':[(marker,False)],'overall':[],'end':[]},
                 {'start':[(marker,True)],'end':effects}, True))
         self.by_name = {v.name:v for v in self.variants}
-        deadline=Fraction(str(m.horizon))*self.scale
-        if deadline.denominator != 1:
-            factor=deadline.denominator
-            for previous in self.variants:previous.duration*=factor
-            self.scale*=factor;deadline*=factor
-        self.exact_deadline=int(deadline)
+        self.exact_deadline = None
+        if m.horizon is not None:
+            deadline = Fraction(str(m.horizon)) * self.scale
+            if deadline.denominator != 1:
+                factor = deadline.denominator
+                self.scale *= factor
+                for variant in self.variants:
+                    variant.duration *= factor
+                deadline *= factor
+            self.exact_deadline = int(deadline)
 
     @staticmethod
     def number_fact(key, value):
@@ -193,6 +198,15 @@ class FiniteInput:
         a,b = self.value(x[1],binding),self.value(x[2],binding)
         return {'=':a==b,'<':a<b,'<=':a<=b,'>':a>b,'>=':a>=b}[x[0]]
 
+    def fluent_symbols(self):
+        """Stable names used by the deterministic compiler, including its static fluents."""
+        facts = set(self.initial) | self.goals
+        for variant in self.variants:
+            for stages in (variant.conditions, variant.effects):
+                for terms in stages.values():
+                    facts.update(f for f, _ in terms)
+        return {f: f'fact{i}' for i, f in enumerate(sorted(facts))}
+
     def compile(self, package=None):
         if package is None:
             up, converter = load_model_compiler()
@@ -200,11 +214,7 @@ class FiniteInput:
             up, converter = package
         sh = up.shortcuts
         problem = up.model.Problem('finite_'+self.physical.name)
-        facts = set(self.initial) | self.goals
-        for v in self.variants:
-            for stages in (v.conditions, v.effects):
-                for terms in stages.values(): facts.update(f for f,_ in terms)
-        self.fluents = {f: up.model.Fluent(f'fact{i}', sh.BoolType()) for i,f in enumerate(sorted(facts))}
+        self.fluents = {f: up.model.Fluent(symbol, sh.BoolType()) for f, symbol in self.fluent_symbols().items()}
         for f,fluent in self.fluents.items():
             problem.add_fluent(fluent, default_initial_value=False)
             if f in self.initial: problem.set_initial_value(fluent,True)
@@ -224,7 +234,8 @@ class FiniteInput:
                 for f,value in terms: add(self.fluents[f],value)
             problem.add_action(a)
         for f in self.goals: problem.add_goal(self.fluents[f])
-        problem.set_deadline(sh.Timing(delay=self.exact_deadline,timepoint=sh.Timepoint(sh.TimepointKind.START)))
+        if self.exact_deadline is not None:
+            problem.set_deadline(sh.Timing(delay=self.exact_deadline,timepoint=sh.Timepoint(sh.TimepointKind.START)))
         # The paper compiler's whole-action effect mutex is too strong for
         # temporal PDDL envelopes. Use endpoint invariant guards for FO input
         # only; the paper bundle/compiler and C_MCTS algorithm stay unchanged.
@@ -236,7 +247,7 @@ class FiniteInput:
 
     def serialize(self):
         if not hasattr(self,'converted'): self.compile()
-        return export_model(self.converted, time_scale=self.scale, epsilon=Fraction(1,1000),
+        return export_model(self.converted, time_scale=self.scale, epsilon=PDDL_ENDPOINT_SEPARATION,
             initial_starts=[f'start_{v.name}' for v in self.variants if v.calendar])
 
     def sapa_pddl_facts(self):

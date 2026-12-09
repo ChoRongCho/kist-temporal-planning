@@ -135,18 +135,22 @@ bool Model::legal(const Bits& state, int id) const {
     return !irrelevant;
 }
 
-void Model::sample_effects(const Bits& state,int id,Random& random,Bits& add,Bits& del,Trace* trace,const char* context) const {
+void Model::sample_effects(const Bits& state,int id,Random& random,Bits& add,Bits& del,Trace* trace,const char* context,OutcomeChoices* realized) const {
     int group=0;
     for(const auto& pe:actions[id].probabilistic) {
         const ProbabilityCase* selected=nullptr;
         for(const auto& row:pe.cases)if(subset(row.pos,state)&&disjoint(row.neg,state)){selected=&row;break;}
         if(!selected)throw std::runtime_error("Incomplete probability function partition");
-        if(selected->outcomes.empty()){++group;continue;}
+        if(selected->outcomes.empty()){
+            if(realized) realized->emplace_back(selected-pe.cases.data(), -1);
+            ++group;continue;
+        }
         // np.random.choice(p=...) draws even for a single certain outcome.
         double draw=random.numpy.uniform(),total=0;
         for(const auto& outcome:selected->outcomes)total+=outcome.probability;
         double cumulative=0;const Outcome* chosen=&selected->outcomes.back();
         for(const auto& outcome:selected->outcomes){cumulative+=outcome.probability;if(draw<cumulative/total){chosen=&outcome;break;}}
+        if(realized) realized->emplace_back(selected-pe.cases.data(), chosen-selected->outcomes.data());
         if(trace)trace->emit("probability_draw",[&](std::ostream& out){
             out<<",\"context\":\""<<context<<"\",\"action\":"<<id<<",\"group\":"<<group
                <<",\"case\":"<<(selected-pe.cases.data())<<",\"draw\":"<<draw
@@ -156,13 +160,14 @@ void Model::sample_effects(const Bits& state,int id,Random& random,Bits& add,Bit
     }
 }
 
-Bits Model::step(const Bits& state, int id, Random& random,Trace* trace,const char* context) const {
+Bits Model::step(const Bits& state, int id, Random& random,Trace* trace,const char* context,OutcomeChoices* realized) const {
+    if (realized) realized->clear();
     Bits result(words);
     const auto& a = actions[id];
     for (int i = 0; i < words; ++i) result[i] = (state[i] | a.add[i]) & ~a.del[i];
     if (!a.probabilistic.empty()) {
         Bits add(words), del(words);
-        sample_effects(state, id, random, add, del, trace, context);
+        sample_effects(state, id, random, add, del, trace, context, realized);
         for (int i = 0; i < words; ++i) result[i] = (result[i] | add[i]) & ~del[i];
     }
     if(trace)trace->emit("transition",[&](std::ostream& out){

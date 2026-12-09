@@ -21,6 +21,7 @@ else
   git -C "$scratch" checkout -q --detach FETCH_HEAD
 fi
 patch --directory "$scratch" -p1 --input "$planner_dir/tools/optic-replay-prefix.patch"
+cp "$planner_dir/tools/ordered_replay.h" "$scratch/src/optic/"
 cmake -S "$scratch" -B "$scratch/build" -DCMAKE_BUILD_TYPE=Debug -DFORCE_COLORED_OUTPUT=OFF
 cmake --build "$scratch/build" --target optic-clp --parallel "${CMAKE_BUILD_PARALLEL_LEVEL:-2}"
 install -m 755 "$scratch/build/src/optic/optic-clp" "$scratch/optic-clp"

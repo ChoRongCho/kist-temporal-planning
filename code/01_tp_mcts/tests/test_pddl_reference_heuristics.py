@@ -69,7 +69,7 @@ After step (other) start, heuristic value is 1
         with self.assertRaisesRegex(InputError, "expected"):
             prefix_value(output, [("(work) start", Fraction(0))])
 
-    def run_problem(self, heuristic, domain, problem, steps, *, initial_only=False):
+    def run_problem(self, heuristic, domain, problem, steps, *, initial_only=False, deadline=None):
         with tempfile.TemporaryDirectory() as temp:
             directory = Path(temp)
             (directory/"domain.pddl").write_text(domain)
@@ -78,6 +78,8 @@ After step (other) start, heuristic value is 1
                        "--problem", str(directory/"problem.pddl"), "--output", str(directory/"result"),
                        "--search-iterations", "2", "--trace-search", "--native-trace", "--decision-limit", "20",
                        "--max-steps", str(steps)]
+            if deadline is not None:
+                command.extend(("--deadline", str(deadline)))
             if initial_only:
                 command.append("--evaluate-initial")
             result = subprocess.run(command, capture_output=True, text=True, timeout=50)
@@ -135,10 +137,10 @@ After step (other) start, heuristic value is 1
     def test_sapa_reads_domain_goals_and_source_action_durations(self):
         domain = COUNTING.replace("(at start (done))", "(at end (done))")
         problem = "(define (problem p) (:domain counting) (:init (ready)) (:goal (done)))"
-        # The standalone PDDL runner's default horizon is 200 s. Goal time is 5 s.
+        # With an explicit deadline at 200 s and a goal time of 5 s, slack is 195 s.
         for metric, h in (("sapa_maxspan", 5), ("sapa_sumduration", 5), ("sapa_min_slack", 195)):
             with self.subTest(metric=metric):
-                report, _ = self.run_problem(metric, domain, problem, 2, initial_only=True)
+                report, _ = self.run_problem(metric, domain, problem, 2, initial_only=True, deadline=200)
                 self.assertEqual(report["initial_heuristic"]["raw"], h)
                 self.assertAlmostEqual(report["initial_heuristic"]["score"], 1 / (1 + h))
 

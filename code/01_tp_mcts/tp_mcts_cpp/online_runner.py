@@ -41,6 +41,7 @@ class NativeOnline:
             resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
         self.limits = limits
         self.pddl_replay = None
+        self.paper_leaf = None
         import tempfile
         self.stderr = tempfile.TemporaryFile()
         environment = None
@@ -87,18 +88,29 @@ class NativeOnline:
         self.process.stdin.flush()
         result = self.read(deadline)
         while 'pddl_prefix' in result:
-            if self.pddl_replay is None:
+            if self.pddl_replay is None and self.paper_leaf is None:
                 raise InputError('Native search requested a reference value without a PDDL replay evaluator')
             try:
-                raw = self.pddl_replay.evaluate(result['pddl_prefix'], deadline, self.limits)
+                if 'scenario_seed' in result:
+                    raw = self.paper_leaf.evaluate(result, deadline, self.limits)
+                else:
+                    raw = self.pddl_replay.evaluate(result['pddl_prefix'], deadline, self.limits)
             except TimeoutError as exc:
                 raise DecisionTimeout(str(exc)) from exc
-            self.process.stdin.write(f"PDDL_H {'dead_end' if raw is None else raw}\n".encode())
+            reply = ['PDDL_H', 'dead_end' if raw is None else str(raw)]
+            if 'scenario_seed' in result:
+                for name, value in self.paper_leaf.last['components'].items():
+                    reply.extend((name, 'dead_end' if value is None else str(value)))
+            self.process.stdin.write((' '.join(reply) + '\n').encode())
             self.process.stdin.flush()
             result = self.read(deadline)
+        if command == 'EVALUATE\n' and self.paper_leaf:
+            result.update(self.paper_leaf.last)
         return result
 
     def close(self):
+        if self.paper_leaf is not None:
+            self.paper_leaf.close()
         if self.process is not None:
             try:
                 self.process.stdin.close()

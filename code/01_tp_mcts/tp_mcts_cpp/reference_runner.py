@@ -16,6 +16,7 @@ from .finite_input import FiniteInput, fo_input_fingerprint
 from .online_runner import NativeOnline, DecisionTimeout, EpisodeTimeout
 from .online_validation import validate
 from .pddl_replay import PddlReplay
+from .leaf_evaluation import install as install_paper_leaf
 from .pddl_adapter import InputError, UnsupportedModel
 
 
@@ -103,10 +104,10 @@ def run(args):
                     report['reference_binary'] = str(native.pddl_replay.binary)
                     if subplanner:
                         report['reference_subplanner'] = str(native.pddl_replay.subplanner)
-                elif heuristic.startswith('sapa_'):
-                    ids = finite.sapa_pddl_facts()
-                    fact_ids = ' '.join(map(str, ids))
-                    native.request(f'SAPA_PDDL {heuristic} {len(ids)} {fact_ids}\n', time.monotonic()+5)
+                elif heuristic != 'ptrpg':
+                    install_paper_leaf(native,heuristic,finite,(domain,problem),args)
+                else:
+                    native.request('HEURISTIC ptrpg\n',time.monotonic()+5)
                 evaluate_initial = getattr(args, 'evaluate_initial', False)
                 if args.trace_search or evaluate_initial:
                     report['initial_heuristic'] = native.request('EVALUATE\n', time.monotonic()+args.decision_limit)

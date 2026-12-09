@@ -14,6 +14,8 @@ struct Pending { int action, start, end; };
 struct PrefixEndpoint {
     int action, vertex;
     std::shared_ptr<const PrefixEndpoint> previous;
+    // Bound on each visit to this edge, before recursing down that outcome branch.
+    mutable OutcomeChoices realized;
 };
 
 struct STN {
@@ -21,6 +23,10 @@ struct STN {
     std::vector<ExactTime> distances;
     std::vector<Pending> pending;
     bool record_prefix = false;
+    bool record_outcomes = false;
+    OutcomeChoices* outcome_log() const {
+        return record_outcomes && prefix ? &prefix->realized : nullptr;
+    }
     std::shared_ptr<const PrefixEndpoint> prefix;
     bool consistent = true;
     ExactTime epsilon = 0;

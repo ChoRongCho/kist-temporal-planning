@@ -325,7 +325,7 @@ def compile_yaml(domain_path, problem_path, *, normalized=False):
         if value.denominator != 1 or abs(value) >= 2**60: raise ValueError('Model time exceeds exact native tick range')
         return int(value)
     if normalized:
-        return dict(domain=domain, problem=problem, public=public, private=private,
+        return dict(domain=domain, problem=problem, public=public, private=private, dynamic_predicates=changed,
                     numeric=numeric, grounded=grounded, fact_list=fact_list,
                     num_list=num_list, goals=goals, tils=tils, deadlines=deadlines,
                     scale=scale)

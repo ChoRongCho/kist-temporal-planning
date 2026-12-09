@@ -45,7 +45,7 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(tp_mcts_core PRIVATE -ffp-contract=off)
 endif()
 
-add_executable(tp_mcts src/main.cc src/heuristic/paper_metrics.cc src/heuristic/pddl_replay.cc)
+add_executable(tp_mcts src/main.cc src/heuristic/paper_metrics.cc src/heuristic/pddl_replay.cc src/heuristic/leaf_graph.cc)
 target_link_libraries(tp_mcts PRIVATE tp_mcts_core)
 install(TARGETS tp_mcts RUNTIME DESTINATION bin)
 

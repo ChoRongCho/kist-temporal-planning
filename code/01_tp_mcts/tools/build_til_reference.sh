@@ -20,6 +20,7 @@ else
   git -C "$scratch" checkout -q --detach FETCH_HEAD
 fi
 patch --directory "$scratch" -p1 --input "$planner_dir/tools/colin-trh-replay-prefix.patch"
+cp "$planner_dir/tools/ordered_replay.h" "$scratch/src/colin/"
 # The upstream Flex probe preprocesses an empty translation unit.
 touch "$scratch/src/VALfiles/parsing/fixyywrap.cpp"
 cmake -S "$scratch/src" -B "$scratch/build" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS=-std=c++11

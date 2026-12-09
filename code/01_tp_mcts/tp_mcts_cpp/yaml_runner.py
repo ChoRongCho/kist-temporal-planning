@@ -16,6 +16,7 @@ from .experiment_selection import (
 from .yaml_compiler import YamlInput
 from .yaml_validation import Replay
 from .online_runner import NativeOnline, DecisionTimeout
+from .leaf_evaluation import install as install_paper_leaf
 from .pddl_adapter import UnsupportedModel
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -64,11 +65,16 @@ def run_one(args, name, instance, output):
         with NativeOnline(model, args.seed, args.memory_gib, args.cpus,
                           server='--server', protocol='TPMCTS_PROCESS1',
                           trace_path=output/'native_trace.jsonl' if args.native_trace else None) as native:
-            if heuristic != 'ptrpg' or not args.check_input:
+            if heuristic != 'ptrpg' and not heuristic.startswith('legacy:'):
+                install_paper_leaf(native,heuristic,model)
+            elif heuristic != 'ptrpg' or not args.check_input:
                 native.request(f'HEURISTIC {heuristic}\n', time.monotonic()+5)
             native.request(f'CONFIG {args.seed} 10\n', time.monotonic()+5)
             snapshot=native.request('SNAPSHOT 0\n',time.monotonic()+5)
-            if args.check_input:
+            if getattr(args,'evaluate_initial',False):
+                report['initial_heuristic']=native.request('EVALUATE\n',time.monotonic()+args.decision_limit)
+                report['status']='heuristic_evaluated'
+            elif args.check_input:
                 report.update(status='input_checked',root_candidates=len(snapshot['mdp_legal']))
             else:
                 episode_deadline = time.monotonic() + args.episode_limit if args.episode_limit is not None else float('inf')
@@ -134,6 +140,7 @@ def parse_arguments(argv=None):
     p.add_argument('--depth',type=int,default=40)
     p.add_argument('--steps',type=int,default=1000)
     p.add_argument('--selection-type',choices=SELECTION_MODES,default='rootInterval')
+    p.add_argument('--evaluate-initial',action='store_true',help='Report raw h and score before acting')
     add_selection_arguments(p, heuristic='ptrpg', seed=0)
     p.add_argument('--exploration',type=float,default=10)
     p.add_argument('--discount',type=float,default=.95)
@@ -200,4 +207,4 @@ def main(arguments=None):
         reports.append(run_one(case, name, instance, folder/name/instance))
         if reports[-1]['status']=='interrupted':break
     (root/'summary.json').write_text(json.dumps({'settings':{k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},'runs':reports},indent=2)+'\n')
-    return 0 if all(r['status'] in ('solved','input_checked') for r in reports) else 2
+    return 0 if all(r['status'] in ('solved','input_checked','heuristic_evaluated') for r in reports) else 2

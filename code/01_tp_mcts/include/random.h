@@ -72,8 +72,8 @@ public:
     }
 };
 struct Random {
-    MT19937 numpy,python;
+    MT19937 numpy,python,leaf;
     Random(){seed(0);}
-    void seed(uint64_t value){numpy.seed(uint32_t(value));python.python_seed(value);}
+    void seed(uint64_t value){numpy.seed(uint32_t(value));python.python_seed(value); leaf.python_seed(value ^ 0x6c656166ULL);}
 };
 } // namespace tp

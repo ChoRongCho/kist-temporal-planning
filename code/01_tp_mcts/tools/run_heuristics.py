@@ -24,26 +24,20 @@ STAGES = {"mdp": "02_mdp", "pddl": "01_offline"}
 
 
 def show_heuristics():
-    names = {"ptrpg": "Probabilistic Temporal Relaxed Planning Graph", "optic": "OPTIC Relaxed Plan Length",
-             "til_relaxed": "TIL-Relaxed", "sapa_maxspan": "Sapa Max-Span",
-             "sapa_sumduration": "Sapa Sum-Duration", "sapa_min_slack": "Sapa Minimum Slack"}
-    print("이름                휴리스틱                                        입력")
-    for key in PAPER["pddl"]:
-        inputs = "mdp, pddl" if key in PAPER["mdp"] else "pddl"
-        if key.startswith("sapa_"):
-            inputs += " (결정론적 명제 입력만)"
-        print(f"{key:18}  {names[key]:46}  {inputs}")
-    print("mdp = benchmark/02_mdp (확률적 전이), pddl = benchmark/01_offline (결정론적 전이)")
-    print(f"all은 해당 입력에 등록된 전체 휴리스틱을 선택합니다 (mdp {len(REGISTERED['mdp'])}종, pddl {len(REGISTERED['pddl'])}종).")
-    print("paper는 선택한 입력에 등록된 위 휴리스틱을 실행합니다.")
-    print("  현재 여섯 MDP에서 PTRPG는 확률적 효과를 사용합니다. Sapa 3종은 결정론적 명제 모델만 지원합니다.")
-    print("  전체 종료 시각이 없는 MDP에서 원본 PTRPG의 유한한 점수를 계산할 수 없습니다.")
-    print("  optic은 OPTIC, til_relaxed는 COLIN-TRH와 표준 COLIN이 필요합니다.")
-    print("  Machine Shop과 Prob Match Cellar p1의 PDDL3 within 조건은 현재 입력기에서 미지원입니다.")
-    print("Temporal Landmarks와 LPG-td TimeThreats의 원 논문 계산은 TP-MCTS 탐색에 아직 연결되지 않았습니다.")
-    print("mdp legacy · 과거 비교 13종 (각 이름으로 개별 실행 가능)")
-    print(" ", " ".join(HISTORICAL))
-    print("별도 과거 변환은 legacy:sapa_deadline_minus_slack입니다.")
+    names = ("PTRPG", "Temporal Landmarks (Karpas et al.)", "OPTIC Relaxed Plan Length",
+             "Sapa Minimum Slack", "LPG-td TimeThreats (partial-plan insertion)",
+             "TIL-Relaxed (COLIN-TRH)", "Sapa Max-Span", "Sapa Sum-Duration")
+    for key,label in zip(PAPER["mdp"],names):
+        print(f"{key:36} {label}")
+    from tp_mcts_cpp.leaf_evaluation import COMPONENTS
+    print("프로젝트 변형 (variants)")
+    for key,parts in COMPONENTS.items():
+        print(f"{key:36}", " × ".join(parts) if len(parts)>1 else
+              ("Sum of Sapa goal reach times" if key.endswith("time_sum") else "OPTIC on the same timed input (duplicate control)"))
+    print("all = 위 13개. paper = 위 8개. 과거 결과 재현은 legacy 또는 개별 legacy: 이름으로 지정합니다.")
+    print("OPTIC과 TIL-Relaxed는 각 저자 실행 파일이 필요합니다. Minimum Slack은 목표 deadline이 필요합니다.")
+    print("Tomato·Butler MDP의 자동 타이머는 현재 저자 PDDL 입력으로 변환할 수 없어 OPTIC·TIL-Relaxed를 쓰는 설정에 unsupported_input이 기록됩니다.")
+    print("PTRPG는 유한한 평가 deadline이 필요합니다.")
 
 
 def selected_problems(parser, args):
@@ -73,6 +67,7 @@ def run_case(args, heuristic, seed, name, problem, output):
             "--selection-type", args.selection_type, "--exploration", str(args.exploration),
             "--discount", str(args.discount), *trace,
         ])
+        options.evaluate_initial=args.evaluate_initial
         return yaml_runner.run_one(options, name, problem.stem, output)
 
     command = [
@@ -92,7 +87,7 @@ def run_case(args, heuristic, seed, name, problem, output):
 
 def main():
     parser = argparse.ArgumentParser(prog="run/run_mdp.sh",
-                                     usage="%(prog)s [mdp|pddl] [all|paper|legacy|HEURISTIC ...] [options]",
+                                     usage="%(prog)s [mdp|pddl] [all|paper|variants|legacy|HEURISTIC ...] [options]",
                                      description="같은 설정으로 각 휴리스틱을 선택한 도메인과 seed에 적용합니다.")
     parser.add_argument("stage", choices=STAGES)
     add_selection_arguments(parser, heuristic="paper", seed=1)
@@ -111,7 +106,7 @@ def main():
     parser.add_argument("--memory-gib", type=int, default=12)
     parser.add_argument("--results-dir", type=Path, default=ROOT/"results/tp_mcts_heuristics",
                         help="Parent directory. Each invocation creates a new run directory.")
-    parser.add_argument("--evaluate-initial", action="store_true", help="PDDL only. Record the initial h and score.")
+    parser.add_argument("--evaluate-initial", action="store_true", help="Record raw h and its score at the initial state.")
     parser.add_argument("--list", action="store_true", help="List heuristics and input support.")
     parser.add_argument("--resolve-selection", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--dry-run", action="store_true", help="Show the selected inputs and run count.")
@@ -139,8 +134,6 @@ def main():
         parser.error("iterations는 0 이상, steps·depth·cpus·memory-gib는 1 이상이어야 합니다.")
     if not all(math.isfinite(t) and t > 0 for t in (args.planning_time, args.decision_limit)):
         parser.error("시간 제한은 양의 유한한 값이어야 합니다.")
-    if args.evaluate_initial and args.stage != "pddl":
-        parser.error("--evaluate-initial은 pddl에서 사용하세요.")
     problems = selected_problems(parser, args)
     total = len(heuristics) * len(problems) * len(args.seeds)
     print(f"TP-MCTS · {STAGES[args.stage]} · 휴리스틱 {len(heuristics)}종 × 문제 {len(problems)}개 × seed {len(args.seeds)}개 = {total}건")
@@ -152,8 +145,6 @@ def main():
     else:
         time_or_iterations = f"{args.iterations} iterations" if args.iterations else f"{args.planning_time:g}초"
         print(f"탐색 {time_or_iterations}/decision · 응답 상한 {args.decision_limit:g}초 · run당 최대 {args.steps} events")
-    if args.stage == "mdp" and any(h.startswith("sapa_") for h in heuristics):
-        print("Sapa 3종은 결정론적 명제 입력을 지원합니다. 모델이 범위를 벗어나면 unsupported_input에 사유를 기록합니다.")
     if args.dry_run:
         return 0
     try:

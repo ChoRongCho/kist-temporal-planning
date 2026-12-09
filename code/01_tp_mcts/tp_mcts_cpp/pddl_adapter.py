@@ -4,9 +4,14 @@ Grounding and static-condition filtering are independent of the reference
 grounder. No installed upstream unified-planning package is required.
 """
 from dataclasses import dataclass
+from fractions import Fraction
 from itertools import product
 from pathlib import Path
 import re
+
+
+# Numerical separation used by this planner's deterministic PDDL reference.
+PDDL_ENDPOINT_SEPARATION = Fraction(1, 1000)
 
 
 class InputError(ValueError):

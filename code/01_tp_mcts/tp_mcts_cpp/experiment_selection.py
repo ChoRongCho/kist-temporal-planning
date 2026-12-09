@@ -3,23 +3,25 @@ import re
 import secrets
 
 
-PDDL_HEURISTICS = ("ptrpg", "optic", "til_relaxed", "sapa_maxspan", "sapa_sumduration", "sapa_min_slack")
+from .leaf_evaluation import COMPONENTS
+
+BASELINES = ("ptrpg", "temporal_landmark", "optic", "sapa_min_slack", "lpg_time_threats",
+             "til_relaxed", "sapa_maxspan", "sapa_sumduration")
+VARIANTS = tuple(COMPONENTS)
+PDDL_HEURISTICS = BASELINES + VARIANTS
 LEGACY_HEURISTICS = (
     "temporal_landmark", "optic", "sapa_min_slack", "lpg_time_threats", "til_relaxed",
     "sapa_maxspan", "sapa_sumspan", "window_work", "duration_work", "work_slack", "work_threats", "work_til",
 )
 HISTORICAL = ("ptrpg", *(f"legacy:{name}" for name in LEGACY_HEURISTICS))
-MDP_HEURISTICS = (
-    "ptrpg", "sapa_maxspan", "sapa_sumduration", "sapa_min_slack", "legacy:sapa_deadline_minus_slack",
-    *HISTORICAL[1:],
-)
-REGISTERED = {"mdp": MDP_HEURISTICS, "pddl": PDDL_HEURISTICS}
-PAPER = {"mdp": tuple(h for h in PDDL_HEURISTICS if h in MDP_HEURISTICS), "pddl": PDDL_HEURISTICS}
+MDP_HEURISTICS = PDDL_HEURISTICS + HISTORICAL[1:] + ("legacy:sapa_deadline_minus_slack",)
+REGISTERED = {"mdp": PDDL_HEURISTICS, "pddl": PDDL_HEURISTICS}
+PAPER = dict.fromkeys(REGISTERED, BASELINES)
 
 
 def add_selection_arguments(parser, *, heuristic, seed):
     parser.add_argument("--heuristic", "--heuristics", dest="heuristics", nargs="+", default=[heuristic],
-                        help="휴리스틱 이름 목록 또는 all, paper, legacy(MDP).")
+                        help="휴리스틱 이름 목록 또는 all, paper, variants, legacy(MDP).")
     parser.add_argument("--seed", "--seeds", dest="seeds", nargs="+", default=[str(seed)],
                         help="정수, 양 끝을 포함하는 범위 또는 random. 예: 1 3 5-10")
 
@@ -34,12 +36,12 @@ def selected_heuristics(parser, stage, requested):
     for name in requested:
         if name == "paper":
             result.extend(PAPER[stage])
+        elif name == "variants":
+            result.extend(VARIANTS)
         elif name == "legacy" and stage == "mdp":
             result.extend(HISTORICAL)
-        elif name in available:
+        elif name in available or (stage == "mdp" and name in MDP_HEURISTICS):
             result.append(name)
-        elif stage == "mdp" and name in ("optic", "til_relaxed"):
-            parser.error(f"{name} 원 구현은 결정론적 PDDL에서 실행합니다: ./run/run_mdp.sh pddl {name}")
         else:
             parser.error(f"{stage}에서 지원하지 않는 휴리스틱 {name!r}. --list에서 이름과 지원 범위를 확인하세요.")
     if len(result) != len(set(result)):

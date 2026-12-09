@@ -10,6 +10,7 @@ import time
 
 from .pddl_adapter import Benchmark, InputError
 from .experiment_selection import PDDL_HEURISTICS
+from .leaf_evaluation import COMPONENTS
 from .pddl_schedule import RETIMING_POLICY, retime, validate
 
 
@@ -18,7 +19,7 @@ def arguments(argv):
     parser.add_argument("--problem", type=Path, required=True)
     parser.add_argument("--domain", type=Path, help="Defaults to domain.pddl beside the problem")
     parser.add_argument("--config", type=Path, help="extensions-2 metadata; auto-detected beside problem.pddl")
-    parser.add_argument("--deadline", type=int, help="Override bundle deadline; otherwise defaults to 200 for standalone PDDL")
+    parser.add_argument("--deadline", type=int, help="Explicit deadline in seconds. With --online, a task without a deadline stays unbounded.")
     parser.add_argument("--search-time", "--search_time", type=float, default=1, help="Seconds per MCTS decision")
     parser.add_argument("--search-depth", "--search_depth", type=int, help="Bundle experiment depth; otherwise 40")
     parser.add_argument("--selection-type", "--selection_type", choices=("avg", "rootInterval", "max"), default="rootInterval")
@@ -73,12 +74,14 @@ def arguments(argv):
         parser.error("--heuristic requires --online for PDDL inputs")
     if args.evaluate_initial and (not args.online or args.check_input):
         parser.error("--evaluate-initial needs --online and evaluates the state after input checking")
-    if args.optic_binary and args.heuristic != 'optic':
+    parts=COMPONENTS.get(args.heuristic,(args.heuristic,))
+    if args.optic_binary and 'optic' not in parts:
         parser.error("--optic-binary requires --heuristic optic")
-    if (args.trh_binary or args.colin_binary) and args.heuristic != 'til_relaxed':
+    if (args.trh_binary or args.colin_binary) and 'til_relaxed' not in parts:
         parser.error("--trh-binary and --colin-binary require --heuristic til_relaxed")
     if args.config is None:
-        args.deadline = args.deadline if args.deadline is not None else 200
+        if not args.online and args.deadline is None:
+            args.deadline = 200
         args.search_depth = args.search_depth if args.search_depth is not None else 40
         args.exploration_constant = args.exploration_constant if args.exploration_constant is not None else 10
     return args

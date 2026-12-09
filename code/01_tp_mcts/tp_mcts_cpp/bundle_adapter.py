@@ -60,6 +60,7 @@ class Bundle:
         self.config = read_config(config)
         self.domain, ds, templates = sections(domain, 'domain',
             {':requirements', ':types', ':constants', ':predicates', ':action', ':durative-action'})
+        self.templates = templates
         self.name, ps, _ = sections(problem, 'problem', {':domain', ':objects', ':init', ':goal'})
         if ps.get(':domain') != [self.domain]:
             raise InputError('Problem domain does not match domain.pddl')

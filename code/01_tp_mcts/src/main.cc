@@ -92,6 +92,9 @@ int main(int argc, char** argv) {
                     input >> name;
                     end_of_command(input);
                     response(tp_set_heuristic(session.get(), name.c_str()));
+                } else if (command == "LEAF_MODEL") {
+                    end_of_command(input);
+                    tp::heuristics::write_leaf_model(*static_cast<tp::Session*>(session.get()), std::cout);
                 } else if (command == "SAPA_PDDL") {
                     auto& native = *static_cast<tp::Session*>(session.get());
                     std::string name;
@@ -108,11 +111,11 @@ int main(int argc, char** argv) {
                     end_of_command(input);
                     native.evaluator = tp::heuristics::make_pddl_sapa_evaluator(native.model, name, facts);
                     std::cout << "{\"heuristic\":\"" << name << "\"}" << std::endl;
-                } else if (command == "PDDL_REPLAY") {
+                } else if (command == "PDDL_REPLAY" || command == "PAPER_LEAF") {
                     std::string name;
                     input >> name;
                     end_of_command(input);
-                    tp::heuristics::use_pddl_replay(*static_cast<tp::Session*>(session.get()), name, std::cin, std::cout);
+                    tp::heuristics::use_pddl_replay(*static_cast<tp::Session*>(session.get()), name, std::cin, std::cout, command == "PAPER_LEAF");
                     std::cout << "{\"heuristic\":\"" << name << "\"}" << std::endl;
                 } else if (command == "EVALUATE") {
                     end_of_command(input);

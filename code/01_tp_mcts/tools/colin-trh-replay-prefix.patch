@@ -13,14 +13,15 @@ index c0b6195..4867de1 100644
  	bool cond;
  	Property * prop;
 diff --git a/src/colin/FFSolver.cpp b/src/colin/FFSolver.cpp
-index 7c42f3a..05e4c04 100755
+index 7c42f3a..b3d8b28 100755
 --- a/src/colin/FFSolver.cpp
 +++ b/src/colin/FFSolver.cpp
-@@ -1,2 +1,3 @@
+@@ -1,2 +1,4 @@
++#include "ordered_replay.h"
 +#include <iomanip>
  /************************************************************************
   * Copyright 2012; Planning, Agents and Intelligent Systems Group,
-@@ -4651,7 +4652,23 @@ StateHash* FF::getStateHash() {
+@@ -4651,7 +4653,24 @@ StateHash* FF::getStateHash() {
  bool FF::planMustSucceed = false;
  
 +// Observed endpoint times supplied only by the TP-MCTS replay caller.
@@ -42,21 +43,22 @@ index 7c42f3a..05e4c04 100755
  
 +    const char *prefixLength = std::getenv("TP_MCTS_TRH_PREFIX_LENGTH");
 +    const int requested = prefixLength ? std::stoi(prefixLength) : -1;
++    if (requested > 0) orderReplayPrefix(*oldSoln, VAL::E_AT_START, VAL::E_AT_END);
      static bool initCSBase = false;
  
-@@ -4792,4 +4809,5 @@ list<FFEvent> * FF::doBenchmark(bool & reachedGoal, list<FFEvent> * oldSoln, con
+@@ -4792,4 +4811,5 @@ list<FFEvent> * FF::doBenchmark(bool & reachedGoal, list<FFEvent> * oldSoln, con
      }
  
 +    reportTrh(0, 0.0, requested);
      for (int i = 1; osItr != osEnd; ++osItr, ++i) {
  
-@@ -4809,4 +4827,5 @@ list<FFEvent> * FF::doBenchmark(bool & reachedGoal, list<FFEvent> * oldSoln, con
+@@ -4809,4 +4829,5 @@ list<FFEvent> * FF::doBenchmark(bool & reachedGoal, list<FFEvent> * oldSoln, con
                  cout << "TIL " << actID.divisionID;
              }
 +            if (requested >= 0) cout << ", originally at " << osItr->lpTimestamp;
              cout << COLOUR_default << "\n";
          }
-@@ -4814,6 +4833,12 @@ list<FFEvent> * FF::doBenchmark(bool & reachedGoal, list<FFEvent> * oldSoln, con
+@@ -4814,6 +4835,12 @@ list<FFEvent> * FF::doBenchmark(bool & reachedGoal, list<FFEvent> * oldSoln, con
          if (ignoreStep.find(i - 1) != ignoreStep.end()) {
              cout << "\tIs the end of a skippable action\n";
 +            reportTrh(i, osItr->lpTimestamp, requested, true);
@@ -69,7 +71,7 @@ index 7c42f3a..05e4c04 100755
 +        }
  
          #ifndef NDEBUG
-@@ -4995,4 +5020,8 @@ list<FFEvent> * FF::doBenchmark(bool & reachedGoal, list<FFEvent> * oldSoln, con
+@@ -4995,4 +5022,8 @@ list<FFEvent> * FF::doBenchmark(bool & reachedGoal, list<FFEvent> * oldSoln, con
          }
  
 +        if (requested >= 0) {
@@ -78,7 +80,7 @@ index 7c42f3a..05e4c04 100755
 +        }
          FFcache_upToDate = false;
  
-@@ -5187,4 +5216,6 @@ list<FFEvent> * FF::doBenchmark(bool & reachedGoal, list<FFEvent> * oldSoln, con
+@@ -5187,4 +5218,6 @@ list<FFEvent> * FF::doBenchmark(bool & reachedGoal, list<FFEvent> * oldSoln, con
  
  
 +        if (requested >= 0)
@@ -153,3 +155,91 @@ index dc084f3..34143db 100644
 +    }
      if (lpDebug & 1) cout << "LP complete, " << lp->getNumCols() << " columns, " << lp->getNumRows() << " rows\n";
  
+diff --git a/src/colin/TRH/PlannerExecutionReader.cpp b/src/colin/TRH/PlannerExecutionReader.cpp
+--- a/src/colin/TRH/PlannerExecutionReader.cpp
++++ b/src/colin/TRH/PlannerExecutionReader.cpp
+@@ -148 +148 @@
+-				backlogItr->start->pairWithStep = rPlan.size();
++				if (backlogItr->start) backlogItr->start->pairWithStep = rPlan.size();
+@@ -162 +162,11 @@
+-		if (op != 0) {
++		// This helper completes an action whose start is in the committed prefix.
++        // Its printed duration is the remaining duration of that occurrence.
++        const string prefix("(tpmcts-finish-");
++        if (std::getenv("TP_MCTS_TRH_PREFIX_LENGTH") && actionInstance.compare(0, prefix.size(), prefix) == 0) {
++            int id = std::stoi(actionInstance.substr(prefix.size()));
++            Planner::FFEvent completion(Planner::RPGBuilder::getInstantiatedOp(id), -2, startTime+duration, startTime+duration);
++            completion.lpTimestamp = startTime+duration;
++            auto later=backlog.begin();
++            while (later!=backlog.end() && later->startTime<=completion.lpTimestamp) ++later;
++            backlog.insert(later, BacklogItem(nullptr, completion, completion.lpTimestamp));
++        } else if (op != 0) {
+@@ -189 +199,5 @@
+-				backlog.push_back(newBacklogItem);
++				// COLIN prints durative actions in start order. Their ends
++                // may occur in the opposite order (overlapping intervals).
++                auto later = backlog.begin();
++                while (later != backlog.end() && later->startTime <= newBacklogItem.startTime) ++later;
++                backlog.insert(later,newBacklogItem);
+@@ -217 +231 @@
+-		backlogItem.start->pairWithStep = rPlan.size();
++		if (backlogItem.start) backlogItem.start->pairWithStep = rPlan.size();
+diff --git a/src/colin/pddl/PDDLDomainFactory.cpp b/src/colin/pddl/PDDLDomainFactory.cpp
+--- a/src/colin/pddl/PDDLDomainFactory.cpp
++++ b/src/colin/pddl/PDDLDomainFactory.cpp
+@@ -82 +82,8 @@
+-	//Construct the remainder of the domain
++	// A started durative action has a mandatory end. Keep that end in the
++    // COLIN suffix so the replay bridge knows its position relative to new actions.
++    if (std::getenv("TP_MCTS_TRH_PREFIX_LENGTH")) {
++        for (const auto &open : state.startedActions) {
++            tilGoalPredicates.push_back(Proposition("tpmcts-finished-" + std::to_string(open.first), {}));
++        }
++    }
++    //Construct the remainder of the domain
+@@ -568 +575,5 @@
+-		//Get Pending Action Required Objects
++		if (std::getenv("TP_MCTS_TRH_PREFIX_LENGTH")) {
++            name = "tpmcts-finish-" + std::to_string(saItr->first);
++            propositionalAddEffects.emplace_back(Proposition("tpmcts-finished-" + std::to_string(saItr->first), {}), VAL::E_AT_END);
++        }
++        //Get Pending Action Required Objects
+diff --git a/src/colin/TRH/TRH.cpp b/src/colin/TRH/TRH.cpp
+--- a/src/colin/TRH/TRH.cpp
++++ b/src/colin/TRH/TRH.cpp
+@@ -78,0 +79,2 @@
++static void positionPendingEnds(list<Planner::FFEvent> &);
++
+@@ -122,0 +125,2 @@
++    if (std::getenv("TP_MCTS_TRH_PREFIX_LENGTH") && !state.startedActions.empty())
++        positionPendingEnds(proposedPlan);
+@@ -178,0 +183,29 @@
++// Relocate the scheduler's unexecuted end placeholders to the positions of
++// those same ends in COLIN's suffix. Preserve the start/end pairing when
++// their list indices change. No timestamps or TRH constraints are adjusted.
++static void positionPendingEnds(list<Planner::FFEvent> &plan) {
++    using Event = Planner::FFEvent;
++    vector<Event *> events;
++    map<Event *, Event *> partners;
++    map<int, list<Event>::iterator> pending;
++    for (auto it=plan.begin(); it!=plan.end(); ++it) {
++        events.push_back(&*it);
++        if (it->time_spec==VAL::E_AT_END && !it->getEffects && it->pairWithStep>=0)
++            pending.emplace(it->action->getID(), it);
++    }
++    for (auto *event : events) if (event->pairWithStep>=0)
++        partners[event]=events.at(event->pairWithStep);
++    for (auto it=plan.begin(); it!=plan.end();) {
++        if (it->pairWithStep!=-2 || it->time_spec!=VAL::E_AT_END) { ++it; continue; }
++        auto open=pending.find(it->action->getID());
++        if (open==pending.end()) throw std::runtime_error("COLIN completion has no matching open action");
++        plan.splice(it,plan,open->second);
++        pending.erase(open);
++        it=plan.erase(it);
++    }
++    map<Event *, int> index;
++    int i=0;
++    for (auto &event : plan) index[&event]=i++;
++    for (const auto &pair : partners) pair.first->pairWithStep=index.at(pair.second);
++}
++

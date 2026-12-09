@@ -70,7 +70,7 @@ std::unique_ptr<StateNode> Session::node(Bits s, int depth, const STN* incoming,
         double best=-INF;
         for(int i:indices) {
             auto& a=*result->actions[i];
-            Bits next=model.step(result->state,a.action,random,trace.enabled()?&trace:nullptr,"max_initialization");
+            Bits next=model.step(result->state,a.action,random,trace.enabled()?&trace:nullptr,"max_initialization",a.stn.outcome_log());
             ++evaluations;
             trace.evaluation=evaluations;
             trace.emit("heuristic_request",[&](std::ostream& out){out<<",\"node\":"<<result->id<<",\"action\":"<<a.action<<",\"context\":\"max_initialization\"";});
@@ -133,7 +133,7 @@ Return Session::selection(StateNode& n, int root_event) {
     }
     ActionNode& a = uct(n);
     trace.emit("branch_begin",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"action\":"<<a.action;});
-    Bits next_state = model.step(n.state, a.action, random,trace.enabled()?&trace:nullptr);
+    Bits next_state = model.step(n.state, a.action, random,trace.enabled()?&trace:nullptr,"search",a.stn.outcome_log());
     bool terminal = model.terminal(next_state);
     double reward = terminal ? 1 : 0;
     TimeBound lower = 0, upper = 0;
@@ -263,7 +263,7 @@ void Session::apply(int action, bool use_override, double override_time) {
     next.fix(event, chosen_time);
     trace.emit(next.consistent?"dispatch_fixed":"dispatch_stn_rejected",[&](std::ostream& out){out<<",\"action\":"<<action<<",\"time\":";trace_bound(out,chosen_time);out<<",\"stn\":";trace_stn(out,next,!next.consistent);});
     if (!next.consistent) throw std::runtime_error("Selected action makes the STN inconsistent");
-    root.reset(); state = model.step(state, action, random,trace.enabled()?&trace:nullptr,"execute"); stn = std::move(next); previous = event;
+    root.reset(); state = model.step(state, action, random,trace.enabled()?&trace:nullptr,"execute",next.outcome_log()); stn = std::move(next); previous = event;
     trace.emit("execute_end",[&](std::ostream& out){out<<",\"step\":"<<execution_step<<",\"action\":"<<action<<",\"time\":";trace_bound(out,chosen_time);
         out<<",\"terminal\":"<<(model.terminal(state)?"true":"false")<<",\"state\":";trace_bits(out,state,model.facts);});
     ++execution_step;

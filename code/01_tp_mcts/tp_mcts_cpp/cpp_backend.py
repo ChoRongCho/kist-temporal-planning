@@ -21,13 +21,17 @@ def export_model(problem, discount=.95, time_scale=1, epsilon=0, initial_starts=
     facts, index = fact_index(problem)
     actions = list(problem.actions)
     ids = {a.name: i for i, a in enumerate(actions)}
-    version='TPMCTS4'
-    header = f'{version} {len(facts)} {len(actions)} {float(problem.deadline/time_scale):.17g} {discount}'
+    bounded = problem.deadline is not None
+    version = 'TPMCTS4' if bounded else 'TPMCTS5'
+    deadline = float(problem.deadline/time_scale) if bounded else float('inf')
+    header = f'{version} {len(facts)} {len(actions)} {deadline:.17g} {discount}'
     def rational(value):
         value=Fraction(value)
         return f'{value.numerator}/{value.denominator}'
     header += f' {float(epsilon):.17g} {len(initial_starts)} ' + ' '.join(str(ids[name]) for name in initial_starts)
-    header += f' {rational(problem.deadline)} {rational(time_scale)} {rational(Fraction(epsilon)*Fraction(time_scale))}'
+    header += f' {rational(problem.deadline if bounded else 0)} {rational(time_scale)} {rational(Fraction(epsilon)*Fraction(time_scale))}'
+    if not bounded:
+        header += ' 0'
     lines = [header]
 
     def emit(values):
@@ -50,6 +54,8 @@ def export_model(problem, discount=.95, time_scale=1, epsilon=0, initial_starts=
         duration = start.duration.lower.int_constant_value() if start else 0
         upper=start.duration.upper.int_constant_value() if start else 0
         lines.append(f"{kind} {pair} {float(duration/time_scale):.17g} {index[execution] if execution is not None else -1} {rational(float(duration))} {rational(float(upper))}")
+        if not bounded:
+            lines[-1] += ' 0 0'
         for terms in (action.pos_preconditions, action.neg_preconditions, action.add_effects, action.del_effects):
             emit(terms)
         emit(f for f in action.add_effects if f.fluent().name != "inExecution")

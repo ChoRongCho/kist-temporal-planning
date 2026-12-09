@@ -15,6 +15,7 @@ std::unique_ptr<heuristics::LeafEvaluator> heuristics::make_evaluator(
         throw std::invalid_argument("Heuristic requires a finite deadline: " + std::string(name));
     if (name == "ptrpg") return {};
     if (name == "sapa_maxspan") return make_sapa_evaluator(model, SapaMetric::MaxSpan);
+    if (name == "variant:sapa_goal_time_sum") return make_sapa_evaluator(model, SapaMetric::SumGoalTimes);
     if (name == "sapa_min_slack") return make_sapa_evaluator(model, SapaMetric::MinSlack);
     if (name == "legacy:sapa_deadline_minus_slack")
         return make_sapa_evaluator(model, SapaMetric::DeadlineMinusMinSlack);

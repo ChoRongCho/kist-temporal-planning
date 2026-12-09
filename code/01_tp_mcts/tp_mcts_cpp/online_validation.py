@@ -63,7 +63,7 @@ def validate(model, trace):
         finish = max((tick(r['end']) for r in rows), default=0)
         if model.has_shift_deadline:
             assert finish < tick(model.horizon), 'Shift deadline'
-        else:
+        elif model.horizon is not None:
             assert finish <= tick(model.horizon), 'Search horizon'
         for now, event in sorted(events.items()):
             if now > finish:

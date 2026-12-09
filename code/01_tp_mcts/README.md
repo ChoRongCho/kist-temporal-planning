@@ -28,7 +28,7 @@
 기본 실행, 순차 비교, 병렬 배치 모두 [run_mdp.sh](../../run/run_mdp.sh) 상단의 `HEURISTIC=("ptrpg")`와 `SEED=("0")`을 읽는다. 아래는 수정 예다.
 
 ```bash
-HEURISTIC=("all")    # MDP에 등록된 17종. 개별 선택은 ("ptrpg" "legacy:optic")
+HEURISTIC=("all")    # 문헌 기반 8개와 프로젝트 변형·대조군 5개. 개별 선택 예시는 ("optic" "lpg_time_threats")
 SEED=("1-10")        # 양 끝을 포함한 10개. ("2-10")은 9개, ("1" "2" "3")은 3개
 ```
 
@@ -37,12 +37,13 @@ SEED=("1-10")        # 양 끝을 포함한 10개. ("2-10")은 9개, ("1" "2" "3
 | 명령의 인수 | TP-MCTS가 읽는 입력과 선택하는 휴리스틱 |
 | --- | --- |
 | `mdp ptrpg` | `02_mdp`의 확률적 효과를 사용하는 원 TP-MCTS 휴리스틱 |
-| `mdp all` 또는 `pddl all` | 해당 입력에 등록된 전체 이름을 한 번씩 실행. MDP 17종, PDDL 6종 |
-| `mdp legacy` | 과거 실험 13종. PTRPG와 `legacy:`로 표시한 프로젝트 구현 12종 |
-| `mdp legacy:optic legacy:work_slack` | 지정한 과거 구현 두 종만 실행 |
-| `mdp paper` | MDP 실행기에 등록한 PTRPG 및 Sapa 3종. 현재 여섯 p1은 Sapa의 결정론적 명제 입력 범위를 벗어나므로 Sapa는 `unsupported_input`을 기록 |
-| `pddl paper` | `01_offline` PDDL로 PTRPG, OPTIC, TIL-Relaxed, Sapa Max-Span·Sum-Duration·Minimum Slack을 평가. 문제별 지원 범위는 아래에 설명 |
-| `pddl optic` 또는 `pddl til_relaxed` | TP-MCTS가 해당 원 구현으로 탐색 중 상태를 평가. 독립 빌드와 Python 환경 설치는 다음 절 참고 |
+| `mdp all` 또는 `pddl all` | 문헌 기반 평가 8개와 `variant:` 5개, 총 13개 실행 설정 |
+| `mdp paper` 또는 `pddl paper` | PTRPG, Temporal Landmarks, OPTIC, Sapa Minimum Slack, LPG-td TimeThreats, TIL-Relaxed, Sapa Max-Span, Sapa Sum-Duration |
+| `mdp variants` 또는 `pddl variants` | 목표 도달 시간 합, OPTIC 길이 대조군, 두 component의 score를 곱하는 조합 세 개 |
+| `mdp legacy` | 예전 실험을 재현하는 13개 설정. PTRPG와 `legacy:` 12개 |
+| `mdp legacy:optic legacy:work_slack` | 지정한 과거 구현 두 개만 실행 |
+
+MDP의 결정론적 휴리스틱은 TP-MCTS가 방문한 leaf까지 관측된 결과를 유지한다. 그 이후에는 leaf마다 grounded action의 각 조건부 확률분포에서 결과 하나를 뽑는다. 한 leaf 안의 두 component는 같은 샘플을 사용한다. 원래 TP-MCTS 전이용 난수와 leaf 평가용 난수는 독립이다. `--native-trace`는 해당 leaf의 `scenario_seed`, component별 `raw h`, 최종 `value`를 기록한다. `--evaluate-initial`은 첫 decision 직전 값만 기록한다.
 
 MDP의 PTRPG는 벤치마크에 명시된 전체 종료 시각을 사용한다. 전체 종료 시각이 없는 Barman·Cafe에서는 원본 점수식이 유한한 값을 제공할 수 없어 `unsupported_input`을 기록한다. Barman의 접시별 서빙 시간 제약은 모델에 그대로 적용된다. 기존 실험에서 사용한 3,600초는 당시 YAML 실행기의 평가 설정이다. [실험 기록](../../docs/연구노트/20261124_MDP_p1_실험보고서.md)
 
@@ -54,7 +55,7 @@ MDP의 PTRPG는 벤치마크에 명시된 전체 종료 시각을 사용한다. 
 ./run/run_mdp.sh pddl optic --benchmarks 3 4 --instances p1 p2
 ```
 
-인수 없이 실행하면 `BENCHMARKS`를, 비교 모드에서는 `COMPARE_BENCHMARKS`를 사용한다. `INSTANCES`와 `MAX_STEPS`는 공통이다. `./run/run_mdp.sh --dry-run`은 상단 설정으로 실행할 조합을 출력한다. `--evaluate-initial`은 PDDL에서 첫 행동을 고르기 전의 값을 계산한다. 그 옵션을 생략하면 실제 action selection을 수행한다. Machine Shop과 Prob Match Cellar의 offline p1은 PDDL 입력기가 아직 지원하지 않는 `within`을 사용한다. 원 논문의 Temporal Landmarks와 LPG-td TimeThreats는 일반 TP-MCTS 탐색에 아직 연결되지 않았다.
+인수 없이 실행하면 `BENCHMARKS`를, 비교 모드에서는 `COMPARE_BENCHMARKS`를 사용한다. `INSTANCES`와 `MAX_STEPS`는 공통이다. `./run/run_mdp.sh --dry-run`은 상단 설정으로 실행할 조합을 출력한다. `--evaluate-initial`을 생략하면 실제 action selection을 수행한다. Machine Shop과 Prob Match Cellar의 offline p1은 PDDL 입력기가 아직 지원하지 않는 `within`을 사용한다.
 
 순차 비교 결과는 `results/tp_mcts_heuristics/` 아래 새 폴더에 저장한다. `settings.json`은 실행 설정이고, `summary.csv`는 도메인·휴리스틱·seed별 종료 상태, 사유와 `result.json` 경로를 담는다. 초기 평가에는 원래 값과 점수도 기록한다. 모든 행이 `solved` 또는 `heuristic_evaluated`이면 종료 코드 0, 그 외 결과가 포함되면 2다.
 
@@ -65,7 +66,7 @@ MDP seed를 코어별로 병렬 실행할 때는 같은 스크립트에 `batch`�
 ./run/run_mdp.sh batch ptrpg --selections avg rootIntervalConditional
 ```
 
-## 결정론적 PDDL에서 원 논문의 휴리스틱 값 확인
+## 휴리스틱별 raw h와 지원 입력
 
 아래 명령은 Barman p1의 첫 행동을 고르기 전 OPTIC의 relaxed plan length와 TP-MCTS 점수를 구한다. PDDL 컴파일러에는 NumPy와 NetworkX가 필요하다. OPTIC과 TIL-Relaxed는 Linux의 C++ 컴파일러, CMake 3.x, Flex, Bison, COIN-OR의 CBC·CGL·CLP·OSI 및 수치 라이브러리 개발 파일을 사용해 빌드한다. 빌드 시 스크립트는 고정한 버전의 저자 소스를 가져온다.
 
@@ -79,12 +80,16 @@ code/01_tp_mcts/build/pddl-python/bin/python code/01_tp_mcts/main.py --online --
   --output results/heuristic_check/barman_p1
 ```
 
-이 문제에서는 `result.json`의 `initial_heuristic`에 `{"raw": 24, "score": 0.04}`가 기록된다. 탐색 중에도 같은 계산을 사용하려면 `--evaluate-initial`을 빼고 실행한다. `--trace-search`는 각 실제 결정 이후 값을, `--native-trace`는 각 시뮬레이션에서 호출한 평가를 기록한다. OPTIC과 TIL-Relaxed는 실행한 행동과 시각을 원래 planner에 재생하므로 decision 시간에 외부 계산도 포함된다.
+이 문제에서는 `result.json`의 `initial_heuristic`에 `{"raw": 24, "score": 0.04}`가 기록된다. 탐색 중에도 같은 계산을 사용하려면 `--evaluate-initial`을 빼고 실행한다. `--trace-search`는 각 실제 decision 이후 값을, `--native-trace`는 각 시뮬레이션에서 호출한 평가를 기록한다. OPTIC과 TIL-Relaxed는 실행한 행동과 시각을 원래 planner에 재생하므로 decision 시간에 외부 계산도 포함된다.
 
 | `--heuristic` | 준비 및 입력 |
 | --- | --- |
 | `optic` | 위 스크립트가 빌드한 OPTIC. `--optic-binary`로 다른 경로를 지정할 수 있다. |
 | `til_relaxed` | `code/01_tp_mcts/tools/build_til_reference.sh`가 COLIN-TRH와 표준 COLIN을 함께 빌드한다. 기존 실행 파일을 쓸 때는 `--trh-binary`와 `--colin-binary`로 지정한다. |
-| `sapa_maxspan`, `sapa_sumduration`, `sapa_min_slack` | TP-MCTS에 포함된 명제형 RTPG. 고정 duration, 양의 시작 전제조건, 최종 목표와 deadline을 지원한다. |
+| `temporal_landmark` | Grounded action에서 fact/action landmark와 시간 제약을 추출한다. 이미 실행한 action과 그 시각, 아직 끝나지 않은 action을 반영한 simple temporal problem에서 남은 makespan의 하한을 계산한다. |
+| `lpg_time_threats` | Leaf에서 목표까지 추출한 relaxed plan으로 부분 일정을 만든다. 선행 작업을 넣을 때 발생하는 지연이 각 후속 작업의 slack을 넘는지 검사하고, 위협받는 후속 작업 수를 센다. |
+| `sapa_maxspan`, `sapa_sumduration`, `sapa_min_slack` | 같은 Sapa RTPG에서 가장 늦은 목표의 도달 시간, 목표를 지지하는 행동의 duration 합, 목표별 최소 slack을 계산한다. Minimum Slack은 유한한 목표 deadline이 필요하다. |
 
-위 두 외부 planner는 결정론적 PDDL 입력을 받는다. 확률적 YAML 실험의 `legacy:optic` 및 `legacy:til_relaxed`는 과거 C++ 변형을 선택한다. [원 논문, 수치 대조 및 지원 범위](../../docs/연구노트/20261209.md)
+OPTIC과 COLIN-TRH는 각 leaf의 결정론적 PDDL을 받아 평가한다. Cafe의 시작 결과와 그 시각에 시작하는 hold는 한 물리 행동으로 표현한다. 현재 PDDL 변환기는 Tomato의 급수 성공 직후 시작하는 cooldown과 Butler의 기기 가동 직후 시작하는 cycle의 시작 시각을 강제할 수 없어 해당 모델에서 두 외부 planner를 쓰는 설정에 `unsupported_input`을 기록한다. `legacy:`는 예전 실험의 값이 필요한 경우에 선택한다. [논문, MDP 변환 및 수치 대조](../../docs/연구노트/20261209.md)
+
+확률을 1로 둔 MDP와 기존 deterministic 입력을 비교하는 테스트는 같은 상태의 `raw`와 `score`를 각각 검사한다. Barman·Cafe는 같은 물리 행동의 시작 전·직후·종료 직후, Machine Shop·Prob Match Cellar는 기존 offline p1의 초기 상태가 기준이다. 원래 시각이 같은 endpoint들의 순서까지 비교하려면 위 빌드 스크립트로 생성한 OPTIC과 COLIN-TRH를 사용한다. [결정론적 대조 테스트](tests/test_deterministic_leaf_parity.py)

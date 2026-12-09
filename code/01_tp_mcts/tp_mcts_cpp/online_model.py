@@ -26,7 +26,7 @@ class Action:
 
 
 class OnlineModel:
-    def __init__(self, domain_path, problem_path, max_groundings=200000, reference_horizon=None):
+    def __init__(self, domain_path, problem_path, max_groundings=200000, reference_horizon=None, *, reference=False):
         d, p = sexpr(domain_path), sexpr(problem_path)
         self.domain, self.name = d[1][1], p[1][1]
         if any(s[0] not in (':requirements', ':predicates', ':functions', ':durative-action') for s in d[2:]):
@@ -145,11 +145,11 @@ class OnlineModel:
         self.goals = conjunction(section(p, ':goal')[1])
         closing = [t for t, effects in self.calendar if ['not', ['shift-open']] in effects]
         self.has_shift_deadline = bool(closing)
-        if reference_horizon is not None:
+        if reference or reference_horizon is not None:
             if len(closing) > 1:
                 raise InputError('Multiple shift closing times in the reference PDDL model')
             self.horizon = closing[0] if closing else reference_horizon
-            if not math.isfinite(self.horizon) or self.horizon <= 0:
+            if self.horizon is not None and (not math.isfinite(self.horizon) or self.horizon <= 0):
                 raise InputError('The PDDL search horizon must be finite and positive')
             # FiniteInput encodes every grounded start/end directly. The
             # dispatch metadata below is used by the historical numeric runner.

@@ -6,6 +6,7 @@ from types import SimpleNamespace
 
 from .cpp_backend import SELECTION_MODES
 from .online_runner import NativeOnline, DecisionTimeout
+from .leaf_evaluation import install as install_paper_leaf
 from .pddl_adapter import UnsupportedModel
 from .paper_fo_input import read_native_model, source_paths
 
@@ -35,12 +36,20 @@ def run_one(args, name, instance, folder, output):
         with NativeOnline(model, args.seed, args.memory_gib, args.cpus,
                           server='--server', protocol='TPMCTS_PROCESS1',
                           trace_path=output/'native_trace.jsonl' if args.native_trace else None) as native:
-            if heuristic != 'ptrpg':
+            if heuristic != 'ptrpg' and not heuristic.startswith('legacy:'):
+                from .bundle_adapter import Bundle
+                bundle=Bundle(*paths)
+                bundle.snap_labels=actions
+                install_paper_leaf(native,heuristic,bundle)
+            elif heuristic != 'ptrpg':
                 native.request(f'HEURISTIC {heuristic}\n', time.monotonic()+5)
             native.request(f'CONFIG {args.seed} 10\n',time.monotonic()+5)
             snapshot = native.request('SNAPSHOT 0\n',time.monotonic()+5)
             report['status'] = 'input_checked'
-            if not args.check_input:
+            if getattr(args,'evaluate_initial',False):
+                report['initial_heuristic']=native.request('EVALUATE\n',time.monotonic()+args.decision_limit)
+                report['status']='heuristic_evaluated'
+            elif not args.check_input:
                 episode_deadline = time.monotonic() + args.episode_limit if args.episode_limit is not None else float('inf')
                 report['status'] = 'step_limit'
                 with (output/'trace.jsonl').open('w') as trace:

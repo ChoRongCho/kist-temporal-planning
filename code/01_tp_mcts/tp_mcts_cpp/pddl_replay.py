@@ -16,7 +16,7 @@ import sys
 from tempfile import TemporaryDirectory
 import time
 
-from .pddl_adapter import InputError
+from .pddl_adapter import InputError, UnsupportedModel
 
 _ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 _ABOUT = re.compile(r"^About to apply (.+), originally at ([\d.]+)$")
@@ -72,6 +72,11 @@ def prefix_value(stdout, expected):
             if active != after[1]:
                 raise InputError(f"OPTIC evaluated an unexpected endpoint: {after[1]}")
             value = _raw_value(after[2])
+            if value is None and "LP deemed action choice invalid" in after[2]:
+                # This committed prefix is LP-inconsistent. Appending endpoints
+                # cannot make its fixed timestamps consistent. The reference
+                # does not compute a meaningful schedule for a skipped end here.
+                return None
         elif line == "Is the end of a skippable action":
             # In OPTIC's doBenchmark this branch executes 'continue' without
             # changing currSQI. Its value is the last value actually computed.
@@ -107,6 +112,12 @@ def trh_prefix_value(stdout, expected):
             active = (about[1], Fraction(about[2]))
             if index < 1 or index > len(expected) or active != expected[index - 1]:
                 raise InputError(f"COLIN-TRH replay event {index} differs from the requested prefix: {active}")
+        after = _AFTER.fullmatch(line)
+        if (after and active and after[1] == active[0] and
+                after[2] == "a dead end has been reached: LP deemed action choice invalid"):
+            # COLIN skips TRH on an LP-inconsistent, fixed prefix. Its raw
+            # output buffer is untouched in that branch.
+            return None
         if not line.startswith("TP_MCTS_TRH_RESULT "):
             continue
         _, step, scheduled, raw = line.split()
@@ -142,7 +153,7 @@ class PddlReplay:
         self.domain = Path(domain).resolve()
         self.problem = Path(problem).resolve()
         self.events = []
-        for snap in finite.actions:
+        for snap in (finite.actions if finite is not None else []):
             if snap.name == "no-op":
                 self.events.append(None)
                 continue
@@ -195,17 +206,35 @@ class PddlReplay:
                 if stage == "start":
                     rows.append(f"{float(at):.15f}: {label} [{float(duration):.15f}]\n")
         self._plan.write_text("".join(rows), encoding="utf-8")
-        remaining = self.deadline - time.monotonic()
+        return self.invoke(expected, self.deadline, self.limits)
+
+    def evaluate_projection(self, projection, deadline, limits):
+        domain, problem, rows, expected = projection
+        directory = self._plan.parent
+        domain_path, problem_path = directory / 'domain.pddl', directory / 'problem.pddl'
+        domain_path.write_text(domain)
+        problem_path.write_text(problem)
+        self._plan.write_text(rows)
+        return self.invoke(expected, deadline, limits, (domain_path, problem_path))
+
+    def invoke(self, expected, deadline, limits, paths=None):
+        remaining = deadline - time.monotonic()
         if remaining <= 0:
             raise TimeoutError("Decision time limit reached during reference leaf evaluation")
         if self.subplanner:
             options, length_variable, parse = ["-4", "-I", "-r"], "TP_MCTS_TRH_PREFIX_LENGTH", trh_prefix_value
         else:
             options, length_variable, parse = ["-N", "-r"], "TP_MCTS_OPTIC_PREFIX_LENGTH", prefix_value
-        command = [str(self.binary), *options, str(self.domain), str(self.problem), str(self._plan)]
+        domain, problem = paths or (self.domain, self.problem)
+        command = [str(self.binary), *options, str(domain), str(problem), str(self._plan)]
+        error_log = self._plan.parent / "subplanner-error"
+        error_log.unlink(missing_ok=True)
+        order = self._plan.parent / "prefix-order"
+        order.write_text(''.join(label + '\n' for label, _ in expected), encoding='utf-8')
         with subprocess.Popen(command, cwd=self._scratch.name, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                              stderr=subprocess.STDOUT, text=True, start_new_session=True, preexec_fn=self.limits,
-                              env={**os.environ, length_variable: str(len(expected))}) as process:
+                              stderr=subprocess.STDOUT, text=True, start_new_session=True, preexec_fn=limits,
+                              env={**os.environ, length_variable: str(len(expected)),
+                                   'TP_MCTS_REPLAY_ORDER': str(order)}) as process:
             try:
                 stdout, _ = process.communicate(timeout=remaining)
             except BaseException as exc:
@@ -217,10 +246,16 @@ class PddlReplay:
                 if isinstance(exc, subprocess.TimeoutExpired):
                     raise TimeoutError("Decision time limit reached during reference leaf evaluation") from exc
                 raise
-        error_log = self._plan.parent / "subplanner-error"
         if error_log.exists():
             raise InputError(error_log.read_text())
+        # Both author frontends can prove unreachability before entering their
+        # replay loop (e.g. a single sampled action has no goal add effect).
+        clean = _ANSI.sub("", stdout)
+        if "the problem has been deemed" in clean and "unsolvable." in clean:
+            return None
         if process.returncode != 0:
             diagnostic = "\n".join(_ANSI.sub("", stdout).splitlines()[-5:])
+            if process.returncode == 2 and 'preprocessing removed' in diagnostic:
+                raise UnsupportedModel(next(line for line in diagnostic.splitlines() if 'preprocessing removed' in line))
             raise InputError(f"Reference replay exited with status {process.returncode}.\n{diagnostic}")
         return parse(stdout, expected)
