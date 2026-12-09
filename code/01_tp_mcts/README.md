@@ -59,12 +59,20 @@ MDP의 PTRPG는 벤치마크에 명시된 전체 종료 시각을 사용한다. 
 
 순차 비교 결과는 `results/tp_mcts_heuristics/` 아래 새 폴더에 저장한다. `settings.json`은 실행 설정이고, `summary.csv`는 도메인·휴리스틱·seed별 종료 상태, 사유와 `result.json` 경로를 담는다. 초기 평가에는 원래 값과 점수도 기록한다. 모든 행이 `solved` 또는 `heuristic_evaluated`이면 종료 코드 0, 그 외 결과가 포함되면 2다.
 
-MDP seed를 코어별로 병렬 실행할 때는 같은 스크립트에 `batch`를 붙인다. `--selections`를 주면 같은 seed와 입력에서 선택 방식을 바꿔 `selection_comparison.md`를 만든다. 탐색량은 `search_volume.md`에 기록한다.
+### 서버에서 MDP 실험 병렬 실행
+
+`batch`에서 실험 1건은 한 휴리스틱으로 한 도메인의 한 instance를 한 seed에서 푸는 단위다. 기본은 실험당 물리 코어 1개, 전체 상한 20개다. 아래 설정에서는 휴리스틱 하나당 60건을 실행한다. 코어가 빌 때마다 다음 실험을 시작하고, 60건을 마치면 다음 휴리스틱으로 넘어간다.
 
 ```bash
-./run/run_mdp.sh batch legacy --seeds 1-10
+./run/run_mdp.sh batch all --seeds 1-10 --dry-run
+./run/run_mdp.sh batch all --seeds 1-10
+./run/run_mdp.sh batch all --seeds 1-10 --cores-per-run 2
 ./run/run_mdp.sh batch ptrpg --selections avg rootIntervalConditional
 ```
+
+`--dry-run`은 서버에서 사용할 CPU ID와 동시 실행 수를 보여 준다. Linux CPU affinity로 허용된 CPU 중 같은 물리 코어의 논리 CPU는 하나만 선택한다. `--max-cores`와 cgroup CPU quota도 적용한다. 물리 코어 20개를 배정할 수 있으면 `--cores-per-run 1`은 최대 20건, `--cores-per-run 2`는 최대 10건이다. 스크립트 상단의 기본값은 각각 `BATCH_MAX_CORES`와 `COMPARE_CPU_CORES`에서 바꿀 수 있다. Docker에서 코어 20개를 허용하려면 `TEMPORAL_DOCKER_CPUS=20 ./run_docker.sh ./run/run_mdp.sh batch all --seeds 1-10`을 사용한다.
+
+배치의 CPU 배정은 `cpu_allocation.json`에 기록한다. 각 `seed<N>/<heuristic>/`의 `run.log`에는 실험별 CPU ID와 로그 경로가, `summary.json`에는 같은 seed의 결과가 모인다. 도메인별 탐색량은 `search_volume.md`에, `--selections`로 요청한 선택 방식 비교는 `selection_comparison.md`에 기록한다.
 
 ## 휴리스틱별 raw h와 지원 입력
 

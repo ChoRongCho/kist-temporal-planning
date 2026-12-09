@@ -82,7 +82,7 @@ Native 바이너리는 실행 시 자동 다운로드·빌드하지 않는다. �
 | 스크립트 | 용도 |
 |---|---|
 | [run_offline.sh](run/run_offline.sh) | OPTIC으로 결정론적 계획 확인 |
-| [run_mdp.sh](run/run_mdp.sh) | TP-MCTS 실행, 휴리스틱 비교, seed 병렬 실행과 action selection 비교 |
+| [run_mdp.sh](run/run_mdp.sh) | TP-MCTS 실행, 도메인·instance·seed별 병렬 실행과 휴리스틱·action selection 비교 |
 | [run_pomdp.sh](run/run_pomdp.sh) | POMCP 실행, 입력 검사·재생, seed 병렬 실행, Tomato PTRPG/STN 실험 |
 | [build_tp_mcts_cpp.sh](run/build_tp_mcts_cpp.sh) | TP-MCTS 실행 파일 빌드 |
 
@@ -93,6 +93,7 @@ Native 바이너리는 실행 시 자동 다운로드·빌드하지 않는다. �
 ./run/run_mdp.sh ptrpg                      # 확률적 MDP 6개, PTRPG
 ./run/run_mdp.sh legacy                     # 같은 MDP 6개, 과거 비교 13종
 ./run/run_mdp.sh pddl optic                 # 결정론적 PDDL, OPTIC의 h를 사용하는 TP-MCTS
+./run/run_mdp.sh batch all --seeds 1-10     # 휴리스틱 13종 × 도메인 6개(p1) × seed 10개
 ./run/run_mdp.sh batch ptrpg --seeds 1-10 --selections avg rootIntervalConditional
 ./run/run_pomdp.sh batch                    # POMDP seed 병렬 실행
 ./run/run_pomdp.sh ptrpg-stn                # Tomato PO 순차 PTRPG/STN

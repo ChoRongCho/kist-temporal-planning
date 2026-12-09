@@ -5,6 +5,7 @@ import hashlib
 from itertools import product
 import json
 from pathlib import Path
+import signal
 import sys
 import tempfile
 import time
@@ -17,7 +18,8 @@ from .yaml_compiler import YamlInput
 from .yaml_validation import Replay
 from .online_runner import NativeOnline, DecisionTimeout
 from .leaf_evaluation import install as install_paper_leaf
-from .pddl_adapter import UnsupportedModel
+from .native_binary import probe_online_binary
+from .pddl_adapter import InputError, UnsupportedModel
 
 ROOT = Path(__file__).resolve().parents[3]
 BENCHMARKS = ('tomato_fo', 'butler_fo', 'barman_fo', 'cafe_fo', 'machine_shop_fo', 'prob_match_cellar_fo')
@@ -146,11 +148,12 @@ def parse_arguments(argv=None):
     p.add_argument('--discount',type=float,default=.95)
     p.add_argument('--decision-limit',type=float,default=5)
     p.add_argument('--episode-limit',type=float,help='Optional wall-time limit per instance in seconds (default: unlimited)')
-    p.add_argument('--cpus',type=int,default=2)
+    p.add_argument('--cpus','--cores-per-run',type=int,default=2,help='실험 1건에 배정할 CPU 수')
     p.add_argument('--memory-gib',type=int,default=12)
     p.add_argument('--dry-run',action='store_true', help='선택한 조합을 출력하고 종료합니다.')
     p.add_argument('--native-trace',action='store_true')
     p.add_argument('--output',type=Path)
+    p.add_argument('--batch-mode',choices=('manifest','worker'),help=argparse.SUPPRESS)
     args=p.parse_args(argv)
     args.heuristics = selected_heuristics(p, 'mdp', args.heuristics)
     args.seeds = selected_seeds(p, args.seeds)
@@ -169,6 +172,10 @@ def parse_arguments(argv=None):
 
 def main(arguments=None):
     args=parse_arguments(arguments)
+    batch_mode=vars(args).pop('batch_mode')
+    if 'all' in args.benchmarks and args.benchmarks != ['all']:
+        print('Use benchmark all on its own.', file=sys.stderr)
+        return 2
     benchmarks=BENCHMARKS if args.benchmarks==['all'] else args.benchmarks
     inputs=[]
     for name in benchmarks:
@@ -176,7 +183,7 @@ def main(arguments=None):
         extension='pddl' if name in PAPER_BENCHMARKS else 'yaml'
         names=[f.stem for f in sorted(folder.glob('p*.'+extension))] if args.instances==['all'] else args.instances
         for instance in names:
-            if not (folder/f'{instance}.{extension}').is_file():
+            if Path(instance).name != instance or not (folder/f'{instance}.{extension}').is_file():
                 print(f'Unknown input: {name}/{instance}', file=sys.stderr)
                 return 2
             inputs.append((name,instance))
@@ -184,6 +191,21 @@ def main(arguments=None):
         print('Choose at least one unique benchmark instance.', file=sys.stderr)
         return 2
     combinations = len(args.heuristics) * len(args.seeds)
+    settings = {k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()}
+    if batch_mode == 'manifest':
+        if not args.dry_run:
+            try:
+                probe_online_binary()
+            except InputError as error:
+                print(error, file=sys.stderr)
+                return 1
+        print(json.dumps({'settings':settings, 'inputs':inputs}))
+        return 0
+    if batch_mode == 'worker':
+        if combinations * len(inputs) != 1 or args.output is None:
+            raise ValueError('A batch worker requires one run and an output directory.')
+        # Let the runner close the native process and any external leaf evaluator.
+        signal.signal(signal.SIGTERM, signal.default_int_handler)
     print(f'휴리스틱 {len(args.heuristics)}종 × 문제 {len(inputs)}개 × seed {len(args.seeds)}개 = {combinations * len(inputs)}건')
     print('휴리스틱:', ', '.join(args.heuristics))
     print('문제:', ', '.join(f'{name}/{instance}' for name, instance in inputs))
@@ -206,5 +228,6 @@ def main(arguments=None):
             print(f'[{heuristic} · seed {seed}] {name}/{instance}', flush=True)
         reports.append(run_one(case, name, instance, folder/name/instance))
         if reports[-1]['status']=='interrupted':break
-    (root/'summary.json').write_text(json.dumps({'settings':{k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},'runs':reports},indent=2)+'\n')
+    if batch_mode != 'worker':
+        (root/'summary.json').write_text(json.dumps({'settings':settings,'runs':reports},indent=2)+'\n')
     return 0 if all(r['status'] in ('solved','input_checked','heuristic_evaluated') for r in reports) else 2
