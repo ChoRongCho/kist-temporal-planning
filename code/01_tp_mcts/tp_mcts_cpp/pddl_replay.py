@@ -146,6 +146,22 @@ def executable(path):
     return resolved
 
 
+def reference_replay(name, spec, options, domain, problem, model):
+    """Use the backend selected by the C++ evaluator, with CLI and environment overrides."""
+    if spec is None:  # Pre-component-protocol binaries do not describe their backend.
+        spec = ({'binary': 'optic-reference/optic-clp'} if name == 'optic' else
+                {'binary': 'til-reference/colin-trh', 'subplanner': 'til-reference/colin-clp'})
+    build = Path(__file__).resolve().parents[1] / 'build'
+    flag, env = (('optic_binary', 'OPTIC_REPLAY_BINARY') if name == 'optic' else
+                 ('trh_binary', 'TIL_RELAXED_BINARY'))
+    binary = getattr(options, flag, None) or os.environ.get(env) or build / spec['binary']
+    subplanner = None
+    if 'subplanner' in spec:
+        subplanner = (getattr(options, 'colin_binary', None) or os.environ.get('COLIN_SUBPLANNER_BINARY')
+                      or build / spec['subplanner'])
+    return PddlReplay(binary, domain, problem, model, subplanner=subplanner)
+
+
 class PddlReplay:
     def __init__(self, binary, domain, problem, finite, *, subplanner=None):
         self.binary = executable(binary)

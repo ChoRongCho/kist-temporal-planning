@@ -1,9 +1,6 @@
 // Native session API, JSON responses and thread-local error handling.
 #include "c_api.h"
 #include "search.h"
-#include "temporal_landmark.h"
-#include "heuristic.h"
-#include "../heuristic/evaluators.h"
 
 #include <cmath>
 #include <exception>

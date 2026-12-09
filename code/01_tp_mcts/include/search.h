@@ -2,14 +2,23 @@
 #pragma once
 
 #include "model.h"
-#include "heuristic.h"
+#include "leaf_evaluator.h"
 #include "stn.h"
 #include "values.h"
 #include "trace.h"
 #include <memory>
+#include <string_view>
 #include <vector>
 
 namespace tp {
+namespace heuristics {
+std::unique_ptr<LeafEvaluator> make_evaluator(const Model& model, std::string_view name);
+double ptrpg(const EvaluationContext& context);
+}
+double heuristic(const Model& model, const Bits& state, const STN& stn, bool has_parent,
+                 Random& random, bool use_lower_bounds = true, Trace* trace = nullptr,
+                 const heuristics::LeafEvaluator* evaluator = nullptr);
+
 struct StateNode;
 struct ActionNode {
     int action, event;

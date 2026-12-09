@@ -1,25 +1,79 @@
-#include "heuristic.h"
+// The CLI includes this manager. Library consumers link it as a translation unit.
+#include "leaf_types.h"
+#include "c_api.h"
 #include "deadline_heuristics.h"
-#include "sapa_rtpg.h"
-#include <stdexcept>
+#include "search.h"
+#include "../core/leaf_input.h"
+#include "../diagnostics/paper_metrics.h"
+#include "../legacy_heuristics/deadline_minus_slack.h"
+#include "../online/leaf_replay.h"
+
+#include <algorithm>
 #include <cmath>
-#include "evaluators.h"
+#include <deque>
+#include <iterator>
+#include <queue>
+#include <set>
+#include <sstream>
+#include <stdexcept>
 
-namespace tp {
+#include "ptrpg.cc"
+#include "temporal_landmark.cc"
+#include "optic.cc"
+#include "sapa_min_slack.cc"
+#include "lpg_time_threats.cc"
+#include "til_relaxed.cc"
+#include "sapa_maxspan.cc"
+#include "sapa_sumduration.cc"
+#include "sapa_goal_time_sum.cc"
+#include "optic_length_control.cc"
+#include "optic_length_x_sapa_slack.cc"
+#include "optic_length_x_lpg_threats.cc"
+#include "optic_length_x_til_relaxed.cc"
 
-std::unique_ptr<heuristics::LeafEvaluator> heuristics::make_evaluator(
-        const Model& model, std::string_view name) {
+namespace tp::heuristics {
+namespace {
+// PTRPG evaluates the stochastic model directly. The other twelve use paper costs.
+const PaperFormula* find_paper_method(std::string_view name) {
+    static const std::pair<std::string_view, PaperFormula> methods[] = {
+        {"temporal_landmark", temporal_landmark::method()},
+        {"optic", optic::method()},
+        {"sapa_min_slack", sapa_min_slack::method()},
+        {"lpg_time_threats", lpg_time_threats::method()},
+        {"til_relaxed", til_relaxed::method()},
+        {"sapa_maxspan", sapa_maxspan::method()},
+        {"sapa_sumduration", sapa_sumduration::method()},
+        {"variant:sapa_goal_time_sum", sapa_goal_time_sum::method()},
+        {"variant:optic_length_control", optic_length_control::method()},
+        {"variant:optic_length_x_sapa_slack", optic_length_x_sapa_slack::method()},
+        {"variant:optic_length_x_lpg_threats", optic_length_x_lpg_threats::method()},
+        {"variant:optic_length_x_til_relaxed", optic_length_x_til_relaxed::method()},
+    };
+    for (const auto& [id, method] : methods)
+        if (name == id) return &method;
+    return nullptr;
+}
+
+const PaperFormula* native_sapa_method(std::string_view name) {
+    const auto* method = find_paper_method(name);
+    return method && !method->second && std::holds_alternative<SapaCost>(method->first.source) ? method : nullptr;
+}
+
+void finish_arguments(std::istream& input) {
+    std::string extra;
+    if (!input || input >> extra) throw std::runtime_error("Invalid command arguments");
+}
+} // namespace
+
+std::unique_ptr<LeafEvaluator> make_evaluator(const Model& model, std::string_view name) {
     if (!std::isfinite(model.deadline) &&
         (name == "ptrpg" || name == "legacy:temporal_landmark" ||
          name == "legacy:sapa_min_slack" || name == "legacy:work_slack"))
         throw std::invalid_argument("Heuristic requires a finite deadline: " + std::string(name));
     if (name == "ptrpg") return {};
-    if (name == "sapa_maxspan") return make_sapa_evaluator(model, SapaMetric::MaxSpan);
-    if (name == "variant:sapa_goal_time_sum") return make_sapa_evaluator(model, SapaMetric::SumGoalTimes);
-    if (name == "sapa_min_slack") return make_sapa_evaluator(model, SapaMetric::MinSlack);
+    if (const auto* method = native_sapa_method(name)) return native_sapa_input(model, *method);
     if (name == "legacy:sapa_deadline_minus_slack")
-        return make_sapa_evaluator(model, SapaMetric::DeadlineMinusMinSlack);
-    if (name == "sapa_sumduration") return make_sapa_evaluator(model, SapaMetric::SumDuration);
+        return native_sapa_input(model, historical::deadline_minus_slack(), historical::cost_from_slack);
     constexpr std::string_view prefix = "legacy:";
     if (name.substr(0, prefix.size()) == prefix)
         return make_legacy_evaluator(model, name.substr(prefix.size()));
@@ -27,20 +81,56 @@ std::unique_ptr<heuristics::LeafEvaluator> heuristics::make_evaluator(
                                 "Use legacy:<name> for a historical evaluator: " + std::string(name));
 }
 
-double heuristics::time_score(double t, double deadline) {
-    if (t > deadline) return 0;
-    if (t == 0) return 1;
-    const double z = std::log(t / (deadline + 1 - t));
-    return 1 / (1 + std::exp(-(-.5 * z + 1)));
+bool handle_command(void* handle, std::string_view command, std::istream& args,
+                    std::istream& input, std::ostream& output) {
+    auto& session = *static_cast<Session*>(handle);
+    if (command == "LEAF_MODEL") {
+        finish_arguments(args);
+        write_leaf_model(session, output);
+    } else if (command == "PDDL_REPLAY" || command == "PAPER_LEAF") {
+        std::string name;
+        args >> name;
+        finish_arguments(args);
+        const auto* method = find_paper_method(name);
+        if (!method) throw std::invalid_argument("Unknown paper leaf heuristic: " + name);
+        use_pddl_replay(session, name, *method, input, output, command == "PAPER_LEAF");
+    } else if (command == "SAPA_PDDL") {
+        std::string name;
+        int count;
+        if (!(args >> name >> count) || count < 0 || count > session.model.facts)
+            throw std::invalid_argument("Invalid PDDL fact list for Sapa");
+        Bits facts(session.model.words);
+        for (int i = 0; i < count; ++i) {
+            int fact;
+            if (!(args >> fact) || fact < 0 || fact >= session.model.facts)
+                throw std::invalid_argument("Invalid PDDL fact ID for Sapa");
+            facts[fact / 64] |= uint64_t{1} << (fact % 64);
+        }
+        finish_arguments(args);
+        const auto* method = native_sapa_method(name);
+        if (!method) throw std::invalid_argument("Unknown Sapa RTPG metric");
+        session.evaluator = native_sapa_input(project_sapa_facts(session.model, facts), *method);
+        output << "{\"heuristic\":\"" << name << "\"}" << std::endl;
+    } else if (command == "HEURISTIC" || command == "EVALUATE") {
+        std::string name;
+        if (command == "HEURISTIC") args >> name;
+        finish_arguments(args);
+        const char* response = command == "HEURISTIC" ? tp_set_heuristic(handle, name.c_str()) : tp_evaluate(handle);
+        if (!response) throw std::runtime_error(tp_error());
+        output << response << std::endl;
+    } else {
+        return false;
+    }
+    return true;
 }
+} // namespace tp::heuristics
 
+namespace tp {
 double heuristic(const Model& model, const Bits& state, const STN& stn, bool has_parent,
                  Random& random, bool use_lower_bounds, Trace* trace,
                  const heuristics::LeafEvaluator* evaluator) {
     const heuristics::EvaluationContext context{model, state, stn, has_parent, random,
                                                use_lower_bounds, trace};
-    if (evaluator) return evaluator->evaluate(context);
-    return heuristics::ptrpg(context);
+    return evaluator ? evaluator->evaluate(context) : heuristics::ptrpg(context);
 }
-
 } // namespace tp

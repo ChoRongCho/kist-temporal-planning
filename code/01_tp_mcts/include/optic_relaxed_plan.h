@@ -1,6 +1,6 @@
 // Temporal relaxed-plan length on the compiled Boolean snap-action model.
 #pragma once
-#include "heuristic.h"
+#include "leaf_evaluator.h"
 #include <optional>
 
 namespace tp::heuristics {

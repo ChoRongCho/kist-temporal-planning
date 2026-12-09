@@ -10,7 +10,7 @@ import test_pddl_reference_heuristics as reference
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tp_mcts_cpp.leaf_task import GroundTask
 from tp_mcts_cpp.leaf_pddl import fold_start_outcomes, project
-from tp_mcts_cpp.leaf_evaluation import install
+from tp_mcts_cpp.leaf_evaluation import COMPONENTS, install
 from tp_mcts_cpp.online_runner import NativeOnline
 
 
@@ -74,7 +74,10 @@ class PaperLeafTests(unittest.TestCase):
                             def request(cmd):
                                 return native.request(cmd, time.monotonic() + 15)
                             request('CONFIG 1 10\n')
-                            install(native, name, model, original)
+                            selected = install(native, name, model, original)
+                            if 'components' in selected:
+                                self.assertEqual([c['name'] for c in selected['components']],
+                                                 list(COMPONENTS.get(name, (name,))))
                             values = [request('EVALUATE\n')['raw']]
                             for action, at in zip(endpoint, (0, 5)):
                                 request(f'APPLY {action} 1 {at}\n')

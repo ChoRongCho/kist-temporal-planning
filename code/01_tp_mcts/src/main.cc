@@ -2,10 +2,7 @@
 // all state, temporal constraints and search remain in this C++ process.
 #include "c_api.h"
 #include "online.h"
-#include "heuristic/paper_metrics.h"
-#include "heuristic/pddl_replay.h"
-#include "heuristic/sapa_rtpg.h"
-#include "search.h"
+#include "heuristic/heuristic.cc"
 
 #include <cmath>
 #include <iostream>
@@ -87,39 +84,8 @@ int main(int argc, char** argv) {
                 if (command == "CONFIG") {
                     unsigned long long seed=0;int k=0;input>>seed>>k;end_of_command(input);
                     response(tp_configure(session.get(),seed,k));
-                } else if (command == "HEURISTIC") {
-                    std::string name;
-                    input >> name;
-                    end_of_command(input);
-                    response(tp_set_heuristic(session.get(), name.c_str()));
-                } else if (command == "LEAF_MODEL") {
-                    end_of_command(input);
-                    tp::heuristics::write_leaf_model(*static_cast<tp::Session*>(session.get()), std::cout);
-                } else if (command == "SAPA_PDDL") {
-                    auto& native = *static_cast<tp::Session*>(session.get());
-                    std::string name;
-                    int count;
-                    if (!(input >> name >> count) || count < 0 || count > native.model.facts)
-                        throw std::invalid_argument("Invalid PDDL fact list for Sapa");
-                    tp::Bits facts(native.model.words);
-                    for (int i = 0; i < count; ++i) {
-                        int fact;
-                        if (!(input >> fact) || fact < 0 || fact >= native.model.facts)
-                            throw std::invalid_argument("Invalid PDDL fact ID for Sapa");
-                        facts[fact / 64] |= uint64_t{1} << (fact % 64);
-                    }
-                    end_of_command(input);
-                    native.evaluator = tp::heuristics::make_pddl_sapa_evaluator(native.model, name, facts);
-                    std::cout << "{\"heuristic\":\"" << name << "\"}" << std::endl;
-                } else if (command == "PDDL_REPLAY" || command == "PAPER_LEAF") {
-                    std::string name;
-                    input >> name;
-                    end_of_command(input);
-                    tp::heuristics::use_pddl_replay(*static_cast<tp::Session*>(session.get()), name, std::cin, std::cout, command == "PAPER_LEAF");
-                    std::cout << "{\"heuristic\":\"" << name << "\"}" << std::endl;
-                } else if (command == "EVALUATE") {
-                    end_of_command(input);
-                    response(tp_evaluate(session.get()));
+                } else if (tp::heuristics::handle_command(session.get(), command, input, std::cin, std::cout)) {
+                    continue;
                 } else if (command == "SNAPSHOT") {
                     int probe = 0;
                     input >> probe;

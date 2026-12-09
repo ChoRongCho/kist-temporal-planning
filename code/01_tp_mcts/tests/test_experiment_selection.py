@@ -3,6 +3,7 @@ from contextlib import redirect_stderr, redirect_stdout
 import io
 import json
 from pathlib import Path
+import re
 import sys
 import tempfile
 import unittest
@@ -13,6 +14,25 @@ from tp_mcts_cpp import experiment_selection as selection, yaml_runner
 
 
 class ExperimentSelectionTest(unittest.TestCase):
+    def test_each_active_mdp_heuristic_has_one_source_file(self):
+        folder = Path(__file__).resolve().parents[1] / "src/heuristic"
+        expected = {name.removeprefix("variant:") for name in selection.REGISTERED["mdp"]}
+        self.assertEqual({source.stem for source in folder.glob("*.cc")}, expected | {"heuristic"})
+        self.assertTrue((folder / "README.md").is_file())
+        self.assertFalse((folder / "heuristic.h").exists())
+        self.assertTrue(all(entry.is_file() and (entry.suffix in {".cc", ".h"} or entry.name == "README.md")
+                            for entry in folder.iterdir()))
+        for name in expected:
+            with self.subTest(name=name):
+                source = (folder / f"{name}.cc").read_text()
+                self.assertNotRegex(source, r"(?m)^\s*#\s*include\b")
+                siblings = "|".join(re.escape(other) for other in sorted(expected - {name}))
+                self.assertNotRegex(source, rf"\b(?:{siblings})\s*::")
+        manager = (folder / "heuristic.cc").read_text()
+        self.assertCountEqual(re.findall(r'^#include "([^"/]+)\.cc"$', manager, re.MULTILINE), expected)
+        main = (folder.parent / "main.cc").read_text()
+        self.assertEqual(re.findall(r'^#include "heuristic/([^"]+)"$', main, re.MULTILINE), ["heuristic.cc"])
+
     def test_ranges_and_stage_catalogs(self):
         parser = argparse.ArgumentParser()
         self.assertEqual(selection.selected_seeds(parser, ["1-10"]), list(range(1, 11)))

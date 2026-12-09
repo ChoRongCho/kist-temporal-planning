@@ -1,6 +1,5 @@
-#include "pddl_replay.h"
-#include "evaluators.h"
-#include "leaf_graph.h"
+#include "leaf_replay.h"
+#include "../core/leaf_input.h"
 #include "search.h"
 
 #include <algorithm>
@@ -14,8 +13,10 @@ namespace {
 // The original deterministic planner evaluates the PDDL state reached by this branch.
 class PddlReplay final : public LeafEvaluator {
 public:
-    PddlReplay(const std::string& name, std::istream& in, std::ostream& out, bool scenario, bool uncertain)
-        : sampled(scenario), uncertain(uncertain), trace_event(name + "_replay_end"), input(in), output(out) {}
+    PddlReplay(const std::string& name, PaperFormula formula, std::istream& in, std::ostream& out,
+               bool scenario, bool uncertain)
+        : sampled(scenario), uncertain(uncertain), trace_event(name + "_replay_end"),
+          formula(formula), input(in), output(out) {}
 
     double evaluate(const EvaluationContext& context) const override {
         return paper_value(context).score;
@@ -70,7 +71,11 @@ public:
             std::istringstream task(line.substr(10));
             std::string name; task >> name;
             std::ostringstream raw;
-            evaluate_leaf_graph(name, task, raw);
+            const PaperComponent* component = nullptr;
+            if (name == formula.first.name) component = &formula.first;
+            else if (formula.second && name == formula.second->name) component = &*formula.second;
+            if (!component) throw std::runtime_error("Leaf cost requested for an unselected component: " + name);
+            read_leaf_cost(*component, task, raw);
             output << "{\"leaf_cost\":\"" << raw.str() << "\"}" << std::endl;
             if (!std::getline(input, line)) throw std::runtime_error("Incomplete leaf evaluation");
         }
@@ -84,9 +89,14 @@ public:
         };
         std::istringstream response(line);
         std::string command, value;
-        if (!(response >> command >> value) || command != "PDDL_H")
-            throw std::runtime_error("Incomplete PDDL_H response");
-        const double h = raw_cost(value);
+        response >> command;
+        std::optional<double> scalar;
+        if (command == "PDDL_H" && response >> value) {
+            // Direct deterministic replay and clients using the original scalar protocol.
+            scalar = raw_cost(value);
+        } else if (command != "PDDL_COMPONENTS" || !sampled) {
+            throw std::runtime_error("Incomplete PDDL leaf response");
+        }
         std::vector<std::pair<std::string, double>> components;
         std::string name;
         while (response >> name) {
@@ -94,7 +104,18 @@ public:
                 !(response >> value)) throw std::runtime_error("Invalid paper component");
             components.emplace_back(name, raw_cost(value));
         }
-        const double score = 1.0 / (1.0 + h);
+        double h;
+        if (scalar) {
+            h = *scalar;
+        } else {
+            const bool paired = formula.second.has_value();
+            if (components.size() != (paired ? 2u : 1u) ||
+                components[0].first != formula.first.name ||
+                (paired && components[1].first != formula.second->name))
+                throw std::runtime_error("Unexpected components for the selected paper heuristic");
+            h = paired ? formula.combine(components[0].second, components[1].second) : components[0].second;
+        }
+        const double score = formula.score(h);
         if (context.trace) context.trace->emit(trace_event.c_str(), [&](std::ostream& out) {
             out << ",\"raw_h\":"; trace_number(out, h);
             out << ",\"prefix_events\":" << events.size() << ",\"value\":"; trace_number(out, score);
@@ -116,6 +137,7 @@ public:
 private:
     bool sampled, uncertain;
     std::string trace_event;
+    PaperFormula formula;
     std::istream& input;
     std::ostream& output;
 };
@@ -166,7 +188,8 @@ void write_leaf_model(const Session& session, std::ostream& out) {
     out << "]}" << std::endl;
 }
 
-void use_pddl_replay(Session& session, const std::string& name, std::istream& input, std::ostream& output, bool sampled) {
+void use_pddl_replay(Session& session, const std::string& name, const PaperFormula& formula,
+                     std::istream& input, std::ostream& output, bool sampled) {
     if (!sampled && name != "optic" && name != "til_relaxed")
         throw std::invalid_argument("Unknown PDDL reference heuristic: " + name);
     if (session.execution_step != 0)
@@ -174,7 +197,7 @@ void use_pddl_replay(Session& session, const std::string& name, std::istream& in
     for (const auto& action : session.model.actions)
         if (!sampled && !action.probabilistic.empty())
             throw std::invalid_argument("Reference PDDL replay requires deterministic input");
-    session.evaluator = std::make_unique<PddlReplay>(name, input, output, sampled, [&] {
+    session.evaluator = std::make_unique<PddlReplay>(name, formula, input, output, sampled, [&] {
         for (const auto& a : session.model.actions)
             for (const auto& group : a.probabilistic)
                 for (const auto& row : group.cases)
@@ -184,5 +207,20 @@ void use_pddl_replay(Session& session, const std::string& name, std::istream& in
     }());
     session.stn.record_outcomes = sampled;
     session.stn.record_prefix = true;
+    const auto component_json = [&](const PaperComponent& part) {
+        output << "{\"name\":\"" << part.name << '"';
+        if (const auto* planner = std::get_if<ReferencePlanner>(&part.source)) {
+            output << ",\"binary\":\"" << planner->executable << '"';
+            if (!planner->subplanner.empty()) output << ",\"subplanner\":\"" << planner->subplanner << '"';
+        }
+        output << '}';
+    };
+    output << "{\"heuristic\":\"" << name << "\",\"components\":[";
+    component_json(formula.first);
+    if (formula.second) {
+        output << ',';
+        component_json(*formula.second);
+    }
+    output << "]}" << std::endl;
 }
 }

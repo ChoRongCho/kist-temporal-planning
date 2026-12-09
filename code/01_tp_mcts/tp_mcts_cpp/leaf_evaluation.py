@@ -3,8 +3,6 @@ from collections import defaultdict
 from contextlib import ExitStack
 from dataclasses import dataclass
 from fractions import Fraction
-import os
-from pathlib import Path
 import time
 
 from .leaf_pddl import physical_graph_leaf, project
@@ -12,11 +10,13 @@ from .bundle_leaf_pddl import BundleLeafPddl
 from .leaf_task import GroundTask, literals
 from .landmark_prefix import fixed_landmark_prefix
 from .pddl_adapter import PDDL_ENDPOINT_SEPARATION, UnsupportedModel
-from .pddl_replay import PddlReplay
+from .pddl_replay import reference_replay
 from .sapa_leaf import sapa_input
 from .yaml_leaf_pddl import YamlLeafPddl
 
 
+# Used by --list, argument validation and executables with the older scalar protocol.
+# Current executables supply the requested components when PAPER_LEAF is installed.
 COMPONENTS = {
     'variant:sapa_goal_time_sum': ('variant:sapa_goal_time_sum',),
     'variant:optic_length_control': ('optic',),
@@ -145,11 +145,13 @@ def graph_input(task, ops, calendar, now, request, history=None, observed_ends=N
 
 
 class PaperLeaf:
-    def __init__(self,native,name,model,source=None,original=None,options=None):
+    def __init__(self,native,name,model,source=None,original=None,options=None,components=None):
         self.native=native
         self.name=name
         self.task=GroundTask(model,source)
-        self.parts=COMPONENTS.get(name,(name,))
+        self.component_reply = components is not None
+        specs = {part['name']: part for part in components or ()}
+        self.parts = tuple(specs) if self.component_reply else COMPONENTS.get(name, (name,))
         self.original = original or getattr(source, 'pddl_paths', None)
         self.yaml_pddl = YamlLeafPddl(source) if hasattr(source, 'metadata') else None
         self.bundle_pddl = (BundleLeafPddl(self.task, source) if hasattr(source, 'snap_labels') and
@@ -157,7 +159,6 @@ class PaperLeaf:
         self.resources=ExitStack()
         self.references={}
         self.last={}
-        base=Path(__file__).resolve().parents[1]/'build'
         try:
             folded = {hold for _,hold in self.task.start_outcome_holds.values()}
             if not self.original and EXTERNAL.intersection(self.parts) and any(
@@ -169,17 +170,8 @@ class PaperLeaf:
                     'automatic start at the same timestamp; it would allow delaying the timer.')
             for part in self.parts:
                 if part not in EXTERNAL: continue
-                if part=='optic':
-                    binary=(getattr(options,'optic_binary',None) or os.environ.get('OPTIC_REPLAY_BINARY')
-                            or base/'optic-reference/optic-clp')
-                    colin=None
-                else:
-                    binary=(getattr(options,'trh_binary',None) or os.environ.get('TIL_RELAXED_BINARY')
-                            or base/'til-reference/colin-trh')
-                    colin=(getattr(options,'colin_binary',None) or os.environ.get('COLIN_SUBPLANNER_BINARY')
-                           or base/'til-reference/colin-clp')
                 paths = self.original or ('.','.')
-                engine=PddlReplay(binary,*paths,source if self.original else None,subplanner=colin)
+                engine=reference_replay(part, specs.get(part), options, *paths, source if self.original else None)
                 self.references[part]=self.resources.enter_context(engine)
             if 'sapa_min_slack' in self.parts and self.task.deadline is None:
                 # A TIL changing a fact is not a deadline on a goal.
@@ -197,7 +189,7 @@ class PaperLeaf:
     def close(self):
         self.resources.close()
 
-    def evaluate(self,request,deadline,limits):
+    def evaluate_components(self,request,deadline,limits):
         task=self.task
         scenario=task.sample(request['scenario_seed'])
         ops=task.operators(scenario)
@@ -255,13 +247,11 @@ class PaperLeaf:
         self.last={'components':components,'scenario_seed':request['scenario_seed']}
         if pddl_input:
             self.last['reference_input'] = pddl_input
-        if any(h is None for h in components.values()): return None
-        if len(self.parts)==1: return components[self.parts[0]]
-        a,b=components.values()
-        return a+b+a*b  # 1/(1+h) = 1/(1+a) * 1/(1+b)
+        return components
 
 
 def install(native,name,source=None,original=None,options=None):
     data=native.request('LEAF_MODEL\n',time.monotonic()+10)
-    native.paper_leaf=PaperLeaf(native,name,data,source,original,options)
-    return native.request(f'PAPER_LEAF {name}\n',time.monotonic()+5)
+    selected=native.request(f'PAPER_LEAF {name}\n',time.monotonic()+5)
+    native.paper_leaf=PaperLeaf(native,name,data,source,original,options,selected.get('components'))
+    return selected

@@ -182,9 +182,9 @@ python3 -B -m unittest discover -s code/01_tp_mcts/tests -p test_online.py -v
 
 `tp_mcts_cpp/export_offline_paper.py`는 원본 Machine Shop·Match Cellar의 각 조건별 최대 확률 결과를 고정해 `benchmark/01_offline/05_machine_shop`·`06_prob_match_cellar`를 생성한다. source PDDL/config는 바꾸지 않는다. 이 입력은 OPTIC 인코딩 검사용이며, `02_mdp`의 원본 확률 입력과 구분한다. 조건별 선택·원본 해시·마감은 provenance에 기록한다.
 
-## 잎 노드 휴리스틱 추가
+## Leaf node 휴리스틱 추가
 
-탐색은 [heuristic.cc](../src/heuristic/heuristic.cc)의 `heuristic()`을 호출한다. 기본 평가는 [PTRPG](../src/heuristic/ptrpg.cc)다. 새 평가 함수는 [evaluators.h](../src/heuristic/evaluators.h)의 `EvaluationContext`를 받아 `double`을 반환하도록 선언하고, `src/heuristic/`에 구현한 파일을 `CMakeLists.txt`의 `tp_mcts_core`에 등록한다. 여러 평가를 함께 쓰려면 `heuristic()`에서 같은 상태와 STN을 전달하고 반환값을 조합한다. 확률을 샘플링하는 함수끼리는 난수 생성기를 공유하므로 호출 순서도 실험 설정에 포함한다.
+휴리스틱마다 `src/heuristic/`에 자신의 계산을 담은 `.cc`를 하나 둔다. [heuristic.cc](../src/heuristic/heuristic.cc)에서 그 파일을 포함하고 실행 ID를 등록한다. 기본 평가는 [PTRPG](../src/heuristic/ptrpg.cc)다. leaf의 입력과 각 실행 ID에 대응하는 파일은 [휴리스틱 목록](../src/heuristic/README.md)에 정리했다.
 
 ### MDP에서 temporal landmark로 평가하기
 

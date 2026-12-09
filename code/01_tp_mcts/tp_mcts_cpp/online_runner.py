@@ -26,6 +26,16 @@ class EpisodeTimeout(TimeoutError):
     pass
 
 
+def scalar_leaf_reply(costs):
+    """Reply to pre-component-protocol binaries that expect the combined raw h."""
+    if any(cost is None for cost in costs):
+        return ['PDDL_H', 'dead_end']
+    if len(costs) == 1:
+        return ['PDDL_H', str(costs[0])]
+    first, second = costs
+    return ['PDDL_H', str(first + second + first * second)]
+
+
 class NativeOnline:
     def __init__(self, model, seed=0, memory_gb=12, cpu_cores=2,
                  server='--online-server', protocol='TPMCTS_ONLINE1', trace_path=None):
@@ -92,15 +102,16 @@ class NativeOnline:
                 raise InputError('Native search requested a reference value without a PDDL replay evaluator')
             try:
                 if 'scenario_seed' in result:
-                    raw = self.paper_leaf.evaluate(result, deadline, self.limits)
+                    components = self.paper_leaf.evaluate_components(result, deadline, self.limits)
+                    reply = (['PDDL_COMPONENTS'] if self.paper_leaf.component_reply else
+                             scalar_leaf_reply(list(components.values())))
+                    for name, value in components.items():
+                        reply.extend((name, 'dead_end' if value is None else str(value)))
                 else:
                     raw = self.pddl_replay.evaluate(result['pddl_prefix'], deadline, self.limits)
+                    reply = ['PDDL_H', 'dead_end' if raw is None else str(raw)]
             except TimeoutError as exc:
                 raise DecisionTimeout(str(exc)) from exc
-            reply = ['PDDL_H', 'dead_end' if raw is None else str(raw)]
-            if 'scenario_seed' in result:
-                for name, value in self.paper_leaf.last['components'].items():
-                    reply.extend((name, 'dead_end' if value is None else str(value)))
             self.process.stdin.write((' '.join(reply) + '\n').encode())
             self.process.stdin.flush()
             result = self.read(deadline)

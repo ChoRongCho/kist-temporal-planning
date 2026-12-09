@@ -1,7 +1,7 @@
 // Grounded achiever index for temporal landmark backchaining.
 #pragma once
 
-#include "heuristic.h"
+#include "leaf_evaluator.h"
 #include <vector>
 
 namespace tp {

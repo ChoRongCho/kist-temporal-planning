@@ -1,5 +1,4 @@
 #include "search.h"
-#include "heuristic.h"
 #include <algorithm>
 #include <chrono>
 #include <cmath>

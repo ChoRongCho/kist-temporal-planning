@@ -1,11 +1,13 @@
-#include "evaluators.h"
-#include "stn.h"
-#include "trace.h"
-#include <algorithm>
-#include <cmath>
-#include <stdexcept>
-
 namespace tp::heuristics {
+namespace {
+double time_score(double t, double deadline) {
+    if (t > deadline) return 0;
+    if (t == 0) return 1;
+    const double z = std::log(t / (deadline + 1 - t));
+    return 1 / (1 + std::exp(-(-.5 * z + 1)));
+}
+} // namespace
+
 // A direct port of upstream TRPG.get_heuristic. The published implementation
 // samples outcomes inside its delete-relaxed graph; it is not an optimistic
 // union of every probabilistic outcome and not an expected-probability graph.

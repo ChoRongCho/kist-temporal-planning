@@ -1,7 +1,6 @@
 // Diagnostics for a recorded YAML/native run. No search or model code is changed.
 // Compile/link only against this implementation's core sources.
 #include "search.h"
-#include "heuristic.h"
 #include "trace.h"
 #include <fstream>
 #include <iostream>

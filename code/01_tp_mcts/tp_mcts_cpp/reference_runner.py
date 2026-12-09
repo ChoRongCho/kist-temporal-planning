@@ -6,7 +6,6 @@ no offline plan, task agenda, progress reward or final retiming is used.
 """
 import hashlib
 import json
-import os
 from contextlib import ExitStack
 from pathlib import Path
 import time
@@ -15,7 +14,7 @@ from .cpp_backend import PLANNER
 from .finite_input import FiniteInput, fo_input_fingerprint
 from .online_runner import NativeOnline, DecisionTimeout, EpisodeTimeout
 from .online_validation import validate
-from .pddl_replay import PddlReplay
+from .pddl_replay import reference_replay
 from .leaf_evaluation import install as install_paper_leaf
 from .pddl_adapter import InputError, UnsupportedModel
 
@@ -89,20 +88,12 @@ def run(args):
                     server='--server',protocol='TPMCTS_PROCESS1',trace_path=native_trace))
                 native.request(f'CONFIG {args.seed} 10\n',time.monotonic()+5)
                 if heuristic in ('optic', 'til_relaxed'):
-                    subplanner = None
-                    if heuristic == 'optic':
-                        binary = (args.optic_binary or os.environ.get('OPTIC_REPLAY_BINARY')
-                                  or PLANNER/'build/optic-reference/optic-clp')
-                    else:
-                        binary = (args.trh_binary or os.environ.get('TIL_RELAXED_BINARY')
-                                  or PLANNER/'build/til-reference/colin-trh')
-                        subplanner = (args.colin_binary or os.environ.get('COLIN_SUBPLANNER_BINARY')
-                                      or PLANNER/'build/til-reference/colin-clp')
-                    native.pddl_replay = resources.enter_context(PddlReplay(binary, domain, problem, finite,
-                                                                            subplanner=subplanner))
-                    native.request(f'PDDL_REPLAY {heuristic}\n', time.monotonic()+5)
+                    selected = native.request(f'PDDL_REPLAY {heuristic}\n', time.monotonic()+5)
+                    spec = selected['components'][0] if 'components' in selected else None
+                    native.pddl_replay = resources.enter_context(
+                        reference_replay(heuristic, spec, args, domain, problem, finite))
                     report['reference_binary'] = str(native.pddl_replay.binary)
-                    if subplanner:
+                    if native.pddl_replay.subplanner:
                         report['reference_subplanner'] = str(native.pddl_replay.subplanner)
                 elif heuristic != 'ptrpg':
                     install_paper_leaf(native,heuristic,finite,(domain,problem),args)

@@ -20,33 +20,39 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 endif()
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_library(tp_mcts_core OBJECT
+add_library(tp_mcts_runtime OBJECT
     src/core/model.cc
     src/core/stn.cc
-    src/heuristic/heuristic.cc
-    src/heuristic/sapa_rtpg.cc
-    src/heuristic/legacy/til_relaxed.cc
-    src/heuristic/legacy/deadline_heuristics.cc
-    src/heuristic/legacy/optic_relaxed_plan.cc
-    src/heuristic/ptrpg.cc
-    src/heuristic/legacy/temporal_landmark.cc
     src/core/values.cc
     src/core/search.cc
     src/core/c_api.cc
+    src/core/leaf_input.cc
+    src/core/sapa_model_input.cc
+    src/online/leaf_replay.cc
     src/online/online_model.cc
     src/online/online_search.cc
     src/online/online_protocol.cc
+    src/diagnostics/paper_metrics.cc
+    src/legacy_heuristics/til_relaxed.cc
+    src/legacy_heuristics/deadline_heuristics.cc
+    src/legacy_heuristics/optic_relaxed_plan.cc
+    src/legacy_heuristics/temporal_landmark.cc
+    src/legacy_heuristics/deadline_minus_slack.cc
 )
-target_include_directories(tp_mcts_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
-target_include_directories(tp_mcts_core SYSTEM PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/third_party/boost")
-target_compile_features(tp_mcts_core PUBLIC cxx_std_17)
-set_target_properties(tp_mcts_core PROPERTIES CXX_EXTENSIONS OFF)
+target_include_directories(tp_mcts_runtime PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_include_directories(tp_mcts_runtime SYSTEM PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/third_party/boost")
+target_compile_features(tp_mcts_runtime PUBLIC cxx_std_17)
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-    target_compile_options(tp_mcts_core PRIVATE -ffp-contract=off)
+    target_compile_options(tp_mcts_runtime PUBLIC -ffp-contract=off)
 endif()
 
-add_executable(tp_mcts src/main.cc src/heuristic/paper_metrics.cc src/heuristic/pddl_replay.cc src/heuristic/leaf_graph.cc)
-target_link_libraries(tp_mcts PRIVATE tp_mcts_core)
+# main.cc includes the manager and its 13 methods in one translation unit.
+add_executable(tp_mcts src/main.cc)
+target_link_libraries(tp_mcts PRIVATE tp_mcts_runtime)
+
+# Library users get the same manager without the CLI's main function.
+add_library(tp_mcts_core OBJECT EXCLUDE_FROM_ALL src/heuristic/heuristic.cc)
+target_link_libraries(tp_mcts_core PUBLIC tp_mcts_runtime INTERFACE $<TARGET_OBJECTS:tp_mcts_runtime>)
 install(TARGETS tp_mcts RUNTIME DESTINATION bin)
 
 include(CTest)

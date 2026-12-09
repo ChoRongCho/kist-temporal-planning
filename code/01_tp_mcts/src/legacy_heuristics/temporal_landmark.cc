@@ -1,5 +1,5 @@
 #include "temporal_landmark.h"
-#include "../evaluators.h"
+#include "leaf_evaluator.h"
 #include "stn.h"
 #include "trace.h"
 
@@ -10,6 +10,13 @@
 
 namespace tp::heuristics {
 namespace {
+double time_score(double t, double deadline) {
+    if (t > deadline) return 0;
+    if (t == 0) return 1;
+    const double z = std::log(t / (deadline + 1 - t));
+    return 1 / (1 + std::exp(-(-.5 * z + 1)));
+}
+
 bool contains(const Bits& bits, int fact) {
     return bits[fact / 64] & (uint64_t(1) << (fact % 64));
 }

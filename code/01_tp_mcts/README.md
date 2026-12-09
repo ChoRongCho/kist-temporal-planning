@@ -14,7 +14,7 @@
 | --- | --- |
 | `main.py`, `tp_mcts_cpp/` | CLI, PDDL·YAML 컴파일, 실행과 검증 |
 | `src/core/` | 탐색, STN, 상태 전이와 가치 집계 |
-| `src/heuristic/` | PTRPG 등 temporal heuristic |
+| [src/heuristic/](src/heuristic/README.md) | 휴리스틱별 구현 파일과 계산 방법 |
 | `src/online/` | `--experimental-online` 구현 |
 | `include/`, `third_party/` | C++ 헤더와 로컬 빌드 의존성 |
 | `tests/`, `tools/` | 회귀 테스트와 검증 도구 |

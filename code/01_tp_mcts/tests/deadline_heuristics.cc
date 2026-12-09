@@ -1,7 +1,7 @@
 #include "deadline_heuristics.h"
 #include "stn.h"
-#include "../src/heuristic/legacy/til_relaxed.h"
-#include "../src/heuristic/evaluators.h"
+#include "../src/legacy_heuristics/til_relaxed.h"
+#include "search.h"
 #include <cmath>
 #include <iostream>
 #include <stdexcept>
