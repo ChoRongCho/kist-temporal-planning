@@ -11,8 +11,9 @@ import tempfile
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = ROOT / 'docs/literature/_metadata/sources.json'
-HISTORY = ROOT / 'docs/literature/_metadata/downloads_2026-10-12.json'
+LITERATURE = ROOT / 'asset/docs/literature'
+SOURCES = LITERATURE / '_metadata/sources.json'
+HISTORY = LITERATURE / '_metadata/downloads_2026-10-12.json'
 
 
 def inspect_pdf(path):
@@ -30,7 +31,7 @@ def main():
     args = parser.parse_args()
     sources = json.loads(SOURCES.read_text())
     history = {x['id']: x for x in json.loads(HISTORY.read_text())}
-    destination = ROOT / 'docs/literature'
+    destination = LITERATURE
     metadata = destination / '_metadata'
     metadata.mkdir(parents=True, exist_ok=True)
     report_path = metadata / 'downloads.json'

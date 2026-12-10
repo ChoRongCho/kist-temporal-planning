@@ -45,7 +45,7 @@ SEED=("1-10")        # 양 끝을 포함한 10개. ("2-10")은 9개, ("1" "2" "3
 
 MDP의 결정론적 휴리스틱은 TP-MCTS가 방문한 leaf까지 관측된 결과를 유지한다. 그 이후에는 leaf마다 grounded action의 각 조건부 확률분포에서 결과 하나를 뽑는다. 한 leaf 안의 두 component는 같은 샘플을 사용한다. 원래 TP-MCTS 전이용 난수와 leaf 평가용 난수는 독립이다. `--native-trace`는 해당 leaf의 `scenario_seed`, component별 `raw h`, 최종 `value`를 기록한다. `--evaluate-initial`은 첫 decision 직전 값만 기록한다.
 
-MDP의 PTRPG는 벤치마크에 명시된 전체 종료 시각을 사용한다. 전체 종료 시각이 없는 Barman·Cafe에서는 원본 점수식이 유한한 값을 제공할 수 없어 `unsupported_input`을 기록한다. Barman의 접시별 서빙 시간 제약은 모델에 그대로 적용된다. 기존 실험에서 사용한 3,600초는 당시 YAML 실행기의 평가 설정이다. [실험 기록](../../docs/연구노트/20261124_MDP_p1_실험보고서.md)
+MDP의 PTRPG는 벤치마크에 명시된 전체 종료 시각을 사용한다. 전체 종료 시각이 없는 Barman·Cafe에서는 원본 점수식이 유한한 값을 제공할 수 없어 `unsupported_input`을 기록한다. Barman의 접시별 서빙 시간 제약은 모델에 그대로 적용된다. 기존 실험에서 사용한 3,600초는 당시 YAML 실행기의 평가 설정이다. [실험 기록](../../asset/docs/연구노트/20261124_MDP_p1_실험보고서.md)
 
 ```bash
 ./run/run_mdp.sh --list
@@ -117,6 +117,6 @@ code/01_tp_mcts/build/pddl-python/bin/python code/01_tp_mcts/main.py --online --
 | `lpg_time_threats` | Leaf에서 목표까지 추출한 relaxed plan으로 부분 일정을 만든다. 선행 작업을 넣을 때 발생하는 지연이 각 후속 작업의 slack을 넘는지 검사하고, 위협받는 후속 작업 수를 센다. |
 | `sapa_maxspan`, `sapa_sumduration`, `sapa_min_slack` | 같은 Sapa RTPG에서 가장 늦은 목표의 도달 시간, 목표를 지지하는 행동의 duration 합, 목표별 최소 slack을 계산한다. Minimum Slack은 유한한 목표 deadline이 필요하다. |
 
-OPTIC과 COLIN-TRH는 각 leaf의 결정론적 PDDL을 받아 평가한다. Cafe의 시작 결과와 그 시각에 시작하는 hold는 한 물리 행동으로 표현한다. 현재 PDDL 변환기는 Tomato의 급수 성공 직후 시작하는 cooldown과 Butler의 기기 가동 직후 시작하는 cycle의 시작 시각을 강제할 수 없어 해당 모델에서 두 외부 planner를 쓰는 설정에 `unsupported_input`을 기록한다. `legacy:`는 예전 실험의 값이 필요한 경우에 선택한다. [논문, MDP 변환 및 수치 대조](../../docs/연구노트/20261209.md)
+OPTIC과 COLIN-TRH는 각 leaf의 결정론적 PDDL을 받아 평가한다. Cafe의 시작 결과와 그 시각에 시작하는 hold는 한 물리 행동으로 표현한다. 현재 PDDL 변환기는 Tomato의 급수 성공 직후 시작하는 cooldown과 Butler의 기기 가동 직후 시작하는 cycle의 시작 시각을 강제할 수 없어 해당 모델에서 두 외부 planner를 쓰는 설정에 `unsupported_input`을 기록한다. `legacy:`는 예전 실험의 값이 필요한 경우에 선택한다. [논문, MDP 변환 및 수치 대조](../../asset/docs/연구노트/20261209.md)
 
 확률을 1로 둔 MDP와 기존 deterministic 입력을 비교하는 테스트는 같은 상태의 `raw`와 `score`를 각각 검사한다. Barman·Cafe는 같은 물리 행동의 시작 전·직후·종료 직후, Machine Shop·Prob Match Cellar는 기존 offline p1의 초기 상태가 기준이다. 원래 시각이 같은 endpoint들의 순서까지 비교하려면 위 빌드 스크립트로 생성한 OPTIC과 COLIN-TRH를 사용한다. [결정론적 대조 테스트](tests/test_deterministic_leaf_parity.py)

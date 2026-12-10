@@ -115,7 +115,7 @@ def evidence(base, entry, row):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--input-dir', type=Path, default=CODE.parent/'results/benchmark_20261027_all')
-    p.add_argument('--report', type=Path, default=ROOT/'docs/연구노트/20261027_benchmark.md')
+    p.add_argument('--report', type=Path, default=ROOT/'asset/docs/연구노트/20261027_benchmark.md')
     args=p.parse_args()
     base=args.input_dir.resolve()
     summary=read_json(base/'summary.json')
@@ -269,7 +269,7 @@ def main():
     add('docker run --rm --network none --read-only --tmpfs /tmp \\\n  -e PYTHONHASHSEED=0 --workdir /code \\\n  --mount "type=bind,source=$PWD/code,target=/code,readonly" \\\n  --mount "type=bind,source=$PWD/results/benchmark_20261027_rerun,target=/results" \\\n  tp-mcts:local python3 -u /code/tools/benchmark_domains.py \\\n  --output-dir /results --search-time 0.1 --iterations 200 \\\n  --depth 30 --run-timeout 20 --seed 0')
     add('```');add()
     add('보고서 재생성:');add();add('```bash')
-    add('python3 code/tools/render_benchmark_report.py \\\n  --input-dir results/benchmark_20261027_rerun \\\n  --report docs/연구노트/20261027_benchmark_rerun.md')
+    add('python3 code/tools/render_benchmark_report.py \\\n  --input-dir results/benchmark_20261027_rerun \\\n  --report asset/docs/연구노트/20261027_benchmark_rerun.md')
     add('```');add()
     args.report.parent.mkdir(parents=True,exist_ok=True)
     args.report.write_text('\n'.join(report)+'\n')

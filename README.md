@@ -13,7 +13,7 @@
 | TP-MCTS C++ | [code/01_tp_mcts/](code/01_tp_mcts/README.md) |
 | POMCP C++·시간 환경 | [code/02_pomcp/](code/02_pomcp/README.md) |
 | 코드 역할 안내 | [code/README.md](code/README.md) |
-| 연구 기록 | [docs/연구노트/](docs/연구노트/) |
+| 연구 기록 | [asset/docs/연구노트/](asset/docs/연구노트/) |
 | 이전 비교 구현·원본 | [code/reference/](code/reference/README.md) |
 
 ## PO 실험
@@ -60,12 +60,13 @@ code/
 results/                   # 실행 결과 (Git 제외)
 run/                       # shell script만 배치
 planners/                  # OPTIC 실행 파일
-docs/                      # 연구노트·가이드·문헌
+asset/
+  docs/                    # 연구노트·가이드·문헌
 ```
 
 결정론적 계획 입력은 [01_offline/](benchmark/01_offline/README.md), 완전관측 확률 모델은 [02_mdp/](benchmark/02_mdp/README.md), 부분관측 모델은 [03_pomdp/](benchmark/03_pomdp/README.md)에 있다. OPTIC은 `./run/run_offline.sh 3 all`, POMDP 환경 재생은 `./run/run_pomdp.sh <도메인> <문제> --replay <commands.json>`을 사용한다. [PO 입력·관측·실행 계약](benchmark/README.md)을 따른다.
 
-[이전 경로 → 현재 경로 이동표](docs/PROJECT_LAYOUT.md). 과거 연구노트·실험 JSON은 당시 경로를 보존한다.
+[이전 경로 → 현재 경로 이동표](asset/docs/PROJECT_LAYOUT.md). 과거 연구노트·실험 JSON은 당시 경로를 보존한다.
 
 ## 개발·검증
 
@@ -75,7 +76,7 @@ python3 -m unittest discover -s code/02_pomcp/tests -v
 python3 -m unittest discover -s code/tests -v
 ```
 
-Native 바이너리는 실행 시 자동 다운로드·빌드하지 않는다. 시스템 CMake/C++ 또는 저장소의 Zig toolchain 설정으로 빌드한다. [POMCP 빌드 안내](code/02_pomcp/README.md)와 [Docker 레시피](docs/DOCKER_RECIPE.md)를 확인한다. 기존 이미지가 있으면 코드·벤치마크 경로 변경만으로 Docker 재빌드할 필요는 없다.
+Native 바이너리는 실행 시 자동 다운로드·빌드하지 않는다. 시스템 CMake/C++ 또는 저장소의 Zig toolchain 설정으로 빌드한다. [POMCP 빌드 안내](code/02_pomcp/README.md)와 [Docker 레시피](asset/docs/DOCKER_RECIPE.md)를 확인한다. 기존 이미지가 있으면 코드·벤치마크 경로 변경만으로 Docker 재빌드할 필요는 없다.
 
 ## 실행 스크립트
 
