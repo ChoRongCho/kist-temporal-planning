@@ -111,11 +111,14 @@ bool handle_command(void* handle, std::string_view command, std::istream& args,
         if (!method) throw std::invalid_argument("Unknown Sapa RTPG metric");
         session.evaluator = native_sapa_input(project_sapa_facts(session.model, facts), *method);
         output << "{\"heuristic\":\"" << name << "\"}" << std::endl;
-    } else if (command == "HEURISTIC" || command == "EVALUATE") {
+    } else if (command == "HEURISTIC" || command == "EVALUATE" || command == "EVALUATE_SCORE") {
         std::string name;
         if (command == "HEURISTIC") args >> name;
         finish_arguments(args);
-        const char* response = command == "HEURISTIC" ? tp_set_heuristic(handle, name.c_str()) : tp_evaluate(handle);
+        const char* response;
+        if (command == "HEURISTIC") response = tp_set_heuristic(handle, name.c_str());
+        else if (command == "EVALUATE_SCORE") response = tp_evaluate_score(handle);
+        else response = tp_evaluate(handle);
         if (!response) throw std::runtime_error(tp_error());
         output << response << std::endl;
     } else {

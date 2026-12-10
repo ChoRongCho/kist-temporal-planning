@@ -1,0 +1,135 @@
+\section{Related Work}
+\label{sec:literature}
+
+The literature identifies three mechanisms relevant to a decision that returns the agent to an earlier
+state. The planner can underestimate the cost of leaving a region, assign an overly high value to a
+cyclic policy, or spend its decision time evaluating redundant paths. The evidence for each mechanism
+depends on what repeats and on which information the planner retains across decisions.
+
+\subsection{Underestimated Costs in Real-Time Search}
+\label{sec:heuristic-depressions}
+
+A local heuristic can favor moving back into a region whose states have underestimated costs to
+the goal. Ishida~\cite{ishida1992} documented repeated physical moves while a search agent revised
+those estimates one state at a time. This phenomenon occurs in a \emph{heuristic depression}, an area
+where the heuristic understates the cost of reaching its boundary. Sturtevant and
+Bulitko~\cite{sturtevant2014} called repeated state revisits \emph{scrubbing} and established
+conditions under which bounded learning and unfavorable tie-breaking force many revisits.
+Hernández and Baier~\cite{hernandez2011} marked states whose costs
+increased during lookahead and gave preference to an available frontier state outside the depression.
+
+The effect of returning depends on what the planner learned before it moved. Bulitko \emph{et al.}~\cite{bulitko2010}
+used stored subgoals to guide later searches. V. K. Bulitko and V. Bulitko~\cite{bulitko2009}
+analyzed regimes in which backtracking can improve the cost of the resulting route. These methods
+concern deterministic real-time search. For symbolic temporal planning, Hoffmann~\cite{hoffmann2005}
+provided a separate reason to inspect inaccurate cost estimates. Even an optimal delete-relaxed
+heuristic can form a plateau or a local minimum when the relaxation loses information about
+interactions among actions.
+
+\subsection{Cyclic Policies in Stochastic Planning}
+\label{sec:cycles}
+
+A policy can repeatedly choose actions that keep it inside a region with no route to the goal
+under those choices. Mausam \emph{et al.}~\cite{mausam2007} distinguished such cycles from retries
+that can eventually succeed. They used a qualitative planner to find a policy with an escape from
+each reachable cycle, then used that policy to initialize a solver for the probabilistic model.
+The qualitative policy can still be costly if the favorable outcome is rare. In a temporal MDP,
+the remaining time also limits the number of attempts.
+
+Zero-reward cycles can interfere with value estimation for undiscounted goal reachability.
+At a Bellman fixed point, the states in a cycle can support one another at the same positive
+estimate even if a policy that stays in the cycle has zero goal probability. Kolobov
+\emph{et al.}~\cite{kolobov2011fret} proposed Find, Revise, and Eliminate Traps (FRET).
+FRET detects regions with no exit under the current greedy actions and re-evaluates the
+region using its possible exits. Steinmetz \emph{et al.}~\cite{steinmetz2016} reduced the graph to
+inspect by considering one greedy policy at a time. Brázdil \emph{et al.}~\cite{brazdil2025}
+analyzed the related convergence problem for reachability bounds. Their methods detect an
+\emph{end component}, a set of states that are strongly connected under selected actions whose outcomes
+stay in the set. The process can remain there indefinitely by choosing those actions. These results concern undiscounted reachability. A return to the same symbolic
+facts later in a finite temporal problem may have a different set of feasible continuations.
+
+A policy can also preserve progress by following a useful continuation across decisions.
+Bonet \emph{et al.}~\cite{bonet2017} analyzed this approach for deterministic planning under partial
+observability, where repeated replanning can produce alternating actions. In a stochastic temporal
+MDP, commitment to the next action in a continuation depends on the observed outcome and the
+remaining feasible start times.
+
+\subsection{Repeated Evaluation in Monte Carlo Tree Search}
+\label{sec:search-allocation}
+
+A tree can continue expanding a path after it has returned to an earlier state on that path.
+Moerland \emph{et al.}~\cite{moerland2020} isolated this effect in MCTS.
+Their MCTS-T+ method reduces the exploration bonus below a repeat of an ancestor state. Experiments on
+ChainLoop showed that loop detection improved goal finding over MCTS without it. Tamassia and
+Böhmer~\cite{tamassia2025} removed the corresponding edge during search. Removing loop blocking
+in their ablation led to a large performance drop in two deterministic maze configurations.
+Both experiments link search loops to planning performance. Transferring either method to
+stochastic temporal planning requires a state test that preserves transition outcomes,
+resources, and timing.
+
+A planner can also reduce duplicate computation by sharing evaluations across distinct paths.
+Leurent and Maillard~\cite{leurent2020} developed graph search that reuses estimates across
+transpositions. A stochastic transition can still require additional samples to estimate its
+outcome distribution. Cook~\cite{cook2021} compressed reversible paths in MCTS for Sokoban.
+Derstroff \emph{et al.}~\cite{derstroff2024} proposed AmEx-MCTS, which redirects exploration away from explored
+subtrees and retains the visit statistics used for action selection. Gall \emph{et al.}~\cite{gall2020}
+kept the explored graph across decisions in deterministic real-time search. Each method
+depends on the future choices preserved by the representation. Czechowski
+\emph{et al.}~\cite{czechowski2020} showed why explicit checks matter if the transition
+model is learned. A model can wrongly predict that an action leaves the state unchanged,
+so loop avoidance can exclude a genuine route to progress.
+
+The allocation of samples can also delay the discovery of a favorable continuation. Coquelin
+and Munos~\cite{coquelin2007} analyzed a tree where Upper Confidence Bounds Applied to Trees (UCT)
+repeatedly favored the branch with better early returns. Orseau and Munos~\cite{orseau2024}
+strengthened the worst-case analysis. Walsh \emph{et al.}~\cite{walsh2010} used bounds to direct
+trials toward uncertain successors. Feldman and Domshlak~\cite{feldman2014} optimized the accuracy
+of the first action recommendation, and Jonsson \emph{et al.}~\cite{jonsson2020} focused sampling
+on the current recommendation and its strongest challenger. Bonet and Geffner~\cite{bonet2012aot}
+used explicit outcome probabilities in an alternative to averaging sampled returns. Their method
+requires access to those probabilities, and a large set of outcomes increases expansion costs.
+
+Repeated backups can raise the cost of the search even when the execution never returns to an
+earlier state. Labeled Real-Time Dynamic Programming (LRTDP) marks resolved states so that
+subsequent trials can skip them~\cite{bonet2003}. Kolobov \emph{et al.}~\cite{kolobov2012uct}
+used this property to increase the online lookahead horizon. McMahan
+\emph{et al.}~\cite{mcmahan2005} prioritized successors with large probability-weighted gaps
+between their value bounds. Schmalz and Trevizan~\cite{schmalz2026} reduced repeated action
+evaluations by adding an action to a backup only if its value violated a Bellman constraint.
+These approaches improve the use of computation. Identifying why a real execution
+reversed an action still requires comparing the alternatives at that decision.
+
+\subsection{Implications for Temporal Planning}
+\label{sec:literature-implications}
+
+The prior work gives different tests for the three mechanisms. Table~\ref{tab:mechanisms}
+links each one to the evidence it requires. In particular, the same symbolic state can
+support a different set of start times and fewer feasible retries on a later visit.
+Sec.~\ref{sec:value-analysis} uses these distinctions to compare the value of returning
+and advancing. Sec.~\ref{sec:search-implications} states when a planner can reuse or avoid work.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.16}
+\caption{Mechanisms that can contribute to execution reversals and the conditions that distinguish them.}
+\label{tab:mechanisms}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.22\linewidth}YY@{}}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Mechanism} & \textbf{What prior work changes} & \textbf{Condition to examine} \\
+\midrule
+Underestimated cost of leaving a region
+& Revise the heuristic or use lookahead to identify an exit.
+& Compare the estimate for returning with the estimate for advancing. Check whether the relaxation preserves the constraints that distinguish them. \\
+\addlinespace
+Cyclic policy with no progress
+& Find regions the current policy can stay in forever and evaluate their exits.
+& Determine whether the policy can escape, whether the transition can succeed on retry, and how many attempts fit before the deadline. \\
+\addlinespace
+Redundant search paths
+& Reduce expansion below a repeated ancestor or share estimates across paths.
+& Establish whether repeated nodes have the same feasible decisions, timing, and successor distributions. \\
+\bottomrule
+\end{tabularx}
+\end{table}

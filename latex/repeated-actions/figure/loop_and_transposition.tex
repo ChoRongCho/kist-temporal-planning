@@ -1,0 +1,30 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  >=Latex,
+  state/.style={draw, circle, minimum size=7.5mm, inner sep=0pt},
+  edge/.style={->, thick},
+  every node/.style={font=\small}]
+  \node[state] (loop-root) at (0,0) {\(A\)};
+  \node[state] (loop-mid) at (0,-1.1) {\(B\)};
+  \node[state, very thick] (loop-return) at (0,-2.2) {\(A\)};
+  \draw[edge] (loop-root) -- (loop-mid);
+  \draw[edge] (loop-mid) -- (loop-return);
+  \node at (0,-2.9) {(a) Loop};
+
+  \node[state] (root) at (6,0) {\(R\)};
+  \node[state] (left-mid) at (5.1,-1.1) {\(B\)};
+  \node[state] (right-mid) at (6.9,-1.1) {\(C\)};
+  \node[state, very thick] (left-end) at (5.1,-2.2) {\(A\)};
+  \node[state, very thick] (right-end) at (6.9,-2.2) {\(A\)};
+  \draw[edge] (root) -- (left-mid);
+  \draw[edge] (root) -- (right-mid);
+  \draw[edge] (left-mid) -- (left-end);
+  \draw[edge] (right-mid) -- (right-end);
+  \node at (6,-2.9) {(b) Transposition};
+\end{tikzpicture}
+\caption{Two ways for a search tree to encounter the same decision state. Letters identify states,
+and arrows identify transitions. The two occurrences of \(A\) share a single path in (a) and lie on
+different paths from root \(R\) in (b).}
+\label{fig:loop-transposition}
+\end{figure}

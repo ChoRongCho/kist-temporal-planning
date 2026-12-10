@@ -1,0 +1,19 @@
+\Needspace{9\baselineskip}
+\section{Introduction}
+\label{sec:introduction}
+
+An online planner can repeatedly choose actions that undo prior work even while useful actions remain
+available. Every return consumes execution time. If the task has deadlines, a return can also remove
+opportunities to reach the goal or to retry an action after a failure.
+
+Understanding the behavior requires distinguishing the value of an action that leads back to an earlier
+state, the policy that keeps choosing it, and the search that estimates its value. Maximizing goal
+probability can give paths with different execution costs equal value. An undiscounted model can also admit a cyclic
+policy that stays away from the goal even when its actions are greedy with respect to the optimal values.
+Under both conditions, a planner can return to an earlier symbolic state. A different explanation
+applies if the return has strictly lower optimal value and only appears preferable under a search estimate.
+
+We review the theory of real-time heuristic search, stochastic reachability, and Monte Carlo tree search (MCTS).
+We use a common temporal decision model to state when a detour is dominated, how cyclic policies
+interact with Bellman updates, and how estimation error can reverse a preference for progress. This
+distinction also identifies the guarantees needed to reuse a state value or stop expanding a search loop.

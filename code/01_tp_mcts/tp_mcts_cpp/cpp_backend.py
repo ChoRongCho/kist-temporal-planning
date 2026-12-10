@@ -77,7 +77,7 @@ def binary_info():
     try:
         path = online_binary()
     except ValueError as error:
-        raise RuntimeError(f'C++ executable missing or not executable. Build it first: ./run/build_tp_mcts_cpp.sh\n{error}') from error
+        raise RuntimeError(f'C++ executable missing or not executable. Build it first: ./code/01_tp_mcts/tools/build_tp_mcts_cpp.sh\n{error}') from error
     if not path.is_file() or not os.access(path, os.X_OK):
         build = PLANNER / ("build/docker" if path == PLANNER / "build/docker/tp_mcts" else "build")
         raise RuntimeError(

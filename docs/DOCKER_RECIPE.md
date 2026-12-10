@@ -270,7 +270,7 @@ KIST-temporalPlanning@KIST-temporalPlanning:/workspace$
 # 새 체크아웃 또는 C++ 소스 변경 후: 빌드 도구를 한 번 설치하고 빌드
 python3 -m pip install --target asset/cache/tp_mcts_cpp/build-tools \
   -r code/01_tp_mcts/requirements-build.txt
-./run/build_tp_mcts_cpp.sh
+./code/01_tp_mcts/tools/build_tp_mcts_cpp.sh
 ```
 
 빌드 도구와 바이너리는 프로젝트 마운트 안에 있으므로 컨테이너 종료 뒤에도 남는다. 같은 Linux CPU 아키텍처의 호스트·Docker에서 사용할 수 있다. 실제 프로젝트 이미지 안에서 검사 17개와 토마토 p1 전체 실행·계획 재생 검사를 통과했다. [실행·빌드 안내](../code/01_tp_mcts/README.md).

@@ -38,7 +38,7 @@ def scalar_leaf_reply(costs):
 
 class NativeOnline:
     def __init__(self, model, seed=0, memory_gb=12, cpu_cores=2,
-                 server='--online-server', protocol='TPMCTS_ONLINE1', trace_path=None):
+                 server='--online-server', protocol='TPMCTS_ONLINE1', trace_path=None, trace_mode='full'):
         self.binary = online_binary()
         self.buffer = b''
         self.selector = selectors.DefaultSelector()
@@ -56,7 +56,8 @@ class NativeOnline:
         self.stderr = tempfile.TemporaryFile()
         environment = None
         if trace_path is not None:
-            environment = dict(os.environ, TP_MCTS_NATIVE_TRACE=str(Path(trace_path).resolve()))
+            environment = dict(os.environ, TP_MCTS_NATIVE_TRACE=str(Path(trace_path).resolve()),
+                               TP_MCTS_NATIVE_TRACE_MODE=trace_mode)
         try:
             self.process = subprocess.Popen([str(self.binary), server], stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE, stderr=self.stderr, preexec_fn=limits, env=environment)

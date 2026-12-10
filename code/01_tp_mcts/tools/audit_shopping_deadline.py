@@ -123,7 +123,7 @@ def read_first_decision(path, candidates, iterations):
             elif event == 'decision_end':
                 intervals = {item['action']: item['intervals'] for item in row['candidates']}
     if sum(map(len, returns.values())) != iterations:
-        raise ValueError('Root backup count differs from path sampling iterations')
+        raise ValueError('Root backup count differs from MCTS iterations')
     output = {}
     for candidate in candidates:
         index = candidate['id']
@@ -203,7 +203,7 @@ def markdown(report):
         '환경 시각은 14:26에 시작한다. 14:27·14:28·14:29 상태는 1분씩 기다려 만든다.',
         '현관 정리는 1분이 걸리는 선택 작업이다. 장바구니를 들면 25분 이동 후 5분 동안 결제한다.',
         '15:00 정각 결제 완료도 허용한다. 별도 shift는 15:10에 끝난다.', '',
-        f"PTRPG · Root-interval · seed {report['seed']} · {report['iterations']} path sampling iterations "
+        f"PTRPG · Root-interval · seed {report['seed']} · {report['iterations']} MCTS iterations "
         'per decision · depth 40 · UCT 10 · discount 0.95.', '',
         '정확한 성공 확률은 YAML의 전이와 deadline으로 계산했다. 정확한 할인 반환값은 start와 end를 각각 한 snap으로 계산한다.',
         '첫 leaf는 각 후보의 Start snap 직후 처음 실행한 PTRPG 평가다. 반환 평균은 해당 후보의 root backup을 모두 평균했다.',

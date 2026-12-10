@@ -96,7 +96,7 @@ def main():
     parser.add_argument("--planning-time", type=float, default=5)
     parser.add_argument("--decision-limit", type=float, default=10)
     parser.add_argument("--steps", type=int, default=200)
-    parser.add_argument("--iterations", type=int, default=0, help="Fixed path sampling iterations per decision. 0 uses --planning-time.")
+    parser.add_argument("--iterations", type=int, default=0, help="Fixed MCTS iterations per decision. 0 uses --planning-time.")
     parser.add_argument("--depth", type=int, default=40)
     parser.add_argument("--selection-type", choices=yaml_runner.SELECTION_MODES, default="rootInterval")
     parser.add_argument("--exploration", type=float, default=10)

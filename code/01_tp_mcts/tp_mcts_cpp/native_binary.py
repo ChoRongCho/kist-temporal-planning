@@ -16,7 +16,7 @@ def online_binary():
     for path in candidates:
         if path.is_file() and os.access(path, os.X_OK):
             return path.resolve()
-    raise InputError('실행 가능한 C++ 바이너리가 없습니다. ./run/build_tp_mcts_cpp.sh로 먼저 빌드하세요. '
+    raise InputError('실행 가능한 C++ 바이너리가 없습니다. ./code/01_tp_mcts/tools/build_tp_mcts_cpp.sh로 먼저 빌드하세요. '
                      '또는 TP_MCTS_CPP_BINARY에 실행 파일을 지정하세요.')
 
 
@@ -43,6 +43,6 @@ def probe_online_binary(reference=True):
     if not valid:
         diagnostic = result.stderr[-2000:] or result.stdout[-2000:]
         raise InputError(f'C++ 실행기 사전 검사 실패: {path}\n{diagnostic}\n'
-                         '호스트·Docker 공통 빌드: ./run/build_tp_mcts_cpp.sh\n'
+                         '호스트·Docker 공통 빌드: ./code/01_tp_mcts/tools/build_tp_mcts_cpp.sh\n'
                          'TP_MCTS_CPP_BINARY를 지정했다면 해당 바이너리도 확인하세요.')
     return path

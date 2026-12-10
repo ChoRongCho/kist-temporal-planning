@@ -21,9 +21,9 @@ seed 1–10으로 실행한 결과를 집계한 것이다. 휴리스틱당 run �
 휴리스틱 번호와 일치한다.
 
 두 그래프의 세로축은 Success rate다. 표~\ref{tab:metrics}의 표기에 따라
-\(T_r\)는 run \(r\)의 탐색 시간(초), \(I_r\)는 path sampling iteration 수를
+\(T_r\)는 run \(r\)의 탐색 시간(초), \(I_r\)는 MCTS iteration 수를
 뜻한다. 왼쪽의 Search time per run은 \(\sum_r T_r/n\)을 분으로 환산한 값이다.
-오른쪽의 Time per path sampling iteration은 \(10^6\sum_r T_r/\sum_r I_r\)로
+오른쪽의 Time per MCTS iteration은 \(10^6\sum_r T_r/\sum_r I_r\)로
 계산한 값(\(\mu\mathrm{s}\))이다.
 
 \input{figures/heuristic_cost_success}
@@ -31,7 +31,7 @@ seed 1–10으로 실행한 결과를 집계한 것이다. 휴리스틱당 run �
 \textbf{Length \(\times\) Slack(11번)은 44/60(73.3\%)으로 가장 높은
 Success rate를 기록했다.} Search time per run은 4.26분, Time per path sampling
 iteration은 205.33\,\(\mu\mathrm{s}\)였다. 총 탐색 시간 15,321.6초를
-각각 run 수 60개와 전체 path sampling iterations 74,620,859회로 나눈 값이다.
+각각 run 수 60개와 전체 MCTS iterations 74,620,859회로 나눈 값이다.
 
 3번 OPTIC Plan Length(61.7\%)의 \(L\)과 9번 Window-Aware Length(51.7\%)의
 \(W\)는 각 완화 계획에서 선택된 \((\ell,\mathrm{endpoint})\) 쌍의 개수다.
@@ -42,7 +42,7 @@ Window-Aware Length와 같은 완화 계획에서 action의 잔여 duration을 �
 
 Window-Aware Length(9번)와 Length \(\times\) Slack(11번)의 Search time per run은
 각각 254.03초와 255.36초였고,
-Path sampling iterations per decision은 각각 24,501회와 24,354회였다.
+MCTS iterations per decision은 각각 24,501회와 24,354회였다.
 \textbf{비슷한 탐색 시간에 Success rate는 31/60(51.7\%)에서
 44/60(73.3\%)으로 증가했다.} Window-Aware Length가 성공한 31개 도메인·seed
 조합은 Length \(\times\) Slack에서도 모두 성공했다. 추가 성공 13개는
@@ -106,7 +106,7 @@ decision마다 약 5초를 사용했으므로, Search time per run의 차이는 
 \textbf{한 decision이 빨라지는 효과보다, run이 어떤 조건에서 얼마나 일찍
 끝나는지를 반영한다.}
 
-Path sampling iterations per decision에 Time per path sampling iteration을
+MCTS iterations per decision에 Time per MCTS iteration을
 초 단위로 곱하면 \(\sum_r T_r/\sum_r A_r\), 즉 decision당 탐색 시간이 된다. 이 값이 약
 5초이므로 두 지표가 Success rate와 각각 \(+0.60\), \(-0.60\)의 상관을 보인
 것은 같은 처리량 차이를 반대 방향에서 기록한 결과다. State expansions per
@@ -115,12 +115,12 @@ decision과 Success rate의 상관은 \(-0.12\)였다. \textbf{전체 Success ra
 
 같은 PTRPG에서도 Butler에서는 약 299 iterations 중 평균 293.60개가 새
 state node를 추가했고, Prob Match Cellar에서는 약 51만 iterations 중
-평균 6.77개만 추가했다. Time per path sampling iteration은 각각 16.77\,ms와
+평균 6.77개만 추가했다. Time per MCTS iteration은 각각 16.77\,ms와
 9.78\,$\mu$s였다. 이 비용은 휴리스틱 함수의 연산량과 함께, iteration이
 \textbf{기존 경로를 재방문하는지, 새 state node를 만들고 평가하는지}의
 비율에 영향을 받는다.
 
-Path sampling iterations per decision과 Success rate의 순위 상관은
+MCTS iterations per decision과 Success rate의 순위 상관은
 Barman에서 \(+0.87\), Cafe에서 \(+0.85\), Machine Shop에서 \(-0.23\)이었다.
 Tomato에서는 Length \(\times\) Slack에서만 성공했고, Butler의 Success rate는
 모두 0\%여서 상관계수가 정의되지 않았다. Prob Match Cellar의 State expansions
@@ -159,7 +159,7 @@ decision당 iterations는 11,628회에서 9,315회로 줄었지만 run당 iterat
 =
 \underbrace{\frac{\sum_r A_r}{n}}_{\text{Action length per run}}
 \cdot
-\underbrace{\frac{\sum_r I_r}{\sum_r A_r}}_{\text{Path sampling iterations per decision}} .
+\underbrace{\frac{\sum_r I_r}{\sum_r A_r}}_{\text{MCTS iterations per decision}} .
 \]
 이 두 휴리스틱의 Search time per run도 328초에서 630초로 늘었다.
 Length \(\times\) Slack의 Elapsed time per run은 성공한 다섯 run에서 501초,
@@ -246,7 +246,7 @@ PTRPG는 10/10에 평균 탐색 시간 130초, Sapa Sum-Duration은 0/10에 137�
 
 Sapa Sum-Duration은 decision당 53,261회로 PTRPG의 48,710회보다
 많은 경로를 샘플링했다. 그 과정에서 추가한 state node는 각각 20,683개와
-28,788개였다. 13개 휴리스틱의 Time per path sampling iteration은
+28,788개였다. 13개 휴리스틱의 Time per MCTS iteration은
 94–114\,$\mu$s 범위에 있었다. \textbf{PTRPG는 Sapa Sum-Duration과 비슷한
 탐색 시간에 더 많은 state node를 확장했고, 성공률도 높았다.} 두 휴리스틱에서
 확률 효과 처리와 시간 집계 방식이 함께 달라졌으므로, 각 요소의 기여도는

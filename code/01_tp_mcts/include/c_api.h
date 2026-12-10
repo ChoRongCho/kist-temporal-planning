@@ -15,6 +15,7 @@ const char* tp_decide(void* handle, int depth, double constant, int interval,
 const char* tp_apply(void* handle, int action, int use_override, double override_time);
 const char* tp_snapshot(void* handle, int probe);
 const char* tp_evaluate(void* handle);
+const char* tp_evaluate_score(void* handle);
 const char* tp_set_heuristic(void* handle, const char* name);
 const char* tp_configure(void* handle,unsigned long long seed,int k);
 

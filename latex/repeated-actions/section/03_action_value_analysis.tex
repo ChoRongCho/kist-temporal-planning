@@ -1,0 +1,86 @@
+\section{When an Action That Returns Can Be Preferred}
+\label{sec:value-analysis}
+
+The first step is to ask whether returning has lower optimal value under the chosen objective.
+We consider the cases of a tie in exact value, a cyclic policy under undiscounted reachability,
+and a ranking reversal caused by estimation error.
+
+\subsection{The Objective Can Make Returning and Advancing Tie}
+\label{sec:objective-tie}
+
+A planner that maximizes goal probability gives the same value to decisions that preserve the
+same chances of success. Let \(Q^*(x,d)\) denote the optimal success probability after committing
+to decision \(d\) at \(x\). Let \(V^*(x)\) be the maximum optimal action value at a nonterminal state
+and the success indicator at a terminal state. The Bellman relation is
+\begin{equation}
+  Q^*(x,d)=\sum_{x'}P(x'\mid x,d)V^*(x').
+  \label{eq:reachability-q}
+\end{equation}
+Here the sum is over the possible successors of \(d\). If returning and advancing both preserve
+the optimal probability, the objective treats them as tied.
+
+The \emph{Min-Cost given Max-Prob} criterion first maximizes the probability of success and then
+minimizes expected cost among the policies that attain that probability~\cite{trevizan2017mcmp}.
+If cost is the number of physical actions, a policy that revisits a state is dominated whenever
+an alternative preserves its probability of success and uses fewer actions in expectation.
+Omitting the actions between the two visits must preserve any waiting time and concurrent effects
+required for the continuation.
+
+Discounting gives a different preference. Suppose a zero-reward return adds \(m>0\) decision
+steps and leaves the distribution of subsequent rewards unchanged except for that delay. If
+the discount factor per step is \(\gamma\in(0,1)\), the delayed return is multiplied by
+\(\gamma^m\). A positive expected return is therefore lower after the extra steps. The penalty
+depends on the number of decision steps. Duration, available retries, and deadlines affect goal
+probability through the temporal transitions.
+
+\subsection{Exact Values Can Admit a Cyclic Policy}
+\label{sec:bellman-cycles}
+
+An undiscounted reachability problem can have multiple Bellman fixed points and greedy policies
+with different goal probabilities. To isolate the mechanism, consider two states \(A\) and \(B\)
+with deterministic transitions in both directions. State \(B\) also offers an exit that reaches
+the goal with probability \(q\in(0,1)\) and otherwise reaches an absorbing failure state.
+The transitions within the cycle have no reward. Write \(V\) for a candidate estimate of
+goal probability. The Bellman equations give
+\begin{equation}
+  V(A)=V(B),\qquad V(B)=\max\{V(A),q\}.
+  \label{eq:cycle-bellman}
+\end{equation}
+Every common value of \(V(A)\) and \(V(B)\) in \([q,1]\) satisfies these equations. The optimal
+success probability is \(q\), attained by using the exit. Even at the value \(q\), both actions
+at \(B\) tie. A policy that always resolves the tie in favor of returning to \(A\) never uses
+the exit and has success probability zero. The value of a single return assumes an optimal continuation,
+which can take the exit on a later visit. Choosing a return at every visit creates a different policy.
+
+The same mechanism motivates trap elimination and end-component analysis in probabilistic
+planning~\cite{kolobov2011fret,steinmetz2016,brazdil2025}. It concerns cycles in the full state
+graph for an undiscounted objective. In the finite temporal model of Sec.~\ref{sec:state},
+backward evaluation over the event ordering determines the values uniquely. Revisiting the
+same symbolic state can still preserve the optimal probability of success, as described in
+Sec.~\ref{sec:objective-tie}.
+
+\subsection{Estimation Error Can Reverse a Strict Preference}
+\label{sec:value-errors}
+
+If advancing toward the goal has strictly higher optimal value, the action that leads back
+to a previous state can receive a higher score only if estimation error reverses the ranking.
+At a fixed state \(x\), let \(d_{\mathrm p}\) be the decision to advance and \(d_{\mathrm r}\)
+the decision that leads back to the earlier symbolic state. Each includes a scheduled time.
+Let \(\widehat Q(d)\) denote
+their estimated values under the same objective and define the error
+\(e(d)=\widehat Q(d)-Q^*(x,d)\). Write \(\Delta=Q^*(x,d_{\mathrm p})-Q^*(x,d_{\mathrm r})\)
+for the true value gap. For \(\Delta>0\), a strict reversal occurs exactly when
+\begin{equation}
+  e(d_{\mathrm r})-e(d_{\mathrm p})>\Delta .
+  \label{eq:ranking-reversal}
+\end{equation}
+If the error difference equals \(\Delta\), the estimates tie and the planner relies on its
+tie-breaking rule.
+
+The inequality separates several explanations that otherwise produce the same behavior.
+A leaf heuristic can systematically overlook the benefit of progress. A finite search can
+sample too few continuations that demonstrate the benefit. A backup can also aggregate returns
+under different continuation policies or schedules. Trial-based search distinguishes these
+operations~\cite{keller2013}. To interpret the gap, both estimates must represent the same
+objective and the same commitments. A comparison of first actions scheduled at different
+times already includes the effect of the timing decision.

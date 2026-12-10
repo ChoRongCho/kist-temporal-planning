@@ -90,6 +90,12 @@ double Session::estimate(const StateNode& n) {
     trace.evaluation=evaluations;
     trace.emit("heuristic_request",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"context\":\"leaf\"";});
     double value=heuristic(model, n.state, *n.incoming, n.has_parent, random,true,trace.enabled()?&trace:nullptr,evaluator.get());
+    if (trace.compact_decision()) trace.emit("leaf_score", [&](std::ostream& out) {
+        out << ",\"node\":" << n.id << ",\"depth\":" << n.depth << ",\"score\":";
+        trace_number(out, value);
+        out << ",\"state\":";
+        trace_bits(out, n.state, model.facts);
+    });
     trace.evaluation=-1;
     return value;
 }
@@ -97,22 +103,23 @@ double Session::estimate(const StateNode& n) {
 ActionNode& Session::uct(StateNode& n) {
     ActionNode* best = nullptr;
     double best_value = -INF;
+    const bool trace_uct = !trace.compact_decision() || n.depth == 0;
     for (auto& action : n.actions) {
         auto& stats = action->stats;
         if (!stats.count) {
-            trace.emit("uct_choose_unvisited",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"action\":"<<action->action;});
+            if (trace_uct) trace.emit("uct_choose_unvisited",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"action\":"<<action->action;});
             return *action;
         }
         // Node.value is already averaged; keep the reference's second divide.
         double exploitation = stats.value(interval_mode, conditional_interval_mode) / stats.count;
         double value = exploitation
             + exploration * std::sqrt(std::log(double(n.stats.count)) / stats.count);
-        trace.emit("uct_score",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"action\":"<<action->action<<",\"score\":";trace_number(out,value);
+        if (trace_uct) trace.emit("uct_score",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"action\":"<<action->action<<",\"score\":";trace_number(out,value);
             out<<",\"parent_visits\":"<<n.stats.count<<",\"exploitation\":";trace_number(out,exploitation);out<<",\"stats\":";trace_stats(out,stats,interval_mode,conditional_interval_mode);});
         if (value > best_value) { best_value = value; best = action.get(); }
     }
     if (!best) throw std::runtime_error("UCT could not choose an action");
-    trace.emit("uct_choose",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"action\":"<<best->action<<",\"score\":";trace_number(out,best_value);});
+    if (trace_uct) trace.emit("uct_choose",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"action\":"<<best->action<<",\"score\":";trace_number(out,best_value);});
     return *best;
 }
 
@@ -198,7 +205,8 @@ Decision Session::decide(int depth, double constant, int mode, int iterations, d
     nodes = 0; evaluations = 0;
     ++trace.decision;trace.iteration=-1;
     trace.emit("decision_begin",[&](std::ostream& out){out<<",\"depth_limit\":"<<depth<<",\"constant\":"<<constant<<",\"mode\":"<<mode<<",\"fixed_iterations\":"<<iterations<<",\"seconds\":"<<seconds<<",\"state\":";
-        trace_bits(out,state,model.facts);out<<",\"stn\":";trace_stn(out,stn,true);});
+        trace_bits(out,state,model.facts);out<<",\"stn\":";trace_stn(out,stn,true);
+        if (trace.compact_decision()) out << ",\"previous_event\":" << previous;});
     auto began = Clock::now();
     root = node(state, 0, &stn, previous, false, max_mode);
     int count = 0;
@@ -226,6 +234,13 @@ Decision Session::decide(int depth, double constant, int mode, int iterations, d
     int chosen = best();
     trace.emit("decision_end",[&](std::ostream& out){out<<",\"chosen\":"<<chosen<<",\"iterations\":"<<count<<",\"elapsed_seconds\":"<<elapsed<<",\"candidates\":[";bool first=true;
         for(const auto& a:root->actions){if(!first)out<<',';first=false;out<<"{\"action\":"<<a->action<<",\"stats\":";trace_stats(out,a->stats,interval_mode,conditional_interval_mode);
+            if (trace.compact_decision() && interval_mode) {
+                const auto* best_interval = conditional_interval_mode ? a->stats.best_conditional_interval() : nullptr;
+                out << ",\"numerator\":";
+                trace_number(out, best_interval ? best_interval->value : a->stats.maximum);
+                out << ",\"denominator\":" << (conditional_interval_mode ?
+                    (best_interval ? best_interval->compatible_visits : 0) : a->stats.count);
+            }
             out<<",\"intervals\":[";
             bool sep=false;
             for(const auto& i:a->stats.intervals) {

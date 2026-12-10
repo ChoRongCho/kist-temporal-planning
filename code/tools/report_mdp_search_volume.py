@@ -1,4 +1,4 @@
-"""Summarize path-sampling iterations per decision by domain and heuristic."""
+"""Summarize MCTS iterations per decision by domain and heuristic."""
 
 import argparse
 from dataclasses import dataclass
@@ -88,17 +88,17 @@ def write_report(batch_dir):
         "각 행은 같은 도메인과 휴리스틱의 run을 모아 계산한다. run은 instance를 seed 하나로 시작해 종료할 때까지의 실험 한 번이다.",
         "",
         "- **Action length per run**은 run 하나에 포함된 decision 수의 평균이다. 행동 시작과 종료를 플래너가 각각 선택하면 두 번으로 센다.",
-        "- **Path-sampling iterations per run**은 한 run의 모든 decision에서 수행한 path-sampling iteration 수의 합을 run별로 평균 낸 값이다.",
-        "- **Path-sampling iterations per decision**은 `전체 path-sampling iteration 수 ÷ 전체 action length`다.",
+        "- **MCTS iterations per run**은 한 run의 모든 decision에서 수행한 MCTS iteration 수의 합을 run별로 평균 낸 값이다.",
+        "- **MCTS iterations per decision**은 `전체 MCTS iteration 수 ÷ 전체 action length`다.",
         "",
-        "자동 이벤트와 path-sampling iteration 수가 0이거나 기록되지 않은 호출은 집계에서 제외한다.",
+        "자동 이벤트와 MCTS iteration 수가 0이거나 기록되지 않은 호출은 집계에서 제외한다.",
     ]
     for domain in dict.fromkeys([*DOMAIN_NAMES, *totals]):
         if domain not in totals:
             continue
         lines.extend((
             "", f"## {DOMAIN_NAMES.get(domain, domain)}", "",
-            "| 휴리스틱 | Action length per run | Path-sampling iterations per run | Path-sampling iterations per decision |",
+            "| 휴리스틱 | Action length per run | MCTS iterations per run | MCTS iterations per decision |",
             "| --- | ---: | ---: | ---: |",
         ))
         domain_totals = totals[domain]

@@ -3,7 +3,7 @@
 완전관측 MDP의 시간 계획을 실행한다. Python이 벤치마크 입력을 C++ 모델로 바꾸고 C++가 시간 제약, 상태 전이, 탐색을 처리한다.
 
 ```bash
-./run/build_tp_mcts_cpp.sh
+./code/01_tp_mcts/tools/build_tp_mcts_cpp.sh
 ./run/run_mdp.sh --benchmarks 4 --instances p1
 ./run/run_mdp.sh --check-input --instances all
 ```
@@ -59,6 +59,21 @@ MDP의 PTRPG는 벤치마크에 명시된 전체 종료 시각을 사용한다. 
 
 순차 비교 결과는 `results/tp_mcts_heuristics/` 아래 새 폴더에 저장한다. `settings.json`은 실행 설정이고, `summary.csv`는 도메인·휴리스틱·seed별 종료 상태, 사유와 `result.json` 경로를 담는다. 초기 평가에는 원래 값과 점수도 기록한다. 모든 행이 `solved` 또는 `heuristic_evaluated`이면 종료 코드 0, 그 외 결과가 포함되면 2다.
 
+### 같은 state에서 decision 한 번 비교
+
+```bash
+./code/01_tp_mcts/tools/build_tp_mcts_cpp.sh
+./run/run_debug_60.sh
+./run/run_debug_60.sh --benchmarks 1 2 --cases 1 3 --heuristics ptrpg optic legacy:optic
+./run/run_debug_60.sh --cases-only
+```
+
+[고정 prefix와 상황](tools/decision_cases.json)을 재생해 도메인당 10개, 총 60개 state/STN을 만든다. Prob Match Cellar는 수리 실패와 다른 성냥을 사용하는 분기를 포함하기 위해 p2, 나머지는 p1을 사용한다. Prefix의 각 행은 native action ID, 이벤트 시각, 전이 seed 순이다. `cases.json`에는 action 이름을 포함한 prefix, state, STN 및 root 후보가 저장된다.
+
+기본 설정은 현행 휴리스틱 13개, seed 1, decision당 128 MCTS iterations, depth 40, UCT 10, discount 0.95, `rootInterval`이다. `--selection avg`와 `--selection rootIntervalConditional`도 선택할 수 있다. 모든 휴리스틱은 같은 root 후보에서 시작한다. 확률 전이와 휴리스틱에 따라 실제 탐색 경로와 샘플링한 leaf는 달라질 수 있다. 원본 OPTIC과 TIL-Relaxed는 각 reference binary를 사용하며 지원 범위를 벗어난 조합에는 사유를 기록한다. 과거 구현을 비교하려면 명시적으로 `legacy:optic`과 같은 등록 이름을 선택한다.
+
+`results/tp_mcts_decision_debug/`의 새 폴더에서 `report.md`를 열면 상황별로 현재 state score, 첫 leaf score에서 첫 root return까지의 할인, 방문 수, 최종 점수의 분자·분모와 선택된 후보를 확인할 수 있다. `candidates.csv`는 후보별 비교에 사용한다. 각 휴리스틱의 `trace.jsonl`은 iteration별 root의 UCT, leaf 평가, backup, 시작 시각 구간별 합계를 담는다. 실제 decision에서 선택한 action을 환경에 적용하기 전에 종료한다.
+
 ### 서버에서 MDP 실험 병렬 실행
 
 `batch`에서 실험 1건은 한 휴리스틱으로 한 도메인의 한 instance를 한 seed에서 푸는 단위다. 기본은 실험당 물리 코어 1개, 전체 상한 10개다. 아래 설정에서는 휴리스틱 하나당 60건을 실행한다. 코어가 빌 때마다 다음 실험을 시작하고, 60건을 마치면 다음 휴리스틱으로 넘어간다.
@@ -79,7 +94,7 @@ MDP의 PTRPG는 벤치마크에 명시된 전체 종료 시각을 사용한다. 
 아래 명령은 Barman p1의 첫 행동을 고르기 전 OPTIC의 relaxed plan length와 TP-MCTS 점수를 구한다. PDDL 컴파일러에는 NumPy와 NetworkX가 필요하다. OPTIC과 TIL-Relaxed는 Linux의 C++ 컴파일러, CMake 3.x, Flex, Bison, COIN-OR의 CBC·CGL·CLP·OSI 및 수치 라이브러리 개발 파일을 사용해 빌드한다. 빌드 시 스크립트는 고정한 버전의 저자 소스를 가져온다.
 
 ```bash
-./run/build_tp_mcts_cpp.sh
+./code/01_tp_mcts/tools/build_tp_mcts_cpp.sh
 code/01_tp_mcts/tools/build_optic_reference.sh
 python3 -m venv code/01_tp_mcts/build/pddl-python
 code/01_tp_mcts/build/pddl-python/bin/python -m pip install -r code/01_tp_mcts/requirements-pddl.txt

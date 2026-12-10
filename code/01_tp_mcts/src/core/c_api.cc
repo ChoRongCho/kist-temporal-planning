@@ -118,14 +118,17 @@ const char* tp_set_heuristic(void* handle, const char* name) {
         out << "{\"heuristic\":\"" << choice << "\"}";
     });
 }
-const char* tp_evaluate(void* handle) {
+static const char* evaluate(void* handle, bool score_only) {
     return tp::respond([&](std::ostream& out) {
         auto& s = *static_cast<tp::Session*>(handle);
         auto random = s.random; // A diagnostic must not consume a future outcome sample.
         tp::heuristics::EvaluationContext context{s.model, s.state, s.stn, s.execution_step != 0,
-                                                   random, true, nullptr};
+                                                   random, true, s.trace.compact_decision() ? &s.trace : nullptr};
         tp::heuristics::PaperValue value;
-        if (s.evaluator) value = s.evaluator->paper_value(context);
+        if (score_only) {
+            value = {tp::INF, tp::heuristic(s.model, s.state, s.stn, context.has_parent,
+                                           random, true, context.trace, s.evaluator.get())};
+        } else if (s.evaluator) value = s.evaluator->paper_value(context);
         else {
             const double raw = tp::heuristics::ptrpg(context);
             value = {raw, raw}; // PTRPG already returns the paper's bounded value.
@@ -134,6 +137,8 @@ const char* tp_evaluate(void* handle) {
         out << ",\"score\":"; tp::number(out, value.score); out << '}';
     });
 }
+const char* tp_evaluate(void* handle) { return evaluate(handle, false); }
+const char* tp_evaluate_score(void* handle) { return evaluate(handle, true); }
 const char* tp_configure(void* handle,unsigned long long seed,int k) {
     return tp::respond([&](std::ostream& out){
         auto& s=*static_cast<tp::Session*>(handle);

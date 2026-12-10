@@ -106,7 +106,7 @@ Barman과 Cafe에는 평가 기본값 3,600초를 적용했다.
 \textbf{Notation} & \textbf{항목} & \textbf{값} & \textbf{정의} \\
 \midrule
 \(\tau_{\mathrm{search}}\) & Decision time limit & 5초
-  & 탐색을 시작한 뒤 이 시간이 지나면 새 path sampling iteration을 시작하지 않는다. \\
+  & 탐색을 시작한 뒤 이 시간이 지나면 새 MCTS iteration을 시작하지 않는다. \\
 \(\tau_{\mathrm{resp}}\) & Response timeout & 10초
   & 실행기가 한 이벤트를 처리할 때 C++의 탐색 결과, action 적용, 다음 상태 응답을 받는 시간 한도다. \\
 \(E_{\max}\) & run당 실행 이벤트 상한 & 200

@@ -129,7 +129,7 @@ python3 code/01_tp_mcts/main.py --online \
 ```bash
 python3 -m pip install --target asset/cache/tp_mcts_cpp/build-tools \
   -r code/01_tp_mcts/requirements-build.txt
-./run/build_tp_mcts_cpp.sh
+./code/01_tp_mcts/tools/build_tp_mcts_cpp.sh
 ```
 
 도구는 `asset/cache/tp_mcts_cpp/build-tools`, 결과는 `build/portable/tp_mcts`에 둔다. Zig의 정적 Linux musl 바이너리여서 같은 CPU 아키텍처의 호스트·Docker에서 사용할 수 있다. 실행 중 자동 컴파일·다운로드는 하지 않는다. `TP_MCTS_CPP_BINARY` 지정이 우선이고, 미지정 시 `build/portable/tp_mcts` → `build/online/tp_mcts` → `build/tp_mcts`를 찾는다. 배치는 시작 전에 원본 코어의 `TPMCTS_PROCESS1` 프로토콜을 검사한다.

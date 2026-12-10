@@ -1,0 +1,60 @@
+\section{Problem Formulation}
+\label{sec:problem}
+
+A return to the same symbolic facts can leave the task in a different temporal state. Distinguishing
+these states is necessary both to evaluate the executed return and to decide whether search can reuse
+a previous evaluation.
+
+\subsection{Temporal Decision States}
+\label{sec:state}
+
+An online temporal planner chooses an action and a feasible time at which to execute it. We represent
+a fully observable Markov decision process (MDP) by decision states \(x=(s,t,\mathcal N)\).
+The symbolic state \(s\) contains facts and resource values, \(t\) is the current time, and the simple
+temporal network (STN) \(\mathcal N\) records pending action endpoints and constrains their timing.
+We assume the model specifies transition probabilities and fixed external events. We use the
+action-and-time decision structure of Temporal Planning Monte Carlo Tree Search
+(TP-MCTS)~\cite{berman2025}.
+
+Let \(\mathcal D(x)\) be the set of feasible decisions at \(x\). A decision \(d=(a,u)\) pairs an action
+or action endpoint \(a\) with its scheduled time \(u\). The next decision state \(x'\) is drawn from
+\(P(x'\mid x,d)\). Let \(G\) denote the goal and \(D\) its deadline. A run succeeds if it satisfies
+\(G\) by \(D\) and meets all intermediate deadlines. Terminal states record success or failure.
+We assume a finite set of temporal decision states that admit an ordering. Each transition between
+nonterminal states advances this ordering, including transitions at the same clock time.
+
+\subsection{State Revisits and Stochastic Retries}
+\label{sec:returns}
+
+Sturtevant and Bulitko~\cite{sturtevant2014} describe an agent reaching a previously visited state as a
+\emph{state revisit}. In a temporal MDP, an execution can revisit the same symbolic state. Its facts
+and resource values match an earlier point in the execution. The time and pending action endpoints
+can differ, so different actions may be feasible afterward.
+
+The actions between the two visits can be omitted from a schedule if the remaining actions still
+meet their timing constraints and reach the goal under the same outcomes. Evaluating a policy requires
+accounting for all possible outcomes.
+
+A stochastic retry can change the chance of reaching the goal even if a failed attempt restores the same
+facts. Suppose that an attempt succeeds with probability \(p\), with \(0<p\leq1\), and that a failure
+preserves the conditions needed to try again. For independent attempts and room for at most \(k\) attempts,
+the probability of success is \(1-(1-p)^k\). For \(k\geq2\), spending enough time to lose one attempt
+reduces the probability by \(p(1-p)^{k-1}\). Policy graphs for stochastic shortest path planning
+can represent such retries~\cite{hansen2001,kolobov2012dead}.
+
+\subsection{Search Loops and Transpositions}
+\label{sec:search-states}
+
+In one MCTS iteration the planner selects a path from the root and backs up an evaluation along
+that path~\cite{browne2012}. In the terminology of Moerland \emph{et al.}~\cite{moerland2020}, a
+\emph{loop} occurs if a decision state appears twice on one path. A \emph{transposition} occurs if
+distinct paths reach the same decision state. Fig.~\ref{fig:loop-transposition} illustrates both
+patterns. Transpositions allow a planner to reuse downstream estimates~\cite{leurent2020}.
+For a loop, the question is whether further search below the second visit can change the estimated
+value of the first decision.
+
+\input{figure/loop_and_transposition}
+
+The same facts and resource values can recur in execution even if the temporal ordering rules out
+revisiting a full decision state. Revisits to a symbolic state during execution and revisits to a
+full decision state during search therefore measure different properties.

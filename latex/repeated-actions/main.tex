@@ -1,0 +1,59 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper,onecolumn]{article}
+
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array}
+\usepackage{needspace,float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[table]{xcolor}
+\usepackage[unicode]{hyperref}
+\usepackage{bookmark}
+\definecolor{PageBackground}{HTML}{E4E4E4}
+\definecolor{ReferenceBlue}{HTML}{164B8E}
+\definecolor{TableHeader}{HTML}{E9F0F7}
+\hypersetup{
+  pdftitle={Repeated Actions in Online Temporal Planning},
+  linktoc=all,bookmarksnumbered=true,colorlinks=true,
+  linkcolor=black,citecolor=ReferenceBlue,urlcolor=ReferenceBlue
+}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\bookmarksetup{depth=3}
+\setlength{\emergencystretch}{2em}
+
+\title{Repeated Actions in Online Temporal Planning}
+\author{}
+\date{December 10, 2026}
+
+\begin{document}
+\pagecolor{PageBackground}
+\maketitle
+\begin{abstract}
+An online planner can spend time undoing earlier actions even while a route to the goal remains
+available. We review why this happens and analyze how the explanation depends on the objective,
+policy, and accuracy of search. A goal-probability objective can assign the same value to returning
+and advancing. In undiscounted models, a greedy policy can stay in a cycle even under correct
+values. If progress has strictly higher value, returning requires a ranking error or a tie in the
+estimates. We explain how heuristic bias and repeated search paths can contribute to those errors.
+For actions with durations and uncertain outcomes, a return to the same symbolic state can
+change the remaining time or the chance to retry. These conditions determine whether a planner
+can share an estimate or skip a repeated search path.
+\end{abstract}
+
+\tableofcontents
+
+\input{section/00_introduction}
+\input{section/01_problem_formulation}
+\input{section/02_literature}
+\input{section/03_action_value_analysis}
+\input{section/04_search_implications}
+\input{section/05_conclusion}
+
+\Needspace{9\baselineskip}
+\pdfbookmark[1]{References}{references}
+\input{references}
+\end{document}

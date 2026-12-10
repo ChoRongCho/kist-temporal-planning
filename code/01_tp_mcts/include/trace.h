@@ -6,6 +6,7 @@
 #include <fstream>
 #include <iomanip>
 #include <stdexcept>
+#include <string_view>
 
 namespace tp {
 inline void trace_number(std::ostream& out, double value) {
@@ -47,6 +48,20 @@ inline void trace_stn(std::ostream& out,const STN& stn,bool graph=false) {
 class Trace {
     std::ofstream sink;
     uint64_t sequence=0;
+    bool decision_only=false;
+
+    static bool decision_event(std::string_view event) {
+        constexpr std::string_view replay_end = "_replay_end";
+        return event == "decision_begin" || event == "decision_end" ||
+               event == "backup" || event == "leaf_score" ||
+               event == "uct_score" || event == "uct_choose" || event == "uct_choose_unvisited" ||
+               event == "leaf_dead_end" || event == "terminal_branch" ||
+               event == "ptrpg_end" || event == "optic_relaxed_plan_end" ||
+               event == "sapa_heuristic_end" || event == "temporal_landmark_end" ||
+               event == "deadline_heuristic_end" ||
+               (event.size() >= replay_end.size() &&
+                event.substr(event.size() - replay_end.size()) == replay_end);
+    }
 public:
     int64_t decision=-1,iteration=-1,evaluation=-1;
     void open_from_environment() {
@@ -55,10 +70,13 @@ public:
         sink.open(path,std::ios::out|std::ios::trunc);
         if(!sink)throw std::runtime_error("Cannot open TP_MCTS_NATIVE_TRACE");
         sink<<std::setprecision(17);
+        const char* mode=std::getenv("TP_MCTS_NATIVE_TRACE_MODE");
+        decision_only=mode && std::string_view(mode)=="decision";
     }
     bool enabled() const {return sink.is_open();}
+    bool compact_decision() const {return decision_only;}
     template<class F> void emit(const char* event,F fields) {
-        if(!enabled())return;
+        if(!enabled() || (decision_only && !decision_event(event)))return;
         sink<<"{\"seq\":"<<sequence++<<",\"event\":\""<<event<<"\",\"decision\":"<<decision
             <<",\"iteration\":"<<iteration<<",\"evaluation\":"<<evaluation;
         fields(sink);sink<<"}\n";sink.flush();

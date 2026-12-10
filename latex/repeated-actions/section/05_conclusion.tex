@@ -1,0 +1,13 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+Execution can return to the same symbolic state for three different reasons. The objective can
+make returning and advancing equally valuable. An undiscounted reachability model can admit a
+greedy cyclic policy that never uses an available exit. A planner can also prefer returning because
+its errors in estimated value exceed the true advantage of advancing toward the goal.
+
+These explanations imply different responses. An objective can account for extra execution effort
+when success probabilities tie. A reachability algorithm can detect regions in which its policy
+can remain indefinitely. A tree search can share estimates or reduce expansion below repeated
+states if the representation preserves future decisions and transition outcomes. The temporal
+state and the probability of useful retries determine which response preserves the original task.

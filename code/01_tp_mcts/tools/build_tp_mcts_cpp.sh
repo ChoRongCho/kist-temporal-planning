@@ -7,7 +7,7 @@ BUILD_JOBS=2
 # ======================
 
 set -euo pipefail
-project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../.." && pwd)"
 cd "$project_root"
 local_tools="$project_root/asset/cache/tp_mcts_cpp/build-tools"
 if [[ -d "$local_tools" ]]; then

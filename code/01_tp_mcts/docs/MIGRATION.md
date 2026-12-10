@@ -45,7 +45,7 @@ MDP는 **행동 전 상태**를 모든 확률 그룹에 전달한다. 결정적 
 기본 전체 비교는 추가 진단 probe를 끈다. 확률 PTRPG를 별도로 호출하면 원본 난수열을 소비하므로, 추가 probe가 들어간 검사 경로와 원래 검색 경로를 구분해야 한다. `--probe-every 1`은 별도 진단용으로 각 후보의 PTRPG·STN 구간을 직접 대조한다. 실제 시간 예산 비교는 진단 probe 없이 원본 `plan()`과 C++ 검색을 실행한다.
 
 ```bash
-./run/build_tp_mcts_cpp.sh
+./code/01_tp_mcts/tools/build_tp_mcts_cpp.sh
 python3 -B code/tools/compare_tp_mcts_upstream.py --parity-only
 python3 -B code/tools/compare_tp_mcts_upstream.py --execution-only
 python3 -B code/tools/validate_tp_mcts_native.py

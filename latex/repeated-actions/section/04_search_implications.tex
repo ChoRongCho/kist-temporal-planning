@@ -1,0 +1,67 @@
+\section{What Search Can Reuse or Avoid}
+\label{sec:search-implications}
+
+Search can spend less computation revisiting an equivalent state. Reusing an estimate across paths
+and stopping expansion below a repeated ancestor require different arguments. Both depend on the
+objective and the future choices represented by the state.
+
+\subsection{State Equivalence and Shared Estimates}
+\label{sec:state-equivalence}
+
+Two nodes can share an optimal value if the corresponding states have equivalent future decision
+problems. A sufficient condition for the finite model is that members of a state class agree on
+terminal success or failure, admit matching decisions, and induce the same probabilities of reaching
+each successor class under matching decisions. For an objective that also counts physical action
+starts, matching decisions must agree on that cost. These conditions use the principle of
+stochastic bisimulation described by Givan \emph{et al.}~\cite{givan2003}. Applying the Bellman relation in
+Eq.~\eqref{eq:reachability-q} from the terminal states then gives the same optimal value within
+each class.
+
+An identical set of symbolic facts alone leaves these conditions open. Changing the time can alter
+which actions can finish before a deadline. Changing the pending commitments can alter which actions
+can run in parallel. Even with the same model state, a search estimate with a truncated lookahead
+depends on how much lookahead remains. Reusing the optimal value at that state and pooling
+sampled returns from different search depths therefore require separate checks. Monte Carlo graph
+search illustrates how information can be shared while stochastic successors retain their
+sampling requirements~\cite{leurent2020}.
+
+\subsection{Removing a Search Loop}
+\label{sec:loop-safeguards}
+
+A loop may contain actions that the planner can skip. In a deterministic model, it can omit the
+actions between two visits to the same decision state if the rest of the plan still satisfies its
+timing constraints and reaches the goal. If the intervening actions add a positive cost, omitting
+them lowers the cost while preserving goal attainment. Loop blocking and
+reversibility compression exploit this idea under conditions appropriate to their
+models~\cite{moerland2020,tamassia2025,cook2021}.
+
+A return observed for one stochastic outcome gives evidence about that outcome. The same action can
+have other outcomes that advance the task. A planner can account for the return branch in its value
+calculation while retaining the action and its other branches. For deadline-constrained planning, each
+retry must be evaluated at the time and with the commitments that follow the previous attempt.
+Sec.~\ref{sec:returns} shows how the number of remaining attempts affects success probability.
+
+\subsection{Repeated Computation and the Final Decision}
+\label{sec:search-regret}
+
+Reducing redundant search can leave more time to evaluate an action that advances the task.
+Additional evaluations can help correct a ranking error. Let
+\((a^\star,t^\star)\) be the decision selected at \(x\). Its \emph{simple regret} under the
+goal-reaching objective is
+\begin{equation}
+  \max_{d\in\mathcal D(x)} Q^*(x,d)
+    - Q^*\!\left(x,(a^\star,t^\star)\right).
+  \label{eq:simple-regret}
+\end{equation}
+A strictly positive value indicates a loss in optimal success probability from the first decision.
+An action that leads back to a previous state can have zero simple regret and still increase
+execution effort. In the undiscounted model of Sec.~\ref{sec:bellman-cycles}, repeating that
+action can yield a policy that never reaches the goal. The regret of a single decision assumes
+optimal continuation.
+
+This distinction explains why the methods in Sec.~\ref{sec:literature} address different questions.
+Methods that allocate samples to uncertain candidates aim to improve the first recommendation
+\cite{feldman2014,jonsson2020}. Reusing equivalent states or cutting redundant expansions changes
+how search reaches those estimates. Detecting a policy trap addresses whether the repeated
+recommendations can lead to success. The effect on executed repetition depends on which of these
+mechanisms governs the decisions.

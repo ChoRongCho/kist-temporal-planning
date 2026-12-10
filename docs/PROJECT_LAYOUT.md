@@ -42,7 +42,7 @@
 
 ## run/ 정리
 
-`run/`에는 Offline, MDP, POMDP 실행 스크립트와 TP-MCTS 빌드 스크립트가 있다. PO 재생에는 `run_pomdp.sh --replay`를 사용한다.
+`run/`에는 Offline, MDP, POMDP 실행 스크립트와 60개 MDP 상황을 비교하는 `run_debug_60.sh`가 있다. PO 재생에는 `run_pomdp.sh --replay`를 사용한다. TP-MCTS 빌드 스크립트는 [플래너의 tools 폴더](../code/01_tp_mcts/tools/build_tp_mcts_cpp.sh)에 둔다.
 
 ## 2026-11-25 실행 스크립트 이름
 
@@ -54,7 +54,7 @@
 | `run/run_tp_mcts_fo.sh` | `run/run_mdp.sh` | TP-MCTS, `02_mdp` |
 | `run/run_po.sh` | `run/run_pomdp.sh` | POMCP, `03_pomdp` |
 
-과거 연구노트·실험 기록의 이전 이름은 이 표로 해석한다. `build_tp_mcts_cpp.sh`는 빌드 도우미다.
+과거 연구노트·실험 기록의 이전 이름은 이 표로 해석한다. 이전의 `run/build_tp_mcts_cpp.sh`는 `code/01_tp_mcts/tools/build_tp_mcts_cpp.sh`로 이동했다.
 
 ## 2026-12-03 C++ 플래너 폴더
 
