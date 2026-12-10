@@ -70,7 +70,11 @@ MDP의 PTRPG는 벤치마크에 명시된 전체 종료 시각을 사용한다. 
 
 [고정 prefix와 상황](tools/decision_cases.json)을 재생해 도메인당 10개, 총 60개 state/STN을 만든다. Prob Match Cellar는 수리 실패와 다른 성냥을 사용하는 분기를 포함하기 위해 p2, 나머지는 p1을 사용한다. Prefix의 각 행은 native action ID, 이벤트 시각, 전이 seed 순이다. `cases.json`에는 action 이름을 포함한 prefix, state, STN 및 root 후보가 저장된다.
 
-기본 설정은 현행 휴리스틱 13개, seed 1, decision당 128 MCTS iterations, depth 40, UCT 10, discount 0.95, `rootInterval`이다. `--selection avg`와 `--selection rootIntervalConditional`도 선택할 수 있다. 모든 휴리스틱은 같은 root 후보에서 시작한다. 확률 전이와 휴리스틱에 따라 실제 탐색 경로와 샘플링한 leaf는 달라질 수 있다. 원본 OPTIC과 TIL-Relaxed는 각 reference binary를 사용하며 지원 범위를 벗어난 조합에는 사유를 기록한다. 과거 구현을 비교하려면 명시적으로 `legacy:optic`과 같은 등록 이름을 선택한다.
+기본 설정은 [run_debug_60.sh](../../run/run_debug_60.sh) 상단에서 바꾼다. `BENCHMARKS=("all")`과 `CASES=()`는 60개 상황을 선택한다. `HEURISTIC=("all")`은 문헌 기반 평가 8개와 프로젝트 변형·대조군 5개를 선택한다. 명령행에 지정한 값이 상단 설정보다 우선한다.
+
+기본값은 seed 1, decision당 128 MCTS iterations, depth 40, UCT 10, discount 0.95, `rootInterval`이다. `avg`와 `rootIntervalConditional`도 선택할 수 있다. 모든 휴리스틱은 같은 root 후보에서 시작한다. 확률 전이와 휴리스틱에 따라 실제 탐색 경로와 샘플링한 leaf는 달라질 수 있다. 원본 OPTIC과 TIL-Relaxed는 각 reference binary를 사용하며 지원 범위를 벗어난 조합에는 사유를 기록한다. 과거 구현을 비교하려면 `legacy:optic`과 같은 등록 이름을 선택한다.
+
+`run_debug_60.sh`는 decision trace 형식을 실행 전에 확인한다. 사전 검사에 실패하면 실행할 서버에서 `./code/01_tp_mcts/tools/build_tp_mcts_cpp.sh`로 다시 빌드한다. `TP_MCTS_CPP_BINARY`를 설정했다면 그 경로가 새 바이너리를 가리키는지 확인한다.
 
 `results/tp_mcts_decision_debug/`의 새 폴더에서 `report.md`를 열면 상황별로 현재 state score, 첫 leaf score에서 첫 root return까지의 할인, 방문 수, 최종 점수의 분자·분모와 선택된 후보를 확인할 수 있다. `candidates.csv`는 후보별 비교에 사용한다. 각 휴리스틱의 `trace.jsonl`은 iteration별 root의 UCT, leaf 평가, backup, 시작 시각 구간별 합계를 담는다. 실제 decision에서 선택한 action을 환경에 적용하기 전에 종료한다.
 

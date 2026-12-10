@@ -92,7 +92,12 @@ class Benchmark:
 
 
 def decision_root(row):
-    return {key: row[key] for key in ('state', 'stn', 'previous_event')}
+    keys = ('state', 'stn', 'previous_event')
+    if any(key not in row for key in keys):
+        missing = ', '.join(key for key in keys if key not in row)
+        raise ValueError(f'Decision trace의 필수 필드가 없습니다 ({missing}). '
+                         './code/01_tp_mcts/tools/build_tp_mcts_cpp.sh로 다시 빌드하세요.')
+    return {key: row[key] for key in keys}
 
 
 def prepare_cases(benchmark, fixture, folder, indices):
@@ -352,7 +357,7 @@ def main():
     if (min(args.iterations, args.depth) < 1 or not 0 <= args.seed < 2**64 or not 0 <= args.discount <= 1 or
         not isfinite(args.exploration) or args.exploration < 0 or not isfinite(args.timeout) or args.timeout <= 0):
         parser.error('Invalid search iterations, depth, seed, discount, exploration or response timeout')
-    binary = probe_online_binary()
+    binary = probe_online_binary(decision_trace=True)
     args.results_dir.mkdir(parents=True, exist_ok=True)
     output = Path(tempfile.mkdtemp(prefix='decision_', dir=args.results_dir))
     write_json(output / 'settings.json', {**vars(args), 'heuristics': heuristics, 'benchmarks': names,
