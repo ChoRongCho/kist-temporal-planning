@@ -7,6 +7,7 @@ from functools import partial
 import json
 import os
 from pathlib import Path
+from random import SystemRandom
 import signal
 from statistics import mean
 import subprocess
@@ -76,7 +77,9 @@ def core_groups(cpu_ids, max_cores, cores_per_run, quota):
         available = min(available, quota)
     if available < cores_per_run:
         raise ValueError(f"배정 가능 코어 {available}개, 요청한 실험당 코어 {cores_per_run}개입니다.")
-    return [tuple(cpu_ids[i:i + cores_per_run]) for i in range(0, available - cores_per_run + 1, cores_per_run)]
+    core_count = available - available % cores_per_run
+    selected = SystemRandom().sample(cpu_ids, core_count)
+    return [tuple(selected[i:i + cores_per_run]) for i in range(0, core_count, cores_per_run)]
 
 
 def stop_workers(processes):
@@ -215,11 +218,11 @@ def write_selection_report(batch_dir, selections):
 
 def run():
     parser = argparse.ArgumentParser(prog="run/run_mdp.sh batch", allow_abbrev=False,
-                                     usage="%(prog)s [HEURISTIC ...] [--seeds 1-10] [--max-cores 20] [--cores-per-run 1] [worker options]",
+                                     usage="%(prog)s [HEURISTIC ...] [--seeds 1-10] [--max-cores 10] [--cores-per-run 1] [worker options]",
                                      description="같은 휴리스틱에서 도메인·instance·seed 조합을 병렬 실행합니다.",
                                      epilog="--cores-per-run (또는 --cpus), --benchmarks, --instances, --seeds, --steps는 MDP 실행 옵션입니다.")
     parser.add_argument("--output-prefix", type=Path, required=True)
-    parser.add_argument("--max-cores", type=int, default=20, help="배치 전체가 사용할 물리 코어 수의 상한")
+    parser.add_argument("--max-cores", type=int, default=10, help="배치 시작 시 무작위로 뽑을 물리 코어 수의 상한")
     parser.add_argument("--selections", nargs="+", choices=SELECTION_NAMES)
     parser.add_argument("--dry-run", action="store_true", help="실험 조합, 코어 배정과 최대 동시 실행 수를 출력합니다.")
     arguments = sys.argv[1:]
@@ -257,7 +260,7 @@ def run():
     print(f"사용 가능한 논리 CPU {len(allowed)}개 · 서로 다른 물리 코어 {len(cpus)}개"
           f" · CPU quota 기준 {str(quota) + '코어' if quota is not None else '제한 없음'}")
     print(f"배치 전체 상한 {args.max_cores}코어 · 실험당 {settings['cpus']}코어 · 최대 동시 실행 {len(groups)}건")
-    print("실험별로 배정할 CPU ID 묶음:", " ".join(str(list(group)) for group in groups), flush=True)
+    print("이번 실행에서 무작위로 뽑은 CPU ID 묶음:", " ".join(str(list(group)) for group in groups), flush=True)
     if args.dry_run:
         return 0
     os.sched_setaffinity(0, {cpu for group in groups for cpu in group})

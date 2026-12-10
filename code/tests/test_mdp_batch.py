@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from run_mdp_batch import core_groups, cpu_quota, physical_cpu_ids, run_heuristic
@@ -18,8 +19,14 @@ class MdpBatchTest(unittest.TestCase):
         for width, expected in ((1, 20), (2, 10), (3, 6)):
             groups = core_groups(cpus, 20, width, None)
             self.assertEqual(len(groups), expected)
-            self.assertEqual([cpu for group in groups for cpu in group], cpus[:expected * width])
-        self.assertEqual(core_groups(cpus, 20, 2, 5), [(8, 9), (10, 11)])
+            selected = {cpu for group in groups for cpu in group}
+            self.assertEqual(len(selected), expected * width)
+            self.assertLessEqual(selected, set(cpus))
+        with patch("run_mdp_batch.SystemRandom") as random:
+            sample = random.return_value.sample
+            sample.return_value = [68, 51, 23, 60]
+            self.assertEqual(core_groups(cpus, 20, 2, 5), [(68, 51), (23, 60)])
+            sample.assert_called_once_with(cpus, 4)
         with self.assertRaises(ValueError):
             core_groups(cpus[:1], 20, 2, None)
 

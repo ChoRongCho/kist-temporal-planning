@@ -61,7 +61,7 @@ MDP의 PTRPG는 벤치마크에 명시된 전체 종료 시각을 사용한다. 
 
 ### 서버에서 MDP 실험 병렬 실행
 
-`batch`에서 실험 1건은 한 휴리스틱으로 한 도메인의 한 instance를 한 seed에서 푸는 단위다. 기본은 실험당 물리 코어 1개, 전체 상한 20개다. 아래 설정에서는 휴리스틱 하나당 60건을 실행한다. 코어가 빌 때마다 다음 실험을 시작하고, 60건을 마치면 다음 휴리스틱으로 넘어간다.
+`batch`에서 실험 1건은 한 휴리스틱으로 한 도메인의 한 instance를 한 seed에서 푸는 단위다. 기본은 실험당 물리 코어 1개, 전체 상한 10개다. 아래 설정에서는 휴리스틱 하나당 60건을 실행한다. 코어가 빌 때마다 다음 실험을 시작하고, 60건을 마치면 다음 휴리스틱으로 넘어간다.
 
 ```bash
 ./run/run_mdp.sh batch all --seeds 1-10 --dry-run
@@ -70,7 +70,7 @@ MDP의 PTRPG는 벤치마크에 명시된 전체 종료 시각을 사용한다. 
 ./run/run_mdp.sh batch ptrpg --selections avg rootIntervalConditional
 ```
 
-`--dry-run`은 서버에서 사용할 CPU ID와 동시 실행 수를 보여 준다. Linux CPU affinity로 허용된 CPU 중 같은 물리 코어의 논리 CPU는 하나만 선택한다. `--max-cores`와 cgroup CPU quota도 적용한다. 물리 코어 20개를 배정할 수 있으면 `--cores-per-run 1`은 최대 20건, `--cores-per-run 2`는 최대 10건이다. 스크립트 상단의 기본값은 각각 `BATCH_MAX_CORES`와 `COMPARE_CPU_CORES`에서 바꿀 수 있다. Docker에서 코어 20개를 허용하려면 `TEMPORAL_DOCKER_CPUS=20 ./run_docker.sh ./run/run_mdp.sh batch all --seeds 1-10`을 사용한다.
+배치 시작 시 Linux CPU affinity가 허용하는 물리 코어 중에서 중복 없이 무작위로 뽑는다. CPU 표본은 배치 내에서 재사용하며, 실험 seed와 별도로 뽑는다. `--dry-run`은 해당 호출에서 뽑은 CPU ID와 동시 실행 수를 출력한다. 실제 배치 호출에서 독립적으로 다시 뽑는다. `--max-cores`와 cgroup CPU quota도 적용한다. 물리 코어 10개를 배정할 수 있으면 `--cores-per-run 1`은 최대 10건, `--cores-per-run 2`는 최대 5건이다. 스크립트 상단의 기본값은 각각 `BATCH_MAX_CORES`와 `COMPARE_CPU_CORES`에서 바꿀 수 있다. Docker에서 코어 10개를 허용하려면 `TEMPORAL_DOCKER_CPUS=10 ./run_docker.sh ./run/run_mdp.sh batch all --seeds 1-10`을 사용한다.
 
 배치의 CPU 배정은 `cpu_allocation.json`에 기록한다. 각 `seed<N>/<heuristic>/`의 `run.log`에는 실험별 CPU ID와 로그 경로가, `summary.json`에는 같은 seed의 결과가 모인다. 도메인별 탐색량은 `search_volume.md`에, `--selections`로 요청한 선택 방식 비교는 `selection_comparison.md`에 기록한다.
 

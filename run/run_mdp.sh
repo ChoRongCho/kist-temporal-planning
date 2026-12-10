@@ -20,8 +20,8 @@ NATIVE_TRACE=0
 COMPARE_BENCHMARKS=(all)
 COMPARE_SEARCH_TIME=5
 COMPARE_DECISION_LIMIT=10
-COMPARE_CPU_CORES=1 # 실험 1건에 배정할 코어 수. batch에서 2로 두면 20코어로 최대 10건 실행
-BATCH_MAX_CORES=20  # batch 전체가 사용할 물리 코어 수의 상한
+COMPARE_CPU_CORES=1 # 실험 1건에 배정할 물리 코어 수
+BATCH_MAX_CORES=10  # 배치 시작 시 무작위로 뽑을 물리 코어 수의 상한
 # ======================
 set -euo pipefail
 project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -34,7 +34,7 @@ case ${1:-} in
 ./run/run_mdp.sh [--benchmarks 3 --instances p1 --heuristics all --seeds 1-10] [--dry-run]
 ./run/run_mdp.sh --list
 ./run/run_mdp.sh [mdp|pddl] [all|paper|variants|legacy|휴리스틱 ...] [--seeds random] [--dry-run]
-./run/run_mdp.sh batch all --seeds 1-10 [--max-cores 20] [--cores-per-run 1] [--dry-run]
+./run/run_mdp.sh batch all --seeds 1-10 [--max-cores 10] [--cores-per-run 1] [--dry-run]
 ./run/run_mdp.sh batch ptrpg --seeds 2-10 --selections avg rootIntervalConditional
 
 모든 모드가 상단 HEURISTIC과 SEED 배열을 읽습니다. 명령행에서 지정한 값이 우선합니다.
