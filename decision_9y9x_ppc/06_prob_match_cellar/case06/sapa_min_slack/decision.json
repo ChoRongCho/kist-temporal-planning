@@ -1,0 +1,278 @@
+{
+  "heuristic": "sapa_min_slack",
+  "root_evaluation": {
+    "raw": 4,
+    "score": 0.2,
+    "components": {
+      "sapa_min_slack": 4.0
+    },
+    "scenario_seed": 7974649412816854540,
+    "trace_details": {
+      "event": "sapa_min_slack_replay_end",
+      "raw_h": 4,
+      "prefix_events": 5,
+      "value": 0.2,
+      "scenario_seed": 7974649412816854540,
+      "components": {
+        "sapa_min_slack": 4
+      }
+    }
+  },
+  "status": "selected",
+  "selected": {
+    "id": 2,
+    "selected": true,
+    "visits": 43,
+    "first_sample": {
+      "iteration": 2,
+      "leaf": {
+        "type": "heuristic",
+        "depth": 1,
+        "node": 3,
+        "state_sha256": "243798affda4603465818ec8005bdabc426eca7c4d68f7869510f5dbd47a6289",
+        "score": 0.2,
+        "evaluation": {
+          "event": "sapa_min_slack_replay_end",
+          "raw_h": 4,
+          "prefix_events": 6,
+          "value": 0.2,
+          "scenario_seed": 15647117940091119157,
+          "components": {
+            "sapa_min_slack": 4
+          }
+        }
+      },
+      "discount_steps": 1,
+      "root_return": 0.19,
+      "root_time_bounds": [
+        {
+          "value": 4,
+          "kind": "fraction",
+          "exact": "4"
+        },
+        {
+          "value": 5,
+          "kind": "fraction",
+          "exact": "5"
+        }
+      ]
+    },
+    "leaf_evaluations": 9,
+    "leaf_score_mean": 0.2296296296296296,
+    "root_return_mean": 0.3611247335271317,
+    "numerator": 15.52836354166666,
+    "denominator": 43,
+    "final_score": 0.36112473352713165,
+    "best_lower": 4,
+    "best_upper": 5,
+    "intervals": [
+      {
+        "lower": {
+          "value": 4,
+          "kind": "fraction",
+          "exact": "4"
+        },
+        "upper": {
+          "value": 5,
+          "kind": "fraction",
+          "exact": "5"
+        },
+        "sum": 15.52836354166666
+      }
+    ],
+    "action": "start_light_match_m1"
+  },
+  "iterations": 128,
+  "native_search_seconds": 0.033130108,
+  "candidates": [
+    {
+      "id": 1,
+      "selected": false,
+      "visits": 43,
+      "first_sample": {
+        "iteration": 1,
+        "leaf": {
+          "type": "heuristic",
+          "depth": 1,
+          "node": 2,
+          "state_sha256": "70f1d0d1d539685090657f19eabeb36f3ee7d560520aab53522bb89310452ef3",
+          "score": 0.25,
+          "evaluation": {
+            "event": "sapa_min_slack_replay_end",
+            "raw_h": 3,
+            "prefix_events": 6,
+            "value": 0.25,
+            "scenario_seed": 7974649412816854540,
+            "components": {
+              "sapa_min_slack": 3
+            }
+          }
+        },
+        "discount_steps": 1,
+        "root_return": 0.2375,
+        "root_time_bounds": [
+          {
+            "value": 5,
+            "kind": "fraction",
+            "exact": "5"
+          },
+          {
+            "value": 5,
+            "kind": "fraction",
+            "exact": "5"
+          }
+        ]
+      },
+      "leaf_evaluations": 8,
+      "leaf_score_mean": 0.15625,
+      "root_return_mean": 0.3004833430232558,
+      "numerator": 12.920783749999998,
+      "denominator": 43,
+      "final_score": 0.3004833430232558,
+      "best_lower": 5,
+      "best_upper": 5,
+      "intervals": [
+        {
+          "lower": {
+            "value": 5,
+            "kind": "fraction",
+            "exact": "5"
+          },
+          "upper": {
+            "value": 5,
+            "kind": "fraction",
+            "exact": "5"
+          },
+          "sum": 12.920783749999998
+        }
+      ],
+      "action": "end_light_match_m0"
+    },
+    {
+      "id": 2,
+      "selected": true,
+      "visits": 43,
+      "first_sample": {
+        "iteration": 2,
+        "leaf": {
+          "type": "heuristic",
+          "depth": 1,
+          "node": 3,
+          "state_sha256": "243798affda4603465818ec8005bdabc426eca7c4d68f7869510f5dbd47a6289",
+          "score": 0.2,
+          "evaluation": {
+            "event": "sapa_min_slack_replay_end",
+            "raw_h": 4,
+            "prefix_events": 6,
+            "value": 0.2,
+            "scenario_seed": 15647117940091119157,
+            "components": {
+              "sapa_min_slack": 4
+            }
+          }
+        },
+        "discount_steps": 1,
+        "root_return": 0.19,
+        "root_time_bounds": [
+          {
+            "value": 4,
+            "kind": "fraction",
+            "exact": "4"
+          },
+          {
+            "value": 5,
+            "kind": "fraction",
+            "exact": "5"
+          }
+        ]
+      },
+      "leaf_evaluations": 9,
+      "leaf_score_mean": 0.2296296296296296,
+      "root_return_mean": 0.3611247335271317,
+      "numerator": 15.52836354166666,
+      "denominator": 43,
+      "final_score": 0.36112473352713165,
+      "best_lower": 4,
+      "best_upper": 5,
+      "intervals": [
+        {
+          "lower": {
+            "value": 4,
+            "kind": "fraction",
+            "exact": "4"
+          },
+          "upper": {
+            "value": 5,
+            "kind": "fraction",
+            "exact": "5"
+          },
+          "sum": 15.52836354166666
+        }
+      ],
+      "action": "start_light_match_m1"
+    },
+    {
+      "id": 6,
+      "selected": false,
+      "visits": 42,
+      "first_sample": {
+        "iteration": 3,
+        "leaf": {
+          "type": "heuristic",
+          "depth": 1,
+          "node": 4,
+          "state_sha256": "2885de40364a38d554df14489bc4babf26175ab0316d619b9fbfe80268baf44e",
+          "score": 0.3333333333333333,
+          "evaluation": {
+            "event": "sapa_min_slack_replay_end",
+            "raw_h": 2,
+            "prefix_events": 6,
+            "value": 0.3333333333333333,
+            "scenario_seed": 5144070181580828397,
+            "components": {
+              "sapa_min_slack": 2
+            }
+          }
+        },
+        "discount_steps": 1,
+        "root_return": 0.31666666666666665,
+        "root_time_bounds": [
+          {
+            "value": 4,
+            "kind": "fraction",
+            "exact": "4"
+          },
+          {
+            "value": 5,
+            "kind": "fraction",
+            "exact": "5"
+          }
+        ]
+      },
+      "leaf_evaluations": 2,
+      "leaf_score_mean": 0.26666666666666666,
+      "root_return_mean": 0.011837301587301587,
+      "numerator": 0.49716666666666665,
+      "denominator": 42,
+      "final_score": 0.011837301587301587,
+      "best_lower": 4,
+      "best_upper": 5,
+      "intervals": [
+        {
+          "lower": {
+            "value": 4,
+            "kind": "fraction",
+            "exact": "4"
+          },
+          "upper": {
+            "value": 5,
+            "kind": "fraction",
+            "exact": "5"
+          },
+          "sum": 0.49716666666666665
+        }
+      ],
+      "action": "start_mend_fuse_m0_f1"
+    }
+  ]
+}

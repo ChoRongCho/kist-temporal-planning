@@ -1,0 +1,853 @@
+{
+  "heuristic": "sapa_min_slack",
+  "root_evaluation": {
+    "raw": 485,
+    "score": 0.00205761316872428,
+    "components": {
+      "sapa_min_slack": 485.0
+    },
+    "scenario_seed": 7974649412816854540,
+    "trace_details": {
+      "event": "sapa_min_slack_replay_end",
+      "raw_h": 485,
+      "prefix_events": 9,
+      "value": 0.00205761316872428,
+      "scenario_seed": 7974649412816854540,
+      "components": {
+        "sapa_min_slack": 485
+      }
+    }
+  },
+  "status": "selected",
+  "selected": {
+    "id": 6,
+    "selected": true,
+    "visits": 16,
+    "first_sample": {
+      "iteration": 1,
+      "leaf": {
+        "type": "heuristic",
+        "depth": 1,
+        "node": 2,
+        "state_sha256": "290d846e715bccb188857270f01f02a5124771dacb32db51d87635ee864d7c0d",
+        "score": 0.00205761316872428,
+        "evaluation": {
+          "event": "sapa_min_slack_replay_end",
+          "raw_h": 485,
+          "prefix_events": 10,
+          "value": 0.00205761316872428,
+          "scenario_seed": 7974649412816854540,
+          "components": {
+            "sapa_min_slack": 485
+          }
+        }
+      },
+      "discount_steps": 1,
+      "root_return": 0.001954732510288066,
+      "root_time_bounds": [
+        {
+          "value": 115,
+          "kind": "fraction",
+          "exact": "115"
+        },
+        {
+          "value": 600,
+          "kind": "fraction",
+          "exact": "600"
+        }
+      ]
+    },
+    "leaf_evaluations": 16,
+    "leaf_score_mean": 0.0008300430966329557,
+    "root_return_mean": 0.0007192010366663585,
+    "numerator": 0.011507216586661735,
+    "denominator": 16,
+    "final_score": 0.0007192010366663585,
+    "best_lower": 575,
+    "best_upper": 575,
+    "intervals": [
+      {
+        "lower": {
+          "value": 115,
+          "kind": "fraction",
+          "exact": "115"
+        },
+        "upper": {
+          "value": 550,
+          "kind": "fraction",
+          "exact": "550"
+        },
+        "sum": 0.007150052214888929
+      },
+      {
+        "lower": {
+          "value": 550.001,
+          "kind": "float",
+          "exact": "2418929979153711/4398046511104"
+        },
+        "upper": {
+          "value": 574.999,
+          "kind": "float",
+          "exact": "2528872345838289/4398046511104"
+        },
+        "sum": 0.007150052214888929
+      },
+      {
+        "lower": {
+          "value": 575,
+          "kind": "fraction",
+          "exact": "575"
+        },
+        "upper": {
+          "value": 575,
+          "kind": "fraction",
+          "exact": "575"
+        },
+        "sum": 0.011507216586661735
+      },
+      {
+        "lower": {
+          "value": 575.001,
+          "kind": "float",
+          "exact": "2528881141931311/4398046511104"
+        },
+        "upper": {
+          "value": 600,
+          "kind": "fraction",
+          "exact": "600"
+        },
+        "sum": 0.006311896882060871
+      }
+    ],
+    "action": "start:navigate row1 depot"
+  },
+  "iterations": 128,
+  "native_search_seconds": 2.958815496,
+  "candidates": [
+    {
+      "id": 6,
+      "selected": true,
+      "visits": 16,
+      "first_sample": {
+        "iteration": 1,
+        "leaf": {
+          "type": "heuristic",
+          "depth": 1,
+          "node": 2,
+          "state_sha256": "290d846e715bccb188857270f01f02a5124771dacb32db51d87635ee864d7c0d",
+          "score": 0.00205761316872428,
+          "evaluation": {
+            "event": "sapa_min_slack_replay_end",
+            "raw_h": 485,
+            "prefix_events": 10,
+            "value": 0.00205761316872428,
+            "scenario_seed": 7974649412816854540,
+            "components": {
+              "sapa_min_slack": 485
+            }
+          }
+        },
+        "discount_steps": 1,
+        "root_return": 0.001954732510288066,
+        "root_time_bounds": [
+          {
+            "value": 115,
+            "kind": "fraction",
+            "exact": "115"
+          },
+          {
+            "value": 600,
+            "kind": "fraction",
+            "exact": "600"
+          }
+        ]
+      },
+      "leaf_evaluations": 16,
+      "leaf_score_mean": 0.0008300430966329557,
+      "root_return_mean": 0.0007192010366663585,
+      "numerator": 0.011507216586661735,
+      "denominator": 16,
+      "final_score": 0.0007192010366663585,
+      "best_lower": 575,
+      "best_upper": 575,
+      "intervals": [
+        {
+          "lower": {
+            "value": 115,
+            "kind": "fraction",
+            "exact": "115"
+          },
+          "upper": {
+            "value": 550,
+            "kind": "fraction",
+            "exact": "550"
+          },
+          "sum": 0.007150052214888929
+        },
+        {
+          "lower": {
+            "value": 550.001,
+            "kind": "float",
+            "exact": "2418929979153711/4398046511104"
+          },
+          "upper": {
+            "value": 574.999,
+            "kind": "float",
+            "exact": "2528872345838289/4398046511104"
+          },
+          "sum": 0.007150052214888929
+        },
+        {
+          "lower": {
+            "value": 575,
+            "kind": "fraction",
+            "exact": "575"
+          },
+          "upper": {
+            "value": 575,
+            "kind": "fraction",
+            "exact": "575"
+          },
+          "sum": 0.011507216586661735
+        },
+        {
+          "lower": {
+            "value": 575.001,
+            "kind": "float",
+            "exact": "2528881141931311/4398046511104"
+          },
+          "upper": {
+            "value": 600,
+            "kind": "fraction",
+            "exact": "600"
+          },
+          "sum": 0.006311896882060871
+        }
+      ],
+      "action": "start:navigate row1 depot"
+    },
+    {
+      "id": 8,
+      "selected": false,
+      "visits": 16,
+      "first_sample": {
+        "iteration": 2,
+        "leaf": {
+          "type": "heuristic",
+          "depth": 1,
+          "node": 3,
+          "state_sha256": "b1b5d8c3596bc37843d9ead96ede3c01e4414bb7472ce81d4c7b4fbeab0152e2",
+          "score": 0,
+          "evaluation": {
+            "event": "sapa_min_slack_replay_end",
+            "raw_h": null,
+            "prefix_events": 10,
+            "value": 0,
+            "scenario_seed": 15647117940091119157,
+            "components": {
+              "sapa_min_slack": null
+            }
+          }
+        },
+        "discount_steps": 1,
+        "root_return": 0,
+        "root_time_bounds": [
+          {
+            "value": 115,
+            "kind": "fraction",
+            "exact": "115"
+          },
+          {
+            "value": 600,
+            "kind": "fraction",
+            "exact": "600"
+          }
+        ]
+      },
+      "leaf_evaluations": 16,
+      "leaf_score_mean": 0.00045829428653566855,
+      "root_return_mean": 0.00039443635198914656,
+      "numerator": 0.006310981631826345,
+      "denominator": 16,
+      "final_score": 0.00039443635198914656,
+      "best_lower": 575,
+      "best_upper": 575,
+      "intervals": [
+        {
+          "lower": {
+            "value": 115,
+            "kind": "fraction",
+            "exact": "115"
+          },
+          "upper": {
+            "value": 574.999,
+            "kind": "float",
+            "exact": "2528872345838289/4398046511104"
+          },
+          "sum": 0.0019577006507592192
+        },
+        {
+          "lower": {
+            "value": 575,
+            "kind": "fraction",
+            "exact": "575"
+          },
+          "upper": {
+            "value": 575,
+            "kind": "fraction",
+            "exact": "575"
+          },
+          "sum": 0.006310981631826345
+        },
+        {
+          "lower": {
+            "value": 575.001,
+            "kind": "float",
+            "exact": "2528881141931311/4398046511104"
+          },
+          "upper": {
+            "value": 600,
+            "kind": "fraction",
+            "exact": "600"
+          },
+          "sum": 0.004353280981067125
+        }
+      ],
+      "action": "start:navigate row1 row2"
+    },
+    {
+      "id": 10,
+      "selected": false,
+      "visits": 16,
+      "first_sample": {
+        "iteration": 3,
+        "leaf": {
+          "type": "heuristic",
+          "depth": 1,
+          "node": 4,
+          "state_sha256": "97812b4702cd2a46d6985b8369c935ed827908af6147711f95071ee9fb73b09b",
+          "score": 0,
+          "evaluation": {
+            "event": "sapa_min_slack_replay_end",
+            "raw_h": null,
+            "prefix_events": 10,
+            "value": 0,
+            "scenario_seed": 5144070181580828397,
+            "components": {
+              "sapa_min_slack": null
+            }
+          }
+        },
+        "discount_steps": 1,
+        "root_return": 0,
+        "root_time_bounds": [
+          {
+            "value": 115,
+            "kind": "fraction",
+            "exact": "115"
+          },
+          {
+            "value": 600,
+            "kind": "fraction",
+            "exact": "600"
+          }
+        ]
+      },
+      "leaf_evaluations": 16,
+      "leaf_score_mean": 0.0004957327377219183,
+      "root_return_mean": 0.00041420086347404946,
+      "numerator": 0.005225309770834362,
+      "denominator": 16,
+      "final_score": 0.0003265818606771476,
+      "best_lower": 115,
+      "best_upper": 545,
+      "intervals": [
+        {
+          "lower": {
+            "value": 115,
+            "kind": "fraction",
+            "exact": "115"
+          },
+          "upper": {
+            "value": 545,
+            "kind": "fraction",
+            "exact": "545"
+          },
+          "sum": 0.005225309770834362
+        },
+        {
+          "lower": {
+            "value": 545.001,
+            "kind": "float",
+            "exact": "2396939746598191/4398046511104"
+          },
+          "upper": {
+            "value": 574.999,
+            "kind": "float",
+            "exact": "2528872345838289/4398046511104"
+          },
+          "sum": 0.0033355040863796057
+        },
+        {
+          "lower": {
+            "value": 575,
+            "kind": "fraction",
+            "exact": "575"
+          },
+          "upper": {
+            "value": 575,
+            "kind": "fraction",
+            "exact": "575"
+          },
+          "sum": 0.004737408131130036
+        },
+        {
+          "lower": {
+            "value": 575.001,
+            "kind": "float",
+            "exact": "2528881141931311/4398046511104"
+          },
+          "upper": {
+            "value": 600,
+            "kind": "fraction",
+            "exact": "600"
+          },
+          "sum": 0.0014019040447504302
+        }
+      ],
+      "action": "start:navigate row1 packing"
+    },
+    {
+      "id": 316,
+      "selected": false,
+      "visits": 16,
+      "first_sample": {
+        "iteration": 4,
+        "leaf": {
+          "type": "heuristic",
+          "depth": 1,
+          "node": 5,
+          "state_sha256": "63f00cd187b0033d205bdf3a3e5a3b13533f38563ff657db3be9dc2b844e1841",
+          "score": 0,
+          "evaluation": {
+            "event": "sapa_min_slack_replay_end",
+            "raw_h": null,
+            "prefix_events": 10,
+            "value": 0,
+            "scenario_seed": 14642528628099660985,
+            "components": {
+              "sapa_min_slack": null
+            }
+          }
+        },
+        "discount_steps": 1,
+        "root_return": 0,
+        "root_time_bounds": [
+          {
+            "value": 115,
+            "kind": "fraction",
+            "exact": "115"
+          },
+          {
+            "value": 600,
+            "kind": "fraction",
+            "exact": "600"
+          }
+        ]
+      },
+      "leaf_evaluations": 16,
+      "leaf_score_mean": 0.00045978085273424527,
+      "root_return_mean": 0.0003716081289443488,
+      "numerator": 0.005945730063109581,
+      "denominator": 16,
+      "final_score": 0.0003716081289443488,
+      "best_lower": 570,
+      "best_upper": 570,
+      "intervals": [
+        {
+          "lower": {
+            "value": 115,
+            "kind": "fraction",
+            "exact": "115"
+          },
+          "upper": {
+            "value": 540,
+            "kind": "fraction",
+            "exact": "540"
+          },
+          "sum": 0.001880208333333333
+        },
+        {
+          "lower": {
+            "value": 540.001,
+            "kind": "float",
+            "exact": "2374949514042671/4398046511104"
+          },
+          "upper": {
+            "value": 569.999,
+            "kind": "float",
+            "exact": "2506882113282769/4398046511104"
+          },
+          "sum": 0.001880208333333333
+        },
+        {
+          "lower": {
+            "value": 570,
+            "kind": "fraction",
+            "exact": "570"
+          },
+          "upper": {
+            "value": 570,
+            "kind": "fraction",
+            "exact": "570"
+          },
+          "sum": 0.005945730063109581
+        },
+        {
+          "lower": {
+            "value": 570.001,
+            "kind": "float",
+            "exact": "2506890909375791/4398046511104"
+          },
+          "upper": {
+            "value": 600,
+            "kind": "fraction",
+            "exact": "600"
+          },
+          "sum": 0.004065521729776247
+        }
+      ],
+      "action": "start:unload_basket basket1"
+    },
+    {
+      "id": 614,
+      "selected": false,
+      "visits": 16,
+      "first_sample": {
+        "iteration": 5,
+        "leaf": {
+          "type": "heuristic",
+          "depth": 1,
+          "node": 6,
+          "state_sha256": "8747291685e662a48a5493484b5114f70f4c1dacfebcb434cc6256681b9c7894",
+          "score": 0,
+          "evaluation": {
+            "event": "sapa_min_slack_replay_end",
+            "raw_h": null,
+            "prefix_events": 10,
+            "value": 0,
+            "scenario_seed": 12656115168255954227,
+            "components": {
+              "sapa_min_slack": null
+            }
+          }
+        },
+        "discount_steps": 1,
+        "root_return": 0,
+        "root_time_bounds": [
+          {
+            "value": 115,
+            "kind": "fraction",
+            "exact": "115"
+          },
+          {
+            "value": 600,
+            "kind": "fraction",
+            "exact": "600"
+          }
+        ]
+      },
+      "leaf_evaluations": 16,
+      "leaf_score_mean": 0.0007316752251034836,
+      "root_return_mean": 0.0006275627580422042,
+      "numerator": 0.010041004128675266,
+      "denominator": 16,
+      "final_score": 0.0006275627580422041,
+      "best_lower": 598,
+      "best_upper": 598,
+      "intervals": [
+        {
+          "lower": {
+            "value": 115,
+            "kind": "fraction",
+            "exact": "115"
+          },
+          "upper": {
+            "value": 597.999,
+            "kind": "float",
+            "exact": "2630027415593681/4398046511104"
+          },
+          "sum": 0.007085743801652892
+        },
+        {
+          "lower": {
+            "value": 598,
+            "kind": "fraction",
+            "exact": "598"
+          },
+          "upper": {
+            "value": 598,
+            "kind": "fraction",
+            "exact": "598"
+          },
+          "sum": 0.010041004128675266
+        },
+        {
+          "lower": {
+            "value": 598.001,
+            "kind": "float",
+            "exact": "2630036211686703/4398046511104"
+          },
+          "upper": {
+            "value": 600,
+            "kind": "fraction",
+            "exact": "600"
+          },
+          "sum": 0.002955260327022375
+        }
+      ],
+      "action": "start:inspect_ripeness t01 row1"
+    },
+    {
+      "id": 616,
+      "selected": false,
+      "visits": 16,
+      "first_sample": {
+        "iteration": 6,
+        "leaf": {
+          "type": "heuristic",
+          "depth": 1,
+          "node": 7,
+          "state_sha256": "9cfade4f26f80a9f6c5b14540d27db41c1b09c4ab251ced10e90566e4b0803e3",
+          "score": 0,
+          "evaluation": {
+            "event": "sapa_min_slack_replay_end",
+            "raw_h": null,
+            "prefix_events": 10,
+            "value": 0,
+            "scenario_seed": 11575702766726537854,
+            "components": {
+              "sapa_min_slack": null
+            }
+          }
+        },
+        "discount_steps": 1,
+        "root_return": 0,
+        "root_time_bounds": [
+          {
+            "value": 115,
+            "kind": "fraction",
+            "exact": "115"
+          },
+          {
+            "value": 600,
+            "kind": "fraction",
+            "exact": "600"
+          }
+        ]
+      },
+      "leaf_evaluations": 16,
+      "leaf_score_mean": 0.0004734107622935662,
+      "root_return_mean": 0.0004119603561827001,
+      "numerator": 0.006591365698923201,
+      "denominator": 16,
+      "final_score": 0.00041196035618270004,
+      "best_lower": 598,
+      "best_upper": 598,
+      "intervals": [
+        {
+          "lower": {
+            "value": 115,
+            "kind": "fraction",
+            "exact": "115"
+          },
+          "upper": {
+            "value": 597.999,
+            "kind": "float",
+            "exact": "2630027415593681/4398046511104"
+          },
+          "sum": 0.0036361053719008263
+        },
+        {
+          "lower": {
+            "value": 598,
+            "kind": "fraction",
+            "exact": "598"
+          },
+          "upper": {
+            "value": 598,
+            "kind": "fraction",
+            "exact": "598"
+          },
+          "sum": 0.006591365698923201
+        },
+        {
+          "lower": {
+            "value": 598.001,
+            "kind": "float",
+            "exact": "2630036211686703/4398046511104"
+          },
+          "upper": {
+            "value": 600,
+            "kind": "fraction",
+            "exact": "600"
+          },
+          "sum": 0.002955260327022375
+        }
+      ],
+      "action": "start:inspect_ripeness t02 row1"
+    },
+    {
+      "id": 618,
+      "selected": false,
+      "visits": 16,
+      "first_sample": {
+        "iteration": 7,
+        "leaf": {
+          "type": "heuristic",
+          "depth": 1,
+          "node": 8,
+          "state_sha256": "7d27037a43a4628a0eba568eec41eed923e5ca4cf3a0dac789d0d936b26cc471",
+          "score": 0.00205761316872428,
+          "evaluation": {
+            "event": "sapa_min_slack_replay_end",
+            "raw_h": 485,
+            "prefix_events": 10,
+            "value": 0.00205761316872428,
+            "scenario_seed": 15463674282179213244,
+            "components": {
+              "sapa_min_slack": 485
+            }
+          }
+        },
+        "discount_steps": 1,
+        "root_return": 0.001954732510288066,
+        "root_time_bounds": [
+          {
+            "value": 115,
+            "kind": "fraction",
+            "exact": "115"
+          },
+          {
+            "value": 600,
+            "kind": "fraction",
+            "exact": "600"
+          }
+        ]
+      },
+      "leaf_evaluations": 16,
+      "leaf_score_mean": 0.00045132027227074085,
+      "root_return_mean": 0.0003850277902837098,
+      "numerator": 0.006160444644539357,
+      "denominator": 16,
+      "final_score": 0.0003850277902837098,
+      "best_lower": 598,
+      "best_upper": 598,
+      "intervals": [
+        {
+          "lower": {
+            "value": 115,
+            "kind": "fraction",
+            "exact": "115"
+          },
+          "upper": {
+            "value": 597.999,
+            "kind": "float",
+            "exact": "2630027415593681/4398046511104"
+          },
+          "sum": 0.001954732510288066
+        },
+        {
+          "lower": {
+            "value": 598,
+            "kind": "fraction",
+            "exact": "598"
+          },
+          "upper": {
+            "value": 598,
+            "kind": "fraction",
+            "exact": "598"
+          },
+          "sum": 0.006160444644539357
+        },
+        {
+          "lower": {
+            "value": 598.001,
+            "kind": "float",
+            "exact": "2630036211686703/4398046511104"
+          },
+          "upper": {
+            "value": 600,
+            "kind": "fraction",
+            "exact": "600"
+          },
+          "sum": 0.006160444644539357
+        }
+      ],
+      "action": "start:inspect_ripeness t03 row1"
+    },
+    {
+      "id": 667,
+      "selected": false,
+      "visits": 16,
+      "first_sample": {
+        "iteration": 8,
+        "leaf": {
+          "type": "heuristic",
+          "depth": 1,
+          "node": 9,
+          "state_sha256": "38f6697f60000c8c29287fd6cbce92b9a504bc7744baa6a1fd9cf0063e37da6a",
+          "score": 0,
+          "evaluation": {
+            "event": "sapa_min_slack_replay_end",
+            "raw_h": null,
+            "prefix_events": 10,
+            "value": 0,
+            "scenario_seed": 6607703392093792988,
+            "components": {
+              "sapa_min_slack": null
+            }
+          }
+        },
+        "discount_steps": 1,
+        "root_return": 0,
+        "root_time_bounds": [
+          {
+            "value": 600,
+            "kind": "fraction",
+            "exact": "600"
+          },
+          {
+            "value": 600,
+            "kind": "fraction",
+            "exact": "600"
+          }
+        ]
+      },
+      "leaf_evaluations": 16,
+      "leaf_score_mean": 0.0005378657487091223,
+      "root_return_mean": 0.00047086112306368326,
+      "numerator": 0.007533777969018932,
+      "denominator": 16,
+      "final_score": 0.00047086112306368326,
+      "best_lower": 600,
+      "best_upper": 600,
+      "intervals": [
+        {
+          "lower": {
+            "value": 600,
+            "kind": "fraction",
+            "exact": "600"
+          },
+          "upper": {
+            "value": 600,
+            "kind": "fraction",
+            "exact": "600"
+          },
+          "sum": 0.007533777969018932
+        }
+      ],
+      "action": "end:__calendar_600"
+    }
+  ]
+}

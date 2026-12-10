@@ -1,0 +1,129 @@
+{
+  "heuristic": "variant:optic_length_x_sapa_slack",
+  "root_evaluation": {
+    "raw": null,
+    "score": 0,
+    "components": {
+      "optic": null,
+      "sapa_min_slack": 2.0
+    },
+    "scenario_seed": 7974649412816854540,
+    "reference_input": "grounded_scenario",
+    "trace_details": {
+      "event": "variant:optic_length_x_sapa_slack_replay_end",
+      "raw_h": null,
+      "prefix_events": 10,
+      "value": 0,
+      "scenario_seed": 7974649412816854540,
+      "components": {
+        "optic": null,
+        "sapa_min_slack": 2
+      }
+    }
+  },
+  "status": "selected",
+  "selected": {
+    "id": 11,
+    "selected": true,
+    "visits": 128,
+    "first_sample": {
+      "iteration": 1,
+      "leaf": {
+        "type": "terminal_branch",
+        "score": 1
+      },
+      "discount_steps": 0,
+      "root_return": 1,
+      "root_time_bounds": [
+        {
+          "value": 8,
+          "kind": "fraction",
+          "exact": "8"
+        },
+        {
+          "value": 8,
+          "kind": "fraction",
+          "exact": "8"
+        }
+      ]
+    },
+    "leaf_evaluations": 3,
+    "leaf_score_mean": 0.0,
+    "root_return_mean": 0.7109375,
+    "numerator": 91,
+    "denominator": 128,
+    "final_score": 0.7109375,
+    "best_lower": 8,
+    "best_upper": 8,
+    "intervals": [
+      {
+        "lower": {
+          "value": 8,
+          "kind": "fraction",
+          "exact": "8"
+        },
+        "upper": {
+          "value": 8,
+          "kind": "fraction",
+          "exact": "8"
+        },
+        "sum": 91
+      }
+    ],
+    "action": "end_mend_fuse_m1_f1"
+  },
+  "iterations": 128,
+  "native_search_seconds": 0.098529525,
+  "candidates": [
+    {
+      "id": 11,
+      "selected": true,
+      "visits": 128,
+      "first_sample": {
+        "iteration": 1,
+        "leaf": {
+          "type": "terminal_branch",
+          "score": 1
+        },
+        "discount_steps": 0,
+        "root_return": 1,
+        "root_time_bounds": [
+          {
+            "value": 8,
+            "kind": "fraction",
+            "exact": "8"
+          },
+          {
+            "value": 8,
+            "kind": "fraction",
+            "exact": "8"
+          }
+        ]
+      },
+      "leaf_evaluations": 3,
+      "leaf_score_mean": 0.0,
+      "root_return_mean": 0.7109375,
+      "numerator": 91,
+      "denominator": 128,
+      "final_score": 0.7109375,
+      "best_lower": 8,
+      "best_upper": 8,
+      "intervals": [
+        {
+          "lower": {
+            "value": 8,
+            "kind": "fraction",
+            "exact": "8"
+          },
+          "upper": {
+            "value": 8,
+            "kind": "fraction",
+            "exact": "8"
+          },
+          "sum": 91
+        }
+      ],
+      "action": "end_mend_fuse_m1_f1"
+    }
+  ]
+}

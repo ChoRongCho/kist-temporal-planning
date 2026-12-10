@@ -1,0 +1,152 @@
+{
+  "heuristic": "variant:sapa_goal_time_sum",
+  "root_evaluation": {
+    "raw": null,
+    "score": 0,
+    "components": {
+      "variant:sapa_goal_time_sum": null
+    },
+    "scenario_seed": 7974649412816854540,
+    "trace_details": {
+      "event": "variant:sapa_goal_time_sum_replay_end",
+      "raw_h": null,
+      "prefix_events": 18,
+      "value": 0,
+      "scenario_seed": 7974649412816854540,
+      "components": {
+        "variant:sapa_goal_time_sum": null
+      }
+    }
+  },
+  "status": "selected",
+  "selected": {
+    "id": 139,
+    "selected": true,
+    "visits": 128,
+    "first_sample": {
+      "iteration": 1,
+      "leaf": {
+        "type": "heuristic",
+        "depth": 1,
+        "node": 2,
+        "state_sha256": "32621d34ff42691f1a1394fafe699b489e3fb222637ea2b8fd7519c63053f84b",
+        "score": 1.3965310169538866e-05,
+        "evaluation": {
+          "event": "variant:sapa_goal_time_sum_replay_end",
+          "raw_h": 71605,
+          "prefix_events": 19,
+          "value": 1.3965310169538866e-05,
+          "scenario_seed": 7974649412816854540,
+          "components": {
+            "variant:sapa_goal_time_sum": 71605
+          }
+        }
+      },
+      "discount_steps": 1,
+      "root_return": 1.3267044661061923e-05,
+      "root_time_bounds": [
+        {
+          "value": 3710,
+          "kind": "fraction",
+          "exact": "3710"
+        },
+        {
+          "value": 3710,
+          "kind": "fraction",
+          "exact": "3710"
+        }
+      ]
+    },
+    "leaf_evaluations": 128,
+    "leaf_score_mean": 5.455857831527925e-06,
+    "root_return_mean": 4.458391184238018e-06,
+    "numerator": 0.0005706740715824663,
+    "denominator": 128,
+    "final_score": 4.458391184238018e-06,
+    "best_lower": 3710,
+    "best_upper": 3710,
+    "intervals": [
+      {
+        "lower": {
+          "value": 3710,
+          "kind": "fraction",
+          "exact": "3710"
+        },
+        "upper": {
+          "value": 3710,
+          "kind": "fraction",
+          "exact": "3710"
+        },
+        "sum": 0.0005706740715824663
+      }
+    ],
+    "action": "end:unload_dishwasher pot1 kitchen"
+  },
+  "iterations": 128,
+  "native_search_seconds": 1.477816993,
+  "candidates": [
+    {
+      "id": 139,
+      "selected": true,
+      "visits": 128,
+      "first_sample": {
+        "iteration": 1,
+        "leaf": {
+          "type": "heuristic",
+          "depth": 1,
+          "node": 2,
+          "state_sha256": "32621d34ff42691f1a1394fafe699b489e3fb222637ea2b8fd7519c63053f84b",
+          "score": 1.3965310169538866e-05,
+          "evaluation": {
+            "event": "variant:sapa_goal_time_sum_replay_end",
+            "raw_h": 71605,
+            "prefix_events": 19,
+            "value": 1.3965310169538866e-05,
+            "scenario_seed": 7974649412816854540,
+            "components": {
+              "variant:sapa_goal_time_sum": 71605
+            }
+          }
+        },
+        "discount_steps": 1,
+        "root_return": 1.3267044661061923e-05,
+        "root_time_bounds": [
+          {
+            "value": 3710,
+            "kind": "fraction",
+            "exact": "3710"
+          },
+          {
+            "value": 3710,
+            "kind": "fraction",
+            "exact": "3710"
+          }
+        ]
+      },
+      "leaf_evaluations": 128,
+      "leaf_score_mean": 5.455857831527925e-06,
+      "root_return_mean": 4.458391184238018e-06,
+      "numerator": 0.0005706740715824663,
+      "denominator": 128,
+      "final_score": 4.458391184238018e-06,
+      "best_lower": 3710,
+      "best_upper": 3710,
+      "intervals": [
+        {
+          "lower": {
+            "value": 3710,
+            "kind": "fraction",
+            "exact": "3710"
+          },
+          "upper": {
+            "value": 3710,
+            "kind": "fraction",
+            "exact": "3710"
+          },
+          "sum": 0.0005706740715824663
+        }
+      ],
+      "action": "end:unload_dishwasher pot1 kitchen"
+    }
+  ]
+}

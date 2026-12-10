@@ -1,0 +1,404 @@
+{
+  "heuristic": "sapa_maxspan",
+  "root_evaluation": {
+    "raw": 12,
+    "score": 0.07692307692307693,
+    "components": {
+      "sapa_maxspan": 12.0
+    },
+    "scenario_seed": 7974649412816854540,
+    "trace_details": {
+      "event": "sapa_maxspan_replay_end",
+      "raw_h": 12,
+      "prefix_events": 8,
+      "value": 0.07692307692307693,
+      "scenario_seed": 7974649412816854540,
+      "components": {
+        "sapa_maxspan": 12
+      }
+    }
+  },
+  "status": "selected",
+  "selected": {
+    "id": 8,
+    "selected": true,
+    "visits": 26,
+    "first_sample": {
+      "iteration": 2,
+      "leaf": {
+        "type": "heuristic",
+        "depth": 1,
+        "node": 3,
+        "state_sha256": "dce0db03a4d2fc724384611c0b75315ba5e0602d0a571181acf4c629e268b803",
+        "score": 0.07142857142857142,
+        "evaluation": {
+          "event": "sapa_maxspan_replay_end",
+          "raw_h": 13,
+          "prefix_events": 9,
+          "value": 0.07142857142857142,
+          "scenario_seed": 15647117940091119157,
+          "components": {
+            "sapa_maxspan": 13
+          }
+        }
+      },
+      "discount_steps": 1,
+      "root_return": 0.06785714285714285,
+      "root_time_bounds": [
+        {
+          "value": 8,
+          "kind": "fraction",
+          "exact": "8"
+        },
+        {
+          "value": null,
+          "kind": "float",
+          "exact": null
+        }
+      ]
+    },
+    "leaf_evaluations": 26,
+    "leaf_score_mean": 0.06037688744136708,
+    "root_return_mean": 0.04960214908397715,
+    "numerator": 1.2896558761834058,
+    "denominator": 26,
+    "final_score": 0.04960214908397715,
+    "best_lower": 8,
+    "best_upper": null,
+    "intervals": [
+      {
+        "lower": {
+          "value": 8,
+          "kind": "fraction",
+          "exact": "8"
+        },
+        "upper": {
+          "value": null,
+          "kind": "float",
+          "exact": null
+        },
+        "sum": 1.2896558761834058
+      }
+    ],
+    "action": "instant:hold-cup left cup1"
+  },
+  "iterations": 128,
+  "native_search_seconds": 0.347304882,
+  "candidates": [
+    {
+      "id": 0,
+      "selected": false,
+      "visits": 26,
+      "first_sample": {
+        "iteration": 1,
+        "leaf": {
+          "type": "heuristic",
+          "depth": 1,
+          "node": 2,
+          "state_sha256": "1f7336d83c573a2da2740a4228b66eef84f9ae56b8745e2033746a45de34e853",
+          "score": 0.07692307692307693,
+          "evaluation": {
+            "event": "sapa_maxspan_replay_end",
+            "raw_h": 12,
+            "prefix_events": 9,
+            "value": 0.07692307692307693,
+            "scenario_seed": 7974649412816854540,
+            "components": {
+              "sapa_maxspan": 12
+            }
+          }
+        },
+        "discount_steps": 1,
+        "root_return": 0.07307692307692308,
+        "root_time_bounds": [
+          {
+            "value": 8,
+            "kind": "fraction",
+            "exact": "8"
+          },
+          {
+            "value": null,
+            "kind": "float",
+            "exact": null
+          }
+        ]
+      },
+      "leaf_evaluations": 26,
+      "leaf_score_mean": 0.05819420963651733,
+      "root_return_mean": 0.04901561740267945,
+      "numerator": 1.2744060524696652,
+      "denominator": 26,
+      "final_score": 0.04901561740267943,
+      "best_lower": 8,
+      "best_upper": null,
+      "intervals": [
+        {
+          "lower": {
+            "value": 8,
+            "kind": "fraction",
+            "exact": "8"
+          },
+          "upper": {
+            "value": null,
+            "kind": "float",
+            "exact": null
+          },
+          "sum": 1.2744060524696652
+        }
+      ],
+      "action": "start:pick-spoon right spoon1"
+    },
+    {
+      "id": 8,
+      "selected": true,
+      "visits": 26,
+      "first_sample": {
+        "iteration": 2,
+        "leaf": {
+          "type": "heuristic",
+          "depth": 1,
+          "node": 3,
+          "state_sha256": "dce0db03a4d2fc724384611c0b75315ba5e0602d0a571181acf4c629e268b803",
+          "score": 0.07142857142857142,
+          "evaluation": {
+            "event": "sapa_maxspan_replay_end",
+            "raw_h": 13,
+            "prefix_events": 9,
+            "value": 0.07142857142857142,
+            "scenario_seed": 15647117940091119157,
+            "components": {
+              "sapa_maxspan": 13
+            }
+          }
+        },
+        "discount_steps": 1,
+        "root_return": 0.06785714285714285,
+        "root_time_bounds": [
+          {
+            "value": 8,
+            "kind": "fraction",
+            "exact": "8"
+          },
+          {
+            "value": null,
+            "kind": "float",
+            "exact": null
+          }
+        ]
+      },
+      "leaf_evaluations": 26,
+      "leaf_score_mean": 0.06037688744136708,
+      "root_return_mean": 0.04960214908397715,
+      "numerator": 1.2896558761834058,
+      "denominator": 26,
+      "final_score": 0.04960214908397715,
+      "best_lower": 8,
+      "best_upper": null,
+      "intervals": [
+        {
+          "lower": {
+            "value": 8,
+            "kind": "fraction",
+            "exact": "8"
+          },
+          "upper": {
+            "value": null,
+            "kind": "float",
+            "exact": null
+          },
+          "sum": 1.2896558761834058
+        }
+      ],
+      "action": "instant:hold-cup left cup1"
+    },
+    {
+      "id": 13,
+      "selected": false,
+      "visits": 26,
+      "first_sample": {
+        "iteration": 3,
+        "leaf": {
+          "type": "heuristic",
+          "depth": 1,
+          "node": 4,
+          "state_sha256": "5db0b9ab636beddae4eb71e96347f9a4e4363719f5307eb726645287905133e7",
+          "score": 0.047619047619047616,
+          "evaluation": {
+            "event": "sapa_maxspan_replay_end",
+            "raw_h": 20,
+            "prefix_events": 9,
+            "value": 0.047619047619047616,
+            "scenario_seed": 5144070181580828397,
+            "components": {
+              "sapa_maxspan": 20
+            }
+          }
+        },
+        "discount_steps": 1,
+        "root_return": 0.04523809523809523,
+        "root_time_bounds": [
+          {
+            "value": 8,
+            "kind": "fraction",
+            "exact": "8"
+          },
+          {
+            "value": null,
+            "kind": "float",
+            "exact": null
+          }
+        ]
+      },
+      "leaf_evaluations": 26,
+      "leaf_score_mean": 0.057948386455173785,
+      "root_return_mean": 0.04722960342507934,
+      "numerator": 1.227969689052063,
+      "denominator": 26,
+      "final_score": 0.04722960342507935,
+      "best_lower": 8,
+      "best_upper": null,
+      "intervals": [
+        {
+          "lower": {
+            "value": 8,
+            "kind": "fraction",
+            "exact": "8"
+          },
+          "upper": {
+            "value": null,
+            "kind": "float",
+            "exact": null
+          },
+          "sum": 1.227969689052063
+        }
+      ],
+      "action": "instant:hold-cup right cup1"
+    },
+    {
+      "id": 38,
+      "selected": false,
+      "visits": 25,
+      "first_sample": {
+        "iteration": 4,
+        "leaf": {
+          "type": "heuristic",
+          "depth": 1,
+          "node": 5,
+          "state_sha256": "ae0c2eb6b8f314ad04b0dc9a20ae20bd79ff4c2c6f85006742819c591a513e70",
+          "score": 0.07692307692307693,
+          "evaluation": {
+            "event": "sapa_maxspan_replay_end",
+            "raw_h": 12,
+            "prefix_events": 9,
+            "value": 0.07692307692307693,
+            "scenario_seed": 14642528628099660985,
+            "components": {
+              "sapa_maxspan": 12
+            }
+          }
+        },
+        "discount_steps": 1,
+        "root_return": 0.07307692307692308,
+        "root_time_bounds": [
+          {
+            "value": 8,
+            "kind": "fraction",
+            "exact": "8"
+          },
+          {
+            "value": null,
+            "kind": "float",
+            "exact": null
+          }
+        ]
+      },
+      "leaf_evaluations": 25,
+      "leaf_score_mean": 0.03649084249084249,
+      "root_return_mean": 0.03067232954899267,
+      "numerator": 0.7668082387248166,
+      "denominator": 25,
+      "final_score": 0.030672329548992665,
+      "best_lower": 8,
+      "best_upper": null,
+      "intervals": [
+        {
+          "lower": {
+            "value": 8,
+            "kind": "fraction",
+            "exact": "8"
+          },
+          "upper": {
+            "value": null,
+            "kind": "float",
+            "exact": null
+          },
+          "sum": 0.7668082387248166
+        }
+      ],
+      "action": "start:pick left cookie1 cookieplate1"
+    },
+    {
+      "id": 46,
+      "selected": false,
+      "visits": 25,
+      "first_sample": {
+        "iteration": 5,
+        "leaf": {
+          "type": "heuristic",
+          "depth": 1,
+          "node": 6,
+          "state_sha256": "40f89b5a32b953ad01610d191b1bae2be2d25039057a01653e03cf605004e3a8",
+          "score": 0.058823529411764705,
+          "evaluation": {
+            "event": "sapa_maxspan_replay_end",
+            "raw_h": 16,
+            "prefix_events": 9,
+            "value": 0.058823529411764705,
+            "scenario_seed": 12656115168255954227,
+            "components": {
+              "sapa_maxspan": 16
+            }
+          }
+        },
+        "discount_steps": 1,
+        "root_return": 0.055882352941176466,
+        "root_time_bounds": [
+          {
+            "value": 8,
+            "kind": "fraction",
+            "exact": "8"
+          },
+          {
+            "value": null,
+            "kind": "float",
+            "exact": null
+          }
+        ]
+      },
+      "leaf_evaluations": 25,
+      "leaf_score_mean": 0.05744343891402715,
+      "root_return_mean": 0.04693398193332861,
+      "numerator": 1.1733495483332153,
+      "denominator": 25,
+      "final_score": 0.04693398193332861,
+      "best_lower": 8,
+      "best_upper": null,
+      "intervals": [
+        {
+          "lower": {
+            "value": 8,
+            "kind": "fraction",
+            "exact": "8"
+          },
+          "upper": {
+            "value": null,
+            "kind": "float",
+            "exact": null
+          },
+          "sum": 1.1733495483332153
+        }
+      ],
+      "action": "start:pick right cookie1 cookieplate1"
+    }
+  ]
+}

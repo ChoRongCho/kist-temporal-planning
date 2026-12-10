@@ -1,0 +1,601 @@
+{
+  "heuristic": "sapa_sumduration",
+  "root_evaluation": {
+    "raw": 4390,
+    "score": 0.0002277385561375541,
+    "components": {
+      "sapa_sumduration": 4390.0
+    },
+    "scenario_seed": 7974649412816854540,
+    "trace_details": {
+      "event": "sapa_sumduration_replay_end",
+      "raw_h": 4390,
+      "prefix_events": 69,
+      "value": 0.0002277385561375541,
+      "scenario_seed": 7974649412816854540,
+      "components": {
+        "sapa_sumduration": 4390
+      }
+    }
+  },
+  "status": "selected",
+  "selected": {
+    "id": 170,
+    "selected": true,
+    "visits": 32,
+    "first_sample": {
+      "iteration": 3,
+      "leaf": {
+        "type": "heuristic",
+        "depth": 1,
+        "node": 4,
+        "state_sha256": "ad698d328a9c4cfde0af718a029c62c69880f372948e53d44da15b3563a00d07",
+        "score": 0.0002637826431020839,
+        "evaluation": {
+          "event": "sapa_sumduration_replay_end",
+          "raw_h": 3790,
+          "prefix_events": 70,
+          "value": 0.0002637826431020839,
+          "scenario_seed": 5144070181580828397,
+          "components": {
+            "sapa_sumduration": 3790
+          }
+        }
+      },
+      "discount_steps": 1,
+      "root_return": 0.0002505935109469797,
+      "root_time_bounds": [
+        {
+          "value": 9450,
+          "kind": "fraction",
+          "exact": "9450"
+        },
+        {
+          "value": 14400,
+          "kind": "fraction",
+          "exact": "14400"
+        }
+      ]
+    },
+    "leaf_evaluations": 32,
+    "leaf_score_mean": 0.00017390273737945695,
+    "root_return_mean": 0.00013750179332523693,
+    "numerator": 0.004400057386407582,
+    "denominator": 32,
+    "final_score": 0.00013750179332523693,
+    "best_lower": 9450,
+    "best_upper": 13140,
+    "intervals": [
+      {
+        "lower": {
+          "value": 9450,
+          "kind": "fraction",
+          "exact": "9450"
+        },
+        "upper": {
+          "value": 13140,
+          "kind": "fraction",
+          "exact": "13140"
+        },
+        "sum": 0.004400057386407582
+      },
+      {
+        "lower": {
+          "value": 13140.001,
+          "kind": "float",
+          "exact": "3611895972122067/274877906944"
+        },
+        "upper": {
+          "value": 13200,
+          "kind": "fraction",
+          "exact": "13200"
+        },
+        "sum": 0.004203034633626826
+      },
+      {
+        "lower": {
+          "value": 13200.001,
+          "kind": "float",
+          "exact": "3628388646538707/274877906944"
+        },
+        "upper": {
+          "value": 13725,
+          "kind": "fraction",
+          "exact": "13725"
+        },
+        "sum": 0.0037840720413029015
+      },
+      {
+        "lower": {
+          "value": 13725.001,
+          "kind": "float",
+          "exact": "3772699547684307/274877906944"
+        },
+        "upper": {
+          "value": 13740,
+          "kind": "fraction",
+          "exact": "13740"
+        },
+        "sum": 0.0035870492885221456
+      },
+      {
+        "lower": {
+          "value": 13740.001,
+          "kind": "float",
+          "exact": "3776822716288467/274877906944"
+        },
+        "upper": {
+          "value": 13785,
+          "kind": "fraction",
+          "exact": "13785"
+        },
+        "sum": 0.002756934033731205
+      },
+      {
+        "lower": {
+          "value": 13785.001,
+          "kind": "float",
+          "exact": "3789192222100947/274877906944"
+        },
+        "upper": {
+          "value": 13800,
+          "kind": "fraction",
+          "exact": "13800"
+        },
+        "sum": 0.0025528240528554466
+      },
+      {
+        "lower": {
+          "value": 13800.001,
+          "kind": "float",
+          "exact": "3793315390705107/274877906944"
+        },
+        "upper": {
+          "value": 14400,
+          "kind": "fraction",
+          "exact": "14400"
+        },
+        "sum": 0.0002505935109469797
+      }
+    ],
+    "action": "start:collect_groceries groceries1 shopping_bag1 shop"
+  },
+  "iterations": 128,
+  "native_search_seconds": 2.19872383,
+  "candidates": [
+    {
+      "id": 14,
+      "selected": false,
+      "visits": 32,
+      "first_sample": {
+        "iteration": 1,
+        "leaf": {
+          "type": "heuristic",
+          "depth": 1,
+          "node": 2,
+          "state_sha256": "a2d5b476317f4894147935a2abed75ae168616e094820b9f56f3aa117002c674",
+          "score": 0.0002277385561375541,
+          "evaluation": {
+            "event": "sapa_sumduration_replay_end",
+            "raw_h": 4390,
+            "prefix_events": 70,
+            "value": 0.0002277385561375541,
+            "scenario_seed": 7974649412816854540,
+            "components": {
+              "sapa_sumduration": 4390
+            }
+          }
+        },
+        "discount_steps": 1,
+        "root_return": 0.00021635162833067638,
+        "root_time_bounds": [
+          {
+            "value": 9450,
+            "kind": "fraction",
+            "exact": "9450"
+          },
+          {
+            "value": 14400,
+            "kind": "fraction",
+            "exact": "14400"
+          }
+        ]
+      },
+      "leaf_evaluations": 32,
+      "leaf_score_mean": 0.0001423365975859713,
+      "root_return_mean": 0.00011586030708231324,
+      "numerator": 0.00352203534929401,
+      "denominator": 32,
+      "final_score": 0.00011006360466543782,
+      "best_lower": 13800,
+      "best_upper": 13800,
+      "intervals": [
+        {
+          "lower": {
+            "value": 9450,
+            "kind": "fraction",
+            "exact": "9450"
+          },
+          "upper": {
+            "value": 13200,
+            "kind": "fraction",
+            "exact": "13200"
+          },
+          "sum": 0.0018867782111136415
+        },
+        {
+          "lower": {
+            "value": 13200.001,
+            "kind": "float",
+            "exact": "3628388646538707/274877906944"
+          },
+          "upper": {
+            "value": 13770,
+            "kind": "fraction",
+            "exact": "13770"
+          },
+          "sum": 0.0018867782111136415
+        },
+        {
+          "lower": {
+            "value": 13770.001,
+            "kind": "float",
+            "exact": "3785069053496787/274877906944"
+          },
+          "upper": {
+            "value": 13799.999,
+            "kind": "float",
+            "exact": "3793314840949293/274877906944"
+          },
+          "sum": 0.0017012837337736278
+        },
+        {
+          "lower": {
+            "value": 13800,
+            "kind": "fraction",
+            "exact": "13800"
+          },
+          "upper": {
+            "value": 13800,
+            "kind": "fraction",
+            "exact": "13800"
+          },
+          "sum": 0.00352203534929401
+        },
+        {
+          "lower": {
+            "value": 13800.001,
+            "kind": "float",
+            "exact": "3793315390705107/274877906944"
+          },
+          "upper": {
+            "value": 14400,
+            "kind": "fraction",
+            "exact": "14400"
+          },
+          "sum": 0.002037103243851059
+        }
+      ],
+      "action": "start:navigate shop entrance"
+    },
+    {
+      "id": 34,
+      "selected": false,
+      "visits": 32,
+      "first_sample": {
+        "iteration": 2,
+        "leaf": {
+          "type": "heuristic",
+          "depth": 1,
+          "node": 3,
+          "state_sha256": "d840bd68a780a49dbea5c753d5c0af7e15e0ea7a7ba97dcbd84276ac96d00246",
+          "score": 0.0002277385561375541,
+          "evaluation": {
+            "event": "sapa_sumduration_replay_end",
+            "raw_h": 4390,
+            "prefix_events": 70,
+            "value": 0.0002277385561375541,
+            "scenario_seed": 15647117940091119157,
+            "components": {
+              "sapa_sumduration": 4390
+            }
+          }
+        },
+        "discount_steps": 1,
+        "root_return": 0.00021635162833067638,
+        "root_time_bounds": [
+          {
+            "value": 9450,
+            "kind": "fraction",
+            "exact": "9450"
+          },
+          {
+            "value": 14400,
+            "kind": "fraction",
+            "exact": "14400"
+          }
+        ]
+      },
+      "leaf_evaluations": 32,
+      "leaf_score_mean": 0.00014216699542134888,
+      "root_return_mean": 0.00011519214404644643,
+      "numerator": 0.00333370910254026,
+      "denominator": 32,
+      "final_score": 0.00010417840945438312,
+      "best_lower": 14385,
+      "best_upper": 14385,
+      "intervals": [
+        {
+          "lower": {
+            "value": 9450,
+            "kind": "fraction",
+            "exact": "9450"
+          },
+          "upper": {
+            "value": 13785,
+            "kind": "fraction",
+            "exact": "13785"
+          },
+          "sum": 0.0017303037557323592
+        },
+        {
+          "lower": {
+            "value": 13785.001,
+            "kind": "float",
+            "exact": "3789192222100947/274877906944"
+          },
+          "upper": {
+            "value": 14370,
+            "kind": "fraction",
+            "exact": "14370"
+          },
+          "sum": 0.0015540840022593462
+        },
+        {
+          "lower": {
+            "value": 14370.001,
+            "kind": "float",
+            "exact": "3949995797663187/274877906944"
+          },
+          "upper": {
+            "value": 14384.999,
+            "kind": "float",
+            "exact": "3954118416511533/274877906944"
+          },
+          "sum": 0.0013778642487863332
+        },
+        {
+          "lower": {
+            "value": 14385,
+            "kind": "fraction",
+            "exact": "14385"
+          },
+          "upper": {
+            "value": 14385,
+            "kind": "fraction",
+            "exact": "14385"
+          },
+          "sum": 0.00333370910254026
+        },
+        {
+          "lower": {
+            "value": 14385.001,
+            "kind": "float",
+            "exact": "3954118966267347/274877906944"
+          },
+          "upper": {
+            "value": 14400,
+            "kind": "fraction",
+            "exact": "14400"
+          },
+          "sum": 0.002172196482084603
+        }
+      ],
+      "action": "start:pick_up shopping_bag1 shop"
+    },
+    {
+      "id": 170,
+      "selected": true,
+      "visits": 32,
+      "first_sample": {
+        "iteration": 3,
+        "leaf": {
+          "type": "heuristic",
+          "depth": 1,
+          "node": 4,
+          "state_sha256": "ad698d328a9c4cfde0af718a029c62c69880f372948e53d44da15b3563a00d07",
+          "score": 0.0002637826431020839,
+          "evaluation": {
+            "event": "sapa_sumduration_replay_end",
+            "raw_h": 3790,
+            "prefix_events": 70,
+            "value": 0.0002637826431020839,
+            "scenario_seed": 5144070181580828397,
+            "components": {
+              "sapa_sumduration": 3790
+            }
+          }
+        },
+        "discount_steps": 1,
+        "root_return": 0.0002505935109469797,
+        "root_time_bounds": [
+          {
+            "value": 9450,
+            "kind": "fraction",
+            "exact": "9450"
+          },
+          {
+            "value": 14400,
+            "kind": "fraction",
+            "exact": "14400"
+          }
+        ]
+      },
+      "leaf_evaluations": 32,
+      "leaf_score_mean": 0.00017390273737945695,
+      "root_return_mean": 0.00013750179332523693,
+      "numerator": 0.004400057386407582,
+      "denominator": 32,
+      "final_score": 0.00013750179332523693,
+      "best_lower": 9450,
+      "best_upper": 13140,
+      "intervals": [
+        {
+          "lower": {
+            "value": 9450,
+            "kind": "fraction",
+            "exact": "9450"
+          },
+          "upper": {
+            "value": 13140,
+            "kind": "fraction",
+            "exact": "13140"
+          },
+          "sum": 0.004400057386407582
+        },
+        {
+          "lower": {
+            "value": 13140.001,
+            "kind": "float",
+            "exact": "3611895972122067/274877906944"
+          },
+          "upper": {
+            "value": 13200,
+            "kind": "fraction",
+            "exact": "13200"
+          },
+          "sum": 0.004203034633626826
+        },
+        {
+          "lower": {
+            "value": 13200.001,
+            "kind": "float",
+            "exact": "3628388646538707/274877906944"
+          },
+          "upper": {
+            "value": 13725,
+            "kind": "fraction",
+            "exact": "13725"
+          },
+          "sum": 0.0037840720413029015
+        },
+        {
+          "lower": {
+            "value": 13725.001,
+            "kind": "float",
+            "exact": "3772699547684307/274877906944"
+          },
+          "upper": {
+            "value": 13740,
+            "kind": "fraction",
+            "exact": "13740"
+          },
+          "sum": 0.0035870492885221456
+        },
+        {
+          "lower": {
+            "value": 13740.001,
+            "kind": "float",
+            "exact": "3776822716288467/274877906944"
+          },
+          "upper": {
+            "value": 13785,
+            "kind": "fraction",
+            "exact": "13785"
+          },
+          "sum": 0.002756934033731205
+        },
+        {
+          "lower": {
+            "value": 13785.001,
+            "kind": "float",
+            "exact": "3789192222100947/274877906944"
+          },
+          "upper": {
+            "value": 13800,
+            "kind": "fraction",
+            "exact": "13800"
+          },
+          "sum": 0.0025528240528554466
+        },
+        {
+          "lower": {
+            "value": 13800.001,
+            "kind": "float",
+            "exact": "3793315390705107/274877906944"
+          },
+          "upper": {
+            "value": 14400,
+            "kind": "fraction",
+            "exact": "14400"
+          },
+          "sum": 0.0002505935109469797
+        }
+      ],
+      "action": "start:collect_groceries groceries1 shopping_bag1 shop"
+    },
+    {
+      "id": 259,
+      "selected": false,
+      "visits": 32,
+      "first_sample": {
+        "iteration": 4,
+        "leaf": {
+          "type": "heuristic",
+          "depth": 1,
+          "node": 5,
+          "state_sha256": "1e1d35c438fe52bc2589388aaeea029cfeda8b998af1e0b69aa079b90b2c182c",
+          "score": 0,
+          "evaluation": {
+            "event": "sapa_sumduration_replay_end",
+            "raw_h": null,
+            "prefix_events": 70,
+            "value": 0,
+            "scenario_seed": 14642528628099660985,
+            "components": {
+              "sapa_sumduration": null
+            }
+          }
+        },
+        "discount_steps": 1,
+        "root_return": 0,
+        "root_time_bounds": [
+          {
+            "value": 14400,
+            "kind": "fraction",
+            "exact": "14400"
+          },
+          {
+            "value": 14400,
+            "kind": "fraction",
+            "exact": "14400"
+          }
+        ]
+      },
+      "leaf_evaluations": 32,
+      "leaf_score_mean": 0.0001576481773008893,
+      "root_return_mean": 0.00013005630488832732,
+      "numerator": 0.004161801756426473,
+      "denominator": 32,
+      "final_score": 0.0001300563048883273,
+      "best_lower": 14400,
+      "best_upper": 14400,
+      "intervals": [
+        {
+          "lower": {
+            "value": 14400,
+            "kind": "fraction",
+            "exact": "14400"
+          },
+          "upper": {
+            "value": 14400,
+            "kind": "fraction",
+            "exact": "14400"
+          },
+          "sum": 0.004161801756426473
+        }
+      ],
+      "action": "end:__calendar_14400"
+    }
+  ]
+}

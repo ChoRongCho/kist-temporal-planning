@@ -1,0 +1,126 @@
+{
+  "heuristic": "temporal_landmark",
+  "root_evaluation": {
+    "raw": null,
+    "score": 0,
+    "components": {
+      "temporal_landmark": null
+    },
+    "scenario_seed": 7974649412816854540,
+    "trace_details": {
+      "event": "temporal_landmark_replay_end",
+      "raw_h": null,
+      "prefix_events": 69,
+      "value": 0,
+      "scenario_seed": 7974649412816854540,
+      "components": {
+        "temporal_landmark": null
+      }
+    }
+  },
+  "status": "selected",
+  "selected": {
+    "id": 611,
+    "selected": true,
+    "visits": 128,
+    "first_sample": {
+      "iteration": 1,
+      "leaf": {
+        "type": "terminal_branch",
+        "score": 1
+      },
+      "discount_steps": 0,
+      "root_return": 1,
+      "root_time_bounds": [
+        {
+          "value": 12620,
+          "kind": "fraction",
+          "exact": "12620"
+        },
+        {
+          "value": 12620,
+          "kind": "fraction",
+          "exact": "12620"
+        }
+      ]
+    },
+    "leaf_evaluations": 13,
+    "leaf_score_mean": 0.0,
+    "root_return_mean": 0.89615234375,
+    "numerator": 114.70750000000001,
+    "denominator": 128,
+    "final_score": 0.8961523437500001,
+    "best_lower": 12620,
+    "best_upper": 12620,
+    "intervals": [
+      {
+        "lower": {
+          "value": 12620,
+          "kind": "fraction",
+          "exact": "12620"
+        },
+        "upper": {
+          "value": 12620,
+          "kind": "fraction",
+          "exact": "12620"
+        },
+        "sum": 114.70750000000001
+      }
+    ],
+    "action": "end:close_hive hive1 depot"
+  },
+  "iterations": 128,
+  "native_search_seconds": 0.671394482,
+  "candidates": [
+    {
+      "id": 611,
+      "selected": true,
+      "visits": 128,
+      "first_sample": {
+        "iteration": 1,
+        "leaf": {
+          "type": "terminal_branch",
+          "score": 1
+        },
+        "discount_steps": 0,
+        "root_return": 1,
+        "root_time_bounds": [
+          {
+            "value": 12620,
+            "kind": "fraction",
+            "exact": "12620"
+          },
+          {
+            "value": 12620,
+            "kind": "fraction",
+            "exact": "12620"
+          }
+        ]
+      },
+      "leaf_evaluations": 13,
+      "leaf_score_mean": 0.0,
+      "root_return_mean": 0.89615234375,
+      "numerator": 114.70750000000001,
+      "denominator": 128,
+      "final_score": 0.8961523437500001,
+      "best_lower": 12620,
+      "best_upper": 12620,
+      "intervals": [
+        {
+          "lower": {
+            "value": 12620,
+            "kind": "fraction",
+            "exact": "12620"
+          },
+          "upper": {
+            "value": 12620,
+            "kind": "fraction",
+            "exact": "12620"
+          },
+          "sum": 114.70750000000001
+        }
+      ],
+      "action": "end:close_hive hive1 depot"
+    }
+  ]
+}

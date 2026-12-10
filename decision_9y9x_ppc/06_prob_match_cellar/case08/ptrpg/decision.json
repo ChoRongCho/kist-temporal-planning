@@ -1,0 +1,139 @@
+{
+  "heuristic": "ptrpg",
+  "root_evaluation": {
+    "raw": 0.6247092713077589,
+    "score": 0.6247092713077589,
+    "trace_details": {
+      "event": "ptrpg_end",
+      "time": 8,
+      "value": 0.6247092713077589,
+      "goals_reached": true,
+      "missing_goals": []
+    }
+  },
+  "status": "selected",
+  "selected": {
+    "id": 1,
+    "selected": true,
+    "visits": 128,
+    "first_sample": {
+      "iteration": 1,
+      "leaf": {
+        "type": "heuristic",
+        "depth": 1,
+        "node": 2,
+        "state_sha256": "52771a779363fe92b123aacedd1a61d79cab32d3daf417a5c4e615c57960ded8",
+        "score": 0.7127625728721424,
+        "evaluation": {
+          "event": "ptrpg_end",
+          "time": 6,
+          "value": 0.7127625728721424,
+          "goals_reached": true,
+          "missing_goals": []
+        }
+      },
+      "discount_steps": 1,
+      "root_return": 0.6771244442285352,
+      "root_time_bounds": [
+        {
+          "value": 5,
+          "kind": "fraction",
+          "exact": "5"
+        },
+        {
+          "value": 5,
+          "kind": "fraction",
+          "exact": "5"
+        }
+      ]
+    },
+    "leaf_evaluations": 7,
+    "leaf_score_mean": 0.3231385047316051,
+    "root_return_mean": 0.7700546854491286,
+    "numerator": 98.56699973748864,
+    "denominator": 128,
+    "final_score": 0.77005468544913,
+    "best_lower": 5,
+    "best_upper": 5,
+    "intervals": [
+      {
+        "lower": {
+          "value": 5,
+          "kind": "fraction",
+          "exact": "5"
+        },
+        "upper": {
+          "value": 5,
+          "kind": "fraction",
+          "exact": "5"
+        },
+        "sum": 98.56699973748864
+      }
+    ],
+    "action": "end_light_match_m0"
+  },
+  "iterations": 128,
+  "native_search_seconds": 0.008778448,
+  "candidates": [
+    {
+      "id": 1,
+      "selected": true,
+      "visits": 128,
+      "first_sample": {
+        "iteration": 1,
+        "leaf": {
+          "type": "heuristic",
+          "depth": 1,
+          "node": 2,
+          "state_sha256": "52771a779363fe92b123aacedd1a61d79cab32d3daf417a5c4e615c57960ded8",
+          "score": 0.7127625728721424,
+          "evaluation": {
+            "event": "ptrpg_end",
+            "time": 6,
+            "value": 0.7127625728721424,
+            "goals_reached": true,
+            "missing_goals": []
+          }
+        },
+        "discount_steps": 1,
+        "root_return": 0.6771244442285352,
+        "root_time_bounds": [
+          {
+            "value": 5,
+            "kind": "fraction",
+            "exact": "5"
+          },
+          {
+            "value": 5,
+            "kind": "fraction",
+            "exact": "5"
+          }
+        ]
+      },
+      "leaf_evaluations": 7,
+      "leaf_score_mean": 0.3231385047316051,
+      "root_return_mean": 0.7700546854491286,
+      "numerator": 98.56699973748864,
+      "denominator": 128,
+      "final_score": 0.77005468544913,
+      "best_lower": 5,
+      "best_upper": 5,
+      "intervals": [
+        {
+          "lower": {
+            "value": 5,
+            "kind": "fraction",
+            "exact": "5"
+          },
+          "upper": {
+            "value": 5,
+            "kind": "fraction",
+            "exact": "5"
+          },
+          "sum": 98.56699973748864
+        }
+      ],
+      "action": "end_light_match_m0"
+    }
+  ]
+}
