@@ -11,7 +11,7 @@ from fractions import Fraction
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE))
-from tp_mcts_cpp.pddl_adapter import InputError
+from tp_mcts_cpp.pddl_adapter import InputError, UnsupportedModel
 from tp_mcts_cpp.pddl_replay import PddlReplay, prefix_value, trh_prefix_value
 from tp_mcts_cpp.online_model import OnlineModel
 from tp_mcts_cpp.finite_input import FiniteInput
@@ -30,6 +30,7 @@ WINDOW = """(define (domain window)
   :effect (at end (done))))"""
 OPTIC = Path(os.getenv("OPTIC_REPLAY_BINARY", BASE/"build/optic-reference/optic-clp"))
 TRH = Path(os.getenv("TIL_RELAXED_BINARY", BASE/"build/til-reference/colin-trh"))
+TRH_MOD = Path(os.getenv("TIL_RELAXED_MOD_BINARY", BASE/"build/til-reference/colin-trh-mod"))
 COLIN = Path(os.getenv("COLIN_SUBPLANNER_BINARY", BASE/"build/til-reference/colin-clp"))
 
 
@@ -68,6 +69,19 @@ After step (other) start, heuristic value is 1
 """
         with self.assertRaisesRegex(InputError, "expected"):
             prefix_value(output, [("(work) start", Fraction(0))])
+
+    def test_trh_mod_checks_all_timestamps_but_needs_only_the_requested_value(self):
+        expected = [("(work) start", Fraction(3))]
+        prefix = "TP_MCTS_TRH_RESULT 0 0 nan\nAbout to apply (work) start, originally at 3\n"
+        self.assertEqual(trh_prefix_value(prefix + "TP_MCTS_TRH_RESULT 1 3 0.001\n", expected,
+                                          leaf_only=True), 0.001)
+        with self.assertRaisesRegex(InputError, "scheduled"):
+            trh_prefix_value(prefix + "TP_MCTS_TRH_RESULT 1 0 0.001\n", expected, leaf_only=True)
+        with self.assertRaisesRegex(InputError, "did not compute"):
+            trh_prefix_value(prefix + "TP_MCTS_TRH_RESULT 1 3 nan\n", expected, leaf_only=True)
+        rejected = "*** After step (work) start, a dead end has been reached: LP deemed action choice invalid\n"
+        with self.assertRaisesRegex(UnsupportedModel, "could not replay"):
+            trh_prefix_value(prefix + rejected, expected, leaf_only=True)
 
     def run_problem(self, heuristic, domain, problem, steps, *, initial_only=False, deadline=None):
         with tempfile.TemporaryDirectory() as temp:
@@ -116,6 +130,61 @@ After step (other) start, heuristic value is 1
                 if closes == 9:
                     self.assertAlmostEqual(evaluated[0]["raw_h"], expected)
                     self.assertTrue(report["validation"]["valid"])
+
+    @unittest.skipUnless(TRH_MOD.is_file() and COLIN.is_file(), "build the modified replay backend")
+    def test_trh_mod_keeps_the_reference_time_window_evaluation(self):
+        for closes, expected in ((9, 0.001), (3, 3.002)):
+            with self.subTest(closes=closes):
+                problem = (f"(define (problem p) (:domain window) (:init (at 1 (available)) "
+                           f"(at {closes} (not (available)))) (:goal (done)))")
+                report, evaluated = self.run_problem("til_relaxed_mod", WINDOW, problem, 3,
+                                                     initial_only=(closes == 3))
+                self.assertAlmostEqual(report["initial_heuristic"]["raw"], expected)
+                if closes == 9:
+                    self.assertAlmostEqual(evaluated[0]["raw_h"], expected)
+                    self.assertTrue(report["validation"]["valid"])
+
+    @unittest.skipUnless(TRH_MOD.is_file() and COLIN.is_file(), "build the modified replay backend")
+    def test_trh_mod_replays_handoffs_and_parallel_fixed_duration_ends(self):
+        domain = """(define (domain handoff)
+            (:requirements :strips :durative-actions)
+            (:predicates (ready) (a) (b))
+            (:durative-action prepare :parameters () :duration (= ?duration 1)
+                :condition (and) :effect (at end (ready)))
+            (:durative-action left-work :parameters () :duration (= ?duration 2)
+                :condition (at start (ready)) :effect (at end (a)))
+            (:durative-action right-work :parameters () :duration (= ?duration 2)
+                :condition (at start (ready)) :effect (at end (b)))
+            (:durative-action no-change :parameters () :duration (= ?duration 1)
+                :condition (at start (ready)) :effect (and)))"""
+        problem = "(define (problem p) (:domain handoff) (:init) (:goal (and (a) (b))))"
+        plan = "0: (prepare) [1]\n1: (left-work) [2]\n1: (right-work) [2]\n"
+        expected = [("(prepare) start", 0), ("(prepare) end", 1),
+                    ("(left-work) start", 1), ("(right-work) start", 1)]
+        with PddlReplay(TRH_MOD, ".", ".", None, subplanner=COLIN, leaf_only=True) as evaluator:
+            raw = evaluator.evaluate_projection((domain, problem, plan, expected),
+                                                time.monotonic() + 15, None)
+        self.assertAlmostEqual(raw, 0.001)
+
+    @unittest.skipUnless(TRH_MOD.is_file() and COLIN.is_file(), "build the modified replay backend")
+    def test_trh_mod_deorders_the_committed_chronology_of_overlapping_actions(self):
+        domain = """(define (domain overlap)
+            (:requirements :strips :durative-actions)
+            (:predicates (held) (mixed) (done))
+            (:durative-action hold-cup :parameters () :duration (= ?duration 8)
+                :condition (and) :effect (and (at start (held)) (at end (not (held)))))
+            (:durative-action mix :parameters () :duration (= ?duration 2)
+                :condition (and (at start (held)) (over all (held))) :effect (at end (mixed)))
+            (:durative-action serve :parameters () :duration (= ?duration 1)
+                :condition (at start (mixed)) :effect (at end (done))))"""
+        problem = "(define (problem p) (:domain overlap) (:init) (:goal (done)))"
+        plan = "0: (hold-cup) [8]\n1: (mix) [2]\n"
+        expected = [("(hold-cup) start", 0), ("(mix) start", 1), ("(mix) end", 3),
+                    ("(hold-cup) end", 8)]
+        with PddlReplay(TRH_MOD, ".", ".", None, subplanner=COLIN, leaf_only=True) as evaluator:
+            raw = evaluator.evaluate_projection((domain, problem, plan, expected),
+                                                time.monotonic() + 15, None)
+        self.assertAlmostEqual(raw, 0.001)
 
     @unittest.skipUnless(TRH.is_file() and COLIN.is_file(), "build COLIN-TRH and supply standard COLIN")
     def test_prefix_removed_by_colin_preprocessing_has_no_paper_score(self):

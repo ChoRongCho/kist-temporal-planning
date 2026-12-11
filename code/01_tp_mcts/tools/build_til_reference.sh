@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build both the COLIN-TRH evaluator and its standard COLIN subplanner.
+# Build the original and modified COLIN-TRH replay backends and their COLIN subplanner.
 set -euo pipefail
 
 planner_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -25,6 +25,10 @@ cp "$planner_dir/tools/ordered_replay.h" "$scratch/src/colin/"
 touch "$scratch/src/VALfiles/parsing/fixyywrap.cpp"
 cmake -S "$scratch/src" -B "$scratch/build" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS=-std=c++11
 cmake --build "$scratch/build" --target colin-clp --parallel "${CMAKE_BUILD_PARALLEL_LEVEL:-2}"
+install -m 755 "$scratch/build/colin/colin-clp" "$scratch/colin-trh"
+patch --directory "$scratch" -p1 --input "$planner_dir/tools/colin-trh-evaluate-leaf.patch"
+cmake --build "$scratch/build" --target colin-clp --parallel "${CMAKE_BUILD_PARALLEL_LEVEL:-2}"
+install -m 755 "$scratch/build/colin/colin-clp" "$scratch/colin-trh-mod"
 if [[ $# -eq 2 ]]; then
   archive="$2"
 else
@@ -48,8 +52,8 @@ patch --directory "$scratch/colin2" -p1 --input "$planner_dir/tools/colin2-compi
 cmake -S "$scratch/colin2/src" -B "$scratch/colin-build" -DCMAKE_BUILD_TYPE=Debug \
   -DCMAKE_CXX_FLAGS="-std=c++11 -include unistd.h"
 cmake --build "$scratch/colin-build" --target colin-clp --parallel "${CMAKE_BUILD_PARALLEL_LEVEL:-2}"
-install -m 755 "$scratch/build/colin/colin-clp" "$scratch/colin-trh"
 install -m 755 "$scratch/colin-build/colin/colin-clp" "$scratch/colin-clp"
 mv -f -- "$scratch/colin-trh" "$destination/colin-trh"
+mv -f -- "$scratch/colin-trh-mod" "$destination/colin-trh-mod"
 mv -f -- "$scratch/colin-clp" "$destination/colin-clp"
-printf '%s\n' "$destination/colin-trh" "$destination/colin-clp"
+printf '%s\n' "$destination/colin-trh" "$destination/colin-trh-mod" "$destination/colin-clp"

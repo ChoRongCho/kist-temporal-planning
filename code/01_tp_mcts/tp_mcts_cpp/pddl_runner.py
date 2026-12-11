@@ -77,8 +77,8 @@ def arguments(argv):
     parts=COMPONENTS.get(args.heuristic,(args.heuristic,))
     if args.optic_binary and 'optic' not in parts:
         parser.error("--optic-binary requires --heuristic optic")
-    if (args.trh_binary or args.colin_binary) and 'til_relaxed' not in parts:
-        parser.error("--trh-binary and --colin-binary require --heuristic til_relaxed")
+    if (args.trh_binary or args.colin_binary) and not {'til_relaxed', 'til_relaxed_mod'}.intersection(parts):
+        parser.error("--trh-binary and --colin-binary require a COLIN-TRH heuristic")
     if args.config is None:
         if not args.online and args.deadline is None:
             args.deadline = 200

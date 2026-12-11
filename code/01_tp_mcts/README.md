@@ -113,6 +113,7 @@ code/01_tp_mcts/build/pddl-python/bin/python code/01_tp_mcts/main.py --online --
 | --- | --- |
 | `optic` | 위 스크립트가 빌드한 OPTIC. `--optic-binary`로 다른 경로를 지정할 수 있다. |
 | `til_relaxed` | `code/01_tp_mcts/tools/build_til_reference.sh`가 COLIN-TRH와 표준 COLIN을 함께 빌드한다. 기존 실행 파일을 쓸 때는 `--trh-binary`와 `--colin-binary`로 지정한다. |
+| `til_relaxed_mod` | 같은 스크립트에서 별도의 replay 수정판을 빌드한다. 실행 이름을 직접 지정해 원본과 비교할 수 있다. [수정 범위와 실행 방법](src/heuristic/README.md#til-relaxed-mod-비교) |
 | `temporal_landmark` | Grounded action에서 fact/action landmark와 시간 제약을 추출한다. 이미 실행한 action과 그 시각, 아직 끝나지 않은 action을 반영한 simple temporal problem에서 남은 makespan의 하한을 계산한다. |
 | `lpg_time_threats` | Leaf에서 목표까지 추출한 relaxed plan으로 부분 일정을 만든다. 선행 작업을 넣을 때 발생하는 지연이 각 후속 작업의 slack을 넘는지 검사하고, 위협받는 후속 작업 수를 센다. |
 | `sapa_maxspan`, `sapa_sumduration`, `sapa_min_slack` | 같은 Sapa RTPG에서 가장 늦은 목표의 도달 시간, 목표를 지지하는 행동의 duration 합, 목표별 최소 slack을 계산한다. Minimum Slack은 유한한 목표 deadline이 필요하다. |

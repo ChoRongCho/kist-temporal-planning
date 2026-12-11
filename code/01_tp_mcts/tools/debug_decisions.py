@@ -252,16 +252,18 @@ def debug_case(benchmark, case, heuristic, folder, args):
             for event in benchmark.prefix[:case['prefix_length']]:
                 benchmark.apply(native, event)
             native.request(f'CONFIG {args.seed} 10\n', monotonic() + 10)
-            phase = 'root_evaluation'
-            evaluation = 'EVALUATE_SCORE' if heuristic.startswith('legacy:') else 'EVALUATE'
-            report['root_evaluation'] = native.request(evaluation + '\n', monotonic() + args.timeout)
+            if not args.skip_root_evaluation:
+                phase = 'root_evaluation'
+                evaluation = 'EVALUATE_SCORE' if heuristic.startswith('legacy:') else 'EVALUATE'
+                report['root_evaluation'] = native.request(evaluation + '\n', monotonic() + args.timeout)
             phase = 'decision'
             choice = native.request(
                 f'DECIDE {args.depth} {args.exploration} {MODES[args.selection]} {args.iterations} 0 1\n',
                 monotonic() + args.timeout)
         phase = 'trace_validation'
         root_details, candidates = summarize_trace(trace, case, choice, args.selection, args.discount)
-        report['root_evaluation']['trace_details'] = root_details
+        if 'root_evaluation' in report:
+            report['root_evaluation']['trace_details'] = root_details
         for row in candidates:
             row['action'] = benchmark.labels[row['id']]
         selected = next((row for row in candidates if row['selected']), None)
@@ -347,6 +349,8 @@ def main():
     parser.add_argument('--seed', type=int, default=1)
     parser.add_argument('--selection', choices=MODES, default='rootInterval')
     parser.add_argument('--timeout', type=float, default=120, help='Response timeout per request, in seconds')
+    parser.add_argument('--skip-root-evaluation', action='store_true',
+                        help='Run the decision without the separate root-only diagnostic')
     parser.add_argument('--cases-only', action='store_true', help='Replay and write the state/STN cases only')
     parser.add_argument('--results-dir', type=Path, default=ROOT/'results/tp_mcts_decision_debug')
     args = parser.parse_args()

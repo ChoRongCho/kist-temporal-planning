@@ -167,7 +167,7 @@ python3 -B -m unittest discover -s code/01_tp_mcts/tests -p test_online.py -v
 | 원본 부분 | C++ 대응 |
 |---|---|
 | `engines/solvers/mcts.py::C_MCTS` | `src/core/search.cc` |
-| `engines/heuristics/trpg.py` | [src/heuristic/ptrpg.cc](../src/heuristic/ptrpg.cc) — 확률 결과 샘플링·반복 적용 포함 |
+| `engines/heuristics/trpg.py` | [src/heuristic/01_ptrpg.cc](../src/heuristic/01_ptrpg.cc) — 확률 결과 샘플링·반복 적용 포함 |
 | `engines/node.py`, `linked_list.py` | `src/core/values.cc` |
 | `plans/stn/`, `engines/utils.py` | `src/core/stn.cc` |
 | `engines/mdp.py` | `src/core/model.cc` — 조건별 확률 결과·독립 그룹 결합 |
@@ -184,7 +184,7 @@ python3 -B -m unittest discover -s code/01_tp_mcts/tests -p test_online.py -v
 
 ## Leaf node 휴리스틱 추가
 
-휴리스틱마다 `src/heuristic/`에 자신의 계산을 담은 `.cc`를 하나 둔다. [heuristic.cc](../src/heuristic/heuristic.cc)에서 그 파일을 포함하고 실행 ID를 등록한다. 기본 평가는 [PTRPG](../src/heuristic/ptrpg.cc)다. leaf의 입력과 각 실행 ID에 대응하는 파일은 [휴리스틱 목록](../src/heuristic/README.md)에 정리했다.
+휴리스틱마다 `src/heuristic/`에 자신의 계산을 담은 `.cc`를 하나 둔다. [heuristic.cc](../src/heuristic/heuristic.cc)에서 그 파일을 포함하고 실행 ID를 등록한다. 기본 평가는 [PTRPG](../src/heuristic/01_ptrpg.cc)다. leaf의 입력과 각 실행 ID에 대응하는 파일은 [휴리스틱 목록](../src/heuristic/README.md)에 정리했다.
 
 ### MDP에서 temporal landmark로 평가하기
 

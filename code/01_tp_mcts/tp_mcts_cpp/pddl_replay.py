@@ -102,7 +102,7 @@ def prefix_value(stdout, expected):
                      f"Use a Debug build with -r replay support.\n{tail}")
 
 
-def trh_prefix_value(stdout, expected):
+def trh_prefix_value(stdout, expected, *, leaf_only=False):
     index = 0
     active = None
     for line in _ANSI.sub("", stdout).splitlines():
@@ -115,6 +115,8 @@ def trh_prefix_value(stdout, expected):
         after = _AFTER.fullmatch(line)
         if (after and active and after[1] == active[0] and
                 after[2] == "a dead end has been reached: LP deemed action choice invalid"):
+            if leaf_only:
+                raise UnsupportedModel(f"COLIN-TRH could not replay {active[0]} at {active[1]} seconds")
             # COLIN skips TRH on an LP-inconsistent, fixed prefix. Its raw
             # output buffer is untouched in that branch.
             return None
@@ -129,7 +131,8 @@ def trh_prefix_value(stdout, expected):
         elif index and not math.isclose(float(scheduled), float(active[1]), rel_tol=0, abs_tol=1e-9):
             raise InputError(f"COLIN-TRH scheduled {active[0]} at {scheduled}, expected {active[1]}")
         value = float(raw)
-        if not math.isfinite(value) or (value < 0 and value != -1):
+        skipped_evaluation = leaf_only and index < len(expected) and math.isnan(value)
+        if not skipped_evaluation and (not math.isfinite(value) or (value < 0 and value != -1)):
             raise InputError(f"COLIN-TRH did not compute a raw TIL-Relaxed value at event {index}")
         if index == len(expected):
             return None if value == -1 else value
@@ -148,24 +151,30 @@ def executable(path):
 
 def reference_replay(name, spec, options, domain, problem, model):
     """Use the backend selected by the C++ evaluator, with CLI and environment overrides."""
+    leaf_only = name == 'til_relaxed_mod'
     if spec is None:  # Pre-component-protocol binaries do not describe their backend.
         spec = ({'binary': 'optic-reference/optic-clp'} if name == 'optic' else
-                {'binary': 'til-reference/colin-trh', 'subplanner': 'til-reference/colin-clp'})
+                {'binary': 'til-reference/colin-trh-mod' if leaf_only else 'til-reference/colin-trh',
+                 'subplanner': 'til-reference/colin-clp'})
     build = Path(__file__).resolve().parents[1] / 'build'
-    flag, env = (('optic_binary', 'OPTIC_REPLAY_BINARY') if name == 'optic' else
-                 ('trh_binary', 'TIL_RELAXED_BINARY'))
+    if name == 'optic':
+        flag, env = 'optic_binary', 'OPTIC_REPLAY_BINARY'
+    else:
+        flag = 'trh_binary'
+        env = 'TIL_RELAXED_MOD_BINARY' if leaf_only else 'TIL_RELAXED_BINARY'
     binary = getattr(options, flag, None) or os.environ.get(env) or build / spec['binary']
     subplanner = None
     if 'subplanner' in spec:
         subplanner = (getattr(options, 'colin_binary', None) or os.environ.get('COLIN_SUBPLANNER_BINARY')
                       or build / spec['subplanner'])
-    return PddlReplay(binary, domain, problem, model, subplanner=subplanner)
+    return PddlReplay(binary, domain, problem, model, subplanner=subplanner, leaf_only=leaf_only)
 
 
 class PddlReplay:
-    def __init__(self, binary, domain, problem, finite, *, subplanner=None):
+    def __init__(self, binary, domain, problem, finite, *, subplanner=None, leaf_only=False):
         self.binary = executable(binary)
         self.subplanner = executable(subplanner) if subplanner else None
+        self.leaf_only = leaf_only
         self.domain = Path(domain).resolve()
         self.problem = Path(problem).resolve()
         self.events = []
@@ -193,12 +202,15 @@ class PddlReplay:
                                f"os.execv({sys.executable!r}, {args!r} + sys.argv[1:])\n", encoding="utf-8")
             wrapper.chmod(0o700)
         self._cached = lru_cache(maxsize=1024)(self._run)
+        self._cached_projection = lru_cache(maxsize=128)(self._run_projection) if leaf_only else None
 
     def __enter__(self):
         return self
 
     def __exit__(self, *unused):
         self._cached.cache_clear()
+        if self._cached_projection is not None:
+            self._cached_projection.cache_clear()
         self._scratch.cleanup()
 
     def evaluate(self, prefix, deadline, limits):
@@ -225,20 +237,28 @@ class PddlReplay:
         return self.invoke(expected, self.deadline, self.limits)
 
     def evaluate_projection(self, projection, deadline, limits):
+        self.deadline = deadline
+        self.limits = limits
         domain, problem, rows, expected = projection
+        evaluate = self._cached_projection or self._run_projection
+        return evaluate(domain, problem, rows, tuple(expected))
+
+    def _run_projection(self, domain, problem, rows, expected):
         directory = self._plan.parent
         domain_path, problem_path = directory / 'domain.pddl', directory / 'problem.pddl'
         domain_path.write_text(domain)
         problem_path.write_text(problem)
         self._plan.write_text(rows)
-        return self.invoke(expected, deadline, limits, (domain_path, problem_path))
+        return self.invoke(expected, self.deadline, self.limits, (domain_path, problem_path))
 
     def invoke(self, expected, deadline, limits, paths=None):
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             raise TimeoutError("Decision time limit reached during reference leaf evaluation")
         if self.subplanner:
-            options, length_variable, parse = ["-4", "-I", "-r"], "TP_MCTS_TRH_PREFIX_LENGTH", trh_prefix_value
+            # Keep explicit starts and ends when replaying native endpoints.
+            options = ["-4", "-I", "-k", "-r"] if self.leaf_only else ["-4", "-I", "-r"]
+            length_variable, parse = "TP_MCTS_TRH_PREFIX_LENGTH", trh_prefix_value
         else:
             options, length_variable, parse = ["-N", "-r"], "TP_MCTS_OPTIC_PREFIX_LENGTH", prefix_value
         domain, problem = paths or (self.domain, self.problem)
@@ -247,10 +267,13 @@ class PddlReplay:
         error_log.unlink(missing_ok=True)
         order = self._plan.parent / "prefix-order"
         order.write_text(''.join(label + '\n' for label, _ in expected), encoding='utf-8')
+        env = {**os.environ, length_variable: str(len(expected)), 'TP_MCTS_REPLAY_ORDER': str(order)}
+        env.pop('TP_MCTS_TRH_LEAF_ONLY', None)
+        if self.leaf_only:
+            env['TP_MCTS_TRH_LEAF_ONLY'] = '1'
         with subprocess.Popen(command, cwd=self._scratch.name, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                               stderr=subprocess.STDOUT, text=True, start_new_session=True, preexec_fn=limits,
-                              env={**os.environ, length_variable: str(len(expected)),
-                                   'TP_MCTS_REPLAY_ORDER': str(order)}) as process:
+                              env=env) as process:
             try:
                 stdout, _ = process.communicate(timeout=remaining)
             except BaseException as exc:
@@ -274,4 +297,6 @@ class PddlReplay:
             if process.returncode == 2 and 'preprocessing removed' in diagnostic:
                 raise UnsupportedModel(next(line for line in diagnostic.splitlines() if 'preprocessing removed' in line))
             raise InputError(f"Reference replay exited with status {process.returncode}.\n{diagnostic}")
+        if self.leaf_only:
+            return trh_prefix_value(stdout, expected, leaf_only=True)
         return parse(stdout, expected)

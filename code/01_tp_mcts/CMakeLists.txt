@@ -46,7 +46,7 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(tp_mcts_runtime PUBLIC -ffp-contract=off)
 endif()
 
-# main.cc includes the manager and its 13 methods in one translation unit.
+# main.cc includes the manager and its methods in one translation unit.
 add_executable(tp_mcts src/main.cc)
 target_link_libraries(tp_mcts PRIVATE tp_mcts_runtime)
 

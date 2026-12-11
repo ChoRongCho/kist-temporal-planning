@@ -8,7 +8,8 @@ from .leaf_evaluation import COMPONENTS
 BASELINES = ("ptrpg", "temporal_landmark", "optic", "sapa_min_slack", "lpg_time_threats",
              "til_relaxed", "sapa_maxspan", "sapa_sumduration")
 VARIANTS = tuple(COMPONENTS)
-PDDL_HEURISTICS = BASELINES + VARIANTS
+STANDARD_HEURISTICS = BASELINES + VARIANTS
+PDDL_HEURISTICS = STANDARD_HEURISTICS + ("til_relaxed_mod",)
 LEGACY_HEURISTICS = (
     "temporal_landmark", "optic", "sapa_min_slack", "lpg_time_threats", "til_relaxed",
     "sapa_maxspan", "sapa_sumspan", "window_work", "duration_work", "work_slack", "work_threats", "work_til",
@@ -31,7 +32,7 @@ def selected_heuristics(parser, stage, requested):
     if "all" in requested:
         if len(requested) != 1:
             parser.error("휴리스틱 all은 단독으로 지정하세요.")
-        return list(available)
+        return list(STANDARD_HEURISTICS)
     result = []
     for name in requested:
         if name == "paper":
