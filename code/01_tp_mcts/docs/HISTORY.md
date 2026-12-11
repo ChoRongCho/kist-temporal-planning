@@ -160,14 +160,14 @@ python3 -B -m unittest discover -s code/01_tp_mcts/tests -p test_online.py -v
 
 배치 결과는 `results/tp_mcts_fo/<새 실행폴더>/`에 저장한다. `summary.json`의 전체 결과와 각 인스턴스의 `result.json`, `decisions.jsonl`, `plan.txt`을 확인한다. 선택한 snap·원본 행동 대응표·후보별 방문/가치·현재 물리 상태·시각을 남긴다. 성공은 원본 PDDL로 별도 재생 검사를 통과해야 한다. 이는 자체 검사이며 VAL 인증은 아니다.
 
-2026-11-10의 짧은 연결 검사에서 토마토 p1은 탐색 실패, 집사 p1은 실행시간 한도였다. 새 경로로 실행됐다는 것과 모든 벤치마크를 풀었다는 것은 다르다. 2026-11-09의 토마토 성공 및 다른 실패 기록은 **이전 맞춤 UCT**의 결과다. [오늘 기록](../../../docs/연구노트/20261110.md)에서 설정·범위를 구분한다.
+2026-11-10의 짧은 연결 검사에서 토마토 p1은 탐색 실패, 집사 p1은 실행시간 한도였다. 새 경로로 실행됐다는 것과 모든 벤치마크를 풀었다는 것은 다르다. 2026-11-09의 토마토 성공 및 다른 실패 기록은 **이전 맞춤 UCT**의 결과다. [오늘 기록](../../../asset/docs/연구노트/20261110.md)에서 설정·범위를 구분한다.
 
 ## 소스 대응
 
 | 원본 부분 | C++ 대응 |
 |---|---|
 | `engines/solvers/mcts.py::C_MCTS` | `src/core/search.cc` |
-| `engines/heuristics/trpg.py` | [src/heuristic/ptrpg.cc](../src/heuristic/ptrpg.cc) — 확률 결과 샘플링·반복 적용 포함 |
+| `engines/heuristics/trpg.py` | [src/heuristic/01_ptrpg.cc](../src/heuristic/01_ptrpg.cc) — 확률 결과 샘플링·반복 적용 포함 |
 | `engines/node.py`, `linked_list.py` | `src/core/values.cc` |
 | `plans/stn/`, `engines/utils.py` | `src/core/stn.cc` |
 | `engines/mdp.py` | `src/core/model.cc` — 조건별 확률 결과·독립 그룹 결합 |
@@ -184,7 +184,7 @@ python3 -B -m unittest discover -s code/01_tp_mcts/tests -p test_online.py -v
 
 ## Leaf node 휴리스틱 추가
 
-휴리스틱마다 `src/heuristic/`에 자신의 계산을 담은 `.cc`를 하나 둔다. [heuristic.cc](../src/heuristic/heuristic.cc)에서 그 파일을 포함하고 실행 ID를 등록한다. 기본 평가는 [PTRPG](../src/heuristic/ptrpg.cc)다. leaf의 입력과 각 실행 ID에 대응하는 파일은 [휴리스틱 목록](../src/heuristic/README.md)에 정리했다.
+휴리스틱마다 `src/heuristic/`에 자신의 계산을 담은 `.cc`를 하나 둔다. [heuristic.cc](../src/heuristic/heuristic.cc)에서 그 파일을 포함하고 실행 ID를 등록한다. 기본 평가는 [PTRPG](../src/heuristic/01_ptrpg.cc)다. leaf의 입력과 각 실행 ID에 대응하는 파일은 [휴리스틱 목록](../src/heuristic/README.md)에 정리했다.
 
 ### MDP에서 temporal landmark로 평가하기
 
@@ -244,4 +244,4 @@ MCTS에는 짧은 계획일수록 큰 값이 되도록 `1 / (1 + h)`를 전달�
 ./run/run_mdp.sh --benchmarks all --instances p1 --iterations 512 --heuristic work_til
 ```
 
-[계산식·비교 결과](../../../docs/연구노트/20261126_temporal_heuristics.md) · [문헌 및 PDF](../../../docs/literature/14_Temporal_Heuristic_Comparisons/README.md)
+[계산식·비교 결과](../../../asset/docs/연구노트/20261126_temporal_heuristics.md) · [문헌 및 PDF](../../../asset/docs/literature/14_Temporal_Heuristic_Comparisons/README.md)

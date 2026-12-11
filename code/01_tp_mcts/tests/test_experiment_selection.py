@@ -16,20 +16,21 @@ from tp_mcts_cpp import experiment_selection as selection, yaml_runner
 class ExperimentSelectionTest(unittest.TestCase):
     def test_each_active_mdp_heuristic_has_one_source_file(self):
         folder = Path(__file__).resolve().parents[1] / "src/heuristic"
-        expected = {name.removeprefix("variant:") for name in selection.REGISTERED["mdp"]}
-        self.assertEqual({source.stem for source in folder.glob("*.cc")}, expected | {"heuristic"})
+        expected = [name.removeprefix("variant:") for name in selection.REGISTERED["mdp"]]
+        sources = {name: f"{index:02d}_{name}" for index, name in enumerate(expected, 1)}
+        self.assertEqual({source.stem for source in folder.glob("*.cc")}, {*sources.values(), "heuristic"})
         self.assertTrue((folder / "README.md").is_file())
         self.assertFalse((folder / "heuristic.h").exists())
         self.assertTrue(all(entry.is_file() and (entry.suffix in {".cc", ".h"} or entry.name == "README.md")
                             for entry in folder.iterdir()))
-        for name in expected:
+        for name, stem in sources.items():
             with self.subTest(name=name):
-                source = (folder / f"{name}.cc").read_text()
+                source = (folder / f"{stem}.cc").read_text()
                 self.assertNotRegex(source, r"(?m)^\s*#\s*include\b")
-                siblings = "|".join(re.escape(other) for other in sorted(expected - {name}))
+                siblings = "|".join(re.escape(other) for other in expected if other != name)
                 self.assertNotRegex(source, rf"\b(?:{siblings})\s*::")
         manager = (folder / "heuristic.cc").read_text()
-        self.assertCountEqual(re.findall(r'^#include "([^"/]+)\.cc"$', manager, re.MULTILINE), expected)
+        self.assertCountEqual(re.findall(r'^#include "([^"/]+)\.cc"$', manager, re.MULTILINE), sources.values())
         main = (folder.parent / "main.cc").read_text()
         self.assertEqual(re.findall(r'^#include "heuristic/([^"]+)"$', main, re.MULTILINE), ["heuristic.cc"])
 
@@ -38,10 +39,12 @@ class ExperimentSelectionTest(unittest.TestCase):
         self.assertEqual(selection.selected_seeds(parser, ["1-10"]), list(range(1, 11)))
         self.assertEqual(selection.selected_seeds(parser, ["0", "2-10", "13"]), [0, *range(2, 11), 13])
         self.assertEqual(selection.selected_seeds(parser, ["1", "2", "3"]), [1, 2, 3])
-        for stage, names in selection.REGISTERED.items():
+        for stage in selection.REGISTERED:
             result = selection.selected_heuristics(parser, stage, ["all"])
-            self.assertEqual(result, list(names))
+            self.assertEqual(result, list(selection.STANDARD_HEURISTICS))
             self.assertEqual(len(result), len(set(result)))
+            self.assertEqual(selection.selected_heuristics(parser, stage, ["til_relaxed", "til_relaxed_mod"]),
+                             ["til_relaxed", "til_relaxed_mod"])
 
     def test_bad_seeds_are_rejected_before_execution(self):
         parser = argparse.ArgumentParser()

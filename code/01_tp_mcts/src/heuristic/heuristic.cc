@@ -17,23 +17,24 @@
 #include <sstream>
 #include <stdexcept>
 
-#include "ptrpg.cc"
-#include "temporal_landmark.cc"
-#include "optic.cc"
-#include "sapa_min_slack.cc"
-#include "lpg_time_threats.cc"
-#include "til_relaxed.cc"
-#include "sapa_maxspan.cc"
-#include "sapa_sumduration.cc"
-#include "sapa_goal_time_sum.cc"
-#include "optic_length_control.cc"
-#include "optic_length_x_sapa_slack.cc"
-#include "optic_length_x_lpg_threats.cc"
-#include "optic_length_x_til_relaxed.cc"
+#include "01_ptrpg.cc"
+#include "02_temporal_landmark.cc"
+#include "03_optic.cc"
+#include "04_sapa_min_slack.cc"
+#include "05_lpg_time_threats.cc"
+#include "06_til_relaxed.cc"
+#include "07_sapa_maxspan.cc"
+#include "08_sapa_sumduration.cc"
+#include "09_sapa_goal_time_sum.cc"
+#include "10_optic_length_control.cc"
+#include "11_optic_length_x_sapa_slack.cc"
+#include "12_optic_length_x_lpg_threats.cc"
+#include "13_optic_length_x_til_relaxed.cc"
+#include "14_til_relaxed_mod.cc"
 
 namespace tp::heuristics {
 namespace {
-// PTRPG evaluates the stochastic model directly. The other twelve use paper costs.
+// PTRPG evaluates the stochastic model directly.
 const PaperFormula* find_paper_method(std::string_view name) {
     static const std::pair<std::string_view, PaperFormula> methods[] = {
         {"temporal_landmark", temporal_landmark::method()},
@@ -48,6 +49,7 @@ const PaperFormula* find_paper_method(std::string_view name) {
         {"variant:optic_length_x_sapa_slack", optic_length_x_sapa_slack::method()},
         {"variant:optic_length_x_lpg_threats", optic_length_x_lpg_threats::method()},
         {"variant:optic_length_x_til_relaxed", optic_length_x_til_relaxed::method()},
+        {"til_relaxed_mod", til_relaxed_mod::method()},
     };
     for (const auto& [id, method] : methods)
         if (name == id) return &method;

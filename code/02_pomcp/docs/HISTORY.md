@@ -56,9 +56,9 @@ PTRPG는 **각 sampled complete state에 적용한 FO 완화 평가**다. 실제
 
 원본 커밋은 `bd0e4392247aebfe9a95b449275237dcc25e7737`이다. [출처와 파일 해시](../upstream_source.json), [이식 범위](MIGRATION.md), [원본 대조](UPSTREAM_ALIGNMENT.md), [검증 결과](verification/verification.json)를 함께 둔다. 일반 POMCP 코어는 원본대로 유지한다. Tomato 실행에는 별도의 공개 지식 기반 정책(`--rollout tomato`)을 추가했고, 원본 균등 정책은 `--rollout random`으로 남겨 둔다. 두 설정을 같은 baseline으로 보고하지 않는다.
 
-2026-11-19: 같은 C++ `TemporalModel`·`Environment`에 **완전관측 Barman/Cafe 확률 전이**를 추가했다. `TEMPORAL_MDP1` 입력은 `temporal-mdp-v1` YAML을 읽으며 `hold-cup`의 시작 결과·결과별 종료 정리와 full-state feedback을 지원한다. 기존 Tomato 입력 `TOMATO_PO5`는 유지한다. 당시 새 두 도메인은 `code/tools/run_mdp_env.py`로 환경 검사·재생만 지원하며, POMCP 탐색·belief·rollout을 연결하지 않았다. [전이 규칙·검증·실행](../../../docs/guideline/STOCHASTIC_FO_DUAL_ARM.md)을 따른다.
+2026-11-19: 같은 C++ `TemporalModel`·`Environment`에 **완전관측 Barman/Cafe 확률 전이**를 추가했다. `TEMPORAL_MDP1` 입력은 `temporal-mdp-v1` YAML을 읽으며 `hold-cup`의 시작 결과·결과별 종료 정리와 full-state feedback을 지원한다. 기존 Tomato 입력 `TOMATO_PO5`는 유지한다. 당시 새 두 도메인은 `code/tools/run_mdp_env.py`로 환경 검사·재생만 지원하며, POMCP 탐색·belief·rollout을 연결하지 않았다. [전이 규칙·검증·실행](../../../asset/docs/guideline/STOCHASTIC_FO_DUAL_ARM.md)을 따른다.
 
-이어 `barman_po`, `cafe_po`에 병 잔량·냅킨 재고를 숨긴 모델을 추가했다. `TEMPORAL_PO1`은 시작 결과·종료 정리 필드를 유지하면서 전체 상태를 공개하지 않는다. 이 두 PO 입력은 C++ 환경 및 원본 POMCP `random`/`tree`로 실행할 수 있다. 기존 초기-factor 필터는 소모되는 숨은 재고를 지원하지 않아 적용하지 않는다. [모델과 확인 범위](../../../docs/guideline/PARTIALLY_OBSERVED_DUAL_ARM.md)를 따른다.
+이어 `barman_po`, `cafe_po`에 병 잔량·냅킨 재고를 숨긴 모델을 추가했다. `TEMPORAL_PO1`은 시작 결과·종료 정리 필드를 유지하면서 전체 상태를 공개하지 않는다. 이 두 PO 입력은 C++ 환경 및 원본 POMCP `random`/`tree`로 실행할 수 있다. 기존 초기-factor 필터는 소모되는 숨은 재고를 지원하지 않아 적용하지 않는다. [모델과 확인 범위](../../../asset/docs/guideline/PARTIALLY_OBSERVED_DUAL_ARM.md)를 따른다.
 
 2026-11-20: Cafe MDP/PO의 부모 젓기 실패 효과를 명시해 다른 팔의 냅킨 완료·소모 재고를 보존한다. 지지 시작 실패는 `finish_at_start: true`로 손과 pending을 같은 응답에서 해제하며, 성공 시 8초 지지는 유지한다. 이를 사용하는 Cafe 입력은 `TEMPORAL_MDP2`/`TEMPORAL_PO2`, 나머지는 이전 형식으로 컴파일한다. reader는 구형도 지원한다. YAML 형식·종료 조건·보상·POMCP 검색 코어는 유지했다.
 
@@ -272,7 +272,7 @@ python3 -B code/tools/compare_pomcp_cpp.py --output results/pomcp_cpp/comparison
 
 ## Tomato 어댑터 검증
 
-2026-11-19부터 인위적인 최소 시간 간격을 제거했다. 아래의 초기 witness·FO 재생 및 2026-11-18 전체 실행 표는 이전 규칙의 이력이다. 현재의 같은 시각에서 완료 후 시작하는 규칙은 [실행 규칙](../../../docs/guideline/TOMATO_PO_EXECUTION.md)을 따른다.
+2026-11-19부터 인위적인 최소 시간 간격을 제거했다. 아래의 초기 witness·FO 재생 및 2026-11-18 전체 실행 표는 이전 규칙의 이력이다. 현재의 같은 시각에서 완료 후 시작하는 규칙은 [실행 규칙](../../../asset/docs/guideline/TOMATO_PO_EXECUTION.md)을 따른다.
 
 ```bash
 python3 -B -m unittest discover -s code/02_pomcp/tests -p 'test_temporal_adapter.py' -v
@@ -386,7 +386,7 @@ PTRPG/STN 모드에서 모든 공개 상태의 물리 행동 후보와 시간 �
 
 `--heuristic`은 `ptrpg`, `temporal_landmark`, `optic`, `sapa_min_slack`, `lpg_time_threats`, `til_relaxed`, `sapa_maxspan`, `sapa_sumspan`, `window_work`, `duration_work`, `work_slack`, `work_threats`, `work_til`을 받는다. 이 모드에서는 random rollout을 temporal leaf 평가로 교체한다. 환경 보상은 실행 로그에 기록한다. 실행 가능한 행동, 동시 실행, 관측에 따른 tree belief 갱신은 기존 PO 모델에서 처리한다. Leaf 추정에는 실제 환경에서 숨긴 값 대신 시뮬레이션의 particle 사실과 진행 중인 행동의 시각을 쓴다. 선택 옵션을 생략하면 기존 random rollout 모드로 실행한다.
 
-[계산식·비교 결과](../../../docs/연구노트/20261126_temporal_heuristics.md)
+[계산식·비교 결과](../../../asset/docs/연구노트/20261126_temporal_heuristics.md)
 
 ### Temporal heuristic batch
 

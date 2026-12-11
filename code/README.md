@@ -11,4 +11,4 @@
 | [reference](reference/README.md) | 논문 원본 구현과 이전 비교 실행 | |
 | [data](data/README.md) | 논문 원본 입력과 기존 비교 자료 | |
 
-`baseline_common/`은 `reference/`의 이전 비교 구현에서 사용한다. 각 플래너의 파일 위치와 단일 실행 명령은 해당 README에 정리했다. [이전 경로와 현재 경로](../docs/PROJECT_LAYOUT.md#2026-12-03-c-플래너-폴더)
+`baseline_common/`은 `reference/`의 이전 비교 구현에서 사용한다. 각 플래너의 파일 위치와 단일 실행 명령은 해당 README에 정리했다. [이전 경로와 현재 경로](../asset/docs/PROJECT_LAYOUT.md#2026-12-03-c-플래너-폴더)

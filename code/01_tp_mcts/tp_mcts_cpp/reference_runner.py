@@ -87,7 +87,7 @@ def run(args):
                 native = resources.enter_context(NativeOnline(finite,args.seed,args.memory_gb,args.cpu_cores,
                     server='--server',protocol='TPMCTS_PROCESS1',trace_path=native_trace))
                 native.request(f'CONFIG {args.seed} 10\n',time.monotonic()+5)
-                if heuristic in ('optic', 'til_relaxed'):
+                if heuristic in ('optic', 'til_relaxed', 'til_relaxed_mod'):
                     selected = native.request(f'PDDL_REPLAY {heuristic}\n', time.monotonic()+5)
                     spec = selected['components'][0] if 'components' in selected else None
                     native.pddl_replay = resources.enter_context(

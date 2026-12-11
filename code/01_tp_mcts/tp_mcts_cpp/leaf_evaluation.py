@@ -24,7 +24,7 @@ COMPONENTS = {
     'variant:optic_length_x_lpg_threats': ('optic','lpg_time_threats'),
     'variant:optic_length_x_til_relaxed': ('optic','til_relaxed'),
 }
-EXTERNAL = {'optic','til_relaxed'}
+EXTERNAL = {'optic','til_relaxed','til_relaxed_mod'}
 SAPA = {'sapa_maxspan', 'sapa_sumduration', 'sapa_min_slack', 'variant:sapa_goal_time_sum'}
 
 

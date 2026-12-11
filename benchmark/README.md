@@ -191,4 +191,4 @@ Replay는 제공한 명령을 환경에서 수행하며 행동을 탐색하지 �
 
 기존 결정론적 PDDL은 [01_offline/](01_offline/README.md), 과거 MDP는 [reference/](reference/README.md)에 보존했다. `python3 code/tools/check_po_drafts.py`는 Tomato·Butler의 FO/PO 정의를 비교하며, native 실행 검사는 별도로 한다. 원본 논문 bundle은 계속 `code/data/paper`에 있다.
 
-가이드: [Tomato 실행](../docs/guideline/TOMATO_PO_EXECUTION.md), [양팔 PO](../docs/guideline/PARTIALLY_OBSERVED_DUAL_ARM.md), [양팔 MDP](../docs/guideline/STOCHASTIC_FO_DUAL_ARM.md).
+가이드: [Tomato 실행](../asset/docs/guideline/TOMATO_PO_EXECUTION.md), [양팔 PO](../asset/docs/guideline/PARTIALLY_OBSERVED_DUAL_ARM.md), [양팔 MDP](../asset/docs/guideline/STOCHASTIC_FO_DUAL_ARM.md).

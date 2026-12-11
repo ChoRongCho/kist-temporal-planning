@@ -1,0 +1,235 @@
+--- a/src/colin/FFSolver.cpp
++++ b/src/colin/FFSolver.cpp
+@@ -4655,4 +4655,6 @@
+ // Observed endpoint times supplied only by the TP-MCTS replay caller.
+ std::map<int, double> committedReplayTimes;
++std::map<int, int> committedReplayOrder;
++double replayTrhTime = 0.0;
+ double replayTrhRaw = std::numeric_limits<double>::quiet_NaN();
+ 
+@@ -4673,4 +4675,17 @@
+     const int requested = prefixLength ? std::stoi(prefixLength) : -1;
+     if (requested > 0) orderReplayPrefix(*oldSoln, VAL::E_AT_START, VAL::E_AT_END);
++    const bool leafOnly = requested >= 0 && std::getenv("TP_MCTS_TRH_LEAF_ONLY");
++    // A compressed end inherits the last state that COLIN actually evaluated.
++    int evaluationStep = requested;
++    if (leafOnly) {
++        int index = 0;
++        evaluationStep = 0;
++        for (const auto &event : *oldSoln) {
++            if (++index > requested) break;
++            if (event.time_spec != VAL::E_AT_END ||
++                !TemporalAnalysis::canSkipToEnd(event.action->getID()))
++                evaluationStep = index;
++        }
++    }
+     static bool initCSBase = false;
+ 
+@@ -4785,4 +4800,5 @@
+         list<FFEvent> tEvent;
+         HTrio h1;
++        if (leafOnly) skipRPG = evaluationStep != 0;
+         if (FF::allowCompressionSafeScheduler) {
+             h1 = calculateHeuristicAndCompressionSafeSchedule(*(currSQI->state()), 0, goals, numericGoals,
+@@ -4890,5 +4906,20 @@
+ 
+         if (tsChecking) {
+-            if (!checkTemporalSoundness(*(succ->state()), actID, oldTIL)) {
++            double advance = EPSILON;
++            if (leafOnly && actID.second != VAL::E_AT) {
++                // The replay has an actual clock. Do not simulate an epsilon
++                // step between actions or infer end order from that delay.
++                auto &state = *succ->state();
++                state.timeStamp = osItr->lpTimestamp;
++                for (auto &active : state.startEventQueue) {
++                    const auto started = committedReplayTimes.find(active.stepID);
++                    if (started != committedReplayTimes.end()) {
++                        active.elapsed = state.timeStamp - started->second;
++                        active.advancingDuration = active.minDuration - active.elapsed;
++                    }
++                }
++                advance = 0.0;
++            }
++            if (!checkTemporalSoundness(*(succ->state()), actID, oldTIL, advance)) {
+                 cout << COLOUR_light_red << "*** Trivial cycle detected\n" << COLOUR_default;
+             } else {
+@@ -5024,4 +5055,8 @@
+         if (requested >= 0) {
+             committedReplayTimes[stepID] = osItr->lpTimestamp;
++            if (leafOnly) {
++                committedReplayOrder[stepID] = i;
++                replayTrhTime = osItr->lpTimestamp;
++            }
+             replayTrhRaw = std::numeric_limits<double>::quiet_NaN();
+         }
+@@ -5109,4 +5144,5 @@
+             #endif
+ 
++            if (leafOnly) skipRPG = i != evaluationStep;
+             if (FF::allowCompressionSafeScheduler) {
+                 h1 = calculateHeuristicAndCompressionSafeSchedule(*(succ->state()), currSQI->state(), goals, numericGoals,
+--- a/src/colin/lpscheduler.cpp
++++ b/src/colin/lpscheduler.cpp
+@@ -2315,4 +2315,26 @@
+         }
+     }
++    vector<double> replayEndpointTimes;
++    if (std::getenv("TP_MCTS_TRH_LEAF_ONLY") && !committedReplayTimes.empty()) {
++        replayEndpointTimes.assign(planAsAVector.size(), -1.0);
++        for (const auto &entry : committedReplayTimes)
++            replayEndpointTimes.at(entry.first) = entry.second;
++        for (size_t i = 0; i < planAsAVector.size(); ++i) {
++            const FFEvent &event = *planAsAVector[i];
++            if (event.time_spec == VAL::E_AT_END && event.minDuration == event.maxDuration &&
++                replayEndpointTimes[i] < 0.0 && replayEndpointTimes[event.pairWithStep] >= 0.0)
++                replayEndpointTimes[i] = replayEndpointTimes[event.pairWithStep] + event.minDuration;
++        }
++    }
++    // Keep the fixed TIL times and preserve causal direction. The native
++    // trace can order endpoints at a shared time, including implied ends.
++    const auto predecessorSeparation = [&](int before, int after, bool strict) {
++        if (!strict) return 0.0;
++        if (!replayEndpointTimes.empty() && replayEndpointTimes[before] >= 0.0 && replayEndpointTimes[after] >= 0.0 &&
++            std::abs(replayEndpointTimes[before] - replayEndpointTimes[after]) <= 1e-9)
++            return 0.0;
++        return EPSILON;
++    };
++
+     if (lpDebug & 1) cout << "Making lp for " << tsVarCount << " events, " << imaginaryEnds << " future max events, and " << numVars << " variables\n";
+     //if (lpDebug & 1) cout << "Making lp for " << tsVarCount << " events and " << numVars << " variables\n";
+@@ -2600,5 +2622,5 @@
+                             entries[1].first = prevVar;
+ 
+-                            lp->addRow(entries, (beforeItr->second ? EPSILON : 0.0), LPinfinity); // syntax for '>= 0 or EPSILON'
++                            lp->addRow(entries, predecessorSeparation(beforeItr->first, stepID, beforeItr->second), LPinfinity);
+ 
+                             if (nameLPElements) {
+@@ -2665,5 +2687,9 @@
+                 } 
+                
+-                const double workingLower = actionTSBounds[actID][currTS == VAL::E_AT_START ? 0 : 1].first;
++                double workingLower = actionTSBounds[actID][currTS == VAL::E_AT_START ? 0 : 1].first;
++                // Static bounds can contain a separation already handled by
++                // the replay edges. Keep the LP's duration and ordering rows.
++                if (!replayEndpointTimes.empty() && replayEndpointTimes[stepID] >= 0.0)
++                    workingLower = std::min(workingLower, replayEndpointTimes[stepID]);
+                 
+                 if (boundForSuccessors < workingLower) {
+@@ -2696,22 +2722,8 @@
+             }
+ 
+-            const double plusEpsilon = boundForSuccessors + EPSILON;
+-
+-            map<int, bool> & succs = fanOut[stepID];
+-
+-            map<int, bool>::iterator succItr = succs.begin();
+-            const map<int, bool>::iterator succEnd = succs.end();
+-
+-            for (; succItr != succEnd; ++succItr) {
+-                double & toUpdate = unassignedLowerBounds[succItr->first];
+-                if (succItr->second) {
+-                    if (toUpdate < plusEpsilon) {
+-                        toUpdate = plusEpsilon;
+-                    }
+-                } else {
+-                    if (toUpdate < boundForSuccessors) {
+-                        toUpdate = boundForSuccessors;
+-                    }
+-                }
++            for (const auto &successor : fanOut[stepID]) {
++                double &lower = unassignedLowerBounds[successor.first];
++                lower = std::max(lower, boundForSuccessors +
++                    predecessorSeparation(stepID, successor.first, successor.second));
+             }
+ 
+--- a/src/colin/pddl/PDDLDomainFactory.cpp
++++ b/src/colin/pddl/PDDLDomainFactory.cpp
+@@ -25,4 +25,6 @@
+ 
+ using namespace std;
++
++namespace Planner { extern std::map<int, double> committedReplayTimes; }
+ 
+ namespace PDDL {
+@@ -516,4 +518,9 @@
+ 
+ 		actionStartTime = startMax;
++        if (std::getenv("TP_MCTS_TRH_LEAF_ONLY")) {
++            if (saItr->second.size() != 1)
++                throw std::runtime_error("Expected one pending completion per ground action during replay");
++            actionStartTime = Planner::committedReplayTimes.at(*saItr->second.begin() - 1);
++        }
+ 
+ 		//Calculate remaining duration
+@@ -580,4 +587,10 @@
+ 		list<PDDL::Proposition> requiredObjects =
+ 				getPendingActionRequiredObjectPropositions(name, parameters);
++        if (std::getenv("TP_MCTS_TRH_LEAF_ONLY")) {
++            // A replay helper completes one already-started occurrence. A
++            // zero-argument action also needs a one-use predicate.
++            requiredObjects.emplace_back("tpmcts-pending-" + std::to_string(saItr->first),
++                                         std::list<std::string>{});
++        }
+ 		//Add required objects to conditions and effects
+ 		list<PDDL::Proposition>::const_iterator reqObjItr =
+--- a/src/colin/pddl/PDDLUtils.cpp
++++ b/src/colin/pddl/PDDLUtils.cpp
+@@ -394,4 +394,5 @@
+ 			+ effects->cond_assign_effects.size() + effects->cond_effects.size()
+ 			+ effects->forall_effects.size();
++    if (numEffects == 0 && std::getenv("TP_MCTS_TRH_LEAF_ONLY")) return "(and)";
+ 	if (numEffects > 1) {
+ 		output << "\t\t\t(and" << endl;
+--- a/src/colin/TRH/TRH.cpp
++++ b/src/colin/TRH/TRH.cpp
+@@ -23,5 +23,9 @@
+ #include "../temporalanalysis.h"
+ 
+-namespace Planner { extern double replayTrhRaw; }
++namespace Planner {
++extern double replayTrhRaw;
++extern double replayTrhTime;
++extern std::map<int, int> committedReplayOrder;
++}
+ 
+ namespace TRH {
+@@ -79,4 +83,26 @@
+ static void positionPendingEnds(list<Planner::FFEvent> &);
+ 
++// COLIN's scheduler stores paired endpoints side by side. The causal
++// deordering step must instead read the observed endpoint order.
++static void orderCommittedEvents(list<Planner::FFEvent> &plan) {
++    using Event = Planner::FFEvent;
++    vector<Event *> original;
++    map<const Event *, int> order;
++    for (auto &event : plan) {
++        const auto position = Planner::committedReplayOrder.find(original.size());
++        order[&event] = position == Planner::committedReplayOrder.end() ?
++                       std::numeric_limits<int>::max() : position->second;
++        original.push_back(&event);
++    }
++    plan.sort([&](const Event &a, const Event &b) { return order.at(&a) < order.at(&b); });
++    map<const Event *, int> newIndex;
++    int i = 0;
++    for (const auto &event : plan) newIndex[&event] = i++;
++    for (auto &event : plan) {
++        if (event.pairWithStep >= 0)
++            event.pairWithStep = newIndex.at(original.at(event.pairWithStep));
++    }
++}
++
+ pair<double, int> TRH::getHeuristic(Planner::ExtendedMinimalState & theState,
+ 		std::list<Planner::FFEvent>& header, std::list<Planner::FFEvent> & now, 
+@@ -85,4 +111,5 @@
+ 
+ 	const Planner::MinimalState & state = theState.getInnerState();
++    if (std::getenv("TP_MCTS_TRH_LEAF_ONLY")) timestamp = Planner::replayTrhTime;
+ 
+ 	pair<PDDL::PDDLDomain, PDDL::PDDLState> tempProb = 
+@@ -122,4 +149,6 @@
+ 	list<Planner::FFEvent> proposedPlan(header);
+ 	proposedPlan.insert(proposedPlan.end(), now.begin(), now.end());
++    if (std::getenv("TP_MCTS_TRH_LEAF_ONLY"))
++        orderCommittedEvents(proposedPlan);
+ 	addRelaxedPlan(proposedPlan, reader.getRelaxedPlan());
+     if (std::getenv("TP_MCTS_TRH_PREFIX_LENGTH") && !state.startedActions.empty())
