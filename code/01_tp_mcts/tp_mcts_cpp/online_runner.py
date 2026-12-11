@@ -103,7 +103,7 @@ class NativeOnline:
                 raise InputError('Native search requested a reference value without a PDDL replay evaluator')
             try:
                 if 'scenario_seed' in result:
-                    components = self.paper_leaf.evaluate_components(result, deadline, self.limits)
+                    components = self.paper_leaf.evaluate_components(result, deadline)
                     reply = (['PDDL_COMPONENTS'] if self.paper_leaf.component_reply else
                              scalar_leaf_reply(list(components.values())))
                     for name, value in components.items():
@@ -121,8 +121,6 @@ class NativeOnline:
         return result
 
     def close(self):
-        if self.paper_leaf is not None:
-            self.paper_leaf.close()
         if self.process is not None:
             try:
                 self.process.stdin.close()

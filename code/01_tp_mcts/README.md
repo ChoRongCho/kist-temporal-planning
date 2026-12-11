@@ -72,7 +72,7 @@ MDP의 PTRPG는 벤치마크에 명시된 전체 종료 시각을 사용한다. 
 
 기본 설정은 [run_debug_60.sh](../../run/run_debug_60.sh) 상단에서 바꾼다. `BENCHMARKS=("all")`과 `CASES=()`는 60개 상황을 선택한다. `HEURISTIC=("all")`은 문헌 기반 평가 8개와 프로젝트 변형·대조군 5개를 선택한다. 명령행에 지정한 값이 상단 설정보다 우선한다.
 
-기본값은 seed 1, decision당 128 MCTS iterations, depth 40, UCT 10, discount 0.95, `rootInterval`이다. `avg`와 `rootIntervalConditional`도 선택할 수 있다. 모든 휴리스틱은 같은 root 후보에서 시작한다. 확률 전이와 휴리스틱에 따라 실제 탐색 경로와 샘플링한 leaf는 달라질 수 있다. 원본 OPTIC과 TIL-Relaxed는 각 reference binary를 사용하며 지원 범위를 벗어난 조합에는 사유를 기록한다. 과거 구현을 비교하려면 `legacy:optic`과 같은 등록 이름을 선택한다.
+기본값은 seed 1, decision당 128 MCTS iterations, depth 40, UCT 10, discount 0.95, `rootInterval`이다. `avg`와 `rootIntervalConditional`도 선택할 수 있다. 모든 휴리스틱은 같은 root 후보에서 시작한다. 확률 전이와 휴리스틱에 따라 실제 탐색 경로와 샘플링한 leaf는 달라질 수 있다. OPTIC과 TIL-Relaxed 계열은 numbered C++ 구현으로 leaf를 평가한다. 과거 구현을 비교하려면 `legacy:optic`과 같은 등록 이름을 선택한다.
 
 `run_debug_60.sh`는 decision trace 형식을 실행 전에 확인한다. 사전 검사에 실패하면 실행할 서버에서 `./code/01_tp_mcts/tools/build_tp_mcts_cpp.sh`로 다시 빌드한다. `TP_MCTS_CPP_BINARY`를 설정했다면 그 경로가 새 바이너리를 가리키는지 확인한다.
 
@@ -95,11 +95,10 @@ MDP의 PTRPG는 벤치마크에 명시된 전체 종료 시각을 사용한다. 
 
 ## 휴리스틱별 raw h와 지원 입력
 
-아래 명령은 Barman p1의 첫 행동을 고르기 전 OPTIC의 relaxed plan length와 TP-MCTS 점수를 구한다. PDDL 컴파일러에는 NumPy와 NetworkX가 필요하다. OPTIC과 TIL-Relaxed는 Linux의 C++ 컴파일러, CMake 3.x, Flex, Bison, COIN-OR의 CBC·CGL·CLP·OSI 및 수치 라이브러리 개발 파일을 사용해 빌드한다. 빌드 시 스크립트는 고정한 버전의 저자 소스를 가져온다.
+아래 명령은 Barman p1의 첫 행동을 고르기 전 native temporal relaxed plan length와 TP-MCTS score를 구한다. PDDL 입력 컴파일에 NumPy와 NetworkX가 필요하다.
 
 ```bash
 ./code/01_tp_mcts/tools/build_tp_mcts_cpp.sh
-code/01_tp_mcts/tools/build_optic_reference.sh
 python3 -m venv code/01_tp_mcts/build/pddl-python
 code/01_tp_mcts/build/pddl-python/bin/python -m pip install -r code/01_tp_mcts/requirements-pddl.txt
 code/01_tp_mcts/build/pddl-python/bin/python code/01_tp_mcts/main.py --online --heuristic optic --evaluate-initial \
@@ -107,17 +106,15 @@ code/01_tp_mcts/build/pddl-python/bin/python code/01_tp_mcts/main.py --online --
   --output results/heuristic_check/barman_p1
 ```
 
-이 문제에서는 `result.json`의 `initial_heuristic`에 `{"raw": 24, "score": 0.04}`가 기록된다. 탐색 중에도 같은 계산을 사용하려면 `--evaluate-initial`을 빼고 실행한다. `--trace-search`는 각 실제 decision 이후 값을, `--native-trace`는 각 시뮬레이션에서 호출한 평가를 기록한다. OPTIC과 TIL-Relaxed는 실행한 행동과 시각을 원래 planner에 재생하므로 decision 시간에 외부 계산도 포함된다.
+`result.json`의 `initial_heuristic`에 raw cost와 score가 기록된다. `--evaluate-initial`을 빼면 온라인 탐색에 적용한다. [휴리스틱별 계산과 구현 파일](src/heuristic/README.md)
 
-| `--heuristic` | 준비 및 입력 |
-| --- | --- |
-| `optic` | 위 스크립트가 빌드한 OPTIC. `--optic-binary`로 다른 경로를 지정할 수 있다. |
-| `til_relaxed` | `code/01_tp_mcts/tools/build_til_reference.sh`가 COLIN-TRH와 표준 COLIN을 함께 빌드한다. 기존 실행 파일을 쓸 때는 `--trh-binary`와 `--colin-binary`로 지정한다. |
-| `til_relaxed_mod` | 같은 스크립트에서 별도의 replay 수정판을 빌드한다. 실행 이름을 직접 지정해 원본과 비교할 수 있다. [수정 범위와 실행 방법](src/heuristic/README.md#til-relaxed-mod-비교) |
-| `temporal_landmark` | Grounded action에서 fact/action landmark와 시간 제약을 추출한다. 이미 실행한 action과 그 시각, 아직 끝나지 않은 action을 반영한 simple temporal problem에서 남은 makespan의 하한을 계산한다. |
-| `lpg_time_threats` | Leaf에서 목표까지 추출한 relaxed plan으로 부분 일정을 만든다. 선행 작업을 넣을 때 발생하는 지연이 각 후속 작업의 slack을 넘는지 검사하고, 위협받는 후속 작업 수를 센다. |
-| `sapa_maxspan`, `sapa_sumduration`, `sapa_min_slack` | 같은 Sapa RTPG에서 가장 늦은 목표의 도달 시간, 목표를 지지하는 행동의 duration 합, 목표별 최소 slack을 계산한다. Minimum Slack은 유한한 목표 deadline이 필요하다. |
+### 원 저자 실행 파일을 사용한 PDDL 대조
 
-OPTIC과 COLIN-TRH는 각 leaf의 결정론적 PDDL을 받아 평가한다. Cafe의 시작 결과와 그 시각에 시작하는 hold는 한 물리 행동으로 표현한다. 현재 PDDL 변환기는 Tomato의 급수 성공 직후 시작하는 cooldown과 Butler의 기기 가동 직후 시작하는 cycle의 시작 시각을 강제할 수 없어 해당 모델에서 두 외부 planner를 쓰는 설정에 `unsupported_input`을 기록한다. `legacy:`는 예전 실험의 값이 필요한 경우에 선택한다. [논문, MDP 변환 및 수치 대조](../../asset/docs/연구노트/20261209.md)
+`--optic-binary`는 `optic`, `--trh-binary`는 `til_relaxed`와 `til_relaxed_mod`의 외부 대조 실행을 선택한다. 저자 구현 빌드에는 Linux C++ 컴파일러, CMake, Flex, Bison, COIN-OR 개발 패키지가 필요하다. 아래 스크립트는 고정 버전의 소스를 사용한다.
 
-확률을 1로 둔 MDP와 기존 deterministic 입력을 비교하는 테스트는 같은 상태의 `raw`와 `score`를 각각 검사한다. Barman·Cafe는 같은 물리 행동의 시작 전·직후·종료 직후, Machine Shop·Prob Match Cellar는 기존 offline p1의 초기 상태가 기준이다. 원래 시각이 같은 endpoint들의 순서까지 비교하려면 위 빌드 스크립트로 생성한 OPTIC과 COLIN-TRH를 사용한다. [결정론적 대조 테스트](tests/test_deterministic_leaf_parity.py)
+```bash
+./code/01_tp_mcts/tools/build_optic_reference.sh
+./code/01_tp_mcts/tools/build_til_reference.sh
+```
+
+결정론적 PDDL과 확률 1인 MDP에서 같은 시작·종료 시점의 raw cost와 score를 비교한다. 원 저자 구현과 native 계산의 결과는 별도 기준으로 기록한다. [결정론적 대조 테스트](tests/test_deterministic_leaf_parity.py)

@@ -87,16 +87,19 @@ def run(args):
                 native = resources.enter_context(NativeOnline(finite,args.seed,args.memory_gb,args.cpu_cores,
                     server='--server',protocol='TPMCTS_PROCESS1',trace_path=native_trace))
                 native.request(f'CONFIG {args.seed} 10\n',time.monotonic()+5)
-                if heuristic in ('optic', 'til_relaxed', 'til_relaxed_mod'):
+                use_author_replay = any(getattr(args, flag, None)
+                                        for flag in ('optic_binary', 'trh_binary', 'colin_binary'))
+                if use_author_replay:
                     selected = native.request(f'PDDL_REPLAY {heuristic}\n', time.monotonic()+5)
-                    spec = selected['components'][0] if 'components' in selected else None
+                    spec = (selected.get('components') or [{}])[0]
+                    spec = spec if 'binary' in spec else None
                     native.pddl_replay = resources.enter_context(
                         reference_replay(heuristic, spec, args, domain, problem, finite))
                     report['reference_binary'] = str(native.pddl_replay.binary)
                     if native.pddl_replay.subplanner:
                         report['reference_subplanner'] = str(native.pddl_replay.subplanner)
                 elif heuristic != 'ptrpg':
-                    install_paper_leaf(native,heuristic,finite,(domain,problem),args)
+                    install_paper_leaf(native,heuristic,finite)
                 else:
                     native.request('HEURISTIC ptrpg\n',time.monotonic()+5)
                 evaluate_initial = getattr(args, 'evaluate_initial', False)

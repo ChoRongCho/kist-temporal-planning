@@ -102,12 +102,10 @@ void read_leaf_cost(const PaperComponent& component, std::istream& input, std::o
         const auto cost = read_sapa_input(input, *sapa);
         if (cost) output << cost->convert_to<double>();
         else output << "dead_end";
-    } else if (const auto* temporal = std::get_if<TemporalCost>(&component.source)) {
-        const auto cost = (*temporal)(read_temporal_input(input));
+    } else {
+        const auto cost = std::get<TemporalCost>(component.source)(read_temporal_input(input));
         if (std::isfinite(cost)) output << std::max(0., cost);
         else output << "dead_end";
-    } else {
-        throw std::invalid_argument("External component requires reference replay");
     }
 }
 } // namespace tp::heuristics

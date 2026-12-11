@@ -10,7 +10,6 @@ import time
 
 from .pddl_adapter import Benchmark, InputError
 from .experiment_selection import PDDL_HEURISTICS
-from .leaf_evaluation import COMPONENTS
 from .pddl_schedule import RETIMING_POLICY, retime, validate
 
 
@@ -74,10 +73,9 @@ def arguments(argv):
         parser.error("--heuristic requires --online for PDDL inputs")
     if args.evaluate_initial and (not args.online or args.check_input):
         parser.error("--evaluate-initial needs --online and evaluates the state after input checking")
-    parts=COMPONENTS.get(args.heuristic,(args.heuristic,))
-    if args.optic_binary and 'optic' not in parts:
+    if args.optic_binary and args.heuristic != 'optic':
         parser.error("--optic-binary requires --heuristic optic")
-    if (args.trh_binary or args.colin_binary) and not {'til_relaxed', 'til_relaxed_mod'}.intersection(parts):
+    if (args.trh_binary or args.colin_binary) and args.heuristic not in ('til_relaxed', 'til_relaxed_mod'):
         parser.error("--trh-binary and --colin-binary require a COLIN-TRH heuristic")
     if args.config is None:
         if not args.online and args.deadline is None:

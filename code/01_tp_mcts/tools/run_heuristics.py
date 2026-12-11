@@ -24,9 +24,9 @@ STAGES = {"mdp": "02_mdp", "pddl": "01_offline"}
 
 
 def show_heuristics():
-    names = ("PTRPG", "Temporal Landmarks (Karpas et al.)", "OPTIC Relaxed Plan Length",
+    names = ("PTRPG", "Temporal Landmarks (Karpas et al.)", "Native OPTIC-style Relaxed Plan Length",
              "Sapa Minimum Slack", "LPG-td TimeThreats (partial-plan insertion)",
-             "TIL-Relaxed (COLIN-TRH)", "Sapa Max-Span", "Sapa Sum-Duration")
+             "Native TIL-Relaxed", "Sapa Max-Span", "Sapa Sum-Duration")
     for key,label in zip(PAPER["mdp"],names):
         print(f"{key:36} {label}")
     from tp_mcts_cpp.leaf_evaluation import COMPONENTS
@@ -35,9 +35,8 @@ def show_heuristics():
         print(f"{key:36}", " × ".join(parts) if len(parts)>1 else
               ("Sum of Sapa goal reach times" if key.endswith("time_sum") else "OPTIC on the same timed input (duplicate control)"))
     print("all = 위 13개. paper = 위 8개. 과거 결과 재현은 legacy 또는 개별 legacy: 이름으로 지정합니다.")
-    print("til_relaxed_mod                      TIL-Relaxed replay 수정판 (이름을 직접 지정)")
-    print("OPTIC과 TIL-Relaxed는 각 저자 실행 파일이 필요합니다. Minimum Slack은 목표 deadline이 필요합니다.")
-    print("Tomato·Butler MDP의 자동 타이머는 현재 저자 PDDL 입력으로 변환할 수 없어 OPTIC·TIL-Relaxed를 쓰는 설정에 unsupported_input이 기록됩니다.")
+    print("til_relaxed_mod                      Native TIL-Relaxed 별도 구현 (이름을 직접 지정)")
+    print("Minimum Slack은 목표 deadline이 필요합니다.")
     print("PTRPG는 유한한 평가 deadline이 필요합니다.")
 
 

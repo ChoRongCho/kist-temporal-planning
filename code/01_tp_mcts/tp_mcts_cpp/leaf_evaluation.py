@@ -1,16 +1,13 @@
-"""Supply the real TP-MCTS leaf to the selected temporal reference components."""
+"""Encode the TP-MCTS leaf as input for its C++ heuristic."""
 from collections import defaultdict
-from contextlib import ExitStack
 from dataclasses import dataclass
 from fractions import Fraction
 import time
 
-from .leaf_pddl import physical_graph_leaf, project
-from .bundle_leaf_pddl import BundleLeafPddl
+from .leaf_pddl import physical_graph_leaf
 from .leaf_task import GroundTask, literals
 from .landmark_prefix import fixed_landmark_prefix
 from .pddl_adapter import PDDL_ENDPOINT_SEPARATION, UnsupportedModel
-from .pddl_replay import reference_replay
 from .sapa_leaf import sapa_input
 from .yaml_leaf_pddl import YamlLeafPddl
 
@@ -24,7 +21,6 @@ COMPONENTS = {
     'variant:optic_length_x_lpg_threats': ('optic','lpg_time_threats'),
     'variant:optic_length_x_til_relaxed': ('optic','til_relaxed'),
 }
-EXTERNAL = {'optic','til_relaxed','til_relaxed_mod'}
 SAPA = {'sapa_maxspan', 'sapa_sumduration', 'sapa_min_slack', 'variant:sapa_goal_time_sum'}
 
 
@@ -145,113 +141,59 @@ def graph_input(task, ops, calendar, now, request, history=None, observed_ends=N
 
 
 class PaperLeaf:
-    def __init__(self,native,name,model,source=None,original=None,options=None,components=None):
-        self.native=native
-        self.name=name
-        self.task=GroundTask(model,source)
+    def __init__(self, native, name, model, source=None, components=None):
+        self.native = native
+        self.task = GroundTask(model, source)
         self.component_reply = components is not None
-        specs = {part['name']: part for part in components or ()}
-        self.parts = tuple(specs) if self.component_reply else COMPONENTS.get(name, (name,))
-        self.original = original or getattr(source, 'pddl_paths', None)
+        self.parts = tuple(part['name'] for part in components) if self.component_reply else COMPONENTS.get(name, (name,))
         self.yaml_pddl = YamlLeafPddl(source) if hasattr(source, 'metadata') else None
-        self.bundle_pddl = (BundleLeafPddl(self.task, source) if hasattr(source, 'snap_labels') and
-                            EXTERNAL.intersection(self.parts) else None)
-        self.resources=ExitStack()
-        self.references={}
-        self.last={}
-        try:
-            folded = {hold for _,hold in self.task.start_outcome_holds.values()}
-            if not self.original and EXTERNAL.intersection(self.parts) and any(
-                    a[5] and i not in folded for i,a in enumerate(self.task.actions)):
-                # A PDDL TIL can encode an absolute date, but it cannot force a
-                # new action to start at the exact instant a future outcome occurs.
-                raise UnsupportedModel(
-                    'Reference PDDL projection cannot represent a trigger-relative mandatory '
-                    'automatic start at the same timestamp; it would allow delaying the timer.')
-            for part in self.parts:
-                if part not in EXTERNAL: continue
-                paths = self.original or ('.','.')
-                engine=reference_replay(part, specs.get(part), options, *paths, source if self.original else None)
-                self.references[part]=self.resources.enter_context(engine)
-            if 'sapa_min_slack' in self.parts and self.task.deadline is None:
-                # A TIL changing a fact is not a deadline on a goal.
-                def requires_goal(i):
-                    end = self.task.actions[i][1]
-                    a = self.task.actions[end]
-                    guards = self.task.stage_pre.get(end, literals(a[6], a[7]))
-                    return guards - self.task.ignore - {a[2]}
-                if not any(requires_goal(i) for i in self.task.timed):
-                    raise UnsupportedModel('Sapa Minimum Slack requires a finite goal deadline')
-        except BaseException:
-            self.resources.close()
-            raise
+        self.last = {}
+        if 'sapa_min_slack' in self.parts and self.task.deadline is None:
+            # A TIL changing a fact is not a deadline on a goal.
+            def requires_goal(i):
+                end = self.task.actions[i][1]
+                a = self.task.actions[end]
+                guards = self.task.stage_pre.get(end, literals(a[6], a[7]))
+                return guards - self.task.ignore - {a[2]}
+            if not any(requires_goal(i) for i in self.task.timed):
+                raise UnsupportedModel('Sapa Minimum Slack requires a finite goal deadline')
 
-    def close(self):
-        self.resources.close()
-
-    def evaluate_components(self,request,deadline,limits):
-        task=self.task
-        scenario=task.sample(request['scenario_seed'])
-        ops=task.operators(scenario)
-        calendar=task.calendar(scenario)
-        history=task.prefix(request)
-        now=Fraction(request['now'])
-        pddl=None
-        physical = None
-        use_original = (self.references and self.original and
-                        task.matches_pddl_effects(scenario, history))
-        pddl_input = None
-        components={}
+    def evaluate_components(self, request, deadline):
+        task = self.task
+        scenario = task.sample(request['scenario_seed'])
+        ops = task.operators(scenario)
+        calendar = task.calendar(scenario)
+        history = task.prefix(request)
+        now = Fraction(request['now'])
+        future, past, leaf, observed = physical_graph_leaf(task, ops, history, request)
+        components = {}
         for part in self.parts:
-            if part in EXTERNAL:
-                engine=self.references[part]
-                if use_original:
-                    pddl_input = 'original_pddl'
-                    prefix=[(a,t) for a,t,_ in history]
-                    raw=engine.evaluate(prefix,deadline,limits)
-                else:
-                    if pddl is None:
-                        pddl = self.yaml_pddl.project(scenario, request) if self.yaml_pddl else None
-                        pddl_input = 'physical_schemas'
-                        if self.bundle_pddl:
-                            pddl = self.bundle_pddl.project(scenario, request, history)
-                            pddl_input = 'offline_bundle_schemas'
-                        if pddl is None:
-                            pddl = project(task,ops,calendar,history)
-                            pddl_input = 'grounded_scenario'
-                    raw = engine.evaluate_projection(pddl, deadline, limits)
+            ordered = self.yaml_pddl and part in ('temporal_landmark', 'lpg_time_threats', 'sapa_sumduration')
+            order = self.yaml_pddl.graph_order(scenario) if ordered else None
+            actions = future
+            if order:
+                def action_order(op):
+                    j = self.yaml_pddl.source.metadata[op.start_id]['source']
+                    label = self.yaml_pddl.data['grounded'][j]['name']
+                    return order[1].get(label, len(order[1]))
+                actions = sorted(future, key=action_order)
+            if part in SAPA:
+                graph, has_deadline = sapa_input(task, actions, calendar, now, leaf, observed)
+                if part == 'sapa_min_slack' and not has_deadline:
+                    raise UnsupportedModel('Sapa Minimum Slack requires a remaining goal deadline')
             else:
-                if physical is None:
-                    physical = physical_graph_leaf(task, ops, history, request)
-                future, past, leaf, observed = physical
-                order = None
-                if self.yaml_pddl and part in ('temporal_landmark', 'lpg_time_threats', 'sapa_sumduration'):
-                    order = self.yaml_pddl.graph_order(scenario)
-                    if order:
-                        def action_order(op):
-                            j = self.yaml_pddl.source.metadata[op.start_id]['source']
-                            label = self.yaml_pddl.data['grounded'][j]['name']
-                            return order[1].get(label, len(order[1]))
-                        future = sorted(future, key=action_order)
-                if part in SAPA:
-                    graph,has_deadline=sapa_input(task,future,calendar,now,leaf,observed)
-                    if part=='sapa_min_slack' and not has_deadline:
-                        raise UnsupportedModel('Sapa Minimum Slack requires a remaining goal deadline')
-                else:
-                    graph=graph_input(task,future,calendar,now,leaf,
-                                      past if part=='temporal_landmark' else None, observed,
-                                      order[0] if order else None)
-                result=self.native.request(f'LEAF_COST {part} {graph}\n',deadline)['leaf_cost']
-                raw=None if result=='dead_end' else float(result)
-            components[part]=raw
-        self.last={'components':components,'scenario_seed':request['scenario_seed']}
-        if pddl_input:
-            self.last['reference_input'] = pddl_input
+                graph = graph_input(task, actions, calendar, now, leaf,
+                                    past if part == 'temporal_landmark' else None,
+                                    observed, order[0] if order else None)
+            result = self.native.request(f'LEAF_COST {part} {graph}\n', deadline)['leaf_cost']
+            components[part] = None if result == 'dead_end' else float(result)
+        self.last = {'components': components, 'scenario_seed': request['scenario_seed'],
+                     'heuristic_backend': 'cpp_leaf'}
         return components
 
 
-def install(native,name,source=None,original=None,options=None):
-    data=native.request('LEAF_MODEL\n',time.monotonic()+10)
-    selected=native.request(f'PAPER_LEAF {name}\n',time.monotonic()+5)
-    native.paper_leaf=PaperLeaf(native,name,data,source,original,options,selected.get('components'))
+def install(native, name, source=None, original=None):
+    data = native.request('LEAF_MODEL\n', time.monotonic() + 10)
+    selected = native.request(f'PAPER_LEAF {name}\n', time.monotonic() + 5)
+    native.paper_leaf = PaperLeaf(native, name, data, source, selected.get('components'))
     return selected
