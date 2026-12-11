@@ -66,7 +66,10 @@ MDP의 PTRPG는 벤치마크에 명시된 전체 종료 시각을 사용한다. 
 ./run/run_debug_60.sh
 ./run/run_debug_60.sh --benchmarks 1 2 --cases 1 3 --heuristics ptrpg optic legacy:optic
 ./run/run_debug_60.sh --cases-only
+./run_docker.sh ./run/run_debug_60.sh
 ```
+
+상황과 휴리스틱의 조합을 CPU당 한 건씩 최대 20개 병렬 실행한다. `--jobs`로 동시 작업 수를 바꿀 수 있다. 위 Docker 명령의 기본 CPU 한도는 20이다. 예를 들어 4개로 줄이려면 `TEMPORAL_DOCKER_CPUS=4 ./run_docker.sh ./run/run_debug_60.sh --jobs 4`를 사용한다.
 
 [고정 prefix와 상황](tools/decision_cases.json)을 재생해 도메인당 10개, 총 60개 state/STN을 만든다. Prob Match Cellar는 수리 실패와 다른 성냥을 사용하는 분기를 포함하기 위해 p2, 나머지는 p1을 사용한다. Prefix의 각 행은 native action ID, 이벤트 시각, 전이 seed 순이다. `cases.json`에는 action 이름을 포함한 prefix, state, STN 및 root 후보가 저장된다.
 

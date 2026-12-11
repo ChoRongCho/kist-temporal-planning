@@ -2,10 +2,15 @@
 
 import argparse
 from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor
+from contextlib import nullcontext
 import csv
+from functools import lru_cache
 import hashlib
 import json
 from math import isclose, isfinite
+from multiprocessing import get_context
+import os
 from pathlib import Path
 from statistics import fmean
 import sys
@@ -280,6 +285,20 @@ def debug_case(benchmark, case, heuristic, folder, args):
     return report
 
 
+def pin_worker(cpu_ids):
+    os.sched_setaffinity(0, {cpu_ids.get()})
+
+
+@lru_cache(maxsize=1)
+def worker_benchmark(name, discount):
+    fixtures = json.loads(FIXTURES.read_text(encoding='utf-8'))
+    return Benchmark(name, fixtures[name], discount)
+
+
+def worker_decision(name, case, heuristic, folder, args):
+    return debug_case(worker_benchmark(name, args.discount), case, heuristic, folder, args)
+
+
 def fmt(value):
     return '—' if value is None else f'{value:.6g}'
 
@@ -347,9 +366,12 @@ def main():
     parser.add_argument('--seed', type=int, default=1)
     parser.add_argument('--selection', choices=MODES, default='rootInterval')
     parser.add_argument('--timeout', type=float, default=120, help='Response timeout per request, in seconds')
+    parser.add_argument('--jobs', type=int, default=20, help='Maximum concurrent decisions (default: %(default)s)')
     parser.add_argument('--cases-only', action='store_true', help='Replay and write the state/STN cases only')
     parser.add_argument('--results-dir', type=Path, default=ROOT/'results/tp_mcts_decision_debug')
     args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error('--jobs must be at least 1')
     heuristics = selected_heuristics(parser, 'mdp', args.heuristics)
     names = list(fixtures) if args.benchmarks == ['all'] else [by_index.get(n, n) for n in args.benchmarks]
     if 'all' in names or len(set(names)) != len(names):
@@ -358,16 +380,30 @@ def main():
         not isfinite(args.exploration) or args.exploration < 0 or not isfinite(args.timeout) or args.timeout <= 0):
         parser.error('Invalid search iterations, depth, seed, discount, exploration or response timeout')
     binary = probe_online_binary(decision_trace=True)
+    cpu_ids = sorted(os.sched_getaffinity(0))
+    decisions_per_domain = len(set(args.cases or range(1, 11))) * len(heuristics)
+    workers = 0 if args.cases_only else min(args.jobs, len(cpu_ids), decisions_per_domain)
     args.results_dir.mkdir(parents=True, exist_ok=True)
     output = Path(tempfile.mkdtemp(prefix='decision_', dir=args.results_dir))
     write_json(output / 'settings.json', {**vars(args), 'heuristics': heuristics, 'benchmarks': names,
+                                         'workers': workers,
                                          'results_dir': str(output), 'native_binary': str(binary),
                                          'native_binary_sha256': hashlib.sha256(binary.read_bytes()).hexdigest()})
     print(f'결과: {output}', flush=True)
+    if workers:
+        print(f'병렬 decision 작업 수: {workers}', flush=True)
+    executor = nullcontext()
+    if workers > 1:
+        context = get_context('spawn')
+        worker_cpus = context.SimpleQueue()
+        for cpu in cpu_ids[:workers]:
+            worker_cpus.put(cpu)
+        executor = ProcessPoolExecutor(max_workers=workers, mp_context=context,
+                                       initializer=pin_worker, initargs=(worker_cpus,))
     counts = Counter()
     index = ['# TP-MCTS decision debug', '', '| 도메인 | Case | 후보 수 | 결과 |',
              '| --- | --- | ---: | --- |']
-    with (output / 'candidates.csv').open('w', newline='', encoding='utf-8') as stream:
+    with executor as pool, (output / 'candidates.csv').open('w', newline='', encoding='utf-8') as stream:
         columns = ('benchmark', 'instance', 'case', 'heuristic', 'status', 'phase', 'reason', 'root_score',
                    'action', 'selected', 'visits', 'first_leaf_score', 'first_leaf_state_sha256',
                    'first_root_return', 'discount_steps', 'leaf_evaluations', 'leaf_score_mean',
@@ -380,13 +416,23 @@ def main():
             benchmark = Benchmark(name, fixture, args.discount)
             cases = prepare_cases(benchmark, fixture, output / name, args.cases)
             print(f'[{name}] {len(cases)}개 state/STN 재생 완료', flush=True)
+            futures = {}
+            if pool is not None:
+                for case in cases:
+                    number = case['number']
+                    for heuristic in heuristics:
+                        folder = output / name / f'case{number:02d}' / heuristic.replace(':', '_')
+                        futures[number, heuristic] = pool.submit(worker_decision, name, case, heuristic, folder, args)
             for case in cases:
                 reports = []
                 number = case['number']
                 case_folder = output / name / f'case{number:02d}'
                 for heuristic in (() if args.cases_only else heuristics):
                     folder = case_folder / heuristic.replace(':', '_')
-                    report = debug_case(benchmark, case, heuristic, folder, args)
+                    if pool is None:
+                        report = debug_case(benchmark, case, heuristic, folder, args)
+                    else:
+                        report = futures.pop((number, heuristic)).result()
                     reports.append(report)
                     counts[report['status']] += 1
                     for row in report.get('candidates') or [{}]:

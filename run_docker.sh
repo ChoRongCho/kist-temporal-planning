@@ -3,7 +3,7 @@ set -euo pipefail
 
 project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 project_image="${TEMPORAL_DOCKER_IMAGE:-kist-temporal:local}"
-project_cpus="${TEMPORAL_DOCKER_CPUS:-2}"
+project_cpus="${TEMPORAL_DOCKER_CPUS:-20}"
 project_memory="${TEMPORAL_DOCKER_MEMORY:-12g}"
 docker_cmd=(docker)
 
