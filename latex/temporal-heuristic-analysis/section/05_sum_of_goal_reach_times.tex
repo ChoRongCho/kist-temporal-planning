@@ -1,0 +1,55 @@
+\section{Sum of Goal Reach Times}
+\label{sec:goal_sum}
+Sum of Goal Reach Times is a project variant built on Sapa's RTPG. It asks
+whether earlier achievements of individual targets can give a useful signal
+even when the time of the last target stays fixed. The implemented sum is
+defined over target literals, including pending checkpoint requirements.
+
+\subsection{Connection to the original paper}
+Do and Kambhampati use first-reach times to obtain Max-Span and use individual
+goal deadlines to define slack-based estimates. Their Sum-Slack objective
+adds the slack of the goals \cite[Sec.~3.2]{sapa2001}. This project uses
+the sum of remaining first-reach times as its raw cost. For a fixed target set
+with finite absolute deadlines $D_g$, maximizing
+$\sum_{g\in G}(D_g-\rho(g))$ induces the same ordering as minimizing the
+sum of absolute reach times. The relationship follows because
+$\sum_{g\in G}D_g$ is fixed. The project function also works with targets
+that have no individual deadline and re-centres time at each leaf.
+
+\subsection{Calculation and sensitivity to target representation}
+First-reach propagation returns a time for every target. The function adds
+each target's time relative to the leaf. Initially true targets add zero.
+The cost counts one term per distinct target literal. Several literals
+produced by the same action can therefore affect several terms.
+\begin{equation}
+  C_{\mathrm{GR}}=\sum_{g\in G}\bigl(\rho(g)-t\bigr),
+  \qquad H_{\mathrm{GR}}=\frac{1}{1+C_{\mathrm{GR}}}.
+  \label{eq:gr}
+\end{equation}
+
+\begin{pseudocode}{Sum of Goal Reach Times}{alg:gr}
+\Require A projected Sapa leaf, targets $G$, and leaf time $t$
+\Ensure $C_{\mathrm{GR}}$ and $H_{\mathrm{GR}}$
+\State $(\rho,\pi)\gets$ first-reach propagation from Algorithm~\ref{alg:rtpg}
+\If{propagation returns $\bot$} \State \Return $(\Inf,0)$ \EndIf
+\State $C_{\mathrm{GR}}\gets\sum_{g\in G}(\rho(g)-t)$
+\State \Return $(C_{\mathrm{GR}},1/(1+C_{\mathrm{GR}}))$
+\end{pseudocode}
+
+For remaining reach vectors $(4,20)\,\mathrm{s}$ and $(12,20)\,\mathrm{s}$,
+the costs are $24\,\mathrm{s}$ and $32\,\mathrm{s}$. This difference is
+visible even if the target reached at $20\,\mathrm{s}$ determines the overall
+makespan in both states. If one action produces three required literals, a
+delay in that action can increase the cost three times. Sum-Duration weighs
+its selected operator once, and Max-Span sees the delay only when it affects
+the largest term. The unweighted sum gives each target one term irrespective
+of its deadline or role in a causal chain. Deadline checks in propagation
+still affect whether a scenario returns a finite score.
+
+\subsection{Observed decision}
+In Butler case eight, the variant selected payment at the current time,
+as did Sum-Duration. Max-Span selected the noon closing event. The
+decision comparison establishes the divergence between these estimators
+after search. To determine whether an earlier relaxed reach time for
+the purchase drove the choice requires individual $\rho(g)$ values
+for the leaves contributing to both candidates.

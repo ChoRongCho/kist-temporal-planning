@@ -1,0 +1,157 @@
+\section{TIL-Relaxed-mod}
+\label{sec:til}
+Allard, Gretton, and Haslum study the cost of detecting too late that a
+causally useful plan cannot fit the original time windows. Their TIL-Relaxed
+heuristic obtains a causal continuation, fixes the timed events back to their
+original dates, and measures how much duration adjustment it would take to
+schedule the plan. The project uses the same evaluation idea with a C++ leaf
+solver and its own plan construction.
+
+\subsection{The problem addressed by the paper}
+In the authors' delivery benchmark, several handover sites can serve the
+same causal role. A tight availability interval makes some of those causal
+choices impossible to schedule. The underlying forward-search heuristic
+may discover that conflict only after expanding many states. The authors
+compare the original problem with one that preserves the causal requirements
+and order of timed events while relaxing the time at which each event occurs.
+Tighter windows made the original instances harder for the baseline planner,
+whereas the relaxed instances were insensitive to the quantitative tightening
+by construction \cite[Introduction and Fig.~1]{til2018}.
+
+The original algorithm replaces TILs by ordered instantaneous actions and
+solves the relaxed problem with a planner. It concatenates the returned plan
+with the committed prefix. After deordering the plan using causal constraints,
+it restores TIL dates and checks the resulting STN. If the network is
+inconsistent, it extracts temporal conflicts and solves a linear program over
+duration relaxations. For an inconsistent cycle \(\kappa\), let
+\(w_c\) be the nominal weight of each upper-bound edge \(c\), and let
+\(\delta_c\ge 0\) be the amount by which it is weakened, with
+\(\delta_c=0\) for hard constraints. Consistency on that cycle requires
+\begin{equation}
+ \sum_{c\in\kappa}(w_c+\delta_c)\ge 0.
+\end{equation}
+Minimizing total relaxation over the conflict inequalities yields
+candidate duration adjustments. The algorithm checks the adjusted
+network and adds newly identified conflicts as necessary
+\cite[Algorithm~1 and Fig.~3]{til2018,yu2013}.
+
+The authors report fewer evaluated states for TRH in most of their
+matched comparisons. Their heuristic-only versions nevertheless solved
+fewer instances in most domains because each evaluation required
+another planner call. TRH-ET can immediately return the continuation
+when the restored network is consistent. Its coverage was stronger
+in several comparisons. This separates the guidance of the score
+from the value of reusing the plan already constructed in an
+evaluation \cite[Algorithm~2 and Empirical Evaluation]{til2018}.
+
+\subsection{How the C++ solver chooses a continuation}
+The native leaf contains a world state using signed literals, progress
+information for actions in flight, and an index for the next fixed event.
+The same type of record describes every state in the qualitative search.
+The solver generates applicable controllable endpoints and can advance
+only the next event in the sorted fixed-event sequence. Applying an effect
+clears the complementary literal. It checks pending and active invariants
+and requires started actions to finish before accepting a goal path.
+Relevant timed checks and pending ends must also have been consumed.
+
+Each visited state is keyed by the literal vector, running-action flags,
+and timed-event index. With $n$ events on the path and $m$ unsatisfied final
+targets, the queue prioritizes smaller $n+m$. A parent pointer records how
+the chosen state was reached. This criterion selects one qualitative
+continuation and does not minimize the subsequent duration adjustment
+across different continuations. The state representation and node storage
+can be costly when many different action sequences are possible.
+
+\subsection{Restoring fixed times and minimizing duration changes}
+The selected continuation induces a network over its event times $\mathbf x$.
+The current solver records the latest producer of each literal and its readers.
+The network orders a reader after its support and orders a complementary
+write after relevant readers or prior writes. It fixes pending endpoint
+and TIL times, specifies goal support, and keeps the overall final deadline
+if supplied. Endpoints whose starts are already committed use the fixed
+pending event representation. Let $E_{\mathrm{hard}}$ be the resulting
+hard difference constraints, excluding adjustable duration bounds.
+For $a$ with variable start and end, the nominal bound is
+$d_a^-\le v_a-u_a\le d_a^+$.
+
+\begin{equation}
+\begin{aligned}
+C^*=\min_{\mathbf x,\delta^-,\delta^+}\ &\sum_a(\delta^-_a+\delta^+_a)\\
+\text{subject to}\quad
+&d_a^--\delta^-_a\le v_a-u_a\le d_a^++\delta^+_a,\\
+& v_a-u_a\ge0,\quad \delta^-_a,\delta^+_a\ge0,\\
+&x_j-x_i\ge b \quad\bigl((i,j,b)\in E_{\mathrm{hard}}\bigr).
+\end{aligned}
+\label{eq:til_lp}
+\end{equation}
+Here $b$ is a hard lower bound on a time difference. The lower bound
+relaxation reduces a minimum duration, and the upper bound relaxation
+increases a maximum duration. If the constraints can be satisfied with the
+nominal durations then $C^*=0$. If a fixed window has length $7\,\mathrm{s}$
+and two causally ordered actions require $4\,\mathrm{s}$ and $5\,\mathrm{s}$,
+the difference is $2\,\mathrm{s}$ before any required separation. Without
+another binding constraint, the problem in \eqref{eq:til_lp} needs
+$2\,\mathrm{s}$ of total relaxation. A window of length $10\,\mathrm{s}$
+and one of length $30\,\mathrm{s}$ can both produce zero. The raw cost is
+flat over such feasible assignments.
+
+The C++ implementation solves an equivalent dual flow problem for the
+constructed constraints. A hard lower bound has an edge of infinite
+capacity and edge gain $b$. An adjustable duration bound has a unit-capacity
+edge, because the corresponding slack variable has unit cost in
+\eqref{eq:til_lp}. The residual graph also has reverse edges with opposite
+gain. A positive-gain cycle permits an improvement of the dual objective.
+The solver sends flow around such a cycle by its smallest residual capacity,
+updates forward and reverse capacities, and repeats. A positive cycle
+consisting entirely of unbounded hard edges implies infeasible hard constraints.
+
+\subsection{Score, algorithm, and observed cost}
+The implementation gives a nonempty qualitative continuation a score just
+below one when no duration relaxation is necessary. It sets the corresponding
+raw cost to the causal endpoint separation $\epsilon$ supplied to the
+heuristic, typically $0.001\,\mathrm{s}$ in these inputs. Let $P$ be the
+chosen continuation up to goal achievement. The reported values are
+\begin{equation}
+ C_{\mathrm{TR}}=
+ \begin{cases}
+ \epsilon & C^*=0\ \text{and }P\ne\varnothing,\\
+ C^* & \text{otherwise},
+ \end{cases}
+ \qquad
+ H_{\mathrm{TR}}=\frac{1}{1+C_{\mathrm{TR}}}.
+\end{equation}
+The floor and reciprocal score are part of the project evaluator.
+The underlying plan from the C++ qualitative search can differ from the
+paper's COLIN or POPF plan. The paper's duration relaxation and the project's
+leaf solver are distinct experimental ingredients.
+
+\begin{pseudocode}{TIL-Relaxed-mod}{alg:trh}
+\Require Sampled leaf state, controllable endpoints, sorted timed events,
+  pending ends, targets, and separation $\epsilon$
+\Ensure $C_{\mathrm{TR}}$ and $H_{\mathrm{TR}}$
+\State $P\gets$ search over literals, running actions, and next fixed event
+\If{no continuation is found} \State \Return $(\Inf,0)$ \EndIf
+\State Build causal links and restore the fixed event times for $P$
+\State $C^*\gets$ solve the duration-relaxation problem in \eqref{eq:til_lp}
+\If{$C^*=0$ and $P\ne\varnothing$} \State $C^*\gets\epsilon$ \EndIf
+\State \Return $(C^*,1/(1+C^*))$
+\end{pseudocode}
+
+The first matched batch used the COLIN-TRH evaluator, and the later batch
+used the C++ evaluator. The C++ variant returned actions in 39 of 60
+situations, compared with one for the COLIN-TRH evaluator. The only
+jointly completed situation had a single candidate, so it provides
+no comparison of candidate ordering. In several Tomato and Butler
+situations the initial evaluation request timed out before MCTS
+started. Those timeouts locate the computational limit inside an
+individual evaluation. Other cases ended with a process exit, for
+which the available records give no specific cause.
+
+Among the 3,839 calls made within completed decisions, 1,833 returned the
+$0.001\,\mathrm{s}$ floor, 1,818 reported a failed scenario evaluation, and
+188 returned a larger finite cost. In Barman case four, pouring the
+measured gin and putting down the jigger both scored $0.999001$ on their
+first leaves. After additional simulated paths, the mean root returns were
+$0.481235$ for pouring and $0.600400$ for putting the jigger down. Final
+interval scores retained both values. This comparison illustrates the weak
+distinction the first evaluation made between two feasible continuations.

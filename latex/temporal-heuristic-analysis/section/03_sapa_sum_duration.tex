@@ -1,0 +1,82 @@
+\section{Sapa Sum-Duration}
+\label{sec:sum_duration}
+Sapa Sum-Duration addresses the choice of which remaining work to perform.
+Two states can have the same relaxed completion time even if one still needs
+several long actions. The heuristic estimates the amount of work by extracting
+a set of supporting actions and adding their durations.
+
+\subsection{The problem addressed by the paper}
+Do and Kambhampati introduce this estimate for satisficing search. They first
+explain that Max-Span and slack-based estimates can characterize the time
+of goal achievement while leaving the amount of work unspecified. They then
+extract a relaxed plan backward from the goals. Sum-Action counts selected
+actions and Sum-Duration assigns more cost to actions with longer durations.
+The paper investigates resource adjustments as an additional step based on
+estimated consumption, production, and replenishment \cite[Secs.~3.3--3.4]{sapa2001}.
+
+The paper's experiments on its metric temporal domains illustrate the trade-off.
+Sum-Action was often faster, particularly on the logistics problems. Sum-Duration
+sometimes selected plans with shorter makespans, and the resource adjustment
+had a domain-dependent effect. These experiments concern offline planning with
+the authors' search procedure \cite[Sec.~5 and Tables~2--3]{sapa2001}.
+
+\subsection{Backward extraction and score}
+The implementation expands the Sapa RTPG in Algorithm~\ref{alg:rtpg}, then
+traverses the stored first supporters from the targets. Let $A_{\mathrm{sel}}$
+be the set of projected operators selected by this traversal. Let $\ell(a)$
+be the delay stored for projected operator $a$, which equals the duration
+lower bound for a normal durative operator. The evaluator counts each
+selected operator once. A selected action that supports several goals
+therefore pays for its duration once.
+\begin{equation}
+  C_{\mathrm{SD}}=\sum_{a\in A_{\mathrm{sel}}}\ell(a),
+  \qquad H_{\mathrm{SD}}=\frac{1}{1+C_{\mathrm{SD}}}.
+  \label{eq:sd}
+\end{equation}
+
+In Algorithm~\ref{alg:sd}, $L_{\mathrm{need}}$ is a stack of literals that
+still need support and $\operatorname{Pre}(a)$ is the precondition set of
+projected operator $a$. An unset $\pi(f)$ identifies a fact from the leaf
+state or a pending effect with no newly selected operator.
+
+\begin{pseudocode}{Sapa Sum-Duration}{alg:sd}
+\Require A projected Sapa leaf and targets $G$
+\Ensure $C_{\mathrm{SD}}$ and $H_{\mathrm{SD}}$
+\State $(\rho,\pi)\gets$ first-reach propagation from Algorithm~\ref{alg:rtpg}
+\If{propagation returns $\bot$} \State \Return $(\Inf,0)$ \EndIf
+\State $L_{\mathrm{need}}\gets G,\quad A_{\mathrm{sel}}\gets\varnothing,\quad C_{\mathrm{SD}}\gets0$
+\While{$L_{\mathrm{need}}\ne\varnothing$}
+  \State Remove a literal $f$ from $L_{\mathrm{need}}$
+  \State $a\gets\pi(f)$
+  \If{$a$ is set and $a\notin A_{\mathrm{sel}}$}
+    \State $A_{\mathrm{sel}}\gets A_{\mathrm{sel}}\cup\{a\}$
+    \State $C_{\mathrm{SD}}\gets C_{\mathrm{SD}}+\ell(a)$
+    \State Append $\operatorname{Pre}(a)$ to $L_{\mathrm{need}}$
+  \EndIf
+\EndWhile
+\State \Return $(C_{\mathrm{SD}},1/(1+C_{\mathrm{SD}}))$
+\end{pseudocode}
+
+The C++ score uses the extracted supporters and the raw duration sum.
+The switch to a sampled future and the reciprocal score are project adaptations.
+The extraction uses the first supporter recorded by the graph. A different
+supporter can give the same $\rho(f)$ with a different cost or different
+opportunities to share work. The implementation can therefore change its score
+when equal-time supporters are enumerated in a different order. The paper's
+separate metric resource adjustment is outside this score.
+
+\subsection{Worked example and observed decision}
+Suppose two independent actions have durations $3\,\mathrm{s}$ and $5\,\mathrm{s}$,
+and each produces a distinct target at its end. They can start together.
+Their summed duration is $8\,\mathrm{s}$ and their relaxed completion span is
+$5\,\mathrm{s}$. If the $5\,\mathrm{s}$ action instead produces both targets,
+the same completion span can have a Sum-Duration of $5\,\mathrm{s}$.
+If a pending completion supplies the second target, the graph still waits for
+its reach time and the extraction adds no newly selected operator for that effect.
+
+In Butler case eight, the robot had collected groceries at
+$t=10{,}050\,\mathrm{s}$. Sum-Duration selected payment at the current
+time. Max-Span selected the noon closing event. This is a difference
+in the returned decisions on the same root state. Attributing the
+Sum-Duration choice to a particular saved operator requires the
+supporter sequence for the evaluated leaves.

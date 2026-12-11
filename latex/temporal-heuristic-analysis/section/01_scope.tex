@@ -1,0 +1,90 @@
+\section{Problem formulation and evaluation pipeline}
+\label{sec:scope}
+The seven evaluators assign a value to a leaf of online search. A value may represent
+remaining work, estimated goal reach time, a lower bound on completion time, or a cost
+for temporal conflicts. The search uses the value together with sampled transitions
+and feasible execution times to choose an action for the real environment.
+
+\subsection{Symbolic state and temporal information}
+A decision state contains a set of facts, the current model time, and the constraints
+remaining after the preceding execution. A durative action has a start, an end, and
+conditions that may apply at the start, throughout execution, or at the end. A
+Timed Initial Literal (TIL) changes a fact at a specified model time. A
+Simple Temporal Network (STN) constrains differences between event times
+\cite{pddl21,pddl22,stn1991}. We use time zero as the origin in an absolute schedule
+and specify whenever an evaluator re-centres time at the current leaf.
+
+\begin{table}[H]
+\small\centering
+\caption{Notation used across the evaluators.}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\rowcolor{TableHeader}\textbf{Notation} & \textbf{Definition}\\
+\midrule
+$x=(s,t,\mathcal N)$ & Leaf state with symbolic facts $s$, time $t$, and STN $\mathcal N$.\\
+$G, D_g, D$ & Target literals, an individual target deadline if one exists, and the overall deadline if one exists.\\
+$a,e$ & A grounded action and an endpoint or instantaneous event, respectively.\\
+$u_a,v_a,d_a^-,d_a^+$ & Start, end, and lower and upper bounds on the duration of $a$.\\
+$\rho(g)$ & First reach time of $g$ in the evaluator's relaxed graph.\\
+$C,H$ & Raw cost and leaf score. For the cost-based evaluators, $H(C)=1/(1+C)$ and $H(\Inf)=0$.\\
+$I_i,R_i,N_a$ & Feasible times of the root action, discounted return of iteration $i$, and root action visit count.\\
+$(a^\star,t^\star)$ & Selected root action and selected execution time.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Stochastic input and score aggregation}
+The search samples an action outcome to obtain a successor state. The leaf evaluator
+then estimates remaining value from that state. For the Sapa family, LPG-td,
+TIL-Relaxed-mod, and Temporal Landmarks, the adapter draws one outcome per grounded
+endpoint and probabilistic effect context for the future model in one leaf evaluation.
+Repeated occurrences of that endpoint in the same context then use the same outcome
+within that evaluation. The realized prefix retains its own outcomes. PTRPG instead
+samples effects during graph expansion and may resample eligible effects at later layers.
+Both evaluations depend on the draw used for that leaf.
+
+In the diagnostic experiment, a heuristic leaf produces an iteration return
+$R_i=\gamma^{k_i}H_i$, where $k_i$ counts the discount steps and $H_i$ is the leaf score.
+A branch that reaches the goal uses a terminal return of one before discounting
+earlier steps, and a branch with no legal continuation returns zero in the interval
+mode. Under \texttt{rootInterval}, the search combines returns according to the
+execution times that are feasible along each sampled path \cite[Sec.~4]{tpmcts2025}.
+\begin{equation}
+  \overline R(a)=\frac{1}{N_a}\sum_i R_i,\qquad
+  Q_{\mathrm{RI}}(a)=\frac{1}{N_a}
+      \max_{v}\sum_i \mathbf 1[v\in I_i]\,R_i.
+  \label{eq:backup}
+\end{equation}
+The maximization ranges over candidate execution times $v$. The implementation
+selects the greatest $Q_{\mathrm{RI}}(a)$ at the root and the earliest time that
+attains the selected value. During search, the upper confidence bound applied to
+trees (UCT) uses the running action value divided again by its visit count, plus
+the exploration term. Thus two evaluators can change both the returned values and
+the subsequent paths selected by UCT. We use $\overline R$ versus $Q_{\mathrm{RI}}$
+on a fixed trace to identify aggregation effects.
+
+\subsection{Diagnostic scope}
+The recorded comparison consists of one decision per fixed state. Seven methods
+are taken from two batches with matching benchmark inputs, root states, STNs, preceding
+events, and action candidates. The batches use distinct executables and run with
+20 and 10 workers, respectively. In Section~\ref{sec:discussion}, the action
+scores measure task progress in those fixed situations.
+
+\begin{table}[H]
+\caption{Common settings of the matched decision comparison.}
+\centering\small
+\begin{tabularx}{\linewidth}{@{}llY@{}}
+\toprule
+\rowcolor{TableHeader}\textbf{Notation} & \textbf{Value} & \textbf{Definition}\\
+\midrule
+$n_{\mathrm{case}}$ & 60 & Fixed root states across six domains.\\
+$n_{\mathrm{iter}}$ & 128 & MCTS iterations per decision.\\
+$d_{\max}$ & 40 & Search depth limit in simulated transitions.\\
+$c_{\mathrm{UCT}}$ & 10 & Exploration coefficient in UCT.\\
+$\gamma$ & 0.95 & Discount factor for a simulated transition.\\
+$\tau_{\mathrm{resp}}$ & $120\,\mathrm{s}$ & Response timeout for an evaluation or decision request.\\
+& 1 & Common seed used to initialize the search.\\
+& rootInterval & Root action aggregation rule in Equation~\eqref{eq:backup}.\\
+\bottomrule
+\end{tabularx}
+\end{table}

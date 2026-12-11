@@ -1,0 +1,133 @@
+\section{Comparative findings}
+\label{sec:discussion}
+The papers address different sources of difficulty. The score table
+shows how the resulting evaluators guided the fixed TP-MCTS decisions.
+We interpret the observed differences using the quantity each method
+measures and the way the search aggregates returns.
+
+\subsection{Action selection across 48 graded situations}
+Each situation contributes one point if the returned action makes the
+designated task progress and meets any start-time bound in the grading
+rule. Independent actions that advance the task can both be accepted
+in the same situation. The retrospective grading omits six situations
+with one candidate and six in which the available evidence does not
+settle which candidate is better. A missing decision receives zero in
+the remaining 48, while the returned-action column reports coverage
+within those same situations.
+
+\begin{table}[H]
+\caption{Favorable actions and coverage in the decision comparison.}
+\label{tab:result}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrrrr@{}}
+\toprule
+\rowcolor{TableHeader}
+\textbf{Evaluator} &
+\shortstack[r]{Tomato\\(/9)} &
+\shortstack[r]{Butler\\(/5)} &
+\shortstack[r]{Barman\\(/10)} &
+\shortstack[r]{Cafe\\(/9)} &
+\shortstack[r]{Machine\\Shop (/9)} &
+\shortstack[r]{Prob Match\\Cellar (/6)} &
+Points & Returned \\
+\midrule
+Sapa Sum-Duration   & 3&3&7&9&6&6 &34/48&48/48\\
+Sapa Max-Span       & 4&3&5&7&7&6 &32/48&48/48\\
+Sum of Goal Reach Times &2&2&6&7&8&6 &31/48&48/48\\
+LPG-td Time Threats & 5&1&6&5&6&6 &29/48&48/48\\
+TIL-Relaxed-mod     & 1&0&4&5&6&6 &22/48&32/48\\
+PTRPG               & 1&4&0&0&7&6 &18/48&29/48\\
+Temporal Landmarks  & 2&1&2&4&5&4 &18/48&46/48\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The Sapa-derived methods and LPG-td returned actions in all 60
+situations. The C++ TIL variant returned 39, PTRPG returned 40, and
+Temporal Landmarks returned 58. PTRPG's 20 unsupported inputs came
+from the two domains without the overall deadline it requires in
+this configuration. TIL-Relaxed-mod failed to return an action in 16
+of the 48 graded situations and selected a favorable action in 22 of
+the 32 graded situations in which it returned one. Table~\ref{tab:result}
+measures single-decision action quality under the stated grading
+procedure. A policy's probability of completing a plan requires
+executing it beyond the first decision.
+
+\subsection{Remaining work and temporal slack carry different information}
+Sum-Duration can reward an action that eliminates a supporting operator
+even when a distant event still determines the last goal's reach time.
+Max-Span compresses all reach times to their maximum. Sum of Goal Reach
+Times preserves changes in individual reach times and is sensitive to
+how a task is decomposed into target literals. The first-leaf comparisons
+needed to explain an individual choice are the remaining selected
+operators, the target reach times, and the validity conditions kept
+by projection. Cafe's \(9/9\) points for Sum-Duration versus \(7/9\)
+for Max-Span motivate comparing those quantities. The table alone
+cannot establish that saved operator duration caused the difference.
+
+LPG-td counts actions threatened by an insertion under a selected window
+assignment. TIL-Relaxed measures how much a selected continuation must
+change its durations to fit. Temporal Landmarks can infer that a
+preceding fact must persist over an interval. These are three different
+uses of temporal constraints. A selected schedule can have no current
+threat and require no duration change while providing little time to
+recover from a failure. In Butler case six, reaching the shop and
+paying along the selected route requires at least \(1{,}290\,\mathrm{s}\).
+The latest departure for the \(14{,}400\,\mathrm{s}\) closing event is
+\(13{,}110\,\mathrm{s}\) on the first-success route. LPG-td selected
+the first navigation leg at \(14{,}370\,\mathrm{s}\). This illustrates
+why the action name and dispatch time must both be checked.
+
+Consider a deterministic leaf with two possible continuations. An
+urgent action requires a resource whose availability ends at
+\(10\,\mathrm{s}\). The action takes \(4\,\mathrm{s}\) and must hold
+the resource through its execution. In one continuation it starts at
+\(5\,\mathrm{s}\). In the other it starts at \(8\,\mathrm{s}\). A
+separate \(20\,\mathrm{s}\) branch determines when all goals become
+reachable in a graph that keeps available facts permanently. In this
+graph both continuations can receive the same Max-Span and, with the
+same sampled \(t_g\), the same PTRPG score. The urgent action
+ends at \(9\,\mathrm{s}\) in the first continuation and at
+\(12\,\mathrm{s}\) in the second. A temporal calculation that
+retains the resource's expiry distinguishes the two schedules.
+
+Each time-sensitive method can express a different part of that
+distinction. An applicable LPG-td slack comparison can detect a
+violation when the urgent action is pushed \(3\,\mathrm{s}\) past
+its original start and has \(1\,\mathrm{s}\) of slack. If the
+TIL-Relaxed causal plan retains that delayed support and all other
+timing is fixed, it takes \(2\,\mathrm{s}\) of duration reduction
+to fit the tight window, ignoring endpoint separation. With
+landmarks, the critical information is a continuous
+\(4\,\mathrm{s}\) period of availability, and temporal links that
+force the start by \(6\,\mathrm{s}\). Each conclusion depends on the
+necessary constraints entering the method's calculation. The same
+example also explains why a stronger deadline test can leave two
+feasible candidates tied if neither violates it.
+
+\subsection{Where an action preference changes}
+The Tomato traces show two distinct stages. In case one, PTRPG assigned
+equal times and scores on the first leaves for opening the hive and
+navigating toward the first row. The later mean returns favored
+navigation, and interval aggregation preserved that ordering.
+In case two, LPG-td's mean returns favored movement over processing
+the timed event. Interval aggregation reversed the ordering because
+some of the movement returns supported different start times.
+Equation~\eqref{eq:backup} also explains why a fixed-time event can
+retain its mean when competing action returns are distributed over
+different feasible times. An analysis can identify that change by
+computing both sums on the same paths, intervals, and returns.
+
+The corresponding heuristic question is whether two comparable immediate
+successors are assigned different costs for the right reason. The
+PTRPG graph may retain the support of an expired literal. A Sapa
+projection may reject a target after its deadline and still assign no
+extra preference to a state that gives that target more slack while
+both states remain feasible. A TIL-Relaxed-mod evaluation may encounter
+a large qualitative search or give nearly identical scores to two
+continuations that both fit. Testing these mechanisms separately calls
+for holding the sampled outcomes fixed across immediate successors,
+inspecting the raw costs and their components, and computing the
+aggregation on paired return traces.
+

@@ -1,0 +1,142 @@
+\section{Probabilistic Temporal Relaxed Planning Graph}
+\label{sec:ptrpg}
+PTRPG estimates when the goals could become reachable under sampled
+stochastic effects. The estimate is mapped to a score using the overall
+deadline. It supplies the leaf evaluation in the original TP-MCTS paper.
+
+\subsection{What the paper sought to solve}
+Temporal reachability and uncertainty can interact. Retrying an action
+with a reversible failure may be appropriate when enough time remains,
+while a shorter action that can fail irreversibly may offer a better
+chance when the deadline is close. Berman \etal{} use this difference to
+motivate reasoning about duration, retries, and stochastic effects
+together. They replace MCTS rollouts with a temporal relaxed graph to
+obtain a score even when sampled action sequences rarely satisfy the
+temporal requirements and reach a goal \cite[Secs.~1 and 5]{tpmcts2025}.
+
+\subsection{Graph expansion and deadline score}
+Let \(L\) denote the relaxed set of signed literals. The paper initializes
+\(L\) from the leaf and its graph clock \(\tau\) at the STN's earliest
+plan-end time point. An endpoint
+\(e\) can contribute when its preconditions are present and its temporal
+lower bound \(\eta(e)\) has been reached. A start at \(\tau\) can enable
+the paired end at \(\tau+d_a^-\). The effects for applicable contexts
+are sampled and added to \(L\). In signed STRIPS, making \(\neg p\)
+reachable leaves an already reachable \(p\) in \(L\). Further actions can
+therefore become enabled at the same time as a relaxed effect. The
+algorithm advances graph time when propagation at the current time has
+been exhausted \cite[Sec.~5]{tpmcts2025}.
+
+The quantity \(t_g\) is the first graph time at which \(G\subseteq L\).
+Set \(t_g=\Inf\) when no such time is found within \(D\). With the paper's
+parameters, the score and its zero-time limit are
+\begin{equation}
+ H_{\mathrm{PTRPG}}(t_g,D)=
+ \begin{cases}
+  1 & t_g=0,\\[2pt]
+  \displaystyle\sigma\!\left(1-\frac12\ln
+       \frac{t_g}{D+1-t_g}\right) & 0<t_g\le D,\\[4pt]
+  0 & t_g>D,
+ \end{cases}
+ \qquad \sigma(z)=\frac{1}{1+\exp(-z)}.
+ \label{eq:ptrpg}
+\end{equation}
+The ratio compares elapsed time at estimated completion with the
+remaining time measured against \(D+1\). The added unit keeps the ratio
+finite at \(t_g=D\). For a fixed \(D\), the ratio rises with \(t_g\), so
+the affine transform and sigmoid assign earlier reach times higher
+scores. The paper interprets the resulting value as an estimate of
+on-time success. Its computation transforms a single sampled time. A
+calibrated success probability would require information about the
+distribution of goal times under the policy and the full constraints.
+
+\subsection{C++ calculation and its consequences}
+The C++ port uses a set of grounded endpoints \(E\) and keeps two
+accumulating sets \(L^+\) and \(L^-\). Initially
+\(L^+=s\) and \(L^-=K\setminus s\), where \(K\) is the set of fact keys
+used to initialize the model's negative-literal set. An unused end starts
+with \(\eta(e)=\Inf\) unless its action is already running. In that
+case the initial bound is the pending end's earliest STN time when
+lower bounds are enabled, and the current time otherwise. The port
+tracks unused endpoints in \(U\) and probabilistic endpoints eligible
+for resampling in \(B\). First applications add deterministic and
+sampled effects. Repeated applications sample probabilistic effects
+again and, for a repeated end, wait another duration between attempts.
+
+Endpoint preconditions for first applications use the current layer's
+sets. The effect sampler sees the positive facts accumulated so far in
+the scan. For each effect group it takes the first matching context of
+the compiled partition and draws an outcome from that row. The paper
+describes sampling for each applicable context and points out that the
+relaxed literal set can support incompatible contexts. The port's
+context order and effect grouping are relevant when comparing a
+particular trace to that description. The procedure below follows the
+port. Let \(F_{\mathrm{sample}}(e)\) be the sampled signed effects and
+\(F_{\mathrm{realized}}(e)\) the union of deterministic and sampled
+effects. The function \textsc{Merge} adds positive effects to \(L^+\)
+and negative effects to \(L^-\), retaining the literals already reached.
+
+\begin{pseudocode}{PTRPG leaf evaluation in the C++ port}{alg:ptrpg}
+\Require Leaf \(x\), endpoints \(E\), keys \(K\), goals \(G\), finite \(D\), random stream
+\Ensure Estimated reach time \(t_g\) and score \(H_{\mathrm{PTRPG}}\)
+\State \(\tau\gets t\), \(L^+\gets s\), \(L^-\gets K\setminus s\)
+\State \(U\gets E\), \(B\gets\varnothing\)
+\State Initialize \(\eta\) for unused ends and pending ends
+\While{\(\tau\le D\) and \(G\not\subseteq L^+\)}
+  \State \((\widehat L^+,\widehat L^-)\gets(L^+,L^-)\)
+  \For{\(e\in B\) eligible at \(\tau\)}
+    \State \textsc{Merge}\(\bigl(F_{\mathrm{sample}}(e),\widehat L^+,\widehat L^-\bigr)\)
+    \If{\(e\) is an end of \(a\)} \State \(\eta(e)\gets\tau+d_a^-\) \EndIf
+  \EndFor
+  \For{\(e\in U\) eligible by \(L^+,L^-\) and its time bound}
+    \State \textsc{Merge}\(\bigl(F_{\mathrm{realized}}(e),\widehat L^+,\widehat L^-\bigr)\)
+    \If{\(e\) starts \(a\)}
+      \State \(\eta(\operatorname{end}(a))\gets
+        \min\{\eta(\operatorname{end}(a)),\tau+d_a^-\}\)
+    \EndIf
+    \State \(U\gets U\setminus\{e\}\)
+    \If{\(e\) has a probabilistic effect}
+      \State \(B\gets B\cup\{e\}\)
+      \If{\(e\) is an end of \(a\)} \State \(\eta(e)\gets\tau+d_a^-\) \EndIf
+    \EndIf
+  \EndFor
+  \If{\((\widehat L^+,\widehat L^-)\ne(L^+,L^-)\)}
+    \State \((L^+,L^-)\gets(\widehat L^+,\widehat L^-)\)
+  \Else
+    \State \(\tau\gets\) earliest bound of the next eligible end, or \(\Inf\)
+  \EndIf
+\EndWhile
+\State \(t_g\gets \tau\) if \(G\subseteq L^+\), and \(\Inf\) otherwise
+\State \Return \(t_g,H_{\mathrm{PTRPG}}(t_g,D)\)
+\end{pseudocode}
+
+Consider an isolated action that takes \(20\,\mathrm{s}\) and achieves
+the goal with probability \(0.9\) per independent attempt. A failure
+followed by success gives a sampled time of \(40\,\mathrm{s}\).
+Equation~\eqref{eq:ptrpg} with \(D=40\,\mathrm{s}\) gives about \(0.301\)
+on that draw. Under two genuine independent attempts the chance of
+finishing by \(40\,\mathrm{s}\) is \(1-(1-0.9)^2=0.99\). The two
+quantities illustrate the difference between a score computed from one
+draw and the probability of success averaged over outcomes.
+
+A timed event can add a literal at a prescribed end time. The relevant
+end time bound in the port is a lower bound, and the graph can retain
+the positive literal after the event makes its negation reachable.
+Consider an endpoint that needs \(p\) at or before \(10\,\mathrm{s}\),
+where a TIL removes \(p\) at \(10\,\mathrm{s}\). At a later layer the
+relaxed graph can still support the endpoint with the earlier \(p\).
+An overall deadline of \(30\,\mathrm{s}\) accepts the resulting reach
+time if the final goals enter \(L\) by then. Its score supplies no
+separate test for the expired precondition. This is a structural risk of
+the graph for intermediate temporal restrictions. A domain without a
+finite overall \(D\) lacks an input required by
+Equation~\eqref{eq:ptrpg}. The C++ port reports this input as unsupported.
+
+In Tomato case one, opening the hive and navigating to the first row
+both gave \(t_g=12{,}620\,\mathrm{s}\) and \(H_{\mathrm{PTRPG}}=0.505236\)
+on their first leaves. The first leaf values assigned equal scores
+despite the time required to return to the hive after departure. Mean
+root returns were \(0.419308\) and \(0.425075\) respectively. The two
+interval scores were equal to their own means, so the ordering in this
+decision had already arisen during the traversal and evaluation of
+later leaves.

@@ -1,0 +1,95 @@
+\section{The Sapa Relaxed Temporal Planning Graph}
+\label{sec:sapa_common}
+Do and Kambhampati sought a domain-independent way to guide forward search with
+durative actions, deadlines, and metric resources. Their 2001 Sapa paper builds a
+Relaxed Temporal Planning Graph (RTPG) from a time-stamped state and its pending
+events. One graph can support a lower bound on makespan, deadline infeasibility
+checks, or an extracted relaxed plan for satisficing search
+\cite[Secs.~3.1--3.4]{sapa2001}. Later SAPA work adds time-sensitive cost propagation
+and multi-objective guidance \cite{sapa2003}. The three functions studied here start
+from the first-reach construction in the 2001 paper.
+
+\subsection{Propagation in the original paper}
+The graph keeps accumulated facts and schedules delayed effects at their earliest
+known times. All currently applicable actions can contribute to the graph. Positive
+effects persist and the graph relaxes delete effects and resource constraints.
+The paper uses the resulting first-reach times as lower bounds on goal achievement
+in the original deterministic formulation \cite[Sec.~3.1, Prop.~1]{sapa2001}.
+
+Initialize the estimate for a fact present at the leaf to $\rho(f)=t$.
+If operator $a$ first becomes applicable at time $v$, each immediate effect
+can update $\rho(f)$ with $v$, and each delayed effect can update it with
+$v+d_a$. The graph advances to the earliest pending effect after applying
+all available operators at the current time. A target deadline $D_g$ imposes
+the test $\rho(g)\le D_g$. A failed test guarantees infeasibility under the
+paper's optimistic relaxation and deterministic assumptions.
+
+\subsection{Input prepared for the current C++ evaluators}
+The code converts each sampled future into signed literals, projected operators,
+and a pending event queue. The query uses relative times, with the leaf at time
+zero. The adapter puts both polarities of a proposition in the graph vocabulary.
+Within the graph, adding a negative literal leaves a previously reached positive
+literal marked. In the real state, a proposition has one truth value.
+
+Each projected operator has a positive precondition set over the signed vocabulary,
+an immediate effect set, a delayed effect set, a delay, and an optional latest firing
+time. The adapter folds start conditions and invariants into the projected
+prerequisites. A distinct end condition may introduce a zero-delay operator
+enabled by a token produced after the action duration. An already scheduled effect
+with a guard uses a token that becomes available at the scheduled time, plus
+a latest firing time equal to that time. The adapter adds unsatisfied or
+still-to-be-checked requirements of pending timed events to the target set,
+with deadlines at their event times. A global deadline, if supplied, bounds
+propagation and the final targets. For a literal with several deadlines the
+adapter keeps the smallest one.
+
+\subsection{Event queue and first supporters}
+Each mark is permanent for the evaluation. Each projected operator fires at
+most once, and the queue stores the earliest candidate event for every unreached
+literal. Immediate effects can enable later operators during the same scan.
+The implementation skips stale queue entries and processes the next timestamp
+only after the current scan reaches closure. An effect at an equal queued
+timestamp can retain the supporter already recorded for that time, so
+extraction can depend on operator order.
+
+In Algorithm~\ref{alg:rtpg}, $\mathcal A$ is the set of projected operators,
+$L$ is the set of marked literals, and $M$ records fired operators. The queue $Q$
+stores tentative pairs of scheduled time and affected literal. The helper
+\textsc{Record} commits an effect at the active time $v$ or stores the earliest
+offer in $Q$. The map $\pi$ records the supporter of each marked literal.
+Initial facts and effects already pending at the leaf have no new operator
+supporter. The symbol $\bot$ denotes a failed graph evaluation.
+
+\begin{pseudocode}{First-reach propagation for the Sapa family}{alg:rtpg}
+\Require Leaf time $t$, initial literals $s$, projected operators $\mathcal A$,
+  pending effects, targets $G$, deadlines $D_g$, optional horizon $D$
+\Ensure First-reach map $\rho$ and supporter map $\pi$, or $\bot$
+\State $v\gets t,\quad L\gets s,\quad M\gets\varnothing$
+\State $\rho(f)\gets t$ for $f\in s$, with $\pi(f)$ unset
+\State Initialize $Q$ from pending effects with no new operator supporter
+\While{$D$ is absent or $v\le D$}
+  \If{$\exists g$ with a deadline $D_g$ and $\rho(g)>D_g$ if marked, or $v>D_g$ if unmarked}
+    \State \Return $\bot$
+  \EndIf
+  \If{$G\subseteq L$} \State \Return $(\rho,\pi)$ \EndIf
+  \ForAll{$a\in\mathcal A$ in input order}
+    \If{$a\notin M$ and all preconditions of $a$ are marked and its firing time is allowed}
+      \State $M\gets M\cup\{a\}$
+      \State \Call{Record}{immediate effects of $a$, $v$, $a$}
+      \State \Call{Record}{delayed effects of $a$, $v+d_a$, $a$}
+    \EndIf
+  \EndFor
+  \If{an operator fired in this scan} \State \textbf{continue} \EndIf
+  \State Discard stale entries at the head of $Q$
+  \If{$Q=\varnothing$} \State \Return $\bot$ \EndIf
+  \State $v\gets$ earliest valid timestamp in $Q$
+  \State Mark the literals due at $v$ and record $\rho$ and $\pi$
+\EndWhile
+\State \Return $\bot$
+\end{pseudocode}
+
+If the queue empties before the targets are marked, or a deadline test fails,
+the adapter sends a failed evaluation and the MCTS leaf score becomes zero.
+A possible future from the sampled model can fail this test while another
+outcome would permit success. This limits what a single zero score establishes
+about the full stochastic problem.

@@ -1,0 +1,62 @@
+\section{Sapa Max-Span}
+\label{sec:max_span}
+Sapa Max-Span measures the earliest time at which the relaxed graph can support
+all targets. Its strongest signal is the remaining duration of the latest
+reached target. A change in an earlier target can leave the score unchanged.
+
+\subsection{The problem addressed by the paper}
+The 2001 Sapa paper used Max-Span to guide makespan optimization. Classical
+plan length measures discrete steps and loses information about action duration
+and concurrency. Sapa propagates first reach times through a temporal graph,
+then takes the last target's reach time as a lower bound on completion in the
+deterministic delete and resource relaxation. The paper proves admissibility
+for that setting and reports that Max-Span did not scale to its larger
+experimental instances within the allotted time \cite[Secs.~3.2 and 5]{sapa2001}.
+
+\subsection{From first-reach time to remaining span}
+The latest first reach is $\max_{g\in G}\rho(g)$. The current C++ scan
+directly returns the active timestamp minus the leaf time when the last
+target is marked. A target that is already true contributes the leaf time.
+The checks in Algorithm~\ref{alg:rtpg} enforce target deadlines and the
+overall horizon supplied to this evaluation.
+\begin{equation}
+  C_{\mathrm{MS}}=\max_{g\in G}\{\rho(g)-t\},
+  \qquad H_{\mathrm{MS}}=\frac{1}{1+C_{\mathrm{MS}}}.
+  \label{eq:ms}
+\end{equation}
+
+\begin{pseudocode}{Sapa Max-Span}{alg:ms}
+\Require A projected Sapa leaf, targets $G$, and leaf time $t$
+\Ensure $C_{\mathrm{MS}}$ and $H_{\mathrm{MS}}$
+\State $(\rho,\pi)\gets$ first-reach propagation from Algorithm~\ref{alg:rtpg}
+\If{propagation returns $\bot$} \State \Return $(\Inf,0)$ \EndIf
+\State $C_{\mathrm{MS}}\gets\max_{g\in G}(\rho(g)-t)$
+\State \Return $(C_{\mathrm{MS}},1/(1+C_{\mathrm{MS}}))$
+\end{pseudocode}
+
+For two targets with remaining reach times $(4,20)\,\mathrm{s}$ and
+$(12,20)\,\mathrm{s}$ the raw cost is $20\,\mathrm{s}$ in both cases.
+If the first target has a deadline in $10\,\mathrm{s}$, propagation accepts
+only the first vector. If the first target can be reached before its deadline
+in both states, the slack difference may be invisible in the scalar. In a
+sampled future, the retained outcomes and relaxed facts also affect the
+bound. The deterministic admissibility result alone supplies no bound on the
+stochastic policy's success probability.
+
+\subsection{Observed decision and the role of time origin}
+The code measures a remaining span as of the leaf. Advancing time can reduce
+the reported remaining span if an already known future event stays fixed
+and no new constraint fails. A comparison of remaining spans therefore
+requires the time at which each estimate begins and the validity conditions
+that survived projection.
+
+The matched comparison selected the noon closing event in Butler case
+eight. In a separate local trace using 32 MCTS iterations at the case
+eight state, Max-Span gave both payment and departure from the shop a
+first leaf score of $4.89932\times10^{-5}$. The noon closing event's
+first leaf scored zero. Its subsequent mean root return was
+$3.67120\times10^{-5}$, compared with payment's $2.83068\times10^{-5}$.
+Both values were maintained by the interval aggregation. Later
+evaluations thus raised the mean of the closing event above the mean
+for payment. The trace leaves the changes in individual goal reach
+times open.

@@ -1,0 +1,126 @@
+\section{LPG-td Time Threats}
+\label{sec:lpg}
+LPG-td studies how a change to a partial schedule can damage work that was
+already fitted into a time window. This is a local scheduling question.
+The project uses the delay-versus-slack test inside a leaf evaluator by
+constructing the partial schedule from a sampled relaxed plan.
+
+\subsection{The problem addressed by the paper}
+Gerevini, Saetti, and Serina address temporal planning in which predictable
+exogenous events make facts true during particular intervals. Their planner
+repairs flaws in a partial plan by local search. Adding an action or a
+support chain can repair a precondition while making a previously scheduled
+action miss the interval chosen for it. The authors use temporal information
+while evaluating the search neighborhood so that such repairs receive a
+cost before the resulting scheduling flaw must be repaired \cite{lpg2005,lpg2006}.
+
+The original evaluator operates on a \emph{temporal disjunctive action graph}
+(TDA-graph) with action occurrences, assignment of times, precedences, and
+scheduled time windows. Time slack and \emph{TimeThreats} enter the
+insertion evaluation. When choosing a relaxed-plan supporter \(b\)
+for a subgoal, \emph{RelaxedTimePlan} minimizes the sum of four terms.
+In the authors' notation the score is
+\begin{equation}
+ E_{\mathrm{support}}(b)=
+ \operatorname{Num\_acts}(b,I)+\operatorname{Threats}(b)
+ +\operatorname{TimedPre}(b)+\operatorname{TimeThreats}(b).
+\end{equation}
+Here \(I\) is the set of facts available before the insertion.
+The first term estimates how many additional actions support \(b\).
+The second counts supported preconditions that \(b\) would undo.
+The third counts \(b\)'s own unschedulable timed preconditions. The
+fourth concerns already scheduled action nodes whose chosen windows
+would be violated. The project uses this fourth test as its starting
+point \cite[RelaxedTimePlan and Definition~6]{lpg2006}.
+
+\subsection{Delay versus slack}
+Let $a$ be the action that needs additional support and let $b$ be a later
+action constrained by a chosen time window. Write $\Delta(a)$ for the delay
+of $a$ if the supporting portion of the relaxed plan is added. The quantity
+$S(a,b)$ is the maximum delay of $a$ that preserves $b$'s selected window
+under the partial schedule's temporal constraints. The paper tests
+\begin{equation}
+  b\text{ is threatened if }\Delta(a)>S(a,b).
+  \label{eq:lpg_test}
+\end{equation}
+For example, a support chain that pushes the start of $a$ back by
+$8\,\mathrm{s}$ threatens a dependent action that can accommodate at most
+$5\,\mathrm{s}$. A second dependent action with $11\,\mathrm{s}$ of slack
+is unaffected by that test. The count records one threatened action in
+either case where the excess is positive, including an excess of
+$3\,\mathrm{s}$ or $30\,\mathrm{s}$ for the same action.
+
+\subsection{Constructing the comparison schedule in TP-MCTS}
+The project receives a state and pending events at the leaf. It obtains one
+sampled set of future effects, propagates earliest reaches, and regresses
+from the targets through one stored supporter per literal. It adds each
+selected endpoint's mate where present. The resulting endpoints, fixed events,
+duration bounds, and causal supports form the comparison network
+$\mathcal N^{+}$. The Python adapter supplies intervals only for facts whose
+values are controlled by timed events in the graph representation. It also
+encodes start, invariant, and end conditions separately.
+
+For each start $a$ in the selected network, let $\mathcal N^{-}_a$ be the
+network with its incoming support links removed. The duration and all other
+links stay in the network. For an STN $\mathcal M$, $\operatorname{ES}_{\mathcal M}(a)$
+and $\operatorname{LS}_{\mathcal M}(a)$ denote its earliest and latest allowed
+start. A shortest-path bound from the origin to $a$ gives
+$\operatorname{LS}_{\mathcal M}(a)$, and the negative of the bound in the
+reverse direction gives $\operatorname{ES}_{\mathcal M}(a)$.
+For a descendant start $b$, the code attaches feasible window assignments
+to $\mathcal N^{-}_a$. Denote the chosen assignment and its network by
+$\mathcal N^{-}_{a,b}$. The implementation chooses a feasible assignment
+by the tightest upper bound on $b$'s start among the constructed alternatives.
+It then calculates
+\begin{align}
+  \Delta(a)&=\operatorname{ES}_{\mathcal N^{+}}(a)
+              -\operatorname{ES}_{\mathcal N^{-}_a}(a),\\
+  S(a,b)&=\operatorname{LS}_{\mathcal N^{-}_{a,b}}(a)
+              -\operatorname{ES}_{\mathcal N^{-}_a}(a),\\
+  C_{\mathrm{LPG}}&=\lvert B_{\mathrm{threat}}\rvert,\qquad
+  H_{\mathrm{LPG}}=\frac{1}{1+C_{\mathrm{LPG}}},
+  \label{eq:lpg_cost}
+\end{align}
+where $B_{\mathrm{threat}}$ is the union of threatened descendant starts.
+An action threatened by two insertions counts once. Window bounds are
+attached to the start for a start condition, to the end for an end condition,
+and to both ends for an invariant. The construction skips descendants with
+no window assignment in the current comparison. An empty union produces a
+score of one after the reachability check succeeds.
+
+\begin{pseudocode}{LPG-td Time Threats in the leaf evaluator}{alg:lpg}
+\Require Sampled temporal operators, pending events, targets, and fact intervals
+\Ensure $C_{\mathrm{LPG}}$ and $H_{\mathrm{LPG}}$
+\State Propagate earliest reaches and record one supporter for each literal
+\If{a target is unreachable} \State \Return $(\Inf,0)$ \EndIf
+\State Regress from targets and include paired endpoints
+\State Build $\mathcal N^{+}$ and set $B_{\mathrm{threat}}\gets\varnothing$
+\ForAll{selected action starts $a$}
+  \State Build $\mathcal N^{-}_a$ and compute $\Delta(a)$
+  \If{$0<\Delta(a)<\Inf$}
+    \ForAll{descendant starts $b$ with a feasible window assignment}
+      \State Select $\mathcal N^{-}_{a,b}$ and compute $S(a,b)$
+      \If{$\Delta(a)>S(a,b)$}
+        \State $B_{\mathrm{threat}}\gets B_{\mathrm{threat}}\cup\{b\}$
+      \EndIf
+    \EndFor
+  \EndIf
+\EndFor
+\State \Return $(\lvert B_{\mathrm{threat}}\rvert,\ 1/(1+\lvert B_{\mathrm{threat}}\rvert))$
+\end{pseudocode}
+
+\subsection{What the trace establishes}
+Tomato case two contains a direct aggregation example. The hive was already
+open. Moving toward the packing station had a mean root return of $0.282109$,
+above the $600\,\mathrm{s}$ timed event's $0.234303$. Interval aggregation
+reduced the estimated value of movement to $0.222588$ because fewer returns
+supported the chosen start time. The timed event retained $0.234303$ and
+was selected. This establishes an aggregation effect under the observed
+returns. The effect of this particular choice on task completion would
+require continuing the policy from the selected action.
+
+The leaf adapter's support selection and simulated insertion also limit what
+the raw count says. If two different support plans make different visits to
+the same window, $C_{\mathrm{LPG}}$ can differ between them. A zero count
+states that this construction found no counted threat in the sampled
+support plan. It does not encode how much free time remains for an urgent task.

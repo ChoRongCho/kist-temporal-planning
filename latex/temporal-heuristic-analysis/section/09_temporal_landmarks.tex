@@ -1,0 +1,136 @@
+\section{Temporal Landmarks}
+\label{sec:landmarks}
+Temporal Landmarks derive requirements that every valid schedule must
+satisfy. The requirements take the form of facts that must hold over
+intervals and events that must occur at time points. An STN relates those
+intervals and points.
+
+\subsection{What the paper sought to solve}
+A classical landmark tells a planner that a fact must be reached.
+Required concurrency also depends on how long a fact must hold and on
+which other action must occur during that interval. Karpas \etal{}
+introduce temporal fact and action landmarks to express these relations,
+including requirements implied by durations in problems without an
+explicit deadline. The paper develops rules to infer the landmarks and
+describes several ways to use them. Its heuristic discussion includes
+a lower bound on makespan from the implied temporal constraints. The
+reported experiments compile the derived landmarks into the planning
+problem and show the largest gains on tasks with required concurrency
+\cite[Introduction and Using Temporal Landmarks]{landmarks2015}.
+
+\subsection{Landmark inference in the paper}
+Write \(\operatorname{holds}_{[u,v]}(f)\) for a fact landmark. In the
+paper, \(u\) is when the condition becomes true and it must then hold
+until \(v\). Write \(\operatorname{occurs}_{z}(E_f)\) for an action
+landmark. At least one event in the alternatives \(E_f\) must occur at
+\(z\). Let \(\operatorname{UB}(u)\) and \(\operatorname{LB}(v-u)\) be
+the latest start and minimum persistence implied by the STN. For
+an initially unsatisfied literal \(f\), denote by
+\(\mathcal A_f\) the relaxed set of possible achievers by
+\(\operatorname{UB}(u)\). The paper's first rule uses the set
+\begin{equation}
+ E_f=\mathcal A_f\setminus
+ \left\{\operatorname{start}(a)\,\middle|\,
+       \operatorname{end}(a)\text{ deletes }f,\ 
+       d_a^+<\operatorname{LB}(v-u)\right\},
+ \qquad z=u.
+ \label{eq:landmark_achievers}
+\end{equation}
+If all remaining achievers are temporary and have finite maximal
+duration, they also imply an upper bound on \(v-u\). A separate rule
+derives a first-achiever landmark. A first achiever can establish \(f\)
+for a short interval before an event establishes the longer occurrence.
+The first-achiever event therefore has an upper bound of \(u\), and the
+persistence filter in Equation~\eqref{eq:landmark_achievers} is applied
+only to the achiever of the required occurrence \cite[Rules~I--II]{landmarks2015}.
+
+For each disjunction \(E_f\), let \(\operatorname{pre}(e)\),
+\(\operatorname{eff}(e)\), and \(\operatorname{inv}(e)\) denote event
+preconditions, effects, and action invariants. For conjunctive
+propositional conditions, a fact in \(\bigcap_{e\in E_f}\operatorname{pre}(e)\)
+is required whichever alternative occurs. A common effect also gives
+a fact landmark, and a common invariant must hold while the selected
+action executes. When all alternatives are paired endpoints, their
+opposite ends give another disjunction. The duration bounds then
+constrain the time difference between the two event landmarks
+\cite[Rules~III--V]{landmarks2015}.
+
+For example, suppose a repair needs light continuously for
+\(10\,\mathrm{s}\). Lighting a match illuminates the workspace for
+\(5\,\mathrm{s}\), while switching on a lamp provides light until the
+lamp is switched off. The match can establish the first occurrence of
+light. If the light can only be established by these two events, the
+persistence rule identifies the lamp as the achiever of the occurrence
+required for the repair. This inference comes from the required overlap
+and remains available in an instance with no absolute deadline.
+
+\subsection{C++ evaluation of a sampled leaf}
+The adapter represents earlier events with fixed times and realized
+effects when needed to reconstruct the leaf, and includes pending
+ends and fixed future events. It gives earlier truth intervals their
+own fact identifiers so a historical achievement of \(f\) that has
+expired cannot serve as a current precondition. The C++ pass computes earliest
+reachable times for signed facts and endpoints, subject to minimum
+durations and fixed-event times. It obtains candidate first achievers
+with another propagation pass in which effects from endpoints that
+achieve \(f\) are suppressed. In that pass it also suppresses an end
+whose start establishes \(f\). Backchaining starts at the final goals
+and checkpoint requirements. It adds constraints implied by each
+disjunction, retaining distinct time points and limiting recursive
+expansion of already considered requirements.
+
+The network fixes the overall finish upper bound when available and
+lower bounds it by mandatory remaining ends. A checkpoint is anchored
+separately at its fixed time, since a goal can be established before the
+checkpoint and persist until it is checked. A negative cycle detected
+during bound calculation or an unreachable required landmark can yield
+infinite cost. For a consistent network, let \(z_0\) be its origin,
+\(z_F\) its finish point, and \(\operatorname{dist}(i,j)\) the shortest
+path length from \(i\) to \(j\) in the graph of upper-bound differences.
+Then
+\begin{equation}
+ T_F^{\mathrm{LB}}=-\operatorname{dist}(z_F,z_0),\qquad
+ C_{\mathrm{LM}}=\max\{0,T_F^{\mathrm{LB}}-t\},\qquad
+ H_{\mathrm{LM}}=\frac{1}{1+C_{\mathrm{LM}}}.
+ \label{eq:landmark_cost}
+\end{equation}
+The finite estimate is a remaining-time score from the derived STN
+for one sampled future model. The paper's admissibility argument
+applies to sound landmark constraints for a deterministic problem.
+Sampling the model and transforming the estimate for TP-MCTS do not
+supply a bound on the stochastic policy's value.
+
+\begin{pseudocode}{Temporal Landmarks leaf evaluation}{alg:landmarks}
+\Require Sampled events, realized prefix, leaf time \(t\), goals \(G\), checkpoints, pending ends
+\Ensure \(C_{\mathrm{LM}}\) and \(H_{\mathrm{LM}}\)
+\State \(\rho\gets\) earliest fact and endpoint times
+\If{a target is unreachable according to \(\rho\)}
+  \State \Return \((\Inf,0)\)
+\EndIf
+\State Initialize \(z_0,z_F\), finish bounds, and fixed checkpoint points
+\State Seed the fact landmarks using goals and checkpoint requirements
+\While{there is a landmark to expand}
+  \If{it is a fact landmark needing an achiever}
+    \State Compute possible and first achievers within the current STN bounds
+    \State Add event landmarks and persistence bounds based on those sets
+  \ElsIf{it is an event landmark needing backchaining}
+    \State Intersect preconditions, effects, and invariants over its alternatives
+    \State Add common fact landmarks and any paired endpoint constraints
+  \EndIf
+  \If{a required achiever set is empty or an STN bound is inconsistent}
+    \State \Return \((\Inf,0)\)
+  \EndIf
+\EndWhile
+\State \Return \(C_{\mathrm{LM}},H_{\mathrm{LM}}\) from \eqref{eq:landmark_cost}
+\end{pseudocode}
+
+In Tomato case one, the first leaf after starting to open the hive
+scored zero. The first leaf after starting to navigate to the first
+row scored \(7.9233\times10^{-5}\). After exploring more paths, the
+mean root return and final interval score were both
+\(1.0431\times10^{-5}\) for opening the hive and
+\(5.65081\times10^{-6}\) for navigation. The search selected opening
+the hive. The ordering changed between the first leaves and the
+multi-path mean. The interval aggregation preserved the resulting
+ordering. The first scores alone therefore give an incomplete account
+of how this evaluator influenced the decision.

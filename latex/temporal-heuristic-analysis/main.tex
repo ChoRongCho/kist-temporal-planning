@@ -1,0 +1,68 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper,onecolumn]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array}
+\usepackage{needspace,float,algorithm,algpseudocode}
+\usepackage[table]{xcolor}
+\usepackage[unicode]{hyperref}
+\usepackage{bookmark}
+
+\definecolor{ReferenceBlue}{HTML}{164B8E}
+\definecolor{TableHeader}{HTML}{E9F0F7}
+\hypersetup{
+  pdftitle={Seven Temporal Heuristics for Online MDP Planning},
+  linktoc=all,bookmarksnumbered=true,colorlinks=true,
+  linkcolor=black,citecolor=ReferenceBlue,urlcolor=ReferenceBlue
+}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\bookmarksetup{depth=3}
+\setlength{\emergencystretch}{2em}
+\algrenewcommand\algorithmicrequire{\textbf{Input}\enspace}
+\algrenewcommand\algorithmicensure{\textbf{Output}\enspace}
+\newcommand{\Inf}{+\infty}
+\newcommand{\etal}{et al.}
+\newenvironment{pseudocode}[2]{%
+  \begin{algorithm}[H]\caption{#1}\label{#2}\small
+  \let\textsc\textsf
+  \begin{algorithmic}[1]%
+}{\end{algorithmic}\end{algorithm}}
+
+\title{Seven Temporal Heuristics for Online MDP Planning}
+\author{}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Temporal Planning Monte Carlo Tree Search (TP-MCTS) needs a leaf evaluator that can distinguish
+progress from actions that consume execution time. This report reads the original papers
+behind seven evaluators and traces how their ideas enter the current C++ implementation.
+Sapa uses a temporal planning graph to estimate completion time or the duration of selected
+work. LPG-td estimates whether an insertion threatens scheduled actions. TIL-Relaxed measures
+the duration changes needed to restore fixed exogenous times. PTRPG samples stochastic
+effects to estimate goal reach time, and Temporal Landmarks infer facts and events that
+every feasible plan must support. Two project variants provide further comparisons.
+We connect each calculation to a recorded decision and examine which distinctions survive
+discounting and temporal aggregation.
+\end{abstract}
+
+\tableofcontents
+\input{section/01_scope}
+\input{section/02_sapa_propagation}
+\input{section/03_sapa_sum_duration}
+\input{section/04_sapa_max_span}
+\input{section/05_sum_of_goal_reach_times}
+\input{section/06_lpg_td_time_threats}
+\input{section/07_til_relaxed_mod}
+\input{section/08_ptrpg}
+\input{section/09_temporal_landmarks}
+\input{section/10_discussion}
+
+\Needspace{23\baselineskip}
+\pdfbookmark[1]{References}{references}
+\input{references}
+\end{document}
