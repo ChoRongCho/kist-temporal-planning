@@ -44,14 +44,9 @@ struct TemporalInput {
 using SapaCost = std::optional<ExactTime> (*)(const SapaInput&);
 using TemporalCost = double (*)(const TemporalInput&);
 
-struct ReferencePlanner {
-    std::string_view executable;
-    std::string_view subplanner{};
-};
-
 struct PaperComponent {
     std::string_view name;
-    std::variant<ReferencePlanner, SapaCost, TemporalCost> source;
+    std::variant<SapaCost, TemporalCost> source;
 };
 
 struct PaperFormula {

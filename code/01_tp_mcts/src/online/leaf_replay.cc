@@ -10,7 +10,7 @@
 
 namespace tp::heuristics {
 namespace {
-// The original deterministic planner evaluates the PDDL state reached by this branch.
+// The adapter serializes the leaf for native costs or runs an explicit PDDL reference comparison.
 class PddlReplay final : public LeafEvaluator {
 public:
     PddlReplay(const std::string& name, PaperFormula formula, std::istream& in, std::ostream& out,
@@ -119,6 +119,7 @@ public:
         if (context.trace) context.trace->emit(trace_event.c_str(), [&](std::ostream& out) {
             out << ",\"raw_h\":"; trace_number(out, h);
             out << ",\"prefix_events\":" << events.size() << ",\"value\":"; trace_number(out, score);
+            out << ",\"heuristic_backend\":\"" << (sampled ? "cpp_leaf" : "author_pddl_replay") << '"';
             if (sampled) {
                 out << ",\"scenario_seed\":";
                 if (scenario_seed) out << *scenario_seed; else out << "null";
@@ -208,12 +209,7 @@ void use_pddl_replay(Session& session, const std::string& name, const PaperFormu
     session.stn.record_outcomes = sampled;
     session.stn.record_prefix = true;
     const auto component_json = [&](const PaperComponent& part) {
-        output << "{\"name\":\"" << part.name << '"';
-        if (const auto* planner = std::get_if<ReferencePlanner>(&part.source)) {
-            output << ",\"binary\":\"" << planner->executable << '"';
-            if (!planner->subplanner.empty()) output << ",\"subplanner\":\"" << planner->subplanner << '"';
-        }
-        output << '}';
+        output << "{\"name\":\"" << part.name << "\"}";
     };
     output << "{\"heuristic\":\"" << name << "\",\"components\":[";
     component_json(formula.first);

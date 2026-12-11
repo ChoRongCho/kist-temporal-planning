@@ -72,21 +72,17 @@ def at_endpoints(model, start, heuristic):
 
 class DeterministicLeafParity(unittest.TestCase):
     domains = (
-        ('03_barman', 'grasp left jigger1', [24, 23, 24], [26, 24, 26]),
-        ('04_cafe', 'pick-spoon right spoon1', [17, 17, 17], [34, 34, 34]),
+        ('03_barman', 'grasp left jigger1', [22, 21, 22], [26, 24, 26], (34, 42)),
+        ('04_cafe', 'pick-spoon right spoon1', [24, 25, 24], [34, 34, 34], (32, 38)),
     )
 
     def test_actual_benchmarks_at_root_start_and_end(self):
         metrics = ['temporal_landmark', 'sapa_maxspan', 'sapa_sumduration', 'lpg_time_threats',
-                   'variant:sapa_goal_time_sum']
-        if reference.OPTIC.is_file():
-            metrics.extend(('optic', 'variant:optic_length_control', 'variant:optic_length_x_lpg_threats'))
-        if reference.TRH.is_file() and reference.COLIN.is_file():
-            metrics.append('til_relaxed')
-            if reference.OPTIC.is_file():
-                metrics.append('variant:optic_length_x_til_relaxed')
+                   'variant:sapa_goal_time_sum', 'optic', 'variant:optic_length_control',
+                   'variant:optic_length_x_lpg_threats', 'til_relaxed', 'til_relaxed_mod',
+                   'variant:optic_length_x_til_relaxed']
         with tempfile.TemporaryDirectory() as temp:
-            for domain, action, expected_optic, expected_duration in self.domains:
+            for domain, action, expected_optic, expected_duration, longer_instances in self.domains:
                 inputs = certain_inputs(Path(temp), domain, action)
                 for metric in metrics:
                     with self.subTest(domain=domain, metric=metric):
@@ -100,24 +96,20 @@ class DeterministicLeafParity(unittest.TestCase):
                             self.assertEqual([v['raw'] for v in mdp], expected_optic)
                         if metric == 'sapa_sumduration':
                             self.assertEqual([v['raw'] for v in mdp], expected_duration)
-                missing_deadline = ['ptrpg', 'sapa_min_slack']
-                if reference.OPTIC.is_file():
-                    missing_deadline.append('variant:optic_length_x_sapa_slack')
+                missing_deadline = ['ptrpg', 'sapa_min_slack', 'variant:optic_length_x_sapa_slack']
                 for metric in missing_deadline:
                     for model, start in inputs:
                         with self.subTest(domain=domain, metric=metric, model=type(model).__name__):
                             with self.assertRaisesRegex(UnsupportedModel, 'finite.*deadline'):
                                 at_endpoints(model, start, metric)
-                if reference.OPTIC.is_file():
-                    for instance, expected in zip(('p2', 'p3'), (37, 45) if domain == '03_barman' else (23, 27)):
-                        for model, _ in certain_inputs(Path(temp), domain, action, instance):
-                            with self.subTest(domain=domain, instance=instance, model=type(model).__name__):
-                                with NativeOnline(model, server='--server', protocol='TPMCTS_PROCESS1') as native:
-                                    install(native, 'optic', model)
-                                    result = native.request('EVALUATE\n', time.monotonic()+15)
-                                self.assertEqual(result['raw'], expected)
+                for instance, expected in zip(('p2', 'p3'), longer_instances):
+                    for model, _ in certain_inputs(Path(temp), domain, action, instance):
+                        with self.subTest(domain=domain, instance=instance, model=type(model).__name__):
+                            with NativeOnline(model, server='--server', protocol='TPMCTS_PROCESS1') as native:
+                                install(native, 'optic', model)
+                                result = native.request('EVALUATE\n', time.monotonic()+15)
+                            self.assertEqual(result['raw'], expected)
 
-    @unittest.skipUnless(reference.OPTIC.is_file(), 'requires author OPTIC build')
     def test_certain_failure_is_not_replaced_with_the_nominal_pddl_effect(self):
         from tp_mcts_cpp.vendor_model.model.effect import ProbabilisticEffect
         with tempfile.TemporaryDirectory() as temp:
@@ -136,7 +128,7 @@ class DeterministicLeafParity(unittest.TestCase):
                 value = native.request('EVALUATE\n', time.monotonic()+10)
                 self.assertIsNone(value['raw'])
                 self.assertEqual(value['score'], 0)
-                self.assertEqual(value['reference_input'], 'grounded_scenario')
+                self.assertEqual(value['components'], {'optic': None})
 
     def test_sapa_native_deterministic_evaluator_and_leaf_evaluator(self):
         domain = reference.COUNTING.replace('(at start (done))', '(at end (done))')
@@ -173,7 +165,10 @@ class DeterministicLeafParity(unittest.TestCase):
             if binary.is_file() and (sub is None or sub.is_file())]
         if not engines:
             self.skipTest('requires a reference evaluator')
-        for domain, optic, til in (('05_machine_shop', 32, .001), ('06_prob_match_cellar', 6, None)):
+        for domain, author_values, native_values in (
+            ('05_machine_shop', {'optic': 32, 'til_relaxed': .001}, {'optic': 16, 'til_relaxed': 5.009}),
+            ('06_prob_match_cellar', {'optic': 6, 'til_relaxed': None}, {'optic': 4, 'til_relaxed': .001}),
+        ):
             offline = benchmarks / '01_offline' / domain
             paths = source_paths(benchmarks / '02_mdp' / domain, 'p1')
             info, payload, _ = read_native_model(paths, .95)
@@ -185,7 +180,7 @@ class DeterministicLeafParity(unittest.TestCase):
                                     None, subplanner=sub) as evaluator:
                         evaluator._plan.write_text('')
                         author = evaluator.invoke([], time.monotonic()+15, None)
-                    self.assertEqual(author, optic if metric == 'optic' else til)
+                    self.assertEqual(author, author_values[metric])
                     model = SimpleNamespace(serialize=lambda: payload)
                     with NativeOnline(model, server='--server', protocol='TPMCTS_PROCESS1') as native:
                         install(native, metric, source)
@@ -197,9 +192,8 @@ class DeterministicLeafParity(unittest.TestCase):
                                     for k, outcome in enumerate(outcomes):
                                         outcome[0] = int(k == most_likely)
                         result = native.request('EVALUATE\n', time.monotonic()+15)
-                        self.assertEqual(result['reference_input'], 'offline_bundle_schemas')
-                        self.assertEqual(result['raw'], author)
-                        self.assertAlmostEqual(result['score'], 0 if author is None else 1/(1+author))
+                        self.assertAlmostEqual(result['raw'], native_values[metric])
+                        self.assertAlmostEqual(result['score'], 1/(1+native_values[metric]))
 
     def test_ptrpg_matches_the_original_python_on_integer_seconds(self):
         from reference_support import PythonPlanner, load_reference

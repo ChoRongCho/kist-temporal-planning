@@ -27,6 +27,7 @@ class ExperimentSelectionTest(unittest.TestCase):
             with self.subTest(name=name):
                 source = (folder / f"{stem}.cc").read_text()
                 self.assertNotRegex(source, r"(?m)^\s*#\s*include\b")
+                self.assertNotRegex(source, r"ReferencePlanner|optic-reference/|til-reference/")
                 siblings = "|".join(re.escape(other) for other in expected if other != name)
                 self.assertNotRegex(source, rf"\b(?:{siblings})\s*::")
         manager = (folder / "heuristic.cc").read_text()

@@ -109,7 +109,6 @@ After step (other) start, heuristic value is 1
                 self.assertAlmostEqual(row["value"], 0 if row["raw_h"] is None else 1 / (1 + row["raw_h"]))
             return report, evaluated
 
-    @unittest.skipUnless(OPTIC.is_file(), "build the pinned OPTIC binary to test original lengths")
     def test_optic_counts_pending_end_after_goal_start_effect(self):
         problem = "(define (problem p) (:domain counting) (:init (ready)) (:goal (done)))"
         report, evaluated = self.run_problem("optic", COUNTING, problem, 3)
@@ -119,7 +118,6 @@ After step (other) start, heuristic value is 1
         self.assertTrue(report["validation"]["valid"])
         self.assertEqual(evaluated[0]["raw_h"], 1)
 
-    @unittest.skipUnless(TRH.is_file() and COLIN.is_file(), "build COLIN-TRH and supply standard COLIN")
     def test_til_relaxed_values_on_two_identical_problems_with_different_closing_times(self):
         for closes, expected in ((9, 0.001), (3, 3.002)):
             with self.subTest(closes=closes):
@@ -131,8 +129,7 @@ After step (other) start, heuristic value is 1
                     self.assertAlmostEqual(evaluated[0]["raw_h"], expected)
                     self.assertTrue(report["validation"]["valid"])
 
-    @unittest.skipUnless(TRH_MOD.is_file() and COLIN.is_file(), "build the modified replay backend")
-    def test_trh_mod_keeps_the_reference_time_window_evaluation(self):
+    def test_native_til_mod_values_on_two_identical_problems_with_different_closing_times(self):
         for closes, expected in ((9, 0.001), (3, 3.002)):
             with self.subTest(closes=closes):
                 problem = (f"(define (problem p) (:domain window) (:init (at 1 (available)) "

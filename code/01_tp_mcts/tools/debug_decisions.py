@@ -368,12 +368,9 @@ def main():
     parser.add_argument('--seed', type=int, default=1)
     parser.add_argument('--selection', choices=MODES, default='rootInterval')
     parser.add_argument('--timeout', type=float, default=120, help='Response timeout per request, in seconds')
-<<<<<<< HEAD
     parser.add_argument('--jobs', type=int, default=20, help='Maximum concurrent decisions (default: %(default)s)')
-=======
     parser.add_argument('--skip-root-evaluation', action='store_true',
                         help='Run the decision without the separate root-only diagnostic')
->>>>>>> main
     parser.add_argument('--cases-only', action='store_true', help='Replay and write the state/STN cases only')
     parser.add_argument('--results-dir', type=Path, default=ROOT/'results/tp_mcts_decision_debug')
     args = parser.parse_args()

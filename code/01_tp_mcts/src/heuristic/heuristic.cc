@@ -16,6 +16,7 @@
 #include <set>
 #include <sstream>
 #include <stdexcept>
+#include <tuple>
 
 #include "01_ptrpg.cc"
 #include "02_temporal_landmark.cc"
