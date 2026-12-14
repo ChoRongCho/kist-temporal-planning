@@ -1,3 +1,4 @@
+// leaf 입력에서 비용을 계산하는 진입점과 네이티브 Sapa 평가기 생성 함수를 선언한다.
 #pragma once
 
 #include "../heuristic/leaf_types.h"

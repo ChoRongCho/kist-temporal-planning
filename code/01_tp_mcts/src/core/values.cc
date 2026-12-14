@@ -1,3 +1,4 @@
+// MCTS 방문 수와 반환값을 집계한다. 시간 구간을 쓰는 모드는 같은 실행 시각을 지원하는 반환값을 합한다.
 #include "values.h"
 #include <algorithm>
 #include <cstddef>
@@ -5,6 +6,8 @@
 namespace tp {
 
 double Values::value(bool interval, bool conditional) const {
+    // rootInterval은 최대 구간 합을 전체 방문 수로 나눈다. 조건부 방식은
+    // 해당 시각의 구간을 지원한 방문 수로 나누고, 그 비율이 최대인 구간을 사용한다.
     if (!interval) return mean;
     if (!conditional) return maximum / count;
     const auto* best = best_conditional_interval();
@@ -12,6 +15,7 @@ double Values::value(bool interval, bool conditional) const {
 }
 
 const Interval* Values::best_conditional_interval() const {
+    // 방문 수가 바뀐 경우에만 조건부 최적 구간을 다시 찾는다.
     if (conditional_cache_count != count) {
         conditional_cache_count = count;
         conditional_best_index = -1;
@@ -45,7 +49,7 @@ void Values::candidate(TimeBound lower, TimeBound upper, double reward) {
 void Values::update(double reward, bool interval, TimeBound lower, TimeBound upper) {
     ++count;
     if (!interval) {
-        // Intentionally preserve Node.update's reference arithmetic.
+        // 방문 수를 먼저 늘린 뒤 집계하는 원본 Node.update의 산술식을 유지한다.
         mean = (mean * count + reward) / (count + 1);
         return;
     }
@@ -63,6 +67,8 @@ void Values::update(double reward, bool interval, TimeBound lower, TimeBound upp
             candidate(lower, upper, intervals[i].value);
             return;
         }
+        // 겹친 구간에서는 두 반환값과 방문 수를 합친다.
+        // 겹치지 않은 부분에는 해당 시각을 지원한 쪽의 값만 남긴다.
         TimeBound lo = std::max(lower, current.lower), hi = std::min(upper, current.upper);
         Interval common{lo, hi, current.value + reward, current.compatible_visits + 1};
         candidate(lo, hi, common.value);
@@ -82,4 +88,4 @@ void Values::update(double reward, bool interval, TimeBound lower, TimeBound upp
     intervals.push_back({lower, upper, reward}); candidate(lower, upper, reward);
 }
 
-} // namespace tp
+} // 네임스페이스 tp

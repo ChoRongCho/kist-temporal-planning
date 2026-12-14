@@ -1,3 +1,4 @@
+// 과거 deadline 휴리스틱의 실행 가능 구간과 여유, 초과 시간을 계산한다.
 #include "deadline_heuristics.h"
 #include "temporal_landmark.h"
 #include <stdexcept>
@@ -15,6 +16,7 @@ bool has(const Bits& bits, int fact) {
 }
 }
 
+// deadline과 필요한 시각을 비교한다. 같은 작업이 제한을 여러 번 넘겨도 위반 작업 수에는 한 번 반영된다.
 void DeadlineStats::record(int task, double deadline, double required_time) {
     if (!std::isfinite(deadline)) return;
     min_slack = std::min(min_slack, deadline - required_time);
@@ -44,7 +46,7 @@ DeadlineCalendar::DeadlineCalendar(const Model& model)
         const auto& end = model.actions[a.pair];
         const double due = ExactTime(a.stn_duration / model.stn_scale).convert_to<double>();
         for (int f = 0; f < model.facts; ++f) {
-            if (execution[f]) continue; // compiler locks are not user deadlines
+            if (execution[f]) continue; // 컴파일러의 자원 잠금은 사용자 deadline 집계에서 제외한다.
             if (has(end.pos, f)) deadline_literals[a.pair].push_back(2*f);
             if (has(end.neg, f)) deadline_literals[a.pair].push_back(2*f + 1);
             if (!has(mutable_facts, f) && (has(end.add, f) || has(end.del, f)))
@@ -75,8 +77,8 @@ DeadlineCalendar::DeadlineCalendar(const Model& model)
             if (windows[lit].empty()) continue;
             double from = 0, to = 0;
             if (a.kind == 1 || a.kind == 2) {
-                // The compiler protects an over-all condition by forbidding
-                // its closing calendar endpoint while this execution is active.
+                // 컴파일러는 action이 실행 중일 때 유지 조건을 해제하는 고정 종료 endpoint를 막는다.
+                // 이 관계를 이용해 원래 action의 유지 조건을 복원한다.
                 for (int start : model.initial_starts) {
                     const auto& close = model.actions[model.actions[start].pair];
                     if (!has(close.neg, a.execution) ||
@@ -92,9 +94,8 @@ DeadlineCalendar::DeadlineCalendar(const Model& model)
     }
 }
 
-// Try the earliest placement in a common window. If none fits, retain a
-// relaxed placement with minimum total overrun among the candidate openings.
-// A later reopening is therefore usable without paying an artificial penalty.
+// 공통 실행 가능 구간 중 가장 이른 시각에 배치해 본다. 성립하는 구간이 없으면
+// 후보 구간 중 초과 시간의 합이 가장 작은 배치를 사용한다. 재개되는 구간도 후보에 포함한다.
 double DeadlineCalendar::fit(const std::vector<Need>& guards, int task_id, double earliest,
                              DeadlineStats* stats, double pending_start, TemporalRelaxation* network, int node) const {
     if (guards.empty()) return earliest;

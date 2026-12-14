@@ -1,4 +1,5 @@
-// The CLI includes this manager. Library consumers link it as a translation unit.
+// 실행 ID에 휴리스틱을 연결하고 모델과 leaf 평가 요청을 각 구현으로 전달한다.
+// CLI는 이 관리 파일을 main.cc에서 포함한다. 라이브러리 쪽은 이 파일을 별도로 컴파일해 링크한다.
 #include "leaf_types.h"
 #include "c_api.h"
 #include "deadline_heuristics.h"
@@ -35,7 +36,7 @@
 
 namespace tp::heuristics {
 namespace {
-// PTRPG evaluates the stochastic model directly.
+// 여기서는 leaf 입력을 변환해 평가하는 휴리스틱을 등록한다. PTRPG는 확률 모델에서 직접 평가한다.
 const PaperFormula* find_paper_method(std::string_view name) {
     static const std::pair<std::string_view, PaperFormula> methods[] = {
         {"temporal_landmark", temporal_landmark::method()},
@@ -66,13 +67,14 @@ void finish_arguments(std::istream& input) {
     std::string extra;
     if (!input || input >> extra) throw std::runtime_error("Invalid command arguments");
 }
-} // namespace
+} // 익명 네임스페이스
 
 std::unique_ptr<LeafEvaluator> make_evaluator(const Model& model, std::string_view name) {
     if (!std::isfinite(model.deadline) &&
         (name == "ptrpg" || name == "legacy:temporal_landmark" ||
          name == "legacy:sapa_min_slack" || name == "legacy:work_slack"))
         throw std::invalid_argument("Heuristic requires a finite deadline: " + std::string(name));
+    // PTRPG는 별도 LeafEvaluator 객체 없이 탐색 코어의 직접 평가 경로를 사용한다.
     if (name == "ptrpg") return {};
     if (const auto* method = native_sapa_method(name)) return native_sapa_input(model, *method);
     if (name == "legacy:sapa_deadline_minus_slack")
@@ -87,6 +89,7 @@ std::unique_ptr<LeafEvaluator> make_evaluator(const Model& model, std::string_vi
 bool handle_command(void* handle, std::string_view command, std::istream& args,
                     std::istream& input, std::ostream& output) {
     auto& session = *static_cast<Session*>(handle);
+    // leaf 어댑터가 사용할 모델과 평가 함수를 세션에 연결하는 명령을 처리한다.
     if (command == "LEAF_MODEL") {
         finish_arguments(args);
         write_leaf_model(session, output);
@@ -112,6 +115,7 @@ bool handle_command(void* handle, std::string_view command, std::istream& args,
         finish_arguments(args);
         const auto* method = native_sapa_method(name);
         if (!method) throw std::invalid_argument("Unknown Sapa RTPG metric");
+        // 컴파일된 fact 가운데 어댑터가 지정한 PDDL fact만 Sapa 평가에 남긴다.
         session.evaluator = native_sapa_input(project_sapa_facts(session.model, facts), *method);
         output << "{\"heuristic\":\"" << name << "\"}" << std::endl;
     } else if (command == "HEURISTIC" || command == "EVALUATE" || command == "EVALUATE_SCORE") {
@@ -129,7 +133,7 @@ bool handle_command(void* handle, std::string_view command, std::istream& args,
     }
     return true;
 }
-} // namespace tp::heuristics
+} // 네임스페이스 tp::heuristics
 
 namespace tp {
 double heuristic(const Model& model, const Bits& state, const STN& stn, bool has_parent,
@@ -139,4 +143,4 @@ double heuristic(const Model& model, const Bits& state, const STN& stn, bool has
                                                use_lower_bounds, trace};
     return evaluator ? evaluator->evaluate(context) : heuristics::ptrpg(context);
 }
-} // namespace tp
+} // 네임스페이스 tp

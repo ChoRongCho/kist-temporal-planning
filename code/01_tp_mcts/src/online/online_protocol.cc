@@ -1,3 +1,5 @@
+// 별도 온라인 실험 모드의 표준 입출력 명령을 처리한다.
+// 모델 적재, 상태 조회, 탐색, 행동 적용을 연결한다.
 #include "online.h"
 #include <cmath>
 #include <iomanip>
@@ -44,8 +46,9 @@ void error(const std::string& message) {
     }
     std::cout << "\"}" << std::endl;
 }
-} // namespace
+} // 익명 네임스페이스
 
+// 표준 입력에서 명령을 받고 응답 한 줄을 표준 출력으로 반환한다.
 int serve() {
     std::cout << std::setprecision(15);
     std::cout << "{\"protocol\":\"TPMCTS_ONLINE1\",\"abi\":1}" << std::endl;
@@ -103,8 +106,8 @@ int serve() {
                 input >> id >> elapsed >> wait_until;
                 if (!input || elapsed < 0) throw std::runtime_error("Invalid online action");
                 std::vector<Started> started;
-                // Deliberation is real elapsed execution time. Apply calendar
-                // and automatic ends before checking the selected dispatch.
+                // 이 실험 모드에서는 decision에 쓴 실제 경과시간도 실행 시계에 반영한다.
+                // 그동안 발생한 고정 event와 자동 종료를 먼저 처리한 뒤 선택한 action을 다시 검사한다.
                 State advanced = state;
                 model->advance(advanced, advanced.now + elapsed, &started);
                 state = std::move(advanced);
@@ -124,4 +127,4 @@ int serve() {
     }
     return 0;
 }
-} // namespace tp::online
+} // 네임스페이스 tp::online

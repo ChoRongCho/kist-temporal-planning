@@ -1,3 +1,4 @@
+// 과거 실험용 Sapa slack 비용 변환과 실행 ID를 선언한다.
 #pragma once
 #include "../heuristic/leaf_types.h"
 

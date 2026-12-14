@@ -1,3 +1,4 @@
+// 실제 탐색 모델에서 Sapa 평가에 필요한 fact와 예약된 효과, 목표 deadline을 구성한다.
 #include "leaf_input.h"
 #include "stn.h"
 #include "trace.h"
@@ -7,8 +8,8 @@
 
 namespace tp::heuristics {
 namespace {
-// Prepare a deterministic model for the chosen cost function; the function
-// belongs to the selected heuristic. Convert the result back to seconds here.
+// 선택한 Sapa 비용 함수에 넘길 결정론적 모델을 준비한다.
+// 함수가 돌려준 값은 이 파일에서 초 단위로 바꾼다.
 class NativeSapaInput final : public LeafEvaluator {
 public:
     NativeSapaInput(const Model& model, const PaperFormula& method,
@@ -139,9 +140,8 @@ std::unique_ptr<LeafEvaluator> native_sapa_input(const Model& model, const Paper
     return std::make_unique<NativeSapaInput>(model, method, adjust_cost);
 }
 
+// Sapa 평가용 모델에 원본 PDDL fact를 남기고 시작과 종료를 연결하는 실행 표시를 복원한다.
 Model project_sapa_facts(const Model& model, const Bits& pddl_facts) {
-    // Only the heuristic sees the source PDDL facts without the @idle or mutex
-    // bits that the endpoint compiler introduced for search and execution.
     Model physical = model;
     for (int w = 0; w < model.words; ++w) physical.goals[w] &= pddl_facts[w];
     for (auto& action : physical.actions) {
@@ -151,6 +151,7 @@ Model project_sapa_facts(const Model& model, const Bits& pddl_facts) {
             action.add[w] &= pddl_facts[w];
             action.del[w] &= pddl_facts[w];
         }
+        // 시작에서 표시를 추가하고 종료에서 요구한 뒤 제거한다.
         if (action.kind == 2) {
             const auto bit = uint64_t{1} << (action.execution % 64);
             action.pos[action.execution / 64] |= bit;
@@ -161,4 +162,4 @@ Model project_sapa_facts(const Model& model, const Bits& pddl_facts) {
     }
     return physical;
 }
-} // namespace tp::heuristics
+} // 네임스페이스 tp::heuristics

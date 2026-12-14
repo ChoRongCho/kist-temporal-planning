@@ -1,5 +1,5 @@
-// Persistent executable frontend. Python sends compiled models and commands;
-// all state, temporal constraints and search remain in this C++ process.
+// Python에서 컴파일한 모델과 명령을 받아 처리하는 C++ 실행 진입점이다.
+// 세션은 실제 상태와 STN을 보관하고, DECIDE에 필요한 탐색 트리를 관리한다.
 #include "c_api.h"
 #include "online.h"
 #include "heuristic/heuristic.cc"
@@ -34,9 +34,10 @@ void response(const char* result) {
     if (!result) throw std::runtime_error(tp_error());
     std::cout << result << std::endl;
 }
-} // namespace
+} // 익명 네임스페이스
 
 int main(int argc, char** argv) {
+    // 명령줄 옵션에 따라 논문 지표 진단, 온라인 실험 서버, 기본 탐색 서버로 진입한다.
     if (argc == 3 && std::string(argv[1]) == "--paper-metric") {
         try {
             return tp::heuristics::run_paper_metric(argv[2], std::cin, std::cout);
@@ -69,6 +70,7 @@ int main(int argc, char** argv) {
                 end_of_command(input);
                 if (session || size <= 0)
                     throw std::runtime_error("Invalid model transfer");
+                // MODEL 명령 다음에는 줄바꿈을 포함할 수 있는 모델 본문이 지정된 바이트 수만큼 온다.
                 std::string model(static_cast<std::size_t>(size), '\0');
                 if (!std::cin.read(model.data(), size)) throw std::runtime_error("Truncated model transfer");
                 session.reset(tp_create(model.c_str()));
@@ -91,6 +93,7 @@ int main(int argc, char** argv) {
                     input >> probe;
                     end_of_command(input);
                     response(tp_snapshot(session.get(), probe));
+                // DECIDE는 다음 action을 계산한다. APPLY를 받아야 실행 상태가 바뀐다.
                 } else if (command == "DECIDE") {
                     int depth = 0, interval = 0, iterations = 0, details = 0;
                     double constant = 0, seconds = 0;

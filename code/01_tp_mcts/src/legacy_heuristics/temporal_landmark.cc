@@ -1,3 +1,4 @@
+// 과거 Temporal Landmark 평가다. 목표에 공통으로 필요한 literal과 선행 시간을 추정한다.
 #include "temporal_landmark.h"
 #include "leaf_evaluator.h"
 #include "stn.h"
@@ -21,7 +22,7 @@ bool contains(const Bits& bits, int fact) {
     return bits[fact / 64] & (uint64_t(1) << (fact % 64));
 }
 
-// Literal 2*f is f, literal 2*f+1 is its negation.
+// 2*f는 fact f, 2*f+1은 그 부정을 뜻한다.
 std::vector<int> conditions(const Action& action, int facts) {
     std::vector<int> result;
     for (int f = 0; f < facts; ++f) {
@@ -47,8 +48,8 @@ TemporalLandmarks::TemporalLandmarks(const Model& input)
             event.duration = ExactTime(start.stn_duration / model.stn_scale).convert_to<double>();
         }
         Bits adds = action.add, dels = action.del;
-        // All outcomes of positive probability are possible achievers. Ignoring
-        // case guards enlarges this set and weakens the necessary conditions.
+        // 확률이 양수인 outcome은 모두 달성 후보에 포함한다. 분포의 조건을 생략해
+        // 후보가 늘어나면 그 교집합에서 추론하는 필수 조건은 줄어든다.
         for (const auto& effect : action.probabilistic)
             for (const auto& row : effect.cases)
                 for (const auto& outcome : row.outcomes) {
@@ -59,13 +60,14 @@ TemporalLandmarks::TemporalLandmarks(const Model& input)
                     }
                 }
         for (int f = 0; f < model.facts; ++f) {
-            // An event requiring the literal cannot make it true for the first time.
+            // 해당 literal을 전제조건으로 요구하는 event는 그 literal을 처음으로 성립시킬 수 없다.
             if (contains(adds, f) && !contains(action.pos, f)) achievers[2*f].push_back(id);
             if (contains(dels, f) && !contains(action.neg, f)) achievers[2*f+1].push_back(id);
         }
     }
 }
 
+// 현재 상태와 진행 중인 action에서 얻을 수 있는 시각을 바탕으로 목표의 하한을 계산한다.
 double TemporalLandmarks::earliest_goal_time(const Bits& state, const STN& stn) const {
     auto seconds = [&](int vertex) {
         return ExactTime(stn.exact_time(vertex) / model.stn_scale).convert_to<double>();
@@ -79,8 +81,8 @@ double TemporalLandmarks::earliest_goal_time(const Bits& state, const STN& stn) 
     std::function<double(int)> remaining = [&](int literal) -> double {
         if (contains(state, literal / 2) == (literal % 2 == 0)) return 0;
         if (memo[literal]) return *memo[literal];
-        // A cycle consisting solely of missing, mandatory predecessors has
-        // no first achiever. Alternative achievers are intersected below.
+        // 아직 참이 아닌 필수 선행 literal만 따라가다 순환하면 최초 달성 후보가 없다.
+        // 각 대안에 공통으로 필요한 조건만 필수 선행 조건으로 취급한다.
         memo[literal] = INF;
         std::map<int, double> common;
         double delay = INF;
@@ -92,7 +94,7 @@ double TemporalLandmarks::earliest_goal_time(const Bits& state, const STN& stn) 
             if (pending[id] == INF) {
                 for (int p : event.start_conditions) required[p] = event.duration;
             }
-            // A pending end may use its existing start, or a later execution.
+            // 종료 endpoint는 실행 중인 action의 시작을 이용하거나 action을 다시 시작해서 도달할 수 있다.
             delay = std::min(delay, std::min(pending[id], event.duration));
             if (first) {
                 common = std::move(required);
@@ -108,7 +110,7 @@ double TemporalLandmarks::earliest_goal_time(const Bits& state, const STN& stn) 
                 }
             }
         }
-        // Longest required chain. Independent landmarks can overlap in time.
+        // 필수 선행 조건 중 가장 늦게 충족되는 시각을 사용한다. 독립된 조건은 동시에 준비할 수 있다.
         for (const auto& [p, lag] : common)
             delay = std::max(delay, remaining(p) + lag);
         memo[literal] = delay;
@@ -128,4 +130,4 @@ double TemporalLandmarks::evaluate(const EvaluationContext& context) const {
     });
     return value;
 }
-} // namespace tp::heuristics
+} // 네임스페이스 tp::heuristics

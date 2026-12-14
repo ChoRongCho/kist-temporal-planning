@@ -1,3 +1,5 @@
+// 별도 결정론적 온라인 실험 모드의 상태 전이 모델이다. 수치 조건과 자동 과정,
+// 예약된 종료와 고정 시각 event를 실행 시계에 따라 처리한다.
 #include "online.h"
 #include <algorithm>
 #include <cmath>
@@ -57,7 +59,7 @@ bool intersects(const std::set<int>& a, const std::set<int>& b) {
     for (int x : a) if (b.count(x)) return true;
     return false;
 }
-} // namespace
+} // 익명 네임스페이스
 
 double Expr::eval(const std::vector<double>& values) const {
     if (op == 'C') return value;
@@ -141,9 +143,8 @@ bool Model::terminal(const State& s) const {
 }
 
 std::string Model::key(const State& s) const {
-    // In this fully observed deterministic subset, returning to an identical
-    // physical state with the same calendar phase and fixed pending ends only
-    // consumes slack. Waiting, not a motion cycle, can advance the clock.
+    // 반복을 검사할 때 fact, 수치 값, 처리한 고정 시각 event의 수를 비교한다.
+    // 진행 중인 action의 종료 시각과 예약된 action의 시작 시각도 비교한다.
     std::string result(s.facts.begin(), s.facts.end());
     if (!s.numbers.empty()) result.append(reinterpret_cast<const char*>(s.numbers.data()), s.numbers.size()*sizeof(double));
     std::ostringstream queue;
@@ -210,7 +211,7 @@ void Model::happening(State& s, const std::vector<int>& starts,
     for (const auto& u : updates) for (const auto& e : *u.effects)
         if (e.type == 'B') s.facts.at(e.id) = e.value;
     for (const auto& delta : deltas) s.numbers.at(delta.first) += delta.second;
-    // Starts fix their duration once. Numeric changes later cannot retime them.
+    // action이 시작할 때 현재 수치 상태로 duration을 정한다. 이후 값이 달라져도 예약된 종료 시각은 그대로 쓴다.
     for (size_t i = 0; i < starts.size(); ++i) {
         int id = starts[i]; Tick duration = durations[i];
         s.active.push_back({id, s.now, s.now + duration});
@@ -232,6 +233,7 @@ void Model::happening(State& s, const std::vector<int>& starts,
     if (robots > 1) throw std::runtime_error("Overlapping robot actions");
 }
 
+// 목표 시각에 도달하기까지 발생하는 시작·종료와 고정 시각 event를 시각별로 묶어서 처리한다.
 void Model::advance(State& s, Tick target, std::vector<Started>* trace) const {
     if (target < s.now || target >= horizon) throw std::runtime_error("Execution clock outside shift");
     while (next_event(s) <= target) {
@@ -271,13 +273,12 @@ State Model::step(const State& source, int id, std::vector<Started>* trace) cons
     happening(s, {id}, {}, s.calendar, trace);
     Tick end = std::find_if(s.active.begin(), s.active.end(), [id](const auto& a) { return a.id == id; })->end;
     advance(s, end, trace);
-    // Consume the existing <=10ms envelope boundary slack without asking the
-    // robot to deliberate between a setup and its mandatory automatic process.
+    // 준비 action과 필수 자동 과정 사이, 허용된 최대 10ms 간격은 내부에서 진행한다.
+    // 그 사이에 로봇의 별도 decision을 요청하지 않는다.
     Tick boundary = s.now + 10000;
     while (next_event(s) < horizon && next_event(s) <= boundary) advance(s, next_event(s), trace);
-    // Every registered envelope now has all required automatic steps queued.
-    // Check those immutable future processes without committing the lookahead:
-    // e.g. mopping may not span a known cooking completion that re-dirties it.
+    // 필수 자동 과정이 모두 예약되면 사본에서 미리 실행해 앞으로의 유지 조건을 검사한다.
+    // 예를 들어 조리 완료 때 바닥이 다시 더러워진다면 그 시각을 가로지르는 청소를 걸러낸다.
     State probe = s;
     while (!probe.active.empty() || !probe.scheduled.empty()) {
         Tick next = next_event(probe);
@@ -297,8 +298,8 @@ double Model::heuristic(const State& s) const {
             done |= std::any_of(task.bypass.begin(), task.bypass.end(), [&](int f) { return s.facts.at(f); });
             if (!done) break;
         }
-        // A closed meal window with no future reopening is an irreversible
-        // missed deadline. Calendar knowledge is part of this FO input.
+        // 아직 식사 목표를 달성하지 못했고 이후 준비 가능 구간이 다시 열리지 않으면
+        // 그 deadline은 회복할 수 없으므로 큰 비용을 반환한다.
         for (const auto& task : agenda) if (task.window >= 0 && !s.facts.at(task.goals[0]) && !s.facts.at(task.window)) {
             bool opens = false;
             for (size_t i=s.calendar; i<calendar.size(); ++i)
@@ -383,7 +384,7 @@ double Model::tomato_cost(const State& s) const {
         }
     }
     bool loaded = fact(t.basket[0]), held = fact(t.basket[1]);
-    if (loaded) work += 60; // unload + put down are still required at packing
+    if (loaded) work += 60; // 포장장에서 하역과 내려놓기가 남아 있다.
     else if (held) work += here == t.packing && !on_vine ? 30 : 150;
     else if (on_vine || basket_location != t.packing) work += 120;
     bool sent = true;
@@ -412,10 +413,10 @@ double Model::tomato_cost(const State& s) const {
     else targets.push_back(t.depot);
     double distance = 1e9;
     for (int target : targets) if (target >= 0) distance = std::min(distance, travel(target));
-    // A packing task will ultimately require the return to the hive/depot.
+    // 포장 뒤 벌통을 닫으려면 출발지에 돌아와야 하므로 그 이동을 평가에 포함한다.
     if (on_vine || inside || !sent) work += t.distance[t.packing*t.at.size()+t.depot];
     double estimate = work + distance;
     if (now + estimate >= double(horizon)/SECOND) return 1000000;
     return estimate / 10;
 }
-} // namespace tp::online
+} // 네임스페이스 tp::online

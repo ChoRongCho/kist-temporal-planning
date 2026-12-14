@@ -23,14 +23,14 @@ ROOT=Path(__file__).resolve().parents[2]
 
 def native_fingerprint():
     sys.path.insert(0,str(upstream.CPP))
-    from tp_mcts_cpp.native_binary import online_binary
+    from python.execution.native_binary import online_binary
     path=online_binary()
     return dict(binary=str(path),binary_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
 
 
 def input_fingerprint():
     sys.path.insert(0,str(upstream.CPP))
-    from tp_mcts_cpp.finite_input import fo_input_fingerprint
+    from python.model_input.finite_input import fo_input_fingerprint
     return fo_input_fingerprint()
 
 
@@ -87,7 +87,7 @@ def indexed_converter(base):
 
 def prepared(domain,instance,progress=None):
     reference=upstream.load_upstream()
-    from tp_mcts_cpp.finite_input import FiniteInput
+    from python.model_input.finite_input import FiniteInput
     folder=ROOT/'benchmark/01_offline'/{'01_tomato_fo':'01_tomato','02_butler_fo':'02_butler','05_barman_fo':'03_barman','06_cafe_fo':'04_cafe'}[domain]
     finite=FiniteInput(folder/'domain.pddl',folder/'instance'/f'{instance}.pddl')
     if progress is not None:progress(dict(stage='upstream_compile',ground_actions=len(finite.physical.actions),action_variants=len(finite.variants)))
@@ -98,7 +98,7 @@ def prepared(domain,instance,progress=None):
 
 class NativeSession:
     def __init__(self,payload,seed):
-        from tp_mcts_cpp.online_runner import NativeOnline
+        from python.execution.native_process import NativeOnline
         self.native=NativeOnline(SimpleNamespace(serialize=lambda:payload),seed,12,2,server='--server',protocol='TPMCTS_PROCESS1')
         self.native.request(f'CONFIG {seed} 10\n',time.monotonic()+5)
         self.deadline=time.monotonic()+600
@@ -193,7 +193,7 @@ def worker(args,model=None,preparation_seconds=None):
             max_decision_seconds=max([r['wall_seconds'] for r in report['decisions']]+[report.get('timeout_wall_seconds',0)]))
         report.setdefault('final_state',before)
         if report['status']=='solved':
-            from tp_mcts_cpp.online_validation import validate
+            from python.validation.online_validation import validate
             from validate_fo_plan import replay
             report['validation']=validate(finite.physical,started)
             report['independent_replay']=replay(ROOT/'benchmark/01_offline'/{'01_tomato_fo':'01_tomato','02_butler_fo':'02_butler','05_barman_fo':'03_barman','06_cafe_fo':'04_cafe'}[args.domain]/'domain.pddl',ROOT/'benchmark/01_offline'/{'01_tomato_fo':'01_tomato','02_butler_fo':'02_butler','05_barman_fo':'03_barman','06_cafe_fo':'04_cafe'}[args.domain]/'instance'/f'{args.instance}.pddl',output/'plan.txt')

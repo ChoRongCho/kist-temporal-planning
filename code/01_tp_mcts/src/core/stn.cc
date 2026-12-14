@@ -1,3 +1,4 @@
+// STN으로 시작·종료 시각의 차이를 관리한다. 후보를 추가하면 시간 제약의 일관성과 시각 범위를 계산한다.
 #include "stn.h"
 #include <algorithm>
 #include <cmath>
@@ -12,7 +13,8 @@ STN::STN(const ExactTime& deadline, const ExactTime& gap, const ExactTime& scale
 }
 int STN::vertex() { adjacency.emplace_back(); distances.emplace_back(0); return int(distances.size()) - 1; }
 
-// DeltaSimpleTemporalNetwork.add/_inc_check, with Python Fraction arithmetic.
+// 원본 DeltaSimpleTemporalNetwork의 add와 _inc_check처럼 새 제약만 반영한다.
+// 시각 차이 계산에는 Python Fraction과 대응하는 ExactTime을 쓴다.
 void STN::add(int x, int y, const ExactTime& bound) {
     if (!consistent) return;
     for (const auto& edge : adjacency[x]) if (edge.dst == y) {
@@ -20,6 +22,7 @@ void STN::add(int x, int y, const ExactTime& bound) {
         break;
     }
     adjacency[x].insert(adjacency[x].begin(), {y, bound});
+    // 새 제약으로 경로의 상한이 더 작아질 때만 그 값을 연결된 시각으로 전파한다.
     ExactTime candidate = distances[x] + bound;
     if (candidate >= distances[y]) return;
     distances[y] = candidate;
@@ -29,7 +32,7 @@ void STN::add(int x, int y, const ExactTime& bound) {
         for (const auto& edge : adjacency[node]) {
             ExactTime next = distances[node] + edge.bound;
             if (next < distances[edge.dst]) {
-                // The upstream DeltaSTN's epsilon defaults to zero.
+                // 원본 DeltaSTN의 비교 허용 오차 기본값은 0이므로 여기서도 엄격한 부등식을 쓴다.
                 if (edge.dst == y && edge.bound == bound) { consistent = false; return; }
                 distances[edge.dst] = next;
                 queue.push_back(edge.dst);
@@ -66,11 +69,13 @@ int STN::update(const Model& model, int id, int previous) {
         if (previous >= 0) chosen_after(previous, start);
         else { remove_end(0); add(0, start, 0); add(start, 1, 0); }
         if(a.same_time_as_previous)add(start,previous>=0?previous:0,0);
+        // 시작과 짝이 되는 종료점을 미리 만들고 두 시각의 차이를 duration 범위로 제한한다.
         int end = vertex();
         add(start, end, -a.stn_duration); add(end, start, a.stn_duration_upper);
         pending.push_back({a.pair, start, end});
         return remember(start);
     }
+    // 종료를 선택하면 해당 시작에서 예약해 둔 종료점을 찾는다.
     auto found = std::find_if(pending.begin(), pending.end(), [id](const Pending& p) { return p.action == id; });
     if (found == pending.end()) throw std::runtime_error("End without a pending start");
     int start = found->start, end = found->end;
@@ -86,8 +91,8 @@ double STN::time(int node) const {
 }
 TimeBound STN::current_bound(int node) const {
     ExactTime value = exact_time(node);
-    // The source getter returns .numerator; the FO adapter converts Fraction
-    // values back to seconds from the original compiler's time units.
+    // 원본 시각 조회는 Fraction의 분자를 반환한다. 시간 단위가 스케일링된 입력은
+    // 내부 시각을 time_scale로 나눠 초로 변환한다.
     if (time_scale == 1) return TimeBound(ExactTime(numerator(value)));
     return TimeBound(ExactTime(value / time_scale));
 }
@@ -100,10 +105,11 @@ void STN::fix(int node, const TimeBound& seconds) {
     } else {
         fixed = seconds.as_fraction() * time_scale;
     }
+    // 기준 시각 0으로부터의 차이에 같은 하한과 상한을 부여해 시각을 고정한다.
     add(0, node, -fixed); add(node, 0, fixed);
 }
 ExactTime STN::exact_upper(int target, bool* reachable) const {
-    // nx.DiGraph retains first insertion order and overwrites duplicate weights.
+    // 원본 nx.DiGraph와 맞춰 간선을 처음 삽입한 순서는 유지하고, 중복 간선의 가중치는 마지막 값으로 둔다.
     std::vector<std::vector<Edge>> reverse(adjacency.size());
     for (int x = 0; x < int(adjacency.size()); ++x) {
         for (const auto& edge : adjacency[x]) {
@@ -113,7 +119,7 @@ ExactTime STN::exact_upper(int target, bool* reachable) const {
             else found->bound = edge.bound;
         }
     }
-    // NetworkX 2.8.8 _inner_bellman_ford(heuristic=True), called by upstream.
+    // 원본에서 사용한 NetworkX 2.8.8의 Bellman–Ford 변형으로 시각 상한을 구한다.
     const int n = int(adjacency.size());
     std::vector<ExactTime> distance(n);
     std::vector<bool> reached(n, false), queued(n, false);
@@ -153,9 +159,10 @@ double STN::upper(int target) const {
     if (time_scale == 1) return numerator(value).convert_to<double>();
     return ExactTime(value / time_scale).convert_to<double>();
 }
+// 기준 시각에서 양방향으로 얻은 제약을 시각의 하한과 상한으로 읽는다.
 std::pair<TimeBound, TimeBound> STN::interval(int node) const {
     bool reachable;ExactTime value = exact_upper(node,&reachable);
     if(!reachable)return {current_bound(node),TimeBound(INF)};
     return {current_bound(node), time_scale == 1 ? TimeBound(ExactTime(numerator(value))) : TimeBound(ExactTime(value / time_scale))};
 }
-} // namespace tp
+} // 네임스페이스 tp

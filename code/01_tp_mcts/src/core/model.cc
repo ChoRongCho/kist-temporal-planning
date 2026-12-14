@@ -1,3 +1,4 @@
+// 컴파일된 MDP를 읽고 action의 적용 가능 여부와 확률적 전이를 계산한다.
 #include "model.h"
 #include "trace.h"
 #include <cstddef>
@@ -48,6 +49,7 @@ Model::Model(const char* data) {
         }
         stn_gap=ExactTime(epsilon);
     }
+    // STN에 넣을 deadline과 단위 변환 계수, 시각 간격을 유리수로 읽는다.
     if(version=="TPMCTS4" || version=="TPMCTS5") {
         std::string exact_deadline,scale,gap;
         if(!(input>>exact_deadline>>scale>>gap))throw std::runtime_error("Invalid exact time transfer");
@@ -121,14 +123,16 @@ bool Model::terminal(const Bits& state) const { return subset(goals, state); }
 
 bool Model::legal(const Bits& state, int id) const {
     const auto& a = actions[id];
-    if(a.kind==3)return false; // original MDP excludes NoOpAction
+    if(a.kind==3)return false; // 원본 MDP에서는 NoOpAction을 후보에서 제외한다.
     if (!subset(a.pos, state) || !disjoint(a.neg, state)) return false;
     if(a.automatic)return true;
+    // 전제조건을 만족하는 자동 시작이 있으면 수동 action보다 먼저 처리한다.
     for(int candidate_id:automatic_starts) {
         const auto& candidate=actions[candidate_id];
         if(candidate.automatic && subset(candidate.pos,state) && disjoint(candidate.neg,state))return false;
     }
     if (a.kind != 1) return true;
+    // 시작 action의 relevance는 현재 fact와 짝이 되는 종료의 효과를 함께 검사한다.
     const auto& end = actions[a.pair];
     bool irrelevant=subset(a.relevant_add,state)&&subset(end.add,state)&&disjoint(end.del,state);
     for(const auto& pe:end.probabilistic)irrelevant=irrelevant&&subset(pe.affected,state);
@@ -138,6 +142,7 @@ bool Model::legal(const Bits& state, int id) const {
 void Model::sample_effects(const Bits& state,int id,Random& random,Bits& add,Bits& del,Trace* trace,const char* context,OutcomeChoices* realized) const {
     int group=0;
     for(const auto& pe:actions[id].probabilistic) {
+        // 효과 그룹마다 전이 전 상태를 기준으로 처음 일치하는 확률 표를 고른다.
         const ProbabilityCase* selected=nullptr;
         for(const auto& row:pe.cases)if(subset(row.pos,state)&&disjoint(row.neg,state)){selected=&row;break;}
         if(!selected)throw std::runtime_error("Incomplete probability function partition");
@@ -145,7 +150,7 @@ void Model::sample_effects(const Bits& state,int id,Random& random,Bits& add,Bit
             if(realized) realized->emplace_back(selected-pe.cases.data(), -1);
             ++group;continue;
         }
-        // np.random.choice(p=...) draws even for a single certain outcome.
+        // 원본 np.random.choice(p=...)는 outcome이 하나로 확정돼도 난수를 뽑는다. 같은 난수 소비 순서를 유지한다.
         double draw=random.numpy.uniform(),total=0;
         for(const auto& outcome:selected->outcomes)total+=outcome.probability;
         double cumulative=0;const Outcome* chosen=&selected->outcomes.back();
@@ -167,6 +172,7 @@ Bits Model::step(const Bits& state, int id, Random& random,Trace* trace,const ch
     for (int i = 0; i < words; ++i) result[i] = (state[i] | a.add[i]) & ~a.del[i];
     if (!a.probabilistic.empty()) {
         Bits add(words), del(words);
+        // 확률 표의 조건은 원래 상태에서 확인하고, 뽑은 효과는 결과 상태에 적용한다.
         sample_effects(state, id, random, add, del, trace, context, realized);
         for (int i = 0; i < words; ++i) result[i] = (result[i] | add[i]) & ~del[i];
     }
@@ -178,4 +184,4 @@ Bits Model::step(const Bits& state, int id, Random& random,Trace* trace,const ch
     return result;
 }
 
-} // namespace tp
+} // 네임스페이스 tp

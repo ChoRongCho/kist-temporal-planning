@@ -1,3 +1,4 @@
+// 과거 OPTIC 방식의 완화 계획 추출과 이를 사용하는 시간 관련 평가를 구현한다.
 #include "optic_relaxed_plan.h"
 #include "leaf_evaluator.h"
 #include "deadline_heuristics.h"
@@ -12,8 +13,8 @@
 
 namespace tp::heuristics {
 namespace {
-// Literal 2*f denotes f, literal 2*f+1 its negation. Both can be reached
-// in the relaxation; neither deletes support already available.
+// 2*f는 fact f, 2*f+1은 그 부정을 뜻한다. 완화 그래프에서는 둘 다 도달 가능하고
+// 어느 한쪽이 추가되어도 이전에 확보한 지원은 남는다.
 std::vector<int> literals(const Bits& positives, const Bits& negatives) {
     std::vector<int> result;
     for (size_t w = 0; w < positives.size(); ++w) {
@@ -30,8 +31,8 @@ std::vector<int> literals(const Bits& positives, const Bits& negatives) {
     return result;
 }
 
-// Each layer has a time and a causal ordering within that time. No
-// artificial elapsed time is charged for a same-time causal dependency.
+// 계층에는 시각과 같은 시각 안의 인과 순서가 있다. 같은 시각의 인과 의존에는
+// 별도의 경과 시간을 더하지 않는다.
 using Layer = std::pair<double, int>;
 using Entry = std::pair<Layer, int>;
 }
@@ -63,8 +64,8 @@ OpticRelaxedPlan::OpticRelaxedPlan(const Model& input)
             base.duration = ExactTime(a.stn_duration / model.stn_scale).convert_to<double>();
         }
         add_rule(std::move(base));
-        // Nominal projection for evaluation only, as in the offline paper
-        // benchmark exporter. Preserve the conditions of each outcome table.
+        // 평가용 결정론적 모델을 만들 때는 outcome 표의 조건을 유지하면서
+        // 각 표에서 확률이 가장 큰 outcome을 사용한다.
         for (const auto& group : a.probabilistic) {
             for (const auto& row : group.cases) {
                 if (row.outcomes.empty()) continue;
@@ -78,6 +79,7 @@ OpticRelaxedPlan::OpticRelaxedPlan(const Model& input)
     }
 }
 
+// 그래프는 각 literal의 도달 시각과 완화 계획 추출에 필요한 지원 규칙을 기록한다.
 struct OpticRelaxedPlan::Graph {
     std::vector<Layer> first, applied;
     std::vector<int> supporter;
@@ -116,8 +118,8 @@ bool OpticRelaxedPlan::expand(Graph& graph, const Bits& state, const STN& stn,
         const bool positive = (state[f / 64] >> (f % 64)) & 1;
         achieve(2*f + !positive, {now, 0}, -1);
     }
-    // Availability is checked at each selected action in the deadline modes.
-    // Even an expired window remains eligible for measuring an overrun.
+    // deadline 평가에서는 선택된 action마다 실행 가능 구간을 확인한다.
+    // 만료된 구간도 초과 시간을 측정할 후보로 남긴다.
     if (calendar) {
         for (int lit = 0; lit < int(calendar->windows.size()); ++lit)
             if (!calendar->windows[lit].empty()) achieve(lit, {now, 0}, -1);
@@ -181,12 +183,13 @@ bool OpticRelaxedPlan::expand(Graph& graph, const Bits& state, const STN& stn,
 }
 
 
+// 목표의 지원 규칙을 역추적하고 선택한 step의 수를 센다.
 std::optional<int> OpticRelaxedPlan::length(const Bits& state, const STN& stn) const {
     if (model.terminal(state)) return 0;
     Graph graph;
     if (!expand(graph, state, stn, nullptr)) return std::nullopt;
-    // Regress from the last goal layer. Reuse co-effects already supplied
-    // by a selected endpoint at or before the layer where a fact is needed.
+    // 마지막 목표 계층부터 필요한 fact의 지원을 거꾸로 추적한다. 이미 선택한 endpoint가
+    // 필요 시각까지 함께 만드는 효과가 있으면 같은 endpoint를 다시 세지 않는다.
     std::priority_queue<Entry> needed;
     for (int g : goals) needed.emplace(graph.first[g], g);
     std::vector<Layer> covered(consumers.size(), Layer{INF, 0});
@@ -248,7 +251,7 @@ bool OpticRelaxedPlan::deadline_plan(const Bits& state, const STN& stn,
     double finish = now;
     for (int lit : goals) finish = std::max(finish, graph.first[lit].first);
     const int final = net ? net->vertex(now) : 0;
-    // Positive clock facts in the final conjunction must hold together.
+    // 최종 목표에서 요구하는 양의 시간 관련 fact는 같은 시각에 참이어야 한다.
     finish = calendar.goal_time(goals, finish, stats, net, final);
     if (!std::isfinite(finish)) return false;
     for (int lit : goals) {
@@ -299,8 +302,8 @@ bool OpticRelaxedPlan::deadline_plan(const Bits& state, const STN& stn,
                 continue;
             }
             if (!duration_added.insert(node).second) continue;
-            // End readiness is the duration edge. A start in the executed
-            // prefix has a fixed time, even if it precedes this leaf.
+            // 종료가 가능해지는 시각은 duration 제약으로 표현한다. 이미 실행한 시작은
+            // 현재 leaf보다 이른 시각에 발생했더라도 실제 시각에 고정한다.
             if (graph.supporter[lit] < 0) {
                 double started = graph.pending_start(rule.endpoint, ready_fact(rule.endpoint));
                 parent = net->vertex(started);

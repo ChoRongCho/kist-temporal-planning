@@ -1,3 +1,4 @@
+// 탐색 경로를 leaf 평가 어댑터에 보내고, 반환된 raw cost를 휴리스틱 score로 바꾼다.
 #include "leaf_replay.h"
 #include "../core/leaf_input.h"
 #include "search.h"
@@ -10,7 +11,7 @@
 
 namespace tp::heuristics {
 namespace {
-// The adapter serializes the leaf for native costs or runs an explicit PDDL reference comparison.
+// leaf 입력을 C++ 휴리스틱에 맞춰 변환하거나 저자 PDDL 계획기와 대조할 때 사용하는 연결부다.
 class PddlReplay final : public LeafEvaluator {
 public:
     PddlReplay(const std::string& name, PaperFormula formula, std::istream& in, std::ostream& out,
@@ -26,10 +27,11 @@ public:
         const auto& stn = context.stn;
         std::vector<const PrefixEndpoint*> events;
         for (auto p = stn.prefix.get(); p; p = p->previous.get()) events.push_back(p);
+        // 실행 경로는 최신 endpoint부터 연결되어 있어 실제 발생 순서로 바꾼다.
         std::reverse(events.begin(), events.end());
         output << "{\"pddl_prefix\":[";
-        // Past outcomes are conditioned on the visited branch. A separate
-        // seeded stream selects the future model for this particular leaf.
+        // 지나온 경로의 outcome은 해당 가지에서 실제로 뽑은 값이다.
+        // leaf 이후의 모델을 뽑을 때는 별도의 난수 스트림을 쓴다.
         for (std::size_t i = 0; i < events.size(); ++i) {
             if (i) output << ',';
             const ExactTime seconds = stn.exact_time(events[i]->vertex) / context.model.stn_scale;
@@ -67,6 +69,7 @@ public:
         std::string line;
         if (!std::getline(input, line))
             throw std::runtime_error("PDDL reference replay disconnected before returning h");
+        // 어댑터는 최종 응답 전에 등록된 구성 요소의 raw cost를 요청할 수 있다.
         while (line.compare(0, 10, "LEAF_COST ") == 0) {
             std::istringstream task(line.substr(10));
             std::string name; task >> name;
@@ -92,7 +95,7 @@ public:
         response >> command;
         std::optional<double> scalar;
         if (command == "PDDL_H" && response >> value) {
-            // Direct deterministic replay and clients using the original scalar protocol.
+            // 결정론적 재생이나 기존 클라이언트는 PDDL_H로 비용 하나를 반환한다.
             scalar = raw_cost(value);
         } else if (command != "PDDL_COMPONENTS" || !sampled) {
             throw std::runtime_error("Incomplete PDDL leaf response");
@@ -115,6 +118,7 @@ public:
                 throw std::runtime_error("Unexpected components for the selected paper heuristic");
             h = paired ? formula.combine(components[0].second, components[1].second) : components[0].second;
         }
+        // 단일 비용 또는 결합한 비용을 트리에 반환할 score로 변환한다.
         const double score = formula.score(h);
         if (context.trace) context.trace->emit(trace_event.c_str(), [&](std::ostream& out) {
             out << ",\"raw_h\":"; trace_number(out, h);
@@ -144,7 +148,7 @@ private:
 };
 }
 
-// Transfer the compiled input once. Future leaves refer to these action and fact IDs.
+// 컴파일한 입력 모델을 한 번 보낸다. 이후 leaf 요청은 여기서 전달한 action과 fact ID를 참조한다.
 void write_leaf_model(const Session& session, std::ostream& out) {
     const auto& m = session.model;
     const auto bits = [&](const Bits& values) {trace_bits(out, values, m.facts);};

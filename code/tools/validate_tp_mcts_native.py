@@ -69,8 +69,8 @@ def main():
     if min(args.iterations,args.depth,args.max_steps)<=0 or args.seed<0:parser.error('Positive limits and nonnegative seed required')
     resource.setrlimit(resource.RLIMIT_AS,(12*1024**3,12*1024**3))
     reference=original.load_upstream()
-    from tp_mcts_cpp.cpp_backend import CppPlanner
-    from tp_mcts_cpp.model_compiler import fact_index
+    from python.execution.native_session import CppPlanner
+    from python.model_input.model_compiler import fact_index
     rows=json.loads(original.MANIFEST.read_text())['instances']
     directory=original.ROOT/'results/tp_mcts_upstream';directory.mkdir(parents=True,exist_ok=True)
     out=args.output or Path(tempfile.mkdtemp(prefix='native_replay_',dir=directory));out.mkdir(parents=True,exist_ok=True)

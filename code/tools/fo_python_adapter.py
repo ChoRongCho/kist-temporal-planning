@@ -31,7 +31,7 @@ class SecondsDuration:
 
 
 def python_session(finite,reference):
-    from reference_support import PythonPlanner
+    from tests.support.reference_support import PythonPlanner
     up=reference[0];scale=finite.scale;gap=Fraction(scale,1000)
     Base=up.plans.stn.STNPlan
     Node=up.plans.stn.STNPlanNode

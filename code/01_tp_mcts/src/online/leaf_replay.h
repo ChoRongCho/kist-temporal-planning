@@ -1,3 +1,4 @@
+// 컴파일된 모델을 내보내고 실행 경로를 사용하는 leaf 평가기를 세션에 설치한다.
 #pragma once
 
 #include <iosfwd>

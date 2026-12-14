@@ -27,4 +27,4 @@ settings=(--benchmarks "${BENCHMARKS[@]}" --heuristics "${HEURISTIC[@]}" --seed 
 if (( ${#CASES[@]} )); then
   settings+=(--cases "${CASES[@]}")
 fi
-exec "${PYTHON:-python3}" -B code/01_tp_mcts/tools/debug_decisions.py "${settings[@]}" "$@"
+exec "${PYTHON:-python3}" -B code/01_tp_mcts/tools/diagnostics/debug_decisions.py "${settings[@]}" "$@"

@@ -6,7 +6,7 @@
 
 Tomato, Butler, Barman, Cafe, Machine Shop, Prob Match Cellar에서 각 10개의 고정 상황을 재생했다. 여러 작업 단계의 상황을 포함하기 위해 Prob Match Cellar는 p2, 나머지는 p1을 사용했다. 각 상황에 현행 휴리스틱 13개를 적용했다. 서버 설정은 seed 1, decision당 128 MCTS iterations, 탐색 깊이 40, UCT 상수 10, 할인율 0.95, `rootInterval`이며, `EVALUATE`와 `DECIDE` 각각의 response timeout은 120초다. 서버는 worker를 20개로 설정했다. [서버 설정](../../../decision_9y9x_ppc/settings.json)
 
-개별 결과 780개를 CSV와 대조했다. decision이 끝난 475건 모두 root의 fact 집합, STN, 직전 이벤트와 후보 목록이 상황 정의와 일치했다. raw trace에서 60,800개 MCTS iteration의 할인 반환값을 재계산했다. 후보 2,328개의 방문 수, 평균 root return, 그리고 최종 선택에 쓰인 시각과 양립하는 반환값의 합을 모두 재현했다. 이 중 49,380회는 휴리스틱 평가, 7,591회는 goal 도달, 3,829회는 후보 없는 상태에서 끝났다. [상황 재생 코드](../../../code/01_tp_mcts/tools/debug_decisions.py#L103) · [trace 검증 코드](../../../code/01_tp_mcts/tools/debug_decisions.py#L157)
+개별 결과 780개를 CSV와 대조했다. decision이 끝난 475건 모두 root의 fact 집합, STN, 직전 이벤트와 후보 목록이 상황 정의와 일치했다. raw trace에서 60,800개 MCTS iteration의 할인 반환값을 재계산했다. 후보 2,328개의 방문 수, 평균 root return, 그리고 최종 선택에 쓰인 시각과 양립하는 반환값의 합을 모두 재현했다. 이 중 49,380회는 휴리스틱 평가, 7,591회는 goal 도달, 3,829회는 후보 없는 상태에서 끝났다. [상황 재생 코드](../../../code/01_tp_mcts/tools/diagnostics/debug_decisions.py#L103) · [trace 검증 코드](../../../code/01_tp_mcts/tools/diagnostics/debug_decisions.py#L157)
 
 ## 2. 디버거가 기록한 값의 의미
 
@@ -79,7 +79,7 @@ $$
 
 - 입력 미지원 245건 중 120건은 Tomato·Butler의 trigger-relative 자동 시작을 reference PDDL로 보존할 수 없는 조합이다. 60건은 Barman·Cafe에서 요구되는 유한한 deadline의 부재, 40건은 Machine Shop에서 이미 시작한 이동의 조건부 종료 효과를 reference PDDL로 넘기는 경로의 제한에 해당한다. 나머지 25건은 reference planner의 전처리에서 replay에 필요한 행동이 제거됐다. [자동 시작 검사](../../../code/01_tp_mcts/tp_mcts_cpp/leaf_evaluation.py) · [조건부 종료 처리](../../../code/01_tp_mcts/tp_mcts_cpp/leaf_pddl.py#L181)
 - 평가기 오류 43건 중 24건은 COLIN-TRH의 abort였다. Prob Match Cellar 20건에서 relaxed plan의 초기 STN 불일치 assertion, Barman 4건에서 종료 이벤트와 매칭되는 시작 이벤트를 찾지 못한 오류가 기록됐다. 17건은 COLIN 하위 플래너가 SIGKILL로 종료됐으며, 로그로는 종료를 일으킨 자원이나 정책을 특정할 수 없다. 나머지 2건은 Cafe의 Temporal Landmarks가 `hold-cup` 시작에 대응하는 종료 시각을 찾지 못한 경우였다. [Prob Match Cellar COLIN 오류](../../../decision_9y9x_ppc/06_prob_match_cellar/case01/til_relaxed/decision.json) · [Cafe Landmark 오류](../../../decision_9y9x_ppc/04_cafe/case05/temporal_landmark/decision.json)
-- **탐색 전 root 진단에서 멈춘 32건은 디버거의 호출 순서에서 발생했다.** `EVALUATE` 결과는 `DECIDE`에 전달되지 않지만, 현재 래퍼는 `EVALUATE` 실패나 timeout을 받으면 다음 호출로 진행하지 않는다. 이 32건에서는 실제 탐색의 수행 여부를 따로 검사할 필요가 있다. root 진단 오류와 MCTS 실행 오류를 각각 기록할 수 있도록 준비 단계를 분리하면 이 차이를 확인할 수 있다. [디버거의 호출 순서](../../../code/01_tp_mcts/tools/debug_decisions.py#L241)
+- **탐색 전 root 진단에서 멈춘 32건은 디버거의 호출 순서에서 발생했다.** `EVALUATE` 결과는 `DECIDE`에 전달되지 않지만, 현재 래퍼는 `EVALUATE` 실패나 timeout을 받으면 다음 호출로 진행하지 않는다. 이 32건에서는 실제 탐색의 수행 여부를 따로 검사할 필요가 있다. root 진단 오류와 MCTS 실행 오류를 각각 기록할 수 있도록 준비 단계를 분리하면 이 차이를 확인할 수 있다. [디버거의 호출 순서](../../../code/01_tp_mcts/tools/diagnostics/debug_decisions.py#L241)
 
 ## 6. 연구에서 바로 이어서 확인할 것
 

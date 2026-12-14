@@ -26,7 +26,7 @@ MANIFEST=ROOT/'code/data/paper/manifest.json'
 
 
 def load_upstream():
-    sys.path.insert(0,str(UPSTREAM));sys.path.insert(0,str(CPP));sys.path.insert(0,str(CPP/'tests'))
+    sys.path.insert(0,str(UPSTREAM));sys.path.insert(0,str(CPP))
     previous=sys.argv
     try:
         sys.argv=[previous[0]]
@@ -197,8 +197,9 @@ def worker(args):
     try:
         reference=load_upstream()
         import numpy as np
-        from tp_mcts_cpp.cpp_backend import CppPlanner,export_model
-        from reference_support import PythonPlanner
+        from python.execution.native_session import CppPlanner
+        from python.model_input.native_format import export_model
+        from tests.support.reference_support import PythonPlanner
         compiled,report['input']=generate(row,reference)
         report['compilation_seconds']=time.monotonic()-begin
         report['status']='prepared'

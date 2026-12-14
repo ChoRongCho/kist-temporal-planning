@@ -1,3 +1,5 @@
+// 논문에서 정의한 landmark makespan과 LPG-td Time Threats를
+// 직접 지정한 STN에서 확인하는 진단 코드다.
 #include "paper_metrics.h"
 #include "exact_time.h"
 
@@ -14,7 +16,7 @@ namespace tp::heuristics {
 namespace {
 using Bound = std::optional<ExactTime>;
 
-// Edge (i, j, c) denotes t_j - t_i <= c.
+// 간선 (i, j, c)는 t_j - t_i <= c 제약을 나타낸다.
 class DifferenceConstraints {
 public:
     explicit DifferenceConstraints(int timepoints)
@@ -98,8 +100,8 @@ void print_cost(std::ostream& output, const ExactTime& h) {
     output << "\"h\":" << cost << ",\"score\":" << 1 / (1 + cost);
 }
 
-// Karpas et al., ICAPS 2015, Using Temporal Landmarks.
-// The input is the STP formed by extracted landmarks and path constraints.
+// Karpas 등의 ICAPS 2015 논문에 나온 makespan 하한을 계산한다.
+// 입력은 추출된 landmark와 경로의 제약을 모은 STN이다.
 void landmark_makespan(DifferenceConstraints graph, std::istream& input, std::ostream& output) {
     const int end = read<int>(input);
     require_end(input);
@@ -108,6 +110,7 @@ void landmark_makespan(DifferenceConstraints graph, std::istream& input, std::os
         output << "{\"h\":null,\"score\":0,\"consistent\":false}\n";
         return;
     }
+    // 종료점에서 기준점으로 가는 차이 제약의 상한을 뒤집으면 종료 시각의 하한이 된다.
     const auto& known_bound = graph.upper(end, 0);
     if (!known_bound || *known_bound > 0)
         throw std::invalid_argument("The landmark STP must constrain the end to be nonnegative");
@@ -116,8 +119,8 @@ void landmark_makespan(DifferenceConstraints graph, std::istream& input, std::os
     output << ",\"consistent\":true}\n";
 }
 
-// Gerevini et al., JAIR 2006, Definition 6 and TimeThreats in Section 3.
-// The delay is supplied by the insertion's RelaxedTimePlan call.
+// Gerevini 등의 JAIR 2006 논문 정의 6을 바탕으로 시간 위협을 계산한다.
+// 삽입으로 생기는 지연은 RelaxedTimePlan 결과를 입력으로 받는다.
 void time_threats(DifferenceConstraints structural, std::istream& input, std::ostream& output) {
     const int start = read<int>(input);
     const int end = read<int>(input);
@@ -139,6 +142,7 @@ void time_threats(DifferenceConstraints structural, std::istream& input, std::os
         if (!structural.has_timepoint(target_start) || !structural.has_timepoint(target_end) ||
                 opens > closes)
             throw std::invalid_argument("Invalid scheduled action or chosen time window");
+        // 삽입 action이 먼저 종료되어야 한다는 제약이 있는 후속 action만 지연을 검사한다.
         const auto& order = structural.upper(target_start, end);
         if (!order || *order >= 0) continue;
         auto scheduled = structural;
@@ -151,6 +155,7 @@ void time_threats(DifferenceConstraints structural, std::istream& input, std::os
         if (!latest_start || *latest_start < scheduled_start ||
                 (negative_earliest_start && -*negative_earliest_start > scheduled_start))
             throw std::invalid_argument("Starting schedule does not satisfy the chosen time window");
+        // 후속 action의 선택된 시간 구간을 유지할 수 있는 삽입 action의 지연 한도를 계산한다.
         slack[row] = *latest_start - scheduled_start;
         if (delay > *slack[row]) threatened.push_back(row);
     }
@@ -180,4 +185,4 @@ int run_paper_metric(std::string_view name, std::istream& input, std::ostream& o
     else throw std::invalid_argument("Expected temporal-landmark-makespan or lpg-td-time-threats");
     return 0;
 }
-} // namespace tp::heuristics
+} // 네임스페이스 tp::heuristics

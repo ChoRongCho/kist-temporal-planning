@@ -1,8 +1,9 @@
+// 최소 slack을 deadline에서 뺀 값을 비용으로 쓰는 과거 실험용 Sapa 평가다.
 #include "deadline_minus_slack.h"
 #include <queue>
 
 namespace tp::heuristics::historical {
-// Propagate first reach times on the Sapa relaxed temporal planning graph.
+// Sapa 완화 그래프에서 fact별 최초 도달 시각을 전파한다.
 std::optional<ExactTime> minimum_slack(const SapaInput& leaf) {
     ExactTime time = leaf.now;
     Bits reached = leaf.initial;
@@ -81,4 +82,4 @@ ExactTime cost_from_slack(const ExactTime& deadline, const ExactTime& slack) {
 PaperFormula deadline_minus_slack() {
     return {{"legacy:sapa_deadline_minus_slack", minimum_slack}, [](double h) { return 1.0 / (1.0 + h); }};
 }
-} // namespace tp::heuristics::historical
+} // 네임스페이스 tp::heuristics::historical

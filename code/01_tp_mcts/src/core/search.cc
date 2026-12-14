@@ -1,3 +1,5 @@
+// 원본 TP-MCTS 탐색 경로다. STN을 만족하는 후보를 만들고,
+// 결과 상태별로 트리를 확장한 뒤 leaf score와 실행 가능 시각을 역전파한다.
 #include "search.h"
 #include <algorithm>
 #include <chrono>
@@ -28,8 +30,8 @@ Session::Session(const char* data) : model(data), state(model.initial), stn(mode
     trace.open_from_environment();
     trace.emit("session_begin",[&](std::ostream& out){out<<",\"schema\":1,\"deadline\":";trace_number(out,model.deadline);
         out<<",\"time_scale\":\""<<model.stn_scale<<"\",\"stn_gap\":\""<<model.stn_gap<<"\",\"goals\":";trace_bits(out,model.goals,model.facts);});
-    // TIL compilation: fixed-time dummy durative actions start at time zero.
-    // This is input initialization, not a replacement search/backup policy.
+    // 컴파일된 TIL의 시작 endpoint를 시각 0에 적용한다. 각 종료 endpoint가 STN에
+    // 고정되어 있으므로 해당 시각에 TIL 효과를 처리할 수 있다.
     for (int id : model.initial_starts) {
         if (model.actions[id].kind != 1 || !model.legal(state, id))
             throw std::runtime_error("Illegal initial calendar action");
@@ -37,7 +39,7 @@ Session::Session(const char* data) : model(data), state(model.initial), stn(mode
         stn.fix(event, 0);
         state = model.step(state, id, random,trace.enabled()?&trace:nullptr,"calendar_initialization");
     }
-    if (!model.initial_starts.empty()) previous = 0; // initial event is the global time origin
+    if (!model.initial_starts.empty()) previous = 0; // 초기 event의 기준은 전체 시간 원점이다.
     trace.emit("session_ready",[&](std::ostream& out){out<<",\"state\":";trace_bits(out,state,model.facts);out<<",\"stn\":";trace_stn(out,stn,true);});
 }
 
@@ -45,6 +47,7 @@ std::unique_ptr<StateNode> Session::node(Bits s, int depth, const STN* incoming,
     auto result = std::make_unique<StateNode>(std::move(s), depth, incoming, parent); result->id=++nodes;
     trace.emit("node_begin",[&](std::ostream& out){out<<",\"node\":"<<result->id<<",\"depth\":"<<depth<<",\"previous_event\":"<<prev<<",\"state\":";
         trace_bits(out,result->state,model.facts);out<<",\"stn\":";trace_stn(out,*incoming);});
+    // 현재 상태의 전제조건을 만족한 action도 후보 STN이 일관적이어야 트리에 들어간다.
     std::vector<int> rejected;
     for (int i = 0; i < int(model.actions.size()); ++i) {
         if(!model.legal(result->state,i)){if(trace.enabled())rejected.push_back(i);continue;}
@@ -110,7 +113,7 @@ ActionNode& Session::uct(StateNode& n) {
             if (trace_uct) trace.emit("uct_choose_unvisited",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"action\":"<<action->action;});
             return *action;
         }
-        // Node.value is already averaged; keep the reference's second divide.
+        // 집계 함수가 이미 평균을 반환한다. UCT에서도 방문 수로 한 번 더 나누는 원본 계산을 유지한다.
         double exploitation = stats.value(interval_mode, conditional_interval_mode) / stats.count;
         double value = exploitation
             + exploration * std::sqrt(std::log(double(n.stats.count)) / stats.count);
@@ -143,10 +146,12 @@ Return Session::selection(StateNode& n, int root_event) {
     bool terminal = model.terminal(next_state);
     double reward = terminal ? 1 : 0;
     TimeBound lower = 0, upper = 0;
+    // 경로를 더 내려가더라도 이 iteration에서 처음 고른 action의 시각 범위를 추적한다.
     if (root_event < 0) root_event = a.event;
     if (!terminal) {
         StateNode* child=nullptr;
         for(auto& candidate:a.children)if(candidate->state==next_state){child=candidate.get();break;}
+        // 선택한 action 아래에서 동일한 결과 상태를 만났으면 기존 노드를 이어서 방문한다.
         if (child) {
             trace.emit("outcome_branch",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"action\":"<<a.action<<",\"child\":"<<child->id<<",\"reused\":true";});
             Return next = selection(*child, root_event);
@@ -170,6 +175,7 @@ Return Session::selection(StateNode& n, int root_event) {
     }
     if(terminal)trace.emit("terminal_branch",[&](std::ostream& out){out<<",\"node\":"<<n.id<<",\"action\":"<<a.action<<",\"reward\":1";});
     double backed_reward=reward;
+    // 반환값과 그 반환값을 얻은 경로가 허용하는 첫 action의 시각 범위를 함께 기록한다.
     a.stats.update(reward, interval_mode, lower, upper);
     if(max_mode) {
         ++n.stats.count;n.stats.mean=-INF;
@@ -210,7 +216,7 @@ Decision Session::decide(int depth, double constant, int mode, int iterations, d
     auto began = Clock::now();
     root = node(state, 0, &stn, previous, false, max_mode);
     int count = 0;
-    // Only count simulations that can start along a root action.
+    // root에 후보가 있을 때만 MCTS iteration을 시작한다. 후보가 없으면 반복 수는 0이다.
     if (!root->actions.empty()) {
         const auto search_start = Clock::now();
         auto simulate = [&] {
@@ -223,6 +229,7 @@ Decision Session::decide(int depth, double constant, int mode, int iterations, d
             });
             ++count;
         };
+        // 반복 횟수가 지정된 경우 횟수로 종료한다. 음수인 경우 경과 시간으로 종료한다.
         if (iterations >= 0) {
             while (count < iterations) simulate();
         } else {
@@ -274,6 +281,7 @@ void Session::apply(int action, bool use_override, double override_time) {
             throw std::runtime_error("Action has no supported execution interval");
         chosen_time = stats.bounds(conditional_interval_mode).first;
     }
+    // 후보에서 구한 시각을 확정하고 STN 일관성을 검사한 뒤에만 상태 전이를 적용한다.
     next.fix(event, chosen_time);
     trace.emit(next.consistent?"dispatch_fixed":"dispatch_stn_rejected",[&](std::ostream& out){out<<",\"action\":"<<action<<",\"time\":";trace_bound(out,chosen_time);out<<",\"stn\":";trace_stn(out,next,!next.consistent);});
     if (!next.consistent) throw std::runtime_error("Selected action makes the STN inconsistent");
@@ -283,4 +291,4 @@ void Session::apply(int action, bool use_override, double override_time) {
     ++execution_step;
 }
 
-} // namespace tp
+} // 네임스페이스 tp

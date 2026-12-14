@@ -106,7 +106,7 @@ TEMPORAL_DOCKER_IMAGE=tp-mcts:local ./run_docker.sh python3 -B code/tools/verify
 PDDL이나 config를 바꾼 뒤에는 원본 변환기의 Python 의존성이 설치된 환경에서 native 입력을 다시 생성한다.
 
 ```bash
-PYTHONHASHSEED=0 PYTHONPATH=code/01_tp_mcts python3 -m tp_mcts_cpp.export_paper_fo --native-only
+PYTHONHASHSEED=0 PYTHONPATH=code/01_tp_mcts python3 -m python.benchmark_export.export_paper_fo --native-only
 ```
 
 ### 보관본의 결정론적 PDDL 비교
@@ -129,7 +129,7 @@ python3 code/01_tp_mcts/main.py --online \
 ```bash
 python3 -m pip install --target asset/cache/tp_mcts_cpp/build-tools \
   -r code/01_tp_mcts/requirements-build.txt
-./code/01_tp_mcts/tools/build_tp_mcts_cpp.sh
+./code/01_tp_mcts/tools/build/build_tp_mcts_cpp.sh
 ```
 
 도구는 `asset/cache/tp_mcts_cpp/build-tools`, 결과는 `build/portable/tp_mcts`에 둔다. Zig의 정적 Linux musl 바이너리여서 같은 CPU 아키텍처의 호스트·Docker에서 사용할 수 있다. 실행 중 자동 컴파일·다운로드는 하지 않는다. `TP_MCTS_CPP_BINARY` 지정이 우선이고, 미지정 시 `build/portable/tp_mcts` → `build/online/tp_mcts` → `build/tp_mcts`를 찾는다. 배치는 시작 전에 원본 코어의 `TPMCTS_PROCESS1` 프로토콜을 검사한다.
@@ -172,15 +172,15 @@ python3 -B -m unittest discover -s code/01_tp_mcts/tests -p test_online.py -v
 | `plans/stn/`, `engines/utils.py` | `src/core/stn.cc` |
 | `engines/mdp.py` | `src/core/model.cc` — 조건별 확률 결과·독립 그룹 결합 |
 | NumPy `choice`, Python `sample` | `include/random.h` — 별도 MT19937 스트림 |
-| 확률 callback 입력 | `tp_mcts_cpp/probability_compiler.py` — 조건별 결과 분포 컴파일 |
-| 원본에 바로 없는 숫자·달력 입력 | `tp_mcts_cpp/finite_input.py` |
-| 외부 응답 제한·snap 실행·기록 | `tp_mcts_cpp/reference_runner.py` |
+| 확률 callback 입력 | `python/model_input/probability_compiler.py` — 조건별 결과 분포 컴파일 |
+| 원본에 바로 없는 숫자·달력 입력 | `python/model_input/finite_input.py` |
+| 외부 응답 제한·snap 실행·기록 | `python/execution/reference_runner.py` |
 
-이전 `src/online/online_search.cc`, `online_model.cc`, `online_protocol.cc`, `tp_mcts_cpp/online_runner.py`는 `--experimental-online` 전용이다. 기본 FO 실행에서는 해당 탐색·휴리스틱을 호출하지 않는다.
+이전 `src/online/online_search.cc`, `online_model.cc`, `online_protocol.cc`, `python/execution/online_runner.py`는 `--experimental-online` 전용이다. 기본 FO 실행에서는 해당 탐색·휴리스틱을 호출하지 않는다.
 
 ### Offline 결정론화 입력 생성
 
-`tp_mcts_cpp/export_offline_paper.py`는 원본 Machine Shop·Match Cellar의 각 조건별 최대 확률 결과를 고정해 `benchmark/01_offline/05_machine_shop`·`06_prob_match_cellar`를 생성한다. source PDDL/config는 바꾸지 않는다. 이 입력은 OPTIC 인코딩 검사용이며, `02_mdp`의 원본 확률 입력과 구분한다. 조건별 선택·원본 해시·마감은 provenance에 기록한다.
+`python/benchmark_export/export_offline_paper.py`는 원본 Machine Shop·Match Cellar의 각 조건별 최대 확률 결과를 고정해 `benchmark/01_offline/05_machine_shop`·`06_prob_match_cellar`를 생성한다. source PDDL/config는 바꾸지 않는다. 이 입력은 OPTIC 인코딩 검사용이며, `02_mdp`의 원본 확률 입력과 구분한다. 조건별 선택·원본 해시·마감은 provenance에 기록한다.
 
 ## Leaf node 휴리스틱 추가
 

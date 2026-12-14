@@ -44,7 +44,7 @@ batch는 같은 휴리스틱에서 도메인·instance·seed 조합을 병렬 �
 아래는 기본 MDP 실행 옵션입니다.
 HELP
     exec "$python" -B "$planner/main.py" --fo --help ;;
-  --list) exec "$python" -B "$planner/tools/run_heuristics.py" mdp "$@" ;;
+  --list) exec "$python" -B "$planner/tools/experiments/run_heuristics.py" mdp "$@" ;;
   mdp|pddl|batch) mode=$1; shift ;;
   ''|-*) mode=single ;;
   *) mode=mdp ;;
@@ -73,7 +73,7 @@ if [[ $mode == mdp || $mode == pddl ]]; then
      "$planner/build/pddl-python/bin/python" -c 'import networkx, numpy' 2>/dev/null; then
     python="$planner/build/pddl-python/bin/python"
   fi
-  exec "$python" -B "$planner/tools/run_heuristics.py" "$mode" "${selection_args[@]}" "${common[@]}" "$@"
+  exec "$python" -B "$planner/tools/experiments/run_heuristics.py" "$mode" "${selection_args[@]}" "${common[@]}" "$@"
 fi
 
 worker=("$python" -B "$planner/main.py" --fo "${common[@]}")

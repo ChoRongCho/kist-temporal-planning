@@ -1,3 +1,4 @@
+// 직렬화된 leaf 입력을 TemporalInput이나 SapaInput으로 읽어 선택한 비용 함수를 호출한다.
 #include "leaf_input.h"
 
 #include <algorithm>
@@ -32,6 +33,7 @@ TemporalInput read_temporal_input(std::istream& in) {
     for (int i=0;i<count;++i) { int f=read<int>(in); task.checkpoints.emplace_back(f,read<double>(in)); }
     count=read<int>(in);
     for (int i=0;i<count;++i) {
+        // 각 event는 짝이 되는 endpoint, duration 범위, 전제조건과 효과를 담는다.
         TemporalEvent e;
         e.mate=read<int>(in); e.stage=read<int>(in); e.lo=read<double>(in);
         e.hi=read<double>(in); e.fixed=read<double>(in); e.earliest=read<double>(in);
@@ -72,6 +74,7 @@ std::optional<ExactTime> read_sapa_input(std::istream& input, SapaCost cost) {
         }
         return bits;
     };
+    // Sapa 입력에서는 시작 fact와 목표 fact를 먼저 읽고, 목표별 deadline은 별도로 저장한다.
     const auto initial = facts(), targets = facts();
     const auto horizon = time();
     std::vector<std::optional<ExactTime>> due(count);
@@ -94,10 +97,11 @@ std::optional<ExactTime> read_sapa_input(std::istream& input, SapaCost cost) {
     return cost({count, initial, targets, due, actions, pending, 0,
                  horizon < 0 ? std::nullopt : std::optional<ExactTime>{horizon}});
 }
-} // namespace
+} // 익명 네임스페이스
 
 void read_leaf_cost(const PaperComponent& component, std::istream& input, std::ostream& output) {
     output << std::setprecision(17);
+    // 등록된 비용 함수에 맞춰 직렬화된 입력을 해석하며 도달 불가 비용은 dead_end로 전달한다.
     if (const auto* sapa = std::get_if<SapaCost>(&component.source)) {
         const auto cost = read_sapa_input(input, *sapa);
         if (cost) output << cost->convert_to<double>();
@@ -108,4 +112,4 @@ void read_leaf_cost(const PaperComponent& component, std::istream& input, std::o
         else output << "dead_end";
     }
 }
-} // namespace tp::heuristics
+} // 네임스페이스 tp::heuristics

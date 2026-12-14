@@ -1,3 +1,4 @@
+// 과거 TIL 완화 평가에서 고정 순서를 만족하도록 조정할 최소 duration을 계산한다.
 #include "til_relaxed.h"
 #include "model.h"
 #include <algorithm>
@@ -13,15 +14,16 @@ void TemporalRelaxation::order(int from, int to, double lag) {
     constraints.push_back({from, to, lag, false});
 }
 void TemporalRelaxation::duration(int start, int end, double lower, double upper) {
-    order(start, end); // even a fully relaxed action cannot end before it starts
+    order(start, end); // duration을 완화해도 종료는 시작보다 앞설 수 없다.
     constraints.push_back({start, end, lower, true});
     constraints.push_back({end, start, -upper, true});
 }
 
+// 순서를 만족하도록 시각을 배정하고 duration 범위를 벗어나는 데 필요한 조정량을 구한다.
 double TemporalRelaxation::minimum_change() const {
-    // Dual of min sum(delta_e) subject to t_v-t_u >= lag_e-delta_e:
-    // maximum-cost circulation, capacity 1 for a soft bound and infinity
-    // for a hard bound. Cancel positive residual cycles until optimal.
+    // t_v - t_u >= lag_e - delta_e를 만족하도록 조정량 delta_e의 합을 최소화한다.
+    // 쌍대의 최대 비용 순환을 풀기 위해 조정 가능한 간선에 용량 1을 주고,
+    // 고정 제약에는 무한 용량을 준다. 이득이 양수인 잔여 사이클을 찾아 유량을 보낸다.
     struct Edge { int from, to; double lag, capacity; };
     std::vector<Edge> edges;
     for (const auto& c : constraints) {
@@ -39,7 +41,7 @@ double TemporalRelaxation::minimum_change() const {
                 const auto& e = edges[j];
                 if (e.capacity <= 0) continue;
                 double candidate = distance[e.from] + e.lag;
-                // Roundoff tolerance for the LP objective, in seconds.
+                // 부동소수점 연산의 반올림 차이를 실제 제약 충돌로 보지 않도록 초 단위 허용 오차를 적용한다.
                 if (candidate <= distance[e.to] + 1e-9) continue;
                 distance[e.to] = candidate;
                 predecessor[e.to] = j;
@@ -56,7 +58,7 @@ double TemporalRelaxation::minimum_change() const {
             gain += e.lag;
             node = e.from;
         } while (node != changed);
-        if (!std::isfinite(amount)) return INF; // conflict consists entirely of hard bounds
+        if (!std::isfinite(amount)) return INF; // 고정 제약끼리 충돌했다.
         do {
             int j = predecessor[node];
             edges[j].capacity -= amount;

@@ -35,4 +35,4 @@
 
 ## 과거 실험 재현
 
-`mdp all`은 기존 01–13번을 선택한다. [src/legacy_heuristics/](../legacy_heuristics/)는 과거 실험을 다시 실행할 수 있도록 빌드에 포함한다. 명시적으로 `legacy:optic` 같은 ID를 선택하면 그때 이 구현을 쓴다. `mdp legacy`는 과거 구현 12개와 PTRPG를 선택한다. [실행 목록](../../tp_mcts_cpp/experiment_selection.py)
+`mdp all`은 기존 01–13번을 선택한다. [src/legacy_heuristics/](../legacy_heuristics/)는 과거 실험을 다시 실행할 수 있도록 빌드에 포함한다. 명시적으로 `legacy:optic` 같은 ID를 선택하면 그때 이 구현을 쓴다. `mdp legacy`는 과거 구현 12개와 PTRPG를 선택한다. [실행 목록](../../python/execution/experiment_selection.py)

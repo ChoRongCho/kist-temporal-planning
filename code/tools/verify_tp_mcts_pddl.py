@@ -38,8 +38,8 @@ def structure(problem):
 
 
 def compare_models(source, target):
-    from tp_mcts_cpp.model_compiler import fact_index
-    from tp_mcts_cpp.probability_compiler import compile_probability
+    from python.model_input.model_compiler import fact_index
+    from python.model_input.probability_compiler import compile_probability
     a, b = structure(source), structure(target)
     if a != b:
         for key in a:
@@ -84,8 +84,8 @@ def compare_models(source, target):
 
 
 def prepare(row, reference):
-    from tp_mcts_cpp.bundle_adapter import Bundle
-    from tp_mcts_cpp.model_compiler import load_model_compiler
+    from python.model_input.bundle_adapter import Bundle
+    from python.model_input.model_compiler import load_model_compiler
     source, original = upstream.generate(row, reference)
     folder = ROOT / 'code/data/paper' / row['id']
     paths = [folder / name for name in ('domain.pddl', 'problem.pddl', 'config.json')]
@@ -116,8 +116,8 @@ def worker(args):
         temporary.replace(target)
     try:
         reference = upstream.load_upstream()
-        from reference_support import PythonPlanner
-        from tp_mcts_cpp.cpp_backend import CppPlanner
+        from tests.support.reference_support import PythonPlanner
+        from python.execution.native_session import CppPlanner
         import numpy as np
         row = next(r for r in json.loads(upstream.MANIFEST.read_text())['instances'] if r['id'] == args.instance)
         source, target, report['model'] = prepare(row, reference)
