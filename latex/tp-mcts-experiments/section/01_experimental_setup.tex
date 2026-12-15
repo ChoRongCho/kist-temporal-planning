@@ -1,0 +1,86 @@
+\section{실험 설정}
+\label{sec:setup}
+확률적 효과를 갖는 durative action을 사용하는 완전관측 Markov decision process(MDP)에서
+Temporal Planning Monte Carlo Tree Search(TP-MCTS)를 평가했다 \cite{tpmcts2025}.
+전체 계획 실험은 초기 상태부터 목표까지 실행하고, 고정 상태 실험은 정해진 상태에서 다음
+action을 한 번 고른다. 두 실험 모두 Simple Temporal Network(STN)로 시간 제약을 관리한다.
+
+\subsection{도메인과 시간 제약}
+표~\ref{tab:tasks}는 각 도메인의 목표와 실행 중 지켜야 하는 시간 제약을 보여 준다.
+Timed initial literal(TIL)은 지정된 model time에 fact를 참 또는 거짓으로 바꾼다 \cite{pddl22}.
+Deadline은 특정 업무를 끝내야 하는 시각을 정한다. Model time은 action과 시간 이벤트에 따라
+진행된다. 플래너의 계산 시간은 실제 경과 시간으로 측정했다.
+
+\begin{table}[H]
+\centering\small
+\caption{12월 실험의 도메인별 업무와 시간 제약}
+\label{tab:tasks}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+\rowcolor{TableHeader}
+도메인 & 업무 & 시간 제약 \\
+\midrule
+Tomato & 벌통 열기와 닫기, 급수, 토마토 처리, 출발지 복귀 &
+600초까지 벌통을 열어야 한다. 12,600초부터 닫을 수 있으며 13,200초까지 벌통 업무를 마쳐야 한다. \\
+Butler & 식사 준비, 장보기, 청소, 세탁 &
+아침과 저녁은 각각 09:00과 17:00까지 접시에 담아야 한다. 장보기는 마트 영업 중에 가능하다. \\
+Barman & 지거로 진과 토닉 계량, 지거 세척, 셰이커로 혼합, 서빙 &
+서빙의 시작부터 종료까지 서빙이 허용되어야 한다. TIL이 60초에 허용을 해제한다. 전체 goal의 deadline은 별도로 설정하지 않았다. \\
+Cafe & 양팔을 사용해 티슈, 쿠키, 컵을 트레이에 올리기 &
+빠르게 저을 때 다른 손으로 컵을 지지해야 한다. 이번 버전에서는 느리게 젓는 작업도 별도로 필요하다. \\
+Machine Shop & 부품 두 개를 기계 두 대에서 가공해 요구된 상태와 위치에 두기 &
+가공과 재료 구매를 병행할 수 있다. 선반 작업이 매끈한 표면 상태를 없애면 이후 연삭으로 복구해야 한다. \\
+Prob Match Cellar & 성냥불로 작업 대상을 비추며 퓨즈 수리 &
+성냥불은 정해진 시간만 유지된다. 수리가 실패하면 남은 점등 시간에 재시도할 수 있다. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{전체 계획 실험}
+각 run은 \texttt{p1}의 초기 상태에서 시작한다. TP-MCTS가 action과 실행 시각을 고르면
+도메인 모델에서 결과를 샘플링해 action을 실행한다. 이어서 결과 상태에서 다시 탐색한다.
+목표를 달성하거나 실행 이벤트 상한 또는 실패 조건에 도달하면 run을 종료한다.
+12월 서버 실험은 휴리스틱 설정 13개, 도메인 6개, seed 1--10으로 총 780개 run을 구성했다.
+11월에도 780개 run을 실행했으며 당시 버전의 도메인과 휴리스틱을 사용했다.
+
+\subsection{고정 상태에서 다음 action 선택}
+도메인마다 정해 둔 실행 기록을 재생해 상황 10개를 만들었다. 예를 들어 필요한 선행 작업을
+막 끝냈거나 두 action이 동시에 진행되는 상태를 사용했다. 각 상황에서는 fact 집합, model time,
+진행 중인 action, STN, 직전 이벤트를 고정했다. 같은 상황 안에서 모든 휴리스틱이 같은 후보 목록을
+받으므로, 각 설정이 고른 action과 시각을 대조할 수 있다.
+5개 도메인은 12월 전체 계획 실험과 \texttt{p1} 입력 해시가 일치했다. Prob Match Cellar는
+성냥 두 개와 퓨즈 두 개가 있는 \texttt{p2}를 사용해 두 번째 성냥 사용과 수리 재시도를 포함했다.
+부록~\ref{app:cases}에 60개 상황을 모두 수록했다.
+
+처음 13개 설정은 12월 10일 서버 바이너리와 worker 20개를 사용했다.
+\htilmod{} 실험은 12월 11일 서버 바이너리와 worker 10개를 사용했다.
+두 배치 사이에서 벤치마크 입력과 60개 상황이 모두 일치함을 확인했다. Seed는 모두 1이었다.
+휴리스틱 평가가 달라지면 같은 seed에서도 탐색 경로가 달라질 수 있다.
+
+\subsection{탐색 및 자원 설정}
+표~\ref{tab:settings}는 12월 두 실험의 탐색 설정을 보여 준다. 전체 계획 실험은 decision마다
+탐색 시간을 제한했다. 고정 상태 실험은 MCTS iteration 수를 정해 두고 별도의 response timeout을 뒀다.
+
+\begin{table}[H]
+\centering\small
+\caption{12월 두 실험의 탐색 설정}
+\label{tab:settings}
+\begin{tabularx}{\linewidth}{@{}lccY@{}}
+\toprule
+\rowcolor{TableHeader}
+Notation & 전체 계획 & 고정 상태 & 정의 \\
+\midrule
+\(\tau_{\mathrm{search}}\) & 5초 & \(I_{\max}\) 적용 & decision 하나를 위해 탐색할 수 있는 시간 \\
+\(I_{\max}\) & \(\tau_{\mathrm{search}}\) 적용 & 128 & decision 하나에서 수행할 MCTS iteration 상한 \\
+\(\tau_{\mathrm{resp}}\) & 10초 & 120초 & C++ 실행기의 decision 응답을 기다리는 시간. 고정 상태 실험의 별도 root 평가에도 120초를 적용했다. \\
+\(E_{\max}\) & 300 & -- & 전체 계획 run에서 실행할 수 있는 이벤트 수의 상한 \\
+\(\tau_{\mathrm{run}}\) & \(+\infty\) & -- & 전체 run의 실제 경과시간 상한 \\
+\(d_{\max}\) & 40 & 40 & 한 경로를 따라가는 최대 탐색 깊이 설정 \\
+\(c_{\mathrm{UCT}}\) & 10 & 10 & Upper Confidence bounds applied to Trees(UCT)의 탐험 상수 \\
+\(\gamma\) & 0.95 & 0.95 & 샘플링 경로의 return을 역전파할 때 적용하는 할인율 \\
+\((a^\star,t^\star)\) & rootInterval & rootInterval & root에서 선택한 action과 실행 시각 \\
+\(n_{\mathrm{CPU}}\) & 1 & -- & 전체 계획의 worker에 배정한 논리 CPU 수. 각 worker는 서로 다른 물리 코어를 사용했다. \\
+\(M_{\max}\) & 12\,GiB & -- & 전체 계획 실험에서 C++ 프로세스의 가상 주소 공간 상한 \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,188 @@
+\section{실험 결과}
+\label{sec:results}
+휴리스틱별로 전체 계획의 목표 달성과 실제 경과 시간을 비교했다. 고정 상태에서는 같은 상황에서
+action을 반환했는지와 채점 기준에 맞는 action을 골랐는지를 확인했다.
+
+\subsection{12월 전체 계획 실험}
+전체 780개 run 중 370개가 탐색을 시작했고, 137개가 목표를 달성했다.
+탐색을 시작한 run의 37.0\%, 전체 예정 run의 17.6\%다.
+\hduration{}과 \hgoaltimes{}는 각각 60개 중 32개를 풀었다.
+Tomato에서는 각각 5개와 4개를, Cafe와 Prob Match Cellar에서는 두 설정 모두 10개씩 풀었다.
+\hptrpg{}는 Machine Shop과 Prob Match Cellar에서 각각 9개를 풀었다.
+Butler와 Barman에서는 탐색을 시작한 run 모두 목표에 도달하지 못했다.
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.14}
+\caption{12월 전체 계획 실험. 각 칸의 위는 seed 10개 중 성공한 run 수, 아래는 평균 Elapsed time per run(분:초)이다.}
+\label{tab:full}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrrr@{}}
+\toprule
+\rowcolor{TableHeader}
+휴리스틱 & Tomato & Butler & Barman & Cafe &
+\shortstack{Machine\\Shop} & \shortstack{Prob Match\\Cellar} & \shortstack{성공/\\탐색 시작} \\
+\midrule
+\hptrpg & \pair{0/10}{5:26} & \pair{0/10}{25:02} & U & U & \pair{9/10}{2:09} & \pair{9/10}{0:18} & 18/40 \\
+\hlandmark & \pair{0/10}{6:02} & \pair{0/10}{10:00} & \pair{0/10}{25:12} & E & \pair{3/10}{2:02} & \pair{8/10}{0:19} & 11/50 \\
+\hoptic & U & U & E & E & E & E & -- \\
+\hslack & \pair{0/10}{8:49} & \pair{0/10}{18:01} & U & U & \pair{0/10}{2:02} & \pair{9/10}{0:20} & 9/40 \\
+\hthreats & \pair{0/10}{8:54} & \pair{0/10}{13:06} & \pair{0/10}{25:13} & \pair{1/10}{18:51} & \pair{0/10}{2:12} & \pair{9/10}{0:20} & 10/60 \\
+\htil & U & U & E & E & E & E & -- \\
+\hmaxspan & \pair{2/10}{11:17} & \pair{0/10}{22:44} & \pair{0/10}{25:20} & \pair{10/10}{3:37} & \pair{4/10}{2:01} & \pair{9/10}{0:20} & 25/60 \\
+\hduration & \pair{5/10}{13:04} & \pair{0/10}{23:09} & \pair{0/10}{25:12} & \pair{10/10}{2:40} & \pair{7/10}{2:01} & \pair{10/10}{0:18} & 32/60 \\
+\hgoaltimes & \pair{4/10}{10:48} & \pair{0/10}{24:21} & \pair{0/10}{25:20} & \pair{10/10}{3:59} & \pair{8/10}{1:59} & \pair{10/10}{0:17} & 32/60 \\
+\hcontrol & U & U & E & E & E & E & -- \\
+\hproductslack & U & U & E & E & E & E & -- \\
+\hproductthreats & U & U & E & E & E & E & -- \\
+\hproducttil & U & U & E & E & E & E & -- \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright\footnotesize U는 전체 seed의 입력 미지원, E는 전체 seed의 실행 오류를 뜻한다.
+\end{table}
+
+탐색 실패 132개는 실행 가능한 root 후보가 0개인 상태에서 끝났다. 다른 101개는
+300 events에 도달했다. 입력 미지원 160개 중 120개는 Tomato와 Butler에서 자동 시작 이벤트를
+당시 참조 플래너의 입력에 그대로 전달할 수 없었던 경우다. 나머지 40개는 전체 goal
+deadline이 필요한 \hptrpg{}와 \hslack{}을 Barman과 Cafe에 적용한 경우다.
+
+실행 오류 250개 중 200개는 OPTIC 실행 파일, 40개는 COLIN-TRH 실행 파일을 사용할 수 없어서
+발생했다. 나머지 10개는 Cafe의 \hlandmark{}가 컵 지지 action의 종료 시각을 얻지 못한
+경우다. 따라서 세 OPTIC 결합 설정의 전체 계획 성능은 이 배치에서 측정하지 못했다.
+
+\begin{table}[H]
+\centering\small
+\caption{12월 전체 계획 실험의 종료 상태. 도메인별 예정 run 수는 130개다.}
+\label{tab:terminations}
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+\toprule
+\rowcolor{TableHeader}
+도메인 & 성공 & 탐색 실패 & 이벤트 상한 & 입력 미지원 & 실행 오류 \\
+\midrule
+Tomato & 11 & 59 & 0 & 60 & 0 \\
+Butler & 0 & 28 & 42 & 60 & 0 \\
+Barman & 0 & 0 & 50 & 20 & 60 \\
+Cafe & 31 & 0 & 9 & 20 & 70 \\
+Machine Shop & 31 & 39 & 0 & 0 & 60 \\
+Prob Match Cellar & 64 & 6 & 0 & 0 & 60 \\
+\midrule
+합계 & 137 & 132 & 101 & 160 & 250 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{11월 전체 계획 실험}
+11월에도 도메인별 \texttt{p1}을 seed 1--10으로 실행했다. Decision당 5초와
+rootInterval을 사용했고, 실행 이벤트 상한은 200개였다. 성공 353개, 탐색 실패 208개,
+이벤트 상한 도달 219개를 기록했다.
+\hproductslack{}은 44/60을 풀었으며, Tomato에서 목표를 달성한 유일한 설정이었다.
+Butler는 목표를 달성한 run이 없었다. 당시 Barman은 12월과 다른 벤치마크 버전이므로,
+두 배치의 차이에는 도메인 변경도 포함된다. 표~\ref{tab:historical}은 12월 표와 같은
+휴리스틱 이름을 사용한다. 배치별 구현 차이는 부록~\ref{app:heuristics}에 적었다.
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\caption{11월 전체 계획 실험. 각 도메인 열에 seed 10개 중 성공한 run 수를 표시했다.}
+\label{tab:historical}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrrr@{}}
+\toprule
+\rowcolor{TableHeader}
+휴리스틱 & Tomato & Butler & Barman & Cafe &
+\shortstack{Machine\\Shop} & \shortstack{Prob Match\\Cellar} & 합계 \\
+\midrule
+\hptrpg & 0 & 0 & 0 & 0 & 10 & 9 & 19/60 \\
+\hlandmark & 0 & 0 & 0 & 0 & 7 & 10 & 17/60 \\
+\hoptic & 0 & 0 & 10 & 10 & 8 & 9 & 37/60 \\
+\hslack & 0 & 0 & 0 & 0 & 7 & 8 & 15/60 \\
+\hthreats & 0 & 0 & 0 & 0 & 7 & 10 & 17/60 \\
+\htil & 0 & 0 & 0 & 0 & 9 & 8 & 17/60 \\
+\hmaxspan & 0 & 0 & 0 & 10 & 5 & 10 & 25/60 \\
+\hduration & 0 & 0 & 10 & 10 & 0 & 10 & 30/60 \\
+\hgoaltimes & 0 & 0 & 0 & 10 & 7 & 8 & 25/60 \\
+\hproductslack & 5 & 0 & 10 & 10 & 9 & 10 & 44/60 \\
+\hproductthreats & 0 & 0 & 10 & 10 & 9 & 9 & 38/60 \\
+\hproducttil & 0 & 0 & 10 & 10 & 9 & 9 & 38/60 \\
+\midrule
+\hwindow & 0 & 0 & 10 & 10 & 4 & 7 & 31/60 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright\footnotesize 11월 세 결합 설정의 첫 항은 \hwindow{}였다. \hwindow{} 단독 설정은 11월에만 실행했다. \hcontrol{}은 12월 표에 있다.
+\end{table}
+
+\subsection{고정 상태 실험}
+\hthreats{}, \hmaxspan{}, \hduration{}, \hgoaltimes{}는 60개 상황 모두에서
+action을 반환했다. 채점 대상 48개 기준으로 \hduration{}이 34점, \hmaxspan{}이 32점,
+\hgoaltimes{}가 31점이었다. 도메인별 최고 점수는 Tomato에서 \hthreats{} 5/9,
+Butler에서 \hptrpg{} 4/5, Barman과 Cafe에서 \hduration{} 7/10과 9/9,
+Machine Shop에서 \hgoaltimes{} 8/9였다. Prob Match Cellar에서는 여러 설정이 6/6을 기록했다.
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.14}
+\caption{고정 상태 실험의 action 반환 수와 탐색 시간. 각 칸의 위는 반환 수, 아래는 반환한 decision의 평균 탐색 시간(초)이다.}
+\label{tab:coverage}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrrr@{}}
+\toprule
+\rowcolor{TableHeader}
+휴리스틱 & Tomato & Butler & Barman & Cafe &
+\shortstack{Machine\\Shop} & \shortstack{Prob Match\\Cellar} & 합계 \\
+\midrule
+\hptrpg & \pair{10/10}{4.97} & \pair{10/10}{1.71} & \pair{0/10}{--} & \pair{0/10}{--} & \pair{10/10}{0.031} & \pair{10/10}{0.018} & \pair{40/60}{1.68} \\
+\hlandmark & \pair{10/10}{4.08} & \pair{10/10}{2.21} & \pair{10/10}{3.30} & \pair{8/10}{0.863} & \pair{10/10}{0.417} & \pair{10/10}{0.085} & \pair{58/60}{1.86} \\
+\hoptic & \pair{0/10}{--} & \pair{0/10}{--} & \pair{10/10}{11.69} & \pair{7/10}{3.81} & \pair{1/10}{8.14} & \pair{10/10}{1.27} & \pair{28/60}{5.87} \\
+\hslack & \pair{10/10}{3.24} & \pair{10/10}{1.84} & \pair{0/10}{--} & \pair{0/10}{--} & \pair{10/10}{0.295} & \pair{10/10}{0.058} & \pair{40/60}{1.36} \\
+\hthreats & \pair{10/10}{4.01} & \pair{10/10}{2.36} & \pair{10/10}{3.04} & \pair{10/10}{0.841} & \pair{10/10}{0.325} & \pair{10/10}{0.061} & \pair{60/60}{1.77} \\
+\htil & \pair{0/10}{--} & \pair{0/10}{--} & \pair{0/10}{--} & \pair{1/10}{0.715} & \pair{0/10}{--} & \pair{0/10}{--} & \pair{1/60}{0.715} \\
+\hmaxspan & \pair{10/10}{3.34} & \pair{10/10}{1.79} & \pair{10/10}{0.686} & \pair{10/10}{0.394} & \pair{10/10}{0.300} & \pair{10/10}{0.056} & \pair{60/60}{1.09} \\
+\hduration & \pair{10/10}{3.29} & \pair{10/10}{1.83} & \pair{10/10}{2.95} & \pair{10/10}{0.711} & \pair{10/10}{0.299} & \pair{10/10}{0.056} & \pair{60/60}{1.52} \\
+\hgoaltimes & \pair{10/10}{3.44} & \pair{10/10}{1.78} & \pair{10/10}{0.684} & \pair{10/10}{0.406} & \pair{10/10}{0.289} & \pair{10/10}{0.057} & \pair{60/60}{1.11} \\
+\hcontrol & \pair{0/10}{--} & \pair{0/10}{--} & \pair{10/10}{11.26} & \pair{7/10}{4.07} & \pair{1/10}{9.17} & \pair{10/10}{1.13} & \pair{28/60}{5.77} \\
+\hproductslack & \pair{0/10}{--} & \pair{0/10}{--} & \pair{0/10}{--} & \pair{0/10}{--} & \pair{1/10}{9.37} & \pair{10/10}{1.19} & \pair{11/60}{1.93} \\
+\hproductthreats & \pair{0/10}{--} & \pair{0/10}{--} & \pair{10/10}{13.82} & \pair{7/10}{4.67} & \pair{1/10}{9.32} & \pair{10/10}{1.24} & \pair{28/60}{6.88} \\
+\hproducttil & \pair{0/10}{--} & \pair{0/10}{--} & \pair{0/10}{--} & \pair{1/10}{0.759} & \pair{0/10}{--} & \pair{0/10}{--} & \pair{1/60}{0.759} \\
+\htilmod & \pair{2/10}{2.23} & \pair{0/10}{--} & \pair{10/10}{39.74} & \pair{10/10}{1.10} & \pair{7/10}{57.33} & \pair{10/10}{0.064} & \pair{39/60}{20.89} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.14}
+\caption{고정 상태에서 유리한 action을 선택한 횟수. 도메인 이름 아래 숫자는 채점 대상 수다. 시작 지연은 채점에서 허용한 action을 골랐지만 정해진 시각보다 늦게 시작한 횟수다.}
+\label{tab:quality}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrrrrr@{}}
+\toprule
+\rowcolor{TableHeader}
+휴리스틱 & \shortstack{Tomato\\9} & \shortstack{Butler\\5} &
+\shortstack{Barman\\10} & \shortstack{Cafe\\9} &
+\shortstack{Machine\\Shop (9)} & \shortstack{Prob Match\\Cellar (6)} & \shortstack{점수\\(48)} & \shortstack{반환\\(48)} & \shortstack{시작\\지연} \\
+\midrule
+\hptrpg & 1 & 4 & 0 & 0 & 7 & 6 & 18 & 29 & 0 \\
+\hlandmark & 2 & 1 & 2 & 4 & 5 & 4 & 18 & 46 & 0 \\
+\hoptic & 0 & 0 & 2 & 4 & 0 & 4 & 10 & 23 & 0 \\
+\hslack & 3 & 1 & 0 & 0 & 5 & 6 & 15 & 29 & 1 \\
+\hthreats & 5 & 1 & 6 & 5 & 6 & 6 & 29 & 48 & 1 \\
+\htil & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\hmaxspan & 4 & 3 & 5 & 7 & 7 & 6 & 32 & 48 & 0 \\
+\hduration & 3 & 3 & 7 & 9 & 6 & 6 & 34 & 48 & 0 \\
+\hgoaltimes & 2 & 2 & 6 & 7 & 8 & 6 & 31 & 48 & 0 \\
+\hcontrol & 0 & 0 & 2 & 4 & 0 & 4 & 10 & 23 & 0 \\
+\hproductslack & 0 & 0 & 0 & 0 & 0 & 5 & 5 & 7 & 0 \\
+\hproductthreats & 0 & 0 & 2 & 4 & 0 & 4 & 10 & 23 & 0 \\
+\hproducttil & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\htilmod & 1 & 0 & 4 & 5 & 6 & 6 & 22 & 32 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\htil{}은 1/60, \htilmod{}는 39/60에서 action을 반환했다.
+\htilmod{}가 action을 반환한 경우 중 24개는 C++ 탐색을 5초 이내에 마쳤다.
+나머지 21개 미반환 중 10개는 프로세스가 종료됐고, 11개는 응답 시간을 초과했다.
+두 설정이 모두 action을 반환한 경우는 후보가 하나였던 Cafe 10번뿐이다.
+반환한 상황과 worker 수가 서로 다르므로 각 평균에는 서로 다른 실행 조건이 반영돼 있다.
+여기서 5초 이내 종료 건수는 128 MCTS iterations로 실행한 결과를 기준으로 집계했다.

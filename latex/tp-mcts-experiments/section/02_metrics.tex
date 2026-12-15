@@ -1,0 +1,46 @@
+\section{평가 지표}
+\label{sec:metrics}
+전체 계획 실험은 여러 번의 decision을 거쳐 최종 목표에 도달했는지 측정한다.
+고정 상태 실험은 주어진 상황에서 action을 반환했는지, 반환한 action과 시각이 해당 업무를
+진행하기에 유리했는지 측정한다.
+
+\subsection{전체 계획의 성공률과 계산량}
+실제 실행에서 목표 상태에 도달하면 성공으로 집계했다. 탐색 실패, 실행 이벤트 상한 도달,
+입력 미지원, 실행 오류는 각각 따로 셌다. 성공률은 탐색을 시작한 run을 분모로 계산하며,
+전체 예정 run을 분모로 한 비율도 함께 제시한다. Elapsed time per run은 탐색을 시작한 run의
+실제 경과 시간을 평균한 값이다. 탐색 실패나 이벤트 상한으로 끝난 run도 평균에 포함한다.
+
+MCTS iteration 한 번은 root에서 샘플링한 경로 하나를 따라가서 return을 트리에
+반영하는 과정이다. State expansion은 새로운 state node를 추가한 횟수다.
+MCTS iterations per decision은 전체 iteration 수를 실제로 탐색한 decision 수로 나눈 값이다.
+Time per MCTS iteration은 전체 탐색 시간을 전체 iteration 수로 나눈 값이며,
+트리 탐색, 전이 샘플링, STN 처리, 휴리스틱 평가에 걸린 시간을 모두 포함한다.
+
+\subsection{고정 상태에서의 action 반환과 채점}
+60개 상황에서 action을 반환한 건수를 셌다. 평균 탐색 시간은 action을 반환한 decision의
+C++ 탐색 시간으로 계산했다. 탐색 전의 별도 root 평가 시간은 평균에서 제외했다.
+로그를 검토한 뒤 상황별로 채점 기준을 정했다. 다음 작업을 진행하는 action을 고르고,
+시각 조건이 있는 경우 그 조건도 충족하면 1점이다. 후보가 여러 개의 선행 업무를 독립적으로
+진행할 수 있다면 해당 후보를 모두 인정했다. 다른 action을 고르거나, 너무 늦게 시작하거나,
+action을 반환하지 않으면 0점이다.
+
+후보가 하나뿐인 6개와 다음 action의 우열을 판단하려면 후속 경로를 비교해야 하는 6개를
+채점에서 제외했다. 표~\ref{tab:quality}는 남은 48개 상황에서 얻은 점수와 action 반환 수를
+함께 보여 준다. 점수는 해당 상황의 다음 decision에 대한 판정이다.
+
+\subsection{Leaf score에서 action과 실행 시각까지}
+각 MCTS iteration은 평가할 leaf node 또는 terminal state에 도달한다.
+Root action \(a\)를 방문해 얻은 return 수를 \(N_a\), \(i\)번째 방문의 할인 후 return을
+\(R_i\)로 둔다. 해당 방문에서 첫 root 이벤트를 실행할 수 있는 시각 구간은 \(I_i\)다.
+두 값을 아래 식으로 비교한다 \cite{tpmcts2025}.
+\[
+  \bar R(a)=\frac{1}{N_a}\sum_{i=1}^{N_a} R_i,
+  \qquad
+  Q_{\mathrm{RI}}(a)=\frac{1}{N_a}
+     \max_t\sum_{i=1}^{N_a}\mathbf{1}\{t\in I_i\}R_i.
+\]
+\(\bar R(a)\)는 모든 방문의 할인 후 return을 평균한다. RootInterval은 시각 \(t\)마다
+그 시각에 실행할 수 있는 방문의 return을 더하고, 합이 최대인 시각을 찾는다.
+이때도 분모는 전체 방문 수 \(N_a\)다. 최종 decision은 점수가 가장 높은 action과
+그 action의 최대 점수가 처음 나타나는 시각 \((a^\star,t^\star)\)을 고른다.
+첫 leaf의 진단용 평가는 decision을 결정하는 MCTS iteration과 별도로 기록했다.

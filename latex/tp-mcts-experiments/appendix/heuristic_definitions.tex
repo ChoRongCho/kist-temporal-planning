@@ -1,0 +1,71 @@
+\section{휴리스틱 정의}
+\label{app:heuristics}
+아래 이름을 모든 결과표에서 공통으로 사용한다. Leaf state와 그 STN을 묶어 \(x\)로 두고,
+현재 model time을 \(t_0\), 목표 fact의 집합을 \(G\), 목표 \(g\)의 예상 최초 도달 시각을
+\(t_g(x)\)로 둔다. 역수 변환을 사용하는 설정은 음이 아닌 비용 \(h\)를
+\(s(h)=1/(1+h)\)로 바꾼다. 표에는 각 휴리스틱의 계산과 TP-MCTS에 적용하면서 정한
+입력을 함께 적었다.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.70\linewidth}@{}}
+\caption{12월 실험의 휴리스틱과 leaf 평가}\label{tab:definitions}\\
+\toprule
+\rowcolor{TableHeader}
+휴리스틱 & 정의 \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{TableHeader}
+휴리스틱 & 정의 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\hptrpg{} &
+Probabilistic Temporal Relaxed Planning Graph. 확률적 행동 결과를 샘플링하면서 완화
+그래프를 확장한다. 전체 목표가 처음 성립하는 예상 시각 \(t\)가 전체 goal deadline \(D\)를
+넘으면 0점을 준다. \(0<t\le D\)에서는
+\(\sigma(1-\tfrac12\log(t/(D+1-t)))\)를 사용한다. 여기서 \(\sigma\)는 sigmoid 함수다.
+\cite{tpmcts2025} \\
+\hlandmark{} &
+모든 유효한 계획에서 필요하다고 추론한 fact 및 이벤트의 시간 제약에서 완료까지 남은 시간을
+추정한다. \cite{landmarks2015} \\
+\hoptic{} &
+Leaf를 PDDL로 표현해 OPTIC 참조 평가기를 호출한다. 추출한 완화 계획의 action endpoint 수를
+비용으로 사용한다. \cite{optic2012} \\
+\hslack{} &
+Deadline \(D_g\)가 있는 각 목표에 대해 남은 여유를 계산하고 최솟값
+\(\min_g(D_g-t_g(x))\)을 구한다. 여유가 큰 상태에 높은 점수를 준다. \cite{sapa2001} \\
+\hthreats{} &
+Action을 일정에 추가했을 때 지연이 slack을 초과하는 후속 action을 센다.
+TP-MCTS의 leaf에서는 목표까지 추출한 완화 계획을 기준 일정으로 사용한다. \cite{lpg2005} \\
+\htil{} &
+TIL의 정확한 발생 시각을 완화한 문제의 계획을 찾은 뒤, 원래 TIL 시각을 복원하는 데 필요한
+duration 조정량을 계산한다. 12월에는 COLIN-TRH를 호출했다. \cite{til2018} \\
+\hmaxspan{} &
+목표별 예상 최초 도달 시각 중 가장 늦은 시각까지 걸리는 시간
+\(\max_{g\in G}(t_g(x)-t_0)\)을 계산한다. \cite{sapa2001} \\
+\hduration{} &
+완화 계획을 추출한 뒤 그 계획에서 선택한 각 action occurrence의 duration을 한 번씩 더한다.
+\cite{sapa2001} \\
+\hgoaltimes{} &
+Sapa의 목표 도달 시각을 이용한 프로젝트 변형이다.
+현재부터 각 목표에 처음 도달할 때까지 걸리는 시간을 합산한다. \cite{sapa2001} \\
+\hcontrol{} &
+\hoptic{} 평가기를 사용하는 실험 대조군이다. \\
+\hproductslack{} &
+\hoptic{} 점수와 \hslack{} 점수를 곱한다. \\
+\hproductthreats{} &
+\hoptic{} 점수와 \hthreats{} 점수를 곱한다. \\
+\hproducttil{} &
+\hoptic{} 점수와 \htil{} 점수를 곱한다. \\
+\htilmod{} &
+\htil{}에 기반한 프로젝트 C++ 평가기다. 현재 leaf와 진행 중인 action을 직접 받아
+필요한 duration 조정량을 추정한다. \cite{til2018} \\
+\end{longtable}
+
+\subsection{11월 실험의 구현 차이}
+11월과 12월 결과표의 공통 휴리스틱 이름은 대응하는 설정을 가리킨다. 두 실험은 당시
+버전의 평가기를 사용했다. 11월에만 실행한 \hwindow{}는 TIL이 정한 fact 유효 구간을
+반영해 추출한 완화 계획의 endpoint 수를 센다. 11월의 \hproductslack{},
+\hproductthreats{}, \hproducttil{}은 이 \hwindow{} 점수를 첫 항으로 사용했다.
+12월의 세 결합 설정은 \hoptic{} 점수를 첫 항으로 사용했다.
