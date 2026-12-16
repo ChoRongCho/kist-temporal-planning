@@ -1,0 +1,65 @@
+\section{Temporal Merge-and-Shrink Abstractions}
+\label{sec:temporal-merge-and-shrink}
+Brand\~ao et al. compute a lower bound on goal makespan by abstracting a
+classical surrogate of a temporal planning task. Their method precomputes
+formulas in timing variables and evaluates them during search. This lets
+a single abstraction represent states with different temporal commitments
+\cite{brandao2026temporalmas}.
+
+\subsection{Classical surrogate and temporal formulas}
+The surrogate retains propositional effects, including deletes. An
+execution variable links the start and end of an action that cannot be
+compressed into a single classical action. Merge synchronizes transitions
+carrying the same action label, and h-preserving shrink groups states that
+share their goal-makespan formula. An abstraction can omit variables
+while preserving the corresponding concrete paths.
+
+Let \(G_\Theta\) be the goal states of an abstraction \(\Theta\) and let
+\(E_\Theta\) be its labeled transitions. For a variable \(v\), \(u_v\)
+is the earliest time its current value can be used, and \(c_v\) is the
+earliest time that value can be changed. For an edge labeled \(a\), the
+substitution \(S_a\) maps the successor's timing variables to expressions
+over the predecessor's timing variables. It uses the earliest endpoint
+allowed by the retained preconditions, effects, and execution variables.
+For a projected goal state \(q\), the function \(B_q\) is the maximum
+\(u_v\) over its goal variables. Let \(F_q\) denote the current makespan
+formula for state \(q\), and \(\mathcal{Q}\) the backward propagation queue.
+The operation \(\operatorname{Simplify}\) removes alternatives dominated
+by another max expression.
+
+\begin{pseudocode}{Backward propagation of goal-makespan formulas}{alg:temporal-merge-and-shrink}
+\Require Abstraction \(\Theta\), goal states \(G_\Theta\), edges \(E_\Theta\), substitutions \(S_a\)
+\Ensure Goal-makespan formulas \(F_q\) for the abstract states
+\State \(F_q\gets B_q\) if \(q\in G_\Theta\), and \(F_q\gets\infty\) otherwise
+\State \(\mathcal{Q}\gets G_\Theta\)
+\While{\(\mathcal{Q}\ne\emptyset\)}
+    \State \(q'\gets\operatorname{Pop}(\mathcal{Q})\)
+    \For{\((q,a,q')\in E_\Theta\)}
+        \State \(F\gets\operatorname{Simplify}(\min\{F_q,F_{q'}\circ S_a\})\)
+        \If{\(F\ne F_q\)}
+            \State \(F_q\gets F\)
+            \State \(\operatorname{Push}(\mathcal{Q},q)\)
+        \EndIf
+    \EndFor
+\EndWhile
+\State \Return \((F_q)_q\)
+\end{pseudocode}
+
+\subsection{TP-MCTS leaf input and score}
+The evaluator uses the grounded endpoints and execution variables of
+the TP-MCTS model. It keeps starts and ends separate, projects variables
+in causal order from each goal, and uses bounded h-preserving abstractions.
+Each leaf samples a deterministic continuation model. Formulas are computed
+the first time a surrogate is encountered and reused when its topology and
+timing constants match. The observed state and pending action bounds
+supply the input to the formulas.
+
+Let \(t_0\) be the leaf's model time, and let \(T_\Theta\) be the absolute
+goal time obtained by evaluating the applicable formula. We take a
+maximum over the computed bounds for remaining goals. For an applicable
+deadline \(D_g\), an earliest-time bound above \(D_g\) yields zero score
+for the sampled scenario. This includes a deadline inferred from a timed
+precondition when every achiever has a finite upper bound on its effect
+time. Otherwise, the raw cost is the remaining makespan bound
+\(h=\max_\Theta(T_\Theta-t_0)\), and TP-MCTS uses \(1/(1+h)\).
+Scenario-wise unsolvability concerns the sampled continuation model.

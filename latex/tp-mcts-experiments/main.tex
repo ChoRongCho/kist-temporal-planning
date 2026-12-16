@@ -46,22 +46,23 @@
 \newcommand{\hproductthreats}{Length \(\times\) Threats}
 \newcommand{\hproducttil}{Length \(\times\) TIL-Relaxed}
 \newcommand{\htilmod}{TIL-Relaxed-mod}
+\newcommand{\hmas}{Temporal Merge-and-Shrink}
 \newcommand{\hwindow}{Window-Aware Length}
 
 \title{TP-MCTS 휴리스틱 비교 실험\\[3pt]
   \large 전체 계획 실행과 고정 상태에서의 action 선택}
 \author{}
-\date{2026년 12월 15일}
+\date{2026년 12월 16일}
 
 \begin{document}
 \maketitle
 \begin{abstract}
 확률적 행동 효과가 있는 완전관측 시간계획 도메인 6개에서 TP-MCTS 휴리스틱을 두 가지 방법으로 비교했다.
 12월 전체 계획 실험에서는 초기 상태부터 action을 실행했다. 전체 780개 run 중 370개가 탐색을 시작했고,
-137개가 목표를 달성했다. 고정 상태 실험에서는 같은 60개 상황에서 14개 설정이 각각 다음 action 하나를 골랐다.
+137개가 목표를 달성했다. 고정 상태 실험에서는 같은 60개 상황에서 15개 설정의 다음 action을 비교했다.
 \hduration{}은 채점 대상 48개 상황 중 34개에서 유리한 action을 골랐고, 전체 계획에서는 60개 중 32개를 풀었다.
 Butler에서는 단일 decision의 최고 점수가 4/5였으나, 탐색을 시작한 전체 계획 70개는 모두 목표에 도달하지 못했다.
-이 보고서는 각 도메인의 시간 제약, 60개 상황의 채점 기준, 실험별 실행 결과를 함께 제시한다.
+\hmas{}는 60개 상황 모두에서 action을 반환했고, 그중 24개에서 유리한 선택이 확인됐다.
 \end{abstract}
 \tableofcontents
 
@@ -73,5 +74,6 @@ Butler에서는 단일 decision의 최고 점수가 4/5였으나, 탐색을 시�
 \appendix
 \input{appendix/heuristic_definitions}
 \input{appendix/fixed_state_cases}
+\input{appendix/fixed_state_grading}
 \input{references}
 \end{document}

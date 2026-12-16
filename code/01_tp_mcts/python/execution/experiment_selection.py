@@ -9,7 +9,7 @@ BASELINES = ("ptrpg", "temporal_landmark", "optic", "sapa_min_slack", "lpg_time_
              "til_relaxed", "sapa_maxspan", "sapa_sumduration")
 VARIANTS = tuple(COMPONENTS)
 STANDARD_HEURISTICS = BASELINES + VARIANTS
-PDDL_HEURISTICS = STANDARD_HEURISTICS + ("til_relaxed_mod",)
+PDDL_HEURISTICS = STANDARD_HEURISTICS + ("til_relaxed_mod", "temporal_merge_and_shrink")
 LEGACY_HEURISTICS = (
     "temporal_landmark", "optic", "sapa_min_slack", "lpg_time_threats", "til_relaxed",
     "sapa_maxspan", "sapa_sumspan", "window_work", "duration_work", "work_slack", "work_threats", "work_til",

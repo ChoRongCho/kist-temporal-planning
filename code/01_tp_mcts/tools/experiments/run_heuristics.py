@@ -36,6 +36,7 @@ def show_heuristics():
               ("Sum of Sapa goal reach times" if key.endswith("time_sum") else "OPTIC on the same timed input (duplicate control)"))
     print("all = 위 13개. paper = 위 8개. 과거 결과 재현은 legacy 또는 개별 legacy: 이름으로 지정합니다.")
     print("til_relaxed_mod                      Native TIL-Relaxed 별도 구현 (이름을 직접 지정)")
+    print("temporal_merge_and_shrink            Temporal Merge-and-Shrink (15번, 이름을 직접 지정)")
     print("Minimum Slack은 목표 deadline이 필요합니다.")
     print("PTRPG는 유한한 평가 deadline이 필요합니다.")
 

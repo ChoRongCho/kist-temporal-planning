@@ -45,7 +45,8 @@ class GraphEvent:
     invariant: frozenset
 
 
-def graph_input(task, ops, calendar, now, request, history=None, observed_ends=None, order=None):
+def graph_input(task, ops, calendar, now, request, history=None, observed_ends=None, order=None,
+                precedence_gap=None):
     # landmark 계산은 이미 발생한 event를 지원 근거로 사용할 수 있다.
     # LPG는 현재 leaf의 시각을 기준으로 남은 계획의 action 삽입을 평가한다.
     origin = now if history is None else 0
@@ -120,7 +121,8 @@ def graph_input(task, ops, calendar, now, request, history=None, observed_ends=N
             windows[literal]=intervals
     # 결정론적 휴리스틱 그래프는 인과 순서를 양의 시간 간격으로 표현한다.
     # 실행 STN의 동시각 endpoint 허용 규칙과는 별도의 계산이다.
-    precedence_gap = max(task.gap, PDDL_ENDPOINT_SEPARATION)
+    if precedence_gap is None:
+        precedence_gap = max(task.gap, PDDL_ENDPOINT_SEPARATION)
     fields=[str(2*fact_count),str(float(precedence_gap)),str(float(leaf_time))]
     def values(lits):
         encoded=literal_ids(lits, order)
@@ -192,7 +194,8 @@ class PaperLeaf:
             else:
                 graph = graph_input(task, actions, calendar, now, leaf,
                                     past if part == 'temporal_landmark' else None,
-                                    observed, order[0] if order else None)
+                                    observed, order[0] if order else None,
+                                    precedence_gap=task.gap if part == 'temporal_merge_and_shrink' else None)
             # 입력은 Python에서 구성하고 raw cost 계산은 C++에 요청한다.
             result = self.native.request(f'LEAF_COST {part} {graph}\n', deadline)['leaf_cost']
             components[part] = None if result == 'dead_end' else float(result)

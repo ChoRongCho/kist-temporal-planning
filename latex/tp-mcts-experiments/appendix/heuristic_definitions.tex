@@ -61,6 +61,10 @@ Sapa의 목표 도달 시각을 이용한 프로젝트 변형이다.
 \htilmod{} &
 \htil{}에 기반한 프로젝트 C++ 평가기다. 현재 leaf와 진행 중인 action을 직접 받아
 필요한 duration 조정량을 추정한다. \cite{til2018} \\
+\hmas{} &
+샘플링한 후속 모델에서 temporal surrogate를 구성한다. 추상 상태의 goal-makespan 식에
+leaf의 시각 정보를 대입해 남은 makespan의 하한 \(h\)를 구하고 \(1/(1+h)\)로 변환한다.
+고정 상태 60개에서 평가했다. \cite{brandao2026temporalmas} \\
 \end{longtable}
 
 \subsection{11월 실험의 구현 차이}

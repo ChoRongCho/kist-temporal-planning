@@ -112,7 +112,11 @@ Butler는 목표를 달성한 run이 없었다. 당시 Barman은 12월과 다른
 \end{table}
 
 \subsection{고정 상태 실험}
-\hthreats{}, \hmaxspan{}, \hduration{}, \hgoaltimes{}는 60개 상황 모두에서
+15개 휴리스틱을 같은 60개 상황에서 비교했다. 표~\ref{tab:coverage}는 action 반환 수와 탐색 시간을,
+표~\ref{tab:favorable-returned}는 반환한 action 가운데 유리하다고 판정한 수를 보여 준다.
+예를 들어 Tomato에서 \hmas{}의 4/10은 action을 반환한 10개 중 4개에서 유리한 선택이 확인됐다는 뜻이다.
+채점 대상 48개로 한정한 상세 결과는 부록~\ref{app:quality}에 제시한다.
+\hthreats{}, \hmaxspan{}, \hduration{}, \hgoaltimes{}, \hmas{}는 60개 상황 모두에서
 action을 반환했다. 채점 대상 48개 기준으로 \hduration{}이 34점, \hmaxspan{}이 32점,
 \hgoaltimes{}가 31점이었다. 도메인별 최고 점수는 Tomato에서 \hthreats{} 5/9,
 Butler에서 \hptrpg{} 4/5, Barman과 Cafe에서 \hduration{} 7/10과 9/9,
@@ -144,6 +148,7 @@ Machine Shop에서 \hgoaltimes{} 8/9였다. Prob Match Cellar에서는 여러 �
 \hproductthreats & \pair{0/10}{--} & \pair{0/10}{--} & \pair{10/10}{13.82} & \pair{7/10}{4.67} & \pair{1/10}{9.32} & \pair{10/10}{1.24} & \pair{28/60}{6.88} \\
 \hproducttil & \pair{0/10}{--} & \pair{0/10}{--} & \pair{0/10}{--} & \pair{1/10}{0.759} & \pair{0/10}{--} & \pair{0/10}{--} & \pair{1/60}{0.759} \\
 \htilmod & \pair{2/10}{2.23} & \pair{0/10}{--} & \pair{10/10}{39.74} & \pair{10/10}{1.10} & \pair{7/10}{57.33} & \pair{10/10}{0.064} & \pair{39/60}{20.89} \\
+\hmas & \pair{10/10}{35.57} & \pair{10/10}{23.45} & \pair{10/10}{1.70} & \pair{10/10}{3.74} & \pair{10/10}{4.43} & \pair{10/10}{0.879} & \pair{60/60}{11.63} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -153,31 +158,34 @@ Machine Shop에서 \hgoaltimes{} 8/9였다. Prob Match Cellar에서는 여러 �
 \centering\small
 \setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.14}
-\caption{고정 상태에서 유리한 action을 선택한 횟수. 도메인 이름 아래 숫자는 채점 대상 수다. 시작 지연은 채점에서 허용한 action을 골랐지만 정해진 시각보다 늦게 시작한 횟수다.}
-\label{tab:quality}
-\begin{tabularx}{\linewidth}{@{}Yrrrrrrrrr@{}}
+\caption{유리한 선택 수 / action 반환 수. 각 도메인에서 10개 상황을 실행했다.}
+\label{tab:favorable-returned}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrrr@{}}
 \toprule
 \rowcolor{TableHeader}
-휴리스틱 & \shortstack{Tomato\\9} & \shortstack{Butler\\5} &
-\shortstack{Barman\\10} & \shortstack{Cafe\\9} &
-\shortstack{Machine\\Shop (9)} & \shortstack{Prob Match\\Cellar (6)} & \shortstack{점수\\(48)} & \shortstack{반환\\(48)} & \shortstack{시작\\지연} \\
+휴리스틱 & Tomato & Butler & Barman & Cafe &
+\shortstack{Machine\\Shop} & \shortstack{Prob Match\\Cellar} & 합계 \\
 \midrule
-\hptrpg & 1 & 4 & 0 & 0 & 7 & 6 & 18 & 29 & 0 \\
-\hlandmark & 2 & 1 & 2 & 4 & 5 & 4 & 18 & 46 & 0 \\
-\hoptic & 0 & 0 & 2 & 4 & 0 & 4 & 10 & 23 & 0 \\
-\hslack & 3 & 1 & 0 & 0 & 5 & 6 & 15 & 29 & 1 \\
-\hthreats & 5 & 1 & 6 & 5 & 6 & 6 & 29 & 48 & 1 \\
-\htil & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
-\hmaxspan & 4 & 3 & 5 & 7 & 7 & 6 & 32 & 48 & 0 \\
-\hduration & 3 & 3 & 7 & 9 & 6 & 6 & 34 & 48 & 0 \\
-\hgoaltimes & 2 & 2 & 6 & 7 & 8 & 6 & 31 & 48 & 0 \\
-\hcontrol & 0 & 0 & 2 & 4 & 0 & 4 & 10 & 23 & 0 \\
-\hproductslack & 0 & 0 & 0 & 0 & 0 & 5 & 5 & 7 & 0 \\
-\hproductthreats & 0 & 0 & 2 & 4 & 0 & 4 & 10 & 23 & 0 \\
-\hproducttil & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
-\htilmod & 1 & 0 & 4 & 5 & 6 & 6 & 22 & 32 & 0 \\
+\hptrpg & 1/10 & 4/10 & -- & -- & 7/10 & 6/10 & 18/40 \\
+\hlandmark & 2/10 & 1/10 & 2/10 & 4/8 & 5/10 & 4/10 & 18/58 \\
+\hoptic & -- & -- & 2/10 & 4/7 & 0/1 & 4/10 & 10/28 \\
+\hslack & 3/10 & 1/10 & -- & -- & 5/10 & 6/10 & 15/40 \\
+\hthreats & 5/10 & 1/10 & 6/10 & 5/10 & 6/10 & 6/10 & 29/60 \\
+\htil & -- & -- & -- & 0/1 & -- & -- & 0/1 \\
+\hmaxspan & 4/10 & 3/10 & 5/10 & 7/10 & 7/10 & 6/10 & 32/60 \\
+\hduration & 3/10 & 3/10 & 7/10 & 9/10 & 6/10 & 6/10 & 34/60 \\
+\hgoaltimes & 2/10 & 2/10 & 6/10 & 7/10 & 8/10 & 6/10 & 31/60 \\
+\hcontrol & -- & -- & 2/10 & 4/7 & 0/1 & 4/10 & 10/28 \\
+\hproductslack & -- & -- & -- & -- & 0/1 & 5/10 & 5/11 \\
+\hproductthreats & -- & -- & 2/10 & 4/7 & 0/1 & 4/10 & 10/28 \\
+\hproducttil & -- & -- & -- & 0/1 & -- & -- & 0/1 \\
+\htilmod & 1/2 & -- & 4/10 & 5/10 & 6/7 & 6/10 & 22/39 \\
+\hmas & 4/10 & 1/10 & 2/10 & 5/10 & 6/10 & 6/10 & 24/60 \\
 \bottomrule
 \end{tabularx}
+\par\smallskip\raggedright\footnotesize
+반환 수에는 후보가 하나뿐이거나 후속 경로를 평가해야 우열을 판단할 수 있는 상황도 포함된다.
+해당 상황에는 점수를 부여하지 않았다. `--'는 action을 반환한 상황이 없음을 뜻한다.
 \end{table}
 
 \htil{}은 1/60, \htilmod{}는 39/60에서 action을 반환했다.
@@ -186,3 +194,43 @@ Machine Shop에서 \hgoaltimes{} 8/9였다. Prob Match Cellar에서는 여러 �
 두 설정이 모두 action을 반환한 경우는 후보가 하나였던 Cafe 10번뿐이다.
 반환한 상황과 worker 수가 서로 다르므로 각 평균에는 서로 다른 실행 조건이 반영돼 있다.
 여기서 5초 이내 종료 건수는 128 MCTS iterations로 실행한 결과를 기준으로 집계했다.
+
+\subsection{Temporal Merge-and-Shrink의 Tomato와 Butler 선택 사례}
+\label{sec:mas-cases}
+\hmas{}는 action을 반환한 60개 상황 중 24개에서 유리한 선택으로 판정됐다.
+Tomato에서는 \hmaxspan{}과 같이 10개 중 4개였다. Butler에서는 10개 중 1개로,
+\hptrpg{}의 10개 중 4개보다 적었다. 탐색 시간은 Tomato에서 평균 35.57초, Butler에서
+23.45초였다. 표~\ref{tab:coverage}의 시간에는 배치별 하드웨어와 실행기 환경의 차이가 포함된다.
+표~\ref{tab:mas-cases}는 60개 상황 중 두 도메인의 6번 상황에서 고른 action과
+부록~\ref{app:cases}의 채점 기준을 보여 준다.
+
+\begin{table}[H]
+\centering\small
+\caption{\hmas{}로 실행한 두 decision. 시각은 각 인스턴스의 model time이다.}
+\label{tab:mas-cases}
+\begin{tabularx}{\linewidth}{@{}lYYrr@{}}
+\toprule
+\rowcolor{TableHeader}
+상황 & 선택한 action & 채점 기준 & 탐색(초) & 점수 \\
+\midrule
+Tomato 6 & 570초에 바구니 내리기 & 같은 줄의 \texttt{t02} 또는 \texttt{t03} 숙성 검사 & 43.43 & 0/1 \\
+Butler 6 & 14,340초에 주방에서 침실로 이동 & 13,110초까지 주방에서 현관 방향으로 출발 & 19.92 & 0/1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Tomato.}
+바구니 내리기의 평균 root return은 \(7.645\times10^{-4}\)였다.
+\texttt{t02}와 \texttt{t03} 검사는 각각 \(3.515\times10^{-5}\),
+\(3.449\times10^{-5}\)였다. 바구니 내리기에서 시작한 한 경로는 벌통 닫기가
+허용되는 12,600초의 TIL까지 처리했다. 이 leaf에서 추정한 남은 makespan은 55초였고,
+그 leaf의 할인 후 return 하나가 선택 시각 570초에 모인 return 합의 95.5\%를 차지했다.
+Leaf score 식 \(1/(1+h)\)에서 \(h\)는 해당 leaf의 시각부터 남은 makespan이다.
+Root 시각부터 그 leaf까지 흐른 model time은 이 식에 들어가지 않는다.
+
+\paragraph{Butler.}
+침실 이동과 현관 이동의 첫 leaf score는 둘 다 \(4.786\times10^{-5}\)였다.
+전체 방문의 평균 root return은 침실 이동이 \(8.117\times10^{-5}\),
+현관 이동이 \(5.103\times10^{-5}\)였다. rootInterval을 적용한 뒤에도
+두 후보의 순위는 같았다. 현관 이동 후보가 받은 최적 시작 시각은 14,370초로,
+오전 결제를 위한 출발 한계 13,110초보다 1,260초 늦었다.

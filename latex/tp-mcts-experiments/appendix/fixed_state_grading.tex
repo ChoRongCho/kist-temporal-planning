@@ -1,0 +1,36 @@
+\section{고정 상태 실험의 상세 채점}
+\label{app:quality}
+전체 60개 상황 중 채점 기준을 적용할 수 있었던 48개에 대한 도메인별 점수와 반환 수를 제시한다.
+표~\ref{tab:favorable-returned}는 모든 반환을 분모에 포함하며, 이 부록은 채점 대상에서의 반환과 시작 지연을 집계한다.
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.14}
+\caption{채점 대상 48개 상황의 상세 결과. 도메인 이름 아래 숫자는 채점 대상 수다. 시작 지연은 채점에서 허용한 action을 골랐지만 정해진 시각보다 늦게 시작한 횟수다.}
+\label{tab:quality}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrrrrr@{}}
+\toprule
+\rowcolor{TableHeader}
+휴리스틱 & \shortstack{Tomato\\9} & \shortstack{Butler\\5} &
+\shortstack{Barman\\10} & \shortstack{Cafe\\9} &
+\shortstack{Machine\\Shop (9)} & \shortstack{Prob Match\\Cellar (6)} & \shortstack{점수\\(48)} & \shortstack{반환\\(48)} & \shortstack{시작\\지연} \\
+\midrule
+\hptrpg & 1 & 4 & 0 & 0 & 7 & 6 & 18 & 29 & 0 \\
+\hlandmark & 2 & 1 & 2 & 4 & 5 & 4 & 18 & 46 & 0 \\
+\hoptic & 0 & 0 & 2 & 4 & 0 & 4 & 10 & 23 & 0 \\
+\hslack & 3 & 1 & 0 & 0 & 5 & 6 & 15 & 29 & 1 \\
+\hthreats & 5 & 1 & 6 & 5 & 6 & 6 & 29 & 48 & 1 \\
+\htil & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\hmaxspan & 4 & 3 & 5 & 7 & 7 & 6 & 32 & 48 & 0 \\
+\hduration & 3 & 3 & 7 & 9 & 6 & 6 & 34 & 48 & 0 \\
+\hgoaltimes & 2 & 2 & 6 & 7 & 8 & 6 & 31 & 48 & 0 \\
+\hcontrol & 0 & 0 & 2 & 4 & 0 & 4 & 10 & 23 & 0 \\
+\hproductslack & 0 & 0 & 0 & 0 & 0 & 5 & 5 & 7 & 0 \\
+\hproductthreats & 0 & 0 & 2 & 4 & 0 & 4 & 10 & 23 & 0 \\
+\hproducttil & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\htilmod & 1 & 0 & 4 & 5 & 6 & 6 & 22 & 32 & 0 \\
+\hmas & 4 & 1 & 2 & 5 & 6 & 6 & 24 & 48 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}

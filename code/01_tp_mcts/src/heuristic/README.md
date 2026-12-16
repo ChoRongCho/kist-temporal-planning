@@ -18,6 +18,7 @@
 | `variant:optic_length_x_lpg_threats` | [12_optic_length_x_lpg_threats.cc](12_optic_length_x_lpg_threats.cc) | OPTIC score × LPG-td Time Threats score |
 | `variant:optic_length_x_til_relaxed` | [13_optic_length_x_til_relaxed.cc](13_optic_length_x_til_relaxed.cc) | OPTIC score × TIL-Relaxed score |
 | `til_relaxed_mod` | [14_til_relaxed_mod.cc](14_til_relaxed_mod.cc) | 현재 leaf와 진행 중인 행동을 입력으로 받아 TIL-Relaxed 계산을 자체 수행한다. |
+| `temporal_merge_and_shrink` | [15_temporal_merge_and_shrink.cc](15_temporal_merge_and_shrink.cc) | 실행 변수를 둔 surrogate를 merge-and-shrink하고, 추상 상태의 goal-makespan 식에 leaf의 시각을 대입한다. |
 
 ## 구현 구조
 
@@ -36,3 +37,16 @@
 ## 과거 실험 재현
 
 `mdp all`은 기존 01–13번을 선택한다. [src/legacy_heuristics/](../legacy_heuristics/)는 과거 실험을 다시 실행할 수 있도록 빌드에 포함한다. 명시적으로 `legacy:optic` 같은 ID를 선택하면 그때 이 구현을 쓴다. `mdp legacy`는 과거 구현 12개와 PTRPG를 선택한다. [실행 목록](../../python/execution/experiment_selection.py)
+
+## Temporal Merge-and-Shrink 실행
+
+```bash
+./run/run_debug_60.sh --benchmarks 1 2 --cases 1 6 --heuristics temporal_merge_and_shrink
+./run/run_mdp.sh --heuristics temporal_merge_and_shrink
+```
+
+Brandão 등의 논문 §§4.1–4.4에 따라 변수를 투영한 transition graph를 같은 action label에서 동기화해 병합한다. `use`와 `chg`에 대한 max 식을 목표에서 역전파하고, 한 상태에서 여러 경로가 나온 경우 지배되는 식을 제거한다. 같은 목표 여부와 같은 식을 가진 상태를 합치는 h-preserving shrinking을 적용한다. 각 목표에서 인과 관계를 따라 작은 abstraction을 구성하고 하한 중 최댓값으로 남은 makespan을 구한다. 입력 topology와 시간 상수가 같은 leaf는 컴파일한 식을 재사용한다. [논문](https://doi.org/10.1613/jair.1.18212)
+
+TP-MCTS 어댑터는 leaf마다 미래 outcome을 샘플링하고, 컴파일된 endpoint의 실행 변수와 STN 시각을 전달한다. 종료 시각이 예약된 action은 별도로 표현한다. 실행 카운터는 이 입력에서 각 grounded endpoint 쌍을 추적하는 Boolean 변수다. 논문의 압축 가능한 action 판정이나 Fast Downward 변수 순서를 사용하지 않는다. 토폴로지가 샘플에 따라 달라지므로 필요한 식은 해당 topology가 처음 나타날 때 계산한다. edge, formula update, class 상한은 각각 500, 500, 100이다. 다음 merge가 상한을 초과하면 이미 계산한 작은 abstraction의 하한을 사용한다.
+
+명시적인 goal deadline을 검사하고, 모든 achiever에 TIL 전제조건으로부터 종료 시각 상한을 얻을 수 있으면 그 상한도 검사한다. 선택한 시나리오의 하한이 deadline을 넘으면 score는 0이다. 유한한 남은 makespan `h`는 `1/(1+h)`로 변환한다. 시나리오의 score 0은 확률적 MDP 전체의 dead-end 인증에 사용하지 않는다. [수식과 pseudocode](../../../../latex/heuristics/section/05_temporal_merge_and_shrink.tex)

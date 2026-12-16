@@ -33,6 +33,7 @@
 #include "12_optic_length_x_lpg_threats.cc"
 #include "13_optic_length_x_til_relaxed.cc"
 #include "14_til_relaxed_mod.cc"
+#include "15_temporal_merge_and_shrink.cc"
 
 namespace tp::heuristics {
 namespace {
@@ -52,6 +53,7 @@ const PaperFormula* find_paper_method(std::string_view name) {
         {"variant:optic_length_x_lpg_threats", optic_length_x_lpg_threats::method()},
         {"variant:optic_length_x_til_relaxed", optic_length_x_til_relaxed::method()},
         {"til_relaxed_mod", til_relaxed_mod::method()},
+        {"temporal_merge_and_shrink", temporal_merge_and_shrink::method()},
     };
     for (const auto& [id, method] : methods)
         if (name == id) return &method;

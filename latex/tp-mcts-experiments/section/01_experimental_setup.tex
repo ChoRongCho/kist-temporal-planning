@@ -54,7 +54,11 @@ Prob Match Cellar & 성냥불로 작업 대상을 비추며 퓨즈 수리 &
 
 처음 13개 설정은 12월 10일 서버 바이너리와 worker 20개를 사용했다.
 \htilmod{} 실험은 12월 11일 서버 바이너리와 worker 10개를 사용했다.
-두 배치 사이에서 벤치마크 입력과 60개 상황이 모두 일치함을 확인했다. Seed는 모두 1이었다.
+두 서버 배치 사이에서 벤치마크 입력과 60개 상황이 모두 일치함을 확인했다.
+12월 16일 \hmas{} 실험은 로컬 바이너리로 60개 상황을 순차 실행했다.
+서버 배치와 벤치마크 원본 파일, 60개 결정의 fact 집합, model time, STN, 직전 이벤트, action 후보가
+일치했다. Tomato와 Butler의 컴파일된 입력 파일 해시는 달랐다.
+세 배치 모두 seed 1과 표~\ref{tab:settings}의 고정 상태 탐색 설정을 사용했다.
 휴리스틱 평가가 달라지면 같은 seed에서도 탐색 경로가 달라질 수 있다.
 
 \subsection{탐색 및 자원 설정}
@@ -79,7 +83,7 @@ Notation & 전체 계획 & 고정 상태 & 정의 \\
 \(c_{\mathrm{UCT}}\) & 10 & 10 & Upper Confidence bounds applied to Trees(UCT)의 탐험 상수 \\
 \(\gamma\) & 0.95 & 0.95 & 샘플링 경로의 return을 역전파할 때 적용하는 할인율 \\
 \((a^\star,t^\star)\) & rootInterval & rootInterval & root에서 선택한 action과 실행 시각 \\
-\(n_{\mathrm{CPU}}\) & 1 & -- & 전체 계획의 worker에 배정한 논리 CPU 수. 각 worker는 서로 다른 물리 코어를 사용했다. \\
+\(n_{\mathrm{CPU}}\) & 1 & 1 (\hmas{}) & worker에 배정한 논리 CPU 수. 전체 계획의 각 worker는 서로 다른 물리 코어를 사용했다. \\
 \(M_{\max}\) & 12\,GiB & -- & 전체 계획 실험에서 C++ 프로세스의 가상 주소 공간 상한 \\
 \bottomrule
 \end{tabularx}
