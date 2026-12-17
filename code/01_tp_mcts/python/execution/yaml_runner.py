@@ -4,6 +4,7 @@ from copy import copy
 import hashlib
 from itertools import product
 import json
+import os
 from pathlib import Path
 import signal
 import sys
@@ -49,9 +50,11 @@ def run_one(args, name, instance, output):
                   transition='categorical distributions declared in the MDP domain YAML',
                   backend='reference C_MCTS in tp_mcts', selection=args.selection_type, heuristic=heuristic,
                   code_sharing_between_planners=False, seed=args.seed, decisions=0, events=0,
+                  cpu_ids=sorted(os.sched_getaffinity(0))[:args.cpus],
                   search_simulations=0,
                   source_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
                                  for p in (domain, problem)})
+    phase = 'initialization'
     try:
         model = YamlInput(domain, problem, discount=args.discount)
         (output/'symbols.json').write_text(json.dumps(model.symbols(), indent=2)+'\n')
@@ -74,6 +77,7 @@ def run_one(args, name, instance, output):
                 native.request(f'HEURISTIC {heuristic}\n', time.monotonic()+5)
             native.request(f'CONFIG {args.seed} 10\n', time.monotonic()+5)
             snapshot=native.request('SNAPSHOT 0\n',time.monotonic()+5)
+            (output/'initial_state.json').write_text(json.dumps(snapshot)+'\n')
             if getattr(args,'evaluate_initial',False):
                 report['initial_heuristic']=native.request('EVALUATE\n',time.monotonic()+args.decision_limit)
                 report['status']='heuristic_evaluated'
@@ -100,6 +104,7 @@ def run_one(args, name, instance, output):
                         if automatic:
                             action = automatic[0]
                         else:
+                            phase = 'decide'
                             mode = SELECTION_MODES[args.selection_type]
                             count = args.iterations if args.iterations > 0 else -1
                             choice = native.request(
@@ -118,10 +123,12 @@ def run_one(args, name, instance, output):
                                 )
                                 break
                         # 선택 결과를 실제 상태에 반영한 뒤 다음 decision의 시작 상태를 조회한다.
+                        phase = 'apply'
                         applied = native.request(
                             f'APPLY {action} {int(automatic_event)} {now}\n', deadline
                         )
                         now = applied['native_time']
+                        phase = 'snapshot'
                         snapshot = native.request('SNAPSHOT 0\n', deadline)
                         row = dict(
                             event=step + 1,
@@ -134,13 +141,25 @@ def run_one(args, name, instance, output):
                             terminal=snapshot['terminal'],
                         )
                         validator.step(row)
+                        # 실행 후 상태와 일치하는 YAML outcome만 기록한다. 추가 샘플링은 하지 않는다.
+                        row['matching_outcomes'] = [
+                            dict(name=o['name'], probability=float(o['probability']))
+                            for o in validator.matching_outcomes
+                        ]
                         trace.write(json.dumps(row)+'\n')
                         trace.flush()
                         report['events']+=1
                         report['model_time']=now
                         report['validation']=validator.report()
                         label=model.metadata[action]
-                        print(f'[{name}/{instance}] t={now:.3f} {label.get("stage")}:{label.get("action",label.get("kind"))}'+(' [automatic]' if automatic_event else ''),flush=True)
+                        info = 'automatic' if automatic_event else (
+                            f'decision={report["decisions"]} search={choice["decision_s"]:.3f}s '
+                            f'iterations={choice["iterations"]} candidates={len(choice["actions"])}')
+                        outcomes = '|'.join(o['name'] for o in row['matching_outcomes'])
+                        if outcomes:
+                            info += f' outcome={outcomes}'
+                        print(f'[{name}/{instance}] t={now:.3f} {label.get("stage")}:{label.get("action",label.get("kind"))} '
+                              f'[event={step+1} {info}]',flush=True)
                     if snapshot['terminal']:
                         report.update(status='solved',makespan=now)
                     report['model_time']=now
@@ -148,7 +167,8 @@ def run_one(args, name, instance, output):
     except UnsupportedModel as error:
         report.update(status='unsupported_input',reason=str(error))
     except DecisionTimeout as error:
-        report.update(status='decision_time_limit',reason=str(error))
+        report.update(status='decision_time_limit',reason=str(error),
+                      timeout_phase=phase, timeout_event=report['events']+1)
     except KeyboardInterrupt:
         report.update(status='interrupted',reason='Interrupted by user')
     except Exception as error:

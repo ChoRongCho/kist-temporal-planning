@@ -50,3 +50,11 @@ Brandão 등의 논문 §§4.1–4.4에 따라 변수를 투영한 transition gr
 TP-MCTS 어댑터는 leaf마다 미래 outcome을 샘플링하고, 컴파일된 endpoint의 실행 변수와 STN 시각을 전달한다. 종료 시각이 예약된 action은 별도로 표현한다. 실행 카운터는 이 입력에서 각 grounded endpoint 쌍을 추적하는 Boolean 변수다. 논문의 압축 가능한 action 판정이나 Fast Downward 변수 순서를 사용하지 않는다. 토폴로지가 샘플에 따라 달라지므로 필요한 식은 해당 topology가 처음 나타날 때 계산한다. edge, formula update, class 상한은 각각 500, 500, 100이다. 다음 merge가 상한을 초과하면 이미 계산한 작은 abstraction의 하한을 사용한다.
 
 명시적인 goal deadline을 검사하고, 모든 achiever에 TIL 전제조건으로부터 종료 시각 상한을 얻을 수 있으면 그 상한도 검사한다. 선택한 시나리오의 하한이 deadline을 넘으면 score는 0이다. 유한한 남은 makespan `h`는 `1/(1+h)`로 변환한다. 시나리오의 score 0은 확률적 MDP 전체의 dead-end 인증에 사용하지 않는다. [수식과 pseudocode](../../../../latex/heuristics/section/05_temporal_merge_and_shrink.tex)
+
+## 경과 시간을 포함한 score
+
+`--include-elapsed`는 남은 시간 `h`에 root부터 leaf까지 흐른 model time을 더한 뒤 `1/(1+h)`를 계산한다. `h`가 남은 시간인 `temporal_landmark`, `sapa_maxspan`, `temporal_merge_and_shrink`에서만 쓸 수 있고 기본값은 끔이다. [비교 결과](../../../../asset/docs/연구노트/20261216.md)
+
+```bash
+./run/run_debug_60.sh --heuristics temporal_merge_and_shrink --include-elapsed
+```

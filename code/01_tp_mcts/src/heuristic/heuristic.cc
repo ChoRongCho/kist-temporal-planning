@@ -65,6 +65,11 @@ const PaperFormula* native_sapa_method(std::string_view name) {
     return method && !method->second && std::holds_alternative<SapaCost>(method->first.source) ? method : nullptr;
 }
 
+// h가 leaf부터 목표까지 남은 시간인 휴리스틱만 root부터 흐른 시간을 더할 수 있다.
+bool estimates_remaining_time(std::string_view name) {
+    return name == "temporal_landmark" || name == "sapa_maxspan" || name == "temporal_merge_and_shrink";
+}
+
 void finish_arguments(std::istream& input) {
     std::string extra;
     if (!input || input >> extra) throw std::runtime_error("Invalid command arguments");
@@ -96,12 +101,19 @@ bool handle_command(void* handle, std::string_view command, std::istream& args,
         finish_arguments(args);
         write_leaf_model(session, output);
     } else if (command == "PDDL_REPLAY" || command == "PAPER_LEAF") {
-        std::string name;
+        std::string name, option;
         args >> name;
+        const bool include_elapsed = command == "PAPER_LEAF" && args && !(args >> std::ws).eof();
+        if (include_elapsed && (!(args >> option) || option != "elapsed"))
+            throw std::invalid_argument("Unknown PAPER_LEAF option: " + option);
+        if (include_elapsed && !estimates_remaining_time(name))
+            throw std::invalid_argument("Elapsed time can only be added to a remaining-time heuristic: " + name);
+        if (!include_elapsed) args.clear();
         finish_arguments(args);
         const auto* method = find_paper_method(name);
         if (!method) throw std::invalid_argument("Unknown paper leaf heuristic: " + name);
-        use_pddl_replay(session, name, *method, input, output, command == "PAPER_LEAF");
+        use_pddl_replay(session, name, *method, input, output, command == "PAPER_LEAF",
+                        include_elapsed);
     } else if (command == "SAPA_PDDL") {
         std::string name;
         int count;

@@ -97,3 +97,18 @@ class TemporalMergeAndShrinkTest(unittest.TestCase):
         first = operation(0, 2, start_pre=[0], end_effect=[~0, 1])
         finish = operation(1, 3, start_pre=[0, 1], end_effect=[2])
         self.assertEqual(leaf_cost([2], [first, finish], initial=[0]), ("dead_end", 0))
+
+
+class ElapsedOptionTest(unittest.TestCase):
+    def select(self, command):
+        with NativeOnline(Layout([0], None), server="--server", protocol="TPMCTS_PROCESS1") as native:
+            return native.request(command + "\n", time.monotonic() + 8)
+
+    def test_only_remaining_time_costs_accept_elapsed(self):
+        for name in ("temporal_landmark", "sapa_maxspan", "temporal_merge_and_shrink"):
+            self.assertTrue(self.select(f"PAPER_LEAF {name} elapsed")["include_elapsed"])
+            self.assertNotIn("include_elapsed", self.select(f"PAPER_LEAF {name}"))
+        for command in ("PAPER_LEAF sapa_min_slack elapsed", "PAPER_LEAF optic elapsed",
+                        "PAPER_LEAF sapa_maxspan typo", "PAPER_LEAF sapa_maxspan elapsed extra"):
+            with self.subTest(command=command), self.assertRaises((RuntimeError, ValueError)):
+                self.select(command)

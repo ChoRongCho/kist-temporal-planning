@@ -87,6 +87,8 @@ class Replay:
 
     # trace가 가리킨 시작·종료를 현재 재생 상태에서 검사하고, 실제 기록에 맞는 효과를 적용한다.
     def step(self,row):
+        # 같은 관측 상태를 만드는 결과가 여러 개면 하나를 임의로 확정하지 않는다.
+        self.matching_outcomes = []
         t=Fraction(str(row['time']))
         meta=row['action']
         stage=meta['stage']
@@ -150,6 +152,7 @@ class Replay:
                             possibilities.append((o,f,n))
                     if not possibilities:
                         raise ValueError('Initiation effect not in transition support: '+a['name'])
+                    self.matching_outcomes = [candidate for candidate, _, _ in possibilities]
                     o,self.facts,self.numbers=possibilities[0]
                     if not o['finish_at_start']:
                         self.pending[index]=dict(start=t,end=t+a['duration'],facts=old_facts,numbers=old_numbers,outcome=o)
@@ -189,6 +192,8 @@ class Replay:
                         possibilities.append((o,f,n))
                 if not possibilities:
                     raise ValueError('Completion effect not in transition support: '+a['name'])
+                if 'outcome' not in p:
+                    self.matching_outcomes = [candidate for candidate, _, _ in possibilities]
                 o,self.facts,self.numbers=possibilities[0]
                 self.scheduled += [(t+delay,eff) for delay,eff in o['delayed']]
         if not matches(self.facts,self.numbers):

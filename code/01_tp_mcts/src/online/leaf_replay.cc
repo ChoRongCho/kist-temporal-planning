@@ -15,8 +15,8 @@ namespace {
 class PddlReplay final : public LeafEvaluator {
 public:
     PddlReplay(const std::string& name, PaperFormula formula, std::istream& in, std::ostream& out,
-               bool scenario, bool uncertain)
-        : sampled(scenario), uncertain(uncertain), trace_event(name + "_replay_end"),
+               bool scenario, bool uncertain, const STN* root)
+        : sampled(scenario), uncertain(uncertain), root_stn(root), trace_event(name + "_replay_end"),
           formula(formula), input(in), output(out) {}
 
     double evaluate(const EvaluationContext& context) const override {
@@ -118,10 +118,18 @@ public:
                 throw std::runtime_error("Unexpected components for the selected paper heuristic");
             h = paired ? formula.combine(components[0].second, components[1].second) : components[0].second;
         }
+        // 남은 시간 h에 root부터 leaf까지 흐른 model time을 더해, 기다린 시간도 비용으로 센다.
+        double elapsed = 0;
+        if (root_stn) {
+            elapsed = ExactTime((prefix_time(stn) - prefix_time(*root_stn)) / context.model.stn_scale)
+                          .convert_to<double>();
+            h += elapsed;
+        }
         // 단일 비용 또는 결합한 비용을 트리에 반환할 score로 변환한다.
         const double score = formula.score(h);
         if (context.trace) context.trace->emit(trace_event.c_str(), [&](std::ostream& out) {
             out << ",\"raw_h\":"; trace_number(out, h);
+            if (root_stn) { out << ",\"elapsed\":"; trace_number(out, elapsed); }
             out << ",\"prefix_events\":" << events.size() << ",\"value\":"; trace_number(out, score);
             out << ",\"heuristic_backend\":\"" << (sampled ? "cpp_leaf" : "author_pddl_replay") << '"';
             if (sampled) {
@@ -140,7 +148,14 @@ public:
     }
 
 private:
+    // 경로의 마지막 endpoint가 실행되는 가장 이른 시각이다. leaf의 now와 같은 기준을 쓴다.
+    static ExactTime prefix_time(const STN& stn) {
+        return stn.prefix ? stn.exact_time(stn.prefix->vertex) : ExactTime(0);
+    }
+
     bool sampled, uncertain;
+    // 설정된 경우 세션의 STN을 가리킨다. 탐색 중에는 이 STN이 root다.
+    const STN* root_stn;
     std::string trace_event;
     PaperFormula formula;
     std::istream& input;
@@ -194,7 +209,7 @@ void write_leaf_model(const Session& session, std::ostream& out) {
 }
 
 void use_pddl_replay(Session& session, const std::string& name, const PaperFormula& formula,
-                     std::istream& input, std::ostream& output, bool sampled) {
+                     std::istream& input, std::ostream& output, bool sampled, bool include_elapsed) {
     if (!sampled && name != "optic" && name != "til_relaxed" && name != "til_relaxed_mod")
         throw std::invalid_argument("Unknown PDDL reference heuristic: " + name);
     if (session.execution_step != 0)
@@ -209,7 +224,7 @@ void use_pddl_replay(Session& session, const std::string& name, const PaperFormu
                     if (std::count_if(row.outcomes.begin(), row.outcomes.end(),
                         [](const auto& outcome) {return outcome.probability > 0;}) > 1) return true;
         return false;
-    }());
+    }(), include_elapsed ? &session.stn : nullptr);
     session.stn.record_outcomes = sampled;
     session.stn.record_prefix = true;
     const auto component_json = [&](const PaperComponent& part) {
@@ -221,6 +236,8 @@ void use_pddl_replay(Session& session, const std::string& name, const PaperFormu
         output << ',';
         component_json(*formula.second);
     }
-    output << "]}" << std::endl;
+    output << ']';
+    if (include_elapsed) output << ",\"include_elapsed\":true";
+    output << '}' << std::endl;
 }
 }

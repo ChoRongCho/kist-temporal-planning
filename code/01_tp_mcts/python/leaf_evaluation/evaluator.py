@@ -204,8 +204,10 @@ class PaperLeaf:
         return components
 
 
-def install(native, name, source=None, original=None):
+def install(native, name, source=None, original=None, include_elapsed=False):
     data = native.request('LEAF_MODEL\n', time.monotonic() + 10)
-    selected = native.request(f'PAPER_LEAF {name}\n', time.monotonic() + 5)
+    # elapsed는 남은 시간 h에 root부터 leaf까지 흐른 model time을 더한다.
+    option = ' elapsed' if include_elapsed else ''
+    selected = native.request(f'PAPER_LEAF {name}{option}\n', time.monotonic() + 5)
     native.paper_leaf = PaperLeaf(native, name, data, source, selected.get('components'))
     return selected

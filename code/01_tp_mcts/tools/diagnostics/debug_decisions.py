@@ -29,6 +29,8 @@ from python.validation.yaml_validation import Replay
 
 FIXTURES = Path(__file__).with_name('decision_cases.json')
 MODES = {'avg': 0, 'rootInterval': 1, 'rootIntervalConditional': 3}
+# h가 leaf부터 목표까지 남은 시간인 휴리스틱이다.
+REMAINING_TIME = {'temporal_landmark', 'sapa_maxspan', 'temporal_merge_and_shrink'}
 PROTOCOL_OPTIONS = {'server': '--server', 'protocol': 'TPMCTS_PROCESS1', 'trace_mode': 'decision'}
 
 
@@ -248,7 +250,7 @@ def debug_case(benchmark, case, heuristic, folder, args):
             if heuristic == 'ptrpg' or heuristic.startswith('legacy:'):
                 native.request(f'HEURISTIC {heuristic}\n', monotonic() + 10)
             else:
-                install(native, heuristic, benchmark.evaluator_source())
+                install(native, heuristic, benchmark.evaluator_source(), include_elapsed=args.include_elapsed)
             for event in benchmark.prefix[:case['prefix_length']]:
                 benchmark.apply(native, event)
             native.request(f'CONFIG {args.seed} 10\n', monotonic() + 10)
@@ -296,6 +298,7 @@ def case_report(path, case, reports, args):
              f"모델 시각 {case['time']}초 · prefix 이벤트 {case['prefix_length']}개", '',
              f"Decision당 {args.iterations} MCTS iterations · `{args.selection}` · 할인율 {args.discount:g}",
              f"최종 점수는 {calculation}입니다.",
+             *(['휴리스틱 비용에 root부터 leaf까지 흐른 model time을 더했습니다.'] if args.include_elapsed else []),
              '현재 state score는 같은 state/STN에서 별도로 계산한 값입니다. '
              '탐색 중 사용된 값은 아래의 leaf score입니다. 목표·막다른 상태에서는 엔진의 종료 반환값을 표시합니다. '
              'leaf score 평균에는 실제 휴리스틱 평가만 포함합니다. '
@@ -351,10 +354,15 @@ def main():
     parser.add_argument('--timeout', type=float, default=120, help='Response timeout per request, in seconds')
     parser.add_argument('--skip-root-evaluation', action='store_true',
                         help='Run the decision without the separate root-only diagnostic')
+    parser.add_argument('--include-elapsed', action='store_true',
+                        help='Add model time elapsed from the root to the remaining-time cost h '
+                             '(temporal_landmark, sapa_maxspan, temporal_merge_and_shrink)')
     parser.add_argument('--cases-only', action='store_true', help='Replay and write the state/STN cases only')
     parser.add_argument('--results-dir', type=Path, default=ROOT/'results/tp_mcts_decision_debug')
     args = parser.parse_args()
     heuristics = selected_heuristics(parser, 'mdp', args.heuristics)
+    if args.include_elapsed and set(heuristics) - REMAINING_TIME:
+        parser.error('--include-elapsed supports only ' + ', '.join(sorted(REMAINING_TIME)))
     names = list(fixtures) if args.benchmarks == ['all'] else [by_index.get(n, n) for n in args.benchmarks]
     if 'all' in names or len(set(names)) != len(names):
         parser.error('Specify all on its own or choose distinct benchmarks')

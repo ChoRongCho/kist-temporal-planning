@@ -4,6 +4,7 @@ import argparse
 from collections import Counter, defaultdict, deque
 from contextlib import suppress
 from functools import partial
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -117,7 +118,19 @@ def start_run(command, batch_dir, heuristic, job, cpus):
     return process, case_dir
 
 
-def run_heuristic(command, batch_dir, settings, inputs, heuristic, groups):
+def log_progress(batch_dir, event, heuristic, job, cpus, result=None):
+    seed, domain, instance = job
+    row = dict(time=time.strftime("%Y-%m-%dT%H:%M:%S%z"), event=event,
+               heuristic=heuristic, seed=seed, domain=domain, instance=instance, cpus=cpus)
+    if result:
+        for key in ("status", "decisions", "events", "search_simulations", "wall_seconds", "reason"):
+            if key in result:
+                row[key] = result[key]
+    with (batch_dir / "progress.jsonl").open("a", encoding="utf-8") as stream:
+        print(json.dumps(row, ensure_ascii=False), file=stream)
+
+
+def run_heuristic(command, batch_dir, settings, inputs, heuristic, groups, resume=False):
     seeds = settings["seeds"]
     pending = deque((seed, domain, instance) for domain, instance in inputs for seed in seeds)
     total = len(pending)
@@ -127,6 +140,30 @@ def run_heuristic(command, batch_dir, settings, inputs, heuristic, groups):
     results = defaultdict(dict)
     finished = 0
     success = True
+    if resume:
+        # 완료한 run은 그대로 두고 중단된 run만 같은 seed의 초기 상태부터 다시 시작한다.
+        for _ in range(total):
+            job = pending.popleft()
+            seed, domain, instance = job
+            case = batch_dir / f"seed{seed}" / heuristic / domain / instance
+            try:
+                result = json.loads((case / "result.json").read_text())
+            except (OSError, ValueError):
+                result = {}
+            if result.get("status") and result["status"] != "interrupted":
+                results[seed][domain, instance] = result
+                assignments[seed][f"{domain}/{instance}"] = result.get("cpu_ids", [])
+                finished += 1
+                continue
+            log = case.with_suffix(".log")
+            if case.exists() or log.exists():
+                backup = Path(tempfile.mkdtemp(prefix=f"{instance}.partial.", dir=case.parent))
+                if case.exists():
+                    case.rename(backup / "run")
+                if log.exists():
+                    log.rename(backup / log.name)
+            pending.append(job)
+        print(f"  기존 결과 {finished}건 유지 · 남은 실행 {len(pending)}건", flush=True)
     try:
         while pending or active:
             for cpus in groups:
@@ -143,8 +180,10 @@ def run_heuristic(command, batch_dir, settings, inputs, heuristic, groups):
                         result = json.loads((case_dir / "result.json").read_text(encoding="utf-8"))
                         label = result["status"]
                         results[seed][domain, instance] = result
+                        log_progress(batch_dir, "finish", heuristic, job, cpus, result)
                     except (OSError, ValueError, KeyError) as error:
                         label = f"결과 읽기 실패 ({error})"
+                        log_progress(batch_dir, "error", heuristic, job, cpus, {"reason": label})
                         success = False
                     if status not in (0, 2):
                         label += f" · 프로세스 종료 코드 {status}"
@@ -156,6 +195,7 @@ def run_heuristic(command, batch_dir, settings, inputs, heuristic, groups):
                 seed, domain, instance = job
                 process, case_dir = start_run(command, batch_dir, heuristic, job, cpus)
                 active[cpus] = (process, job, case_dir)
+                log_progress(batch_dir, "start", heuristic, job, cpus)
                 assignments[seed][f"{domain}/{instance}"] = cpus
             if active:
                 time.sleep(.1)
@@ -222,6 +262,7 @@ def run():
                                      description="같은 휴리스틱에서 도메인·instance·seed 조합을 병렬 실행합니다.",
                                      epilog="--cores-per-run (또는 --cpus), --benchmarks, --instances, --seeds, --steps는 MDP 실행 옵션입니다.")
     parser.add_argument("--output-prefix", type=Path, required=True)
+    parser.add_argument("--resume", type=Path, help="중단된 배치 폴더에서 같은 조건으로 이어서 실행")
     parser.add_argument("--max-cores", type=int, default=10, help="배치 시작 시 무작위로 뽑을 물리 코어 수의 상한")
     parser.add_argument("--selections", nargs="+", choices=SELECTION_NAMES)
     parser.add_argument("--dry-run", action="store_true", help="실험 조합, 코어 배정과 최대 동시 실행 수를 출력합니다.")
@@ -265,21 +306,34 @@ def run():
         return 0
     os.sched_setaffinity(0, {cpu for group in groups for cpu in group})
     args.output_prefix.parent.mkdir(parents=True, exist_ok=True)
-    batch_dir = Path(tempfile.mkdtemp(prefix=args.output_prefix.name, dir=args.output_prefix.parent))
+    batch_dir = args.resume or Path(tempfile.mkdtemp(prefix=args.output_prefix.name, dir=args.output_prefix.parent))
+    plan["selections"] = args.selections
+    manifest_path = batch_dir / "manifest.json"
+    if args.resume:
+        if not manifest_path.is_file() or json.loads(manifest_path.read_text()) != plan:
+            parser.error("기존 배치의 manifest.json과 실행 설정 또는 입력이 일치하지 않습니다.")
+    else:
+        manifest_path.write_text(json.dumps(plan, indent=2) + "\n")
+    lock = (batch_dir / ".batch.lock").open("a")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        parser.error("해당 배치가 이미 실행 중입니다.")
     allocation = dict(max_cores=args.max_cores, eligible_logical_cpus=len(allowed), eligible_physical_cores=len(cpus), quota_cores=quota,
                       cores_per_run=settings["cpus"], cpu_groups=groups)
-    (batch_dir / "cpu_allocation.json").write_text(json.dumps(allocation, indent=2) + "\n")
+    cpu_file = f"cpu_resume_{time.time_ns()}.json" if args.resume else "cpu_allocation.json"
+    (batch_dir / cpu_file).write_text(json.dumps(allocation, indent=2) + "\n")
     print(f"결과 폴더 {batch_dir}", flush=True)
 
     for selection in args.selections or [None]:
         output = batch_dir / selection if selection else batch_dir
         selection_command = [*command, "--selection-type", selection] if selection else command
         if selection:
-            output.mkdir()
+            output.mkdir(exist_ok=bool(args.resume))
             print(f"[MDP] {SELECTION_NAMES[selection]} · {output}", flush=True)
         condition = dict(settings, selection_type=selection or settings["selection_type"])
         for heuristic in heuristics:
-            success = run_heuristic(selection_command, output, condition, inputs, heuristic, groups)
+            success = run_heuristic(selection_command, output, condition, inputs, heuristic, groups, resume=bool(args.resume))
             if not success:
                 print(f"[MDP] {heuristic} · 실행 오류. 실험별 로그는 {output} 아래에 있습니다.", file=sys.stderr)
                 return 1
