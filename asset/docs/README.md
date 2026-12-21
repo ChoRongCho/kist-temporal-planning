@@ -13,7 +13,7 @@
 |---|---|---|
 | TP-MCTS에서 action을 어떻게 평가하는가? | [TP-MCTS 한글 번역](02_literature/10_Temporal_and_Belief_Planning/04_2025_Berman_TP_MCTS_한글번역.md) · [Temporal heuristics](02_literature/14_Temporal_Heuristic_Comparisons/README.md) | [Leaf 평가와 action 선택](04_연구노트/20261210_TP-MCTS_decision_분석보고서.md) |
 | 왜 같은 작업 상태로 되돌아가는가? | [반복 행동의 원인과 기존 방법](02_literature/15_Repetition_in_Symbolic_MDP_POMDP/REVIEW_20261210.md) | [반복 행동과 deadline](04_연구노트/20261210.md) |
-| 상태의 어떤 특성을 평가해야 하는가? | [Potential Heuristics](02_literature/16_Potential_Heuristics/README.md) · [PDF 40편](02_literature/16_Potential_Heuristics/papers/) | [전체 목표 달성 실험](04_연구노트/20261217.md) |
+| 상태의 어떤 특성을 평가해야 하는가? | [Potential Heuristics 40편 리뷰](03_review/11_Potential_Heuristics_40편_리뷰.md) · [원문과 서지](02_literature/16_Potential_Heuristics/README.md) · [PDF 40편](02_literature/16_Potential_Heuristics/papers/) | [남은 시간과 재시도 기회](04_연구노트/20261221.md) · [전체 목표 달성 실험](04_연구노트/20261217.md) |
 | 관측에 따라 다음 행동을 어떻게 바꾸는가? | [부분관측과 온라인 계획](02_literature/13_Online_PO_Temporal_Heuristics/REVIEW.md) | [POMCP와 belief 갱신](04_연구노트/20261119.md) |
 
 ## 도메인별 가이드

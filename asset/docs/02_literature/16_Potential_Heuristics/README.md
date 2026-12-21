@@ -1,5 +1,7 @@
 # Potential Heuristics
 
+[40편 한글 리뷰와 논문별 근거 쪽수](../../03_review/11_Potential_Heuristics_40편_리뷰.md) · [12월 21일 연구노트](../../04_연구노트/20261221.md)
+
 2026년 12월 21일 기준으로 AI planning 문헌을 선별했다. [학회·저널 논문 40편](papers/)과 [BibTeX](references.bib)를 함께 제공한다. [원문 출처와 SHA-256](downloads.json)에는 PDF의 실제 출처와 출판 기록을 구분해 기록했다.
 
 | 분류 | 수 | 선정 기준 |
