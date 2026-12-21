@@ -53,7 +53,7 @@ TP-MCTS 어댑터는 leaf마다 미래 outcome을 샘플링하고, 컴파일된 
 
 ## 경과 시간을 포함한 score
 
-`--include-elapsed`는 남은 시간 `h`에 root부터 leaf까지 흐른 model time을 더한 뒤 `1/(1+h)`를 계산한다. `h`가 남은 시간인 `temporal_landmark`, `sapa_maxspan`, `temporal_merge_and_shrink`에서만 쓸 수 있고 기본값은 끔이다. [비교 결과](../../../../asset/docs/연구노트/20261216.md)
+`--include-elapsed`는 남은 시간 `h`에 root부터 leaf까지 흐른 model time을 더한 뒤 `1/(1+h)`를 계산한다. `h`가 남은 시간인 `temporal_landmark`, `sapa_maxspan`, `temporal_merge_and_shrink`에서만 쓸 수 있고 기본값은 끔이다. [비교 결과](../../../../asset/docs/04_연구노트/20261216.md)
 
 ```bash
 ./run/run_debug_60.sh --heuristics temporal_merge_and_shrink --include-elapsed

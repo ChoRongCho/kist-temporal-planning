@@ -1,6 +1,6 @@
 # 06_PDTS_IPDTS — 전역 임무와 임시 요청을 함께 다루는 reactive planning
 
-논문 원문: [PDTS_IPDTS.pdf](PDTS_IPDTS.pdf) · [7편 통합 비교](../../../docs/review/10_온라인_계획_baseline_7편_통합_리뷰.md#comparison) · [출처·검증 정보](metadata.json) · [전체 안내](../../README.md).
+논문 원문: [PDTS_IPDTS.pdf](PDTS_IPDTS.pdf) · [7편 통합 비교](../../../asset/docs/03_review/10_온라인_계획_baseline_7편_통합_리뷰.md#comparison) · [출처·검증 정보](metadata.json) · [전체 안내](../../README.md).
 
 ## 논문 정보
 

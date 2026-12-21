@@ -11,7 +11,7 @@ import tempfile
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-LITERATURE = ROOT / 'asset/docs/literature'
+LITERATURE = ROOT / 'asset/docs/02_literature'
 SOURCES = LITERATURE / '_metadata/sources.json'
 HISTORY = LITERATURE / '_metadata/downloads_2026-10-12.json'
 

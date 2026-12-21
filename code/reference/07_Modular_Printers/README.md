@@ -1,6 +1,6 @@
 # 07_Modular_Printers — 시간·자원 제약의 온라인 계획과 실행 중 재계획
 
-논문 원문: [Modular_Printers.pdf](Modular_Printers.pdf) · [7편 통합 비교](../../../docs/review/10_온라인_계획_baseline_7편_통합_리뷰.md#comparison) · [출처·검증 정보](metadata.json) · [전체 안내](../../README.md).
+논문 원문: [Modular_Printers.pdf](Modular_Printers.pdf) · [7편 통합 비교](../../../asset/docs/03_review/10_온라인_계획_baseline_7편_통합_리뷰.md#comparison) · [출처·검증 정보](metadata.json) · [전체 안내](../../README.md).
 
 ## 논문 정보
 

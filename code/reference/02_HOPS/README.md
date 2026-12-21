@@ -1,8 +1,8 @@
 # 02_HOPS — 사건 후 single-outcome 재계획
 
-논문 원문: [HOPS_2024.pdf](HOPS_2024.pdf) · [7편 통합 리뷰](../../../docs/review/10_온라인_계획_baseline_7편_통합_리뷰.md).
+논문 원문: [HOPS_2024.pdf](HOPS_2024.pdf) · [7편 통합 리뷰](../../../asset/docs/03_review/10_온라인_계획_baseline_7편_통합_리뷰.md).
 
-[논문 리뷰](../../../docs/literature/11_Online_Stochastic_Exogenous_Planning/review.md#paper-e11) · [전체 실행 안내](../../README.md) · [알고리즘](hops/planner.py)
+[논문 리뷰](../../../asset/docs/02_literature/11_Online_Stochastic_Exogenous_Planning/review.md#paper-e11) · [전체 실행 안내](../../README.md) · [알고리즘](hops/planner.py)
 
 이 폴더는 HOPS의 **결과 확률 학습 → single-outcome compilation → deterministic planning → 관측 불일치/event 후 재계획** 전략을 공통 temporal 환경에 구현한 baseline 변형이다. 다른 두 baseline의 MCTS를 호출하는 wrapper가 아니다.
 

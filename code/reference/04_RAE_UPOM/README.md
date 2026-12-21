@@ -1,8 +1,8 @@
 # 04_RAE_UPOM — Operational methods와 UCT refinement
 
-논문 원문: [RAE_UPOM.pdf](RAE_UPOM.pdf) · [7편 통합 리뷰](../../../docs/review/10_온라인_계획_baseline_7편_통합_리뷰.md).
+논문 원문: [RAE_UPOM.pdf](RAE_UPOM.pdf) · [7편 통합 리뷰](../../../asset/docs/03_review/10_온라인_계획_baseline_7편_통합_리뷰.md).
 
-[논문 리뷰](../../../docs/literature/11_Online_Stochastic_Exogenous_Planning/review.md#paper-o04) · [전체 실행 안내](../../README.md) · [알고리즘](rae_upom/planner.py)
+[논문 리뷰](../../../asset/docs/02_literature/11_Online_Stochastic_Exogenous_Planning/review.md#paper-o04) · [전체 실행 안내](../../README.md) · [알고리즘](rae_upom/planner.py)
 
 현재 task를 methods로 구체화하는 RAE actor와, 가상 method 실행·확률적 command 결과의 UCT 평가를 하는 UPOM식 선택기를 구현한 baseline 변형이다. Primitive command를 UCT 후보로 직접 나열하는 OnPlan과 탐색 공간이 다르다.
 

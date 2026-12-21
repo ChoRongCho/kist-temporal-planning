@@ -1,6 +1,6 @@
 # TP-MCTS (Temporal Planning Monte Carlo Tree Search)
 
-논문 원문: [TP_MCTS.pdf](TP_MCTS.pdf) · [7편 통합 리뷰](../../../docs/review/10_온라인_계획_baseline_7편_통합_리뷰.md).
+논문 원문: [TP_MCTS.pdf](TP_MCTS.pdf) · [7편 통합 리뷰](../../../asset/docs/03_review/10_온라인_계획_baseline_7편_통합_리뷰.md).
 
 TP-MCTS algorithm combines the well-known Monte Carlo Tree Search (MCTS) algorithm (Coulom 2006) with ideas from classical temporal
 planning. Specifically, the nodes of the tree developed by

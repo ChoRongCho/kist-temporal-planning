@@ -7,7 +7,7 @@
 - [함수별 참조](TP_MCTS_함수별_참조.md): 파일 위치, 전체 호출 관계, 세부 수식과 논문·구현 차이를 찾아보는 부록.
 - [초기 입력 점검 스크립트](inspect_problem.py): 탐색 전에 생성된 문제, 변환 후 초기 상태·STN, 루트 후보를 출력한다.
 - [추적 스크립트](trace_tp_mcts.py): 원본 클래스로 작은 문제를 구성하여 STN 구간 변화와 pruning, 구간별 값 누적 및 실제 계획 루프를 확인한다. `--tests`를 주면 기존 STN·LinkedList 테스트도 실행한다.
-- [원문 PDF](../../../docs/literature/10_Temporal_and_Belief_Planning/04_2025_Berman_TP_MCTS.pdf) · [전체 한글 번역](../../../docs/literature/10_Temporal_and_Belief_Planning/04_2025_Berman_TP_MCTS_한글번역.md).
+- [원문 PDF](../../../asset/docs/02_literature/13_Online_PO_Temporal_Heuristics/papers/H10_2025_TP_MCTS_Online_Planning_Stochastic_Durative_Actions.pdf) · [전체 한글 번역](../../../asset/docs/02_literature/10_Temporal_and_Belief_Planning/04_2025_Berman_TP_MCTS_한글번역.md).
 
 ## 읽는 순서
 

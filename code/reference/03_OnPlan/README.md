@@ -1,8 +1,8 @@
 # 03_OnPlan — 매 결정 primitive UCT 재탐색
 
-논문 원문: [OnPlan.pdf](OnPlan.pdf) · [7편 통합 리뷰](../../../docs/review/10_온라인_계획_baseline_7편_통합_리뷰.md).
+논문 원문: [OnPlan.pdf](OnPlan.pdf) · [7편 통합 리뷰](../../../asset/docs/03_review/10_온라인_계획_baseline_7편_통합_리뷰.md).
 
-[논문 리뷰](../../../docs/literature/11_Online_Stochastic_Exogenous_Planning/review.md#paper-e02) · [전체 실행 안내](../../README.md) · [알고리즘](onplan/planner.py)
+[논문 리뷰](../../../asset/docs/02_literature/11_Online_Stochastic_Exogenous_Planning/review.md#paper-e02) · [전체 실행 안내](../../README.md) · [알고리즘](onplan/planner.py)
 
 OnPlan의 시뮬레이션 기반 online decision loop를 **primitive temporal command에 대한 UCT**로 구현한 baseline 변형이다.
 
