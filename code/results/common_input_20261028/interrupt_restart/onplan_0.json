@@ -1,0 +1,816 @@
+{
+  "algorithm": "OnPlan-UCT-temporal-adaptation",
+  "scenario": "interrupt_restart",
+  "input_sha256": {
+    "scenario": "c11df10111a152b9609051d74e0419e7210e52a1885aec79dbae7cf2caaa8429"
+  },
+  "inputs": {
+    "scenario": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/baselines/interrupt_restart.json"
+  },
+  "support": "supported",
+  "reasons": [],
+  "status": "success",
+  "success": true,
+  "failure": "",
+  "time": 14.0,
+  "decisions": 19,
+  "interruptions": 1,
+  "search_seconds": 3.6680134150000003,
+  "execution_model": "explicit-event",
+  "observation_model": "fully-observed",
+  "duration_model": "fixed",
+  "seed": 0,
+  "trace": [
+    {
+      "step": 0,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:cook",
+      "search_seconds": 0.200108541,
+      "statistics": {
+        "iterations": 738,
+        "root_visits": 738,
+        "values": {
+          "start:cook": {
+            "visits": 581,
+            "mean": 0.6953528399311532
+          },
+          "wait": {
+            "visits": 157,
+            "mean": 0.050955414012738856
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cooking",
+        "heat_on",
+        "holding_knife"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "meal"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 1,
+      "time_before": 0.0,
+      "time_after": 1.0,
+      "choice": "wait",
+      "search_seconds": 0.200067791,
+      "statistics": {
+        "iterations": 805,
+        "root_visits": 805,
+        "values": {
+          "start:place_knife": {
+            "visits": 43,
+            "mean": 0.046511627906976744
+          },
+          "wait": {
+            "visits": 762,
+            "mean": 0.8713910761154856
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cooking",
+        "heat_on",
+        "holding_knife"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "meal"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 2,
+      "time_before": 1.0,
+      "time_after": 2.0,
+      "choice": "wait",
+      "search_seconds": 0.20020875,
+      "statistics": {
+        "iterations": 869,
+        "root_visits": 869,
+        "values": {
+          "wait": {
+            "visits": 815,
+            "mean": 0.8625766871165644
+          },
+          "start:place_knife": {
+            "visits": 54,
+            "mean": 0.0
+          }
+        }
+      },
+      "events": [
+        "urgent_order"
+      ],
+      "outcomes": [],
+      "facts": [
+        "cooking",
+        "heat_on",
+        "holding_knife",
+        "urgent"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "meal",
+        "urgent_service"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 3,
+      "time_before": 2.0,
+      "time_after": 2.0,
+      "choice": "start:place_knife",
+      "search_seconds": 0.200044542,
+      "statistics": {
+        "iterations": 1271,
+        "root_visits": 1271,
+        "values": {
+          "start:place_knife": {
+            "visits": 642,
+            "mean": 0.001557632398753894
+          },
+          "wait": {
+            "visits": 629,
+            "mean": 0.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cooking",
+        "heat_on",
+        "urgent"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "meal",
+        "urgent_service"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 4,
+      "time_before": 2.0,
+      "time_after": 2.0,
+      "choice": "interrupt:cook",
+      "search_seconds": 0.20010491600000002,
+      "statistics": {
+        "iterations": 1239,
+        "root_visits": 1239,
+        "values": {
+          "wait": {
+            "visits": 613,
+            "mean": 0.0
+          },
+          "interrupt:cook": {
+            "visits": 626,
+            "mean": 0.001597444089456869
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cooking",
+        "heat_on",
+        "urgent"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 3.0,
+          "phase": "cleanup"
+        }
+      ],
+      "goals": [
+        "meal",
+        "urgent_service"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 5,
+      "time_before": 2.0,
+      "time_after": 3.0,
+      "choice": "wait",
+      "search_seconds": 0.20022650000000008,
+      "statistics": {
+        "iterations": 1117,
+        "root_visits": 1117,
+        "values": {
+          "wait": {
+            "visits": 1117,
+            "mean": 0.0026857654431512983
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "urgent"
+      ],
+      "running": [],
+      "goals": [
+        "meal",
+        "urgent_service"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 6,
+      "time_before": 3.0,
+      "time_after": 3.0,
+      "choice": "start:serve",
+      "search_seconds": 0.20019750000000003,
+      "statistics": {
+        "iterations": 1280,
+        "root_visits": 1280,
+        "values": {
+          "start:serve": {
+            "visits": 434,
+            "mean": 0.002304147465437788
+          },
+          "wait": {
+            "visits": 423,
+            "mean": 0.0
+          },
+          "start:cook": {
+            "visits": 423,
+            "mean": 0.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "urgent"
+      ],
+      "running": [
+        {
+          "action": "serve",
+          "started": 3.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "meal",
+        "urgent_service"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 7,
+      "time_before": 3.0,
+      "time_after": 4.0,
+      "choice": "wait",
+      "search_seconds": 0.20013033299999994,
+      "statistics": {
+        "iterations": 1040,
+        "root_visits": 1040,
+        "values": {
+          "interrupt:serve": {
+            "visits": 502,
+            "mean": 0.0
+          },
+          "wait": {
+            "visits": 538,
+            "mean": 0.0055762081784386614
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "urgent"
+      ],
+      "running": [
+        {
+          "action": "serve",
+          "started": 3.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "meal",
+        "urgent_service"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 8,
+      "time_before": 4.0,
+      "time_after": 5.0,
+      "choice": "wait",
+      "search_seconds": 0.20020870800000012,
+      "statistics": {
+        "iterations": 935,
+        "root_visits": 935,
+        "values": {
+          "wait": {
+            "visits": 817,
+            "mean": 0.7307221542227662
+          },
+          "interrupt:serve": {
+            "visits": 118,
+            "mean": 0.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "served",
+        "urgent"
+      ],
+      "running": [],
+      "goals": [
+        "meal",
+        "urgent_service"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 9,
+      "time_before": 5.0,
+      "time_after": 6.0,
+      "choice": "wait",
+      "search_seconds": 0.2000487500000001,
+      "statistics": {
+        "iterations": 981,
+        "root_visits": 981,
+        "values": {
+          "wait": {
+            "visits": 763,
+            "mean": 0.6893840104849279
+          },
+          "start:cook": {
+            "visits": 218,
+            "mean": 0.05045871559633028
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "served",
+        "urgent"
+      ],
+      "running": [],
+      "goals": [
+        "meal",
+        "urgent_service"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 10,
+      "time_before": 6.0,
+      "time_after": 6.0,
+      "choice": "start:cook",
+      "search_seconds": 0.20009875,
+      "statistics": {
+        "iterations": 1143,
+        "root_visits": 1143,
+        "values": {
+          "start:cook": {
+            "visits": 925,
+            "mean": 0.6648648648648648
+          },
+          "wait": {
+            "visits": 218,
+            "mean": 0.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cooking",
+        "heat_on",
+        "holding_knife",
+        "served",
+        "urgent"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 6.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "meal",
+        "urgent_service"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 11,
+      "time_before": 6.0,
+      "time_after": 7.0,
+      "choice": "wait",
+      "search_seconds": 0.200155042,
+      "statistics": {
+        "iterations": 1151,
+        "root_visits": 1151,
+        "values": {
+          "wait": {
+            "visits": 1090,
+            "mean": 0.8825688073394495
+          },
+          "start:place_knife": {
+            "visits": 61,
+            "mean": 0.01639344262295082
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cooking",
+        "heat_on",
+        "holding_knife",
+        "served",
+        "urgent"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 6.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "meal",
+        "urgent_service"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 12,
+      "time_before": 7.0,
+      "time_after": 8.0,
+      "choice": "wait",
+      "search_seconds": 0.20002504099999996,
+      "statistics": {
+        "iterations": 1364,
+        "root_visits": 1364,
+        "values": {
+          "wait": {
+            "visits": 1339,
+            "mean": 0.9238237490664675
+          },
+          "start:place_knife": {
+            "visits": 25,
+            "mean": 0.04
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cooking",
+        "heat_on",
+        "holding_knife",
+        "served",
+        "urgent"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 6.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "meal",
+        "urgent_service"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 13,
+      "time_before": 8.0,
+      "time_after": 9.0,
+      "choice": "wait",
+      "search_seconds": 0.20007845799999968,
+      "statistics": {
+        "iterations": 1522,
+        "root_visits": 1522,
+        "values": {
+          "start:place_knife": {
+            "visits": 29,
+            "mean": 0.0
+          },
+          "wait": {
+            "visits": 1493,
+            "mean": 0.9370395177494977
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cooking",
+        "heat_on",
+        "holding_knife",
+        "served",
+        "urgent"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 6.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "meal",
+        "urgent_service"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 14,
+      "time_before": 9.0,
+      "time_after": 10.0,
+      "choice": "wait",
+      "search_seconds": 0.20002049999999993,
+      "statistics": {
+        "iterations": 1751,
+        "root_visits": 1751,
+        "values": {
+          "wait": {
+            "visits": 1737,
+            "mean": 0.9533678756476683
+          },
+          "start:place_knife": {
+            "visits": 14,
+            "mean": 0.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cooking",
+        "heat_on",
+        "holding_knife",
+        "served",
+        "urgent"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 6.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "meal",
+        "urgent_service"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 15,
+      "time_before": 10.0,
+      "time_after": 11.0,
+      "choice": "wait",
+      "search_seconds": 0.20001370900000026,
+      "statistics": {
+        "iterations": 2082,
+        "root_visits": 2082,
+        "values": {
+          "start:place_knife": {
+            "visits": 16,
+            "mean": 0.0625
+          },
+          "wait": {
+            "visits": 2066,
+            "mean": 0.9661181026137464
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cooking",
+        "heat_on",
+        "holding_knife",
+        "served",
+        "urgent"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 6.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "meal",
+        "urgent_service"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 16,
+      "time_before": 11.0,
+      "time_after": 12.0,
+      "choice": "wait",
+      "search_seconds": 0.20005770899999975,
+      "statistics": {
+        "iterations": 2669,
+        "root_visits": 2669,
+        "values": {
+          "start:place_knife": {
+            "visits": 1216,
+            "mean": 0.9679276315789473
+          },
+          "wait": {
+            "visits": 1453,
+            "mean": 0.9779766001376462
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cooking",
+        "heat_on",
+        "holding_knife",
+        "served",
+        "urgent"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 6.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "meal",
+        "urgent_service"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 17,
+      "time_before": 12.0,
+      "time_after": 13.0,
+      "choice": "wait",
+      "search_seconds": 0.1685315420000002,
+      "statistics": {
+        "iterations": 3000,
+        "root_visits": 3000,
+        "values": {
+          "start:place_knife": {
+            "visits": 1329,
+            "mean": 0.9804364183596689
+          },
+          "wait": {
+            "visits": 1671,
+            "mean": 0.992818671454219
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cooking",
+        "heat_on",
+        "holding_knife",
+        "served",
+        "urgent"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 6.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "meal",
+        "urgent_service"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 18,
+      "time_before": 13.0,
+      "time_after": 14.0,
+      "choice": "wait",
+      "search_seconds": 0.09768633299999996,
+      "statistics": {
+        "iterations": 3000,
+        "root_visits": 3000,
+        "values": {
+          "start:place_knife": {
+            "visits": 1374,
+            "mean": 0.9912663755458515
+          },
+          "wait": {
+            "visits": 1626,
+            "mean": 1.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "meal",
+        "served",
+        "urgent"
+      ],
+      "running": [],
+      "goals": [
+        "meal",
+        "urgent_service"
+      ],
+      "failure": ""
+    }
+  ],
+  "facts": [
+    "meal",
+    "served",
+    "urgent"
+  ],
+  "goals": [
+    {
+      "name": "meal",
+      "conditions": [
+        [
+          "meal",
+          true
+        ]
+      ],
+      "deadline": 14.0
+    },
+    {
+      "name": "urgent_service",
+      "conditions": [
+        [
+          "served",
+          true
+        ]
+      ],
+      "deadline": 6.0
+    }
+  ],
+  "adaptation": true,
+  "clock": "search time measured but not charged to simulated time",
+  "baseline": "onplan",
+  "wall_seconds": 3.71183825
+}

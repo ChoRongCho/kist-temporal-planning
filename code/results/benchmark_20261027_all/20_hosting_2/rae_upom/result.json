@@ -1,0 +1,371 @@
+{
+  "algorithm": "RAE-UPOM-temporal-adaptation",
+  "scenario": "instance-20_hosting_2",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "5ba2508f82026be1c7f9cf23c2e449cf9196baf1e390f4fd0ea39d22ee5e98ac",
+    "problem": "21640758cec1362bff963d60039095c67c3f747cda6ff50cf81142107dc2689c",
+    "config": "b4df52994c816d67d4487e62bc49a23ca2dbacc81b7f2e87f54f1a3f3cfd2887"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": false,
+  "time": 10.0,
+  "failure": "goal_deadline:houseclean",
+  "goals": [
+    {
+      "name": "foodready",
+      "conditions": [
+        [
+          "foodready",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    },
+    {
+      "name": "houseclean",
+      "conditions": [
+        [
+          "houseclean",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    }
+  ],
+  "facts": [
+    "foodready"
+  ],
+  "decisions": 11,
+  "interruptions": 0,
+  "search_seconds": 7.691700005807434e-05,
+  "trace": [
+    {
+      "step": 0,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:cook",
+      "search_seconds": 4.23750000209111e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 0,
+        "last_method": "auto:goal:foodready:cook",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "foodready",
+        "houseclean"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 1,
+      "time_before": 0.0,
+      "time_after": 1.0,
+      "choice": "wait",
+      "search_seconds": 4.917000012483186e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:foodready:cook",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "foodready",
+        "houseclean"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 2,
+      "time_before": 1.0,
+      "time_after": 2.0,
+      "choice": "wait",
+      "search_seconds": 3.582999966056377e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:foodready:cook",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "foodready",
+        "houseclean"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 3,
+      "time_before": 2.0,
+      "time_after": 3.0,
+      "choice": "wait",
+      "search_seconds": 1.9999999949504854e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:foodready:cook",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "foodready",
+        "houseclean"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 4,
+      "time_before": 3.0,
+      "time_after": 4.0,
+      "choice": "wait",
+      "search_seconds": 6.583000015325524e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:foodready:cook",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "foodready",
+        "houseclean"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 5,
+      "time_before": 4.0,
+      "time_after": 5.0,
+      "choice": "wait",
+      "search_seconds": 5.957999974270933e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:foodready:cook",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "foodready",
+        "houseclean"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 6,
+      "time_before": 5.0,
+      "time_after": 6.0,
+      "choice": "wait",
+      "search_seconds": 2.9170000175327004e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:foodready:cook",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "foodready",
+        "houseclean"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 7,
+      "time_before": 6.0,
+      "time_after": 7.0,
+      "choice": "wait",
+      "search_seconds": 2.6250000360050763e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:foodready:cook",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "foodready",
+        "houseclean"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 8,
+      "time_before": 7.0,
+      "time_after": 8.0,
+      "choice": "wait",
+      "search_seconds": 1.8750000094769348e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:foodready:cook",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "foodready",
+        "houseclean"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 9,
+      "time_before": 8.0,
+      "time_after": 9.0,
+      "choice": "wait",
+      "search_seconds": 2.375000008214556e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:foodready:cook",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "foodready",
+        "houseclean"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 10,
+      "time_before": 9.0,
+      "time_after": 10.0,
+      "choice": "wait",
+      "search_seconds": 1.7090000028474606e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:foodready:cook",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "foodready"
+      ],
+      "running": [],
+      "goals": [
+        "foodready",
+        "houseclean"
+      ],
+      "failure": "goal_deadline:houseclean"
+    }
+  ]
+}

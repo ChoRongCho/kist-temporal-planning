@@ -1,0 +1,48 @@
+Number of literals: 299
+Constructing lookup tables:Warning: rounding numeric constants such as 98.2955 to an accuracy of 0.001
+ [10%] [20%] [30%] [40%] [50%] [60%] [70%] [80%] [90%] [100%]
+Post filtering unreachable actions:  [10%] [20%] [30%] [40%] [50%] [60%] [70%] [80%] [90%] [100%]
+(data_acquired auv0) has finite bounds: [0.000,1.000]
+(total_distance) has a finite lower bound: [0.000,inf]
+[01;34mNo analytic limits found, not considering limit effects of goal-only operators[00m
+Assignment numeric effect ((data_acquired auv0) = 1.000) makes effects on 0 be order-dependent
+Assignment numeric effect ((data_acquired auv0) = 0.000) makes effects on 0 be order-dependent
+- Duration of (refuel auv0 wp10) is not constant-bounded
+Non-constant-bounded duration-dependent effect ((energy auv0) +=10.000*?duration) makes effects on 1 be order-dependent
+Action 2190 - (recover auv0 wp0) is uninteresting once we have fact (recovered auv0 wp0)
+[i] Not abstracting out TIL (refuel_derivable auv0 wp10)
+[i] Not abstracting out TIL (trace-dispatch-ready)
+Pruning (refuel auv0 wp40) - temporal contradiction: start min/max = 9223372036854776.000/199.998; end min/max = 0.001/199.999; duration min/max = 0.001/199.999
+0% of the ground temporal actions in this problem are compression-safe
+Initial heuristic = 53.000, admissible cost estimate 0.000
+b (52.000 | 0.001)b (50.000 | 15.002)b (48.000 | 30.003)b (46.000 | 45.004)b (44.000 | 60.005)b (42.000 | 75.006)b (40.000 | 90.007)b (38.000 | 105.008)b (36.000 | 120.009)b (34.000 | 135.010)b (32.000 | 150.011)b (30.000 | 165.012)b (28.000 | 180.013)b (26.000 | 195.014)b (24.000 | 210.015)b (23.000 | 225.016)b (22.000 | 225.016)b (21.000 | 240.017)b (20.000 | 240.017)b (18.000 | 255.018)b (17.000 | 300.000)b (16.000 | 310.193)b (15.000 | 310.193)b (14.000 | 360.193)b (13.000 | 360.194)b (12.000 | 513.573)b (11.000 | 513.573)b (10.000 | 528.574)b (9.000 | 528.574)b (8.000 | 578.574)b (7.000 | 578.575)b (6.000 | 603.352)b (5.000 | 603.352)b (4.000 | 605.480)b (3.000 | 605.481)b (2.000 | 762.934)b (1.000 | 762.935)(G);;;; Solution Found
+; States evaluated: 155
+; Cost: 763.936
+; Time 1.33
+0.002: (target-approach auv0 wp0)  [15.000]
+15.003: (target-approach auv0 wp0)  [15.000]
+30.004: (target-approach auv0 wp0)  [15.000]
+45.005: (target-approach auv0 wp0)  [15.000]
+60.006: (target-approach auv0 wp0)  [15.000]
+75.007: (target-approach auv0 wp0)  [15.000]
+90.008: (target-approach auv0 wp0)  [15.000]
+105.009: (target-approach auv0 wp0)  [15.000]
+120.010: (target-approach auv0 wp0)  [15.000]
+135.011: (target-approach auv0 wp0)  [15.000]
+150.012: (target-approach auv0 wp0)  [15.000]
+165.013: (target-approach auv0 wp0)  [15.000]
+180.014: (target-approach auv0 wp0)  [15.000]
+195.015: (target-approach auv0 wp0)  [15.000]
+210.016: (target-approach auv0 wp0)  [15.000]
+225.017: (target-approach auv0 wp0)  [15.000]
+240.018: (target-approach auv0 wp0)  [15.000]
+255.019: (navigation auv0 wp0 wp34)  [40.173]
+295.193: (target-approach auv0 wp34)  [15.000]
+310.194: (sense-valve-trace-g1-v2 auv0 camera0 wp34)  [50.000]
+360.195: (navigation auv0 wp34 wp32)  [153.378]
+513.574: (target-approach auv0 wp32)  [15.000]
+528.575: (sense-valve-trace-g0-v1 auv0 camera0 wp32)  [50.000]
+578.576: (navigation auv0 wp32 wp30)  [24.776]
+603.353: (refuel auv0 wp30)  [2.128]
+605.482: (navigation auv0 wp30 wp0)  [157.453]
+762.936: (recover auv0 wp0)  [1.000]

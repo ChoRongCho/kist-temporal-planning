@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "run_id": "20261027_083154_07_machine_shop_2_e406de9a",
+  "started_at": "2026-10-27T08:31:54.342581+09:00",
+  "status": "failed",
+  "success": false,
+  "makespan": null,
+  "search_decisions": 33,
+  "executed_events": 32,
+  "search_totals": {
+    "iterations": 570303,
+    "simulated_transitions": 2926,
+    "heuristic_evaluations": 688,
+    "heuristic_seconds": 2.436718743999762,
+    "heuristic_values_recorded": 688,
+    "heuristic_value_sum": 217.1299202283684,
+    "state_nodes_created": 721,
+    "action_nodes_created": 2267,
+    "stn_checks": 2267,
+    "temporal_prunes": 412,
+    "search_seconds": 3.3529024590000347,
+    "heuristic_value_mean": 0.3155958142854192
+  },
+  "max_search_depth": 5,
+  "wall_seconds": 3.5349205849999805,
+  "final_state": {
+    "plan_time": 27,
+    "state_true": [
+      "at(x0, m0)",
+      "cangrind(m0)",
+      "canlatroll(m0)",
+      "canpolpaint(m1)",
+      "hasimmersion(m0)",
+      "hasimmersion(m1)",
+      "inExecution(start-grind_x0_m0)",
+      "inExecution(start-move_x1_m1_m0)",
+      "on(x0, m0)",
+      "on(x1, m1)",
+      "painted(x1)",
+      "polished(x1)",
+      "shaped(x0)"
+    ],
+    "goals_satisfied": [
+      "painted(x1)",
+      "polished(x1)",
+      "shaped(x0)"
+    ],
+    "goals_remaining": [
+      "free(m0)",
+      "free(m1)",
+      "smooth(x0)"
+    ],
+    "pending_ends": {
+      "end_grind_x0_m0": 30,
+      "end_move_x1_m1_m0": 30
+    },
+    "stn_nodes": 36,
+    "stn_constraints": "END PLAN - START PLAN <= 27\nSTART PLAN - START ACTION start_move_x1_m1_m0 <= -27\nSTART PLAN - START ACTION start_grind_x0_m0 <= -27\nSTART PLAN - END ACTION end_lathe_x0_m0 <= -27\nSTART PLAN - START ACTION start_lathe_x0_m0 <= -25\nSTART PLAN - END ACTION end_polish_x1_m1 <= -25\nSTART PLAN - END ACTION end_spraypaint_x1_m1 <= -21\nSTART PLAN - END ACTION end_grind_x0_m0 <= -18\nSTART PLAN - START ACTION start_polish_x1_m1 <= -15\nSTART PLAN - START ACTION start_grind_x0_m0 <= -15\nSTART PLAN - START ACTION start_spraypaint_x1_m1 <= -15\nSTART PLAN - END ACTION end_place_x1_m1 <= -15\nSTART PLAN - END ACTION end_lathe_x0_m0 <= -15\nSTART PLAN - START ACTION start_place_x1_m1 <= -14\nSTART PLAN - END ACTION end_move_x1_m0_m1 <= -13\nSTART PLAN - START ACTION start_lathe_x0_m0 <= -13\nSTART PLAN - END ACTION end_grind_x0_m0 <= -13\nSTART PLAN - START ACTION start_move_x1_m0_m1 <= -10\nSTART PLAN - END ACTION end_move_x1_m1_m0 <= -10\nSTART PLAN - START ACTION start_grind_x0_m0 <= -10\nSTART PLAN - END ACTION end_lathe_x0_m0 <= -10\nSTART PLAN - START ACTION start_lathe_x0_m0 <= -8\nSTART PLAN - END ACTION end_grind_x0_m0 <= -8\nSTART PLAN - START ACTION start_move_x1_m1_m0 <= -7\nSTART PLAN - END ACTION end_buyimmersion_m1 <= -7\nSTART PLAN - END ACTION end_buyimmersion_m0 <= -5\nSTART PLAN - START ACTION start_grind_x0_m0 <= -5\nSTART PLAN - END ACTION end_move_x1_m0_m1 <= -5\nSTART PLAN - END ACTION end_place_x0_m0 <= -5\nSTART PLAN - START ACTION start_place_x0_m0 <= -4\nSTART PLAN - START ACTION start_buyimmersion_m1 <= -2\nSTART PLAN - START ACTION start_move_x1_m0_m1 <= -2\nSTART PLAN - START ACTION start_buyimmersion_m0 <= 0\nSTART ACTION start_buyimmersion_m0 - START ACTION start_move_x1_m0_m1 <= 0\nSTART ACTION start_buyimmersion_m0 - END ACTION end_buyimmersion_m0 <= -5\nSTART ACTION start_buyimmersion_m0 - START PLAN <= 0\nEND ACTION end_buyimmersion_m0 - START ACTION start_buyimmersion_m0 <= 5\nEND ACTION end_buyimmersion_m0 - END ACTION end_buyimmersion_m1 <= 0\nEND ACTION end_buyimmersion_m0 - END ACTION end_grind_x0_m0 <= 0\nEND ACTION end_buyimmersion_m0 - START PLAN <= 5\nSTART ACTION start_move_x1_m0_m1 - START ACTION start_buyimmersion_m1 <= 0\nSTART ACTION start_move_x1_m0_m1 - END ACTION end_buyimmersion_m0 <= 0\nSTART ACTION start_move_x1_m0_m1 - END ACTION end_move_x1_m0_m1 <= -3\nSTART ACTION start_move_x1_m0_m1 - START PLAN <= 2\nEND ACTION end_move_x1_m0_m1 - START ACTION start_grind_x0_m0 <= 0\nEND ACTION end_move_x1_m0_m1 - START ACTION start_move_x1_m0_m1 <= 3\nEND ACTION end_move_x1_m0_m1 - END ACTION end_buyimmersion_m0 <= 0\nEND ACTION end_move_x1_m0_m1 - END ACTION end_buyimmersion_m1 <= 0\nEND ACTION end_move_x1_m0_m1 - START PLAN <= 5\nSTART ACTION start_buyimmersion_m1 - START ACTION start_place_x0_m0 <= 0\nSTART ACTION start_buyimmersion_m1 - END ACTION end_buyimmersion_m0 <= 0\nSTART ACTION start_buyimmersion_m1 - END ACTION end_move_x1_m0_m1 <= 0\nSTART ACTION start_buyimmersion_m1 - END ACTION end_buyimmersion_m1 <= -5\nSTART ACTION start_buyimmersion_m1 - START PLAN <= 2\nEND ACTION end_buyimmersion_m1 - START ACTION start_move_x1_m1_m0 <= 0\nEND ACTION end_buyimmersion_m1 - START ACTION start_buyimmersion_m1 <= 5\nEND ACTION end_buyimmersion_m1 - END ACTION end_grind_x0_m0 <= 0\nEND ACTION end_buyimmersion_m1 - START PLAN <= 7\nSTART ACTION start_place_x0_m0 - START PLAN <= 4\nSTART ACTION start_place_x0_m0 - END ACTION end_place_x0_m0 <= -1\nSTART ACTION start_place_x0_m0 - END ACTION end_buyimmersion_m1 <= 0\nSTART ACTION start_place_x0_m0 - END ACTION end_move_x1_m0_m1 <= 0\nSTART ACTION start_place_x0_m0 - END ACTION end_buyimmersion_m0 <= 0\nSTART ACTION start_place_x0_m0 - END PLAN <= 0\nEND ACTION end_place_x0_m0 - START ACTION start_place_x0_m0 <= 1\nEND ACTION end_place_x0_m0 - END ACTION end_buyimmersion_m0 <= 0\nEND ACTION end_place_x0_m0 - END ACTION end_move_x1_m0_m1 <= 0\nEND ACTION end_place_x0_m0 - END ACTION end_buyimmersion_m1 <= 0\nEND ACTION end_place_x0_m0 - START PLAN <= 5\nSTART ACTION start_grind_x0_m0 - END ACTION end_buyimmersion_m0 <= 0\nSTART ACTION start_grind_x0_m0 - END ACTION end_buyimmersion_m1 <= 0\nSTART ACTION start_grind_x0_m0 - END ACTION end_grind_x0_m0 <= -3\nSTART ACTION start_grind_x0_m0 - START PLAN <= 5\nEND ACTION end_grind_x0_m0 - START ACTION start_lathe_x0_m0 <= 0\nEND ACTION end_grind_x0_m0 - START ACTION start_grind_x0_m0 <= 3\nEND ACTION end_grind_x0_m0 - END ACTION end_move_x1_m1_m0 <= 0\nEND ACTION end_grind_x0_m0 - START PLAN <= 8\nSTART ACTION start_move_x1_m1_m0 - END ACTION end_grind_x0_m0 <= 0\nSTART ACTION start_move_x1_m1_m0 - END ACTION end_move_x1_m1_m0 <= -3\nSTART ACTION start_move_x1_m1_m0 - START PLAN <= 7\nEND ACTION end_move_x1_m1_m0 - START ACTION start_move_x1_m0_m1 <= 0\nEND ACTION end_move_x1_m1_m0 - START ACTION start_move_x1_m1_m0 <= 3\nEND ACTION end_move_x1_m1_m0 - END ACTION end_grind_x0_m0 <= 0\nEND ACTION end_move_x1_m1_m0 - START PLAN <= 10\nSTART ACTION start_lathe_x0_m0 - START PLAN <= 8\nSTART ACTION start_lathe_x0_m0 - END ACTION end_lathe_x0_m0 <= -2\nSTART ACTION start_lathe_x0_m0 - END ACTION end_move_x1_m1_m0 <= 0\nSTART ACTION start_lathe_x0_m0 - END PLAN <= 0\nEND ACTION end_lathe_x0_m0 - START ACTION start_grind_x0_m0 <= 0\nEND ACTION end_lathe_x0_m0 - START ACTION start_lathe_x0_m0 <= 2\nEND ACTION end_lathe_x0_m0 - END ACTION end_move_x1_m1_m0 <= 0\nEND ACTION end_lathe_x0_m0 - START PLAN <= 10\nSTART ACTION start_grind_x0_m0 - END ACTION end_move_x1_m1_m0 <= 0\nSTART ACTION start_grind_x0_m0 - END ACTION end_grind_x0_m0 <= -3\nSTART ACTION start_grind_x0_m0 - START PLAN <= 10\nEND ACTION end_grind_x0_m0 - START ACTION start_lathe_x0_m0 <= 0\nEND ACTION end_grind_x0_m0 - START ACTION start_grind_x0_m0 <= 3\nEND ACTION end_grind_x0_m0 - END ACTION end_move_x1_m0_m1 <= 0\nEND ACTION end_grind_x0_m0 - START PLAN <= 13\nSTART ACTION start_move_x1_m0_m1 - END ACTION end_grind_x0_m0 <= 0\nSTART ACTION start_move_x1_m0_m1 - END ACTION end_move_x1_m0_m1 <= -3\nSTART ACTION start_move_x1_m0_m1 - START PLAN <= 10\nEND ACTION end_move_x1_m0_m1 - START ACTION start_place_x1_m1 <= 0\nEND ACTION end_move_x1_m0_m1 - START ACTION start_move_x1_m0_m1 <= 3\nEND ACTION end_move_x1_m0_m1 - END ACTION end_lathe_x0_m0 <= 0\nEND ACTION end_move_x1_m0_m1 - START PLAN <= 13\nSTART ACTION start_lathe_x0_m0 - END ACTION end_move_x1_m0_m1 <= 0\nSTART ACTION start_lathe_x0_m0 - END ACTION end_lathe_x0_m0 <= -2\nSTART ACTION start_lathe_x0_m0 - START PLAN <= 13\nEND ACTION end_lathe_x0_m0 - START ACTION start_lathe_x0_m0 <= 2\nEND ACTION end_lathe_x0_m0 - END ACTION end_place_x1_m1 <= 0\nEND ACTION end_lathe_x0_m0 - START PLAN <= 15\nSTART ACTION start_place_x1_m1 - END ACTION end_lathe_x0_m0 <= 0\nSTART ACTION start_place_x1_m1 - END ACTION end_place_x1_m1 <= -1\nSTART ACTION start_place_x1_m1 - START PLAN <= 14\nEND ACTION end_place_x1_m1 - START ACTION start_spraypaint_x1_m1 <= 0\nEND ACTION end_place_x1_m1 - START ACTION start_place_x1_m1 <= 1\nEND ACTION end_place_x1_m1 - START PLAN <= 15\nSTART ACTION start_spraypaint_x1_m1 - START ACTION start_grind_x0_m0 <= 0\nSTART ACTION start_spraypaint_x1_m1 - END ACTION end_spraypaint_x1_m1 <= -6\nSTART ACTION start_spraypaint_x1_m1 - START PLAN <= 15\nEND ACTION end_spraypaint_x1_m1 - START ACTION start_spraypaint_x1_m1 <= 6\nEND ACTION end_spraypaint_x1_m1 - END ACTION end_polish_x1_m1 <= 0\nEND ACTION end_spraypaint_x1_m1 - START PLAN <= 21\nSTART ACTION start_grind_x0_m0 - START ACTION start_polish_x1_m1 <= 0\nSTART ACTION start_grind_x0_m0 - END ACTION end_spraypaint_x1_m1 <= 0\nSTART ACTION start_grind_x0_m0 - END ACTION end_grind_x0_m0 <= -3\nSTART ACTION start_grind_x0_m0 - START PLAN <= 15\nEND ACTION end_grind_x0_m0 - START ACTION start_grind_x0_m0 <= 3\nEND ACTION end_grind_x0_m0 - END ACTION end_spraypaint_x1_m1 <= 0\nEND ACTION end_grind_x0_m0 - END ACTION end_polish_x1_m1 <= 0\nEND ACTION end_grind_x0_m0 - START PLAN <= 18\nSTART ACTION start_polish_x1_m1 - END ACTION end_spraypaint_x1_m1 <= 0\nSTART ACTION start_polish_x1_m1 - END ACTION end_grind_x0_m0 <= 0\nSTART ACTION start_polish_x1_m1 - END ACTION end_polish_x1_m1 <= -10\nSTART ACTION start_polish_x1_m1 - START PLAN <= 15\nEND ACTION end_polish_x1_m1 - START ACTION start_lathe_x0_m0 <= 0\nEND ACTION end_polish_x1_m1 - START ACTION start_polish_x1_m1 <= 10\nEND ACTION end_polish_x1_m1 - START PLAN <= 25\nSTART ACTION start_lathe_x0_m0 - START PLAN <= 25\nSTART ACTION start_lathe_x0_m0 - END ACTION end_lathe_x0_m0 <= -2\nSTART ACTION start_lathe_x0_m0 - END PLAN <= 0\nEND ACTION end_lathe_x0_m0 - START ACTION start_grind_x0_m0 <= 0\nEND ACTION end_lathe_x0_m0 - START ACTION start_lathe_x0_m0 <= 2\nEND ACTION end_lathe_x0_m0 - START PLAN <= 27\nSTART ACTION start_grind_x0_m0 - START ACTION start_move_x1_m1_m0 <= 0\nSTART ACTION start_grind_x0_m0 - END ACTION end_grind_x0_m0 <= -3\nSTART ACTION start_grind_x0_m0 - START PLAN <= 27\nEND ACTION end_grind_x0_m0 - START ACTION start_grind_x0_m0 <= 3\nSTART ACTION start_move_x1_m1_m0 - START PLAN <= 27\nSTART ACTION start_move_x1_m1_m0 - END ACTION end_move_x1_m1_m0 <= -3\nSTART ACTION start_move_x1_m1_m0 - END ACTION end_grind_x0_m0 <= 0\nSTART ACTION start_move_x1_m1_m0 - END PLAN <= 0\nEND ACTION end_move_x1_m1_m0 - START ACTION start_move_x1_m1_m0 <= 3"
+  },
+  "reason": "no_feasible_action",
+  "finished_at": "2026-10-27T08:31:57.877506+09:00"
+}

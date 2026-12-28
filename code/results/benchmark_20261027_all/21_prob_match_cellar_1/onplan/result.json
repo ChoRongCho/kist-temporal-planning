@@ -1,0 +1,497 @@
+{
+  "algorithm": "OnPlan-UCT-temporal-adaptation",
+  "scenario": "instance-21_prob_match_cellar_1",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+    "problem": "cc06d6c6250c8ed1b4da501232448a439d8374a4841c3d48ca55d74cd7f7c380",
+    "config": "8417c8b0593e2186f66309786f85c58932231660aef6bc6d55c8a989176f4604"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": false,
+  "time": 10.0,
+  "failure": "goal_deadline:mended f0",
+  "goals": [
+    {
+      "name": "mended f0",
+      "conditions": [
+        [
+          "mended f0",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    }
+  ],
+  "facts": [
+    "handfree m0"
+  ],
+  "decisions": 13,
+  "interruptions": 0,
+  "search_seconds": 0.14480212399996617,
+  "trace": [
+    {
+      "step": 0,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:light_match_m0",
+      "search_seconds": 0.022737582999980077,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:light_match_m0": {
+            "visits": 145,
+            "mean": 0.7586206896551724
+          },
+          "wait": {
+            "visits": 55,
+            "mean": 0.5818181818181818
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m0",
+        "light m0"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 1,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:mend_fuse_m0_f0",
+      "search_seconds": 0.017510375000028944,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:mend_fuse_m0_f0": {
+            "visits": 118,
+            "mean": 0.7966101694915254
+          },
+          "wait": {
+            "visits": 82,
+            "mean": 0.7317073170731707
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "light m0"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f0",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 2,
+      "time_before": 0.0,
+      "time_after": 1.0,
+      "choice": "wait",
+      "search_seconds": 0.014745874999960051,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 200,
+            "mean": 0.835
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "light m0"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f0",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 3,
+      "time_before": 1.0,
+      "time_after": 2.0,
+      "choice": "wait",
+      "search_seconds": 0.013754666000011184,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 200,
+            "mean": 0.775
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "mend_fuse_m0_f0",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "handfree m0",
+        "light m0"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 4,
+      "time_before": 2.0,
+      "time_after": 3.0,
+      "choice": "wait",
+      "search_seconds": 0.012769042000002173,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:mend_fuse_m0_f0": {
+            "visits": 64,
+            "mean": 0.59375
+          },
+          "wait": {
+            "visits": 136,
+            "mean": 0.7279411764705882
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m0",
+        "light m0"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 5,
+      "time_before": 3.0,
+      "time_after": 3.0,
+      "choice": "start:mend_fuse_m0_f0",
+      "search_seconds": 0.011524457999996685,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 14,
+            "mean": 0.0
+          },
+          "start:mend_fuse_m0_f0": {
+            "visits": 186,
+            "mean": 0.6505376344086021
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "light m0"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f0",
+          "started": 3.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 6,
+      "time_before": 3.0,
+      "time_after": 4.0,
+      "choice": "wait",
+      "search_seconds": 0.008444124999982705,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 200,
+            "mean": 0.66
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "light m0"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f0",
+          "started": 3.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 7,
+      "time_before": 4.0,
+      "time_after": 5.0,
+      "choice": "wait",
+      "search_seconds": 0.006149665999998888,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 200,
+            "mean": 0.695
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "mend_fuse_m0_f0",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "handfree m0"
+      ],
+      "running": [],
+      "goals": [
+        "mended f0"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 8,
+      "time_before": 5.0,
+      "time_after": 6.0,
+      "choice": "wait",
+      "search_seconds": 0.01153933299997334,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 200,
+            "mean": 0.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m0"
+      ],
+      "running": [],
+      "goals": [
+        "mended f0"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 9,
+      "time_before": 6.0,
+      "time_after": 7.0,
+      "choice": "wait",
+      "search_seconds": 0.009040958000014143,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 200,
+            "mean": 0.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m0"
+      ],
+      "running": [],
+      "goals": [
+        "mended f0"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 10,
+      "time_before": 7.0,
+      "time_after": 8.0,
+      "choice": "wait",
+      "search_seconds": 0.009015250000004471,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 200,
+            "mean": 0.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m0"
+      ],
+      "running": [],
+      "goals": [
+        "mended f0"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 11,
+      "time_before": 8.0,
+      "time_after": 9.0,
+      "choice": "wait",
+      "search_seconds": 0.004884958999980427,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 200,
+            "mean": 0.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m0"
+      ],
+      "running": [],
+      "goals": [
+        "mended f0"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 12,
+      "time_before": 9.0,
+      "time_after": 10.0,
+      "choice": "wait",
+      "search_seconds": 0.0026858340000330827,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 200,
+            "mean": 0.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m0"
+      ],
+      "running": [],
+      "goals": [
+        "mended f0"
+      ],
+      "failure": "goal_deadline:mended f0"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "grounder_instance-22_prob_match_cellar_2",
+  "events": 12,
+  "initial_true": [
+    "handfree(m0)",
+    "handfree(m1)",
+    "unused(m0)",
+    "unused(m1)"
+  ],
+  "goals": [
+    "mended(f0)",
+    "mended(f1)"
+  ],
+  "deadline": 10,
+  "initial_stn": "END PLAN - START PLAN <= 10\nSTART PLAN - END PLAN <= 0",
+  "log_dir": "/results/22_prob_match_cellar_2/tp_mcts/native/20261027_083441_22_prob_match_cellar_2_c80b8712"
+}
+started step 0
+Current state is state: unused(m1) ; handfree(m0) ; handfree(m1) ; unused(m0) ; 
+The chosen action is start_light_match_m0
+The time of the plan so far: 0
+started step 1
+Current state is state: inExecution(start-light_match_m0) ; handfree(m0) ; handfree(m1) ; unused(m1) ; light(m0) ; 
+The chosen action is start_mend_fuse_m0_f1
+The time of the plan so far: 0
+started step 2
+Current state is state: inExecution(start-light_match_m0) ; handfree(m1) ; unused(m1) ; inExecution(start-mend_fuse_m0_f1) ; light(m0) ; 
+The chosen action is start_light_match_m1
+The time of the plan so far: 0
+started step 3
+Current state is state: inExecution(start-light_match_m0) ; inExecution(start-light_match_m1) ; handfree(m1) ; inExecution(start-mend_fuse_m0_f1) ; light(m0) ; light(m1) ; 
+The chosen action is start_mend_fuse_m1_f0
+The time of the plan so far: 0
+started step 4
+Current state is state: inExecution(start-light_match_m0) ; inExecution(start-light_match_m1) ; inExecution(start-mend_fuse_m1_f0) ; inExecution(start-mend_fuse_m0_f1) ; light(m0) ; light(m1) ; 
+The chosen action is end_mend_fuse_m1_f0
+The time of the plan so far: 2
+started step 5
+Current state is state: inExecution(start-light_match_m0) ; inExecution(start-light_match_m1) ; handfree(m1) ; light(m0) ; inExecution(start-mend_fuse_m0_f1) ; light(m1) ; mended(f0) ; 
+The chosen action is end_mend_fuse_m0_f1
+The time of the plan so far: 2
+Current state is state: handfree(m0) ; handfree(m1) ; light(m0) ; light(m1) ; mended(f0) ; mended(f1) ; inExecution(start-light_match_m0) ; inExecution(start-light_match_m1) ; 
+The amount of time the plan took: 2
+{"algorithm": "TP-MCTS-reference", "scenario": "22_prob_match_cellar_2", "seed": 0, "success": true, "time": 2, "failure": "", "decisions": 6, "interruptions": 0, "search_seconds": 0.602349127000025, "execution_model": "native-STN", "log_dir": "/results/22_prob_match_cellar_2/tp_mcts/native/20261027_083441_22_prob_match_cellar_2_c80b8712", "input_sha256": {"domain": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff", "problem": "43b8a336a13924908e85a495712e5570aa095dda7bfe92203bf7823051a0985d", "config": "738ded62b89d01a0cd80d3002027ff2e99b01f8456ae39c741872298a4254958"}, "makespan": 2}

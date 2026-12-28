@@ -1,0 +1,160 @@
+{
+  "instance": "10_simple_10",
+  "baseline": "rae_upom",
+  "wall_seconds": 0.1705571659999805,
+  "returncode": 1,
+  "input_sha256_expected": {
+    "domain": "39618a938776892224f6a580a35bea6fdac1fb150f67adc448c8f2fb434f43fd",
+    "problem": "98b36fc4f21aa444e02fc9af1f418c3140dd0811f7003ccb21b0c2fe187a2a69",
+    "config": "30ee92b97881bfaefc1c1d491795308f65d021e2b8e67531d236398e64a6e72c"
+  },
+  "command": [
+    "/usr/local/bin/python3",
+    "-u",
+    "/code/benchmark_domains.py",
+    "--worker",
+    "rae_upom",
+    "--instance",
+    "10_simple_10",
+    "--run-dir",
+    "/results/10_simple_10/rae_upom",
+    "--search-time",
+    "0.1",
+    "--iterations",
+    "200",
+    "--depth",
+    "30",
+    "--max-decisions",
+    "200",
+    "--run-timeout",
+    "20.0",
+    "--seed",
+    "0"
+  ],
+  "algorithm": "RAE-UPOM-temporal-adaptation",
+  "scenario": "instance-10_simple_10",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "39618a938776892224f6a580a35bea6fdac1fb150f67adc448c8f2fb434f43fd",
+    "problem": "98b36fc4f21aa444e02fc9af1f418c3140dd0811f7003ccb21b0c2fe187a2a69",
+    "config": "30ee92b97881bfaefc1c1d491795308f65d021e2b8e67531d236398e64a6e72c"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": false,
+  "time": 15.0,
+  "failure": "goal_deadline:got obj-9",
+  "goals": [
+    {
+      "name": "got obj-0",
+      "conditions": [
+        [
+          "got obj-0",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-1",
+      "conditions": [
+        [
+          "got obj-1",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-2",
+      "conditions": [
+        [
+          "got obj-2",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-3",
+      "conditions": [
+        [
+          "got obj-3",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-4",
+      "conditions": [
+        [
+          "got obj-4",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-5",
+      "conditions": [
+        [
+          "got obj-5",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-6",
+      "conditions": [
+        [
+          "got obj-6",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-7",
+      "conditions": [
+        [
+          "got obj-7",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-8",
+      "conditions": [
+        [
+          "got obj-8",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-9",
+      "conditions": [
+        [
+          "got obj-9",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    }
+  ],
+  "facts": [
+    "got obj-0",
+    "got obj-1",
+    "got obj-2"
+  ],
+  "decisions": 18,
+  "interruptions": 0,
+  "search_seconds": 0.000276917999883608,
+  "input_hash_verified": true,
+  "status": "plan_failed"
+}

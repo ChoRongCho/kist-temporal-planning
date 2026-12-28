@@ -1,0 +1,52 @@
+{
+  "instance": "08_machine_shop_3",
+  "baseline": "changmin",
+  "wall_seconds": 6.683093544999991,
+  "returncode": 1,
+  "input_sha256_expected": {
+    "domain": "904730b1c6dc6a03705b215f4ed0ae96f96aebe75442a0fd1dea20a2fd1f972c",
+    "problem": "8f2d2efb00f73b9aeb8d7a5d19157a483e2e510898e75bcbca05235dfc7d6970",
+    "config": "eb21395c9a87110ec641032949dc01362b81350fcf963e330743fb2edc155248"
+  },
+  "command": [
+    "/usr/local/bin/python3",
+    "-u",
+    "/code/benchmark_domains.py",
+    "--worker",
+    "changmin",
+    "--instance",
+    "08_machine_shop_3",
+    "--run-dir",
+    "/results/08_machine_shop_3/changmin",
+    "--search-time",
+    "0.1",
+    "--iterations",
+    "200",
+    "--depth",
+    "30",
+    "--max-decisions",
+    "200",
+    "--run-timeout",
+    "20.0",
+    "--seed",
+    "0"
+  ],
+  "algorithm": "TP-MCTS-modular",
+  "scenario": "08_machine_shop_3",
+  "seed": 0,
+  "success": false,
+  "time": null,
+  "failure": "no_feasible_action",
+  "decisions": 54,
+  "interruptions": 0,
+  "search_seconds": 5.884712001000025,
+  "execution_model": "native-STN",
+  "log_dir": "/results/08_machine_shop_3/changmin/native/20261027_083208_08_machine_shop_3_b10854ef",
+  "input_sha256": {
+    "domain": "904730b1c6dc6a03705b215f4ed0ae96f96aebe75442a0fd1dea20a2fd1f972c",
+    "problem": "8f2d2efb00f73b9aeb8d7a5d19157a483e2e510898e75bcbca05235dfc7d6970",
+    "config": "eb21395c9a87110ec641032949dc01362b81350fcf963e330743fb2edc155248"
+  },
+  "input_hash_verified": true,
+  "status": "plan_failed"
+}

@@ -1,0 +1,105 @@
+{
+  "instance": "24_prob_match_cellar_4",
+  "baseline": "rae_upom",
+  "wall_seconds": 0.2712213749999819,
+  "returncode": 1,
+  "input_sha256_expected": {
+    "domain": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+    "problem": "df7996bd3e2487b1bf11bc4577a1d7afaf968b844d8787fecb817f1ebea2997b",
+    "config": "ff6066e94b5c993bad2487522be445d2c004cb02601a48191b3377b6e128ba19"
+  },
+  "command": [
+    "/usr/local/bin/python3",
+    "-u",
+    "/code/benchmark_domains.py",
+    "--worker",
+    "rae_upom",
+    "--instance",
+    "24_prob_match_cellar_4",
+    "--run-dir",
+    "/results/24_prob_match_cellar_4/rae_upom",
+    "--search-time",
+    "0.1",
+    "--iterations",
+    "200",
+    "--depth",
+    "30",
+    "--max-decisions",
+    "200",
+    "--run-timeout",
+    "20.0",
+    "--seed",
+    "0"
+  ],
+  "algorithm": "RAE-UPOM-temporal-adaptation",
+  "scenario": "instance-24_prob_match_cellar_4",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+    "problem": "df7996bd3e2487b1bf11bc4577a1d7afaf968b844d8787fecb817f1ebea2997b",
+    "config": "ff6066e94b5c993bad2487522be445d2c004cb02601a48191b3377b6e128ba19"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": false,
+  "time": 10.0,
+  "failure": "goal_deadline:mended f3",
+  "goals": [
+    {
+      "name": "mended f0",
+      "conditions": [
+        [
+          "mended f0",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    },
+    {
+      "name": "mended f1",
+      "conditions": [
+        [
+          "mended f1",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    },
+    {
+      "name": "mended f2",
+      "conditions": [
+        [
+          "mended f2",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    },
+    {
+      "name": "mended f3",
+      "conditions": [
+        [
+          "mended f3",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    }
+  ],
+  "facts": [
+    "handfree m0",
+    "handfree m1",
+    "handfree m2",
+    "handfree m3",
+    "unused m0",
+    "unused m1",
+    "unused m2",
+    "unused m3"
+  ],
+  "decisions": 10,
+  "interruptions": 0,
+  "search_seconds": 0.09070550199999161,
+  "input_hash_verified": true,
+  "status": "plan_failed"
+}

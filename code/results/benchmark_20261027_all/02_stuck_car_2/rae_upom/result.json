@@ -1,0 +1,998 @@
+{
+  "algorithm": "RAE-UPOM-temporal-adaptation",
+  "scenario": "instance-02_stuck_car_2",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "57dc03d31d87cb1ffe77d20f0d55a0cda60c06a22f527021bc7e7fe4a1560080",
+    "problem": "4013541dff20a10282a2a19018b27257d89491f5f6221d74c98f3a587eb69927",
+    "config": "37878860d64c7d46d577bd429e31802d152454539f718d0a1f713d0c55ebae43"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": false,
+  "time": 20.0,
+  "failure": "goal_deadline:car_out c1",
+  "goals": [
+    {
+      "name": "car_out c0",
+      "conditions": [
+        [
+          "car_out c0",
+          true
+        ]
+      ],
+      "deadline": 20.0
+    },
+    {
+      "name": "car_out c1",
+      "conditions": [
+        [
+          "car_out c1",
+          true
+        ]
+      ],
+      "deadline": 20.0
+    }
+  ],
+  "facts": [
+    "free r0 hands",
+    "free r0 legs",
+    "free r1 hands",
+    "free r1 legs"
+  ],
+  "decisions": 27,
+  "interruptions": 0,
+  "search_seconds": 0.5842662099999671,
+  "trace": [
+    {
+      "step": 0,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:push_car_gas_r1_c0",
+      "search_seconds": 0.06582162499999811,
+      "statistics": {
+        "iterations": 200,
+        "refinements": 2,
+        "retries": 0,
+        "last_method": "auto:goal:car_out c0:push_car_gas_r1_c0",
+        "method_contexts": 57
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r1_c0",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 1,
+      "time_before": 0.0,
+      "time_after": 1.0,
+      "choice": "wait",
+      "search_seconds": 1.2707999999861386e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:car_out c0:push_car_gas_r1_c0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r1_c0",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 2,
+      "time_before": 1.0,
+      "time_after": 2.0,
+      "choice": "wait",
+      "search_seconds": 4.334000010430827e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:car_out c0:push_car_gas_r1_c0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r1_c0",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 3,
+      "time_before": 2.0,
+      "time_after": 3.0,
+      "choice": "wait",
+      "search_seconds": 5.50000000032469e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:car_out c0:push_car_gas_r1_c0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r1_c0",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 4,
+      "time_before": 3.0,
+      "time_after": 4.0,
+      "choice": "wait",
+      "search_seconds": 5.584000007274881e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:car_out c0:push_car_gas_r1_c0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "push_car_gas_r1_c0",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        },
+        {
+          "action": "push_car_gas_r1_c0",
+          "phase": "end",
+          "group": 1,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs"
+      ],
+      "running": [],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 5,
+      "time_before": 4.0,
+      "time_after": 4.0,
+      "choice": "start:push_car_gas_r0_c0",
+      "search_seconds": 0.05947612500000332,
+      "statistics": {
+        "iterations": 200,
+        "refinements": 2,
+        "retries": 1,
+        "last_method": "auto:goal:car_out c0:push_car_gas_r0_c0",
+        "method_contexts": 21
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r1 hands",
+        "free r1 legs"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r0_c0",
+          "started": 4.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 6,
+      "time_before": 4.0,
+      "time_after": 5.0,
+      "choice": "wait",
+      "search_seconds": 4.729200000497258e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 1,
+        "last_method": "auto:goal:car_out c0:push_car_gas_r0_c0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r1 hands",
+        "free r1 legs"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r0_c0",
+          "started": 4.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 7,
+      "time_before": 5.0,
+      "time_after": 6.0,
+      "choice": "wait",
+      "search_seconds": 3.5829999944780866e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 1,
+        "last_method": "auto:goal:car_out c0:push_car_gas_r0_c0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r1 hands",
+        "free r1 legs"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r0_c0",
+          "started": 4.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 8,
+      "time_before": 6.0,
+      "time_after": 7.0,
+      "choice": "wait",
+      "search_seconds": 4.875000001902663e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 1,
+        "last_method": "auto:goal:car_out c0:push_car_gas_r0_c0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r1 hands",
+        "free r1 legs"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r0_c0",
+          "started": 4.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 9,
+      "time_before": 7.0,
+      "time_after": 8.0,
+      "choice": "wait",
+      "search_seconds": 3.332999995109276e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 1,
+        "last_method": "auto:goal:car_out c0:push_car_gas_r0_c0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "push_car_gas_r0_c0",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        },
+        {
+          "action": "push_car_gas_r0_c0",
+          "phase": "end",
+          "group": 1,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs",
+        "tired r0"
+      ],
+      "running": [],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 10,
+      "time_before": 8.0,
+      "time_after": 8.0,
+      "choice": "start:push_car_gas_r1_c0",
+      "search_seconds": 0.09745408400000599,
+      "statistics": {
+        "iterations": 200,
+        "refinements": 2,
+        "retries": 2,
+        "last_method": "auto:goal:car_out c0:push_car_gas_r1_c0",
+        "method_contexts": 607
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "tired r0"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r1_c0",
+          "started": 8.0,
+          "due": 12.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 11,
+      "time_before": 8.0,
+      "time_after": 9.0,
+      "choice": "wait",
+      "search_seconds": 4.199999999343618e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 2,
+        "last_method": "auto:goal:car_out c0:push_car_gas_r1_c0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "tired r0"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r1_c0",
+          "started": 8.0,
+          "due": 12.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 12,
+      "time_before": 9.0,
+      "time_after": 10.0,
+      "choice": "wait",
+      "search_seconds": 4.124999989585376e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 2,
+        "last_method": "auto:goal:car_out c0:push_car_gas_r1_c0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "tired r0"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r1_c0",
+          "started": 8.0,
+          "due": 12.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 13,
+      "time_before": 10.0,
+      "time_after": 11.0,
+      "choice": "wait",
+      "search_seconds": 4.2919999998503044e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 2,
+        "last_method": "auto:goal:car_out c0:push_car_gas_r1_c0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "tired r0"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r1_c0",
+          "started": 8.0,
+          "due": 12.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 14,
+      "time_before": 11.0,
+      "time_after": 12.0,
+      "choice": "wait",
+      "search_seconds": 2.666000000317581e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 2,
+        "last_method": "auto:goal:car_out c0:push_car_gas_r1_c0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "push_car_gas_r1_c0",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        },
+        {
+          "action": "push_car_gas_r1_c0",
+          "phase": "end",
+          "group": 1,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs",
+        "tired r0"
+      ],
+      "running": [],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 15,
+      "time_before": 12.0,
+      "time_after": 12.0,
+      "choice": "start:rest_r0",
+      "search_seconds": 0.10057354199999224,
+      "statistics": {
+        "iterations": 169,
+        "refinements": 4,
+        "retries": 3,
+        "last_method": "auto:fact:-tired r0:rest_r0",
+        "method_contexts": 718
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs",
+        "tired r0"
+      ],
+      "running": [
+        {
+          "action": "rest_r0",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 16,
+      "time_before": 12.0,
+      "time_after": 13.0,
+      "choice": "wait",
+      "search_seconds": 5.550000000198452e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 3,
+        "last_method": "auto:fact:-tired r0:rest_r0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs"
+      ],
+      "running": [],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 17,
+      "time_before": 13.0,
+      "time_after": 13.0,
+      "choice": "start:push_car_r0_c1",
+      "search_seconds": 4.229200000338551e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 3,
+        "last_method": "auto:fact:-tired r0:rest_r0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs"
+      ],
+      "running": [
+        {
+          "action": "push_car_r0_c1",
+          "started": 13.0,
+          "due": 15.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 18,
+      "time_before": 13.0,
+      "time_after": 14.0,
+      "choice": "wait",
+      "search_seconds": 2.541999990057775e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 3,
+        "last_method": "auto:fact:-tired r0:rest_r0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs"
+      ],
+      "running": [
+        {
+          "action": "push_car_r0_c1",
+          "started": 13.0,
+          "due": 15.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 19,
+      "time_before": 14.0,
+      "time_after": 15.0,
+      "choice": "wait",
+      "search_seconds": 1.87499999526608e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 3,
+        "last_method": "auto:fact:-tired r0:rest_r0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "push_car_r0_c1",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        },
+        {
+          "action": "push_car_r0_c1",
+          "phase": "end",
+          "group": 1,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs",
+        "tired r0"
+      ],
+      "running": [],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 20,
+      "time_before": 15.0,
+      "time_after": 16.0,
+      "choice": "wait",
+      "search_seconds": 0.11276812500000233,
+      "statistics": {
+        "iterations": 87,
+        "refinements": 118,
+        "retries": 4,
+        "last_method": "auto:fact:-tired r0:place_rock_r0_c0_bad",
+        "method_contexts": 1259
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs",
+        "tired r0"
+      ],
+      "running": [],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 21,
+      "time_before": 16.0,
+      "time_after": 16.0,
+      "choice": "start:rest_r0",
+      "search_seconds": 0.10080799999998646,
+      "statistics": {
+        "iterations": 51,
+        "refinements": 1,
+        "retries": 4,
+        "last_method": "auto:fact:-tired r0:rest_r0",
+        "method_contexts": 454
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs",
+        "tired r0"
+      ],
+      "running": [
+        {
+          "action": "rest_r0",
+          "started": 16.0,
+          "due": 17.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 22,
+      "time_before": 16.0,
+      "time_after": 17.0,
+      "choice": "wait",
+      "search_seconds": 0.0003498340000049893,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 4,
+        "last_method": "auto:fact:-tired r0:rest_r0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs"
+      ],
+      "running": [],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 23,
+      "time_before": 17.0,
+      "time_after": 17.0,
+      "choice": "start:push_car_r0_c0",
+      "search_seconds": 0.03588566599999865,
+      "statistics": {
+        "iterations": 200,
+        "refinements": 2,
+        "retries": 5,
+        "last_method": "auto:goal:car_out c0:push_car_r0_c0",
+        "method_contexts": 20
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs"
+      ],
+      "running": [
+        {
+          "action": "push_car_r0_c0",
+          "started": 17.0,
+          "due": 19.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 24,
+      "time_before": 17.0,
+      "time_after": 18.0,
+      "choice": "wait",
+      "search_seconds": 9.165999998117513e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 5,
+        "last_method": "auto:goal:car_out c0:push_car_r0_c0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs"
+      ],
+      "running": [
+        {
+          "action": "push_car_r0_c0",
+          "started": 17.0,
+          "due": 19.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 25,
+      "time_before": 18.0,
+      "time_after": 19.0,
+      "choice": "wait",
+      "search_seconds": 3.832999993846897e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 5,
+        "last_method": "auto:goal:car_out c0:push_car_r0_c0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "push_car_r0_c0",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        },
+        {
+          "action": "push_car_r0_c0",
+          "phase": "end",
+          "group": 1,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs"
+      ],
+      "running": [],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 26,
+      "time_before": 19.0,
+      "time_after": 20.0,
+      "choice": "wait",
+      "search_seconds": 0.010873708999994847,
+      "statistics": {
+        "iterations": 200,
+        "refinements": 11,
+        "retries": 11,
+        "last_method": "auto:mission",
+        "method_contexts": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs"
+      ],
+      "running": [],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": "goal_deadline:car_out c1"
+    }
+  ]
+}

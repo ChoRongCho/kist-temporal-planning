@@ -1,0 +1,25 @@
+Number of literals: 294
+Constructing lookup tables:Warning: rounding numeric constants such as 98.2955 to an accuracy of 0.001
+ [10%] [20%] [30%] [40%] [50%] [60%] [70%] [80%] [90%] [100%]
+Post filtering unreachable actions:  [10%] [20%] [30%] [40%] [50%] [60%] [70%] [80%] [90%] [100%]
+(data_acquired auv0) has finite bounds: [0.000,1.000]
+(total_distance) has a finite lower bound: [116.131,inf]
+Have identified that bigger values of (data_acquired auv0) are preferable
+[01;34mNo analytic limits found, not considering limit effects of goal-only operators[00m
+Assignment numeric effect ((data_acquired auv0) = 1.000) makes effects on 0 be order-dependent
+Assignment numeric effect ((data_acquired auv0) = 0.000) makes effects on 0 be order-dependent
+- Duration of (refuel auv0 wp10) is not constant-bounded
+Non-constant-bounded duration-dependent effect ((energy auv0) +=10.000*?duration) makes effects on 1 be order-dependent
+Action 2187 - (recover auv0 wp0) is uninteresting once we have fact (recovered auv0 wp0)
+[i] Not abstracting out TIL (refuel_derivable auv0 wp10)
+[i] Not abstracting out TIL (trace-dispatch-ready)
+0% of the ground temporal actions in this problem are compression-safe
+Initial heuristic = 8.000, admissible cost estimate 0.000
+b (7.000 | 0.001)b (6.000 | 24.778)b (5.000 | 24.778)b (4.000 | 26.906)b (3.000 | 26.906)b (2.000 | 184.359)b (1.000 | 184.360)(G);;;; Solution Found
+; States evaluated: 9
+; Cost: 185.361
+; Time 1.06
+0.002: (navigation auv0 wp32 wp30)  [24.776]
+24.779: (refuel auv0 wp30)  [2.127]
+26.907: (navigation auv0 wp30 wp0)  [157.453]
+184.361: (recover auv0 wp0)  [1.000]

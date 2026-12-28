@@ -1,0 +1,36 @@
+{
+  "implementation": "independent paper-based prototype, not author TraCE",
+  "status": "solved",
+  "validation": {
+    "status": "all_policy_leaves_replayed",
+    "leaves": 4,
+    "worst_makespan": 876.939,
+    "concurrent_actions_present": false,
+    "ongoing_actions_at_branch_points": 0,
+    "checks": [
+      "all outcome edges",
+      "identical committed pre-observation segment",
+      "unknown is neither true nor false knowledge",
+      "start/end conditions",
+      "over-all invariants at happenings",
+      "durations",
+      "original absolute TILs",
+      "all final goals"
+    ],
+    "limitations": [
+      "custom replay, not VAL certification",
+      "no general PDDL no-moving-target/numeric interference certification",
+      "unobserved worlds represented symbolically; no explicit world enumeration"
+    ]
+  },
+  "input_repairs": [
+    "Join whitespace in invalid domain name with underscore (vm upstream)"
+  ],
+  "wall_seconds": 9.496354,
+  "policy_nodes": 7,
+  "limits": {
+    "total_seconds": 30.0,
+    "call_seconds": 10,
+    "nodes": 4096
+  }
+}

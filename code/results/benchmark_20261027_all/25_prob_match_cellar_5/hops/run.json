@@ -1,0 +1,112 @@
+{
+  "instance": "25_prob_match_cellar_5",
+  "baseline": "hops",
+  "wall_seconds": 0.780194626000025,
+  "returncode": 1,
+  "input_sha256_expected": {
+    "domain": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+    "problem": "82c74594e64207b562e0f569e8193ac2cd8de23685f2f08d93870d303e88ade7",
+    "config": "af765510778a47f88ee54c6a5da0fab32e654d8fce66bc4c5af24140c8273fa3"
+  },
+  "command": [
+    "/usr/local/bin/python3",
+    "-u",
+    "/code/benchmark_domains.py",
+    "--worker",
+    "hops",
+    "--instance",
+    "25_prob_match_cellar_5",
+    "--run-dir",
+    "/results/25_prob_match_cellar_5/hops",
+    "--search-time",
+    "0.1",
+    "--iterations",
+    "200",
+    "--depth",
+    "30",
+    "--max-decisions",
+    "200",
+    "--run-timeout",
+    "20.0",
+    "--seed",
+    "0"
+  ],
+  "algorithm": "HOPS-temporal-adaptation",
+  "scenario": "instance-25_prob_match_cellar_5",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+    "problem": "82c74594e64207b562e0f569e8193ac2cd8de23685f2f08d93870d303e88ade7",
+    "config": "af765510778a47f88ee54c6a5da0fab32e654d8fce66bc4c5af24140c8273fa3"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": false,
+  "time": 5.0,
+  "failure": "invariant_violation:mend_fuse_m1_f4",
+  "goals": [
+    {
+      "name": "mended f0",
+      "conditions": [
+        [
+          "mended f0",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    },
+    {
+      "name": "mended f1",
+      "conditions": [
+        [
+          "mended f1",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    },
+    {
+      "name": "mended f2",
+      "conditions": [
+        [
+          "mended f2",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    },
+    {
+      "name": "mended f3",
+      "conditions": [
+        [
+          "mended f3",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    },
+    {
+      "name": "mended f4",
+      "conditions": [
+        [
+          "mended f4",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    }
+  ],
+  "facts": [
+    "light m4",
+    "mended f0",
+    "mended f1",
+    "mended f2",
+    "mended f3"
+  ],
+  "decisions": 22,
+  "interruptions": 0,
+  "search_seconds": 0.6165564609999024,
+  "input_hash_verified": true,
+  "status": "plan_failed"
+}

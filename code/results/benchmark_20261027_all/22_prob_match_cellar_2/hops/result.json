@@ -1,0 +1,548 @@
+{
+  "algorithm": "HOPS-temporal-adaptation",
+  "scenario": "instance-22_prob_match_cellar_2",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+    "problem": "43b8a336a13924908e85a495712e5570aa095dda7bfe92203bf7823051a0985d",
+    "config": "738ded62b89d01a0cd80d3002027ff2e99b01f8456ae39c741872298a4254958"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": true,
+  "time": 5.0,
+  "failure": "",
+  "goals": [
+    {
+      "name": "mended f0",
+      "conditions": [
+        [
+          "mended f0",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    },
+    {
+      "name": "mended f1",
+      "conditions": [
+        [
+          "mended f1",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    }
+  ],
+  "facts": [
+    "handfree m0",
+    "handfree m1",
+    "mended f0",
+    "mended f1"
+  ],
+  "decisions": 11,
+  "interruptions": 0,
+  "search_seconds": 0.005142793000004531,
+  "trace": [
+    {
+      "step": 0,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:light_match_m0",
+      "search_seconds": 0.003936249999981101,
+      "statistics": {
+        "replans": 1,
+        "expanded": 86,
+        "cache_hit": false,
+        "compiled_groups": 4,
+        "plan_length": 9
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m0",
+        "handfree m1",
+        "light m0",
+        "unused m1"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 1,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:mend_fuse_m0_f1",
+      "search_seconds": 2.5707999952828686e-05,
+      "statistics": {
+        "replans": 1,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m1",
+        "light m0",
+        "unused m1"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f1",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 2,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:light_match_m1",
+      "search_seconds": 1.8124999996871338e-05,
+      "statistics": {
+        "replans": 1,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m1",
+        "light m0",
+        "light m1"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f1",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 3,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:mend_fuse_m1_f0",
+      "search_seconds": 1.7000000013922545e-05,
+      "statistics": {
+        "replans": 1,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "light m0",
+        "light m1"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f1",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m1_f0",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 4,
+      "time_before": 0.0,
+      "time_after": 1.0,
+      "choice": "wait",
+      "search_seconds": 1.2667000021338026e-05,
+      "statistics": {
+        "replans": 1,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "light m0",
+        "light m1"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f1",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m1_f0",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 5,
+      "time_before": 1.0,
+      "time_after": 2.0,
+      "choice": "wait",
+      "search_seconds": 2.129200004219456e-05,
+      "statistics": {
+        "replans": 1,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "mend_fuse_m0_f1",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        },
+        {
+          "action": "mend_fuse_m1_f0",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "handfree m0",
+        "handfree m1",
+        "light m0",
+        "light m1"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 6,
+      "time_before": 2.0,
+      "time_after": 2.0,
+      "choice": "start:mend_fuse_m0_f0",
+      "search_seconds": 0.0010270839999861892,
+      "statistics": {
+        "replans": 2,
+        "expanded": 18,
+        "cache_hit": false,
+        "compiled_groups": 4,
+        "plan_length": 5
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m1",
+        "light m0",
+        "light m1"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f0",
+          "started": 2.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 7,
+      "time_before": 2.0,
+      "time_after": 2.0,
+      "choice": "start:mend_fuse_m1_f1",
+      "search_seconds": 1.9709000014245248e-05,
+      "statistics": {
+        "replans": 2,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "light m0",
+        "light m1"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f0",
+          "started": 2.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m1_f1",
+          "started": 2.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 8,
+      "time_before": 2.0,
+      "time_after": 3.0,
+      "choice": "wait",
+      "search_seconds": 1.3625000008232746e-05,
+      "statistics": {
+        "replans": 2,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "light m0",
+        "light m1"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f0",
+          "started": 2.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m1_f1",
+          "started": 2.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 9,
+      "time_before": 3.0,
+      "time_after": 4.0,
+      "choice": "wait",
+      "search_seconds": 2.1208000021033513e-05,
+      "statistics": {
+        "replans": 2,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "mend_fuse_m0_f0",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        },
+        {
+          "action": "mend_fuse_m1_f1",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "handfree m0",
+        "handfree m1",
+        "light m0",
+        "light m1",
+        "mended f0",
+        "mended f1"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 10,
+      "time_before": 4.0,
+      "time_after": 5.0,
+      "choice": "wait",
+      "search_seconds": 3.012499996657425e-05,
+      "statistics": {
+        "replans": 2,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m0",
+        "handfree m1",
+        "mended f0",
+        "mended f1"
+      ],
+      "running": [],
+      "goals": [
+        "mended f0",
+        "mended f1"
+      ],
+      "failure": ""
+    }
+  ]
+}

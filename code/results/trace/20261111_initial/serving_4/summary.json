@@ -1,0 +1,59 @@
+{
+  "implementation": "independent paper-based prototype, not author TraCE",
+  "status": "no_plan_found",
+  "reason": "Neither extreme outcome seed has a plan (not a complete PO search)",
+  "wall_seconds": 0.05924,
+  "calls": [
+    {
+      "call": 0,
+      "base_time": 0,
+      "active_actions": 0,
+      "assumptions": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "command": [
+        "/workspace/planners/optic-cplex",
+        "-N",
+        "/workspace/code/results/trace/20261111_initial/serving_4/call_00000/domain.pddl",
+        "/workspace/code/results/trace/20261111_initial/serving_4/call_00000/problem.pddl"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.029277,
+      "status": "no_plan_reported"
+    },
+    {
+      "call": 1,
+      "base_time": 0,
+      "active_actions": 0,
+      "assumptions": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "command": [
+        "/workspace/planners/optic-cplex",
+        "-N",
+        "/workspace/code/results/trace/20261111_initial/serving_4/call_00001/domain.pddl",
+        "/workspace/code/results/trace/20261111_initial/serving_4/call_00001/problem.pddl"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.026178,
+      "status": "no_plan_reported"
+    }
+  ],
+  "policy_nodes": 0,
+  "input_sha256": {
+    "/workspace/code/results/trace/20261111_initial/inputs/serving_4/domain.pddl": "efaafb36a95424b2a63b94faa949946b09f6febdd37a060c4931b36c3af8a8c0",
+    "/workspace/code/results/trace/20261111_initial/inputs/serving_4/problem.pddl": "78716366411c6fa8b6caef280ca490c6919db353cf3fcc55b3cec07835ef179a",
+    "/workspace/code/results/trace/20261111_initial/inputs/serving_4/knowledge.pddl": "0ed5e8ebaf5d55592fae7b5ee8bd2e436d89e4681232bf49c853bb2d5c965ec9"
+  },
+  "limits": {
+    "total_seconds": 30.0,
+    "call_seconds": 10,
+    "nodes": 4096
+  }
+}

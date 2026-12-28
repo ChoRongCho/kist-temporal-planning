@@ -1,0 +1,5334 @@
+{
+  "algorithm": "OnPlan-UCT-temporal-adaptation",
+  "scenario": "instance-16_prob_conc_7",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "7c8f67b906458e97e4a2b97223ae1b8c3b515c7399d52ab4a0f67d76d57196d6",
+    "problem": "596f1e909bff2343e5607ccbf6e739cc6d7fc6d3e38c3358518cd8acab1e7ebd",
+    "config": "8e5b077c6bed48f0dc0c678ef9d25270552ce4947a6603a0a6a212be871f4f9d"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": true,
+  "time": 15.0,
+  "failure": "",
+  "goals": [
+    {
+      "name": "got a",
+      "conditions": [
+        [
+          "got a",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got b",
+      "conditions": [
+        [
+          "got b",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got c",
+      "conditions": [
+        [
+          "got c",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got d",
+      "conditions": [
+        [
+          "got d",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    }
+  ],
+  "facts": [
+    "got a",
+    "got b",
+    "got c",
+    "got d",
+    "got e"
+  ],
+  "decisions": 64,
+  "interruptions": 0,
+  "search_seconds": 5.505547256000057,
+  "trace": [
+    {
+      "step": 0,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:garbage5",
+      "search_seconds": 0.10057262499998387,
+      "statistics": {
+        "iterations": 99,
+        "root_visits": 99,
+        "values": {
+          "start:one": {
+            "visits": 8,
+            "mean": 0.1375
+          },
+          "start:garbage3": {
+            "visits": 8,
+            "mean": 0.1625
+          },
+          "start:garbage0": {
+            "visits": 7,
+            "mean": 0.09999999999999999
+          },
+          "start:garbage1": {
+            "visits": 8,
+            "mean": 0.17500000000000002
+          },
+          "start:garbage2": {
+            "visits": 8,
+            "mean": 0.1375
+          },
+          "start:garbage5": {
+            "visits": 9,
+            "mean": 0.1777777777777778
+          },
+          "start:garbage4": {
+            "visits": 8,
+            "mean": 0.11249999999999999
+          },
+          "start:two": {
+            "visits": 8,
+            "mean": 0.15
+          },
+          "wait": {
+            "visits": 8,
+            "mean": 0.15
+          },
+          "start:eight": {
+            "visits": 9,
+            "mean": 0.17777777777777776
+          },
+          "start:four": {
+            "visits": 9,
+            "mean": 0.1666666666666667
+          },
+          "start:garbage6": {
+            "visits": 9,
+            "mean": 0.1666666666666667
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "garbage5",
+          "started": 0.0,
+          "due": 1.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 1,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:garbage4",
+      "search_seconds": 0.10033425000000307,
+      "statistics": {
+        "iterations": 99,
+        "root_visits": 99,
+        "values": {
+          "start:garbage6": {
+            "visits": 9,
+            "mean": 0.15555555555555556
+          },
+          "wait": {
+            "visits": 8,
+            "mean": 0.1375
+          },
+          "start:garbage2": {
+            "visits": 9,
+            "mean": 0.16666666666666669
+          },
+          "start:garbage4": {
+            "visits": 10,
+            "mean": 0.21999999999999997
+          },
+          "start:garbage3": {
+            "visits": 9,
+            "mean": 0.1777777777777778
+          },
+          "start:one": {
+            "visits": 9,
+            "mean": 0.17777777777777778
+          },
+          "start:four": {
+            "visits": 9,
+            "mean": 0.2
+          },
+          "start:garbage0": {
+            "visits": 9,
+            "mean": 0.16666666666666669
+          },
+          "start:two": {
+            "visits": 8,
+            "mean": 0.08750000000000001
+          },
+          "start:eight": {
+            "visits": 10,
+            "mean": 0.2
+          },
+          "start:garbage1": {
+            "visits": 9,
+            "mean": 0.13333333333333333
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "garbage5",
+          "started": 0.0,
+          "due": 1.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage4",
+          "started": 0.0,
+          "due": 1.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 2,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:garbage6",
+      "search_seconds": 0.10066787499999919,
+      "statistics": {
+        "iterations": 100,
+        "root_visits": 100,
+        "values": {
+          "start:garbage1": {
+            "visits": 10,
+            "mean": 0.16
+          },
+          "start:eight": {
+            "visits": 11,
+            "mean": 0.17272727272727273
+          },
+          "start:garbage2": {
+            "visits": 9,
+            "mean": 0.13333333333333336
+          },
+          "start:four": {
+            "visits": 10,
+            "mean": 0.18
+          },
+          "wait": {
+            "visits": 9,
+            "mean": 0.13333333333333333
+          },
+          "start:garbage6": {
+            "visits": 11,
+            "mean": 0.18181818181818182
+          },
+          "start:two": {
+            "visits": 10,
+            "mean": 0.16
+          },
+          "start:garbage3": {
+            "visits": 10,
+            "mean": 0.14
+          },
+          "start:garbage0": {
+            "visits": 10,
+            "mean": 0.15000000000000002
+          },
+          "start:one": {
+            "visits": 10,
+            "mean": 0.15000000000000002
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "garbage5",
+          "started": 0.0,
+          "due": 1.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage4",
+          "started": 0.0,
+          "due": 1.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage6",
+          "started": 0.0,
+          "due": 1.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 3,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:one",
+      "search_seconds": 0.10016650000000027,
+      "statistics": {
+        "iterations": 99,
+        "root_visits": 99,
+        "values": {
+          "start:garbage2": {
+            "visits": 11,
+            "mean": 0.16363636363636364
+          },
+          "start:garbage0": {
+            "visits": 11,
+            "mean": 0.17272727272727276
+          },
+          "start:eight": {
+            "visits": 10,
+            "mean": 0.13
+          },
+          "start:garbage3": {
+            "visits": 11,
+            "mean": 0.17272727272727276
+          },
+          "start:one": {
+            "visits": 12,
+            "mean": 0.19166666666666665
+          },
+          "start:four": {
+            "visits": 11,
+            "mean": 0.17272727272727273
+          },
+          "start:two": {
+            "visits": 11,
+            "mean": 0.16363636363636364
+          },
+          "start:garbage1": {
+            "visits": 12,
+            "mean": 0.18333333333333335
+          },
+          "wait": {
+            "visits": 10,
+            "mean": 0.13
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "garbage5",
+          "started": 0.0,
+          "due": 1.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage4",
+          "started": 0.0,
+          "due": 1.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage6",
+          "started": 0.0,
+          "due": 1.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 0.0,
+          "due": 1.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 4,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:garbage3",
+      "search_seconds": 0.1001532500000053,
+      "statistics": {
+        "iterations": 100,
+        "root_visits": 100,
+        "values": {
+          "start:eight": {
+            "visits": 13,
+            "mean": 0.19230769230769237
+          },
+          "wait": {
+            "visits": 12,
+            "mean": 0.16666666666666666
+          },
+          "start:garbage2": {
+            "visits": 13,
+            "mean": 0.2076923076923078
+          },
+          "start:four": {
+            "visits": 12,
+            "mean": 0.17500000000000002
+          },
+          "start:garbage1": {
+            "visits": 11,
+            "mean": 0.13636363636363635
+          },
+          "start:garbage0": {
+            "visits": 12,
+            "mean": 0.16666666666666666
+          },
+          "start:garbage3": {
+            "visits": 14,
+            "mean": 0.2428571428571429
+          },
+          "start:two": {
+            "visits": 13,
+            "mean": 0.19230769230769232
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "garbage5",
+          "started": 0.0,
+          "due": 1.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage4",
+          "started": 0.0,
+          "due": 1.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage6",
+          "started": 0.0,
+          "due": 1.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 0.0,
+          "due": 1.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage3",
+          "started": 0.0,
+          "due": 1.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 5,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:eight",
+      "search_seconds": 0.10036512499999617,
+      "statistics": {
+        "iterations": 100,
+        "root_visits": 100,
+        "values": {
+          "start:two": {
+            "visits": 14,
+            "mean": 0.1571428571428572
+          },
+          "wait": {
+            "visits": 15,
+            "mean": 0.17333333333333337
+          },
+          "start:eight": {
+            "visits": 15,
+            "mean": 0.18000000000000005
+          },
+          "start:garbage1": {
+            "visits": 14,
+            "mean": 0.15714285714285717
+          },
+          "start:four": {
+            "visits": 15,
+            "mean": 0.18000000000000002
+          },
+          "start:garbage0": {
+            "visits": 13,
+            "mean": 0.1461538461538462
+          },
+          "start:garbage2": {
+            "visits": 14,
+            "mean": 0.17142857142857146
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "garbage5",
+          "started": 0.0,
+          "due": 1.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage4",
+          "started": 0.0,
+          "due": 1.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage6",
+          "started": 0.0,
+          "due": 1.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 0.0,
+          "due": 1.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage3",
+          "started": 0.0,
+          "due": 1.0,
+          "phase": "execute"
+        },
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 6,
+      "time_before": 0.0,
+      "time_after": 1.0,
+      "choice": "wait",
+      "search_seconds": 0.10089166699998486,
+      "statistics": {
+        "iterations": 101,
+        "root_visits": 101,
+        "values": {
+          "start:two": {
+            "visits": 16,
+            "mean": 0.16875000000000004
+          },
+          "start:garbage2": {
+            "visits": 15,
+            "mean": 0.15333333333333335
+          },
+          "wait": {
+            "visits": 18,
+            "mean": 0.2055555555555556
+          },
+          "start:garbage1": {
+            "visits": 18,
+            "mean": 0.2055555555555556
+          },
+          "start:garbage0": {
+            "visits": 17,
+            "mean": 0.19411764705882356
+          },
+          "start:four": {
+            "visits": 17,
+            "mean": 0.1882352941176471
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "one",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 7,
+      "time_before": 1.0,
+      "time_after": 1.0,
+      "choice": "start:garbage2",
+      "search_seconds": 0.10092000000003054,
+      "statistics": {
+        "iterations": 100,
+        "root_visits": 100,
+        "values": {
+          "start:garbage1": {
+            "visits": 9,
+            "mean": 0.15555555555555556
+          },
+          "start:garbage3": {
+            "visits": 10,
+            "mean": 0.25
+          },
+          "start:garbage5": {
+            "visits": 8,
+            "mean": 0.11249999999999999
+          },
+          "start:two": {
+            "visits": 9,
+            "mean": 0.15555555555555556
+          },
+          "wait": {
+            "visits": 10,
+            "mean": 0.23000000000000004
+          },
+          "start:garbage0": {
+            "visits": 9,
+            "mean": 0.14444444444444446
+          },
+          "start:one": {
+            "visits": 8,
+            "mean": 0.12500000000000003
+          },
+          "start:garbage2": {
+            "visits": 11,
+            "mean": 0.25454545454545463
+          },
+          "start:garbage6": {
+            "visits": 8,
+            "mean": 0.125
+          },
+          "start:four": {
+            "visits": 10,
+            "mean": 0.2
+          },
+          "start:garbage4": {
+            "visits": 8,
+            "mean": 0.09999999999999999
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage2",
+          "started": 1.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 8,
+      "time_before": 1.0,
+      "time_after": 1.0,
+      "choice": "start:four",
+      "search_seconds": 0.10069320900004186,
+      "statistics": {
+        "iterations": 100,
+        "root_visits": 100,
+        "values": {
+          "start:garbage4": {
+            "visits": 10,
+            "mean": 0.16000000000000003
+          },
+          "start:garbage3": {
+            "visits": 9,
+            "mean": 0.1111111111111111
+          },
+          "start:four": {
+            "visits": 11,
+            "mean": 0.19090909090909092
+          },
+          "start:garbage0": {
+            "visits": 10,
+            "mean": 0.18000000000000002
+          },
+          "wait": {
+            "visits": 10,
+            "mean": 0.19
+          },
+          "start:two": {
+            "visits": 10,
+            "mean": 0.18
+          },
+          "start:garbage1": {
+            "visits": 10,
+            "mean": 0.18000000000000002
+          },
+          "start:one": {
+            "visits": 10,
+            "mean": 0.16000000000000003
+          },
+          "start:garbage5": {
+            "visits": 10,
+            "mean": 0.18000000000000002
+          },
+          "start:garbage6": {
+            "visits": 10,
+            "mean": 0.18
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage2",
+          "started": 1.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "four",
+          "started": 1.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 9,
+      "time_before": 1.0,
+      "time_after": 1.0,
+      "choice": "start:two",
+      "search_seconds": 0.10024404100005313,
+      "statistics": {
+        "iterations": 99,
+        "root_visits": 99,
+        "values": {
+          "start:garbage1": {
+            "visits": 10,
+            "mean": 0.18
+          },
+          "start:garbage5": {
+            "visits": 11,
+            "mean": 0.21818181818181823
+          },
+          "start:one": {
+            "visits": 11,
+            "mean": 0.19090909090909094
+          },
+          "wait": {
+            "visits": 12,
+            "mean": 0.2750000000000001
+          },
+          "start:garbage3": {
+            "visits": 10,
+            "mean": 0.16999999999999998
+          },
+          "start:garbage4": {
+            "visits": 11,
+            "mean": 0.2090909090909091
+          },
+          "start:garbage6": {
+            "visits": 11,
+            "mean": 0.21818181818181817
+          },
+          "start:garbage0": {
+            "visits": 11,
+            "mean": 0.21818181818181823
+          },
+          "start:two": {
+            "visits": 12,
+            "mean": 0.28333333333333327
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage2",
+          "started": 1.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "four",
+          "started": 1.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "two",
+          "started": 1.0,
+          "due": 3.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 10,
+      "time_before": 1.0,
+      "time_after": 1.0,
+      "choice": "start:garbage1",
+      "search_seconds": 0.1007747080000172,
+      "statistics": {
+        "iterations": 100,
+        "root_visits": 100,
+        "values": {
+          "start:one": {
+            "visits": 14,
+            "mean": 0.27142857142857146
+          },
+          "start:garbage5": {
+            "visits": 12,
+            "mean": 0.20833333333333337
+          },
+          "start:garbage4": {
+            "visits": 12,
+            "mean": 0.2166666666666667
+          },
+          "start:garbage0": {
+            "visits": 12,
+            "mean": 0.19166666666666665
+          },
+          "wait": {
+            "visits": 13,
+            "mean": 0.2307692307692308
+          },
+          "start:garbage3": {
+            "visits": 12,
+            "mean": 0.22499999999999998
+          },
+          "start:garbage6": {
+            "visits": 11,
+            "mean": 0.19090909090909094
+          },
+          "start:garbage1": {
+            "visits": 14,
+            "mean": 0.2785714285714286
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage2",
+          "started": 1.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "four",
+          "started": 1.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "two",
+          "started": 1.0,
+          "due": 3.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage1",
+          "started": 1.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 11,
+      "time_before": 1.0,
+      "time_after": 2.0,
+      "choice": "wait",
+      "search_seconds": 0.1003967500000158,
+      "statistics": {
+        "iterations": 99,
+        "root_visits": 99,
+        "values": {
+          "start:garbage3": {
+            "visits": 13,
+            "mean": 0.20000000000000004
+          },
+          "wait": {
+            "visits": 18,
+            "mean": 0.3222222222222222
+          },
+          "start:garbage6": {
+            "visits": 13,
+            "mean": 0.18461538461538465
+          },
+          "start:garbage0": {
+            "visits": 13,
+            "mean": 0.17692307692307693
+          },
+          "start:one": {
+            "visits": 15,
+            "mean": 0.24666666666666667
+          },
+          "start:garbage4": {
+            "visits": 14,
+            "mean": 0.22857142857142862
+          },
+          "start:garbage5": {
+            "visits": 13,
+            "mean": 0.2076923076923077
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "four",
+          "started": 1.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "two",
+          "started": 1.0,
+          "due": 3.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 12,
+      "time_before": 2.0,
+      "time_after": 2.0,
+      "choice": "start:garbage5",
+      "search_seconds": 0.10101158300000179,
+      "statistics": {
+        "iterations": 100,
+        "root_visits": 100,
+        "values": {
+          "start:garbage5": {
+            "visits": 14,
+            "mean": 0.3642857142857143
+          },
+          "start:garbage1": {
+            "visits": 11,
+            "mean": 0.29090909090909095
+          },
+          "start:one": {
+            "visits": 11,
+            "mean": 0.26363636363636367
+          },
+          "start:garbage3": {
+            "visits": 11,
+            "mean": 0.28181818181818186
+          },
+          "wait": {
+            "visits": 11,
+            "mean": 0.28181818181818186
+          },
+          "start:garbage6": {
+            "visits": 11,
+            "mean": 0.26363636363636367
+          },
+          "start:garbage0": {
+            "visits": 9,
+            "mean": 0.2
+          },
+          "start:garbage4": {
+            "visits": 12,
+            "mean": 0.31666666666666665
+          },
+          "start:garbage2": {
+            "visits": 10,
+            "mean": 0.24000000000000005
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "four",
+          "started": 1.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "two",
+          "started": 1.0,
+          "due": 3.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage5",
+          "started": 2.0,
+          "due": 3.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 13,
+      "time_before": 2.0,
+      "time_after": 2.0,
+      "choice": "start:garbage1",
+      "search_seconds": 0.1001132499999926,
+      "statistics": {
+        "iterations": 100,
+        "root_visits": 100,
+        "values": {
+          "start:garbage4": {
+            "visits": 13,
+            "mean": 0.27692307692307694
+          },
+          "wait": {
+            "visits": 12,
+            "mean": 0.27499999999999997
+          },
+          "start:garbage0": {
+            "visits": 13,
+            "mean": 0.2923076923076924
+          },
+          "start:garbage3": {
+            "visits": 11,
+            "mean": 0.22727272727272727
+          },
+          "start:one": {
+            "visits": 13,
+            "mean": 0.29230769230769243
+          },
+          "start:garbage6": {
+            "visits": 13,
+            "mean": 0.2923076923076924
+          },
+          "start:garbage1": {
+            "visits": 14,
+            "mean": 0.32142857142857156
+          },
+          "start:garbage2": {
+            "visits": 11,
+            "mean": 0.19090909090909092
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "four",
+          "started": 1.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "two",
+          "started": 1.0,
+          "due": 3.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage5",
+          "started": 2.0,
+          "due": 3.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage1",
+          "started": 2.0,
+          "due": 3.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 14,
+      "time_before": 2.0,
+      "time_after": 3.0,
+      "choice": "wait",
+      "search_seconds": 0.10065870900001528,
+      "statistics": {
+        "iterations": 101,
+        "root_visits": 101,
+        "values": {
+          "start:garbage0": {
+            "visits": 14,
+            "mean": 0.2785714285714286
+          },
+          "wait": {
+            "visits": 16,
+            "mean": 0.325
+          },
+          "start:garbage6": {
+            "visits": 14,
+            "mean": 0.2642857142857143
+          },
+          "start:garbage3": {
+            "visits": 15,
+            "mean": 0.28666666666666657
+          },
+          "start:one": {
+            "visits": 14,
+            "mean": 0.26428571428571435
+          },
+          "start:garbage4": {
+            "visits": 14,
+            "mean": 0.2428571428571429
+          },
+          "start:garbage2": {
+            "visits": 14,
+            "mean": 0.2785714285714285
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "two",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "four",
+          "started": 1.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 15,
+      "time_before": 3.0,
+      "time_after": 4.0,
+      "choice": "wait",
+      "search_seconds": 0.10094170900003974,
+      "statistics": {
+        "iterations": 102,
+        "root_visits": 102,
+        "values": {
+          "start:garbage5": {
+            "visits": 9,
+            "mean": 0.23333333333333334
+          },
+          "start:garbage2": {
+            "visits": 9,
+            "mean": 0.24444444444444446
+          },
+          "start:garbage6": {
+            "visits": 10,
+            "mean": 0.31000000000000005
+          },
+          "start:one": {
+            "visits": 9,
+            "mean": 0.21111111111111114
+          },
+          "start:garbage1": {
+            "visits": 11,
+            "mean": 0.3363636363636364
+          },
+          "start:garbage4": {
+            "visits": 11,
+            "mean": 0.3454545454545455
+          },
+          "start:garbage3": {
+            "visits": 9,
+            "mean": 0.2555555555555556
+          },
+          "wait": {
+            "visits": 13,
+            "mean": 0.3923076923076923
+          },
+          "start:two": {
+            "visits": 9,
+            "mean": 0.2222222222222222
+          },
+          "start:garbage0": {
+            "visits": 12,
+            "mean": 0.375
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "four",
+          "started": 1.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 16,
+      "time_before": 4.0,
+      "time_after": 4.0,
+      "choice": "start:garbage1",
+      "search_seconds": 0.10041483300000209,
+      "statistics": {
+        "iterations": 103,
+        "root_visits": 103,
+        "values": {
+          "start:garbage6": {
+            "visits": 8,
+            "mean": 0.25
+          },
+          "start:garbage0": {
+            "visits": 10,
+            "mean": 0.3600000000000001
+          },
+          "start:one": {
+            "visits": 9,
+            "mean": 0.3222222222222223
+          },
+          "start:garbage2": {
+            "visits": 10,
+            "mean": 0.34
+          },
+          "start:two": {
+            "visits": 12,
+            "mean": 0.45
+          },
+          "start:garbage3": {
+            "visits": 8,
+            "mean": 0.25
+          },
+          "start:garbage4": {
+            "visits": 10,
+            "mean": 0.36
+          },
+          "start:garbage1": {
+            "visits": 15,
+            "mean": 0.5
+          },
+          "start:garbage5": {
+            "visits": 13,
+            "mean": 0.4538461538461539
+          },
+          "wait": {
+            "visits": 8,
+            "mean": 0.23750000000000004
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "four",
+          "started": 1.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage1",
+          "started": 4.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 17,
+      "time_before": 4.0,
+      "time_after": 5.0,
+      "choice": "wait",
+      "search_seconds": 0.1002990000000068,
+      "statistics": {
+        "iterations": 103,
+        "root_visits": 103,
+        "values": {
+          "start:one": {
+            "visits": 9,
+            "mean": 0.2666666666666667
+          },
+          "start:garbage6": {
+            "visits": 10,
+            "mean": 0.30999999999999994
+          },
+          "start:garbage2": {
+            "visits": 14,
+            "mean": 0.43571428571428567
+          },
+          "start:garbage0": {
+            "visits": 11,
+            "mean": 0.35454545454545455
+          },
+          "wait": {
+            "visits": 14,
+            "mean": 0.45714285714285713
+          },
+          "start:garbage5": {
+            "visits": 12,
+            "mean": 0.35833333333333334
+          },
+          "start:garbage4": {
+            "visits": 10,
+            "mean": 0.3
+          },
+          "start:two": {
+            "visits": 12,
+            "mean": 0.35833333333333334
+          },
+          "start:garbage3": {
+            "visits": 11,
+            "mean": 0.3454545454545455
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "four",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "got b",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 18,
+      "time_before": 5.0,
+      "time_after": 5.0,
+      "choice": "start:garbage2",
+      "search_seconds": 0.10019033399998989,
+      "statistics": {
+        "iterations": 107,
+        "root_visits": 107,
+        "values": {
+          "start:four": {
+            "visits": 7,
+            "mean": 0.27142857142857146
+          },
+          "start:garbage1": {
+            "visits": 8,
+            "mean": 0.36250000000000004
+          },
+          "start:two": {
+            "visits": 9,
+            "mean": 0.43333333333333335
+          },
+          "start:garbage6": {
+            "visits": 11,
+            "mean": 0.49090909090909096
+          },
+          "start:garbage2": {
+            "visits": 13,
+            "mean": 0.5692307692307692
+          },
+          "start:garbage5": {
+            "visits": 10,
+            "mean": 0.5
+          },
+          "start:garbage4": {
+            "visits": 9,
+            "mean": 0.3777777777777778
+          },
+          "start:garbage3": {
+            "visits": 11,
+            "mean": 0.4818181818181818
+          },
+          "wait": {
+            "visits": 9,
+            "mean": 0.43333333333333335
+          },
+          "start:garbage0": {
+            "visits": 8,
+            "mean": 0.325
+          },
+          "start:one": {
+            "visits": 12,
+            "mean": 0.5583333333333335
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got b",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage2",
+          "started": 5.0,
+          "due": 6.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 19,
+      "time_before": 5.0,
+      "time_after": 5.0,
+      "choice": "start:garbage1",
+      "search_seconds": 0.10086366699999871,
+      "statistics": {
+        "iterations": 106,
+        "root_visits": 106,
+        "values": {
+          "wait": {
+            "visits": 10,
+            "mean": 0.36
+          },
+          "start:two": {
+            "visits": 10,
+            "mean": 0.36
+          },
+          "start:garbage0": {
+            "visits": 8,
+            "mean": 0.2625
+          },
+          "start:garbage6": {
+            "visits": 9,
+            "mean": 0.30000000000000004
+          },
+          "start:garbage5": {
+            "visits": 10,
+            "mean": 0.36999999999999994
+          },
+          "start:one": {
+            "visits": 11,
+            "mean": 0.41818181818181815
+          },
+          "start:garbage3": {
+            "visits": 12,
+            "mean": 0.4333333333333333
+          },
+          "start:garbage1": {
+            "visits": 15,
+            "mean": 0.5266666666666667
+          },
+          "start:four": {
+            "visits": 11,
+            "mean": 0.41818181818181815
+          },
+          "start:garbage4": {
+            "visits": 10,
+            "mean": 0.36000000000000004
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got b",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage2",
+          "started": 5.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage1",
+          "started": 5.0,
+          "due": 6.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 20,
+      "time_before": 5.0,
+      "time_after": 5.0,
+      "choice": "start:garbage3",
+      "search_seconds": 0.10030912499996703,
+      "statistics": {
+        "iterations": 106,
+        "root_visits": 106,
+        "values": {
+          "start:garbage6": {
+            "visits": 10,
+            "mean": 0.36
+          },
+          "start:four": {
+            "visits": 10,
+            "mean": 0.3400000000000001
+          },
+          "start:garbage3": {
+            "visits": 19,
+            "mean": 0.6315789473684211
+          },
+          "start:two": {
+            "visits": 10,
+            "mean": 0.4000000000000001
+          },
+          "start:one": {
+            "visits": 12,
+            "mean": 0.43333333333333335
+          },
+          "start:garbage5": {
+            "visits": 14,
+            "mean": 0.5142857142857142
+          },
+          "wait": {
+            "visits": 10,
+            "mean": 0.36000000000000004
+          },
+          "start:garbage0": {
+            "visits": 9,
+            "mean": 0.31111111111111117
+          },
+          "start:garbage4": {
+            "visits": 12,
+            "mean": 0.4583333333333333
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got b",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage2",
+          "started": 5.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage1",
+          "started": 5.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage3",
+          "started": 5.0,
+          "due": 6.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 21,
+      "time_before": 5.0,
+      "time_after": 5.0,
+      "choice": "start:two",
+      "search_seconds": 0.10063300000001618,
+      "statistics": {
+        "iterations": 107,
+        "root_visits": 107,
+        "values": {
+          "start:one": {
+            "visits": 14,
+            "mean": 0.4571428571428572
+          },
+          "start:garbage0": {
+            "visits": 16,
+            "mean": 0.51875
+          },
+          "start:two": {
+            "visits": 16,
+            "mean": 0.55
+          },
+          "wait": {
+            "visits": 11,
+            "mean": 0.36363636363636365
+          },
+          "start:garbage5": {
+            "visits": 12,
+            "mean": 0.4166666666666667
+          },
+          "start:garbage6": {
+            "visits": 11,
+            "mean": 0.36363636363636365
+          },
+          "start:four": {
+            "visits": 15,
+            "mean": 0.4933333333333333
+          },
+          "start:garbage4": {
+            "visits": 12,
+            "mean": 0.40833333333333327
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got b",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage2",
+          "started": 5.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage1",
+          "started": 5.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage3",
+          "started": 5.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "two",
+          "started": 5.0,
+          "due": 7.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 22,
+      "time_before": 5.0,
+      "time_after": 6.0,
+      "choice": "wait",
+      "search_seconds": 0.10074004099999456,
+      "statistics": {
+        "iterations": 104,
+        "root_visits": 104,
+        "values": {
+          "start:garbage5": {
+            "visits": 19,
+            "mean": 0.5157894736842105
+          },
+          "start:four": {
+            "visits": 15,
+            "mean": 0.42666666666666664
+          },
+          "wait": {
+            "visits": 20,
+            "mean": 0.5200000000000001
+          },
+          "start:garbage6": {
+            "visits": 13,
+            "mean": 0.3384615384615385
+          },
+          "start:one": {
+            "visits": 12,
+            "mean": 0.3083333333333333
+          },
+          "start:garbage4": {
+            "visits": 12,
+            "mean": 0.33333333333333326
+          },
+          "start:garbage0": {
+            "visits": 13,
+            "mean": 0.34615384615384615
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got b",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "two",
+          "started": 5.0,
+          "due": 7.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 23,
+      "time_before": 6.0,
+      "time_after": 6.0,
+      "choice": "start:four",
+      "search_seconds": 0.10033866599997054,
+      "statistics": {
+        "iterations": 111,
+        "root_visits": 111,
+        "values": {
+          "start:four": {
+            "visits": 16,
+            "mean": 0.64375
+          },
+          "start:garbage2": {
+            "visits": 11,
+            "mean": 0.4636363636363636
+          },
+          "start:garbage3": {
+            "visits": 9,
+            "mean": 0.34444444444444444
+          },
+          "wait": {
+            "visits": 12,
+            "mean": 0.5416666666666666
+          },
+          "start:garbage1": {
+            "visits": 10,
+            "mean": 0.45
+          },
+          "start:garbage6": {
+            "visits": 9,
+            "mean": 0.3777777777777777
+          },
+          "start:garbage4": {
+            "visits": 10,
+            "mean": 0.45
+          },
+          "start:one": {
+            "visits": 11,
+            "mean": 0.49090909090909096
+          },
+          "start:garbage5": {
+            "visits": 10,
+            "mean": 0.48
+          },
+          "start:garbage0": {
+            "visits": 13,
+            "mean": 0.5307692307692308
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got b",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "two",
+          "started": 5.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "four",
+          "started": 6.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 24,
+      "time_before": 6.0,
+      "time_after": 7.0,
+      "choice": "wait",
+      "search_seconds": 0.10094966700000896,
+      "statistics": {
+        "iterations": 112,
+        "root_visits": 112,
+        "values": {
+          "start:garbage4": {
+            "visits": 11,
+            "mean": 0.4272727272727273
+          },
+          "start:garbage0": {
+            "visits": 14,
+            "mean": 0.5499999999999999
+          },
+          "start:garbage5": {
+            "visits": 10,
+            "mean": 0.38
+          },
+          "start:garbage3": {
+            "visits": 11,
+            "mean": 0.43636363636363645
+          },
+          "start:garbage6": {
+            "visits": 10,
+            "mean": 0.39
+          },
+          "wait": {
+            "visits": 19,
+            "mean": 0.6315789473684212
+          },
+          "start:garbage2": {
+            "visits": 13,
+            "mean": 0.49999999999999994
+          },
+          "start:garbage1": {
+            "visits": 10,
+            "mean": 0.36
+          },
+          "start:one": {
+            "visits": 14,
+            "mean": 0.5071428571428571
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "two",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "four",
+          "started": 6.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 25,
+      "time_before": 7.0,
+      "time_after": 7.0,
+      "choice": "start:one",
+      "search_seconds": 0.1007145840000021,
+      "statistics": {
+        "iterations": 124,
+        "root_visits": 124,
+        "values": {
+          "start:garbage4": {
+            "visits": 8,
+            "mean": 0.39999999999999997
+          },
+          "start:garbage2": {
+            "visits": 13,
+            "mean": 0.6153846153846154
+          },
+          "start:garbage5": {
+            "visits": 10,
+            "mean": 0.45
+          },
+          "start:garbage3": {
+            "visits": 11,
+            "mean": 0.5454545454545454
+          },
+          "start:one": {
+            "visits": 18,
+            "mean": 0.7611111111111112
+          },
+          "start:two": {
+            "visits": 13,
+            "mean": 0.5846153846153845
+          },
+          "start:garbage6": {
+            "visits": 13,
+            "mean": 0.6076923076923078
+          },
+          "wait": {
+            "visits": 13,
+            "mean": 0.6
+          },
+          "start:garbage1": {
+            "visits": 12,
+            "mean": 0.5666666666666668
+          },
+          "start:garbage0": {
+            "visits": 13,
+            "mean": 0.6384615384615385
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "four",
+          "started": 6.0,
+          "due": 10.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 7.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 26,
+      "time_before": 7.0,
+      "time_after": 7.0,
+      "choice": "start:garbage6",
+      "search_seconds": 0.1009249579999505,
+      "statistics": {
+        "iterations": 124,
+        "root_visits": 124,
+        "values": {
+          "start:garbage3": {
+            "visits": 12,
+            "mean": 0.49166666666666664
+          },
+          "start:two": {
+            "visits": 10,
+            "mean": 0.43
+          },
+          "start:garbage4": {
+            "visits": 11,
+            "mean": 0.43636363636363645
+          },
+          "start:garbage5": {
+            "visits": 17,
+            "mean": 0.6588235294117648
+          },
+          "wait": {
+            "visits": 15,
+            "mean": 0.6
+          },
+          "start:garbage6": {
+            "visits": 20,
+            "mean": 0.6800000000000002
+          },
+          "start:garbage2": {
+            "visits": 13,
+            "mean": 0.5384615384615384
+          },
+          "start:garbage1": {
+            "visits": 15,
+            "mean": 0.5933333333333335
+          },
+          "start:garbage0": {
+            "visits": 11,
+            "mean": 0.4636363636363637
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "four",
+          "started": 6.0,
+          "due": 10.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 7.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage6",
+          "started": 7.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 27,
+      "time_before": 7.0,
+      "time_after": 7.0,
+      "choice": "start:garbage3",
+      "search_seconds": 0.10034458400002677,
+      "statistics": {
+        "iterations": 129,
+        "root_visits": 129,
+        "values": {
+          "wait": {
+            "visits": 23,
+            "mean": 0.7434782608695653
+          },
+          "start:garbage2": {
+            "visits": 16,
+            "mean": 0.6125000000000002
+          },
+          "start:garbage3": {
+            "visits": 24,
+            "mean": 0.7833333333333333
+          },
+          "start:garbage1": {
+            "visits": 12,
+            "mean": 0.5166666666666667
+          },
+          "start:two": {
+            "visits": 16,
+            "mean": 0.6062500000000002
+          },
+          "start:garbage4": {
+            "visits": 14,
+            "mean": 0.5857142857142857
+          },
+          "start:garbage5": {
+            "visits": 12,
+            "mean": 0.5
+          },
+          "start:garbage0": {
+            "visits": 12,
+            "mean": 0.4416666666666666
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "four",
+          "started": 6.0,
+          "due": 10.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 7.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage6",
+          "started": 7.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage3",
+          "started": 7.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 28,
+      "time_before": 7.0,
+      "time_after": 8.0,
+      "choice": "wait",
+      "search_seconds": 0.10025699999999915,
+      "statistics": {
+        "iterations": 122,
+        "root_visits": 122,
+        "values": {
+          "start:garbage1": {
+            "visits": 18,
+            "mean": 0.6055555555555556
+          },
+          "start:two": {
+            "visits": 20,
+            "mean": 0.6500000000000001
+          },
+          "start:garbage5": {
+            "visits": 17,
+            "mean": 0.5705882352941178
+          },
+          "start:garbage2": {
+            "visits": 15,
+            "mean": 0.5199999999999999
+          },
+          "start:garbage0": {
+            "visits": 14,
+            "mean": 0.5000000000000001
+          },
+          "wait": {
+            "visits": 21,
+            "mean": 0.6809523809523811
+          },
+          "start:garbage4": {
+            "visits": 17,
+            "mean": 0.5823529411764706
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "one",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 6.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 29,
+      "time_before": 8.0,
+      "time_after": 8.0,
+      "choice": "start:one",
+      "search_seconds": 0.10048399999999447,
+      "statistics": {
+        "iterations": 136,
+        "root_visits": 136,
+        "values": {
+          "start:two": {
+            "visits": 17,
+            "mean": 0.6823529411764708
+          },
+          "wait": {
+            "visits": 11,
+            "mean": 0.5272727272727273
+          },
+          "start:garbage6": {
+            "visits": 13,
+            "mean": 0.6000000000000001
+          },
+          "start:garbage1": {
+            "visits": 10,
+            "mean": 0.44000000000000006
+          },
+          "start:garbage3": {
+            "visits": 13,
+            "mean": 0.5615384615384615
+          },
+          "start:garbage0": {
+            "visits": 14,
+            "mean": 0.6357142857142858
+          },
+          "start:one": {
+            "visits": 17,
+            "mean": 0.723529411764706
+          },
+          "start:garbage4": {
+            "visits": 13,
+            "mean": 0.6153846153846154
+          },
+          "start:garbage2": {
+            "visits": 13,
+            "mean": 0.6153846153846154
+          },
+          "start:garbage5": {
+            "visits": 15,
+            "mean": 0.6733333333333333
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 6.0,
+          "due": 10.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 8.0,
+          "due": 9.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 30,
+      "time_before": 8.0,
+      "time_after": 9.0,
+      "choice": "wait",
+      "search_seconds": 0.10040862500000003,
+      "statistics": {
+        "iterations": 136,
+        "root_visits": 136,
+        "values": {
+          "start:garbage2": {
+            "visits": 16,
+            "mean": 0.6000000000000001
+          },
+          "start:two": {
+            "visits": 14,
+            "mean": 0.5714285714285714
+          },
+          "start:garbage6": {
+            "visits": 14,
+            "mean": 0.5714285714285714
+          },
+          "wait": {
+            "visits": 22,
+            "mean": 0.7227272727272729
+          },
+          "start:garbage5": {
+            "visits": 11,
+            "mean": 0.4363636363636363
+          },
+          "start:garbage1": {
+            "visits": 19,
+            "mean": 0.6789473684210526
+          },
+          "start:garbage3": {
+            "visits": 12,
+            "mean": 0.4833333333333334
+          },
+          "start:garbage4": {
+            "visits": 16,
+            "mean": 0.58125
+          },
+          "start:garbage0": {
+            "visits": 12,
+            "mean": 0.49166666666666664
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "one",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 6.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 31,
+      "time_before": 9.0,
+      "time_after": 9.0,
+      "choice": "start:one",
+      "search_seconds": 0.1000213329999724,
+      "statistics": {
+        "iterations": 131,
+        "root_visits": 131,
+        "values": {
+          "start:garbage6": {
+            "visits": 12,
+            "mean": 0.47500000000000003
+          },
+          "start:garbage5": {
+            "visits": 10,
+            "mean": 0.35
+          },
+          "start:two": {
+            "visits": 11,
+            "mean": 0.4454545454545454
+          },
+          "start:garbage4": {
+            "visits": 13,
+            "mean": 0.4846153846153846
+          },
+          "start:garbage1": {
+            "visits": 15,
+            "mean": 0.56
+          },
+          "start:garbage2": {
+            "visits": 15,
+            "mean": 0.5333333333333333
+          },
+          "wait": {
+            "visits": 8,
+            "mean": 0.2
+          },
+          "start:garbage3": {
+            "visits": 14,
+            "mean": 0.55
+          },
+          "start:one": {
+            "visits": 21,
+            "mean": 0.7095238095238097
+          },
+          "start:garbage0": {
+            "visits": 12,
+            "mean": 0.48333333333333334
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 6.0,
+          "due": 10.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 9.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 32,
+      "time_before": 9.0,
+      "time_after": 9.0,
+      "choice": "start:two",
+      "search_seconds": 0.10082075100001475,
+      "statistics": {
+        "iterations": 146,
+        "root_visits": 146,
+        "values": {
+          "start:two": {
+            "visits": 21,
+            "mean": 0.7190476190476192
+          },
+          "start:garbage2": {
+            "visits": 16,
+            "mean": 0.56875
+          },
+          "start:garbage6": {
+            "visits": 13,
+            "mean": 0.5230769230769231
+          },
+          "start:garbage0": {
+            "visits": 9,
+            "mean": 0.3222222222222222
+          },
+          "start:garbage3": {
+            "visits": 17,
+            "mean": 0.6176470588235295
+          },
+          "start:garbage1": {
+            "visits": 17,
+            "mean": 0.623529411764706
+          },
+          "start:garbage4": {
+            "visits": 15,
+            "mean": 0.5800000000000001
+          },
+          "wait": {
+            "visits": 19,
+            "mean": 0.668421052631579
+          },
+          "start:garbage5": {
+            "visits": 19,
+            "mean": 0.6473684210526316
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 6.0,
+          "due": 10.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 9.0,
+          "due": 10.0,
+          "phase": "execute"
+        },
+        {
+          "action": "two",
+          "started": 9.0,
+          "due": 11.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 33,
+      "time_before": 9.0,
+      "time_after": 10.0,
+      "choice": "wait",
+      "search_seconds": 0.10002966700000115,
+      "statistics": {
+        "iterations": 130,
+        "root_visits": 130,
+        "values": {
+          "wait": {
+            "visits": 22,
+            "mean": 0.6818181818181819
+          },
+          "start:garbage4": {
+            "visits": 18,
+            "mean": 0.5944444444444446
+          },
+          "start:garbage6": {
+            "visits": 12,
+            "mean": 0.45833333333333326
+          },
+          "start:garbage5": {
+            "visits": 13,
+            "mean": 0.4769230769230769
+          },
+          "start:garbage3": {
+            "visits": 16,
+            "mean": 0.5875
+          },
+          "start:garbage2": {
+            "visits": 21,
+            "mean": 0.6523809523809524
+          },
+          "start:garbage0": {
+            "visits": 16,
+            "mean": 0.53125
+          },
+          "start:garbage1": {
+            "visits": 12,
+            "mean": 0.425
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "four",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        },
+        {
+          "action": "one",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "two",
+          "started": 9.0,
+          "due": 11.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 34,
+      "time_before": 10.0,
+      "time_after": 10.0,
+      "choice": "start:one",
+      "search_seconds": 0.10011704100003271,
+      "statistics": {
+        "iterations": 140,
+        "root_visits": 140,
+        "values": {
+          "start:garbage3": {
+            "visits": 11,
+            "mean": 0.45454545454545453
+          },
+          "start:garbage5": {
+            "visits": 14,
+            "mean": 0.5
+          },
+          "start:one": {
+            "visits": 19,
+            "mean": 0.6526315789473685
+          },
+          "start:four": {
+            "visits": 11,
+            "mean": 0.4272727272727273
+          },
+          "start:garbage2": {
+            "visits": 12,
+            "mean": 0.44999999999999996
+          },
+          "start:garbage0": {
+            "visits": 18,
+            "mean": 0.638888888888889
+          },
+          "start:garbage1": {
+            "visits": 18,
+            "mean": 0.6333333333333334
+          },
+          "start:garbage4": {
+            "visits": 13,
+            "mean": 0.5153846153846154
+          },
+          "wait": {
+            "visits": 14,
+            "mean": 0.55
+          },
+          "start:garbage6": {
+            "visits": 10,
+            "mean": 0.36
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "two",
+          "started": 9.0,
+          "due": 11.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 10.0,
+          "due": 11.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 35,
+      "time_before": 10.0,
+      "time_after": 10.0,
+      "choice": "start:garbage0",
+      "search_seconds": 0.10057358299997077,
+      "statistics": {
+        "iterations": 158,
+        "root_visits": 158,
+        "values": {
+          "start:garbage4": {
+            "visits": 17,
+            "mean": 0.5588235294117648
+          },
+          "start:garbage1": {
+            "visits": 13,
+            "mean": 0.4538461538461539
+          },
+          "start:garbage2": {
+            "visits": 19,
+            "mean": 0.5947368421052632
+          },
+          "start:four": {
+            "visits": 18,
+            "mean": 0.6055555555555556
+          },
+          "start:garbage6": {
+            "visits": 19,
+            "mean": 0.6
+          },
+          "start:garbage5": {
+            "visits": 14,
+            "mean": 0.5
+          },
+          "start:garbage3": {
+            "visits": 17,
+            "mean": 0.5882352941176472
+          },
+          "start:garbage0": {
+            "visits": 21,
+            "mean": 0.6523809523809524
+          },
+          "wait": {
+            "visits": 20,
+            "mean": 0.635
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "two",
+          "started": 9.0,
+          "due": 11.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 10.0,
+          "due": 11.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage0",
+          "started": 10.0,
+          "due": 11.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 36,
+      "time_before": 10.0,
+      "time_after": 10.0,
+      "choice": "start:garbage1",
+      "search_seconds": 0.10007058400003643,
+      "statistics": {
+        "iterations": 161,
+        "root_visits": 161,
+        "values": {
+          "start:garbage1": {
+            "visits": 33,
+            "mean": 0.7151515151515152
+          },
+          "start:garbage2": {
+            "visits": 18,
+            "mean": 0.5333333333333334
+          },
+          "start:garbage4": {
+            "visits": 21,
+            "mean": 0.5857142857142857
+          },
+          "start:garbage5": {
+            "visits": 18,
+            "mean": 0.538888888888889
+          },
+          "start:garbage3": {
+            "visits": 14,
+            "mean": 0.43571428571428567
+          },
+          "wait": {
+            "visits": 21,
+            "mean": 0.5857142857142857
+          },
+          "start:garbage6": {
+            "visits": 22,
+            "mean": 0.6181818181818182
+          },
+          "start:four": {
+            "visits": 14,
+            "mean": 0.4142857142857143
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "two",
+          "started": 9.0,
+          "due": 11.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 10.0,
+          "due": 11.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage0",
+          "started": 10.0,
+          "due": 11.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage1",
+          "started": 10.0,
+          "due": 11.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 37,
+      "time_before": 10.0,
+      "time_after": 10.0,
+      "choice": "start:four",
+      "search_seconds": 0.10027679199998829,
+      "statistics": {
+        "iterations": 156,
+        "root_visits": 156,
+        "values": {
+          "start:garbage4": {
+            "visits": 20,
+            "mean": 0.505
+          },
+          "start:garbage2": {
+            "visits": 24,
+            "mean": 0.5708333333333334
+          },
+          "start:garbage5": {
+            "visits": 20,
+            "mean": 0.52
+          },
+          "start:four": {
+            "visits": 30,
+            "mean": 0.6499999999999999
+          },
+          "start:garbage3": {
+            "visits": 20,
+            "mean": 0.52
+          },
+          "wait": {
+            "visits": 25,
+            "mean": 0.5920000000000001
+          },
+          "start:garbage6": {
+            "visits": 17,
+            "mean": 0.43529411764705883
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "two",
+          "started": 9.0,
+          "due": 11.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 10.0,
+          "due": 11.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage0",
+          "started": 10.0,
+          "due": 11.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage1",
+          "started": 10.0,
+          "due": 11.0,
+          "phase": "execute"
+        },
+        {
+          "action": "four",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 38,
+      "time_before": 10.0,
+      "time_after": 10.0,
+      "choice": "start:garbage2",
+      "search_seconds": 0.10004729199999929,
+      "statistics": {
+        "iterations": 144,
+        "root_visits": 144,
+        "values": {
+          "start:garbage5": {
+            "visits": 21,
+            "mean": 0.5238095238095238
+          },
+          "start:garbage4": {
+            "visits": 30,
+            "mean": 0.6466666666666666
+          },
+          "start:garbage2": {
+            "visits": 31,
+            "mean": 0.6645161290322581
+          },
+          "wait": {
+            "visits": 21,
+            "mean": 0.5428571428571429
+          },
+          "start:garbage3": {
+            "visits": 19,
+            "mean": 0.5105263157894737
+          },
+          "start:garbage6": {
+            "visits": 22,
+            "mean": 0.5727272727272728
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "two",
+          "started": 9.0,
+          "due": 11.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 10.0,
+          "due": 11.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage0",
+          "started": 10.0,
+          "due": 11.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage1",
+          "started": 10.0,
+          "due": 11.0,
+          "phase": "execute"
+        },
+        {
+          "action": "four",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage2",
+          "started": 10.0,
+          "due": 11.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 39,
+      "time_before": 10.0,
+      "time_after": 10.0,
+      "choice": "start:garbage5",
+      "search_seconds": 0.10061274999998204,
+      "statistics": {
+        "iterations": 152,
+        "root_visits": 152,
+        "values": {
+          "start:garbage4": {
+            "visits": 36,
+            "mean": 0.7055555555555555
+          },
+          "start:garbage5": {
+            "visits": 43,
+            "mean": 0.7465116279069768
+          },
+          "start:garbage6": {
+            "visits": 23,
+            "mean": 0.5391304347826087
+          },
+          "wait": {
+            "visits": 24,
+            "mean": 0.5541666666666667
+          },
+          "start:garbage3": {
+            "visits": 26,
+            "mean": 0.5769230769230769
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "two",
+          "started": 9.0,
+          "due": 11.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 10.0,
+          "due": 11.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage0",
+          "started": 10.0,
+          "due": 11.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage1",
+          "started": 10.0,
+          "due": 11.0,
+          "phase": "execute"
+        },
+        {
+          "action": "four",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage2",
+          "started": 10.0,
+          "due": 11.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage5",
+          "started": 10.0,
+          "due": 11.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 40,
+      "time_before": 10.0,
+      "time_after": 11.0,
+      "choice": "wait",
+      "search_seconds": 0.1004882919999659,
+      "statistics": {
+        "iterations": 146,
+        "root_visits": 146,
+        "values": {
+          "wait": {
+            "visits": 39,
+            "mean": 0.6692307692307693
+          },
+          "start:garbage6": {
+            "visits": 33,
+            "mean": 0.6212121212121212
+          },
+          "start:garbage4": {
+            "visits": 36,
+            "mean": 0.638888888888889
+          },
+          "start:garbage3": {
+            "visits": 38,
+            "mean": 0.6578947368421053
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "one",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        },
+        {
+          "action": "two",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 41,
+      "time_before": 11.0,
+      "time_after": 11.0,
+      "choice": "start:one",
+      "search_seconds": 0.10010620899998912,
+      "statistics": {
+        "iterations": 154,
+        "root_visits": 154,
+        "values": {
+          "start:garbage1": {
+            "visits": 20,
+            "mean": 0.5850000000000001
+          },
+          "start:garbage4": {
+            "visits": 10,
+            "mean": 0.3
+          },
+          "start:garbage3": {
+            "visits": 14,
+            "mean": 0.48571428571428577
+          },
+          "start:garbage2": {
+            "visits": 17,
+            "mean": 0.5764705882352942
+          },
+          "start:garbage0": {
+            "visits": 16,
+            "mean": 0.525
+          },
+          "wait": {
+            "visits": 11,
+            "mean": 0.36363636363636365
+          },
+          "start:garbage5": {
+            "visits": 16,
+            "mean": 0.525
+          },
+          "start:two": {
+            "visits": 11,
+            "mean": 0.3090909090909091
+          },
+          "start:one": {
+            "visits": 24,
+            "mean": 0.6541666666666667
+          },
+          "start:garbage6": {
+            "visits": 15,
+            "mean": 0.4666666666666667
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 11.0,
+          "due": 12.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 42,
+      "time_before": 11.0,
+      "time_after": 11.0,
+      "choice": "start:garbage4",
+      "search_seconds": 0.10015958399998226,
+      "statistics": {
+        "iterations": 168,
+        "root_visits": 168,
+        "values": {
+          "start:garbage5": {
+            "visits": 20,
+            "mean": 0.62
+          },
+          "start:garbage0": {
+            "visits": 25,
+            "mean": 0.68
+          },
+          "wait": {
+            "visits": 21,
+            "mean": 0.6190476190476191
+          },
+          "start:garbage1": {
+            "visits": 13,
+            "mean": 0.46153846153846156
+          },
+          "start:garbage3": {
+            "visits": 23,
+            "mean": 0.6521739130434783
+          },
+          "start:garbage6": {
+            "visits": 14,
+            "mean": 0.5
+          },
+          "start:garbage2": {
+            "visits": 18,
+            "mean": 0.5944444444444446
+          },
+          "start:garbage4": {
+            "visits": 24,
+            "mean": 0.7083333333333334
+          },
+          "start:two": {
+            "visits": 10,
+            "mean": 0.3
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 11.0,
+          "due": 12.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage4",
+          "started": 11.0,
+          "due": 12.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 43,
+      "time_before": 11.0,
+      "time_after": 11.0,
+      "choice": "start:garbage6",
+      "search_seconds": 0.10041208299998061,
+      "statistics": {
+        "iterations": 172,
+        "root_visits": 172,
+        "values": {
+          "start:garbage1": {
+            "visits": 24,
+            "mean": 0.5833333333333334
+          },
+          "wait": {
+            "visits": 24,
+            "mean": 0.5833333333333334
+          },
+          "start:garbage5": {
+            "visits": 8,
+            "mean": 0.125
+          },
+          "start:garbage6": {
+            "visits": 34,
+            "mean": 0.7058823529411765
+          },
+          "start:garbage3": {
+            "visits": 26,
+            "mean": 0.6153846153846154
+          },
+          "start:garbage2": {
+            "visits": 19,
+            "mean": 0.5263157894736842
+          },
+          "start:garbage0": {
+            "visits": 16,
+            "mean": 0.45625
+          },
+          "start:two": {
+            "visits": 21,
+            "mean": 0.5238095238095238
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 11.0,
+          "due": 12.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage4",
+          "started": 11.0,
+          "due": 12.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage6",
+          "started": 11.0,
+          "due": 12.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 44,
+      "time_before": 11.0,
+      "time_after": 12.0,
+      "choice": "wait",
+      "search_seconds": 0.10037162499997976,
+      "statistics": {
+        "iterations": 176,
+        "root_visits": 176,
+        "values": {
+          "start:garbage5": {
+            "visits": 27,
+            "mean": 0.5555555555555556
+          },
+          "start:garbage3": {
+            "visits": 28,
+            "mean": 0.5642857142857143
+          },
+          "start:garbage1": {
+            "visits": 28,
+            "mean": 0.5714285714285714
+          },
+          "start:garbage0": {
+            "visits": 15,
+            "mean": 0.3333333333333333
+          },
+          "wait": {
+            "visits": 35,
+            "mean": 0.6285714285714286
+          },
+          "start:garbage2": {
+            "visits": 19,
+            "mean": 0.42105263157894735
+          },
+          "start:two": {
+            "visits": 24,
+            "mean": 0.5416666666666666
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "one",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 45,
+      "time_before": 12.0,
+      "time_after": 12.0,
+      "choice": "start:one",
+      "search_seconds": 0.09317387499999086,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:garbage1": {
+            "visits": 14,
+            "mean": 0.2857142857142857
+          },
+          "start:garbage5": {
+            "visits": 12,
+            "mean": 0.16666666666666666
+          },
+          "start:one": {
+            "visits": 37,
+            "mean": 0.5945945945945946
+          },
+          "start:garbage3": {
+            "visits": 22,
+            "mean": 0.4090909090909091
+          },
+          "start:two": {
+            "visits": 29,
+            "mean": 0.5172413793103449
+          },
+          "wait": {
+            "visits": 13,
+            "mean": 0.23076923076923078
+          },
+          "start:garbage2": {
+            "visits": 22,
+            "mean": 0.4090909090909091
+          },
+          "start:garbage4": {
+            "visits": 20,
+            "mean": 0.4
+          },
+          "start:garbage6": {
+            "visits": 16,
+            "mean": 0.3125
+          },
+          "start:garbage0": {
+            "visits": 15,
+            "mean": 0.26666666666666666
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 46,
+      "time_before": 12.0,
+      "time_after": 12.0,
+      "choice": "start:garbage5",
+      "search_seconds": 0.09079941700002792,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:garbage3": {
+            "visits": 22,
+            "mean": 0.4090909090909091
+          },
+          "wait": {
+            "visits": 10,
+            "mean": 0.1
+          },
+          "start:garbage6": {
+            "visits": 15,
+            "mean": 0.26666666666666666
+          },
+          "start:garbage4": {
+            "visits": 15,
+            "mean": 0.26666666666666666
+          },
+          "start:two": {
+            "visits": 28,
+            "mean": 0.5
+          },
+          "start:garbage5": {
+            "visits": 35,
+            "mean": 0.5714285714285714
+          },
+          "start:garbage0": {
+            "visits": 19,
+            "mean": 0.3684210526315789
+          },
+          "start:garbage1": {
+            "visits": 33,
+            "mean": 0.5454545454545454
+          },
+          "start:garbage2": {
+            "visits": 23,
+            "mean": 0.43478260869565216
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage5",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 47,
+      "time_before": 12.0,
+      "time_after": 12.0,
+      "choice": "start:garbage1",
+      "search_seconds": 0.08636837500000638,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:garbage3": {
+            "visits": 19,
+            "mean": 0.42105263157894735
+          },
+          "start:garbage0": {
+            "visits": 25,
+            "mean": 0.52
+          },
+          "wait": {
+            "visits": 20,
+            "mean": 0.45
+          },
+          "start:garbage1": {
+            "visits": 33,
+            "mean": 0.6060606060606061
+          },
+          "start:garbage6": {
+            "visits": 30,
+            "mean": 0.6
+          },
+          "start:garbage2": {
+            "visits": 27,
+            "mean": 0.5555555555555556
+          },
+          "start:garbage4": {
+            "visits": 26,
+            "mean": 0.5384615384615384
+          },
+          "start:two": {
+            "visits": 20,
+            "mean": 0.45
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage5",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage1",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 48,
+      "time_before": 12.0,
+      "time_after": 12.0,
+      "choice": "start:garbage0",
+      "search_seconds": 0.0864642500000059,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:two": {
+            "visits": 22,
+            "mean": 0.45454545454545453
+          },
+          "start:garbage6": {
+            "visits": 23,
+            "mean": 0.4782608695652174
+          },
+          "start:garbage4": {
+            "visits": 23,
+            "mean": 0.4782608695652174
+          },
+          "start:garbage2": {
+            "visits": 29,
+            "mean": 0.5517241379310345
+          },
+          "start:garbage0": {
+            "visits": 40,
+            "mean": 0.65
+          },
+          "wait": {
+            "visits": 31,
+            "mean": 0.5483870967741935
+          },
+          "start:garbage3": {
+            "visits": 32,
+            "mean": 0.5625
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage5",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage1",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage0",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 49,
+      "time_before": 12.0,
+      "time_after": 12.0,
+      "choice": "start:garbage2",
+      "search_seconds": 0.07684899999998152,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:garbage2": {
+            "visits": 42,
+            "mean": 0.5476190476190477
+          },
+          "start:garbage3": {
+            "visits": 28,
+            "mean": 0.4642857142857143
+          },
+          "start:two": {
+            "visits": 44,
+            "mean": 0.5454545454545454
+          },
+          "wait": {
+            "visits": 25,
+            "mean": 0.4
+          },
+          "start:garbage6": {
+            "visits": 17,
+            "mean": 0.23529411764705882
+          },
+          "start:garbage4": {
+            "visits": 44,
+            "mean": 0.5454545454545454
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage5",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage1",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage0",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage2",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 50,
+      "time_before": 12.0,
+      "time_after": 12.0,
+      "choice": "start:garbage6",
+      "search_seconds": 0.07410262500002318,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:two": {
+            "visits": 45,
+            "mean": 0.4888888888888889
+          },
+          "wait": {
+            "visits": 22,
+            "mean": 0.2727272727272727
+          },
+          "start:garbage6": {
+            "visits": 56,
+            "mean": 0.5357142857142857
+          },
+          "start:garbage3": {
+            "visits": 37,
+            "mean": 0.43243243243243246
+          },
+          "start:garbage4": {
+            "visits": 40,
+            "mean": 0.475
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage5",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage1",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage0",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage2",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage6",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 51,
+      "time_before": 12.0,
+      "time_after": 12.0,
+      "choice": "start:two",
+      "search_seconds": 0.07269945799998823,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:two": {
+            "visits": 59,
+            "mean": 0.5254237288135594
+          },
+          "start:garbage4": {
+            "visits": 56,
+            "mean": 0.5178571428571429
+          },
+          "start:garbage3": {
+            "visits": 44,
+            "mean": 0.45454545454545453
+          },
+          "wait": {
+            "visits": 41,
+            "mean": 0.43902439024390244
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage5",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage1",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage0",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage2",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage6",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "two",
+          "started": 12.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 52,
+      "time_before": 12.0,
+      "time_after": 13.0,
+      "choice": "wait",
+      "search_seconds": 0.06403470800000832,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:garbage3": {
+            "visits": 62,
+            "mean": 0.45161290322580644
+          },
+          "start:garbage4": {
+            "visits": 52,
+            "mean": 0.4230769230769231
+          },
+          "wait": {
+            "visits": 86,
+            "mean": 0.5348837209302325
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "one",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        },
+        {
+          "action": "two",
+          "started": 12.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 53,
+      "time_before": 13.0,
+      "time_after": 13.0,
+      "choice": "start:one",
+      "search_seconds": 0.062147292000020116,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:garbage4": {
+            "visits": 24,
+            "mean": 0.2916666666666667
+          },
+          "start:garbage6": {
+            "visits": 24,
+            "mean": 0.2916666666666667
+          },
+          "start:garbage1": {
+            "visits": 22,
+            "mean": 0.2727272727272727
+          },
+          "start:garbage0": {
+            "visits": 17,
+            "mean": 0.17647058823529413
+          },
+          "start:garbage5": {
+            "visits": 15,
+            "mean": 0.13333333333333333
+          },
+          "wait": {
+            "visits": 19,
+            "mean": 0.21052631578947367
+          },
+          "start:garbage3": {
+            "visits": 24,
+            "mean": 0.2916666666666667
+          },
+          "start:one": {
+            "visits": 39,
+            "mean": 0.4358974358974359
+          },
+          "start:garbage2": {
+            "visits": 16,
+            "mean": 0.125
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        },
+        {
+          "action": "two",
+          "started": 12.0,
+          "due": 14.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 13.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 54,
+      "time_before": 13.0,
+      "time_after": 13.0,
+      "choice": "start:garbage1",
+      "search_seconds": 0.06017287499997792,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:garbage0": {
+            "visits": 23,
+            "mean": 0.391304347826087
+          },
+          "start:garbage3": {
+            "visits": 28,
+            "mean": 0.4642857142857143
+          },
+          "start:garbage2": {
+            "visits": 11,
+            "mean": 0.09090909090909091
+          },
+          "start:garbage5": {
+            "visits": 28,
+            "mean": 0.4642857142857143
+          },
+          "start:garbage6": {
+            "visits": 28,
+            "mean": 0.4642857142857143
+          },
+          "start:garbage4": {
+            "visits": 23,
+            "mean": 0.391304347826087
+          },
+          "wait": {
+            "visits": 20,
+            "mean": 0.35
+          },
+          "start:garbage1": {
+            "visits": 39,
+            "mean": 0.5384615384615384
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        },
+        {
+          "action": "two",
+          "started": 12.0,
+          "due": 14.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 13.0,
+          "due": 14.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage1",
+          "started": 13.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 55,
+      "time_before": 13.0,
+      "time_after": 14.0,
+      "choice": "wait",
+      "search_seconds": 0.05017387600003076,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:garbage0": {
+            "visits": 25,
+            "mean": 0.32
+          },
+          "start:garbage4": {
+            "visits": 15,
+            "mean": 0.13333333333333333
+          },
+          "start:garbage6": {
+            "visits": 19,
+            "mean": 0.21052631578947367
+          },
+          "start:garbage5": {
+            "visits": 24,
+            "mean": 0.2916666666666667
+          },
+          "wait": {
+            "visits": 42,
+            "mean": 0.47619047619047616
+          },
+          "start:garbage2": {
+            "visits": 37,
+            "mean": 0.4594594594594595
+          },
+          "start:garbage3": {
+            "visits": 38,
+            "mean": 0.4473684210526316
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "four",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        },
+        {
+          "action": "one",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        },
+        {
+          "action": "two",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 56,
+      "time_before": 14.0,
+      "time_after": 14.0,
+      "choice": "start:garbage2",
+      "search_seconds": 0.03351766700001235,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 14,
+            "mean": 0.0
+          },
+          "start:garbage4": {
+            "visits": 17,
+            "mean": 0.058823529411764705
+          },
+          "start:garbage0": {
+            "visits": 21,
+            "mean": 0.14285714285714285
+          },
+          "start:garbage6": {
+            "visits": 19,
+            "mean": 0.10526315789473684
+          },
+          "start:garbage2": {
+            "visits": 28,
+            "mean": 0.25
+          },
+          "start:garbage1": {
+            "visits": 21,
+            "mean": 0.14285714285714285
+          },
+          "start:garbage3": {
+            "visits": 28,
+            "mean": 0.25
+          },
+          "start:one": {
+            "visits": 26,
+            "mean": 0.23076923076923078
+          },
+          "start:garbage5": {
+            "visits": 26,
+            "mean": 0.23076923076923078
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "garbage2",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 57,
+      "time_before": 14.0,
+      "time_after": 14.0,
+      "choice": "start:one",
+      "search_seconds": 0.030137792000004993,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:garbage3": {
+            "visits": 26,
+            "mean": 0.23076923076923078
+          },
+          "start:garbage1": {
+            "visits": 18,
+            "mean": 0.05555555555555555
+          },
+          "wait": {
+            "visits": 16,
+            "mean": 0.0
+          },
+          "start:garbage4": {
+            "visits": 25,
+            "mean": 0.16
+          },
+          "start:garbage0": {
+            "visits": 25,
+            "mean": 0.16
+          },
+          "start:one": {
+            "visits": 38,
+            "mean": 0.2894736842105263
+          },
+          "start:garbage6": {
+            "visits": 22,
+            "mean": 0.13636363636363635
+          },
+          "start:garbage5": {
+            "visits": 30,
+            "mean": 0.23333333333333334
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "garbage2",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 58,
+      "time_before": 14.0,
+      "time_after": 14.0,
+      "choice": "start:garbage1",
+      "search_seconds": 0.025849624999978005,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:garbage1": {
+            "visits": 50,
+            "mean": 0.48
+          },
+          "wait": {
+            "visits": 30,
+            "mean": 0.3333333333333333
+          },
+          "start:garbage0": {
+            "visits": 16,
+            "mean": 0.125
+          },
+          "start:garbage5": {
+            "visits": 23,
+            "mean": 0.2608695652173913
+          },
+          "start:garbage4": {
+            "visits": 20,
+            "mean": 0.2
+          },
+          "start:garbage6": {
+            "visits": 36,
+            "mean": 0.3888888888888889
+          },
+          "start:garbage3": {
+            "visits": 25,
+            "mean": 0.28
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "garbage2",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage1",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 59,
+      "time_before": 14.0,
+      "time_after": 14.0,
+      "choice": "start:garbage3",
+      "search_seconds": 0.02295524999999543,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:garbage3": {
+            "visits": 45,
+            "mean": 0.4444444444444444
+          },
+          "start:garbage5": {
+            "visits": 22,
+            "mean": 0.22727272727272727
+          },
+          "start:garbage6": {
+            "visits": 24,
+            "mean": 0.25
+          },
+          "wait": {
+            "visits": 38,
+            "mean": 0.39473684210526316
+          },
+          "start:garbage0": {
+            "visits": 44,
+            "mean": 0.4318181818181818
+          },
+          "start:garbage4": {
+            "visits": 27,
+            "mean": 0.2962962962962963
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "garbage2",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage1",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage3",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 60,
+      "time_before": 14.0,
+      "time_after": 14.0,
+      "choice": "start:garbage0",
+      "search_seconds": 0.01992445799999132,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:garbage0": {
+            "visits": 48,
+            "mean": 0.3333333333333333
+          },
+          "wait": {
+            "visits": 30,
+            "mean": 0.2
+          },
+          "start:garbage5": {
+            "visits": 33,
+            "mean": 0.24242424242424243
+          },
+          "start:garbage4": {
+            "visits": 46,
+            "mean": 0.32608695652173914
+          },
+          "start:garbage6": {
+            "visits": 43,
+            "mean": 0.3023255813953488
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "garbage2",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage1",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage3",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage0",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 61,
+      "time_before": 14.0,
+      "time_after": 14.0,
+      "choice": "start:garbage4",
+      "search_seconds": 0.015694957999983217,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:garbage4": {
+            "visits": 59,
+            "mean": 0.3220338983050847
+          },
+          "wait": {
+            "visits": 43,
+            "mean": 0.2558139534883721
+          },
+          "start:garbage6": {
+            "visits": 43,
+            "mean": 0.2558139534883721
+          },
+          "start:garbage5": {
+            "visits": 55,
+            "mean": 0.3090909090909091
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "garbage2",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage1",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage3",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage0",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage4",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 62,
+      "time_before": 14.0,
+      "time_after": 14.0,
+      "choice": "start:garbage6",
+      "search_seconds": 0.011872709000044779,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:garbage5": {
+            "visits": 47,
+            "mean": 0.19148936170212766
+          },
+          "wait": {
+            "visits": 63,
+            "mean": 0.25396825396825395
+          },
+          "start:garbage6": {
+            "visits": 90,
+            "mean": 0.32222222222222224
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got e"
+      ],
+      "running": [
+        {
+          "action": "garbage2",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage1",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage3",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage0",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage4",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "garbage6",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 63,
+      "time_before": 14.0,
+      "time_after": 15.0,
+      "choice": "wait",
+      "search_seconds": 0.007724124999981541,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:garbage5": {
+            "visits": 40,
+            "mean": 0.05
+          },
+          "wait": {
+            "visits": 160,
+            "mean": 0.3125
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "one",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "got a",
+        "got b",
+        "got c",
+        "got d",
+        "got e"
+      ],
+      "running": [],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    }
+  ]
+}

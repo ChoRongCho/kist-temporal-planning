@@ -1,0 +1,4813 @@
+{
+  "algorithm": "HOPS-temporal-adaptation",
+  "scenario": "instance-09_machine_shop_4",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "904730b1c6dc6a03705b215f4ed0ae96f96aebe75442a0fd1dea20a2fd1f972c",
+    "problem": "d944eca827db95d7e3ae930dc128b34ca4ea0b7cd5bff6c2f2b5c976fcc752fa",
+    "config": "ded284a9ae4119f60e596fdc2b04cd11af14ffb7d509d88b3906cd6764f9aebe"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": false,
+  "time": 27.0,
+  "failure": "goal_deadline:smooth x2",
+  "goals": [
+    {
+      "name": "free m0",
+      "conditions": [
+        [
+          "free m0",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "free m1",
+      "conditions": [
+        [
+          "free m1",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "free m2",
+      "conditions": [
+        [
+          "free m2",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "free m3",
+      "conditions": [
+        [
+          "free m3",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "painted x1",
+      "conditions": [
+        [
+          "painted x1",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "painted x3",
+      "conditions": [
+        [
+          "painted x3",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "polished x1",
+      "conditions": [
+        [
+          "polished x1",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "polished x3",
+      "conditions": [
+        [
+          "polished x3",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "shaped x0",
+      "conditions": [
+        [
+          "shaped x0",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "shaped x2",
+      "conditions": [
+        [
+          "shaped x2",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "smooth x0",
+      "conditions": [
+        [
+          "smooth x0",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "smooth x2",
+      "conditions": [
+        [
+          "smooth x2",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    }
+  ],
+  "facts": [
+    "at x0 m0",
+    "at x1 m0",
+    "at x2 m0",
+    "at x3 m1",
+    "cangrind m0",
+    "cangrind m2",
+    "canlatroll m0",
+    "canlatroll m2",
+    "canpolpaint m1",
+    "canpolpaint m3",
+    "free m0",
+    "free m1",
+    "free m2",
+    "free m3",
+    "hasimmersion m0",
+    "hasimmersion m1",
+    "hasimmersion m2",
+    "hasimmersion m3"
+  ],
+  "decisions": 59,
+  "interruptions": 0,
+  "search_seconds": 3.248312584000047,
+  "trace": [
+    {
+      "step": 0,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:buyimmersion_m0",
+      "search_seconds": 0.10648545899999817,
+      "statistics": {
+        "replans": 1,
+        "expanded": 11,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 1,
+      "time_before": 0.0,
+      "time_after": 1.0,
+      "choice": "wait",
+      "search_seconds": 0.0008186659999864787,
+      "statistics": {
+        "replans": 2,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 2,
+      "time_before": 1.0,
+      "time_after": 1.0,
+      "choice": "start:buyimmersion_m1",
+      "search_seconds": 0.10229116700000418,
+      "statistics": {
+        "replans": 3,
+        "expanded": 11,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 3,
+      "time_before": 1.0,
+      "time_after": 1.0,
+      "choice": "start:buyimmersion_m2",
+      "search_seconds": 0.10276829200000748,
+      "statistics": {
+        "replans": 4,
+        "expanded": 12,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 4,
+      "time_before": 1.0,
+      "time_after": 1.0,
+      "choice": "start:buyimmersion_m3",
+      "search_seconds": 0.10196516700000302,
+      "statistics": {
+        "replans": 5,
+        "expanded": 13,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 5,
+      "time_before": 1.0,
+      "time_after": 2.0,
+      "choice": "wait",
+      "search_seconds": 0.0008693750000077216,
+      "statistics": {
+        "replans": 6,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 6,
+      "time_before": 2.0,
+      "time_after": 3.0,
+      "choice": "wait",
+      "search_seconds": 0.0008306670000024496,
+      "statistics": {
+        "replans": 7,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 7,
+      "time_before": 3.0,
+      "time_after": 4.0,
+      "choice": "wait",
+      "search_seconds": 0.000767124999981661,
+      "statistics": {
+        "replans": 8,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 8,
+      "time_before": 4.0,
+      "time_after": 4.0,
+      "choice": "start:move_x0_m0_m1",
+      "search_seconds": 0.10410379200001785,
+      "statistics": {
+        "replans": 9,
+        "expanded": 15,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m0_m1",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 9,
+      "time_before": 4.0,
+      "time_after": 4.0,
+      "choice": "start:move_x1_m0_m1",
+      "search_seconds": 0.10300458399999002,
+      "statistics": {
+        "replans": 10,
+        "expanded": 30,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m0_m1",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x1_m0_m1",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 10,
+      "time_before": 4.0,
+      "time_after": 4.0,
+      "choice": "start:move_x2_m2_m0",
+      "search_seconds": 0.1011498329999938,
+      "statistics": {
+        "replans": 11,
+        "expanded": 57,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m0_m1",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x1_m0_m1",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x2_m2_m0",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 11,
+      "time_before": 4.0,
+      "time_after": 4.0,
+      "choice": "start:move_x3_m2_m0",
+      "search_seconds": 0.10110470800000826,
+      "statistics": {
+        "replans": 12,
+        "expanded": 50,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m0_m1",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x1_m0_m1",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x2_m2_m0",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x3_m2_m0",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 12,
+      "time_before": 4.0,
+      "time_after": 5.0,
+      "choice": "wait",
+      "search_seconds": 0.0008611250000001291,
+      "statistics": {
+        "replans": 13,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m1",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m0_m1",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x1_m0_m1",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x2_m2_m0",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x3_m2_m0",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 13,
+      "time_before": 5.0,
+      "time_after": 5.0,
+      "choice": "start:buyimmersion_m0",
+      "search_seconds": 0.10213124999998513,
+      "statistics": {
+        "replans": 14,
+        "expanded": 84,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m1",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 1.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m0_m1",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x1_m0_m1",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x2_m2_m0",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x3_m2_m0",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m0",
+          "started": 5.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 14,
+      "time_before": 5.0,
+      "time_after": 6.0,
+      "choice": "wait",
+      "search_seconds": 0.000758250000018279,
+      "statistics": {
+        "replans": 15,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "move_x0_m0_m1",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x1_m0_m1",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x2_m2_m0",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x3_m2_m0",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m0",
+          "started": 5.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 15,
+      "time_before": 6.0,
+      "time_after": 7.0,
+      "choice": "wait",
+      "search_seconds": 0.0007186249999904248,
+      "statistics": {
+        "replans": 16,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "move_x0_m0_m1",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        },
+        {
+          "action": "move_x1_m0_m1",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        },
+        {
+          "action": "move_x2_m2_m0",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        },
+        {
+          "action": "move_x3_m2_m0",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "at x0 m1",
+        "at x1 m1",
+        "at x2 m0",
+        "at x3 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 5.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 16,
+      "time_before": 7.0,
+      "time_after": 8.0,
+      "choice": "wait",
+      "search_seconds": 0.0008161659999927906,
+      "statistics": {
+        "replans": 17,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m1",
+        "at x1 m1",
+        "at x2 m0",
+        "at x3 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 5.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 17,
+      "time_before": 8.0,
+      "time_after": 9.0,
+      "choice": "wait",
+      "search_seconds": 0.0007485419999966325,
+      "statistics": {
+        "replans": 18,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m1",
+        "at x1 m1",
+        "at x2 m0",
+        "at x3 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 5.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 18,
+      "time_before": 9.0,
+      "time_after": 10.0,
+      "choice": "wait",
+      "search_seconds": 0.0007856670000023769,
+      "statistics": {
+        "replans": 19,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m1",
+        "at x1 m1",
+        "at x2 m0",
+        "at x3 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 19,
+      "time_before": 10.0,
+      "time_after": 10.0,
+      "choice": "start:buyimmersion_m0",
+      "search_seconds": 0.0007177909999995791,
+      "statistics": {
+        "replans": 20,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m1",
+        "at x1 m1",
+        "at x2 m0",
+        "at x3 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 20,
+      "time_before": 10.0,
+      "time_after": 10.0,
+      "choice": "start:buyimmersion_m1",
+      "search_seconds": 0.10174679200000014,
+      "statistics": {
+        "replans": 21,
+        "expanded": 11,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m1",
+        "at x1 m1",
+        "at x2 m0",
+        "at x3 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 21,
+      "time_before": 10.0,
+      "time_after": 10.0,
+      "choice": "start:buyimmersion_m2",
+      "search_seconds": 0.102148083000003,
+      "statistics": {
+        "replans": 22,
+        "expanded": 12,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m1",
+        "at x1 m1",
+        "at x2 m0",
+        "at x3 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 22,
+      "time_before": 10.0,
+      "time_after": 10.0,
+      "choice": "start:buyimmersion_m3",
+      "search_seconds": 0.10394512500002406,
+      "statistics": {
+        "replans": 23,
+        "expanded": 13,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m1",
+        "at x1 m1",
+        "at x2 m0",
+        "at x3 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 23,
+      "time_before": 10.0,
+      "time_after": 11.0,
+      "choice": "wait",
+      "search_seconds": 0.0008108749999848897,
+      "statistics": {
+        "replans": 24,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m1",
+        "at x1 m1",
+        "at x2 m0",
+        "at x3 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 24,
+      "time_before": 11.0,
+      "time_after": 12.0,
+      "choice": "wait",
+      "search_seconds": 0.0008480829999939488,
+      "statistics": {
+        "replans": 25,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m1",
+        "at x1 m1",
+        "at x2 m0",
+        "at x3 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 25,
+      "time_before": 12.0,
+      "time_after": 12.0,
+      "choice": "start:move_x0_m1_m0",
+      "search_seconds": 0.10446037500000216,
+      "statistics": {
+        "replans": 26,
+        "expanded": 15,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x1 m1",
+        "at x2 m0",
+        "at x3 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m1_m0",
+          "started": 12.0,
+          "due": 15.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 26,
+      "time_before": 12.0,
+      "time_after": 12.0,
+      "choice": "start:move_x1_m1_m0",
+      "search_seconds": 0.1004989169999817,
+      "statistics": {
+        "replans": 27,
+        "expanded": 28,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x2 m0",
+        "at x3 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m1_m0",
+          "started": 12.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x1_m1_m0",
+          "started": 12.0,
+          "due": 15.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 27,
+      "time_before": 12.0,
+      "time_after": 13.0,
+      "choice": "wait",
+      "search_seconds": 0.0008332919999816113,
+      "statistics": {
+        "replans": 28,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x2 m0",
+        "at x3 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m1_m0",
+          "started": 12.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x1_m1_m0",
+          "started": 12.0,
+          "due": 15.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 28,
+      "time_before": 13.0,
+      "time_after": 13.0,
+      "choice": "start:move_x2_m0_m1",
+      "search_seconds": 0.1008078750000152,
+      "statistics": {
+        "replans": 29,
+        "expanded": 90,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x3 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m1_m0",
+          "started": 12.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x1_m1_m0",
+          "started": 12.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x2_m0_m1",
+          "started": 13.0,
+          "due": 16.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 29,
+      "time_before": 13.0,
+      "time_after": 13.0,
+      "choice": "start:move_x3_m0_m1",
+      "search_seconds": 0.10490970900002594,
+      "statistics": {
+        "replans": 30,
+        "expanded": 23,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m1_m0",
+          "started": 12.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x1_m1_m0",
+          "started": 12.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x2_m0_m1",
+          "started": 13.0,
+          "due": 16.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x3_m0_m1",
+          "started": 13.0,
+          "due": 16.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 30,
+      "time_before": 13.0,
+      "time_after": 14.0,
+      "choice": "wait",
+      "search_seconds": 0.000761457999999493,
+      "statistics": {
+        "replans": 31,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 10.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m1_m0",
+          "started": 12.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x1_m1_m0",
+          "started": 12.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x2_m0_m1",
+          "started": 13.0,
+          "due": 16.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x3_m0_m1",
+          "started": 13.0,
+          "due": 16.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 31,
+      "time_before": 14.0,
+      "time_after": 15.0,
+      "choice": "wait",
+      "search_seconds": 0.0007437909999907788,
+      "statistics": {
+        "replans": 32,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "move_x0_m1_m0",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        },
+        {
+          "action": "move_x1_m1_m0",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "move_x2_m0_m1",
+          "started": 13.0,
+          "due": 16.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x3_m0_m1",
+          "started": 13.0,
+          "due": 16.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 32,
+      "time_before": 15.0,
+      "time_after": 16.0,
+      "choice": "wait",
+      "search_seconds": 0.0007980420000137656,
+      "statistics": {
+        "replans": 33,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "move_x2_m0_m1",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        },
+        {
+          "action": "move_x3_m0_m1",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m1",
+        "at x3 m1",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 33,
+      "time_before": 16.0,
+      "time_after": 16.0,
+      "choice": "start:buyimmersion_m0",
+      "search_seconds": 0.0007789580000121532,
+      "statistics": {
+        "replans": 34,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m1",
+        "at x3 m1",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 16.0,
+          "due": 21.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 34,
+      "time_before": 16.0,
+      "time_after": 16.0,
+      "choice": "start:buyimmersion_m1",
+      "search_seconds": 0.10168874999999389,
+      "statistics": {
+        "replans": 35,
+        "expanded": 11,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m1",
+        "at x3 m1",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 16.0,
+          "due": 21.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 16.0,
+          "due": 21.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 35,
+      "time_before": 16.0,
+      "time_after": 17.0,
+      "choice": "wait",
+      "search_seconds": 0.0007858750000195869,
+      "statistics": {
+        "replans": 36,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m1",
+        "at x3 m1",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 16.0,
+          "due": 21.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 16.0,
+          "due": 21.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 36,
+      "time_before": 17.0,
+      "time_after": 17.0,
+      "choice": "start:buyimmersion_m2",
+      "search_seconds": 0.10280374999999253,
+      "statistics": {
+        "replans": 37,
+        "expanded": 12,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m1",
+        "at x3 m1",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 16.0,
+          "due": 21.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 16.0,
+          "due": 21.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 17.0,
+          "due": 22.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 37,
+      "time_before": 17.0,
+      "time_after": 18.0,
+      "choice": "wait",
+      "search_seconds": 0.0007487079999748403,
+      "statistics": {
+        "replans": 38,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m1",
+        "at x3 m1",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 16.0,
+          "due": 21.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 16.0,
+          "due": 21.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 17.0,
+          "due": 22.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 38,
+      "time_before": 18.0,
+      "time_after": 18.0,
+      "choice": "start:buyimmersion_m3",
+      "search_seconds": 0.1005666670000096,
+      "statistics": {
+        "replans": 39,
+        "expanded": 13,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m1",
+        "at x3 m1",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 16.0,
+          "due": 21.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 16.0,
+          "due": 21.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 17.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 18.0,
+          "due": 23.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 39,
+      "time_before": 18.0,
+      "time_after": 19.0,
+      "choice": "wait",
+      "search_seconds": 0.0007995830000027127,
+      "statistics": {
+        "replans": 40,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m1",
+        "at x3 m1",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 16.0,
+          "due": 21.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 16.0,
+          "due": 21.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 17.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 18.0,
+          "due": 23.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 40,
+      "time_before": 19.0,
+      "time_after": 19.0,
+      "choice": "start:move_x0_m0_m1",
+      "search_seconds": 0.10264291699999717,
+      "statistics": {
+        "replans": 41,
+        "expanded": 15,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x1 m0",
+        "at x2 m1",
+        "at x3 m1",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 16.0,
+          "due": 21.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 16.0,
+          "due": 21.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 17.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 18.0,
+          "due": 23.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m0_m1",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 41,
+      "time_before": 19.0,
+      "time_after": 19.0,
+      "choice": "start:move_x1_m0_m1",
+      "search_seconds": 0.10060074999998392,
+      "statistics": {
+        "replans": 42,
+        "expanded": 29,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x2 m1",
+        "at x3 m1",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 16.0,
+          "due": 21.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 16.0,
+          "due": 21.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 17.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 18.0,
+          "due": 23.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m0_m1",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x1_m0_m1",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 42,
+      "time_before": 19.0,
+      "time_after": 19.0,
+      "choice": "start:move_x2_m1_m0",
+      "search_seconds": 0.10028020900000456,
+      "statistics": {
+        "replans": 43,
+        "expanded": 91,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x3 m1",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 16.0,
+          "due": 21.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 16.0,
+          "due": 21.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 17.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 18.0,
+          "due": 23.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m0_m1",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x1_m0_m1",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x2_m1_m0",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 43,
+      "time_before": 19.0,
+      "time_after": 19.0,
+      "choice": "start:move_x3_m1_m0",
+      "search_seconds": 0.10400200000000837,
+      "statistics": {
+        "replans": 44,
+        "expanded": 81,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 16.0,
+          "due": 21.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 16.0,
+          "due": 21.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 17.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 18.0,
+          "due": 23.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m0_m1",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x1_m0_m1",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x2_m1_m0",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x3_m1_m0",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 44,
+      "time_before": 19.0,
+      "time_after": 20.0,
+      "choice": "wait",
+      "search_seconds": 0.10626612500001897,
+      "statistics": {
+        "replans": 45,
+        "expanded": 18,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 16.0,
+          "due": 21.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 16.0,
+          "due": 21.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 17.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 18.0,
+          "due": 23.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m0_m1",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x1_m0_m1",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x2_m1_m0",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x3_m1_m0",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 45,
+      "time_before": 20.0,
+      "time_after": 21.0,
+      "choice": "wait",
+      "search_seconds": 0.1071837910000113,
+      "statistics": {
+        "replans": 46,
+        "expanded": 17,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m2",
+          "started": 17.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 18.0,
+          "due": 23.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m0_m1",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x1_m0_m1",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x2_m1_m0",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x3_m1_m0",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 46,
+      "time_before": 21.0,
+      "time_after": 21.0,
+      "choice": "start:buyimmersion_m0",
+      "search_seconds": 0.10061787500001174,
+      "statistics": {
+        "replans": 47,
+        "expanded": 15,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m2",
+          "started": 17.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 18.0,
+          "due": 23.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m0_m1",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x1_m0_m1",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x2_m1_m0",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x3_m1_m0",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m0",
+          "started": 21.0,
+          "due": 26.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 47,
+      "time_before": 21.0,
+      "time_after": 21.0,
+      "choice": "start:buyimmersion_m1",
+      "search_seconds": 0.10419779199997947,
+      "statistics": {
+        "replans": 48,
+        "expanded": 14,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m2",
+          "started": 17.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m3",
+          "started": 18.0,
+          "due": 23.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m0_m1",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x1_m0_m1",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x2_m1_m0",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x3_m1_m0",
+          "started": 19.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m0",
+          "started": 21.0,
+          "due": 26.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 21.0,
+          "due": 26.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 48,
+      "time_before": 21.0,
+      "time_after": 22.0,
+      "choice": "wait",
+      "search_seconds": 0.0007897080000134338,
+      "statistics": {
+        "replans": 49,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "move_x0_m0_m1",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        },
+        {
+          "action": "move_x1_m0_m1",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        },
+        {
+          "action": "move_x2_m1_m0",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        },
+        {
+          "action": "move_x3_m1_m0",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "at x0 m1",
+        "at x1 m1",
+        "at x2 m1",
+        "at x3 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m3",
+          "started": 18.0,
+          "due": 23.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m0",
+          "started": 21.0,
+          "due": 26.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 21.0,
+          "due": 26.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 49,
+      "time_before": 22.0,
+      "time_after": 22.0,
+      "choice": "start:buyimmersion_m2",
+      "search_seconds": 0.10726304099998174,
+      "statistics": {
+        "replans": 50,
+        "expanded": 14,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m1",
+        "at x1 m1",
+        "at x2 m1",
+        "at x3 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m3",
+          "started": 18.0,
+          "due": 23.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m0",
+          "started": 21.0,
+          "due": 26.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 21.0,
+          "due": 26.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 22.0,
+          "due": 27.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 50,
+      "time_before": 22.0,
+      "time_after": 22.0,
+      "choice": "start:move_x0_m1_m0",
+      "search_seconds": 0.10311741699999288,
+      "statistics": {
+        "replans": 51,
+        "expanded": 15,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x1 m1",
+        "at x2 m1",
+        "at x3 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m3",
+          "started": 18.0,
+          "due": 23.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m0",
+          "started": 21.0,
+          "due": 26.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 21.0,
+          "due": 26.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 22.0,
+          "due": 27.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m1_m0",
+          "started": 22.0,
+          "due": 25.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 51,
+      "time_before": 22.0,
+      "time_after": 22.0,
+      "choice": "start:move_x1_m1_m0",
+      "search_seconds": 0.10117695799999638,
+      "statistics": {
+        "replans": 52,
+        "expanded": 29,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x2 m1",
+        "at x3 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m3",
+          "started": 18.0,
+          "due": 23.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m0",
+          "started": 21.0,
+          "due": 26.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 21.0,
+          "due": 26.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 22.0,
+          "due": 27.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m1_m0",
+          "started": 22.0,
+          "due": 25.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x1_m1_m0",
+          "started": 22.0,
+          "due": 25.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 52,
+      "time_before": 22.0,
+      "time_after": 23.0,
+      "choice": "wait",
+      "search_seconds": 0.000787374999987378,
+      "statistics": {
+        "replans": 53,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x2 m1",
+        "at x3 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 21.0,
+          "due": 26.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 21.0,
+          "due": 26.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 22.0,
+          "due": 27.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m1_m0",
+          "started": 22.0,
+          "due": 25.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x1_m1_m0",
+          "started": 22.0,
+          "due": 25.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 53,
+      "time_before": 23.0,
+      "time_after": 24.0,
+      "choice": "wait",
+      "search_seconds": 0.000735250000019505,
+      "statistics": {
+        "replans": 54,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x2 m1",
+        "at x3 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 21.0,
+          "due": 26.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 21.0,
+          "due": 26.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 22.0,
+          "due": 27.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m1_m0",
+          "started": 22.0,
+          "due": 25.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x1_m1_m0",
+          "started": 22.0,
+          "due": 25.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 54,
+      "time_before": 24.0,
+      "time_after": 24.0,
+      "choice": "start:move_x2_m1_m0",
+      "search_seconds": 0.10098991700002102,
+      "statistics": {
+        "replans": 55,
+        "expanded": 68,
+        "cache_hit": false,
+        "compiled_groups": 128,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x3 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 21.0,
+          "due": 26.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 21.0,
+          "due": 26.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 22.0,
+          "due": 27.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m1_m0",
+          "started": 22.0,
+          "due": 25.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x1_m1_m0",
+          "started": 22.0,
+          "due": 25.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x2_m1_m0",
+          "started": 24.0,
+          "due": 27.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 55,
+      "time_before": 24.0,
+      "time_after": 24.0,
+      "choice": "start:move_x3_m0_m1",
+      "search_seconds": 0.02716512500001045,
+      "statistics": {
+        "replans": 56,
+        "expanded": 43,
+        "cache_hit": false,
+        "compiled_groups": 137,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 21.0,
+          "due": 26.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 21.0,
+          "due": 26.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 22.0,
+          "due": 27.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x0_m1_m0",
+          "started": 22.0,
+          "due": 25.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x1_m1_m0",
+          "started": 22.0,
+          "due": 25.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x2_m1_m0",
+          "started": 24.0,
+          "due": 27.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x3_m0_m1",
+          "started": 24.0,
+          "due": 27.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 56,
+      "time_before": 24.0,
+      "time_after": 25.0,
+      "choice": "wait",
+      "search_seconds": 0.009866291999998111,
+      "statistics": {
+        "replans": 57,
+        "expanded": 16,
+        "cache_hit": false,
+        "compiled_groups": 134,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "move_x0_m1_m0",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        },
+        {
+          "action": "move_x1_m1_m0",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m0",
+          "started": 21.0,
+          "due": 26.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m1",
+          "started": 21.0,
+          "due": 26.0,
+          "phase": "execute"
+        },
+        {
+          "action": "buyimmersion_m2",
+          "started": 22.0,
+          "due": 27.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x2_m1_m0",
+          "started": 24.0,
+          "due": 27.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x3_m0_m1",
+          "started": 24.0,
+          "due": 27.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 57,
+      "time_before": 25.0,
+      "time_after": 26.0,
+      "choice": "wait",
+      "search_seconds": 0.0047962079999877005,
+      "statistics": {
+        "replans": 58,
+        "expanded": 8,
+        "cache_hit": false,
+        "compiled_groups": 134,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [
+        {
+          "action": "buyimmersion_m2",
+          "started": 22.0,
+          "due": 27.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x2_m1_m0",
+          "started": 24.0,
+          "due": 27.0,
+          "phase": "execute"
+        },
+        {
+          "action": "move_x3_m0_m1",
+          "started": 24.0,
+          "due": 27.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 58,
+      "time_before": 26.0,
+      "time_after": 27.0,
+      "choice": "wait",
+      "search_seconds": 0.0006528750000143191,
+      "statistics": {
+        "replans": 59,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "move_x2_m1_m0",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        },
+        {
+          "action": "move_x3_m0_m1",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m0",
+        "at x3 m1",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "hasimmersion m0",
+        "hasimmersion m1",
+        "hasimmersion m2",
+        "hasimmersion m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": "goal_deadline:smooth x2"
+    }
+  ]
+}

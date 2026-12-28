@@ -1,0 +1,1326 @@
+{
+  "algorithm": "RAE-UPOM-temporal-adaptation",
+  "scenario": "instance-04_nasa_rover_1",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "28717ace1f1741349a4b104d5951ae4189bf0a669f82c11316e1c143384f9895",
+    "problem": "fe09a07b51ca4c8105aefa0b44949834295b5c313a0166f40f68e2458724e6ef",
+    "config": "4b68fcefbb08d2f294a0b44c53956f257706cc736c91f096918a7a5c8245ac63"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": false,
+  "time": 35.0,
+  "failure": "goal_deadline:communicated_rock_data x1",
+  "goals": [
+    {
+      "name": "communicated_image_data o0",
+      "conditions": [
+        [
+          "communicated_image_data o0",
+          true
+        ]
+      ],
+      "deadline": 35.0
+    },
+    {
+      "name": "communicated_rock_data x0",
+      "conditions": [
+        [
+          "communicated_rock_data x0",
+          true
+        ]
+      ],
+      "deadline": 35.0
+    },
+    {
+      "name": "communicated_rock_data x1",
+      "conditions": [
+        [
+          "communicated_rock_data x1",
+          true
+        ]
+      ],
+      "deadline": 35.0
+    }
+  ],
+  "facts": [
+    "free_c c0",
+    "free_h h0",
+    "free_h h1",
+    "free_s s0",
+    "free_s s1",
+    "good h0",
+    "hand_of h0 r0",
+    "hand_of h1 r0",
+    "on_board c0 r0",
+    "store_of s0 r0",
+    "store_of s1 r0"
+  ],
+  "decisions": 35,
+  "interruptions": 0,
+  "search_seconds": 0.0030714590000116004,
+  "trace": [
+    {
+      "step": 0,
+      "time_before": 0.0,
+      "time_after": 1.0,
+      "choice": "wait",
+      "search_seconds": 0.00012687500000652108,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 3,
+        "retries": 1,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 1,
+      "time_before": 1.0,
+      "time_after": 2.0,
+      "choice": "wait",
+      "search_seconds": 9.183299999904193e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 2,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 2,
+      "time_before": 2.0,
+      "time_after": 3.0,
+      "choice": "wait",
+      "search_seconds": 8.695799999713927e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 3,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 3,
+      "time_before": 3.0,
+      "time_after": 4.0,
+      "choice": "wait",
+      "search_seconds": 0.0001052920000006452,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 4,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 4,
+      "time_before": 4.0,
+      "time_after": 5.0,
+      "choice": "wait",
+      "search_seconds": 0.00011375000001123681,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 5,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 5,
+      "time_before": 5.0,
+      "time_after": 6.0,
+      "choice": "wait",
+      "search_seconds": 8.945900000867368e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 6,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 6,
+      "time_before": 6.0,
+      "time_after": 7.0,
+      "choice": "wait",
+      "search_seconds": 8.541700000819219e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 7,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 7,
+      "time_before": 7.0,
+      "time_after": 8.0,
+      "choice": "wait",
+      "search_seconds": 9.216700000536093e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 8,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 8,
+      "time_before": 8.0,
+      "time_after": 9.0,
+      "choice": "wait",
+      "search_seconds": 9.304099999951632e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 9,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 9,
+      "time_before": 9.0,
+      "time_after": 10.0,
+      "choice": "wait",
+      "search_seconds": 8.458300000313557e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 10,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 10,
+      "time_before": 10.0,
+      "time_after": 11.0,
+      "choice": "wait",
+      "search_seconds": 8.608299999934843e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 11,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 11,
+      "time_before": 11.0,
+      "time_after": 12.0,
+      "choice": "wait",
+      "search_seconds": 8.449999999982083e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 12,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 12,
+      "time_before": 12.0,
+      "time_after": 13.0,
+      "choice": "wait",
+      "search_seconds": 8.820799999398332e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 13,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 13,
+      "time_before": 13.0,
+      "time_after": 14.0,
+      "choice": "wait",
+      "search_seconds": 8.579199999303455e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 14,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 14,
+      "time_before": 14.0,
+      "time_after": 15.0,
+      "choice": "wait",
+      "search_seconds": 8.491599999160826e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 15,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 15,
+      "time_before": 15.0,
+      "time_after": 16.0,
+      "choice": "wait",
+      "search_seconds": 9.208299999841074e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 16,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 16,
+      "time_before": 16.0,
+      "time_after": 17.0,
+      "choice": "wait",
+      "search_seconds": 8.395799999050269e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 17,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 17,
+      "time_before": 17.0,
+      "time_after": 18.0,
+      "choice": "wait",
+      "search_seconds": 8.308400001055816e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 18,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 18,
+      "time_before": 18.0,
+      "time_after": 19.0,
+      "choice": "wait",
+      "search_seconds": 8.308299999271185e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 19,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 19,
+      "time_before": 19.0,
+      "time_after": 20.0,
+      "choice": "wait",
+      "search_seconds": 8.57920000072454e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 20,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 20,
+      "time_before": 20.0,
+      "time_after": 21.0,
+      "choice": "wait",
+      "search_seconds": 9.066699999493721e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 21,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 21,
+      "time_before": 21.0,
+      "time_after": 22.0,
+      "choice": "wait",
+      "search_seconds": 8.470800000281997e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 22,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 22,
+      "time_before": 22.0,
+      "time_after": 23.0,
+      "choice": "wait",
+      "search_seconds": 9.166700000662331e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 23,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 23,
+      "time_before": 23.0,
+      "time_after": 24.0,
+      "choice": "wait",
+      "search_seconds": 8.362500000202999e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 24,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 24,
+      "time_before": 24.0,
+      "time_after": 25.0,
+      "choice": "wait",
+      "search_seconds": 8.637499999508691e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 25,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 25,
+      "time_before": 25.0,
+      "time_after": 26.0,
+      "choice": "wait",
+      "search_seconds": 9.124999999698957e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 26,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 26,
+      "time_before": 26.0,
+      "time_after": 27.0,
+      "choice": "wait",
+      "search_seconds": 8.495899999161338e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 27,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 27,
+      "time_before": 27.0,
+      "time_after": 28.0,
+      "choice": "wait",
+      "search_seconds": 8.833300000787858e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 28,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 28,
+      "time_before": 28.0,
+      "time_after": 29.0,
+      "choice": "wait",
+      "search_seconds": 8.270899999729409e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 29,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 29,
+      "time_before": 29.0,
+      "time_after": 30.0,
+      "choice": "wait",
+      "search_seconds": 7.875000000012733e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 30,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 30,
+      "time_before": 30.0,
+      "time_after": 31.0,
+      "choice": "wait",
+      "search_seconds": 8.537499999761167e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 31,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 31,
+      "time_before": 31.0,
+      "time_after": 32.0,
+      "choice": "wait",
+      "search_seconds": 7.22500000023274e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 32,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 32,
+      "time_before": 32.0,
+      "time_after": 33.0,
+      "choice": "wait",
+      "search_seconds": 7.729200000028413e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 33,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 33,
+      "time_before": 33.0,
+      "time_after": 34.0,
+      "choice": "wait",
+      "search_seconds": 7.574999999349075e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 34,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 34,
+      "time_before": 34.0,
+      "time_after": 35.0,
+      "choice": "wait",
+      "search_seconds": 7.087500000579894e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 35,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": "goal_deadline:communicated_rock_data x1"
+    }
+  ]
+}

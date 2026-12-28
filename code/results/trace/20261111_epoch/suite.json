@@ -1,0 +1,72 @@
+[
+  {
+    "case": "serving_1",
+    "status": "no_plan_found",
+    "wall_seconds": 0.309708,
+    "optic_calls": 4,
+    "policy_nodes": 2,
+    "validation": null,
+    "reason": "Neither extreme outcome seed has a plan (not a complete PO search)",
+    "expected_result_observed": false
+  },
+  {
+    "case": "serving_2",
+    "status": "no_plan_found",
+    "wall_seconds": 0.286833,
+    "optic_calls": 4,
+    "policy_nodes": 3,
+    "validation": null,
+    "reason": "Neither extreme outcome seed has a plan (not a complete PO search)",
+    "expected_result_observed": false
+  },
+  {
+    "case": "serving_4",
+    "status": "no_plan_found",
+    "wall_seconds": 0.272567,
+    "optic_calls": 4,
+    "policy_nodes": 5,
+    "validation": null,
+    "reason": "Neither extreme outcome seed has a plan (not a complete PO search)",
+    "expected_result_observed": false
+  },
+  {
+    "case": "impossible_deadline",
+    "status": "no_plan_found",
+    "wall_seconds": 0.104417,
+    "optic_calls": 2,
+    "policy_nodes": 0,
+    "validation": null,
+    "reason": "Neither extreme outcome seed has a plan (not a complete PO search)",
+    "expected_result_observed": true
+  },
+  {
+    "case": "upstream_vm_00",
+    "status": "solved",
+    "wall_seconds": 9.496354,
+    "optic_calls": 8,
+    "policy_nodes": 7,
+    "validation": {
+      "status": "all_policy_leaves_replayed",
+      "leaves": 4,
+      "worst_makespan": 876.939,
+      "concurrent_actions_present": false,
+      "ongoing_actions_at_branch_points": 0,
+      "checks": [
+        "all outcome edges",
+        "identical committed pre-observation segment",
+        "unknown is neither true nor false knowledge",
+        "start/end conditions",
+        "over-all invariants at happenings",
+        "durations",
+        "original absolute TILs",
+        "all final goals"
+      ],
+      "limitations": [
+        "custom replay, not VAL certification",
+        "no general PDDL no-moving-target/numeric interference certification",
+        "unobserved worlds represented symbolically; no explicit world enumeration"
+      ]
+    },
+    "reason": null
+  }
+]

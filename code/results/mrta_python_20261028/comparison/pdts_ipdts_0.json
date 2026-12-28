@@ -1,0 +1,220 @@
+{
+  "algorithm": "PDTS-state-graph-adaptation",
+  "scenario": "common-independent-two-jobs",
+  "input_sha256": {
+    "domain": "269be06c42e904806d84b5ac0397caf52f4f53d6cbd957f50c0aa69576538747",
+    "problem": "044dba5b27688bce6d98ed4366ad7f3d424b5ddb7e3269acf690b6a026371c7b",
+    "config": "e96bf6f71bfc4decb7dcfee55404acb36ecd5dac338b3c98ed20eb02ad49b085"
+  },
+  "inputs": {
+    "domain": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/baselines/common_independent/domain.pddl",
+    "problem": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/baselines/common_independent/problem.pddl",
+    "config": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/baselines/common_independent/config.json"
+  },
+  "support": "supported",
+  "reasons": [],
+  "status": "success",
+  "success": true,
+  "failure": "",
+  "time": 3.0,
+  "decisions": 5,
+  "interruptions": 0,
+  "search_seconds": 0.013460334000000004,
+  "execution_model": "explicit-event",
+  "observation_model": "fully-observed",
+  "duration_model": "fixed",
+  "seed": 0,
+  "baseline": "pdts_ipdts",
+  "trace": [
+    {
+      "step": 0,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:job-a",
+      "search_seconds": 0.013353334000000001,
+      "statistics": {
+        "compiled_states": 125,
+        "compiled_edges": 170,
+        "compilation_complete": true,
+        "compilation_limit": "",
+        "compilation_seconds": 0.002794833999999996,
+        "pdts": {
+          "generated": 175,
+          "expanded": 129,
+          "pruned": 42,
+          "seconds": 0.013128124999999997,
+          "limit": "",
+          "search_exhausted": true
+        },
+        "cache_hit": false,
+        "plan_length": 5,
+        "solver_status": "success",
+        "bounded_compilation": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "job-a",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "a-done",
+        "b-done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 1,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:job-b",
+      "search_seconds": 2.6791999999997707e-05,
+      "statistics": {
+        "cache_hit": true,
+        "expanded": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "job-a",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "job-b",
+          "started": 0.0,
+          "due": 3.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "a-done",
+        "b-done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 2,
+      "time_before": 0.0,
+      "time_after": 1.0,
+      "choice": "wait",
+      "search_seconds": 2.3708000000004226e-05,
+      "statistics": {
+        "cache_hit": true,
+        "expanded": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "job-a",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "job-b",
+          "started": 0.0,
+          "due": 3.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "a-done",
+        "b-done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 3,
+      "time_before": 1.0,
+      "time_after": 2.0,
+      "choice": "wait",
+      "search_seconds": 2.562500000000134e-05,
+      "statistics": {
+        "cache_hit": true,
+        "expanded": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "a-done"
+      ],
+      "running": [
+        {
+          "action": "job-b",
+          "started": 0.0,
+          "due": 3.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "a-done",
+        "b-done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 4,
+      "time_before": 2.0,
+      "time_after": 3.0,
+      "choice": "wait",
+      "search_seconds": 3.087499999999965e-05,
+      "statistics": {
+        "cache_hit": true,
+        "expanded": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "a-done",
+        "b-done"
+      ],
+      "running": [],
+      "goals": [
+        "a-done",
+        "b-done"
+      ],
+      "failure": ""
+    }
+  ],
+  "facts": [
+    "a-done",
+    "b-done"
+  ],
+  "goals": [
+    {
+      "name": "a-done",
+      "conditions": [
+        [
+          "a-done",
+          true
+        ]
+      ],
+      "deadline": 6.0
+    },
+    {
+      "name": "b-done",
+      "conditions": [
+        [
+          "b-done",
+          true
+        ]
+      ],
+      "deadline": 6.0
+    }
+  ],
+  "adaptation": true,
+  "clock": "search time measured but not charged to simulated time",
+  "implementation": "Deterministic bounded temporal-state compilation + existing paper-based PDTS; virtual clocks preserve absolute makespan; compiler cost included; events cause PDTS recompilation from observed state; IPDTS is native-JSON only",
+  "wall_seconds": 0.069452083
+}

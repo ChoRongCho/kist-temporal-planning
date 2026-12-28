@@ -1,0 +1,33 @@
+{
+  "name": "grounder_instance-03_hosting_1",
+  "events": 4,
+  "initial_true": [
+    "found_broom"
+  ],
+  "goals": [
+    "foodready",
+    "houseclean"
+  ],
+  "deadline": 10,
+  "initial_stn": "END PLAN - START PLAN <= 10\nSTART PLAN - END PLAN <= 0",
+  "log_dir": "/results/native_logs/tp_mcts/0/20261028_112829_03_hosting_1_d300b470"
+}
+started step 0
+Current state is state: found_broom ; 
+The chosen action is start_cook
+The time of the plan so far: 0
+started step 1
+Current state is state: found_broom ; inExecution(start-cook) ; 
+The chosen action is start_clean
+The time of the plan so far: 5
+started step 2
+Current state is state: inExecution(start-clean) ; found_broom ; inExecution(start-cook) ; 
+The chosen action is end_cook
+The time of the plan so far: 10
+started step 3
+Current state is state: foodready ; inExecution(start-clean) ; found_broom ; 
+The chosen action is end_clean
+The time of the plan so far: 10
+Current state is state: foodready ; found_broom ; houseclean ; 
+The amount of time the plan took: 10
+{"algorithm": "TP-MCTS-reference", "scenario": "03_hosting_1", "seed": 0, "success": true, "time": 10, "failure": "", "decisions": 4, "interruptions": 0, "search_seconds": 0.40011849900110974, "execution_model": "native-STN", "log_dir": "/results/native_logs/tp_mcts/0/20261028_112829_03_hosting_1_d300b470", "input_sha256": {"domain": "48df5e7d7b71655f48fbf3c1ac9d9c5fec027d35c1a47dc067a4b6c4af802f69", "problem": "afd22742f16b0b2c126224b93c363b1f10c3036c1102991d197ad31b87eab3c1", "config": "ff69156f1da54e4c8825a72a3588d796ffc1ee31157fa44d4882b2c3cbbf23eb"}, "makespan": 10}

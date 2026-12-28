@@ -1,0 +1,943 @@
+{
+  "algorithm": "HOPS-temporal-adaptation",
+  "scenario": "instance-17_prob_conc_8",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "bc9340ceb033ffa5871e384f2325cef0b27bbcb02317b62e1ed0d0ea86948b82",
+    "problem": "ebb39821aa35b0b7d53719093cb0e0c4137d52680a716d632d265dd7a8827a91",
+    "config": "f86291cf93f93ee388c40eb1c3b401498e65bac863e9964bc7dab83eaed78e56"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": false,
+  "time": 15.0,
+  "failure": "goal_deadline:got d",
+  "goals": [
+    {
+      "name": "got a",
+      "conditions": [
+        [
+          "got a",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got b",
+      "conditions": [
+        [
+          "got b",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got c",
+      "conditions": [
+        [
+          "got c",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got d",
+      "conditions": [
+        [
+          "got d",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    }
+  ],
+  "facts": [
+    "got a",
+    "got b",
+    "got c"
+  ],
+  "decisions": 23,
+  "interruptions": 0,
+  "search_seconds": 0.10137945900004297,
+  "trace": [
+    {
+      "step": 0,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:eight",
+      "search_seconds": 9.091600003330313e-05,
+      "statistics": {
+        "replans": 1,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 1,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:four",
+      "search_seconds": 0.09884491700000808,
+      "statistics": {
+        "replans": 2,
+        "expanded": 200,
+        "cache_hit": false,
+        "compiled_groups": 3,
+        "plan_length": 5
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "four",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 2,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:two",
+      "search_seconds": 4.400000000259752e-05,
+      "statistics": {
+        "replans": 2,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "four",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "two",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 3,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:one",
+      "search_seconds": 4.9041999943710834e-05,
+      "statistics": {
+        "replans": 2,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "four",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "two",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 0.0,
+          "due": 1.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 4,
+      "time_before": 0.0,
+      "time_after": 1.0,
+      "choice": "wait",
+      "search_seconds": 7.637500004875619e-05,
+      "statistics": {
+        "replans": 2,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "one",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "four",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "two",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 5,
+      "time_before": 1.0,
+      "time_after": 2.0,
+      "choice": "wait",
+      "search_seconds": 9.337500000583532e-05,
+      "statistics": {
+        "replans": 3,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "two",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "four",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 6,
+      "time_before": 2.0,
+      "time_after": 3.0,
+      "choice": "wait",
+      "search_seconds": 9.495899996636581e-05,
+      "statistics": {
+        "replans": 4,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "four",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 7,
+      "time_before": 3.0,
+      "time_after": 4.0,
+      "choice": "wait",
+      "search_seconds": 8.512499999824286e-05,
+      "statistics": {
+        "replans": 5,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "four",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "got b"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 8,
+      "time_before": 4.0,
+      "time_after": 5.0,
+      "choice": "wait",
+      "search_seconds": 7.25830000192218e-05,
+      "statistics": {
+        "replans": 6,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got b"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 9,
+      "time_before": 5.0,
+      "time_after": 6.0,
+      "choice": "wait",
+      "search_seconds": 6.58339999972668e-05,
+      "statistics": {
+        "replans": 7,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got b"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 10,
+      "time_before": 6.0,
+      "time_after": 7.0,
+      "choice": "wait",
+      "search_seconds": 7.395800002996111e-05,
+      "statistics": {
+        "replans": 8,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got b"
+      ],
+      "running": [
+        {
+          "action": "eight",
+          "started": 0.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 11,
+      "time_before": 7.0,
+      "time_after": 8.0,
+      "choice": "wait",
+      "search_seconds": 8.283299996492133e-05,
+      "statistics": {
+        "replans": 9,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b"
+      ],
+      "running": [],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 12,
+      "time_before": 8.0,
+      "time_after": 8.0,
+      "choice": "start:four",
+      "search_seconds": 6.795799998826624e-05,
+      "statistics": {
+        "replans": 10,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 8.0,
+          "due": 12.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 13,
+      "time_before": 8.0,
+      "time_after": 9.0,
+      "choice": "wait",
+      "search_seconds": 6.754200001068966e-05,
+      "statistics": {
+        "replans": 11,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 8.0,
+          "due": 12.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 14,
+      "time_before": 9.0,
+      "time_after": 10.0,
+      "choice": "wait",
+      "search_seconds": 6.270800002994292e-05,
+      "statistics": {
+        "replans": 12,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 8.0,
+          "due": 12.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 15,
+      "time_before": 10.0,
+      "time_after": 11.0,
+      "choice": "wait",
+      "search_seconds": 6.279100000483595e-05,
+      "statistics": {
+        "replans": 13,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b"
+      ],
+      "running": [
+        {
+          "action": "four",
+          "started": 8.0,
+          "due": 12.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 16,
+      "time_before": 11.0,
+      "time_after": 12.0,
+      "choice": "wait",
+      "search_seconds": 7.229199997027536e-05,
+      "statistics": {
+        "replans": 14,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "four",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "got a",
+        "got b"
+      ],
+      "running": [],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 17,
+      "time_before": 12.0,
+      "time_after": 12.0,
+      "choice": "start:two",
+      "search_seconds": 7.91659999777039e-05,
+      "statistics": {
+        "replans": 15,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b"
+      ],
+      "running": [
+        {
+          "action": "two",
+          "started": 12.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 18,
+      "time_before": 12.0,
+      "time_after": 13.0,
+      "choice": "wait",
+      "search_seconds": 6.570900001179325e-05,
+      "statistics": {
+        "replans": 16,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b"
+      ],
+      "running": [
+        {
+          "action": "two",
+          "started": 12.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 19,
+      "time_before": 13.0,
+      "time_after": 13.0,
+      "choice": "start:one",
+      "search_seconds": 0.0010550420000186023,
+      "statistics": {
+        "replans": 17,
+        "expanded": 3,
+        "cache_hit": false,
+        "compiled_groups": 3,
+        "plan_length": 2
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b"
+      ],
+      "running": [
+        {
+          "action": "two",
+          "started": 12.0,
+          "due": 14.0,
+          "phase": "execute"
+        },
+        {
+          "action": "one",
+          "started": 13.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 20,
+      "time_before": 13.0,
+      "time_after": 14.0,
+      "choice": "wait",
+      "search_seconds": 4.295900004080977e-05,
+      "statistics": {
+        "replans": 17,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "one",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        },
+        {
+          "action": "two",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "got a",
+        "got b",
+        "got c"
+      ],
+      "running": [],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 21,
+      "time_before": 14.0,
+      "time_after": 14.0,
+      "choice": "start:one",
+      "search_seconds": 5.941699998857075e-05,
+      "statistics": {
+        "replans": 18,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got a",
+        "got b",
+        "got c"
+      ],
+      "running": [
+        {
+          "action": "one",
+          "started": 14.0,
+          "due": 15.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 22,
+      "time_before": 14.0,
+      "time_after": 15.0,
+      "choice": "wait",
+      "search_seconds": 6.995799998321672e-05,
+      "statistics": {
+        "replans": 19,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "one",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "got a",
+        "got b",
+        "got c"
+      ],
+      "running": [],
+      "goals": [
+        "got a",
+        "got b",
+        "got c",
+        "got d"
+      ],
+      "failure": "goal_deadline:got d"
+    }
+  ]
+}

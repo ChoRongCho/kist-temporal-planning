@@ -1,0 +1,239 @@
+{
+  "format": "tp-mcts-extensions-2",
+  "deadline": 15,
+  "experiment": {
+    "search_times": [
+      1,
+      10
+    ],
+    "search_depth": 30,
+    "runs": 100,
+    "exploration_constant": 10
+  },
+  "groundings": [
+    {
+      "action": "eight",
+      "arguments": [],
+      "name": "eight"
+    },
+    {
+      "action": "four",
+      "arguments": [],
+      "name": "four"
+    },
+    {
+      "action": "two",
+      "arguments": [],
+      "name": "two"
+    },
+    {
+      "action": "one",
+      "arguments": [],
+      "name": "one"
+    },
+    {
+      "action": "garbage0",
+      "arguments": [],
+      "name": "garbage0"
+    },
+    {
+      "action": "garbage1",
+      "arguments": [],
+      "name": "garbage1"
+    },
+    {
+      "action": "garbage2",
+      "arguments": [],
+      "name": "garbage2"
+    },
+    {
+      "action": "garbage3",
+      "arguments": [],
+      "name": "garbage3"
+    },
+    {
+      "action": "garbage4",
+      "arguments": [],
+      "name": "garbage4"
+    },
+    {
+      "action": "garbage5",
+      "arguments": [],
+      "name": "garbage5"
+    },
+    {
+      "action": "garbage6",
+      "arguments": [],
+      "name": "garbage6"
+    },
+    {
+      "action": "garbage7",
+      "arguments": [],
+      "name": "garbage7"
+    },
+    {
+      "action": "garbage8",
+      "arguments": [],
+      "name": "garbage8"
+    },
+    {
+      "action": "garbage9",
+      "arguments": [],
+      "name": "garbage9"
+    }
+  ],
+  "actions": {
+    "four": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "got",
+              "b"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "got",
+                        "b"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "two": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "got",
+              "c"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.49,
+                  "effects": [
+                    {
+                      "atom": [
+                        "got",
+                        "c"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.51,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "one": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "got",
+              "d"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.3,
+                  "effects": [
+                    {
+                      "atom": [
+                        "got",
+                        "d"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.7,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "types": {
+      "Part": "type-part"
+    },
+    "objects": {
+      "a": "a",
+      "b": "b",
+      "c": "c",
+      "d": "d",
+      "e": "e"
+    },
+    "fluents": {
+      "got": "got"
+    },
+    "templates": {
+      "eight": "eight",
+      "four": "four",
+      "two": "two",
+      "one": "one",
+      "garbage0": "garbage0",
+      "garbage1": "garbage1",
+      "garbage2": "garbage2",
+      "garbage3": "garbage3",
+      "garbage4": "garbage4",
+      "garbage5": "garbage5",
+      "garbage6": "garbage6",
+      "garbage7": "garbage7",
+      "garbage8": "garbage8",
+      "garbage9": "garbage9"
+    },
+    "actions": {
+      "eight": "eight",
+      "four": "four",
+      "two": "two",
+      "one": "one",
+      "garbage0": "garbage0",
+      "garbage1": "garbage1",
+      "garbage2": "garbage2",
+      "garbage3": "garbage3",
+      "garbage4": "garbage4",
+      "garbage5": "garbage5",
+      "garbage6": "garbage6",
+      "garbage7": "garbage7",
+      "garbage8": "garbage8",
+      "garbage9": "garbage9"
+    }
+  }
+}

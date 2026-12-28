@@ -1,0 +1,29 @@
+{
+  "algorithm": "MRTA-native-common-input",
+  "scenario": "stochastic_retry",
+  "input_sha256": {
+    "scenario": "15801c5f569c987b2234d103ef25429c1e2b85d3f3d522d9061f153aa6f83b91"
+  },
+  "inputs": {
+    "scenario": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/baselines/stochastic_retry.json"
+  },
+  "support": "unsupported",
+  "reasons": [
+    "work: probabilistic/conditional effect groups are unsupported by MRTA adapter",
+    "work: requires positive duration, end-only effects, no interrupt/release",
+    "work: requires positive end effects and a mandatory goal contribution",
+    "Each goal must have exactly one producer; alternative actions cannot be allocated as mandatory jobs"
+  ],
+  "status": "unsupported",
+  "success": null,
+  "failure": "",
+  "time": null,
+  "decisions": 0,
+  "interruptions": 0,
+  "search_seconds": 0.0,
+  "execution_model": "input-validation-only",
+  "observation_model": "fully-observed",
+  "duration_model": "fixed",
+  "seed": 0,
+  "baseline": "mrta"
+}

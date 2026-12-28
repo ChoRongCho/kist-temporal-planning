@@ -1,0 +1,47 @@
+{
+  "instance": null,
+  "inputs": {
+    "domain": "/code/data/paper/03_hosting_1/domain.pddl",
+    "problem": "/code/data/paper/03_hosting_1/problem.pddl",
+    "config": "/code/data/paper/03_hosting_1/config.json"
+  },
+  "input_sha256": {
+    "domain": "48df5e7d7b71655f48fbf3c1ac9d9c5fec027d35c1a47dc067a4b6c4af802f69",
+    "problem": "afd22742f16b0b2c126224b93c363b1f10c3036c1102991d197ad31b87eab3c1",
+    "config": "ff69156f1da54e4c8825a72a3588d796ffc1ee31157fa44d4882b2c3cbbf23eb"
+  },
+  "search_time": 1.0,
+  "iterations": 1000,
+  "depth": 30,
+  "check_input_only": false,
+  "status_counts": {
+    "success": 1
+  },
+  "runs": [
+    {
+      "baseline": "tp_mcts",
+      "algorithm": "TP-MCTS-reference",
+      "scenario": "03_hosting_1",
+      "seed": 0,
+      "status": "success",
+      "support": "supported",
+      "reasons": [],
+      "success": true,
+      "failure": "",
+      "time": 10,
+      "decisions": 4,
+      "interruptions": 0,
+      "search_seconds": 4.000192753,
+      "wall_seconds": 4.47985246,
+      "execution_model": "native-STN",
+      "input_sha256": {
+        "domain": "48df5e7d7b71655f48fbf3c1ac9d9c5fec027d35c1a47dc067a4b6c4af802f69",
+        "problem": "afd22742f16b0b2c126224b93c363b1f10c3036c1102991d197ad31b87eab3c1",
+        "config": "ff69156f1da54e4c8825a72a3588d796ffc1ee31157fa44d4882b2c3cbbf23eb"
+      },
+      "adaptation": null,
+      "implementation": null
+    }
+  ],
+  "comparison_note": "Unsupported/unimplemented/runtime-unavailable rows are not planning failures. Search wall time is measured separately from simulated mission time; different execution models/adaptations require separate interpretation."
+}

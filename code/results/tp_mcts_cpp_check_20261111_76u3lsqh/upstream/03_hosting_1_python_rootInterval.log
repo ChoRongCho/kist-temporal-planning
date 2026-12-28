@@ -1,0 +1,19 @@
+started step 0
+Current state is state: found_broom ; 
+The chosen action is start_cook
+The time of the plan so far: 0
+started step 1
+Current state is state: inExecution(start-cook) ; found_broom ; 
+The chosen action is start_clean
+The time of the plan so far: 5
+started step 2
+Current state is state: inExecution(start-clean) ; inExecution(start-cook) ; found_broom ; 
+The chosen action is end_cook
+The time of the plan so far: 10
+started step 3
+Current state is state: foodReady ; inExecution(start-clean) ; found_broom ; 
+The chosen action is end_clean
+The time of the plan so far: 10
+Current state is state: foodReady ; found_broom ; houseClean ; 
+The amount of time the plan took: 10
+{"instance": "03_hosting_1", "backend": "python", "status": "solved", "makespan": 10.0, "elapsed_seconds": 1.0050380839999775}

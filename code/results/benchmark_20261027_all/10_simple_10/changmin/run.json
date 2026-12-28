@@ -1,0 +1,52 @@
+{
+  "instance": "10_simple_10",
+  "baseline": "changmin",
+  "wall_seconds": 2.5716482930000097,
+  "returncode": 0,
+  "input_sha256_expected": {
+    "domain": "39618a938776892224f6a580a35bea6fdac1fb150f67adc448c8f2fb434f43fd",
+    "problem": "98b36fc4f21aa444e02fc9af1f418c3140dd0811f7003ccb21b0c2fe187a2a69",
+    "config": "30ee92b97881bfaefc1c1d491795308f65d021e2b8e67531d236398e64a6e72c"
+  },
+  "command": [
+    "/usr/local/bin/python3",
+    "-u",
+    "/code/benchmark_domains.py",
+    "--worker",
+    "changmin",
+    "--instance",
+    "10_simple_10",
+    "--run-dir",
+    "/results/10_simple_10/changmin",
+    "--search-time",
+    "0.1",
+    "--iterations",
+    "200",
+    "--depth",
+    "30",
+    "--max-decisions",
+    "200",
+    "--run-timeout",
+    "20.0",
+    "--seed",
+    "0"
+  ],
+  "algorithm": "TP-MCTS-modular",
+  "scenario": "10_simple_10",
+  "seed": 0,
+  "success": true,
+  "time": 4,
+  "failure": "",
+  "decisions": 20,
+  "interruptions": 0,
+  "search_seconds": 2.044599668000046,
+  "execution_model": "native-STN",
+  "log_dir": "/results/10_simple_10/changmin/native/20261027_083257_10_simple_10_5b006990",
+  "input_sha256": {
+    "domain": "39618a938776892224f6a580a35bea6fdac1fb150f67adc448c8f2fb434f43fd",
+    "problem": "98b36fc4f21aa444e02fc9af1f418c3140dd0811f7003ccb21b0c2fe187a2a69",
+    "config": "30ee92b97881bfaefc1c1d491795308f65d021e2b8e67531d236398e64a6e72c"
+  },
+  "input_hash_verified": true,
+  "status": "success"
+}

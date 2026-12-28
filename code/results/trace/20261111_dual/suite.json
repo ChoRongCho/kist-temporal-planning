@@ -1,0 +1,72 @@
+[
+  {
+    "case": "serving_1",
+    "status": "solved",
+    "wall_seconds": 0.407488,
+    "optic_calls": 4,
+    "policy_nodes": 3,
+    "validation": {
+      "status": "all_policy_leaves_replayed",
+      "leaves": 2,
+      "worst_makespan": 33.002,
+      "concurrent_actions_present": true,
+      "ongoing_actions_at_branch_points": 1,
+      "checks": [
+        "all outcome edges",
+        "identical committed pre-observation segment",
+        "unknown is neither true nor false knowledge",
+        "start/end conditions",
+        "over-all invariants at happenings",
+        "durations",
+        "original absolute TILs",
+        "all final goals"
+      ],
+      "limitations": [
+        "custom replay, not VAL certification",
+        "no general PDDL no-moving-target/numeric interference certification",
+        "unobserved worlds represented symbolically; no explicit world enumeration"
+      ]
+    },
+    "reason": null,
+    "expected_result_observed": true
+  },
+  {
+    "case": "serving_2",
+    "status": "validation_or_input_failure",
+    "wall_seconds": 0.786171,
+    "optic_calls": 8,
+    "policy_nodes": 7,
+    "validation": null,
+    "reason": "('precondition', 3.002, 'inspect', 'start', ['idle'])",
+    "expected_result_observed": false
+  },
+  {
+    "case": "serving_4",
+    "status": "validation_or_input_failure",
+    "wall_seconds": 3.044236,
+    "optic_calls": 32,
+    "policy_nodes": 31,
+    "validation": null,
+    "reason": "('precondition', 15.006, 'inspect', 'start', ['idle'])",
+    "expected_result_observed": false
+  },
+  {
+    "case": "impossible_deadline",
+    "status": "no_plan_found",
+    "wall_seconds": 0.094438,
+    "optic_calls": 2,
+    "policy_nodes": 0,
+    "validation": null,
+    "reason": "Neither extreme outcome seed has a plan (not a complete PO search)",
+    "expected_result_observed": true
+  },
+  {
+    "case": "upstream_vm_00",
+    "status": "validation_or_input_failure",
+    "wall_seconds": 2.703137,
+    "optic_calls": 2,
+    "policy_nodes": 1,
+    "validation": null,
+    "reason": "('duration', 'navigation')"
+  }
+]

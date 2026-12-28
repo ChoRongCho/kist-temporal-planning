@@ -1,0 +1,27 @@
+Number of literals: 296
+Constructing lookup tables:Warning: rounding numeric constants such as 98.2955 to an accuracy of 0.001
+ [10%] [20%] [30%] [40%] [50%] [60%] [70%] [80%] [90%] [100%]
+Post filtering unreachable actions:  [10%] [20%] [30%] [40%] [50%] [60%] [70%] [80%] [90%] [100%]
+(data_acquired auv0) has finite bounds: [0.000,1.000]
+(total_distance) has a finite lower bound: [24.104,inf]
+[01;34mNo analytic limits found, not considering limit effects of goal-only operators[00m
+Assignment numeric effect ((data_acquired auv0) = 1.000) makes effects on 0 be order-dependent
+Assignment numeric effect ((data_acquired auv0) = 0.000) makes effects on 0 be order-dependent
+- Duration of (refuel auv0 wp10) is not constant-bounded
+Non-constant-bounded duration-dependent effect ((energy auv0) +=10.000*?duration) makes effects on 1 be order-dependent
+Action 2188 - (recover auv0 wp0) is uninteresting once we have fact (recovered auv0 wp0)
+[i] Not abstracting out TIL (refuel_derivable auv0 wp10)
+[i] Not abstracting out TIL (trace-dispatch-ready)
+0% of the ground temporal actions in this problem are compression-safe
+Initial heuristic = 14.000, admissible cost estimate 0.000
+b (13.000 | 0.001)b (12.000 | 153.380)b (11.000 | 153.380)b (10.000 | 168.381)b (9.000 | 168.381)b (8.000 | 218.382)b (7.000 | 218.382)b (6.000 | 243.159)b (5.000 | 243.159)b (4.000 | 245.287)b (3.000 | 245.288)b (2.000 | 402.741)b (1.000 | 402.742)(G);;;; Solution Found
+; States evaluated: 15
+; Cost: 403.743
+; Time 1.08
+0.002: (navigation auv0 wp34 wp32)  [153.378]
+153.381: (target-approach auv0 wp32)  [15.000]
+168.382: (sense-valve-trace-g0-v1 auv0 camera0 wp32)  [50.000]
+218.383: (navigation auv0 wp32 wp30)  [24.776]
+243.160: (refuel auv0 wp30)  [2.128]
+245.289: (navigation auv0 wp30 wp0)  [157.453]
+402.743: (recover auv0 wp0)  [1.000]

@@ -1,0 +1,1541 @@
+{
+  "status": "success",
+  "success": true,
+  "mode": "PDTS+IPDTS",
+  "plans": [
+    {
+      "after_steps": 0,
+      "planner": "PDTS",
+      "status": "success",
+      "search": {
+        "generated": 10,
+        "expanded": 9,
+        "pruned": 0,
+        "seconds": 0.00012579199999999957,
+        "limit": "",
+        "search_exhausted": true
+      },
+      "temporary": [],
+      "prefix": [
+        {
+          "task": "ap1",
+          "allocation": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "robots": [
+            "r1",
+            "r3"
+          ],
+          "global_before": "s0",
+          "global_after": "s1",
+          "stage": "pre",
+          "stage_after": [
+            "pre",
+            null
+          ],
+          "local_before": null,
+          "local_after": null,
+          "predicted_positions": [
+            [
+              0.0,
+              2.0
+            ],
+            [
+              8.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.0
+            ],
+            [
+              8.0,
+              1.0
+            ]
+          ],
+          "predicted_ready": [
+            2.0,
+            0.0,
+            2.0,
+            0.0
+          ],
+          "predicted_cost": 2.0
+        },
+        {
+          "task": "ap2",
+          "allocation": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "robots": [
+            "r2",
+            "r4"
+          ],
+          "global_before": "s1",
+          "global_after": "s2",
+          "stage": "pre",
+          "stage_after": [
+            "pre",
+            null
+          ],
+          "local_before": null,
+          "local_after": null,
+          "predicted_positions": [
+            [
+              0.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ],
+            [
+              0.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ]
+          ],
+          "predicted_ready": [
+            2.0,
+            4.47213595499958,
+            2.0,
+            4.47213595499958
+          ],
+          "predicted_cost": 4.47213595499958
+        },
+        {
+          "task": "ap3",
+          "allocation": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "robots": [
+            "r2",
+            "r4"
+          ],
+          "global_before": "s2",
+          "global_after": "s3",
+          "stage": "pre",
+          "stage_after": [
+            "tra",
+            null
+          ],
+          "local_before": null,
+          "local_after": null,
+          "predicted_positions": [
+            [
+              0.0,
+              2.0
+            ],
+            [
+              8.0,
+              2.0
+            ],
+            [
+              0.0,
+              2.0
+            ],
+            [
+              8.0,
+              2.0
+            ]
+          ],
+          "predicted_ready": [
+            2.0,
+            8.47213595499958,
+            2.0,
+            8.47213595499958
+          ],
+          "predicted_cost": 8.47213595499958
+        }
+      ],
+      "transition": [
+        {
+          "task": "ap1",
+          "allocation": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "robots": [
+            "r1",
+            "r3"
+          ],
+          "global_before": "s3",
+          "global_after": "s1",
+          "stage": "tra",
+          "stage_after": [
+            "tra",
+            null
+          ],
+          "local_before": null,
+          "local_after": null,
+          "predicted_positions": [
+            [
+              0.0,
+              2.0
+            ],
+            [
+              8.0,
+              2.0
+            ],
+            [
+              0.0,
+              2.0
+            ],
+            [
+              8.0,
+              2.0
+            ]
+          ],
+          "predicted_ready": [
+            8.47213595499958,
+            8.47213595499958,
+            8.47213595499958,
+            8.47213595499958
+          ],
+          "predicted_cost": 8.47213595499958
+        },
+        {
+          "task": "ap2",
+          "allocation": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "robots": [
+            "r1",
+            "r3"
+          ],
+          "global_before": "s1",
+          "global_after": "s2",
+          "stage": "tra",
+          "stage_after": [
+            "tra",
+            null
+          ],
+          "local_before": null,
+          "local_after": null,
+          "predicted_positions": [
+            [
+              4.0,
+              2.0
+            ],
+            [
+              8.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ],
+            [
+              8.0,
+              2.0
+            ]
+          ],
+          "predicted_ready": [
+            12.47213595499958,
+            8.47213595499958,
+            12.47213595499958,
+            8.47213595499958
+          ],
+          "predicted_cost": 12.47213595499958
+        },
+        {
+          "task": "ap3",
+          "allocation": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "robots": [
+            "r2",
+            "r4"
+          ],
+          "global_before": "s2",
+          "global_after": "s3",
+          "stage": "tra",
+          "stage_after": [
+            "suf",
+            "s3"
+          ],
+          "local_before": null,
+          "local_after": null,
+          "predicted_positions": [
+            [
+              4.0,
+              2.0
+            ],
+            [
+              8.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ],
+            [
+              8.0,
+              2.0
+            ]
+          ],
+          "predicted_ready": [
+            12.47213595499958,
+            12.47213595499958,
+            12.47213595499958,
+            12.47213595499958
+          ],
+          "predicted_cost": 12.47213595499958
+        }
+      ],
+      "suffix": [
+        {
+          "task": "ap1",
+          "allocation": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "robots": [
+            "r1",
+            "r3"
+          ],
+          "global_before": "s3",
+          "global_after": "s1",
+          "stage": "suf",
+          "stage_after": [
+            "suf",
+            "s3"
+          ],
+          "local_before": null,
+          "local_after": null,
+          "predicted_positions": [
+            [
+              0.0,
+              2.0
+            ],
+            [
+              8.0,
+              2.0
+            ],
+            [
+              0.0,
+              2.0
+            ],
+            [
+              8.0,
+              2.0
+            ]
+          ],
+          "predicted_ready": [
+            16.47213595499958,
+            12.47213595499958,
+            16.47213595499958,
+            12.47213595499958
+          ],
+          "predicted_cost": 16.47213595499958
+        },
+        {
+          "task": "ap2",
+          "allocation": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "robots": [
+            "r2",
+            "r4"
+          ],
+          "global_before": "s1",
+          "global_after": "s2",
+          "stage": "suf",
+          "stage_after": [
+            "suf",
+            "s3"
+          ],
+          "local_before": null,
+          "local_after": null,
+          "predicted_positions": [
+            [
+              0.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ],
+            [
+              0.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ]
+          ],
+          "predicted_ready": [
+            16.47213595499958,
+            16.47213595499958,
+            16.47213595499958,
+            16.47213595499958
+          ],
+          "predicted_cost": 16.47213595499958
+        },
+        {
+          "task": "ap3",
+          "allocation": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "robots": [
+            "r2",
+            "r4"
+          ],
+          "global_before": "s2",
+          "global_after": "s3",
+          "stage": "suf",
+          "stage_after": [
+            "done",
+            "s3"
+          ],
+          "local_before": null,
+          "local_after": null,
+          "predicted_positions": [
+            [
+              0.0,
+              2.0
+            ],
+            [
+              8.0,
+              2.0
+            ],
+            [
+              0.0,
+              2.0
+            ],
+            [
+              8.0,
+              2.0
+            ]
+          ],
+          "predicted_ready": [
+            16.47213595499958,
+            20.47213595499958,
+            16.47213595499958,
+            20.47213595499958
+          ],
+          "predicted_cost": 20.47213595499958
+        }
+      ],
+      "global_start": "s0",
+      "predicted_cost": 20.47213595499958,
+      "accepting_cycle_verified": true
+    },
+    {
+      "after_steps": 1,
+      "planner": "PDTS",
+      "status": "success",
+      "search": {
+        "generated": 9,
+        "expanded": 8,
+        "pruned": 0,
+        "seconds": 9.58330000000035e-05,
+        "limit": "",
+        "search_exhausted": true
+      },
+      "temporary": [],
+      "prefix": [
+        {
+          "task": "ap2",
+          "allocation": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "robots": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "global_before": "s1",
+          "global_after": "s2",
+          "stage": "pre",
+          "stage_after": [
+            "pre",
+            null
+          ],
+          "local_before": null,
+          "local_after": null,
+          "predicted_positions": [
+            [
+              4.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ],
+            [
+              8.0,
+              1.0
+            ]
+          ],
+          "predicted_ready": [
+            4.47213595499958,
+            4.47213595499958,
+            4.47213595499958,
+            0.0
+          ],
+          "predicted_cost": 4.47213595499958
+        },
+        {
+          "task": "ap3",
+          "allocation": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "robots": [
+            "r1",
+            "r4"
+          ],
+          "global_before": "s2",
+          "global_after": "s3",
+          "stage": "pre",
+          "stage_after": [
+            "tra",
+            null
+          ],
+          "local_before": null,
+          "local_after": null,
+          "predicted_positions": [
+            [
+              8.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ],
+            [
+              8.0,
+              2.0
+            ]
+          ],
+          "predicted_ready": [
+            8.47213595499958,
+            4.47213595499958,
+            4.47213595499958,
+            8.47213595499958
+          ],
+          "predicted_cost": 8.47213595499958
+        }
+      ],
+      "transition": [
+        {
+          "task": "ap1",
+          "allocation": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "robots": [
+            "r2",
+            "r3"
+          ],
+          "global_before": "s3",
+          "global_after": "s1",
+          "stage": "tra",
+          "stage_after": [
+            "tra",
+            null
+          ],
+          "local_before": null,
+          "local_after": null,
+          "predicted_positions": [
+            [
+              8.0,
+              2.0
+            ],
+            [
+              0.0,
+              2.0
+            ],
+            [
+              0.0,
+              2.0
+            ],
+            [
+              8.0,
+              2.0
+            ]
+          ],
+          "predicted_ready": [
+            8.47213595499958,
+            8.47213595499958,
+            8.47213595499958,
+            8.47213595499958
+          ],
+          "predicted_cost": 8.47213595499958
+        },
+        {
+          "task": "ap2",
+          "allocation": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "robots": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "global_before": "s1",
+          "global_after": "s2",
+          "stage": "tra",
+          "stage_after": [
+            "tra",
+            null
+          ],
+          "local_before": null,
+          "local_after": null,
+          "predicted_positions": [
+            [
+              4.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ],
+            [
+              8.0,
+              2.0
+            ]
+          ],
+          "predicted_ready": [
+            12.47213595499958,
+            12.47213595499958,
+            12.47213595499958,
+            8.47213595499958
+          ],
+          "predicted_cost": 12.47213595499958
+        },
+        {
+          "task": "ap3",
+          "allocation": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "robots": [
+            "r1",
+            "r4"
+          ],
+          "global_before": "s2",
+          "global_after": "s3",
+          "stage": "tra",
+          "stage_after": [
+            "suf",
+            "s3"
+          ],
+          "local_before": null,
+          "local_after": null,
+          "predicted_positions": [
+            [
+              8.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ],
+            [
+              8.0,
+              2.0
+            ]
+          ],
+          "predicted_ready": [
+            16.47213595499958,
+            12.47213595499958,
+            12.47213595499958,
+            16.47213595499958
+          ],
+          "predicted_cost": 16.47213595499958
+        }
+      ],
+      "suffix": [
+        {
+          "task": "ap1",
+          "allocation": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "robots": [
+            "r2",
+            "r3"
+          ],
+          "global_before": "s3",
+          "global_after": "s1",
+          "stage": "suf",
+          "stage_after": [
+            "suf",
+            "s3"
+          ],
+          "local_before": null,
+          "local_after": null,
+          "predicted_positions": [
+            [
+              8.0,
+              2.0
+            ],
+            [
+              0.0,
+              2.0
+            ],
+            [
+              0.0,
+              2.0
+            ],
+            [
+              8.0,
+              2.0
+            ]
+          ],
+          "predicted_ready": [
+            16.47213595499958,
+            16.47213595499958,
+            16.47213595499958,
+            16.47213595499958
+          ],
+          "predicted_cost": 16.47213595499958
+        },
+        {
+          "task": "ap2",
+          "allocation": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "robots": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "global_before": "s1",
+          "global_after": "s2",
+          "stage": "suf",
+          "stage_after": [
+            "suf",
+            "s3"
+          ],
+          "local_before": null,
+          "local_after": null,
+          "predicted_positions": [
+            [
+              4.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ],
+            [
+              8.0,
+              2.0
+            ]
+          ],
+          "predicted_ready": [
+            20.47213595499958,
+            20.47213595499958,
+            20.47213595499958,
+            16.47213595499958
+          ],
+          "predicted_cost": 20.47213595499958
+        },
+        {
+          "task": "ap3",
+          "allocation": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "robots": [
+            "r1",
+            "r4"
+          ],
+          "global_before": "s2",
+          "global_after": "s3",
+          "stage": "suf",
+          "stage_after": [
+            "done",
+            "s3"
+          ],
+          "local_before": null,
+          "local_after": null,
+          "predicted_positions": [
+            [
+              8.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ],
+            [
+              8.0,
+              2.0
+            ]
+          ],
+          "predicted_ready": [
+            24.47213595499958,
+            20.47213595499958,
+            20.47213595499958,
+            24.47213595499958
+          ],
+          "predicted_cost": 24.47213595499958
+        }
+      ],
+      "global_start": "s1",
+      "predicted_cost": 24.47213595499958,
+      "accepting_cycle_verified": true
+    },
+    {
+      "after_steps": 14,
+      "planner": "PDTS-final-certificate",
+      "status": "success",
+      "search": {
+        "generated": 5,
+        "expanded": 4,
+        "pruned": 0,
+        "seconds": 5.1459000000003696e-05,
+        "limit": "",
+        "search_exhausted": true
+      },
+      "temporary": [],
+      "prefix": [],
+      "transition": [
+        {
+          "task": "ap3",
+          "allocation": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "robots": [
+            "r1",
+            "r4"
+          ],
+          "global_before": "s2",
+          "global_after": "s3",
+          "stage": "tra",
+          "stage_after": [
+            "suf",
+            "s3"
+          ],
+          "local_before": null,
+          "local_after": null,
+          "predicted_positions": [
+            [
+              8.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ],
+            [
+              8.0,
+              2.0
+            ]
+          ],
+          "predicted_ready": [
+            4.0,
+            0.0,
+            0.0,
+            4.0
+          ],
+          "predicted_cost": 4.0
+        }
+      ],
+      "suffix": [
+        {
+          "task": "ap1",
+          "allocation": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "robots": [
+            "r2",
+            "r3"
+          ],
+          "global_before": "s3",
+          "global_after": "s1",
+          "stage": "suf",
+          "stage_after": [
+            "suf",
+            "s3"
+          ],
+          "local_before": null,
+          "local_after": null,
+          "predicted_positions": [
+            [
+              8.0,
+              2.0
+            ],
+            [
+              0.0,
+              2.0
+            ],
+            [
+              0.0,
+              2.0
+            ],
+            [
+              8.0,
+              2.0
+            ]
+          ],
+          "predicted_ready": [
+            4.0,
+            4.0,
+            4.0,
+            4.0
+          ],
+          "predicted_cost": 4.0
+        },
+        {
+          "task": "ap2",
+          "allocation": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "robots": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "global_before": "s1",
+          "global_after": "s2",
+          "stage": "suf",
+          "stage_after": [
+            "suf",
+            "s3"
+          ],
+          "local_before": null,
+          "local_after": null,
+          "predicted_positions": [
+            [
+              4.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ],
+            [
+              8.0,
+              2.0
+            ]
+          ],
+          "predicted_ready": [
+            8.0,
+            8.0,
+            8.0,
+            4.0
+          ],
+          "predicted_cost": 8.0
+        },
+        {
+          "task": "ap3",
+          "allocation": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "robots": [
+            "r1",
+            "r4"
+          ],
+          "global_before": "s2",
+          "global_after": "s3",
+          "stage": "suf",
+          "stage_after": [
+            "done",
+            "s3"
+          ],
+          "local_before": null,
+          "local_after": null,
+          "predicted_positions": [
+            [
+              8.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ],
+            [
+              4.0,
+              2.0
+            ],
+            [
+              8.0,
+              2.0
+            ]
+          ],
+          "predicted_ready": [
+            12.0,
+            8.0,
+            8.0,
+            12.0
+          ],
+          "predicted_cost": 12.0
+        }
+      ],
+      "global_start": "s2",
+      "predicted_cost": 12.0,
+      "accepting_cycle_verified": true
+    }
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "task": "ap1",
+      "start": 0.0,
+      "end": 2.0,
+      "robots": [
+        "r1",
+        "r3"
+      ],
+      "global_before": "s0",
+      "global_after": "s1",
+      "local_before": null,
+      "local_after": null,
+      "positions": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          0.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "step": 2,
+      "task": "ap2",
+      "start": 2.0,
+      "end": 6.47213595499958,
+      "robots": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "global_before": "s1",
+      "global_after": "s2",
+      "local_before": null,
+      "local_after": null,
+      "positions": [
+        [
+          4.0,
+          2.0
+        ],
+        [
+          4.0,
+          2.0
+        ],
+        [
+          4.0,
+          2.0
+        ],
+        [
+          8.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "step": 3,
+      "task": "ap3",
+      "start": 6.47213595499958,
+      "end": 10.47213595499958,
+      "robots": [
+        "r1",
+        "r4"
+      ],
+      "global_before": "s2",
+      "global_after": "s3",
+      "local_before": null,
+      "local_after": null,
+      "positions": [
+        [
+          8.0,
+          2.0
+        ],
+        [
+          4.0,
+          2.0
+        ],
+        [
+          4.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ]
+      ]
+    },
+    {
+      "step": 4,
+      "task": "ap1",
+      "start": 10.47213595499958,
+      "end": 14.47213595499958,
+      "robots": [
+        "r2",
+        "r3"
+      ],
+      "global_before": "s3",
+      "global_after": "s1",
+      "local_before": null,
+      "local_after": null,
+      "positions": [
+        [
+          8.0,
+          2.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ]
+      ]
+    },
+    {
+      "step": 5,
+      "task": "ap2",
+      "start": 14.47213595499958,
+      "end": 18.47213595499958,
+      "robots": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "global_before": "s1",
+      "global_after": "s2",
+      "local_before": null,
+      "local_after": null,
+      "positions": [
+        [
+          4.0,
+          2.0
+        ],
+        [
+          4.0,
+          2.0
+        ],
+        [
+          4.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ]
+      ]
+    },
+    {
+      "step": 6,
+      "task": "ap3",
+      "start": 18.47213595499958,
+      "end": 22.47213595499958,
+      "robots": [
+        "r1",
+        "r4"
+      ],
+      "global_before": "s2",
+      "global_after": "s3",
+      "local_before": null,
+      "local_after": null,
+      "positions": [
+        [
+          8.0,
+          2.0
+        ],
+        [
+          4.0,
+          2.0
+        ],
+        [
+          4.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ]
+      ]
+    },
+    {
+      "step": 7,
+      "task": "ap1",
+      "start": 22.47213595499958,
+      "end": 26.47213595499958,
+      "robots": [
+        "r2",
+        "r3"
+      ],
+      "global_before": "s3",
+      "global_after": "s1",
+      "local_before": null,
+      "local_after": null,
+      "positions": [
+        [
+          8.0,
+          2.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ]
+      ]
+    },
+    {
+      "step": 8,
+      "task": "ap2",
+      "start": 26.47213595499958,
+      "end": 30.47213595499958,
+      "robots": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "global_before": "s1",
+      "global_after": "s2",
+      "local_before": null,
+      "local_after": null,
+      "positions": [
+        [
+          4.0,
+          2.0
+        ],
+        [
+          4.0,
+          2.0
+        ],
+        [
+          4.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ]
+      ]
+    },
+    {
+      "step": 9,
+      "task": "ap3",
+      "start": 30.47213595499958,
+      "end": 34.47213595499958,
+      "robots": [
+        "r1",
+        "r4"
+      ],
+      "global_before": "s2",
+      "global_after": "s3",
+      "local_before": null,
+      "local_after": null,
+      "positions": [
+        [
+          8.0,
+          2.0
+        ],
+        [
+          4.0,
+          2.0
+        ],
+        [
+          4.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ]
+      ]
+    },
+    {
+      "step": 10,
+      "task": "ap1",
+      "start": 34.47213595499958,
+      "end": 38.47213595499958,
+      "robots": [
+        "r2",
+        "r3"
+      ],
+      "global_before": "s3",
+      "global_after": "s1",
+      "local_before": null,
+      "local_after": null,
+      "positions": [
+        [
+          8.0,
+          2.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ]
+      ]
+    },
+    {
+      "step": 11,
+      "task": "ap2",
+      "start": 38.47213595499958,
+      "end": 42.47213595499958,
+      "robots": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "global_before": "s1",
+      "global_after": "s2",
+      "local_before": null,
+      "local_after": null,
+      "positions": [
+        [
+          4.0,
+          2.0
+        ],
+        [
+          4.0,
+          2.0
+        ],
+        [
+          4.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ]
+      ]
+    },
+    {
+      "step": 12,
+      "task": "ap3",
+      "start": 42.47213595499958,
+      "end": 46.47213595499958,
+      "robots": [
+        "r1",
+        "r4"
+      ],
+      "global_before": "s2",
+      "global_after": "s3",
+      "local_before": null,
+      "local_after": null,
+      "positions": [
+        [
+          8.0,
+          2.0
+        ],
+        [
+          4.0,
+          2.0
+        ],
+        [
+          4.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ]
+      ]
+    },
+    {
+      "step": 13,
+      "task": "ap1",
+      "start": 46.47213595499958,
+      "end": 50.47213595499958,
+      "robots": [
+        "r2",
+        "r3"
+      ],
+      "global_before": "s3",
+      "global_after": "s1",
+      "local_before": null,
+      "local_after": null,
+      "positions": [
+        [
+          8.0,
+          2.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ]
+      ]
+    },
+    {
+      "step": 14,
+      "task": "ap2",
+      "start": 50.47213595499958,
+      "end": 54.47213595499958,
+      "robots": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "global_before": "s1",
+      "global_after": "s2",
+      "local_before": null,
+      "local_after": null,
+      "positions": [
+        [
+          4.0,
+          2.0
+        ],
+        [
+          4.0,
+          2.0
+        ],
+        [
+          4.0,
+          2.0
+        ],
+        [
+          8.0,
+          2.0
+        ]
+      ]
+    }
+  ],
+  "observed_events": [
+    {
+      "name": "two_type_A_needed",
+      "kind": "task_requirements",
+      "after_steps": 1,
+      "time": 2.0
+    }
+  ],
+  "local_requests": [],
+  "time": 54.47213595499958,
+  "global_state": "s2",
+  "success_definition": "All arrived local requests completed within the finite horizon, and a valid global accepting suffix remains. Infinite physical execution was not simulated.",
+  "algorithm": "PDTS_IPDTS_python",
+  "scenario": "requirement_change",
+  "input": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/baselines/pdts_ipdts/requirement_change.json",
+  "input_sha256": "d676cf4338473b74ec697ee7d9dde50b232ef382c38733cda49806be56e02c10",
+  "wall_seconds": 0.0004938749999999908,
+  "implementation": "Paper-based Python reconstruction; no upstream source available",
+  "execution_model": "ATS_automata_straight_line",
+  "common_pddl_adapter": false
+}

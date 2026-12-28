@@ -1,0 +1,36 @@
+{
+  "algorithm": "MRTA-native-common-input",
+  "scenario": "interrupt_restart",
+  "input_sha256": {
+    "scenario": "c11df10111a152b9609051d74e0419e7210e52a1885aec79dbae7cf2caaa8429"
+  },
+  "inputs": {
+    "scenario": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/baselines/interrupt_restart.json"
+  },
+  "support": "unsupported",
+  "reasons": [
+    "MRTA adapter does not encode exogenous events or whole-shift monitoring",
+    "cook: requires positive duration, end-only effects, no interrupt/release",
+    "cook: dynamic or initially-unsatisfied conditions require symbolic planning",
+    "cook: requires positive end effects and a mandatory goal contribution",
+    "place_knife: requires positive duration, end-only effects, no interrupt/release",
+    "place_knife: dynamic or initially-unsatisfied conditions require symbolic planning",
+    "place_knife: requires positive end effects and a mandatory goal contribution",
+    "serve: requires positive duration, end-only effects, no interrupt/release",
+    "serve: dynamic or initially-unsatisfied conditions require symbolic planning",
+    "serve: requires positive end effects and a mandatory goal contribution",
+    "MRTA adapter supports either no resources or one shared exclusive resource"
+  ],
+  "status": "unsupported",
+  "success": null,
+  "failure": "",
+  "time": null,
+  "decisions": 0,
+  "interruptions": 0,
+  "search_seconds": 0.0,
+  "execution_model": "input-validation-only",
+  "observation_model": "fully-observed",
+  "duration_model": "fixed",
+  "seed": 0,
+  "baseline": "mrta"
+}

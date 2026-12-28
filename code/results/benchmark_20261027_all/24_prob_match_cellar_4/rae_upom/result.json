@@ -1,0 +1,413 @@
+{
+  "algorithm": "RAE-UPOM-temporal-adaptation",
+  "scenario": "instance-24_prob_match_cellar_4",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+    "problem": "df7996bd3e2487b1bf11bc4577a1d7afaf968b844d8787fecb817f1ebea2997b",
+    "config": "ff6066e94b5c993bad2487522be445d2c004cb02601a48191b3377b6e128ba19"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": false,
+  "time": 10.0,
+  "failure": "goal_deadline:mended f3",
+  "goals": [
+    {
+      "name": "mended f0",
+      "conditions": [
+        [
+          "mended f0",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    },
+    {
+      "name": "mended f1",
+      "conditions": [
+        [
+          "mended f1",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    },
+    {
+      "name": "mended f2",
+      "conditions": [
+        [
+          "mended f2",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    },
+    {
+      "name": "mended f3",
+      "conditions": [
+        [
+          "mended f3",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    }
+  ],
+  "facts": [
+    "handfree m0",
+    "handfree m1",
+    "handfree m2",
+    "handfree m3",
+    "unused m0",
+    "unused m1",
+    "unused m2",
+    "unused m3"
+  ],
+  "decisions": 10,
+  "interruptions": 0,
+  "search_seconds": 0.09070550199999161,
+  "trace": [
+    {
+      "step": 0,
+      "time_before": 0.0,
+      "time_after": 1.0,
+      "choice": "wait",
+      "search_seconds": 0.009992875000023105,
+      "statistics": {
+        "iterations": 200,
+        "refinements": 9,
+        "retries": 4,
+        "last_method": "auto:mission",
+        "method_contexts": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m0",
+        "handfree m1",
+        "handfree m2",
+        "handfree m3",
+        "unused m0",
+        "unused m1",
+        "unused m2",
+        "unused m3"
+      ],
+      "running": [],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 1,
+      "time_before": 1.0,
+      "time_after": 2.0,
+      "choice": "wait",
+      "search_seconds": 0.009865333999982795,
+      "statistics": {
+        "iterations": 200,
+        "refinements": 8,
+        "retries": 8,
+        "last_method": "auto:mission",
+        "method_contexts": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m0",
+        "handfree m1",
+        "handfree m2",
+        "handfree m3",
+        "unused m0",
+        "unused m1",
+        "unused m2",
+        "unused m3"
+      ],
+      "running": [],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 2,
+      "time_before": 2.0,
+      "time_after": 3.0,
+      "choice": "wait",
+      "search_seconds": 0.009768457999996372,
+      "statistics": {
+        "iterations": 200,
+        "refinements": 8,
+        "retries": 12,
+        "last_method": "auto:mission",
+        "method_contexts": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m0",
+        "handfree m1",
+        "handfree m2",
+        "handfree m3",
+        "unused m0",
+        "unused m1",
+        "unused m2",
+        "unused m3"
+      ],
+      "running": [],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 3,
+      "time_before": 3.0,
+      "time_after": 4.0,
+      "choice": "wait",
+      "search_seconds": 0.009873959000003651,
+      "statistics": {
+        "iterations": 200,
+        "refinements": 8,
+        "retries": 16,
+        "last_method": "auto:mission",
+        "method_contexts": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m0",
+        "handfree m1",
+        "handfree m2",
+        "handfree m3",
+        "unused m0",
+        "unused m1",
+        "unused m2",
+        "unused m3"
+      ],
+      "running": [],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 4,
+      "time_before": 4.0,
+      "time_after": 5.0,
+      "choice": "wait",
+      "search_seconds": 0.009885666999991827,
+      "statistics": {
+        "iterations": 200,
+        "refinements": 8,
+        "retries": 20,
+        "last_method": "auto:mission",
+        "method_contexts": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m0",
+        "handfree m1",
+        "handfree m2",
+        "handfree m3",
+        "unused m0",
+        "unused m1",
+        "unused m2",
+        "unused m3"
+      ],
+      "running": [],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 5,
+      "time_before": 5.0,
+      "time_after": 6.0,
+      "choice": "wait",
+      "search_seconds": 0.009450750000041808,
+      "statistics": {
+        "iterations": 200,
+        "refinements": 8,
+        "retries": 24,
+        "last_method": "auto:mission",
+        "method_contexts": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m0",
+        "handfree m1",
+        "handfree m2",
+        "handfree m3",
+        "unused m0",
+        "unused m1",
+        "unused m2",
+        "unused m3"
+      ],
+      "running": [],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 6,
+      "time_before": 6.0,
+      "time_after": 7.0,
+      "choice": "wait",
+      "search_seconds": 0.008541583999999602,
+      "statistics": {
+        "iterations": 200,
+        "refinements": 8,
+        "retries": 28,
+        "last_method": "auto:mission",
+        "method_contexts": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m0",
+        "handfree m1",
+        "handfree m2",
+        "handfree m3",
+        "unused m0",
+        "unused m1",
+        "unused m2",
+        "unused m3"
+      ],
+      "running": [],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 7,
+      "time_before": 7.0,
+      "time_after": 8.0,
+      "choice": "wait",
+      "search_seconds": 0.008546832999968501,
+      "statistics": {
+        "iterations": 200,
+        "refinements": 8,
+        "retries": 32,
+        "last_method": "auto:mission",
+        "method_contexts": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m0",
+        "handfree m1",
+        "handfree m2",
+        "handfree m3",
+        "unused m0",
+        "unused m1",
+        "unused m2",
+        "unused m3"
+      ],
+      "running": [],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 8,
+      "time_before": 8.0,
+      "time_after": 9.0,
+      "choice": "wait",
+      "search_seconds": 0.008513875000005555,
+      "statistics": {
+        "iterations": 200,
+        "refinements": 8,
+        "retries": 36,
+        "last_method": "auto:mission",
+        "method_contexts": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m0",
+        "handfree m1",
+        "handfree m2",
+        "handfree m3",
+        "unused m0",
+        "unused m1",
+        "unused m2",
+        "unused m3"
+      ],
+      "running": [],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 9,
+      "time_before": 9.0,
+      "time_after": 10.0,
+      "choice": "wait",
+      "search_seconds": 0.006266166999978395,
+      "statistics": {
+        "iterations": 200,
+        "refinements": 8,
+        "retries": 40,
+        "last_method": "auto:mission",
+        "method_contexts": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m0",
+        "handfree m1",
+        "handfree m2",
+        "handfree m3",
+        "unused m0",
+        "unused m1",
+        "unused m2",
+        "unused m3"
+      ],
+      "running": [],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3"
+      ],
+      "failure": "goal_deadline:mended f3"
+    }
+  ]
+}

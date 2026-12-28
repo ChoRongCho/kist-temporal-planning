@@ -1,0 +1,764 @@
+{
+  "format": "tp-mcts-extensions-2",
+  "deadline": 15,
+  "experiment": {
+    "search_times": [
+      1,
+      10
+    ],
+    "search_depth": 30,
+    "runs": 100,
+    "exploration_constant": 10
+  },
+  "groundings": [
+    {
+      "action": "rest",
+      "arguments": [],
+      "name": "rest"
+    },
+    {
+      "action": "place_rock",
+      "arguments": [
+        "bad"
+      ],
+      "name": "place_rock_bad"
+    },
+    {
+      "action": "place_rock",
+      "arguments": [
+        "good"
+      ],
+      "name": "place_rock_good"
+    },
+    {
+      "action": "search",
+      "arguments": [],
+      "name": "search"
+    },
+    {
+      "action": "push_car",
+      "arguments": [],
+      "name": "push_car"
+    },
+    {
+      "action": "push_gas",
+      "arguments": [],
+      "name": "push_gas"
+    },
+    {
+      "action": "push_car_gas",
+      "arguments": [],
+      "name": "push_car_gas"
+    }
+  ],
+  "actions": {
+    "place_rock_bad": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "tired"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.4,
+                  "effects": [
+                    {
+                      "atom": [
+                        "tired"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.6,
+                  "effects": [
+                    {
+                      "atom": [
+                        "tired"
+                      ],
+                      "value": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "place_rock_good": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "tired"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.4,
+                  "effects": [
+                    {
+                      "atom": [
+                        "tired"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.6,
+                  "effects": [
+                    {
+                      "atom": [
+                        "tired"
+                      ],
+                      "value": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "search": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "got_rock",
+              "bad"
+            ],
+            [
+              "got_rock",
+              "good"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.1,
+                  "effects": [
+                    {
+                      "atom": [
+                        "got_rock",
+                        "bad"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.9,
+                  "effects": [
+                    {
+                      "atom": [
+                        "got_rock",
+                        "good"
+                      ],
+                      "value": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "push_car": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "car_out"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [
+                {
+                  "atom": [
+                    "car_out"
+                  ],
+                  "value": false
+                },
+                {
+                  "atom": [
+                    "rock_under_car",
+                    "bad"
+                  ],
+                  "value": false
+                },
+                {
+                  "atom": [
+                    "rock_under_car",
+                    "good"
+                  ],
+                  "value": false
+                }
+              ],
+              "outcomes": [
+                {
+                  "probability": 0.1,
+                  "effects": [
+                    {
+                      "atom": [
+                        "car_out"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.9,
+                  "effects": []
+                }
+              ]
+            },
+            {
+              "when": [
+                {
+                  "atom": [
+                    "car_out"
+                  ],
+                  "value": false
+                },
+                {
+                  "atom": [
+                    "rock_under_car",
+                    "bad"
+                  ],
+                  "value": false
+                },
+                {
+                  "atom": [
+                    "rock_under_car",
+                    "good"
+                  ],
+                  "value": true
+                }
+              ],
+              "outcomes": [
+                {
+                  "probability": 0.48,
+                  "effects": [
+                    {
+                      "atom": [
+                        "car_out"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.52,
+                  "effects": []
+                }
+              ]
+            },
+            {
+              "when": [
+                {
+                  "atom": [
+                    "car_out"
+                  ],
+                  "value": false
+                },
+                {
+                  "atom": [
+                    "rock_under_car",
+                    "bad"
+                  ],
+                  "value": true
+                }
+              ],
+              "outcomes": [
+                {
+                  "probability": 0.3,
+                  "effects": [
+                    {
+                      "atom": [
+                        "car_out"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.7,
+                  "effects": []
+                }
+              ]
+            },
+            {
+              "when": [
+                {
+                  "atom": [
+                    "car_out"
+                  ],
+                  "value": true
+                }
+              ],
+              "outcomes": [
+                {
+                  "probability": 1,
+                  "effects": [
+                    {
+                      "atom": [
+                        "car_out"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fluents": [
+            [
+              "tired"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.4,
+                  "effects": [
+                    {
+                      "atom": [
+                        "tired"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.6,
+                  "effects": [
+                    {
+                      "atom": [
+                        "tired"
+                      ],
+                      "value": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "push_gas": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "car_out"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [
+                {
+                  "atom": [
+                    "car_out"
+                  ],
+                  "value": false
+                },
+                {
+                  "atom": [
+                    "rock_under_car",
+                    "bad"
+                  ],
+                  "value": false
+                },
+                {
+                  "atom": [
+                    "rock_under_car",
+                    "good"
+                  ],
+                  "value": false
+                }
+              ],
+              "outcomes": [
+                {
+                  "probability": 0.1,
+                  "effects": [
+                    {
+                      "atom": [
+                        "car_out"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.9,
+                  "effects": []
+                }
+              ]
+            },
+            {
+              "when": [
+                {
+                  "atom": [
+                    "car_out"
+                  ],
+                  "value": false
+                },
+                {
+                  "atom": [
+                    "rock_under_car",
+                    "bad"
+                  ],
+                  "value": false
+                },
+                {
+                  "atom": [
+                    "rock_under_car",
+                    "good"
+                  ],
+                  "value": true
+                }
+              ],
+              "outcomes": [
+                {
+                  "probability": 0.4,
+                  "effects": [
+                    {
+                      "atom": [
+                        "car_out"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.6,
+                  "effects": []
+                }
+              ]
+            },
+            {
+              "when": [
+                {
+                  "atom": [
+                    "car_out"
+                  ],
+                  "value": false
+                },
+                {
+                  "atom": [
+                    "rock_under_car",
+                    "bad"
+                  ],
+                  "value": true
+                }
+              ],
+              "outcomes": [
+                {
+                  "probability": 0.2,
+                  "effects": [
+                    {
+                      "atom": [
+                        "car_out"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.8,
+                  "effects": []
+                }
+              ]
+            },
+            {
+              "when": [
+                {
+                  "atom": [
+                    "car_out"
+                  ],
+                  "value": true
+                }
+              ],
+              "outcomes": [
+                {
+                  "probability": 1,
+                  "effects": [
+                    {
+                      "atom": [
+                        "car_out"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "push_car_gas": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "car_out"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [
+                {
+                  "atom": [
+                    "car_out"
+                  ],
+                  "value": false
+                },
+                {
+                  "atom": [
+                    "rock_under_car",
+                    "bad"
+                  ],
+                  "value": false
+                },
+                {
+                  "atom": [
+                    "rock_under_car",
+                    "good"
+                  ],
+                  "value": false
+                }
+              ],
+              "outcomes": [
+                {
+                  "probability": 0.2,
+                  "effects": [
+                    {
+                      "atom": [
+                        "car_out"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.8,
+                  "effects": []
+                }
+              ]
+            },
+            {
+              "when": [
+                {
+                  "atom": [
+                    "car_out"
+                  ],
+                  "value": false
+                },
+                {
+                  "atom": [
+                    "rock_under_car",
+                    "bad"
+                  ],
+                  "value": false
+                },
+                {
+                  "atom": [
+                    "rock_under_car",
+                    "good"
+                  ],
+                  "value": true
+                }
+              ],
+              "outcomes": [
+                {
+                  "probability": 0.9,
+                  "effects": [
+                    {
+                      "atom": [
+                        "car_out"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.09999999999999998,
+                  "effects": []
+                }
+              ]
+            },
+            {
+              "when": [
+                {
+                  "atom": [
+                    "car_out"
+                  ],
+                  "value": false
+                },
+                {
+                  "atom": [
+                    "rock_under_car",
+                    "bad"
+                  ],
+                  "value": true
+                }
+              ],
+              "outcomes": [
+                {
+                  "probability": 0.4,
+                  "effects": [
+                    {
+                      "atom": [
+                        "car_out"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.6,
+                  "effects": []
+                }
+              ]
+            },
+            {
+              "when": [
+                {
+                  "atom": [
+                    "car_out"
+                  ],
+                  "value": true
+                }
+              ],
+              "outcomes": [
+                {
+                  "probability": 1,
+                  "effects": [
+                    {
+                      "atom": [
+                        "car_out"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fluents": [
+            [
+              "tired"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.4,
+                  "effects": [
+                    {
+                      "atom": [
+                        "tired"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.6,
+                  "effects": [
+                    {
+                      "atom": [
+                        "tired"
+                      ],
+                      "value": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "types": {
+      "Car": "type-car",
+      "GasPedal": "type-gaspedal",
+      "Rock": "type-rock",
+      "BodyPart": "type-bodypart"
+    },
+    "objects": {
+      "car": "car",
+      "gasPedal": "gaspedal",
+      "bad": "bad",
+      "good": "good",
+      "hands": "hands",
+      "legs": "legs"
+    },
+    "fluents": {
+      "car_out": "car_out",
+      "tired": "tired",
+      "got_rock": "got_rock",
+      "free": "free",
+      "rock_under_car": "rock_under_car",
+      "gas_pressed": "gas_pressed"
+    },
+    "templates": {
+      "rest": "rest",
+      "place_rock": "place_rock",
+      "search": "search",
+      "push_car": "push_car",
+      "push_gas": "push_gas",
+      "push_car_gas": "push_car_gas"
+    },
+    "actions": {
+      "rest": "rest",
+      "place_rock_bad": "place_rock_bad",
+      "place_rock_good": "place_rock_good",
+      "search": "search",
+      "push_car": "push_car",
+      "push_gas": "push_gas",
+      "push_car_gas": "push_car_gas"
+    }
+  }
+}

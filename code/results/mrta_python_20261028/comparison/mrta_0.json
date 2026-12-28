@@ -1,0 +1,382 @@
+{
+  "algorithm": "MRTA-Python-v9",
+  "scenario": "common-independent-two-jobs",
+  "input_sha256": {
+    "domain": "269be06c42e904806d84b5ac0397caf52f4f53d6cbd957f50c0aa69576538747",
+    "problem": "044dba5b27688bce6d98ed4366ad7f3d424b5ddb7e3269acf690b6a026371c7b",
+    "config": "e96bf6f71bfc4decb7dcfee55404acb36ecd5dac338b3c98ed20eb02ad49b085"
+  },
+  "inputs": {
+    "domain": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/baselines/common_independent/domain.pddl",
+    "problem": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/baselines/common_independent/problem.pddl",
+    "config": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/baselines/common_independent/config.json"
+  },
+  "support": "supported",
+  "reasons": [],
+  "status": "success",
+  "success": true,
+  "failure": "",
+  "time": 3.0,
+  "decisions": 2,
+  "interruptions": 0,
+  "search_seconds": 0.005941874999999999,
+  "execution_model": "mrta-python-independent-jobs",
+  "observation_model": "fully-observed",
+  "duration_model": "fixed",
+  "seed": 0,
+  "baseline": "mrta",
+  "source_repository": "https://github.com/multirobot-use/mrta_heuristic_planner",
+  "source_commit": "c69509e8d2370f55824519dda0a13252e1817415",
+  "implementation": "Python interpretation of pinned MATLAB source",
+  "runtime": "Python standard library",
+  "adaptation": true,
+  "upstream_numerical_equivalence_verified": false,
+  "stochastic_effects_supported": false,
+  "valid": true,
+  "violations": [],
+  "schedule": [
+    {
+      "robot": "resource_0",
+      "robot_index": 1,
+      "slot": 1,
+      "task": "job-a",
+      "task_index": 2,
+      "start": 0.0,
+      "end": 2.0,
+      "travel": 0.0,
+      "waiting": 0.0,
+      "duration": 2.0,
+      "delay": 0,
+      "battery_used": 2.0
+    },
+    {
+      "robot": "resource_1",
+      "robot_index": 2,
+      "slot": 1,
+      "task": "job-b",
+      "task_index": 3,
+      "start": 0.0,
+      "end": 3.0,
+      "travel": 0.0,
+      "waiting": 0.0,
+      "duration": 3.0,
+      "delay": 0,
+      "battery_used": 3.0
+    }
+  ],
+  "makespan": 3.0,
+  "native": {
+    "agents": [
+      {
+        "name": "resource_0",
+        "type": 1,
+        "Ft": 120.0,
+        "Ft_0": 0.0,
+        "ts": 1.0,
+        "P0": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Ft_saf": 0.0,
+        "queue": [
+          0,
+          2
+        ],
+        "Td_s": [
+          0.0
+        ],
+        "Tw_s": [
+          0.0
+        ],
+        "Te_s": [
+          2.0
+        ],
+        "tfin_s": [
+          0.0,
+          2.0
+        ],
+        "ac_Ft_s": [
+          0.0,
+          2.0
+        ],
+        "coordination_point": 0
+      },
+      {
+        "name": "resource_1",
+        "type": 1,
+        "Ft": 120.0,
+        "Ft_0": 0.0,
+        "ts": 1.0,
+        "P0": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Ft_saf": 0.0,
+        "queue": [
+          0,
+          3
+        ],
+        "Td_s": [
+          0.0
+        ],
+        "Tw_s": [
+          0.0
+        ],
+        "Te_s": [
+          3.0
+        ],
+        "tfin_s": [
+          0.0,
+          3.0
+        ],
+        "ac_Ft_s": [
+          0.0,
+          3.0
+        ],
+        "coordination_point": 0
+      }
+    ],
+    "tasks": [
+      {
+        "name": "t_R",
+        "Hr": [
+          1
+        ],
+        "Te": 1.0,
+        "tmax": 0.0,
+        "N": 0,
+        "N_hardness": 0,
+        "Relayability": 0,
+        "Fragmentability": 0,
+        "Fl": 0,
+        "wp": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "nr": 0,
+        "nc": 2,
+        "ex": 2,
+        "cf": 1,
+        "nf": 1,
+        "f": 0,
+        "na": 0
+      },
+      {
+        "name": "job-a",
+        "Hr": [
+          1
+        ],
+        "Te": 2.0,
+        "tmax": 6.0,
+        "N": 1,
+        "N_hardness": 1,
+        "Relayability": 0,
+        "Fragmentability": 0,
+        "Fl": 0,
+        "wp": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "nr": 1,
+        "na": 1,
+        "nc": 2,
+        "ex": 1,
+        "cf": 1,
+        "nf": 1,
+        "f": 59
+      },
+      {
+        "name": "job-b",
+        "Hr": [
+          1
+        ],
+        "Te": 3.0,
+        "tmax": 6.0,
+        "N": 1,
+        "N_hardness": 1,
+        "Relayability": 0,
+        "Fragmentability": 0,
+        "Fl": 0,
+        "wp": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "nr": 1,
+        "na": 1,
+        "nc": 2,
+        "ex": 1,
+        "cf": 1,
+        "nf": 1,
+        "f": 39
+      }
+    ],
+    "synchronizations": [],
+    "relays": [],
+    "allocation_order": [
+      2,
+      3
+    ],
+    "status": "planned",
+    "runtime": "Python standard library",
+    "implementation": "Source-interpreted Python MRTA; not MATLAB execution",
+    "planning_seconds": 0.0002400829999999951,
+    "initial_agents": [
+      {
+        "name": "resource_0",
+        "type": 1,
+        "Ft": 120.0,
+        "Ft_0": 0.0,
+        "ts": 1.0,
+        "P0": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Ft_saf": 0.0,
+        "queue": [
+          0,
+          2
+        ],
+        "Td_s": [
+          0.0
+        ],
+        "Tw_s": [
+          0.0
+        ],
+        "Te_s": [
+          2.0
+        ],
+        "tfin_s": [
+          0.0,
+          2.0
+        ],
+        "ac_Ft_s": [
+          0.0,
+          2.0
+        ],
+        "coordination_point": 0
+      },
+      {
+        "name": "resource_1",
+        "type": 1,
+        "Ft": 120.0,
+        "Ft_0": 0.0,
+        "ts": 1.0,
+        "P0": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Ft_saf": 0.0,
+        "queue": [
+          0,
+          3
+        ],
+        "Td_s": [
+          0.0
+        ],
+        "Tw_s": [
+          0.0
+        ],
+        "Te_s": [
+          3.0
+        ],
+        "tfin_s": [
+          0.0,
+          3.0
+        ],
+        "ac_Ft_s": [
+          0.0,
+          3.0
+        ],
+        "coordination_point": 0
+      }
+    ],
+    "initial_tasks": [
+      {
+        "name": "t_R",
+        "Hr": [
+          1
+        ],
+        "Te": 1.0,
+        "tmax": 0.0,
+        "N": 0,
+        "N_hardness": 0,
+        "Relayability": 0,
+        "Fragmentability": 0,
+        "Fl": 0,
+        "wp": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "nr": 0,
+        "nc": 2,
+        "ex": 2,
+        "cf": 1,
+        "nf": 1,
+        "f": 0,
+        "na": 0
+      },
+      {
+        "name": "job-a",
+        "Hr": [
+          1
+        ],
+        "Te": 2.0,
+        "tmax": 6.0,
+        "N": 1,
+        "N_hardness": 1,
+        "Relayability": 0,
+        "Fragmentability": 0,
+        "Fl": 0,
+        "wp": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "nr": 1,
+        "na": 1,
+        "nc": 2,
+        "ex": 1,
+        "cf": 1,
+        "nf": 1,
+        "f": 59
+      },
+      {
+        "name": "job-b",
+        "Hr": [
+          1
+        ],
+        "Te": 3.0,
+        "tmax": 6.0,
+        "N": 1,
+        "N_hardness": 1,
+        "Relayability": 0,
+        "Fragmentability": 0,
+        "Fl": 0,
+        "wp": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "nr": 1,
+        "na": 1,
+        "nc": 2,
+        "ex": 1,
+        "cf": 1,
+        "nf": 1,
+        "f": 39
+      }
+    ],
+    "repairs": []
+  },
+  "repairs": [],
+  "common_model_verified": true,
+  "wall_seconds": 0.062284791
+}

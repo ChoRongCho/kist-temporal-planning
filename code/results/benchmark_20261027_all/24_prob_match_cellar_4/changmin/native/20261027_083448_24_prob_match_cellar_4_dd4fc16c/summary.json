@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "run_id": "20261027_083448_24_prob_match_cellar_4_dd4fc16c",
+  "started_at": "2026-10-27T08:34:48.199556+09:00",
+  "status": "succeeded",
+  "success": true,
+  "makespan": 4,
+  "search_decisions": 12,
+  "executed_events": 12,
+  "search_totals": {
+    "iterations": 716,
+    "simulated_transitions": 1566,
+    "heuristic_evaluations": 576,
+    "heuristic_seconds": 0.6149967030003722,
+    "heuristic_values_recorded": 576,
+    "heuristic_value_sum": 438.05240161590166,
+    "state_nodes_created": 588,
+    "action_nodes_created": 3933,
+    "stn_checks": 3933,
+    "temporal_prunes": 825,
+    "search_seconds": 1.214522127999885,
+    "heuristic_value_mean": 0.7605076416942738
+  },
+  "max_search_depth": 4,
+  "wall_seconds": 1.296885083999996,
+  "final_state": {
+    "plan_time": 4,
+    "state_true": [
+      "handfree(m0)",
+      "handfree(m1)",
+      "handfree(m2)",
+      "handfree(m3)",
+      "inExecution(start-light_match_m0)",
+      "inExecution(start-light_match_m1)",
+      "inExecution(start-light_match_m2)",
+      "inExecution(start-light_match_m3)",
+      "light(m0)",
+      "light(m1)",
+      "light(m2)",
+      "light(m3)",
+      "mended(f0)",
+      "mended(f1)",
+      "mended(f2)",
+      "mended(f3)"
+    ],
+    "goals_satisfied": [
+      "mended(f0)",
+      "mended(f1)",
+      "mended(f2)",
+      "mended(f3)"
+    ],
+    "goals_remaining": [],
+    "pending_ends": {
+      "end_light_match_m2": 5,
+      "end_light_match_m1": 5,
+      "end_light_match_m3": 5,
+      "end_light_match_m0": 7
+    },
+    "stn_nodes": 18,
+    "stn_constraints": "END PLAN - START PLAN <= 10\nSTART PLAN - END ACTION end_mend_fuse_m1_f2 <= -4\nSTART PLAN - END ACTION end_mend_fuse_m3_f1 <= -4\nSTART PLAN - END ACTION end_mend_fuse_m2_f0 <= -2\nSTART PLAN - START ACTION start_mend_fuse_m1_f2 <= -2\nSTART PLAN - START ACTION start_mend_fuse_m3_f1 <= -2\nSTART PLAN - START ACTION start_light_match_m0 <= -2\nSTART PLAN - END ACTION end_mend_fuse_m3_f3 <= -2\nSTART PLAN - START ACTION start_mend_fuse_m3_f3 <= 0\nSTART PLAN - START ACTION start_light_match_m3 <= 0\nSTART PLAN - START ACTION start_light_match_m1 <= 0\nSTART PLAN - START ACTION start_mend_fuse_m2_f0 <= 0\nSTART PLAN - START ACTION start_light_match_m2 <= 0\nSTART ACTION start_light_match_m2 - START ACTION start_mend_fuse_m2_f0 <= 0\nSTART ACTION start_light_match_m2 - END ACTION end_light_match_m2 <= -5\nSTART ACTION start_light_match_m2 - START PLAN <= 0\nEND ACTION end_light_match_m2 - START ACTION start_light_match_m2 <= 5\nSTART ACTION start_mend_fuse_m2_f0 - START ACTION start_light_match_m1 <= 0\nSTART ACTION start_mend_fuse_m2_f0 - END ACTION end_light_match_m2 <= 0\nSTART ACTION start_mend_fuse_m2_f0 - END ACTION end_mend_fuse_m2_f0 <= -2\nSTART ACTION start_mend_fuse_m2_f0 - START PLAN <= 0\nEND ACTION end_mend_fuse_m2_f0 - START ACTION start_mend_fuse_m2_f0 <= 2\nEND ACTION end_mend_fuse_m2_f0 - END ACTION end_light_match_m2 <= 0\nEND ACTION end_mend_fuse_m2_f0 - END ACTION end_light_match_m1 <= 0\nEND ACTION end_mend_fuse_m2_f0 - END ACTION end_light_match_m3 <= 0\nEND ACTION end_mend_fuse_m2_f0 - END ACTION end_light_match_m0 <= 0\nEND ACTION end_mend_fuse_m2_f0 - END ACTION end_mend_fuse_m3_f1 <= 0\nEND ACTION end_mend_fuse_m2_f0 - END ACTION end_mend_fuse_m1_f2 <= 0\nEND ACTION end_mend_fuse_m2_f0 - START PLAN <= 2\nSTART ACTION start_light_match_m1 - START ACTION start_light_match_m3 <= 0\nSTART ACTION start_light_match_m1 - END ACTION end_light_match_m2 <= 0\nSTART ACTION start_light_match_m1 - END ACTION end_mend_fuse_m2_f0 <= 0\nSTART ACTION start_light_match_m1 - END ACTION end_light_match_m1 <= -5\nSTART ACTION start_light_match_m1 - START PLAN <= 0\nEND ACTION end_light_match_m1 - START ACTION start_light_match_m1 <= 5\nSTART ACTION start_light_match_m3 - START ACTION start_mend_fuse_m3_f3 <= 0\nSTART ACTION start_light_match_m3 - END ACTION end_light_match_m2 <= 0\nSTART ACTION start_light_match_m3 - END ACTION end_mend_fuse_m2_f0 <= 0\nSTART ACTION start_light_match_m3 - END ACTION end_light_match_m1 <= 0\nSTART ACTION start_light_match_m3 - END ACTION end_light_match_m3 <= -5\nSTART ACTION start_light_match_m3 - START PLAN <= 0\nEND ACTION end_light_match_m3 - START ACTION start_light_match_m3 <= 5\nSTART ACTION start_mend_fuse_m3_f3 - START PLAN <= 0\nSTART ACTION start_mend_fuse_m3_f3 - END ACTION end_mend_fuse_m3_f3 <= -2\nSTART ACTION start_mend_fuse_m3_f3 - END ACTION end_light_match_m3 <= 0\nSTART ACTION start_mend_fuse_m3_f3 - END ACTION end_light_match_m1 <= 0\nSTART ACTION start_mend_fuse_m3_f3 - END ACTION end_mend_fuse_m2_f0 <= 0\nSTART ACTION start_mend_fuse_m3_f3 - END ACTION end_light_match_m2 <= 0\nSTART ACTION start_mend_fuse_m3_f3 - END PLAN <= 0\nEND ACTION end_mend_fuse_m3_f3 - START ACTION start_light_match_m0 <= 0\nEND ACTION end_mend_fuse_m3_f3 - START ACTION start_mend_fuse_m3_f3 <= 2\nEND ACTION end_mend_fuse_m3_f3 - END ACTION end_light_match_m2 <= 0\nEND ACTION end_mend_fuse_m3_f3 - END ACTION end_mend_fuse_m2_f0 <= 0\nEND ACTION end_mend_fuse_m3_f3 - END ACTION end_light_match_m1 <= 0\nEND ACTION end_mend_fuse_m3_f3 - END ACTION end_light_match_m3 <= 0\nEND ACTION end_mend_fuse_m3_f3 - START PLAN <= 2\nSTART ACTION start_light_match_m0 - START ACTION start_mend_fuse_m3_f1 <= 0\nSTART ACTION start_light_match_m0 - END ACTION end_light_match_m2 <= 0\nSTART ACTION start_light_match_m0 - END ACTION end_mend_fuse_m2_f0 <= 0\nSTART ACTION start_light_match_m0 - END ACTION end_light_match_m1 <= 0\nSTART ACTION start_light_match_m0 - END ACTION end_light_match_m3 <= 0\nSTART ACTION start_light_match_m0 - END ACTION end_light_match_m0 <= -5\nSTART ACTION start_light_match_m0 - START PLAN <= 2\nEND ACTION end_light_match_m0 - START ACTION start_light_match_m0 <= 5\nSTART ACTION start_mend_fuse_m3_f1 - START ACTION start_mend_fuse_m1_f2 <= 0\nSTART ACTION start_mend_fuse_m3_f1 - END ACTION end_light_match_m2 <= 0\nSTART ACTION start_mend_fuse_m3_f1 - END ACTION end_mend_fuse_m2_f0 <= 0\nSTART ACTION start_mend_fuse_m3_f1 - END ACTION end_light_match_m1 <= 0\nSTART ACTION start_mend_fuse_m3_f1 - END ACTION end_light_match_m3 <= 0\nSTART ACTION start_mend_fuse_m3_f1 - END ACTION end_light_match_m0 <= 0\nSTART ACTION start_mend_fuse_m3_f1 - END ACTION end_mend_fuse_m3_f1 <= -2\nSTART ACTION start_mend_fuse_m3_f1 - START PLAN <= 2\nEND ACTION end_mend_fuse_m3_f1 - START ACTION start_mend_fuse_m3_f1 <= 2\nEND ACTION end_mend_fuse_m3_f1 - END ACTION end_light_match_m2 <= 0\nEND ACTION end_mend_fuse_m3_f1 - END ACTION end_light_match_m1 <= 0\nEND ACTION end_mend_fuse_m3_f1 - END ACTION end_light_match_m3 <= 0\nEND ACTION end_mend_fuse_m3_f1 - END ACTION end_light_match_m0 <= 0\nEND ACTION end_mend_fuse_m3_f1 - END ACTION end_mend_fuse_m1_f2 <= 0\nEND ACTION end_mend_fuse_m3_f1 - START PLAN <= 4\nSTART ACTION start_mend_fuse_m1_f2 - END ACTION end_light_match_m2 <= 0\nSTART ACTION start_mend_fuse_m1_f2 - END ACTION end_mend_fuse_m2_f0 <= 0\nSTART ACTION start_mend_fuse_m1_f2 - END ACTION end_light_match_m1 <= 0\nSTART ACTION start_mend_fuse_m1_f2 - END ACTION end_light_match_m3 <= 0\nSTART ACTION start_mend_fuse_m1_f2 - END ACTION end_light_match_m0 <= 0\nSTART ACTION start_mend_fuse_m1_f2 - END ACTION end_mend_fuse_m3_f1 <= 0\nSTART ACTION start_mend_fuse_m1_f2 - END ACTION end_mend_fuse_m1_f2 <= -2\nSTART ACTION start_mend_fuse_m1_f2 - START PLAN <= 2\nEND ACTION end_mend_fuse_m1_f2 - START PLAN <= 4\nEND ACTION end_mend_fuse_m1_f2 - END ACTION end_light_match_m0 <= 0\nEND ACTION end_mend_fuse_m1_f2 - END ACTION end_light_match_m3 <= 0\nEND ACTION end_mend_fuse_m1_f2 - END ACTION end_light_match_m1 <= 0\nEND ACTION end_mend_fuse_m1_f2 - END ACTION end_light_match_m2 <= 0\nEND ACTION end_mend_fuse_m1_f2 - END PLAN <= 0\nEND ACTION end_mend_fuse_m1_f2 - START ACTION start_mend_fuse_m1_f2 <= 2"
+  },
+  "reason": "goal_reached",
+  "finished_at": "2026-10-27T08:34:49.496448+09:00"
+}

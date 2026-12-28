@@ -1,0 +1,211 @@
+{
+  "algorithm": "HOPS-temporal-adaptation",
+  "scenario": "common-independent-two-jobs",
+  "input_sha256": {
+    "domain": "269be06c42e904806d84b5ac0397caf52f4f53d6cbd957f50c0aa69576538747",
+    "problem": "044dba5b27688bce6d98ed4366ad7f3d424b5ddb7e3269acf690b6a026371c7b",
+    "config": "e96bf6f71bfc4decb7dcfee55404acb36ecd5dac338b3c98ed20eb02ad49b085"
+  },
+  "inputs": {
+    "domain": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/baselines/common_independent/domain.pddl",
+    "problem": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/baselines/common_independent/problem.pddl",
+    "config": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/baselines/common_independent/config.json"
+  },
+  "support": "supported",
+  "reasons": [],
+  "status": "success",
+  "success": true,
+  "failure": "",
+  "time": 3.0,
+  "decisions": 5,
+  "interruptions": 0,
+  "search_seconds": 0.0003151240000000069,
+  "execution_model": "explicit-event",
+  "observation_model": "fully-observed",
+  "duration_model": "fixed",
+  "seed": 0,
+  "trace": [
+    {
+      "step": 0,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:job-a",
+      "search_seconds": 0.0002632080000000009,
+      "statistics": {
+        "replans": 1,
+        "expanded": 6,
+        "cache_hit": false,
+        "compiled_groups": 0,
+        "plan_length": 5
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "job-a",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "a-done",
+        "b-done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 1,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:job-b",
+      "search_seconds": 1.2333000000003258e-05,
+      "statistics": {
+        "replans": 1,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "job-a",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "job-b",
+          "started": 0.0,
+          "due": 3.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "a-done",
+        "b-done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 2,
+      "time_before": 0.0,
+      "time_after": 1.0,
+      "choice": "wait",
+      "search_seconds": 1.4000000000000123e-05,
+      "statistics": {
+        "replans": 1,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "job-a",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "job-b",
+          "started": 0.0,
+          "due": 3.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "a-done",
+        "b-done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 3,
+      "time_before": 1.0,
+      "time_after": 2.0,
+      "choice": "wait",
+      "search_seconds": 1.1666000000000454e-05,
+      "statistics": {
+        "replans": 1,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "a-done"
+      ],
+      "running": [
+        {
+          "action": "job-b",
+          "started": 0.0,
+          "due": 3.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "a-done",
+        "b-done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 4,
+      "time_before": 2.0,
+      "time_after": 3.0,
+      "choice": "wait",
+      "search_seconds": 1.3917000000002178e-05,
+      "statistics": {
+        "replans": 1,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "a-done",
+        "b-done"
+      ],
+      "running": [],
+      "goals": [
+        "a-done",
+        "b-done"
+      ],
+      "failure": ""
+    }
+  ],
+  "facts": [
+    "a-done",
+    "b-done"
+  ],
+  "goals": [
+    {
+      "name": "a-done",
+      "conditions": [
+        [
+          "a-done",
+          true
+        ]
+      ],
+      "deadline": 6.0
+    },
+    {
+      "name": "b-done",
+      "conditions": [
+        [
+          "b-done",
+          true
+        ]
+      ],
+      "deadline": 6.0
+    }
+  ],
+  "adaptation": true,
+  "clock": "search time measured but not charged to simulated time",
+  "baseline": "hops",
+  "wall_seconds": 0.05348125
+}

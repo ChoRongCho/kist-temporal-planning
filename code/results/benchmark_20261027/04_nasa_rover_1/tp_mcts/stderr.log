@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/code/benchmark_domains.py", line 183, in <module>
+    main()
+  File "/code/benchmark_domains.py", line 123, in main
+    worker(args)
+  File "/code/benchmark_domains.py", line 39, in worker
+    from unified_planning.engines.solvers import mcts
+  File "/code/01_TP_MCTS/unified_planning/engines/__init__.py", line 2, in <module>
+    from unified_planning.engines.convert_problem import Convert_problem
+  File "/code/01_TP_MCTS/unified_planning/engines/convert_problem.py", line 2, in <module>
+    import unified_planning.shortcuts
+  File "/code/01_TP_MCTS/unified_planning/shortcuts.py", line 28, in <module>
+    from unified_planning.engines import (
+ImportError: cannot import name 'Engine' from partially initialized module 'unified_planning.engines' (most likely due to a circular import) (/code/01_TP_MCTS/unified_planning/engines/__init__.py)

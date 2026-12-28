@@ -1,0 +1,36 @@
+{
+  "instance": "04_nasa_rover_1",
+  "baseline": "rae_upom",
+  "wall_seconds": 0.1669384160000007,
+  "returncode": 1,
+  "input_sha256_expected": {
+    "domain": "28717ace1f1741349a4b104d5951ae4189bf0a669f82c11316e1c143384f9895",
+    "problem": "fe09a07b51ca4c8105aefa0b44949834295b5c313a0166f40f68e2458724e6ef",
+    "config": "4b68fcefbb08d2f294a0b44c53956f257706cc736c91f096918a7a5c8245ac63"
+  },
+  "command": [
+    "/usr/local/bin/python3",
+    "-u",
+    "/code/benchmark_domains.py",
+    "--worker",
+    "rae_upom",
+    "--instance",
+    "04_nasa_rover_1",
+    "--run-dir",
+    "/results/04_nasa_rover_1/rae_upom",
+    "--search-time",
+    "0.1",
+    "--iterations",
+    "200",
+    "--depth",
+    "30",
+    "--max-decisions",
+    "200",
+    "--run-timeout",
+    "20.0",
+    "--seed",
+    "0"
+  ],
+  "input_hash_verified": false,
+  "status": "error"
+}

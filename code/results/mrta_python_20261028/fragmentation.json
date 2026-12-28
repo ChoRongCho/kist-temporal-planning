@@ -1,0 +1,337 @@
+{
+  "algorithm": "MRTA-Python-v9",
+  "source_repository": "https://github.com/multirobot-use/mrta_heuristic_planner",
+  "source_commit": "c69509e8d2370f55824519dda0a13252e1817415",
+  "implementation": "Python interpretation of pinned MATLAB source",
+  "runtime": "Python standard library",
+  "execution_model": "mrta-python-allocation",
+  "adaptation": false,
+  "upstream_numerical_equivalence_verified": false,
+  "stochastic_effects_supported": false,
+  "valid": true,
+  "violations": [],
+  "schedule": [
+    {
+      "robot": "robot_1",
+      "robot_index": 1,
+      "slot": 1,
+      "task": "long_work",
+      "task_index": 2,
+      "start": 0.0,
+      "end": 17.333333333333336,
+      "travel": 0.0,
+      "waiting": 0.0,
+      "duration": 17.333333333333336,
+      "delay": 0,
+      "battery_used": 17.333333333333336
+    },
+    {
+      "robot": "robot_1",
+      "robot_index": 1,
+      "slot": 2,
+      "task": "t_R",
+      "task_index": 1,
+      "start": 17.333333333333336,
+      "end": 19.333333333333336,
+      "travel": 0.0,
+      "waiting": 0.0,
+      "duration": 2.0,
+      "delay": 0,
+      "battery_used": 17.333333333333336
+    },
+    {
+      "robot": "robot_1",
+      "robot_index": 1,
+      "slot": 3,
+      "task": "long_work",
+      "task_index": 2,
+      "start": 19.333333333333336,
+      "end": 36.66666666666667,
+      "travel": 0.0,
+      "waiting": 0.0,
+      "duration": 17.333333333333336,
+      "delay": 0,
+      "battery_used": 17.333333333333336
+    },
+    {
+      "robot": "robot_1",
+      "robot_index": 1,
+      "slot": 4,
+      "task": "t_R",
+      "task_index": 1,
+      "start": 36.66666666666667,
+      "end": 38.66666666666667,
+      "travel": 0.0,
+      "waiting": 0.0,
+      "duration": 2.0,
+      "delay": 0,
+      "battery_used": 17.333333333333336
+    },
+    {
+      "robot": "robot_1",
+      "robot_index": 1,
+      "slot": 5,
+      "task": "long_work",
+      "task_index": 2,
+      "start": 38.66666666666667,
+      "end": 56.00000000000001,
+      "travel": 0.0,
+      "waiting": 0.0,
+      "duration": 17.333333333333336,
+      "delay": 0,
+      "battery_used": 17.333333333333336
+    }
+  ],
+  "makespan": 56.00000000000001,
+  "status": "success",
+  "success": true,
+  "native": {
+    "agents": [
+      {
+        "name": "robot_1",
+        "type": 1,
+        "Ft": 20,
+        "Ft_0": 0,
+        "ts": 1,
+        "P0": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "Ft_saf": 0.0,
+        "queue": [
+          0,
+          2,
+          1,
+          2,
+          1,
+          2
+        ],
+        "Td_s": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Tw_s": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Te_s": [
+          17.333333333333336,
+          2.0,
+          17.333333333333336,
+          2.0,
+          17.333333333333336
+        ],
+        "tfin_s": [
+          0.0,
+          17.333333333333336,
+          19.333333333333336,
+          36.66666666666667,
+          38.66666666666667,
+          56.00000000000001
+        ],
+        "ac_Ft_s": [
+          0,
+          17.333333333333336,
+          17.333333333333336,
+          17.333333333333336,
+          17.333333333333336,
+          17.333333333333336
+        ],
+        "coordination_point": 4
+      }
+    ],
+    "tasks": [
+      {
+        "name": "t_R",
+        "Hr": [
+          1
+        ],
+        "Te": 2,
+        "tmax": 0,
+        "N": 0,
+        "N_hardness": 0,
+        "Relayability": 0,
+        "Fragmentability": 0,
+        "Fl": 0,
+        "wp": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "nr": 0,
+        "nc": 1,
+        "ex": 1,
+        "cf": 1,
+        "nf": 1,
+        "f": 0,
+        "na": 0
+      },
+      {
+        "name": "long_work",
+        "Hr": [
+          1
+        ],
+        "Te": 40,
+        "tmax": 200,
+        "N": 1,
+        "N_hardness": 1,
+        "Relayability": 0,
+        "Fragmentability": 1,
+        "Fl": 10,
+        "wp": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "nr": 1,
+        "na": 1,
+        "nc": 1,
+        "ex": 0,
+        "cf": 1,
+        "nf": 3,
+        "f": 1
+      }
+    ],
+    "synchronizations": [],
+    "relays": [],
+    "allocation_order": [
+      2,
+      2,
+      2
+    ],
+    "status": "planned",
+    "runtime": "Python standard library",
+    "implementation": "Source-interpreted Python MRTA; not MATLAB execution",
+    "planning_seconds": 0.00015712500000000101,
+    "initial_agents": [
+      {
+        "name": "robot_1",
+        "type": 1,
+        "Ft": 20,
+        "Ft_0": 0,
+        "ts": 1,
+        "P0": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "Ft_saf": 0.0,
+        "queue": [
+          0,
+          2,
+          1,
+          2,
+          1,
+          2
+        ],
+        "Td_s": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Tw_s": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Te_s": [
+          17.333333333333336,
+          2.0,
+          17.333333333333336,
+          2.0,
+          17.333333333333336
+        ],
+        "tfin_s": [
+          0.0,
+          17.333333333333336,
+          19.333333333333336,
+          36.66666666666667,
+          38.66666666666667,
+          56.00000000000001
+        ],
+        "ac_Ft_s": [
+          0,
+          17.333333333333336,
+          17.333333333333336,
+          17.333333333333336,
+          17.333333333333336,
+          17.333333333333336
+        ],
+        "coordination_point": 4
+      }
+    ],
+    "initial_tasks": [
+      {
+        "name": "t_R",
+        "Hr": [
+          1
+        ],
+        "Te": 2,
+        "tmax": 0,
+        "N": 0,
+        "N_hardness": 0,
+        "Relayability": 0,
+        "Fragmentability": 0,
+        "Fl": 0,
+        "wp": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "nr": 0,
+        "nc": 1,
+        "ex": 1,
+        "cf": 1,
+        "nf": 1,
+        "f": 0,
+        "na": 0
+      },
+      {
+        "name": "long_work",
+        "Hr": [
+          1
+        ],
+        "Te": 40,
+        "tmax": 200,
+        "N": 1,
+        "N_hardness": 1,
+        "Relayability": 0,
+        "Fragmentability": 1,
+        "Fl": 10,
+        "wp": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "nr": 1,
+        "na": 1,
+        "nc": 1,
+        "ex": 0,
+        "cf": 1,
+        "nf": 3,
+        "f": 1
+      }
+    ],
+    "repairs": []
+  },
+  "failure": "",
+  "time": 56.00000000000001,
+  "decisions": 3,
+  "interruptions": 0,
+  "repairs": [],
+  "search_seconds": 0.0011578750000000027,
+  "input": "code/data/baselines/mrta/fragmentation.json",
+  "input_sha256": "a3a4a5e925fd13e02b65b9ac357fe81d5f1706e6b6c66633991a632664f8d6bb",
+  "seed": 0
+}

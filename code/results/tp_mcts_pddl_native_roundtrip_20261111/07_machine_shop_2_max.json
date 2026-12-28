@@ -1,0 +1,3519 @@
+{
+  "instance": "07_machine_shop_2",
+  "selection": "max",
+  "seed": 0,
+  "iterations": 8,
+  "depth": 20,
+  "oracle": "native",
+  "status": "matched_goal",
+  "trace": [
+    {
+      "action": "start_move_x1_m0_m1",
+      "decision": {
+        "action": 56,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000846292,
+        "state_nodes": 9,
+        "heuristic_evaluations": 41,
+        "actions": [
+          {
+            "id": 40,
+            "visits": 3,
+            "value": 0.4729628206277008,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                2,
+                4,
+                6,
+                9,
+                10,
+                11,
+                14
+              ]
+            ]
+          },
+          {
+            "id": 42,
+            "visits": 2,
+            "value": 0.47585813482718153,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                2,
+                4,
+                6,
+                9,
+                10,
+                11,
+                15
+              ]
+            ]
+          },
+          {
+            "id": 44,
+            "visits": 2,
+            "value": 0.4630037664656697,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                2,
+                4,
+                6,
+                9,
+                11,
+                32
+              ]
+            ]
+          },
+          {
+            "id": 48,
+            "visits": 2,
+            "value": 0.4630037664656697,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                2,
+                4,
+                6,
+                9,
+                11,
+                34
+              ]
+            ]
+          },
+          {
+            "id": 52,
+            "visits": 2,
+            "value": 0.4630037664656697,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                2,
+                4,
+                6,
+                9,
+                10,
+                11,
+                28
+              ]
+            ]
+          },
+          {
+            "id": 56,
+            "visits": 3,
+            "value": 0.4826035968988346,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                10,
+                11,
+                30
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 0,
+        "terminal": false,
+        "active": 1
+      },
+      "state": {
+        "state": [
+          0,
+          4,
+          6,
+          9,
+          10,
+          11,
+          30
+        ],
+        "terminal": false,
+        "active": 1,
+        "end_time": 0,
+        "mdp_legal": [
+          40,
+          42,
+          44,
+          57
+        ]
+      }
+    },
+    {
+      "action": "start_buyimmersion_m0",
+      "decision": {
+        "action": 40,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000557625,
+        "state_nodes": 9,
+        "heuristic_evaluations": 34,
+        "actions": [
+          {
+            "id": 40,
+            "visits": 3,
+            "value": 0.4826035968988346,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                10,
+                11,
+                14,
+                30
+              ]
+            ]
+          },
+          {
+            "id": 42,
+            "visits": 3,
+            "value": 0.44340460265158455,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                10,
+                11,
+                15,
+                30
+              ]
+            ]
+          },
+          {
+            "id": 44,
+            "visits": 3,
+            "value": 0.4774570439823545,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                11,
+                30,
+                32
+              ]
+            ]
+          },
+          {
+            "id": 57,
+            "visits": 3,
+            "value": 0.46258229884628366,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                10,
+                11
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 0,
+        "terminal": false,
+        "active": 2
+      },
+      "state": {
+        "state": [
+          0,
+          4,
+          6,
+          9,
+          10,
+          11,
+          14,
+          30
+        ],
+        "terminal": false,
+        "active": 2,
+        "end_time": 0,
+        "mdp_legal": [
+          41,
+          42,
+          44,
+          57
+        ]
+      }
+    },
+    {
+      "action": "start_place_x0_m0",
+      "decision": {
+        "action": 44,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000328334,
+        "state_nodes": 9,
+        "heuristic_evaluations": 33,
+        "actions": [
+          {
+            "id": 42,
+            "visits": 4,
+            "value": 0.4637582501132732,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                10,
+                11,
+                14,
+                15,
+                30
+              ]
+            ]
+          },
+          {
+            "id": 44,
+            "visits": 4,
+            "value": 0.4732245290707048,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                11,
+                14,
+                30,
+                32
+              ]
+            ]
+          },
+          {
+            "id": 57,
+            "visits": 3,
+            "value": 0.46258229884628366,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                10,
+                11,
+                14
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 0,
+        "terminal": false,
+        "active": 3
+      },
+      "state": {
+        "state": [
+          0,
+          4,
+          6,
+          9,
+          11,
+          14,
+          30,
+          32
+        ],
+        "terminal": false,
+        "active": 3,
+        "end_time": 0,
+        "mdp_legal": [
+          41,
+          42,
+          45,
+          57
+        ]
+      }
+    },
+    {
+      "action": "start_buyimmersion_m1",
+      "decision": {
+        "action": 42,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000361625,
+        "state_nodes": 9,
+        "heuristic_evaluations": 27,
+        "actions": [
+          {
+            "id": 42,
+            "visits": 5,
+            "value": 0.4670852365563525,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                11,
+                14,
+                15,
+                30,
+                32
+              ]
+            ]
+          },
+          {
+            "id": 45,
+            "visits": 5,
+            "value": 0.4411196079631412,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                11,
+                14,
+                30,
+                44
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 0,
+        "terminal": false,
+        "active": 4
+      },
+      "state": {
+        "state": [
+          0,
+          4,
+          6,
+          9,
+          11,
+          14,
+          15,
+          30,
+          32
+        ],
+        "terminal": false,
+        "active": 4,
+        "end_time": 0,
+        "mdp_legal": [
+          41,
+          43,
+          45,
+          57
+        ]
+      }
+    },
+    {
+      "action": "end_place_x0_m0",
+      "decision": {
+        "action": 45,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000398209,
+        "state_nodes": 9,
+        "heuristic_evaluations": 31,
+        "actions": [
+          {
+            "id": 45,
+            "visits": 9,
+            "value": 0.4551638359966068,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                11,
+                14,
+                15,
+                30,
+                44
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 1,
+        "terminal": false,
+        "active": 3
+      },
+      "state": {
+        "state": [
+          0,
+          4,
+          6,
+          9,
+          11,
+          14,
+          15,
+          30,
+          44
+        ],
+        "terminal": false,
+        "active": 3,
+        "end_time": 1,
+        "mdp_legal": [
+          24,
+          32,
+          41,
+          43,
+          57
+        ]
+      }
+    },
+    {
+      "action": "start_lathe_x0_m0",
+      "decision": {
+        "action": 24,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000393042,
+        "state_nodes": 9,
+        "heuristic_evaluations": 34,
+        "actions": [
+          {
+            "id": 24,
+            "visits": 4,
+            "value": 0.46060013129241206,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                11,
+                14,
+                15,
+                24,
+                30,
+                44
+              ]
+            ]
+          },
+          {
+            "id": 32,
+            "visits": 4,
+            "value": 0.4594900937236105,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                11,
+                14,
+                15,
+                16,
+                30,
+                44
+              ]
+            ]
+          },
+          {
+            "id": 57,
+            "visits": 3,
+            "value": 0.41388244816282144,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                11,
+                14,
+                15,
+                44
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 1,
+        "terminal": false,
+        "active": 4
+      },
+      "state": {
+        "state": [
+          0,
+          4,
+          6,
+          9,
+          11,
+          14,
+          15,
+          24,
+          30,
+          44
+        ],
+        "terminal": false,
+        "active": 4,
+        "end_time": 1,
+        "mdp_legal": [
+          25,
+          41,
+          43,
+          57
+        ]
+      }
+    },
+    {
+      "action": "end_move_x1_m0_m1",
+      "decision": {
+        "action": 57,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000301542,
+        "state_nodes": 9,
+        "heuristic_evaluations": 25,
+        "actions": [
+          {
+            "id": 25,
+            "visits": 5,
+            "value": 0.45051231068289793,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                11,
+                14,
+                15,
+                30,
+                44,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 57,
+            "visits": 5,
+            "value": 0.4535093969931557,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                11,
+                14,
+                15,
+                24,
+                44
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 3,
+        "terminal": false,
+        "active": 3
+      },
+      "state": {
+        "state": [
+          0,
+          3,
+          4,
+          6,
+          9,
+          11,
+          14,
+          15,
+          24,
+          44
+        ],
+        "terminal": false,
+        "active": 3,
+        "end_time": 3,
+        "mdp_legal": [
+          25,
+          41,
+          43,
+          50,
+          58
+        ]
+      }
+    },
+    {
+      "action": "end_lathe_x0_m0",
+      "decision": {
+        "action": 25,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.0004485,
+        "state_nodes": 9,
+        "heuristic_evaluations": 27,
+        "actions": [
+          {
+            "id": 25,
+            "visits": 4,
+            "value": 0.4597011344568064,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                11,
+                14,
+                15,
+                44,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 50,
+            "visits": 3,
+            "value": 0.4217106141108109,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                14,
+                15,
+                24,
+                35,
+                44
+              ]
+            ]
+          },
+          {
+            "id": 58,
+            "visits": 4,
+            "value": 0.4243664834376907,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                11,
+                14,
+                15,
+                24,
+                31,
+                44
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 3,
+        "terminal": false,
+        "active": 2
+      },
+      "state": {
+        "state": [
+          0,
+          3,
+          4,
+          6,
+          9,
+          11,
+          14,
+          15,
+          44,
+          52
+        ],
+        "terminal": false,
+        "active": 2,
+        "end_time": 3,
+        "mdp_legal": [
+          32,
+          41,
+          43,
+          50,
+          52,
+          58
+        ]
+      }
+    },
+    {
+      "action": "start_place_x1_m1",
+      "decision": {
+        "action": 50,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000439583,
+        "state_nodes": 9,
+        "heuristic_evaluations": 37,
+        "actions": [
+          {
+            "id": 32,
+            "visits": 3,
+            "value": 0.4470094827033902,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                11,
+                14,
+                15,
+                16,
+                44,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 41,
+            "visits": 2,
+            "value": 0.3630924741135099,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                11,
+                12,
+                15,
+                44,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 43,
+            "visits": 2,
+            "value": 0.44922908409192025,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                11,
+                13,
+                14,
+                44,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 50,
+            "visits": 3,
+            "value": 0.4648272912740268,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                14,
+                15,
+                35,
+                44,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 52,
+            "visits": 2,
+            "value": 0.4537567669754122,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                3,
+                4,
+                6,
+                9,
+                11,
+                14,
+                15,
+                28,
+                44,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 58,
+            "visits": 2,
+            "value": 0.23150188323283485,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                11,
+                14,
+                15,
+                31,
+                44,
+                52
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 3,
+        "terminal": false,
+        "active": 3
+      },
+      "state": {
+        "state": [
+          0,
+          3,
+          4,
+          6,
+          9,
+          14,
+          15,
+          35,
+          44,
+          52
+        ],
+        "terminal": false,
+        "active": 3,
+        "end_time": 3,
+        "mdp_legal": [
+          32,
+          41,
+          43,
+          51
+        ]
+      }
+    },
+    {
+      "action": "end_place_x1_m1",
+      "decision": {
+        "action": 51,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000474167,
+        "state_nodes": 9,
+        "heuristic_evaluations": 36,
+        "actions": [
+          {
+            "id": 32,
+            "visits": 5,
+            "value": 0.4660703745044657,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                14,
+                15,
+                16,
+                35,
+                44,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 51,
+            "visits": 5,
+            "value": 0.4800849711589237,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                14,
+                15,
+                44,
+                47,
+                52
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 4,
+        "terminal": false,
+        "active": 2
+      },
+      "state": {
+        "state": [
+          0,
+          3,
+          4,
+          6,
+          9,
+          14,
+          15,
+          44,
+          47,
+          52
+        ],
+        "terminal": false,
+        "active": 2,
+        "end_time": 4,
+        "mdp_legal": [
+          6,
+          14,
+          32,
+          41,
+          43,
+          52,
+          58
+        ]
+      }
+    },
+    {
+      "action": "start_polish_x1_m1",
+      "decision": {
+        "action": 6,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000575959,
+        "state_nodes": 9,
+        "heuristic_evaluations": 48,
+        "actions": [
+          {
+            "id": 6,
+            "visits": 3,
+            "value": 0.5126305033150628,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                14,
+                15,
+                39,
+                44,
+                47,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 14,
+            "visits": 2,
+            "value": 0.49269282329342096,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                14,
+                15,
+                43,
+                44,
+                47,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 32,
+            "visits": 2,
+            "value": 0.48839735222062797,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                14,
+                15,
+                16,
+                44,
+                47,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 41,
+            "visits": 2,
+            "value": 0.47966227025280855,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                15,
+                44,
+                47,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 43,
+            "visits": 2,
+            "value": 0.47966227025280855,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                13,
+                14,
+                44,
+                47,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 52,
+            "visits": 2,
+            "value": 0.4630037664656697,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                3,
+                4,
+                6,
+                9,
+                14,
+                15,
+                28,
+                44,
+                47,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 58,
+            "visits": 2,
+            "value": 0.44879361810668167,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                14,
+                15,
+                31,
+                44,
+                47,
+                52
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 4,
+        "terminal": false,
+        "active": 3
+      },
+      "state": {
+        "state": [
+          0,
+          3,
+          4,
+          6,
+          9,
+          14,
+          15,
+          39,
+          44,
+          47,
+          52
+        ],
+        "terminal": false,
+        "active": 3,
+        "end_time": 4,
+        "mdp_legal": [
+          7,
+          14,
+          32,
+          41,
+          43,
+          52
+        ]
+      }
+    },
+    {
+      "action": "start_spraypaint_x1_m1",
+      "decision": {
+        "action": 14,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.00038975,
+        "state_nodes": 9,
+        "heuristic_evaluations": 31,
+        "actions": [
+          {
+            "id": 14,
+            "visits": 3,
+            "value": 0.5116103289352745,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                14,
+                15,
+                39,
+                43,
+                44,
+                47,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 32,
+            "visits": 3,
+            "value": 0.5116103289352745,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                14,
+                15,
+                16,
+                39,
+                44,
+                47,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 41,
+            "visits": 2,
+            "value": 0.5053761398069312,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                15,
+                39,
+                44,
+                47,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 43,
+            "visits": 3,
+            "value": 0.5042130019376457,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                13,
+                14,
+                39,
+                44,
+                47,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 52,
+            "visits": 2,
+            "value": 0.49287797649004356,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                3,
+                4,
+                6,
+                9,
+                14,
+                15,
+                28,
+                39,
+                44,
+                47,
+                52
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 4,
+        "terminal": false,
+        "active": 4
+      },
+      "state": {
+        "state": [
+          0,
+          3,
+          4,
+          6,
+          9,
+          14,
+          15,
+          39,
+          43,
+          44,
+          47,
+          52
+        ],
+        "terminal": false,
+        "active": 4,
+        "end_time": 4,
+        "mdp_legal": [
+          7,
+          15,
+          32,
+          41,
+          43,
+          52
+        ]
+      }
+    },
+    {
+      "action": "start_grind_x0_m0",
+      "decision": {
+        "action": 32,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.00036225,
+        "state_nodes": 9,
+        "heuristic_evaluations": 20,
+        "actions": [
+          {
+            "id": 32,
+            "visits": 3,
+            "value": 0.5095908972729584,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                14,
+                15,
+                16,
+                39,
+                43,
+                44,
+                47,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 41,
+            "visits": 3,
+            "value": 0.5063692939683635,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                15,
+                39,
+                43,
+                44,
+                47,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 43,
+            "visits": 3,
+            "value": 0.5063692939683635,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                13,
+                14,
+                39,
+                43,
+                44,
+                47,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 52,
+            "visits": 3,
+            "value": 0.4752430906174897,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                3,
+                4,
+                6,
+                9,
+                14,
+                15,
+                28,
+                39,
+                43,
+                44,
+                47,
+                52
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 4,
+        "terminal": false,
+        "active": 5
+      },
+      "state": {
+        "state": [
+          0,
+          3,
+          4,
+          6,
+          9,
+          14,
+          15,
+          16,
+          39,
+          43,
+          44,
+          47,
+          52
+        ],
+        "terminal": false,
+        "active": 5,
+        "end_time": 4,
+        "mdp_legal": [
+          7,
+          15,
+          33,
+          41,
+          43
+        ]
+      }
+    },
+    {
+      "action": "end_buyimmersion_m0",
+      "decision": {
+        "action": 41,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000288292,
+        "state_nodes": 9,
+        "heuristic_evaluations": 16,
+        "actions": [
+          {
+            "id": 41,
+            "visits": 5,
+            "value": 0.49330244783236554,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                15,
+                16,
+                39,
+                43,
+                44,
+                47,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 43,
+            "visits": 5,
+            "value": 0.49330244783236554,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                13,
+                14,
+                16,
+                39,
+                43,
+                44,
+                47,
+                52
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 5,
+        "terminal": false,
+        "active": 4
+      },
+      "state": {
+        "state": [
+          0,
+          3,
+          4,
+          6,
+          9,
+          12,
+          15,
+          16,
+          39,
+          43,
+          44,
+          47,
+          52
+        ],
+        "terminal": false,
+        "active": 4,
+        "end_time": 5,
+        "mdp_legal": [
+          7,
+          15,
+          33,
+          43
+        ]
+      }
+    },
+    {
+      "action": "end_buyimmersion_m1",
+      "decision": {
+        "action": 43,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000316542,
+        "state_nodes": 9,
+        "heuristic_evaluations": 23,
+        "actions": [
+          {
+            "id": 43,
+            "visits": 9,
+            "value": 0.4750267125702834,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                13,
+                16,
+                39,
+                43,
+                44,
+                47,
+                52
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 5,
+        "terminal": false,
+        "active": 3
+      },
+      "state": {
+        "state": [
+          0,
+          3,
+          4,
+          6,
+          9,
+          12,
+          13,
+          16,
+          39,
+          43,
+          44,
+          47,
+          52
+        ],
+        "terminal": false,
+        "active": 3,
+        "end_time": 5,
+        "mdp_legal": [
+          7,
+          15,
+          33
+        ]
+      }
+    },
+    {
+      "action": "end_grind_x0_m0",
+      "decision": {
+        "action": 33,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000234666,
+        "state_nodes": 9,
+        "heuristic_evaluations": 20,
+        "actions": [
+          {
+            "id": 33,
+            "visits": 9,
+            "value": 0.4984803009281832,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                13,
+                39,
+                43,
+                44,
+                47,
+                52,
+                54
+              ],
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                13,
+                39,
+                43,
+                44,
+                47,
+                52
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 7,
+        "terminal": false,
+        "active": 2
+      },
+      "state": {
+        "state": [
+          0,
+          3,
+          4,
+          6,
+          9,
+          12,
+          13,
+          39,
+          43,
+          44,
+          47,
+          52,
+          54
+        ],
+        "terminal": false,
+        "active": 2,
+        "end_time": 7,
+        "mdp_legal": [
+          7,
+          15,
+          24,
+          52
+        ]
+      }
+    },
+    {
+      "action": "start_lathe_x0_m0",
+      "decision": {
+        "action": 24,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000234834,
+        "state_nodes": 9,
+        "heuristic_evaluations": 19,
+        "actions": [
+          {
+            "id": 15,
+            "visits": 3,
+            "value": 0.4614523810387671,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                13,
+                39,
+                44,
+                47,
+                49,
+                52,
+                54
+              ]
+            ]
+          },
+          {
+            "id": 24,
+            "visits": 4,
+            "value": 0.4757238130515149,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                13,
+                24,
+                39,
+                43,
+                44,
+                47,
+                52,
+                54
+              ]
+            ]
+          },
+          {
+            "id": 52,
+            "visits": 4,
+            "value": 0.4699130394545237,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                3,
+                4,
+                6,
+                9,
+                12,
+                13,
+                28,
+                39,
+                43,
+                44,
+                47,
+                52,
+                54
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 7,
+        "terminal": false,
+        "active": 3
+      },
+      "state": {
+        "state": [
+          0,
+          3,
+          4,
+          6,
+          9,
+          12,
+          13,
+          24,
+          39,
+          43,
+          44,
+          47,
+          52,
+          54
+        ],
+        "terminal": false,
+        "active": 3,
+        "end_time": 7,
+        "mdp_legal": [
+          7,
+          15,
+          25
+        ]
+      }
+    },
+    {
+      "action": "end_lathe_x0_m0",
+      "decision": {
+        "action": 25,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000260875,
+        "state_nodes": 9,
+        "heuristic_evaluations": 18,
+        "actions": [
+          {
+            "id": 25,
+            "visits": 9,
+            "value": 0.45526505855837246,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                13,
+                39,
+                43,
+                44,
+                47,
+                52
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 9,
+        "terminal": false,
+        "active": 2
+      },
+      "state": {
+        "state": [
+          0,
+          3,
+          4,
+          6,
+          9,
+          12,
+          13,
+          39,
+          43,
+          44,
+          47,
+          52
+        ],
+        "terminal": false,
+        "active": 2,
+        "end_time": 9,
+        "mdp_legal": [
+          7,
+          15,
+          32,
+          52
+        ]
+      }
+    },
+    {
+      "action": "start_grind_x0_m0",
+      "decision": {
+        "action": 32,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000231292,
+        "state_nodes": 9,
+        "heuristic_evaluations": 17,
+        "actions": [
+          {
+            "id": 15,
+            "visits": 4,
+            "value": 0.4552649821469343,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                13,
+                39,
+                44,
+                47,
+                49,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 32,
+            "visits": 4,
+            "value": 0.4722644179794885,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                13,
+                16,
+                39,
+                43,
+                44,
+                47,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 52,
+            "visits": 3,
+            "value": 0.43871844459877085,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                3,
+                4,
+                6,
+                9,
+                12,
+                13,
+                28,
+                39,
+                43,
+                44,
+                47,
+                52
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 9,
+        "terminal": false,
+        "active": 3
+      },
+      "state": {
+        "state": [
+          0,
+          3,
+          4,
+          6,
+          9,
+          12,
+          13,
+          16,
+          39,
+          43,
+          44,
+          47,
+          52
+        ],
+        "terminal": false,
+        "active": 3,
+        "end_time": 9,
+        "mdp_legal": [
+          7,
+          15,
+          33
+        ]
+      }
+    },
+    {
+      "action": "end_spraypaint_x1_m1",
+      "decision": {
+        "action": 15,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000267833,
+        "state_nodes": 9,
+        "heuristic_evaluations": 20,
+        "actions": [
+          {
+            "id": 15,
+            "visits": 9,
+            "value": 0.47067897426737193,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                13,
+                16,
+                39,
+                44,
+                47,
+                52
+              ],
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                13,
+                16,
+                39,
+                44,
+                47,
+                49,
+                52
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 10,
+        "terminal": false,
+        "active": 2
+      },
+      "state": {
+        "state": [
+          0,
+          3,
+          4,
+          6,
+          9,
+          12,
+          13,
+          16,
+          39,
+          44,
+          47,
+          52
+        ],
+        "terminal": false,
+        "active": 2,
+        "end_time": 10,
+        "mdp_legal": [
+          7,
+          14,
+          22,
+          33
+        ]
+      }
+    },
+    {
+      "action": "start_immersionpaint_x1_m1",
+      "decision": {
+        "action": 22,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000336917,
+        "state_nodes": 9,
+        "heuristic_evaluations": 25,
+        "actions": [
+          {
+            "id": 14,
+            "visits": 4,
+            "value": 0.44200964005251386,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                13,
+                16,
+                39,
+                43,
+                44,
+                47,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 22,
+            "visits": 4,
+            "value": 0.44869927752641176,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                16,
+                23,
+                39,
+                44,
+                47,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 33,
+            "visits": 3,
+            "value": 0.44007423308569704,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                13,
+                39,
+                44,
+                47,
+                52,
+                54
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 10,
+        "terminal": false,
+        "active": 3
+      },
+      "state": {
+        "state": [
+          0,
+          3,
+          4,
+          6,
+          9,
+          12,
+          16,
+          23,
+          39,
+          44,
+          47,
+          52
+        ],
+        "terminal": false,
+        "active": 3,
+        "end_time": 10,
+        "mdp_legal": [
+          7,
+          23,
+          33
+        ]
+      }
+    },
+    {
+      "action": "end_grind_x0_m0",
+      "decision": {
+        "action": 33,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000262833,
+        "state_nodes": 9,
+        "heuristic_evaluations": 24,
+        "actions": [
+          {
+            "id": 33,
+            "visits": 9,
+            "value": 0.45385759732360953,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                23,
+                39,
+                44,
+                47,
+                52,
+                54
+              ],
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                23,
+                39,
+                44,
+                47,
+                52
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 12,
+        "terminal": false,
+        "active": 2
+      },
+      "state": {
+        "state": [
+          0,
+          3,
+          4,
+          6,
+          9,
+          12,
+          23,
+          39,
+          44,
+          47,
+          52,
+          54
+        ],
+        "terminal": false,
+        "active": 2,
+        "end_time": 12,
+        "mdp_legal": [
+          7,
+          23,
+          24,
+          52
+        ]
+      }
+    },
+    {
+      "action": "start_lathe_x0_m0",
+      "decision": {
+        "action": 24,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.00023575,
+        "state_nodes": 9,
+        "heuristic_evaluations": 24,
+        "actions": [
+          {
+            "id": 7,
+            "visits": 3,
+            "value": 0.4291511763758475,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                23,
+                44,
+                47,
+                51,
+                52,
+                54
+              ]
+            ]
+          },
+          {
+            "id": 23,
+            "visits": 3,
+            "value": 0.4291511763758475,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                13,
+                39,
+                44,
+                47,
+                49,
+                52,
+                54
+              ]
+            ]
+          },
+          {
+            "id": 24,
+            "visits": 3,
+            "value": 0.4364130254824696,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                23,
+                24,
+                39,
+                44,
+                47,
+                52,
+                54
+              ]
+            ]
+          },
+          {
+            "id": 52,
+            "visits": 3,
+            "value": 0.4364130254824696,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                3,
+                4,
+                6,
+                9,
+                12,
+                23,
+                28,
+                39,
+                44,
+                47,
+                52,
+                54
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 12,
+        "terminal": false,
+        "active": 3
+      },
+      "state": {
+        "state": [
+          0,
+          3,
+          4,
+          6,
+          9,
+          12,
+          23,
+          24,
+          39,
+          44,
+          47,
+          52,
+          54
+        ],
+        "terminal": false,
+        "active": 3,
+        "end_time": 12,
+        "mdp_legal": [
+          7,
+          23,
+          25
+        ]
+      }
+    },
+    {
+      "action": "end_polish_x1_m1",
+      "decision": {
+        "action": 7,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000275084,
+        "state_nodes": 9,
+        "heuristic_evaluations": 28,
+        "actions": [
+          {
+            "id": 7,
+            "visits": 4,
+            "value": 0.42589180035273977,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                23,
+                24,
+                44,
+                47,
+                51,
+                52,
+                54
+              ]
+            ]
+          },
+          {
+            "id": 23,
+            "visits": 4,
+            "value": 0.42589180035273977,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                24,
+                39,
+                44,
+                47,
+                49,
+                52,
+                54
+              ]
+            ]
+          },
+          {
+            "id": 25,
+            "visits": 3,
+            "value": 0.26618237522046234,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                23,
+                39,
+                44,
+                47,
+                52
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 14,
+        "terminal": false,
+        "active": 2
+      },
+      "state": {
+        "state": [
+          0,
+          3,
+          4,
+          6,
+          9,
+          12,
+          23,
+          24,
+          44,
+          47,
+          51,
+          52,
+          54
+        ],
+        "terminal": false,
+        "active": 2,
+        "end_time": 14,
+        "mdp_legal": [
+          23,
+          25
+        ]
+      }
+    },
+    {
+      "action": "end_immersionpaint_x1_m1",
+      "decision": {
+        "action": 23,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000243375,
+        "state_nodes": 9,
+        "heuristic_evaluations": 20,
+        "actions": [
+          {
+            "id": 23,
+            "visits": 5,
+            "value": 0.46355570106420657,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                13,
+                24,
+                44,
+                47,
+                51,
+                52,
+                54
+              ],
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                13,
+                24,
+                44,
+                47,
+                49,
+                51,
+                52,
+                54
+              ]
+            ]
+          },
+          {
+            "id": 25,
+            "visits": 5,
+            "value": 0.4237188830040013,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                23,
+                44,
+                47,
+                51,
+                52
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 14,
+        "terminal": false,
+        "active": 1
+      },
+      "state": {
+        "state": [
+          0,
+          3,
+          4,
+          6,
+          9,
+          12,
+          24,
+          44,
+          47,
+          49,
+          51,
+          52,
+          54
+        ],
+        "terminal": false,
+        "active": 1,
+        "end_time": 14,
+        "mdp_legal": [
+          25,
+          42,
+          58
+        ]
+      }
+    },
+    {
+      "action": "start_move_x1_m1_m0",
+      "decision": {
+        "action": 58,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000313541,
+        "state_nodes": 9,
+        "heuristic_evaluations": 27,
+        "actions": [
+          {
+            "id": 25,
+            "visits": 4,
+            "value": 0.42589180035273977,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                44,
+                47,
+                49,
+                51,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 42,
+            "visits": 4,
+            "value": 0.42589180035273977,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                12,
+                15,
+                24,
+                44,
+                47,
+                49,
+                51,
+                52,
+                54
+              ]
+            ]
+          },
+          {
+            "id": 58,
+            "visits": 3,
+            "value": 0.4291511763758475,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                12,
+                24,
+                31,
+                44,
+                47,
+                49,
+                51,
+                52,
+                54
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 14,
+        "terminal": false,
+        "active": 2
+      },
+      "state": {
+        "state": [
+          0,
+          4,
+          6,
+          9,
+          12,
+          24,
+          31,
+          44,
+          47,
+          49,
+          51,
+          52,
+          54
+        ],
+        "terminal": false,
+        "active": 2,
+        "end_time": 14,
+        "mdp_legal": [
+          25,
+          42,
+          59
+        ]
+      }
+    },
+    {
+      "action": "end_lathe_x0_m0",
+      "decision": {
+        "action": 25,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.00031025,
+        "state_nodes": 9,
+        "heuristic_evaluations": 23,
+        "actions": [
+          {
+            "id": 25,
+            "visits": 5,
+            "value": 0.4237188830040013,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                12,
+                31,
+                44,
+                47,
+                49,
+                51,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 42,
+            "visits": 5,
+            "value": 0.41981254428517295,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                12,
+                15,
+                24,
+                31,
+                44,
+                47,
+                49,
+                51,
+                52,
+                54
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 14,
+        "terminal": false,
+        "active": 1
+      },
+      "state": {
+        "state": [
+          0,
+          4,
+          6,
+          9,
+          12,
+          31,
+          44,
+          47,
+          49,
+          51,
+          52
+        ],
+        "terminal": false,
+        "active": 1,
+        "end_time": 14,
+        "mdp_legal": [
+          32,
+          42,
+          52,
+          59
+        ]
+      }
+    },
+    {
+      "action": "start_grind_x0_m0",
+      "decision": {
+        "action": 32,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000494625,
+        "state_nodes": 9,
+        "heuristic_evaluations": 26,
+        "actions": [
+          {
+            "id": 32,
+            "visits": 3,
+            "value": 0.4250943878396085,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                12,
+                16,
+                31,
+                44,
+                47,
+                49,
+                51,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 42,
+            "visits": 3,
+            "value": 0.4250943878396085,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                12,
+                15,
+                31,
+                44,
+                47,
+                49,
+                51,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 52,
+            "visits": 3,
+            "value": 0.3899047755744946,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                4,
+                6,
+                9,
+                12,
+                28,
+                31,
+                44,
+                47,
+                49,
+                51,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 59,
+            "visits": 3,
+            "value": 0.37801261467006764,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                2,
+                4,
+                6,
+                9,
+                11,
+                12,
+                44,
+                49,
+                51,
+                52
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 14,
+        "terminal": false,
+        "active": 2
+      },
+      "state": {
+        "state": [
+          0,
+          4,
+          6,
+          9,
+          12,
+          16,
+          31,
+          44,
+          47,
+          49,
+          51,
+          52
+        ],
+        "terminal": false,
+        "active": 2,
+        "end_time": 14,
+        "mdp_legal": [
+          33,
+          42,
+          59
+        ]
+      }
+    },
+    {
+      "action": "end_move_x1_m1_m0",
+      "decision": {
+        "action": 59,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000426416,
+        "state_nodes": 9,
+        "heuristic_evaluations": 27,
+        "actions": [
+          {
+            "id": 33,
+            "visits": 4,
+            "value": 0.4156430714190836,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                12,
+                31,
+                44,
+                47,
+                49,
+                51,
+                52,
+                54
+              ]
+            ]
+          },
+          {
+            "id": 42,
+            "visits": 3,
+            "value": 0.4122834766725383,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                12,
+                15,
+                16,
+                31,
+                44,
+                47,
+                49,
+                51,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 59,
+            "visits": 4,
+            "value": 0.4397043643950263,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                2,
+                4,
+                6,
+                9,
+                11,
+                12,
+                16,
+                44,
+                49,
+                51,
+                52
+              ],
+              [
+                0,
+                3,
+                4,
+                6,
+                9,
+                11,
+                12,
+                16,
+                44,
+                49,
+                51,
+                52
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 17,
+        "terminal": false,
+        "active": 1
+      },
+      "state": {
+        "state": [
+          0,
+          2,
+          4,
+          6,
+          9,
+          11,
+          12,
+          16,
+          44,
+          49,
+          51,
+          52
+        ],
+        "terminal": false,
+        "active": 1,
+        "end_time": 17,
+        "mdp_legal": [
+          33,
+          42,
+          56
+        ]
+      }
+    },
+    {
+      "action": "end_grind_x0_m0",
+      "decision": {
+        "action": 33,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000339375,
+        "state_nodes": 9,
+        "heuristic_evaluations": 24,
+        "actions": [
+          {
+            "id": 33,
+            "visits": 4,
+            "value": 0.5358188764277678,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                2,
+                4,
+                6,
+                9,
+                11,
+                12,
+                44,
+                49,
+                51,
+                52,
+                54
+              ]
+            ]
+          },
+          {
+            "id": 42,
+            "visits": 4,
+            "value": 0.39890348082744503,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                2,
+                4,
+                6,
+                9,
+                11,
+                12,
+                15,
+                16,
+                44,
+                49,
+                51,
+                52
+              ]
+            ]
+          },
+          {
+            "id": 56,
+            "visits": 3,
+            "value": 0.395415776969229,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                11,
+                12,
+                16,
+                30,
+                44,
+                49,
+                51,
+                52
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 17,
+        "terminal": false,
+        "active": 0
+      },
+      "state": {
+        "state": [
+          0,
+          2,
+          4,
+          6,
+          9,
+          11,
+          12,
+          44,
+          49,
+          51,
+          52,
+          54
+        ],
+        "terminal": false,
+        "active": 0,
+        "end_time": 17,
+        "mdp_legal": [
+          24,
+          42,
+          52,
+          56
+        ]
+      }
+    },
+    {
+      "action": "start_move_x0_m0_m1",
+      "decision": {
+        "action": 52,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 0.000294291,
+        "state_nodes": 8,
+        "heuristic_evaluations": 23,
+        "actions": [
+          {
+            "id": 24,
+            "visits": 3,
+            "value": 0.395415776969229,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                2,
+                4,
+                6,
+                9,
+                11,
+                12,
+                24,
+                44,
+                49,
+                51,
+                52,
+                54
+              ]
+            ]
+          },
+          {
+            "id": 42,
+            "visits": 3,
+            "value": 0.4914501433392049,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                2,
+                4,
+                6,
+                9,
+                11,
+                12,
+                15,
+                44,
+                49,
+                51,
+                52,
+                54
+              ]
+            ]
+          },
+          {
+            "id": 52,
+            "visits": 3,
+            "value": 0.769010022973333,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                2,
+                4,
+                6,
+                9,
+                11,
+                12,
+                28,
+                44,
+                49,
+                51,
+                52,
+                54
+              ]
+            ]
+          },
+          {
+            "id": 56,
+            "visits": 3,
+            "value": 0.395415776969229,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                4,
+                6,
+                9,
+                11,
+                12,
+                30,
+                44,
+                49,
+                51,
+                52,
+                54
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 17,
+        "terminal": false,
+        "active": 1
+      },
+      "state": {
+        "state": [
+          2,
+          4,
+          6,
+          9,
+          11,
+          12,
+          28,
+          44,
+          49,
+          51,
+          52,
+          54
+        ],
+        "terminal": false,
+        "active": 1,
+        "end_time": 17,
+        "mdp_legal": [
+          42,
+          53
+        ]
+      }
+    },
+    {
+      "action": "end_move_x0_m0_m1",
+      "decision": {
+        "action": 53,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 3.7875e-05,
+        "state_nodes": 2,
+        "heuristic_evaluations": 3,
+        "actions": [
+          {
+            "id": 42,
+            "visits": 5,
+            "value": 0.8008850139622251,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                2,
+                4,
+                6,
+                9,
+                11,
+                12,
+                15,
+                28,
+                44,
+                49,
+                51,
+                52,
+                54
+              ]
+            ]
+          },
+          {
+            "id": 53,
+            "visits": 5,
+            "value": 0.9334385933255431,
+            "lower": null,
+            "upper": null,
+            "outcome_states": []
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 20,
+        "terminal": true,
+        "active": 0
+      },
+      "state": {
+        "state": [
+          1,
+          2,
+          4,
+          6,
+          9,
+          10,
+          11,
+          12,
+          49,
+          51,
+          52,
+          54
+        ],
+        "terminal": true,
+        "active": 0,
+        "end_time": 20,
+        "mdp_legal": [
+          42,
+          46,
+          48,
+          54,
+          56
+        ]
+      }
+    }
+  ],
+  "model": {
+    "structural_sha256": "17cb340fd8eb27d09b693c6c3a284c09eb61a53e1497a15157d7a2a084246f36",
+    "semantic_sha256": "9ad158b486a013a2194c0cfeefae2db39496781e3dd5e1861df3212a82ca8d6a",
+    "probability_checks": 112,
+    "native_fact_count": 56,
+    "compiled_actions": 60,
+    "input_sha256": {
+      "domain.pddl": "904730b1c6dc6a03705b215f4ed0ae96f96aebe75442a0fd1dea20a2fd1f972c",
+      "problem.pddl": "d7813f8f92533020a6d0fbaddaa8164cd3cafe80cab413e40c07749166f397c0",
+      "config.json": "b8c30cad8412d898d4f8a8711a941768c69428b0dcd811d24c71a615a53d0820"
+    },
+    "ground_actions": 30,
+    "ground_propositions": 26,
+    "probability_groups": 24,
+    "instantaneous_actions": 0
+  },
+  "matched_transitions": 32,
+  "elapsed_s": 0.4949925829999984,
+  "native_build": {
+    "binary": "/workspace/code/01_TP_MCTS_CPP/build/portable/tp_mcts",
+    "binary_sha256": "8bf3d1aa3f390940f4f457f74f2222c6e8a99802d8d9eaf007d0394091d7da56",
+    "protocol": "TPMCTS_PROCESS1",
+    "execution": "persistent subprocess"
+  },
+  "makespan": 20
+}

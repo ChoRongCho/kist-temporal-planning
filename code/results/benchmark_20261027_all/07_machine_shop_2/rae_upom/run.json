@@ -1,0 +1,124 @@
+{
+  "instance": "07_machine_shop_2",
+  "baseline": "rae_upom",
+  "wall_seconds": 0.22023354199998835,
+  "returncode": 1,
+  "input_sha256_expected": {
+    "domain": "904730b1c6dc6a03705b215f4ed0ae96f96aebe75442a0fd1dea20a2fd1f972c",
+    "problem": "d7813f8f92533020a6d0fbaddaa8164cd3cafe80cab413e40c07749166f397c0",
+    "config": "b8c30cad8412d898d4f8a8711a941768c69428b0dcd811d24c71a615a53d0820"
+  },
+  "command": [
+    "/usr/local/bin/python3",
+    "-u",
+    "/code/benchmark_domains.py",
+    "--worker",
+    "rae_upom",
+    "--instance",
+    "07_machine_shop_2",
+    "--run-dir",
+    "/results/07_machine_shop_2/rae_upom",
+    "--search-time",
+    "0.1",
+    "--iterations",
+    "200",
+    "--depth",
+    "30",
+    "--max-decisions",
+    "200",
+    "--run-timeout",
+    "20.0",
+    "--seed",
+    "0"
+  ],
+  "algorithm": "RAE-UPOM-temporal-adaptation",
+  "scenario": "instance-07_machine_shop_2",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "904730b1c6dc6a03705b215f4ed0ae96f96aebe75442a0fd1dea20a2fd1f972c",
+    "problem": "d7813f8f92533020a6d0fbaddaa8164cd3cafe80cab413e40c07749166f397c0",
+    "config": "b8c30cad8412d898d4f8a8711a941768c69428b0dcd811d24c71a615a53d0820"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": false,
+  "time": 27.0,
+  "failure": "goal_deadline:smooth x0",
+  "goals": [
+    {
+      "name": "free m0",
+      "conditions": [
+        [
+          "free m0",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "free m1",
+      "conditions": [
+        [
+          "free m1",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "painted x1",
+      "conditions": [
+        [
+          "painted x1",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "polished x1",
+      "conditions": [
+        [
+          "polished x1",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "shaped x0",
+      "conditions": [
+        [
+          "shaped x0",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "smooth x0",
+      "conditions": [
+        [
+          "smooth x0",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    }
+  ],
+  "facts": [
+    "at x0 m0",
+    "at x1 m0",
+    "cangrind m0",
+    "canlatroll m0",
+    "canpolpaint m1",
+    "free m0",
+    "free m1"
+  ],
+  "decisions": 27,
+  "interruptions": 0,
+  "search_seconds": 0.036347037000069804,
+  "input_hash_verified": true,
+  "status": "plan_failed"
+}

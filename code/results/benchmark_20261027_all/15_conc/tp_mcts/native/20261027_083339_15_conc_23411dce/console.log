@@ -1,0 +1,150 @@
+{
+  "name": "grounder_instance-15_conc",
+  "events": 18,
+  "initial_true": [],
+  "goals": [
+    "got(a)",
+    "got(b)",
+    "got(c)",
+    "got(d)",
+    "got(e)",
+    "got(f)",
+    "got(g)",
+    "got(h)",
+    "got(i)"
+  ],
+  "deadline": 15,
+  "initial_stn": "END PLAN - START PLAN <= 15\nSTART PLAN - END PLAN <= 0",
+  "log_dir": "/results/15_conc/tp_mcts/native/20261027_083339_15_conc_23411dce"
+}
+started step 0
+Current state is state: 
+The chosen action is start_one1
+The time of the plan so far: 0
+started step 1
+Current state is state: inExecution(start-one1) ; 
+The chosen action is start_two1
+The time of the plan so far: 0
+started step 2
+Current state is state: inExecution(start-one1) ; inExecution(start-two1) ; 
+The chosen action is start_nine
+The time of the plan so far: 0
+started step 3
+Current state is state: inExecution(start-nine) ; inExecution(start-one1) ; inExecution(start-two1) ; 
+The chosen action is end_one1
+The time of the plan so far: 1
+started step 4
+Current state is state: inExecution(start-nine) ; got(d) ; inExecution(start-two1) ; 
+The chosen action is start_one2
+The time of the plan so far: 1
+started step 5
+Current state is state: got(d) ; inExecution(start-nine) ; inExecution(start-one2) ; inExecution(start-two1) ; 
+The chosen action is start_four1
+The time of the plan so far: 1
+started step 6
+Current state is state: got(d) ; inExecution(start-one2) ; inExecution(start-nine) ; inExecution(start-four1) ; inExecution(start-two1) ; 
+The chosen action is end_two1
+The time of the plan so far: 2
+started step 7
+Current state is state: got(d) ; inExecution(start-one2) ; inExecution(start-nine) ; got(c) ; inExecution(start-four1) ; 
+The chosen action is end_one2
+The time of the plan so far: 2
+started step 8
+Current state is state: got(d) ; inExecution(start-nine) ; got(c) ; inExecution(start-four1) ; got(e) ; 
+The chosen action is start_one3
+The time of the plan so far: 4
+started step 9
+Current state is state: got(d) ; inExecution(start-one3) ; inExecution(start-nine) ; got(c) ; inExecution(start-four1) ; got(e) ; 
+The chosen action is end_one3
+The time of the plan so far: 5
+started step 10
+Current state is state: got(d) ; got(g) ; inExecution(start-nine) ; got(c) ; inExecution(start-four1) ; got(e) ; 
+The chosen action is end_four1
+The time of the plan so far: 5
+started step 11
+Current state is state: got(d) ; got(g) ; got(b) ; inExecution(start-nine) ; got(c) ; got(e) ; 
+The chosen action is start_two2
+The time of the plan so far: 7
+started step 12
+Current state is state: inExecution(start-two2) ; got(d) ; got(g) ; got(b) ; inExecution(start-nine) ; got(c) ; got(e) ; 
+The chosen action is start_one4
+The time of the plan so far: 8
+started step 13
+Current state is state: inExecution(start-two2) ; got(d) ; got(g) ; got(b) ; inExecution(start-nine) ; got(c) ; got(e) ; inExecution(start-one4) ; 
+The chosen action is end_two2
+The time of the plan so far: 9
+started step 14
+Current state is state: got(b) ; inExecution(start-one4) ; got(c) ; got(e) ; got(f) ; got(d) ; got(g) ; inExecution(start-nine) ; 
+The chosen action is end_one4
+The time of the plan so far: 9
+started step 15
+Current state is state: got(b) ; got(c) ; got(e) ; got(f) ; got(d) ; got(g) ; got(h) ; inExecution(start-nine) ; 
+The chosen action is end_nine
+The time of the plan so far: 9
+started step 16
+Current state is state: got(a) ; got(b) ; got(c) ; got(e) ; got(f) ; got(d) ; got(g) ; got(h) ; 
+The chosen action is start_one5
+The time of the plan so far: 9
+started step 17
+Current state is state: got(a) ; got(b) ; inExecution(start-one5) ; got(c) ; got(e) ; got(f) ; got(d) ; got(g) ; got(h) ; 
+The chosen action is end_one5
+The time of the plan so far: 10
+started step 18
+Current state is state: got(a) ; got(i) ; 
+The chosen action is start_one1
+The time of the plan so far: 10
+started step 19
+Current state is state: got(i) ; inExecution(start-one1) ; got(a) ; 
+The chosen action is start_two1
+The time of the plan so far: 10
+started step 20
+Current state is state: got(i) ; inExecution(start-one1) ; got(a) ; inExecution(start-two1) ; 
+The chosen action is start_four1
+The time of the plan so far: 10
+started step 21
+Current state is state: inExecution(start-one1) ; got(a) ; got(i) ; inExecution(start-four1) ; inExecution(start-two1) ; 
+The chosen action is end_one1
+The time of the plan so far: 11
+started step 22
+Current state is state: got(d) ; got(a) ; got(i) ; inExecution(start-four1) ; inExecution(start-two1) ; 
+The chosen action is start_one2
+The time of the plan so far: 11
+started step 23
+Current state is state: got(d) ; inExecution(start-one2) ; got(a) ; got(i) ; inExecution(start-four1) ; inExecution(start-two1) ; 
+The chosen action is end_two1
+The time of the plan so far: 12
+started step 24
+Current state is state: got(d) ; inExecution(start-one2) ; got(a) ; got(i) ; got(c) ; inExecution(start-four1) ; 
+The chosen action is end_one2
+The time of the plan so far: 12
+started step 25
+Current state is state: got(d) ; got(a) ; got(i) ; got(c) ; inExecution(start-four1) ; got(e) ; 
+The chosen action is start_one3
+The time of the plan so far: 13
+started step 26
+Current state is state: got(d) ; got(a) ; inExecution(start-one3) ; got(i) ; got(c) ; inExecution(start-four1) ; got(e) ; 
+The chosen action is start_two2
+The time of the plan so far: 13
+started step 27
+Current state is state: inExecution(start-two2) ; got(d) ; got(a) ; inExecution(start-one3) ; got(i) ; got(c) ; inExecution(start-four1) ; got(e) ; 
+The chosen action is end_one3
+The time of the plan so far: 14
+started step 28
+Current state is state: inExecution(start-two2) ; got(a) ; got(c) ; got(e) ; got(d) ; got(g) ; got(i) ; inExecution(start-four1) ; 
+The chosen action is start_one4
+The time of the plan so far: 14
+started step 29
+Current state is state: inExecution(start-two2) ; got(a) ; inExecution(start-one4) ; got(c) ; got(e) ; got(d) ; got(g) ; got(i) ; inExecution(start-four1) ; 
+The chosen action is end_four1
+The time of the plan so far: 14
+started step 30
+Current state is state: inExecution(start-two2) ; got(a) ; inExecution(start-one4) ; got(b) ; got(c) ; got(e) ; got(d) ; got(g) ; got(i) ; 
+The chosen action is end_two2
+The time of the plan so far: 15
+started step 31
+Current state is state: got(a) ; inExecution(start-one4) ; got(b) ; got(c) ; got(e) ; got(f) ; got(d) ; got(g) ; got(i) ; 
+The chosen action is end_one4
+The time of the plan so far: 15
+Current state is state: got(a) ; got(b) ; got(c) ; got(e) ; got(f) ; got(d) ; got(g) ; got(h) ; got(i) ; 
+The amount of time the plan took: 15
+{"algorithm": "TP-MCTS-reference", "scenario": "15_conc", "seed": 0, "success": true, "time": 15, "failure": "", "decisions": 32, "interruptions": 0, "search_seconds": 3.227767126999936, "execution_model": "native-STN", "log_dir": "/results/15_conc/tp_mcts/native/20261027_083339_15_conc_23411dce", "input_sha256": {"domain": "df9d4cf224e26de3d0a866d6591f02b58d50b278f481ef751e61c09daaa4523f", "problem": "8a1b962d22909f3ac88e0cf88e88cc3e62b0c30a88d86921afe1094ebc0c83cf", "config": "fc2cd2fee9b96fe9d7bbefe22af5f171be337f0c41b51becd4097468a589a2f5"}, "makespan": 15}

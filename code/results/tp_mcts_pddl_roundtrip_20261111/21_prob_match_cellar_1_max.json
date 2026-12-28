@@ -1,0 +1,184 @@
+{
+  "instance": "21_prob_match_cellar_1",
+  "selection": "max",
+  "seed": 0,
+  "iterations": 8,
+  "depth": 20,
+  "status": "matched_goal",
+  "trace": [
+    {
+      "action": "start_light_match_m0",
+      "decision": {
+        "action": 0,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 5.6291e-05,
+        "state_nodes": 5,
+        "heuristic_evaluations": 7,
+        "actions": [
+          {
+            "id": 0,
+            "visits": 9,
+            "value": 0.7469216637775504,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                1,
+                3
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 0,
+        "terminal": false,
+        "active": 1
+      },
+      "state": {
+        "state": [
+          0,
+          1,
+          3
+        ],
+        "terminal": false,
+        "active": 1,
+        "end_time": 0,
+        "mdp_legal": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "action": "start_mend_fuse_m0_f0",
+      "decision": {
+        "action": 2,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 5.3542e-05,
+        "state_nodes": 5,
+        "heuristic_evaluations": 7,
+        "actions": [
+          {
+            "id": 1,
+            "visits": 3,
+            "value": -23.75,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "id": 2,
+            "visits": 7,
+            "value": 0.8443979127149441,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                1,
+                2,
+                3
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 0,
+        "terminal": false,
+        "active": 2
+      },
+      "state": {
+        "state": [
+          1,
+          2,
+          3
+        ],
+        "terminal": false,
+        "active": 2,
+        "end_time": 0,
+        "mdp_legal": [
+          3
+        ]
+      }
+    },
+    {
+      "action": "end_mend_fuse_m0_f0",
+      "decision": {
+        "action": 3,
+        "iterations": 8,
+        "root_visits": 9,
+        "decision_s": 3.9041e-05,
+        "state_nodes": 3,
+        "heuristic_evaluations": 4,
+        "actions": [
+          {
+            "id": 3,
+            "visits": 9,
+            "value": 0.8361312394326884,
+            "lower": null,
+            "upper": null,
+            "outcome_states": [
+              [
+                0,
+                1,
+                3
+              ]
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "native_time": 2,
+        "terminal": true,
+        "active": 1
+      },
+      "state": {
+        "state": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "terminal": true,
+        "active": 1,
+        "end_time": 2,
+        "mdp_legal": [
+          1
+        ]
+      }
+    }
+  ],
+  "model": {
+    "structural_sha256": "6975ef610a09bf4c7d4e94f28707b1f0c8617a2ddeb77d3422ffc9ac740dee8e",
+    "semantic_sha256": "3b3c7b37509053bdc2c0fb6f799d5cff0f6c77ee3005c5f69cb911a06b53275d",
+    "probability_checks": 4,
+    "native_fact_count": 6,
+    "compiled_actions": 4,
+    "input_sha256": {
+      "domain.pddl": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+      "problem.pddl": "cc06d6c6250c8ed1b4da501232448a439d8374a4841c3d48ca55d74cd7f7c380",
+      "config.json": "8417c8b0593e2186f66309786f85c58932231660aef6bc6d55c8a989176f4604"
+    },
+    "ground_actions": 2,
+    "ground_propositions": 4,
+    "probability_groups": 1,
+    "instantaneous_actions": 0
+  },
+  "native_build": {
+    "binary": "/workspace/code/01_TP_MCTS_CPP/build/portable/tp_mcts",
+    "binary_sha256": "8bf3d1aa3f390940f4f457f74f2222c6e8a99802d8d9eaf007d0394091d7da56",
+    "protocol": "TPMCTS_PROCESS1",
+    "execution": "persistent subprocess"
+  },
+  "makespan": 2,
+  "matched_transitions": 3,
+  "elapsed_s": 0.3877375420000817
+}

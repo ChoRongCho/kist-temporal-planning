@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "run_id": "20261027_082839_01_stuck_car_1_04354d08",
+  "started_at": "2026-10-27T08:28:39.739061+09:00",
+  "status": "succeeded",
+  "success": true,
+  "makespan": 11,
+  "search_decisions": 10,
+  "executed_events": 10,
+  "search_totals": {
+    "iterations": 1970,
+    "simulated_transitions": 6713,
+    "heuristic_evaluations": 1155,
+    "heuristic_seconds": 0.43007722200000065,
+    "heuristic_values_recorded": 1155,
+    "heuristic_value_sum": 716.6726105722291,
+    "state_nodes_created": 1165,
+    "action_nodes_created": 2747,
+    "stn_checks": 2747,
+    "temporal_prunes": 23,
+    "search_seconds": 1.0041720820000002,
+    "heuristic_value_mean": 0.6204957667292027
+  },
+  "max_search_depth": 8,
+  "wall_seconds": 1.0646185420000003,
+  "final_state": {
+    "plan_time": 11,
+    "state_true": [
+      "car_out",
+      "free(hands)",
+      "free(legs)",
+      "rock_under_car(good)",
+      "tired"
+    ],
+    "goals_satisfied": [
+      "car_out"
+    ],
+    "goals_remaining": [],
+    "pending_ends": {},
+    "stn_nodes": 12,
+    "stn_constraints": "END PLAN - START PLAN <= 15\nSTART PLAN - END ACTION end_push_car_gas <= -11\nSTART PLAN - START ACTION start_push_car_gas <= -7\nSTART PLAN - END ACTION end_place_rock_good <= -7\nSTART PLAN - START ACTION start_place_rock_good <= -5\nSTART PLAN - END ACTION end_rest <= -5\nSTART PLAN - START ACTION start_rest <= -4\nSTART PLAN - END ACTION end_push_car <= -4\nSTART PLAN - START ACTION start_push_car <= -2\nSTART PLAN - END ACTION end_search <= -2\nSTART PLAN - START ACTION start_search <= 0\nSTART ACTION start_search - START PLAN <= 0\nSTART ACTION start_search - END ACTION end_search <= -2\nSTART ACTION start_search - END PLAN <= 0\nEND ACTION end_search - START ACTION start_push_car <= 0\nEND ACTION end_search - START ACTION start_search <= 2\nEND ACTION end_search - START PLAN <= 2\nSTART ACTION start_push_car - START PLAN <= 2\nSTART ACTION start_push_car - END ACTION end_push_car <= -2\nSTART ACTION start_push_car - END PLAN <= 0\nEND ACTION end_push_car - START ACTION start_rest <= 0\nEND ACTION end_push_car - START ACTION start_push_car <= 2\nEND ACTION end_push_car - START PLAN <= 4\nSTART ACTION start_rest - START PLAN <= 4\nSTART ACTION start_rest - END ACTION end_rest <= -1\nSTART ACTION start_rest - END PLAN <= 0\nEND ACTION end_rest - START ACTION start_place_rock_good <= 0\nEND ACTION end_rest - START ACTION start_rest <= 1\nEND ACTION end_rest - START PLAN <= 5\nSTART ACTION start_place_rock_good - START PLAN <= 5\nSTART ACTION start_place_rock_good - END ACTION end_place_rock_good <= -2\nSTART ACTION start_place_rock_good - END PLAN <= 0\nEND ACTION end_place_rock_good - START ACTION start_push_car_gas <= 0\nEND ACTION end_place_rock_good - START ACTION start_place_rock_good <= 2\nEND ACTION end_place_rock_good - START PLAN <= 7\nSTART ACTION start_push_car_gas - START PLAN <= 7\nSTART ACTION start_push_car_gas - END ACTION end_push_car_gas <= -4\nSTART ACTION start_push_car_gas - END PLAN <= 0\nEND ACTION end_push_car_gas - START PLAN <= 11\nEND ACTION end_push_car_gas - END PLAN <= 0\nEND ACTION end_push_car_gas - START ACTION start_push_car_gas <= 4"
+  },
+  "reason": "goal_reached",
+  "finished_at": "2026-10-27T08:28:40.803682+09:00"
+}

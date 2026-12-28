@@ -1,0 +1,99 @@
+{
+  "seed": 0,
+  "version": 9,
+  "cases": [
+    {
+      "status": "success",
+      "success": true,
+      "time": 14.0,
+      "search_seconds": 0.005793541999999999,
+      "repairs": [],
+      "input": "code/data/baselines/mrta/repair_delay.json",
+      "input_sha256": "fcc6e818f129854248e099183a9e7f2953f249eb0afb7069cfbfcb3b8bad5d64",
+      "case": "nominal"
+    },
+    {
+      "status": "success",
+      "success": true,
+      "time": 16.0,
+      "search_seconds": 0.001574625000000003,
+      "repairs": [
+        {
+          "delay": [
+            2,
+            1,
+            1
+          ],
+          "repaired": true,
+          "replanned": false,
+          "seconds": 8.229200000000464e-05
+        }
+      ],
+      "input": "code/data/baselines/mrta/repair_delay.json",
+      "input_sha256": "fcc6e818f129854248e099183a9e7f2953f249eb0afb7069cfbfcb3b8bad5d64",
+      "case": "delay_repair"
+    },
+    {
+      "status": "success",
+      "success": true,
+      "time": 56.00000000000001,
+      "search_seconds": 0.0011578750000000027,
+      "repairs": [],
+      "input": "code/data/baselines/mrta/fragmentation.json",
+      "input_sha256": "a3a4a5e925fd13e02b65b9ac357fe81d5f1706e6b6c66633991a632664f8d6bb",
+      "case": "fragmentation"
+    },
+    {
+      "status": "success",
+      "success": true,
+      "time": 40.0,
+      "search_seconds": 0.001316332999999996,
+      "repairs": [],
+      "input": "code/data/baselines/mrta/relay.json",
+      "input_sha256": "d71a8cd4d282e66b7e78ccde9c9289ee450d4d0ac7e74544064ad66cbc9b43b9",
+      "case": "relay"
+    },
+    {
+      "status": "success",
+      "success": true,
+      "time": 42.0,
+      "search_seconds": 0.0018614579999999964,
+      "repairs": [
+        {
+          "delay": [
+            2,
+            1,
+            1
+          ],
+          "repaired": true,
+          "replanned": false,
+          "seconds": 0.00045225000000000126
+        }
+      ],
+      "input": "code/data/baselines/mrta/relay.json",
+      "input_sha256": "d71a8cd4d282e66b7e78ccde9c9289ee450d4d0ac7e74544064ad66cbc9b43b9",
+      "case": "relay_delay"
+    },
+    {
+      "status": "success",
+      "success": true,
+      "time": 46.0,
+      "search_seconds": 0.001557625000000007,
+      "repairs": [
+        {
+          "delay": [
+            30,
+            1,
+            1
+          ],
+          "repaired": false,
+          "replanned": true,
+          "seconds": 0.00021512499999999657
+        }
+      ],
+      "input": "code/data/baselines/mrta/reallocation.json",
+      "input_sha256": "0840fa7da6079089e6984558ebea27aa531f13eed6da880cfd68b8aa38a9935d",
+      "case": "reallocation"
+    }
+  ]
+}

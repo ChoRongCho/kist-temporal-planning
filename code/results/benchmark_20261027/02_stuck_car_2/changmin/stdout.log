@@ -1,0 +1,229 @@
+{
+  "name": "grounder_instance-02_stuck_car_2",
+  "events": 48,
+  "initial_true": [
+    "free(r0, hands)",
+    "free(r0, legs)",
+    "free(r1, hands)",
+    "free(r1, legs)"
+  ],
+  "goals": [
+    "car_out(c0)",
+    "car_out(c1)"
+  ],
+  "deadline": 20,
+  "initial_stn": "END PLAN - START PLAN <= 20\nSTART PLAN - END PLAN <= 0",
+  "log_dir": "/results/02_stuck_car_2/changmin/native/20261027_082841_02_stuck_car_2_9340212d"
+}
+started step 0
+Current state is state: free(r1, hands) ; free(r1, legs) ; free(r0, hands) ; free(r0, legs) ; 
+The chosen action is start_push_gas_r0_c0
+The time of the plan so far: 0
+started step 1
+Current state is state: inExecution(start-push_gas_r0_c0) ; free(r0, hands) ; free(r1, hands) ; free(r1, legs) ; 
+The chosen action is start_search_r0
+The time of the plan so far: 0
+started step 2
+Current state is state: inExecution(start-push_gas_r0_c0) ; inExecution(start-search_r0) ; free(r1, hands) ; free(r1, legs) ; 
+The chosen action is end_push_gas_r0_c0
+The time of the plan so far: 2
+started step 3
+Current state is state: inExecution(start-search_r0) ; free(r0, legs) ; free(r1, hands) ; free(r1, legs) ; 
+The chosen action is end_search_r0
+The time of the plan so far: 2
+started step 4
+Current state is state: free(r0, hands) ; got_rock(r0, good) ; free(r0, legs) ; free(r1, hands) ; free(r1, legs) ; 
+The chosen action is start_place_rock_r0_c0_good
+The time of the plan so far: 2
+started step 5
+Current state is state: got_rock(r0, good) ; inExecution(start-place_rock_r0_c0_good) ; free(r1, hands) ; free(r1, legs) ; 
+The chosen action is start_push_gas_r1_c0
+The time of the plan so far: 2
+started step 6
+Current state is state: inExecution(start-push_gas_r1_c0) ; got_rock(r0, good) ; inExecution(start-place_rock_r0_c0_good) ; free(r1, hands) ; 
+The chosen action is end_push_gas_r1_c0
+The time of the plan so far: 4
+started step 7
+Current state is state: got_rock(r0, good) ; inExecution(start-place_rock_r0_c0_good) ; free(r1, hands) ; free(r1, legs) ; 
+The chosen action is end_place_rock_r0_c0_good
+The time of the plan so far: 4
+started step 8
+Current state is state: free(r0, legs) ; free(r0, hands) ; rock_under_car(c0, good) ; free(r1, hands) ; free(r1, legs) ; 
+The chosen action is start_search_r1
+The time of the plan so far: 4
+started step 9
+Current state is state: free(r0, hands) ; rock_under_car(c0, good) ; free(r0, legs) ; inExecution(start-search_r1) ; free(r1, legs) ; 
+The chosen action is start_search_r0
+The time of the plan so far: 4
+started step 10
+Current state is state: inExecution(start-search_r0) ; rock_under_car(c0, good) ; free(r0, legs) ; inExecution(start-search_r1) ; free(r1, legs) ; 
+The chosen action is end_search_r0
+The time of the plan so far: 6
+started step 11
+Current state is state: free(r0, hands) ; rock_under_car(c0, good) ; free(r0, legs) ; inExecution(start-search_r1) ; got_rock(r0, good) ; free(r1, legs) ; 
+The chosen action is end_search_r1
+The time of the plan so far: 6
+started step 12
+Current state is state: free(r0, hands) ; rock_under_car(c0, good) ; free(r0, legs) ; got_rock(r0, good) ; free(r1, legs) ; got_rock(r1, good) ; free(r1, hands) ; 
+The chosen action is start_search_r0
+The time of the plan so far: 6
+started step 13
+Current state is state: inExecution(start-search_r0) ; rock_under_car(c0, good) ; free(r0, legs) ; got_rock(r0, good) ; free(r1, hands) ; free(r1, legs) ; got_rock(r1, good) ; 
+The chosen action is start_place_rock_r1_c0_good
+The time of the plan so far: 6
+started step 14
+Current state is state: inExecution(start-search_r0) ; got_rock(r0, good) ; rock_under_car(c0, good) ; free(r0, legs) ; got_rock(r1, good) ; inExecution(start-place_rock_r1_c0_good) ; 
+The chosen action is end_search_r0
+The time of the plan so far: 8
+started step 15
+Current state is state: got_rock(r0, good) ; rock_under_car(c0, good) ; free(r0, legs) ; free(r0, hands) ; got_rock(r1, good) ; inExecution(start-place_rock_r1_c0_good) ; 
+The chosen action is start_search_r0
+The time of the plan so far: 8
+started step 16
+Current state is state: inExecution(start-search_r0) ; got_rock(r0, good) ; rock_under_car(c0, good) ; free(r0, legs) ; got_rock(r1, good) ; inExecution(start-place_rock_r1_c0_good) ; 
+The chosen action is end_place_rock_r1_c0_good
+The time of the plan so far: 8
+started step 17
+Current state is state: free(r0, legs) ; free(r1, hands) ; free(r1, legs) ; tired(r1) ; inExecution(start-search_r0) ; got_rock(r0, good) ; rock_under_car(c0, good) ; 
+The chosen action is start_push_gas_r0_c0
+The time of the plan so far: 8
+started step 18
+Current state is state: inExecution(start-push_gas_r0_c0) ; inExecution(start-search_r0) ; got_rock(r0, good) ; rock_under_car(c0, good) ; free(r1, hands) ; free(r1, legs) ; tired(r1) ; 
+The chosen action is start_rest_r1
+The time of the plan so far: 9
+started step 19
+Current state is state: inExecution(start-push_gas_r0_c0) ; inExecution(start-rest_r1) ; inExecution(start-search_r0) ; got_rock(r0, good) ; rock_under_car(c0, good) ; free(r1, hands) ; free(r1, legs) ; tired(r1) ; 
+The chosen action is end_push_gas_r0_c0
+The time of the plan so far: 10
+started step 20
+Current state is state: inExecution(start-rest_r1) ; free(r0, legs) ; free(r1, hands) ; free(r1, legs) ; tired(r1) ; inExecution(start-search_r0) ; got_rock(r0, good) ; rock_under_car(c0, good) ; 
+The chosen action is end_search_r0
+The time of the plan so far: 10
+started step 21
+Current state is state: inExecution(start-rest_r1) ; free(r0, hands) ; free(r0, legs) ; free(r1, hands) ; free(r1, legs) ; tired(r1) ; got_rock(r0, good) ; rock_under_car(c0, good) ; 
+The chosen action is end_rest_r1
+The time of the plan so far: 10
+started step 22
+Current state is state: free(r0, hands) ; free(r0, legs) ; free(r1, hands) ; free(r1, legs) ; got_rock(r0, good) ; rock_under_car(c0, good) ; 
+The chosen action is start_place_rock_r0_c0_good
+The time of the plan so far: 10
+started step 23
+Current state is state: got_rock(r0, good) ; rock_under_car(c0, good) ; free(r1, hands) ; free(r1, legs) ; inExecution(start-place_rock_r0_c0_good) ; 
+The chosen action is start_push_gas_r1_c0
+The time of the plan so far: 10
+started step 24
+Current state is state: inExecution(start-push_gas_r1_c0) ; got_rock(r0, good) ; rock_under_car(c0, good) ; inExecution(start-place_rock_r0_c0_good) ; free(r1, hands) ; 
+The chosen action is start_push_car_r1_c1
+The time of the plan so far: 10
+started step 25
+Current state is state: inExecution(start-push_gas_r1_c0) ; got_rock(r0, good) ; rock_under_car(c0, good) ; inExecution(start-place_rock_r0_c0_good) ; inExecution(start-push_car_r1_c1) ; 
+The chosen action is end_push_gas_r1_c0
+The time of the plan so far: 12
+started step 26
+Current state is state: got_rock(r0, good) ; rock_under_car(c0, good) ; inExecution(start-place_rock_r0_c0_good) ; free(r1, legs) ; inExecution(start-push_car_r1_c1) ; 
+The chosen action is end_push_car_r1_c1
+The time of the plan so far: 12
+started step 27
+Current state is state: got_rock(r0, good) ; rock_under_car(c0, good) ; inExecution(start-place_rock_r0_c0_good) ; free(r1, hands) ; free(r1, legs) ; 
+The chosen action is end_place_rock_r0_c0_good
+The time of the plan so far: 12
+started step 28
+Current state is state: free(r0, legs) ; rock_under_car(c0, good) ; free(r0, hands) ; free(r1, hands) ; free(r1, legs) ; tired(r0) ; 
+The chosen action is start_search_r1
+The time of the plan so far: 12
+started step 29
+Current state is state: free(r0, hands) ; rock_under_car(c0, good) ; free(r0, legs) ; inExecution(start-search_r1) ; free(r1, legs) ; tired(r0) ; 
+The chosen action is start_push_gas_r1_c1
+The time of the plan so far: 12
+started step 30
+Current state is state: free(r0, hands) ; rock_under_car(c0, good) ; free(r0, legs) ; inExecution(start-search_r1) ; inExecution(start-push_gas_r1_c1) ; tired(r0) ; 
+The chosen action is start_rest_r0
+The time of the plan so far: 13
+started step 31
+Current state is state: inExecution(start-rest_r0) ; free(r0, hands) ; rock_under_car(c0, good) ; free(r0, legs) ; inExecution(start-search_r1) ; inExecution(start-push_gas_r1_c1) ; tired(r0) ; 
+The chosen action is end_push_gas_r1_c1
+The time of the plan so far: 14
+started step 32
+Current state is state: inExecution(start-rest_r0) ; free(r0, hands) ; rock_under_car(c0, good) ; free(r0, legs) ; inExecution(start-search_r1) ; free(r1, legs) ; tired(r0) ; 
+The chosen action is end_rest_r0
+The time of the plan so far: 14
+started step 33
+Current state is state: free(r0, hands) ; rock_under_car(c0, good) ; free(r0, legs) ; inExecution(start-search_r1) ; free(r1, legs) ; 
+The chosen action is start_push_car_r0_c1
+The time of the plan so far: 14
+started step 34
+Current state is state: inExecution(start-push_car_r0_c1) ; rock_under_car(c0, good) ; free(r0, legs) ; inExecution(start-search_r1) ; free(r1, legs) ; 
+The chosen action is end_search_r1
+The time of the plan so far: 14
+started step 35
+Current state is state: free(r1, legs) ; rock_under_car(c0, good) ; free(r0, legs) ; free(r1, hands) ; inExecution(start-push_car_r0_c1) ; got_rock(r1, good) ; 
+The chosen action is start_push_gas_r1_c0
+The time of the plan so far: 14
+started step 36
+Current state is state: inExecution(start-push_car_r0_c1) ; inExecution(start-push_gas_r1_c0) ; rock_under_car(c0, good) ; free(r0, legs) ; free(r1, hands) ; got_rock(r1, good) ; 
+The chosen action is start_search_r1
+The time of the plan so far: 14
+started step 37
+Current state is state: inExecution(start-push_gas_r1_c0) ; rock_under_car(c0, good) ; free(r0, legs) ; inExecution(start-search_r1) ; inExecution(start-push_car_r0_c1) ; got_rock(r1, good) ; 
+The chosen action is end_push_car_r0_c1
+The time of the plan so far: 16
+started step 38
+Current state is state: inExecution(start-push_gas_r1_c0) ; free(r0, hands) ; rock_under_car(c0, good) ; free(r0, legs) ; inExecution(start-search_r1) ; got_rock(r1, good) ; tired(r0) ; 
+The chosen action is end_push_gas_r1_c0
+The time of the plan so far: 16
+started step 39
+Current state is state: free(r0, hands) ; free(r0, legs) ; free(r1, legs) ; tired(r0) ; rock_under_car(c0, good) ; inExecution(start-search_r1) ; got_rock(r1, good) ; car_out(c0) ; 
+The chosen action is start_rest_r0
+The time of the plan so far: 16
+started step 40
+Current state is state: inExecution(start-rest_r0) ; free(r0, hands) ; free(r0, legs) ; free(r1, legs) ; tired(r0) ; rock_under_car(c0, good) ; inExecution(start-search_r1) ; got_rock(r1, good) ; car_out(c0) ; 
+The chosen action is start_push_gas_r1_c1
+The time of the plan so far: 16
+started step 41
+Current state is state: inExecution(start-rest_r0) ; free(r0, hands) ; inExecution(start-push_gas_r1_c1) ; free(r0, legs) ; tired(r0) ; rock_under_car(c0, good) ; inExecution(start-search_r1) ; got_rock(r1, good) ; car_out(c0) ; 
+The chosen action is end_search_r1
+The time of the plan so far: 16
+started step 42
+Current state is state: inExecution(start-rest_r0) ; free(r0, hands) ; inExecution(start-push_gas_r1_c1) ; free(r0, legs) ; free(r1, hands) ; tired(r0) ; rock_under_car(c0, good) ; got_rock(r1, good) ; car_out(c0) ; 
+The chosen action is start_push_car_r1_c0
+The time of the plan so far: 16
+started step 43
+Current state is state: inExecution(start-rest_r0) ; free(r0, hands) ; inExecution(start-push_gas_r1_c1) ; free(r0, legs) ; tired(r0) ; inExecution(start-push_car_r1_c0) ; rock_under_car(c0, good) ; got_rock(r1, good) ; car_out(c0) ; 
+The chosen action is end_rest_r0
+The time of the plan so far: 17
+started step 44
+Current state is state: free(r0, hands) ; inExecution(start-push_gas_r1_c1) ; free(r0, legs) ; car_out(c0) ; rock_under_car(c0, good) ; got_rock(r1, good) ; inExecution(start-push_car_r1_c0) ; 
+The chosen action is end_push_gas_r1_c1
+The time of the plan so far: 18
+started step 45
+Current state is state: free(r0, hands) ; free(r0, legs) ; rock_under_car(c0, good) ; free(r1, legs) ; got_rock(r1, good) ; car_out(c0) ; inExecution(start-push_car_r1_c0) ; 
+The chosen action is start_search_r0
+The time of the plan so far: 18
+started step 46
+Current state is state: inExecution(start-search_r0) ; rock_under_car(c0, good) ; free(r0, legs) ; free(r1, legs) ; got_rock(r1, good) ; car_out(c0) ; inExecution(start-push_car_r1_c0) ; 
+The chosen action is start_push_gas_r1_c1
+The time of the plan so far: 18
+started step 47
+Current state is state: inExecution(start-search_r0) ; rock_under_car(c0, good) ; free(r0, legs) ; inExecution(start-push_gas_r1_c1) ; got_rock(r1, good) ; car_out(c0) ; inExecution(start-push_car_r1_c0) ; 
+The chosen action is end_push_car_r1_c0
+The time of the plan so far: 18
+started step 48
+Current state is state: inExecution(start-push_gas_r1_c1) ; free(r0, legs) ; free(r1, hands) ; inExecution(start-search_r0) ; rock_under_car(c0, good) ; got_rock(r1, good) ; car_out(c0) ; 
+The chosen action is end_push_gas_r1_c1
+The time of the plan so far: 20
+started step 49
+Current state is state: inExecution(start-search_r0) ; free(r0, legs) ; rock_under_car(c0, good) ; free(r1, hands) ; free(r1, legs) ; got_rock(r1, good) ; car_out(c0) ; 
+The chosen action is start_place_rock_r1_c0_good
+The time of the plan so far: 20
+started step 50
+Current state is state: inExecution(start-search_r0) ; rock_under_car(c0, good) ; free(r0, legs) ; got_rock(r1, good) ; car_out(c0) ; inExecution(start-place_rock_r1_c0_good) ; 
+The chosen action is end_search_r0
+The time of the plan so far: 20
+started step 51
+Current state is state: free(r0, hands) ; rock_under_car(c0, good) ; free(r0, legs) ; got_rock(r0, good) ; got_rock(r1, good) ; car_out(c0) ; inExecution(start-place_rock_r1_c0_good) ; 
+The chosen action is start_place_rock_r0_c0_good
+The time of the plan so far: 20
+started step 52
+4
+A valid plan is not found
+{"algorithm": "TP-MCTS-modular", "scenario": "02_stuck_car_2", "seed": 0, "success": false, "time": null, "failure": "no_feasible_action", "decisions": 53, "interruptions": 0, "search_seconds": 5.425179002, "execution_model": "native-STN", "log_dir": "/results/02_stuck_car_2/changmin/native/20261027_082841_02_stuck_car_2_9340212d", "input_sha256": {"domain": "57dc03d31d87cb1ffe77d20f0d55a0cda60c06a22f527021bc7e7fe4a1560080", "problem": "4013541dff20a10282a2a19018b27257d89491f5f6221d74c98f3a587eb69927", "config": "37878860d64c7d46d577bd429e31802d152454539f718d0a1f713d0c55ebae43"}, "makespan": null}

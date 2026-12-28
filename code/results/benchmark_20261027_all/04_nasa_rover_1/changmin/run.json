@@ -1,0 +1,52 @@
+{
+  "instance": "04_nasa_rover_1",
+  "baseline": "changmin",
+  "wall_seconds": 6.735010462000005,
+  "returncode": 0,
+  "input_sha256_expected": {
+    "domain": "28717ace1f1741349a4b104d5951ae4189bf0a669f82c11316e1c143384f9895",
+    "problem": "fe09a07b51ca4c8105aefa0b44949834295b5c313a0166f40f68e2458724e6ef",
+    "config": "4b68fcefbb08d2f294a0b44c53956f257706cc736c91f096918a7a5c8245ac63"
+  },
+  "command": [
+    "/usr/local/bin/python3",
+    "-u",
+    "/code/benchmark_domains.py",
+    "--worker",
+    "changmin",
+    "--instance",
+    "04_nasa_rover_1",
+    "--run-dir",
+    "/results/04_nasa_rover_1/changmin",
+    "--search-time",
+    "0.1",
+    "--iterations",
+    "200",
+    "--depth",
+    "30",
+    "--max-decisions",
+    "200",
+    "--run-timeout",
+    "20.0",
+    "--seed",
+    "0"
+  ],
+  "algorithm": "TP-MCTS-modular",
+  "scenario": "04_nasa_rover_1",
+  "seed": 0,
+  "success": true,
+  "time": 33,
+  "failure": "",
+  "decisions": 58,
+  "interruptions": 0,
+  "search_seconds": 5.995239792000007,
+  "execution_model": "native-STN",
+  "log_dir": "/results/04_nasa_rover_1/changmin/native/20261027_082947_04_nasa_rover_1_6bb328fd",
+  "input_sha256": {
+    "domain": "28717ace1f1741349a4b104d5951ae4189bf0a669f82c11316e1c143384f9895",
+    "problem": "fe09a07b51ca4c8105aefa0b44949834295b5c313a0166f40f68e2458724e6ef",
+    "config": "4b68fcefbb08d2f294a0b44c53956f257706cc736c91f096918a7a5c8245ac63"
+  },
+  "input_hash_verified": true,
+  "status": "success"
+}

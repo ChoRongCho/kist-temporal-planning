@@ -1,0 +1,100 @@
+{
+  "instance": "19_prob_conc_10",
+  "baseline": "hops",
+  "wall_seconds": 0.268742833000033,
+  "returncode": 1,
+  "input_sha256_expected": {
+    "domain": "021d9f48bcf33b3c8217e8d2afe93673b7b8f51ad333900e1931641c707bbea4",
+    "problem": "2a97333f58edc4496ba2346bd3e6713b5846aba775168b2029be89d3497eef61",
+    "config": "f8c9347af4f0dd6d3afc6cf2a5e3f6a878bb0334a0bcc33f28e6b56a590c6a73"
+  },
+  "command": [
+    "/usr/local/bin/python3",
+    "-u",
+    "/code/benchmark_domains.py",
+    "--worker",
+    "hops",
+    "--instance",
+    "19_prob_conc_10",
+    "--run-dir",
+    "/results/19_prob_conc_10/hops",
+    "--search-time",
+    "0.1",
+    "--iterations",
+    "200",
+    "--depth",
+    "30",
+    "--max-decisions",
+    "200",
+    "--run-timeout",
+    "20.0",
+    "--seed",
+    "0"
+  ],
+  "algorithm": "HOPS-temporal-adaptation",
+  "scenario": "instance-19_prob_conc_10",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "021d9f48bcf33b3c8217e8d2afe93673b7b8f51ad333900e1931641c707bbea4",
+    "problem": "2a97333f58edc4496ba2346bd3e6713b5846aba775168b2029be89d3497eef61",
+    "config": "f8c9347af4f0dd6d3afc6cf2a5e3f6a878bb0334a0bcc33f28e6b56a590c6a73"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": false,
+  "time": 15.0,
+  "failure": "goal_deadline:got d",
+  "goals": [
+    {
+      "name": "got a",
+      "conditions": [
+        [
+          "got a",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got b",
+      "conditions": [
+        [
+          "got b",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got c",
+      "conditions": [
+        [
+          "got c",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got d",
+      "conditions": [
+        [
+          "got d",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    }
+  ],
+  "facts": [
+    "got a",
+    "got b",
+    "got c"
+  ],
+  "decisions": 23,
+  "interruptions": 0,
+  "search_seconds": 0.10382387399988602,
+  "input_hash_verified": true,
+  "status": "plan_failed"
+}

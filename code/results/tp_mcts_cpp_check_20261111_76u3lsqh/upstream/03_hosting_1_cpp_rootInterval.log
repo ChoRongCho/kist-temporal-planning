@@ -1,0 +1,5 @@
+snap 1 start_cook {'native_time': 0, 'terminal': False, 'active': 1}
+snap 2 start_clean {'native_time': 5, 'terminal': False, 'active': 2}
+snap 3 end_cook {'native_time': 10, 'terminal': False, 'active': 1}
+snap 4 end_clean {'native_time': 10, 'terminal': True, 'active': 0}
+{"instance": "03_hosting_1", "backend": "cpp", "status": "solved", "makespan": 10, "elapsed_seconds": 0.9869310419999806}

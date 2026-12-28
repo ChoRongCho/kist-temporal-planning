@@ -1,0 +1,246 @@
+{
+  "algorithm": "RAE-UPOM-temporal-adaptation",
+  "scenario": "stochastic_retry",
+  "input_sha256": {
+    "scenario": "15801c5f569c987b2234d103ef25429c1e2b85d3f3d522d9061f153aa6f83b91"
+  },
+  "inputs": {
+    "scenario": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/baselines/stochastic_retry.json"
+  },
+  "support": "supported",
+  "reasons": [],
+  "status": "success",
+  "success": true,
+  "failure": "",
+  "time": 5.0,
+  "decisions": 7,
+  "interruptions": 0,
+  "search_seconds": 0.00013245900000000838,
+  "execution_model": "explicit-event",
+  "observation_model": "fully-observed",
+  "duration_model": "fixed",
+  "seed": 0,
+  "trace": [
+    {
+      "step": 0,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:work",
+      "search_seconds": 7.258400000000054e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 0,
+        "last_method": "auto:goal:done:work",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "work",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 1,
+      "time_before": 0.0,
+      "time_after": 1.0,
+      "choice": "wait",
+      "search_seconds": 4.75000000000475e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:done:work",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "work",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 2,
+      "time_before": 1.0,
+      "time_after": 2.0,
+      "choice": "wait",
+      "search_seconds": 2.5000000000025002e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:done:work",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "work",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [],
+      "running": [],
+      "goals": [
+        "done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 3,
+      "time_before": 2.0,
+      "time_after": 3.0,
+      "choice": "wait",
+      "search_seconds": 3.0500000000002747e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 1,
+        "retries": 1,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [],
+      "goals": [
+        "done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 4,
+      "time_before": 3.0,
+      "time_after": 3.0,
+      "choice": "start:work",
+      "search_seconds": 1.758300000000157e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 1,
+        "retries": 1,
+        "last_method": "auto:goal:done:work",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "work",
+          "started": 3.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 5,
+      "time_before": 3.0,
+      "time_after": 4.0,
+      "choice": "wait",
+      "search_seconds": 2.1669999999973655e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 1,
+        "last_method": "auto:goal:done:work",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "work",
+          "started": 3.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 6,
+      "time_before": 4.0,
+      "time_after": 5.0,
+      "choice": "wait",
+      "search_seconds": 2.3749999999989058e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 1,
+        "last_method": "auto:goal:done:work",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "work",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "done"
+      ],
+      "running": [],
+      "goals": [
+        "done"
+      ],
+      "failure": ""
+    }
+  ],
+  "facts": [
+    "done"
+  ],
+  "goals": [
+    {
+      "name": "done",
+      "conditions": [
+        [
+          "done",
+          true
+        ]
+      ],
+      "deadline": 8.0
+    }
+  ],
+  "adaptation": true,
+  "clock": "search time measured but not charged to simulated time",
+  "baseline": "rae_upom",
+  "wall_seconds": 0.048208541999999965
+}

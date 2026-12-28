@@ -1,0 +1,4450 @@
+{
+  "format": "tp-mcts-extensions-2",
+  "deadline": 35,
+  "experiment": {
+    "search_times": [
+      1,
+      10
+    ],
+    "search_depth": 30,
+    "runs": 100,
+    "exploration_constant": 10
+  },
+  "groundings": [
+    {
+      "action": "sample_rock_good",
+      "arguments": [
+        "r0",
+        "s0",
+        "x0",
+        "h0"
+      ],
+      "name": "sample_rock_good_r0_s0_x0_h0"
+    },
+    {
+      "action": "sample_rock_good",
+      "arguments": [
+        "r0",
+        "s0",
+        "x0",
+        "h1"
+      ],
+      "name": "sample_rock_good_r0_s0_x0_h1"
+    },
+    {
+      "action": "sample_rock_good",
+      "arguments": [
+        "r0",
+        "s0",
+        "x1",
+        "h0"
+      ],
+      "name": "sample_rock_good_r0_s0_x1_h0"
+    },
+    {
+      "action": "sample_rock_good",
+      "arguments": [
+        "r0",
+        "s0",
+        "x1",
+        "h1"
+      ],
+      "name": "sample_rock_good_r0_s0_x1_h1"
+    },
+    {
+      "action": "sample_rock_good",
+      "arguments": [
+        "r0",
+        "s1",
+        "x0",
+        "h0"
+      ],
+      "name": "sample_rock_good_r0_s1_x0_h0"
+    },
+    {
+      "action": "sample_rock_good",
+      "arguments": [
+        "r0",
+        "s1",
+        "x0",
+        "h1"
+      ],
+      "name": "sample_rock_good_r0_s1_x0_h1"
+    },
+    {
+      "action": "sample_rock_good",
+      "arguments": [
+        "r0",
+        "s1",
+        "x1",
+        "h0"
+      ],
+      "name": "sample_rock_good_r0_s1_x1_h0"
+    },
+    {
+      "action": "sample_rock_good",
+      "arguments": [
+        "r0",
+        "s1",
+        "x1",
+        "h1"
+      ],
+      "name": "sample_rock_good_r0_s1_x1_h1"
+    },
+    {
+      "action": "sample_rock_good",
+      "arguments": [
+        "r1",
+        "s2",
+        "x2",
+        "h2"
+      ],
+      "name": "sample_rock_good_r1_s2_x2_h2"
+    },
+    {
+      "action": "sample_rock_good",
+      "arguments": [
+        "r1",
+        "s2",
+        "x2",
+        "h3"
+      ],
+      "name": "sample_rock_good_r1_s2_x2_h3"
+    },
+    {
+      "action": "sample_rock_good",
+      "arguments": [
+        "r1",
+        "s2",
+        "x3",
+        "h2"
+      ],
+      "name": "sample_rock_good_r1_s2_x3_h2"
+    },
+    {
+      "action": "sample_rock_good",
+      "arguments": [
+        "r1",
+        "s2",
+        "x3",
+        "h3"
+      ],
+      "name": "sample_rock_good_r1_s2_x3_h3"
+    },
+    {
+      "action": "sample_rock_good",
+      "arguments": [
+        "r1",
+        "s3",
+        "x2",
+        "h2"
+      ],
+      "name": "sample_rock_good_r1_s3_x2_h2"
+    },
+    {
+      "action": "sample_rock_good",
+      "arguments": [
+        "r1",
+        "s3",
+        "x2",
+        "h3"
+      ],
+      "name": "sample_rock_good_r1_s3_x2_h3"
+    },
+    {
+      "action": "sample_rock_good",
+      "arguments": [
+        "r1",
+        "s3",
+        "x3",
+        "h2"
+      ],
+      "name": "sample_rock_good_r1_s3_x3_h2"
+    },
+    {
+      "action": "sample_rock_good",
+      "arguments": [
+        "r1",
+        "s3",
+        "x3",
+        "h3"
+      ],
+      "name": "sample_rock_good_r1_s3_x3_h3"
+    },
+    {
+      "action": "sample_rock",
+      "arguments": [
+        "r0",
+        "s0",
+        "x0",
+        "h0"
+      ],
+      "name": "sample_rock_r0_s0_x0_h0"
+    },
+    {
+      "action": "sample_rock",
+      "arguments": [
+        "r0",
+        "s0",
+        "x0",
+        "h1"
+      ],
+      "name": "sample_rock_r0_s0_x0_h1"
+    },
+    {
+      "action": "sample_rock",
+      "arguments": [
+        "r0",
+        "s0",
+        "x1",
+        "h0"
+      ],
+      "name": "sample_rock_r0_s0_x1_h0"
+    },
+    {
+      "action": "sample_rock",
+      "arguments": [
+        "r0",
+        "s0",
+        "x1",
+        "h1"
+      ],
+      "name": "sample_rock_r0_s0_x1_h1"
+    },
+    {
+      "action": "sample_rock",
+      "arguments": [
+        "r0",
+        "s1",
+        "x0",
+        "h0"
+      ],
+      "name": "sample_rock_r0_s1_x0_h0"
+    },
+    {
+      "action": "sample_rock",
+      "arguments": [
+        "r0",
+        "s1",
+        "x0",
+        "h1"
+      ],
+      "name": "sample_rock_r0_s1_x0_h1"
+    },
+    {
+      "action": "sample_rock",
+      "arguments": [
+        "r0",
+        "s1",
+        "x1",
+        "h0"
+      ],
+      "name": "sample_rock_r0_s1_x1_h0"
+    },
+    {
+      "action": "sample_rock",
+      "arguments": [
+        "r0",
+        "s1",
+        "x1",
+        "h1"
+      ],
+      "name": "sample_rock_r0_s1_x1_h1"
+    },
+    {
+      "action": "sample_rock",
+      "arguments": [
+        "r1",
+        "s2",
+        "x2",
+        "h2"
+      ],
+      "name": "sample_rock_r1_s2_x2_h2"
+    },
+    {
+      "action": "sample_rock",
+      "arguments": [
+        "r1",
+        "s2",
+        "x2",
+        "h3"
+      ],
+      "name": "sample_rock_r1_s2_x2_h3"
+    },
+    {
+      "action": "sample_rock",
+      "arguments": [
+        "r1",
+        "s2",
+        "x3",
+        "h2"
+      ],
+      "name": "sample_rock_r1_s2_x3_h2"
+    },
+    {
+      "action": "sample_rock",
+      "arguments": [
+        "r1",
+        "s2",
+        "x3",
+        "h3"
+      ],
+      "name": "sample_rock_r1_s2_x3_h3"
+    },
+    {
+      "action": "sample_rock",
+      "arguments": [
+        "r1",
+        "s3",
+        "x2",
+        "h2"
+      ],
+      "name": "sample_rock_r1_s3_x2_h2"
+    },
+    {
+      "action": "sample_rock",
+      "arguments": [
+        "r1",
+        "s3",
+        "x2",
+        "h3"
+      ],
+      "name": "sample_rock_r1_s3_x2_h3"
+    },
+    {
+      "action": "sample_rock",
+      "arguments": [
+        "r1",
+        "s3",
+        "x3",
+        "h2"
+      ],
+      "name": "sample_rock_r1_s3_x3_h2"
+    },
+    {
+      "action": "sample_rock",
+      "arguments": [
+        "r1",
+        "s3",
+        "x3",
+        "h3"
+      ],
+      "name": "sample_rock_r1_s3_x3_h3"
+    },
+    {
+      "action": "drop",
+      "arguments": [
+        "s0"
+      ],
+      "name": "drop_s0"
+    },
+    {
+      "action": "drop",
+      "arguments": [
+        "s1"
+      ],
+      "name": "drop_s1"
+    },
+    {
+      "action": "drop",
+      "arguments": [
+        "s2"
+      ],
+      "name": "drop_s2"
+    },
+    {
+      "action": "drop",
+      "arguments": [
+        "s3"
+      ],
+      "name": "drop_s3"
+    },
+    {
+      "action": "calibrate",
+      "arguments": [
+        "c0",
+        "o0"
+      ],
+      "name": "calibrate_c0_o0"
+    },
+    {
+      "action": "calibrate",
+      "arguments": [
+        "c1",
+        "o1"
+      ],
+      "name": "calibrate_c1_o1"
+    },
+    {
+      "action": "turn_on_dropping",
+      "arguments": [
+        "s0"
+      ],
+      "name": "turn_on_dropping_s0"
+    },
+    {
+      "action": "turn_on_dropping",
+      "arguments": [
+        "s1"
+      ],
+      "name": "turn_on_dropping_s1"
+    },
+    {
+      "action": "turn_on_dropping",
+      "arguments": [
+        "s2"
+      ],
+      "name": "turn_on_dropping_s2"
+    },
+    {
+      "action": "turn_on_dropping",
+      "arguments": [
+        "s3"
+      ],
+      "name": "turn_on_dropping_s3"
+    },
+    {
+      "action": "turn_on_good_hand",
+      "arguments": [
+        "h0",
+        "x0"
+      ],
+      "name": "turn_on_good_hand_h0_x0"
+    },
+    {
+      "action": "turn_on_good_hand",
+      "arguments": [
+        "h0",
+        "x1"
+      ],
+      "name": "turn_on_good_hand_h0_x1"
+    },
+    {
+      "action": "turn_on_good_hand",
+      "arguments": [
+        "h1",
+        "x0"
+      ],
+      "name": "turn_on_good_hand_h1_x0"
+    },
+    {
+      "action": "turn_on_good_hand",
+      "arguments": [
+        "h1",
+        "x1"
+      ],
+      "name": "turn_on_good_hand_h1_x1"
+    },
+    {
+      "action": "turn_on_good_hand",
+      "arguments": [
+        "h2",
+        "x2"
+      ],
+      "name": "turn_on_good_hand_h2_x2"
+    },
+    {
+      "action": "turn_on_good_hand",
+      "arguments": [
+        "h2",
+        "x3"
+      ],
+      "name": "turn_on_good_hand_h2_x3"
+    },
+    {
+      "action": "turn_on_good_hand",
+      "arguments": [
+        "h3",
+        "x2"
+      ],
+      "name": "turn_on_good_hand_h3_x2"
+    },
+    {
+      "action": "turn_on_good_hand",
+      "arguments": [
+        "h3",
+        "x3"
+      ],
+      "name": "turn_on_good_hand_h3_x3"
+    },
+    {
+      "action": "turn_on_hand",
+      "arguments": [
+        "h0",
+        "x0"
+      ],
+      "name": "turn_on_hand_h0_x0"
+    },
+    {
+      "action": "turn_on_hand",
+      "arguments": [
+        "h0",
+        "x1"
+      ],
+      "name": "turn_on_hand_h0_x1"
+    },
+    {
+      "action": "turn_on_hand",
+      "arguments": [
+        "h1",
+        "x0"
+      ],
+      "name": "turn_on_hand_h1_x0"
+    },
+    {
+      "action": "turn_on_hand",
+      "arguments": [
+        "h1",
+        "x1"
+      ],
+      "name": "turn_on_hand_h1_x1"
+    },
+    {
+      "action": "turn_on_hand",
+      "arguments": [
+        "h2",
+        "x2"
+      ],
+      "name": "turn_on_hand_h2_x2"
+    },
+    {
+      "action": "turn_on_hand",
+      "arguments": [
+        "h2",
+        "x3"
+      ],
+      "name": "turn_on_hand_h2_x3"
+    },
+    {
+      "action": "turn_on_hand",
+      "arguments": [
+        "h3",
+        "x2"
+      ],
+      "name": "turn_on_hand_h3_x2"
+    },
+    {
+      "action": "turn_on_hand",
+      "arguments": [
+        "h3",
+        "x3"
+      ],
+      "name": "turn_on_hand_h3_x3"
+    },
+    {
+      "action": "take_image",
+      "arguments": [
+        "r0",
+        "o0",
+        "c0"
+      ],
+      "name": "take_image_r0_o0_c0"
+    },
+    {
+      "action": "take_image",
+      "arguments": [
+        "r1",
+        "o1",
+        "c1"
+      ],
+      "name": "take_image_r1_o1_c1"
+    },
+    {
+      "action": "communicate_rock_data",
+      "arguments": [
+        "r0",
+        "x0"
+      ],
+      "name": "communicate_rock_data_r0_x0"
+    },
+    {
+      "action": "communicate_rock_data",
+      "arguments": [
+        "r0",
+        "x1"
+      ],
+      "name": "communicate_rock_data_r0_x1"
+    },
+    {
+      "action": "communicate_rock_data",
+      "arguments": [
+        "r1",
+        "x2"
+      ],
+      "name": "communicate_rock_data_r1_x2"
+    },
+    {
+      "action": "communicate_rock_data",
+      "arguments": [
+        "r1",
+        "x3"
+      ],
+      "name": "communicate_rock_data_r1_x3"
+    },
+    {
+      "action": "communicate_image_data",
+      "arguments": [
+        "r0",
+        "o0"
+      ],
+      "name": "communicate_image_data_r0_o0"
+    },
+    {
+      "action": "communicate_image_data",
+      "arguments": [
+        "r1",
+        "o1"
+      ],
+      "name": "communicate_image_data_r1_o1"
+    }
+  ],
+  "actions": {
+    "sample_rock_good_r0_s0_x0_h0": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s0"
+            ],
+            [
+              "have_rock_analysis",
+              "r0",
+              "x0"
+            ],
+            [
+              "free_h",
+              "h0"
+            ],
+            [
+              "ready",
+              "h0",
+              "x0"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.9,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r0",
+                        "x0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h0",
+                        "x0"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.051,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h0",
+                        "x0"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h0"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.049,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_good_r0_s0_x0_h1": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s0"
+            ],
+            [
+              "have_rock_analysis",
+              "r0",
+              "x0"
+            ],
+            [
+              "free_h",
+              "h1"
+            ],
+            [
+              "ready",
+              "h1",
+              "x0"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.9,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r0",
+                        "x0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h1",
+                        "x0"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.051,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h1",
+                        "x0"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h1"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.049,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_good_r0_s0_x1_h0": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s0"
+            ],
+            [
+              "have_rock_analysis",
+              "r0",
+              "x1"
+            ],
+            [
+              "free_h",
+              "h0"
+            ],
+            [
+              "ready",
+              "h0",
+              "x1"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.9,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r0",
+                        "x1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h0",
+                        "x1"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.051,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h0",
+                        "x1"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h0"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.049,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_good_r0_s0_x1_h1": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s0"
+            ],
+            [
+              "have_rock_analysis",
+              "r0",
+              "x1"
+            ],
+            [
+              "free_h",
+              "h1"
+            ],
+            [
+              "ready",
+              "h1",
+              "x1"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.9,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r0",
+                        "x1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h1",
+                        "x1"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.051,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h1",
+                        "x1"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h1"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.049,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_good_r0_s1_x0_h0": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s1"
+            ],
+            [
+              "have_rock_analysis",
+              "r0",
+              "x0"
+            ],
+            [
+              "free_h",
+              "h0"
+            ],
+            [
+              "ready",
+              "h0",
+              "x0"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.9,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r0",
+                        "x0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h0",
+                        "x0"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.051,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h0",
+                        "x0"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h0"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.049,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_good_r0_s1_x0_h1": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s1"
+            ],
+            [
+              "have_rock_analysis",
+              "r0",
+              "x0"
+            ],
+            [
+              "free_h",
+              "h1"
+            ],
+            [
+              "ready",
+              "h1",
+              "x0"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.9,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r0",
+                        "x0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h1",
+                        "x0"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.051,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h1",
+                        "x0"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h1"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.049,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_good_r0_s1_x1_h0": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s1"
+            ],
+            [
+              "have_rock_analysis",
+              "r0",
+              "x1"
+            ],
+            [
+              "free_h",
+              "h0"
+            ],
+            [
+              "ready",
+              "h0",
+              "x1"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.9,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r0",
+                        "x1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h0",
+                        "x1"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.051,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h0",
+                        "x1"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h0"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.049,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_good_r0_s1_x1_h1": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s1"
+            ],
+            [
+              "have_rock_analysis",
+              "r0",
+              "x1"
+            ],
+            [
+              "free_h",
+              "h1"
+            ],
+            [
+              "ready",
+              "h1",
+              "x1"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.9,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r0",
+                        "x1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h1",
+                        "x1"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.051,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h1",
+                        "x1"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h1"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.049,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_good_r1_s2_x2_h2": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s2"
+            ],
+            [
+              "have_rock_analysis",
+              "r1",
+              "x2"
+            ],
+            [
+              "free_h",
+              "h2"
+            ],
+            [
+              "ready",
+              "h2",
+              "x2"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.9,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r1",
+                        "x2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h2",
+                        "x2"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.051,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h2",
+                        "x2"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h2"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.049,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_good_r1_s2_x2_h3": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s2"
+            ],
+            [
+              "have_rock_analysis",
+              "r1",
+              "x2"
+            ],
+            [
+              "free_h",
+              "h3"
+            ],
+            [
+              "ready",
+              "h3",
+              "x2"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.9,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r1",
+                        "x2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h3",
+                        "x2"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.051,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h3",
+                        "x2"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h3"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.049,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_good_r1_s2_x3_h2": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s2"
+            ],
+            [
+              "have_rock_analysis",
+              "r1",
+              "x3"
+            ],
+            [
+              "free_h",
+              "h2"
+            ],
+            [
+              "ready",
+              "h2",
+              "x3"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.9,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r1",
+                        "x3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h2",
+                        "x3"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.051,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h2",
+                        "x3"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h2"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.049,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_good_r1_s2_x3_h3": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s2"
+            ],
+            [
+              "have_rock_analysis",
+              "r1",
+              "x3"
+            ],
+            [
+              "free_h",
+              "h3"
+            ],
+            [
+              "ready",
+              "h3",
+              "x3"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.9,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r1",
+                        "x3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h3",
+                        "x3"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.051,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h3",
+                        "x3"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h3"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.049,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_good_r1_s3_x2_h2": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s3"
+            ],
+            [
+              "have_rock_analysis",
+              "r1",
+              "x2"
+            ],
+            [
+              "free_h",
+              "h2"
+            ],
+            [
+              "ready",
+              "h2",
+              "x2"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.9,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r1",
+                        "x2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h2",
+                        "x2"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.051,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h2",
+                        "x2"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h2"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.049,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_good_r1_s3_x2_h3": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s3"
+            ],
+            [
+              "have_rock_analysis",
+              "r1",
+              "x2"
+            ],
+            [
+              "free_h",
+              "h3"
+            ],
+            [
+              "ready",
+              "h3",
+              "x2"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.9,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r1",
+                        "x2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h3",
+                        "x2"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.051,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h3",
+                        "x2"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h3"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.049,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_good_r1_s3_x3_h2": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s3"
+            ],
+            [
+              "have_rock_analysis",
+              "r1",
+              "x3"
+            ],
+            [
+              "free_h",
+              "h2"
+            ],
+            [
+              "ready",
+              "h2",
+              "x3"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.9,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r1",
+                        "x3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h2",
+                        "x3"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.051,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h2",
+                        "x3"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h2"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.049,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_good_r1_s3_x3_h3": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s3"
+            ],
+            [
+              "have_rock_analysis",
+              "r1",
+              "x3"
+            ],
+            [
+              "free_h",
+              "h3"
+            ],
+            [
+              "ready",
+              "h3",
+              "x3"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.9,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r1",
+                        "x3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h3",
+                        "x3"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.051,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h3",
+                        "x3"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h3"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.049,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_r0_s0_x0_h0": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s0"
+            ],
+            [
+              "have_rock_analysis",
+              "r0",
+              "x0"
+            ],
+            [
+              "free_h",
+              "h0"
+            ],
+            [
+              "ready",
+              "h0",
+              "x0"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r0",
+                        "x0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h0",
+                        "x0"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.05,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h0",
+                        "x0"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h0"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.25,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_r0_s0_x0_h1": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s0"
+            ],
+            [
+              "have_rock_analysis",
+              "r0",
+              "x0"
+            ],
+            [
+              "free_h",
+              "h1"
+            ],
+            [
+              "ready",
+              "h1",
+              "x0"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r0",
+                        "x0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h1",
+                        "x0"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.05,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h1",
+                        "x0"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h1"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.25,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_r0_s0_x1_h0": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s0"
+            ],
+            [
+              "have_rock_analysis",
+              "r0",
+              "x1"
+            ],
+            [
+              "free_h",
+              "h0"
+            ],
+            [
+              "ready",
+              "h0",
+              "x1"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r0",
+                        "x1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h0",
+                        "x1"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.05,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h0",
+                        "x1"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h0"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.25,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_r0_s0_x1_h1": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s0"
+            ],
+            [
+              "have_rock_analysis",
+              "r0",
+              "x1"
+            ],
+            [
+              "free_h",
+              "h1"
+            ],
+            [
+              "ready",
+              "h1",
+              "x1"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r0",
+                        "x1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h1",
+                        "x1"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.05,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h1",
+                        "x1"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h1"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.25,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_r0_s1_x0_h0": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s1"
+            ],
+            [
+              "have_rock_analysis",
+              "r0",
+              "x0"
+            ],
+            [
+              "free_h",
+              "h0"
+            ],
+            [
+              "ready",
+              "h0",
+              "x0"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r0",
+                        "x0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h0",
+                        "x0"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.05,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h0",
+                        "x0"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h0"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.25,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_r0_s1_x0_h1": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s1"
+            ],
+            [
+              "have_rock_analysis",
+              "r0",
+              "x0"
+            ],
+            [
+              "free_h",
+              "h1"
+            ],
+            [
+              "ready",
+              "h1",
+              "x0"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r0",
+                        "x0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h1",
+                        "x0"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.05,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h1",
+                        "x0"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h1"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.25,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_r0_s1_x1_h0": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s1"
+            ],
+            [
+              "have_rock_analysis",
+              "r0",
+              "x1"
+            ],
+            [
+              "free_h",
+              "h0"
+            ],
+            [
+              "ready",
+              "h0",
+              "x1"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r0",
+                        "x1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h0",
+                        "x1"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.05,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h0",
+                        "x1"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h0"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.25,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_r0_s1_x1_h1": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s1"
+            ],
+            [
+              "have_rock_analysis",
+              "r0",
+              "x1"
+            ],
+            [
+              "free_h",
+              "h1"
+            ],
+            [
+              "ready",
+              "h1",
+              "x1"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r0",
+                        "x1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h1",
+                        "x1"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.05,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h1",
+                        "x1"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h1"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.25,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_r1_s2_x2_h2": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s2"
+            ],
+            [
+              "have_rock_analysis",
+              "r1",
+              "x2"
+            ],
+            [
+              "free_h",
+              "h2"
+            ],
+            [
+              "ready",
+              "h2",
+              "x2"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r1",
+                        "x2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h2",
+                        "x2"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.05,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h2",
+                        "x2"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h2"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.25,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_r1_s2_x2_h3": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s2"
+            ],
+            [
+              "have_rock_analysis",
+              "r1",
+              "x2"
+            ],
+            [
+              "free_h",
+              "h3"
+            ],
+            [
+              "ready",
+              "h3",
+              "x2"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r1",
+                        "x2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h3",
+                        "x2"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.05,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h3",
+                        "x2"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h3"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.25,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_r1_s2_x3_h2": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s2"
+            ],
+            [
+              "have_rock_analysis",
+              "r1",
+              "x3"
+            ],
+            [
+              "free_h",
+              "h2"
+            ],
+            [
+              "ready",
+              "h2",
+              "x3"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r1",
+                        "x3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h2",
+                        "x3"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.05,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h2",
+                        "x3"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h2"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.25,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_r1_s2_x3_h3": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s2"
+            ],
+            [
+              "have_rock_analysis",
+              "r1",
+              "x3"
+            ],
+            [
+              "free_h",
+              "h3"
+            ],
+            [
+              "ready",
+              "h3",
+              "x3"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r1",
+                        "x3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h3",
+                        "x3"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.05,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h3",
+                        "x3"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h3"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.25,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_r1_s3_x2_h2": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s3"
+            ],
+            [
+              "have_rock_analysis",
+              "r1",
+              "x2"
+            ],
+            [
+              "free_h",
+              "h2"
+            ],
+            [
+              "ready",
+              "h2",
+              "x2"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r1",
+                        "x2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h2",
+                        "x2"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.05,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h2",
+                        "x2"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h2"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.25,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_r1_s3_x2_h3": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s3"
+            ],
+            [
+              "have_rock_analysis",
+              "r1",
+              "x2"
+            ],
+            [
+              "free_h",
+              "h3"
+            ],
+            [
+              "ready",
+              "h3",
+              "x2"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r1",
+                        "x2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h3",
+                        "x2"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.05,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h3",
+                        "x2"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h3"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.25,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_r1_s3_x3_h2": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s3"
+            ],
+            [
+              "have_rock_analysis",
+              "r1",
+              "x3"
+            ],
+            [
+              "free_h",
+              "h2"
+            ],
+            [
+              "ready",
+              "h2",
+              "x3"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r1",
+                        "x3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h2"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h2",
+                        "x3"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.05,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h2",
+                        "x3"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h2"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.25,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sample_rock_r1_s3_x3_h3": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "full",
+              "s3"
+            ],
+            [
+              "have_rock_analysis",
+              "r1",
+              "x3"
+            ],
+            [
+              "free_h",
+              "h3"
+            ],
+            [
+              "ready",
+              "h3",
+              "x3"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "full",
+                        "s3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "have_rock_analysis",
+                        "r1",
+                        "x3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h3"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h3",
+                        "x3"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.05,
+                  "effects": [
+                    {
+                      "atom": [
+                        "ready",
+                        "h3",
+                        "x3"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "free_h",
+                        "h3"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.25,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "turn_on_hand_h0_x0": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "free_h",
+              "h0"
+            ],
+            [
+              "ready",
+              "h0",
+              "x0"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.8,
+                  "effects": [
+                    {
+                      "atom": [
+                        "free_h",
+                        "h0"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h0",
+                        "x0"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.2,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "turn_on_hand_h0_x1": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "free_h",
+              "h0"
+            ],
+            [
+              "ready",
+              "h0",
+              "x1"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.8,
+                  "effects": [
+                    {
+                      "atom": [
+                        "free_h",
+                        "h0"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h0",
+                        "x1"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.2,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "turn_on_hand_h1_x0": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "free_h",
+              "h1"
+            ],
+            [
+              "ready",
+              "h1",
+              "x0"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.8,
+                  "effects": [
+                    {
+                      "atom": [
+                        "free_h",
+                        "h1"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h1",
+                        "x0"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.2,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "turn_on_hand_h1_x1": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "free_h",
+              "h1"
+            ],
+            [
+              "ready",
+              "h1",
+              "x1"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.8,
+                  "effects": [
+                    {
+                      "atom": [
+                        "free_h",
+                        "h1"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h1",
+                        "x1"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.2,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "turn_on_hand_h2_x2": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "free_h",
+              "h2"
+            ],
+            [
+              "ready",
+              "h2",
+              "x2"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.8,
+                  "effects": [
+                    {
+                      "atom": [
+                        "free_h",
+                        "h2"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h2",
+                        "x2"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.2,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "turn_on_hand_h2_x3": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "free_h",
+              "h2"
+            ],
+            [
+              "ready",
+              "h2",
+              "x3"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.8,
+                  "effects": [
+                    {
+                      "atom": [
+                        "free_h",
+                        "h2"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h2",
+                        "x3"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.2,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "turn_on_hand_h3_x2": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "free_h",
+              "h3"
+            ],
+            [
+              "ready",
+              "h3",
+              "x2"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.8,
+                  "effects": [
+                    {
+                      "atom": [
+                        "free_h",
+                        "h3"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h3",
+                        "x2"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.2,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "turn_on_hand_h3_x3": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "free_h",
+              "h3"
+            ],
+            [
+              "ready",
+              "h3",
+              "x3"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.8,
+                  "effects": [
+                    {
+                      "atom": [
+                        "free_h",
+                        "h3"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "ready",
+                        "h3",
+                        "x3"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.2,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "take_image_r0_o0_c0": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "have_image",
+              "r0",
+              "o0"
+            ],
+            [
+              "calibrated",
+              "c0",
+              "o0"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.9,
+                  "effects": [
+                    {
+                      "atom": [
+                        "have_image",
+                        "r0",
+                        "o0"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "calibrated",
+                        "c0",
+                        "o0"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.1,
+                  "effects": [
+                    {
+                      "atom": [
+                        "have_image",
+                        "r0",
+                        "o0"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "calibrated",
+                        "c0",
+                        "o0"
+                      ],
+                      "value": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "take_image_r1_o1_c1": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "have_image",
+              "r1",
+              "o1"
+            ],
+            [
+              "calibrated",
+              "c1",
+              "o1"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.9,
+                  "effects": [
+                    {
+                      "atom": [
+                        "have_image",
+                        "r1",
+                        "o1"
+                      ],
+                      "value": true
+                    },
+                    {
+                      "atom": [
+                        "calibrated",
+                        "c1",
+                        "o1"
+                      ],
+                      "value": false
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.1,
+                  "effects": [
+                    {
+                      "atom": [
+                        "have_image",
+                        "r1",
+                        "o1"
+                      ],
+                      "value": false
+                    },
+                    {
+                      "atom": [
+                        "calibrated",
+                        "c1",
+                        "o1"
+                      ],
+                      "value": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "communicate_rock_data_r0_x0": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "communicated_rock_data",
+              "x0"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.6,
+                  "effects": [
+                    {
+                      "atom": [
+                        "communicated_rock_data",
+                        "x0"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.4,
+                  "effects": [
+                    {
+                      "atom": [
+                        "communicated_rock_data",
+                        "x0"
+                      ],
+                      "value": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "communicate_rock_data_r0_x1": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "communicated_rock_data",
+              "x1"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.6,
+                  "effects": [
+                    {
+                      "atom": [
+                        "communicated_rock_data",
+                        "x1"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.4,
+                  "effects": [
+                    {
+                      "atom": [
+                        "communicated_rock_data",
+                        "x1"
+                      ],
+                      "value": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "communicate_rock_data_r1_x2": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "communicated_rock_data",
+              "x2"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.6,
+                  "effects": [
+                    {
+                      "atom": [
+                        "communicated_rock_data",
+                        "x2"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.4,
+                  "effects": [
+                    {
+                      "atom": [
+                        "communicated_rock_data",
+                        "x2"
+                      ],
+                      "value": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "communicate_rock_data_r1_x3": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "communicated_rock_data",
+              "x3"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.6,
+                  "effects": [
+                    {
+                      "atom": [
+                        "communicated_rock_data",
+                        "x3"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.4,
+                  "effects": [
+                    {
+                      "atom": [
+                        "communicated_rock_data",
+                        "x3"
+                      ],
+                      "value": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "communicate_image_data_r0_o0": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "communicated_image_data",
+              "o0"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.6,
+                  "effects": [
+                    {
+                      "atom": [
+                        "communicated_image_data",
+                        "o0"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.4,
+                  "effects": [
+                    {
+                      "atom": [
+                        "communicated_image_data",
+                        "o0"
+                      ],
+                      "value": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "communicate_image_data_r1_o1": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "communicated_image_data",
+              "o1"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.6,
+                  "effects": [
+                    {
+                      "atom": [
+                        "communicated_image_data",
+                        "o1"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.4,
+                  "effects": [
+                    {
+                      "atom": [
+                        "communicated_image_data",
+                        "o1"
+                      ],
+                      "value": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "types": {
+      "Rover": "type-rover",
+      "Store": "type-store",
+      "Camera": "type-camera",
+      "Objective": "type-objective",
+      "Rock": "type-rock",
+      "Hand": "type-hand"
+    },
+    "objects": {
+      "r0": "r0",
+      "r1": "r1",
+      "s0": "s0",
+      "s1": "s1",
+      "s2": "s2",
+      "s3": "s3",
+      "c0": "c0",
+      "c1": "c1",
+      "o0": "o0",
+      "o1": "o1",
+      "x0": "x0",
+      "x1": "x1",
+      "x2": "x2",
+      "x3": "x3",
+      "h0": "h0",
+      "h1": "h1",
+      "h2": "h2",
+      "h3": "h3"
+    },
+    "fluents": {
+      "have_rock_analysis": "have_rock_analysis",
+      "communicated_rock_data": "communicated_rock_data",
+      "full": "full",
+      "ready_to_drop": "ready_to_drop",
+      "calibrated": "calibrated",
+      "have_image": "have_image",
+      "communicated_image_data": "communicated_image_data",
+      "store_of": "store_of",
+      "on_board": "on_board",
+      "free_h": "free_h",
+      "free_c": "free_c",
+      "free_s": "free_s",
+      "good": "good",
+      "hand_of": "hand_of",
+      "ready": "ready"
+    },
+    "templates": {
+      "sample_rock_good": "sample_rock_good",
+      "sample_rock": "sample_rock",
+      "drop": "drop",
+      "calibrate": "calibrate",
+      "turn_on_dropping": "turn_on_dropping",
+      "turn_on_good_hand": "turn_on_good_hand",
+      "turn_on_hand": "turn_on_hand",
+      "take_image": "take_image",
+      "communicate_rock_data": "communicate_rock_data",
+      "communicate_image_data": "communicate_image_data"
+    },
+    "actions": {
+      "sample_rock_good_r0_s0_x0_h0": "sample_rock_good_r0_s0_x0_h0",
+      "sample_rock_good_r0_s0_x0_h1": "sample_rock_good_r0_s0_x0_h1",
+      "sample_rock_good_r0_s0_x1_h0": "sample_rock_good_r0_s0_x1_h0",
+      "sample_rock_good_r0_s0_x1_h1": "sample_rock_good_r0_s0_x1_h1",
+      "sample_rock_good_r0_s1_x0_h0": "sample_rock_good_r0_s1_x0_h0",
+      "sample_rock_good_r0_s1_x0_h1": "sample_rock_good_r0_s1_x0_h1",
+      "sample_rock_good_r0_s1_x1_h0": "sample_rock_good_r0_s1_x1_h0",
+      "sample_rock_good_r0_s1_x1_h1": "sample_rock_good_r0_s1_x1_h1",
+      "sample_rock_good_r1_s2_x2_h2": "sample_rock_good_r1_s2_x2_h2",
+      "sample_rock_good_r1_s2_x2_h3": "sample_rock_good_r1_s2_x2_h3",
+      "sample_rock_good_r1_s2_x3_h2": "sample_rock_good_r1_s2_x3_h2",
+      "sample_rock_good_r1_s2_x3_h3": "sample_rock_good_r1_s2_x3_h3",
+      "sample_rock_good_r1_s3_x2_h2": "sample_rock_good_r1_s3_x2_h2",
+      "sample_rock_good_r1_s3_x2_h3": "sample_rock_good_r1_s3_x2_h3",
+      "sample_rock_good_r1_s3_x3_h2": "sample_rock_good_r1_s3_x3_h2",
+      "sample_rock_good_r1_s3_x3_h3": "sample_rock_good_r1_s3_x3_h3",
+      "sample_rock_r0_s0_x0_h0": "sample_rock_r0_s0_x0_h0",
+      "sample_rock_r0_s0_x0_h1": "sample_rock_r0_s0_x0_h1",
+      "sample_rock_r0_s0_x1_h0": "sample_rock_r0_s0_x1_h0",
+      "sample_rock_r0_s0_x1_h1": "sample_rock_r0_s0_x1_h1",
+      "sample_rock_r0_s1_x0_h0": "sample_rock_r0_s1_x0_h0",
+      "sample_rock_r0_s1_x0_h1": "sample_rock_r0_s1_x0_h1",
+      "sample_rock_r0_s1_x1_h0": "sample_rock_r0_s1_x1_h0",
+      "sample_rock_r0_s1_x1_h1": "sample_rock_r0_s1_x1_h1",
+      "sample_rock_r1_s2_x2_h2": "sample_rock_r1_s2_x2_h2",
+      "sample_rock_r1_s2_x2_h3": "sample_rock_r1_s2_x2_h3",
+      "sample_rock_r1_s2_x3_h2": "sample_rock_r1_s2_x3_h2",
+      "sample_rock_r1_s2_x3_h3": "sample_rock_r1_s2_x3_h3",
+      "sample_rock_r1_s3_x2_h2": "sample_rock_r1_s3_x2_h2",
+      "sample_rock_r1_s3_x2_h3": "sample_rock_r1_s3_x2_h3",
+      "sample_rock_r1_s3_x3_h2": "sample_rock_r1_s3_x3_h2",
+      "sample_rock_r1_s3_x3_h3": "sample_rock_r1_s3_x3_h3",
+      "drop_s0": "drop_s0",
+      "drop_s1": "drop_s1",
+      "drop_s2": "drop_s2",
+      "drop_s3": "drop_s3",
+      "calibrate_c0_o0": "calibrate_c0_o0",
+      "calibrate_c1_o1": "calibrate_c1_o1",
+      "turn_on_dropping_s0": "turn_on_dropping_s0",
+      "turn_on_dropping_s1": "turn_on_dropping_s1",
+      "turn_on_dropping_s2": "turn_on_dropping_s2",
+      "turn_on_dropping_s3": "turn_on_dropping_s3",
+      "turn_on_good_hand_h0_x0": "turn_on_good_hand_h0_x0",
+      "turn_on_good_hand_h0_x1": "turn_on_good_hand_h0_x1",
+      "turn_on_good_hand_h1_x0": "turn_on_good_hand_h1_x0",
+      "turn_on_good_hand_h1_x1": "turn_on_good_hand_h1_x1",
+      "turn_on_good_hand_h2_x2": "turn_on_good_hand_h2_x2",
+      "turn_on_good_hand_h2_x3": "turn_on_good_hand_h2_x3",
+      "turn_on_good_hand_h3_x2": "turn_on_good_hand_h3_x2",
+      "turn_on_good_hand_h3_x3": "turn_on_good_hand_h3_x3",
+      "turn_on_hand_h0_x0": "turn_on_hand_h0_x0",
+      "turn_on_hand_h0_x1": "turn_on_hand_h0_x1",
+      "turn_on_hand_h1_x0": "turn_on_hand_h1_x0",
+      "turn_on_hand_h1_x1": "turn_on_hand_h1_x1",
+      "turn_on_hand_h2_x2": "turn_on_hand_h2_x2",
+      "turn_on_hand_h2_x3": "turn_on_hand_h2_x3",
+      "turn_on_hand_h3_x2": "turn_on_hand_h3_x2",
+      "turn_on_hand_h3_x3": "turn_on_hand_h3_x3",
+      "take_image_r0_o0_c0": "take_image_r0_o0_c0",
+      "take_image_r1_o1_c1": "take_image_r1_o1_c1",
+      "communicate_rock_data_r0_x0": "communicate_rock_data_r0_x0",
+      "communicate_rock_data_r0_x1": "communicate_rock_data_r0_x1",
+      "communicate_rock_data_r1_x2": "communicate_rock_data_r1_x2",
+      "communicate_rock_data_r1_x3": "communicate_rock_data_r1_x3",
+      "communicate_image_data_r0_o0": "communicate_image_data_r0_o0",
+      "communicate_image_data_r1_o1": "communicate_image_data_r1_o1"
+    }
+  }
+}

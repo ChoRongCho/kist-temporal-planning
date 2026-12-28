@@ -1,0 +1,189 @@
+{
+  "instance": "12_simple_12",
+  "baseline": "onplan",
+  "wall_seconds": 1.317571001000033,
+  "returncode": 0,
+  "input_sha256_expected": {
+    "domain": "046afbb6ba54b36eb3b72f23ccda03adce8687fe8faafc5af6b0caf410e06607",
+    "problem": "f164ca2506608f9eab8e9995cf571fd979bc96c65b8861d61b3a4e95edfa17a2",
+    "config": "5fe2af09544aed48cfdc050b94a2382f496ccae35648ae697c61a8588041e9b5"
+  },
+  "command": [
+    "/usr/local/bin/python3",
+    "-u",
+    "/code/benchmark_domains.py",
+    "--worker",
+    "onplan",
+    "--instance",
+    "12_simple_12",
+    "--run-dir",
+    "/results/12_simple_12/onplan",
+    "--search-time",
+    "0.1",
+    "--iterations",
+    "200",
+    "--depth",
+    "30",
+    "--max-decisions",
+    "200",
+    "--run-timeout",
+    "20.0",
+    "--seed",
+    "0"
+  ],
+  "algorithm": "OnPlan-UCT-temporal-adaptation",
+  "scenario": "instance-12_simple_12",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "046afbb6ba54b36eb3b72f23ccda03adce8687fe8faafc5af6b0caf410e06607",
+    "problem": "f164ca2506608f9eab8e9995cf571fd979bc96c65b8861d61b3a4e95edfa17a2",
+    "config": "5fe2af09544aed48cfdc050b94a2382f496ccae35648ae697c61a8588041e9b5"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": true,
+  "time": 4.0,
+  "failure": "",
+  "goals": [
+    {
+      "name": "got obj-0",
+      "conditions": [
+        [
+          "got obj-0",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-1",
+      "conditions": [
+        [
+          "got obj-1",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-10",
+      "conditions": [
+        [
+          "got obj-10",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-11",
+      "conditions": [
+        [
+          "got obj-11",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-2",
+      "conditions": [
+        [
+          "got obj-2",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-3",
+      "conditions": [
+        [
+          "got obj-3",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-4",
+      "conditions": [
+        [
+          "got obj-4",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-5",
+      "conditions": [
+        [
+          "got obj-5",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-6",
+      "conditions": [
+        [
+          "got obj-6",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-7",
+      "conditions": [
+        [
+          "got obj-7",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-8",
+      "conditions": [
+        [
+          "got obj-8",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-9",
+      "conditions": [
+        [
+          "got obj-9",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    }
+  ],
+  "facts": [
+    "got obj-0",
+    "got obj-1",
+    "got obj-10",
+    "got obj-11",
+    "got obj-2",
+    "got obj-3",
+    "got obj-4",
+    "got obj-5",
+    "got obj-6",
+    "got obj-7",
+    "got obj-8",
+    "got obj-9"
+  ],
+  "decisions": 16,
+  "interruptions": 0,
+  "search_seconds": 1.1676970430000324,
+  "input_hash_verified": true,
+  "status": "success"
+}

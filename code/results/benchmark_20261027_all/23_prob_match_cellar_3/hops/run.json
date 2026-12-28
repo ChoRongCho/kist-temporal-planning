@@ -1,0 +1,93 @@
+{
+  "instance": "23_prob_match_cellar_3",
+  "baseline": "hops",
+  "wall_seconds": 0.21862412500001938,
+  "returncode": 0,
+  "input_sha256_expected": {
+    "domain": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+    "problem": "453f1fe832bd8ae2cd7ca640816c0c8f3257a6dbe50466305f8affce8417ba65",
+    "config": "f9c23b6a08875374fe4f892088089d302fb95df736ae960dd85d9f2153ad4e12"
+  },
+  "command": [
+    "/usr/local/bin/python3",
+    "-u",
+    "/code/benchmark_domains.py",
+    "--worker",
+    "hops",
+    "--instance",
+    "23_prob_match_cellar_3",
+    "--run-dir",
+    "/results/23_prob_match_cellar_3/hops",
+    "--search-time",
+    "0.1",
+    "--iterations",
+    "200",
+    "--depth",
+    "30",
+    "--max-decisions",
+    "200",
+    "--run-timeout",
+    "20.0",
+    "--seed",
+    "0"
+  ],
+  "algorithm": "HOPS-temporal-adaptation",
+  "scenario": "instance-23_prob_match_cellar_3",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+    "problem": "453f1fe832bd8ae2cd7ca640816c0c8f3257a6dbe50466305f8affce8417ba65",
+    "config": "f9c23b6a08875374fe4f892088089d302fb95df736ae960dd85d9f2153ad4e12"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": true,
+  "time": 5.0,
+  "failure": "",
+  "goals": [
+    {
+      "name": "mended f0",
+      "conditions": [
+        [
+          "mended f0",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    },
+    {
+      "name": "mended f1",
+      "conditions": [
+        [
+          "mended f1",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    },
+    {
+      "name": "mended f2",
+      "conditions": [
+        [
+          "mended f2",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    }
+  ],
+  "facts": [
+    "handfree m0",
+    "handfree m1",
+    "handfree m2",
+    "mended f0",
+    "mended f1",
+    "mended f2"
+  ],
+  "decisions": 13,
+  "interruptions": 0,
+  "search_seconds": 0.04412962499986861,
+  "input_hash_verified": true,
+  "status": "success"
+}

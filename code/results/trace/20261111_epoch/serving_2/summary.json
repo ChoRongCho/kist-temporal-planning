@@ -1,0 +1,93 @@
+{
+  "implementation": "independent paper-based prototype, not author TraCE",
+  "status": "no_plan_found",
+  "reason": "Neither extreme outcome seed has a plan (not a complete PO search)",
+  "wall_seconds": 0.286833,
+  "calls": [
+    {
+      "call": 0,
+      "base_time": 0,
+      "active_actions": 0,
+      "assumptions": [
+        0,
+        0
+      ],
+      "command": [
+        "/workspace/planners/optic-cplex",
+        "-N",
+        "/workspace/code/results/trace/20261111_epoch/serving_2/call_00000/domain.pddl",
+        "/workspace/code/results/trace/20261111_epoch/serving_2/call_00000/problem.pddl"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.111045,
+      "status": "solved",
+      "action_count": 7
+    },
+    {
+      "call": 1,
+      "base_time": 0,
+      "active_actions": 0,
+      "assumptions": [
+        1,
+        1
+      ],
+      "command": [
+        "/workspace/planners/optic-cplex",
+        "-N",
+        "/workspace/code/results/trace/20261111_epoch/serving_2/call_00001/domain.pddl",
+        "/workspace/code/results/trace/20261111_epoch/serving_2/call_00001/problem.pddl"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.106587,
+      "status": "solved",
+      "action_count": 5
+    },
+    {
+      "call": 2,
+      "base_time": 9.006,
+      "active_actions": 1,
+      "assumptions": [
+        0,
+        0
+      ],
+      "command": [
+        "/workspace/planners/optic-cplex",
+        "-N",
+        "/workspace/code/results/trace/20261111_epoch/serving_2/call_00002/domain.pddl",
+        "/workspace/code/results/trace/20261111_epoch/serving_2/call_00002/problem.pddl"
+      ],
+      "returncode": -11,
+      "wall_seconds": 0.030872,
+      "status": "no_plan_reported"
+    },
+    {
+      "call": 3,
+      "base_time": 9.006,
+      "active_actions": 1,
+      "assumptions": [
+        1,
+        1
+      ],
+      "command": [
+        "/workspace/planners/optic-cplex",
+        "-N",
+        "/workspace/code/results/trace/20261111_epoch/serving_2/call_00003/domain.pddl",
+        "/workspace/code/results/trace/20261111_epoch/serving_2/call_00003/problem.pddl"
+      ],
+      "returncode": -11,
+      "wall_seconds": 0.030822,
+      "status": "no_plan_reported"
+    }
+  ],
+  "policy_nodes": 3,
+  "input_sha256": {
+    "/workspace/code/results/trace/20261111_epoch/inputs/serving_2/domain.pddl": "efaafb36a95424b2a63b94faa949946b09f6febdd37a060c4931b36c3af8a8c0",
+    "/workspace/code/results/trace/20261111_epoch/inputs/serving_2/problem.pddl": "503659f02f21df7a8d4a4b67fe4a8e1d8a045f45ed7ec5f625b8771267efa04b",
+    "/workspace/code/results/trace/20261111_epoch/inputs/serving_2/knowledge.pddl": "48db0a1ae83752c1ec1cdca862b70a857c797c9b99129e9d47ea0e10712a9909"
+  },
+  "limits": {
+    "total_seconds": 30.0,
+    "call_seconds": 10,
+    "nodes": 4096
+  }
+}

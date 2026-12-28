@@ -1,0 +1,497 @@
+{
+  "algorithm": "OnPlan-UCT-temporal-adaptation",
+  "scenario": "common-independent-two-jobs",
+  "input_sha256": {
+    "domain": "269be06c42e904806d84b5ac0397caf52f4f53d6cbd957f50c0aa69576538747",
+    "problem": "044dba5b27688bce6d98ed4366ad7f3d424b5ddb7e3269acf690b6a026371c7b",
+    "config": "e96bf6f71bfc4decb7dcfee55404acb36ecd5dac338b3c98ed20eb02ad49b085"
+  },
+  "inputs": {
+    "domain": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/baselines/common_independent/domain.pddl",
+    "problem": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/baselines/common_independent/problem.pddl",
+    "config": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/baselines/common_independent/config.json"
+  },
+  "support": "supported",
+  "reasons": [],
+  "status": "success",
+  "success": true,
+  "failure": "",
+  "time": 6.0,
+  "decisions": 11,
+  "interruptions": 0,
+  "search_seconds": 0.6262115010000003,
+  "execution_model": "explicit-event",
+  "observation_model": "fully-observed",
+  "duration_model": "fixed",
+  "seed": 0,
+  "trace": [
+    {
+      "step": 0,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:job-b",
+      "search_seconds": 0.10011187500000002,
+      "statistics": {
+        "iterations": 786,
+        "root_visits": 786,
+        "values": {
+          "start:job-a": {
+            "visits": 276,
+            "mean": 0.9782608695652174
+          },
+          "start:job-b": {
+            "visits": 309,
+            "mean": 0.9902912621359223
+          },
+          "wait": {
+            "visits": 201,
+            "mean": 0.9402985074626866
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "job-b",
+          "started": 0.0,
+          "due": 3.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "a-done",
+        "b-done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 1,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:job-a",
+      "search_seconds": 0.09319725000000001,
+      "statistics": {
+        "iterations": 1000,
+        "root_visits": 1000,
+        "values": {
+          "wait": {
+            "visits": 461,
+            "mean": 0.9869848156182213
+          },
+          "start:job-a": {
+            "visits": 539,
+            "mean": 1.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "job-b",
+          "started": 0.0,
+          "due": 3.0,
+          "phase": "execute"
+        },
+        {
+          "action": "job-a",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "a-done",
+        "b-done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 2,
+      "time_before": 0.0,
+      "time_after": 1.0,
+      "choice": "wait",
+      "search_seconds": 0.07739504200000002,
+      "statistics": {
+        "iterations": 1000,
+        "root_visits": 1000,
+        "values": {
+          "wait": {
+            "visits": 1000,
+            "mean": 1.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "job-b",
+          "started": 0.0,
+          "due": 3.0,
+          "phase": "execute"
+        },
+        {
+          "action": "job-a",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "a-done",
+        "b-done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 3,
+      "time_before": 1.0,
+      "time_after": 2.0,
+      "choice": "wait",
+      "search_seconds": 0.06464662500000001,
+      "statistics": {
+        "iterations": 1000,
+        "root_visits": 1000,
+        "values": {
+          "wait": {
+            "visits": 1000,
+            "mean": 1.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "a-done"
+      ],
+      "running": [
+        {
+          "action": "job-b",
+          "started": 0.0,
+          "due": 3.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "a-done",
+        "b-done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 4,
+      "time_before": 2.0,
+      "time_after": 2.0,
+      "choice": "start:job-a",
+      "search_seconds": 0.04822754100000004,
+      "statistics": {
+        "iterations": 1000,
+        "root_visits": 1000,
+        "values": {
+          "start:job-a": {
+            "visits": 500,
+            "mean": 1.0
+          },
+          "wait": {
+            "visits": 500,
+            "mean": 1.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "a-done"
+      ],
+      "running": [
+        {
+          "action": "job-b",
+          "started": 0.0,
+          "due": 3.0,
+          "phase": "execute"
+        },
+        {
+          "action": "job-a",
+          "started": 2.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "a-done",
+        "b-done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 5,
+      "time_before": 2.0,
+      "time_after": 3.0,
+      "choice": "wait",
+      "search_seconds": 0.05921308399999997,
+      "statistics": {
+        "iterations": 1000,
+        "root_visits": 1000,
+        "values": {
+          "wait": {
+            "visits": 1000,
+            "mean": 1.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "a-done",
+        "b-done"
+      ],
+      "running": [
+        {
+          "action": "job-a",
+          "started": 2.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "a-done",
+        "b-done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 6,
+      "time_before": 3.0,
+      "time_after": 3.0,
+      "choice": "start:job-b",
+      "search_seconds": 0.044331708000000025,
+      "statistics": {
+        "iterations": 1000,
+        "root_visits": 1000,
+        "values": {
+          "start:job-b": {
+            "visits": 500,
+            "mean": 1.0
+          },
+          "wait": {
+            "visits": 500,
+            "mean": 1.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "a-done",
+        "b-done"
+      ],
+      "running": [
+        {
+          "action": "job-a",
+          "started": 2.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "job-b",
+          "started": 3.0,
+          "due": 6.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "a-done",
+        "b-done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 7,
+      "time_before": 3.0,
+      "time_after": 4.0,
+      "choice": "wait",
+      "search_seconds": 0.05392970900000005,
+      "statistics": {
+        "iterations": 1000,
+        "root_visits": 1000,
+        "values": {
+          "wait": {
+            "visits": 1000,
+            "mean": 1.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "a-done",
+        "b-done"
+      ],
+      "running": [
+        {
+          "action": "job-b",
+          "started": 3.0,
+          "due": 6.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "a-done",
+        "b-done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 8,
+      "time_before": 4.0,
+      "time_after": 4.0,
+      "choice": "start:job-a",
+      "search_seconds": 0.03941008300000004,
+      "statistics": {
+        "iterations": 1000,
+        "root_visits": 1000,
+        "values": {
+          "start:job-a": {
+            "visits": 500,
+            "mean": 1.0
+          },
+          "wait": {
+            "visits": 500,
+            "mean": 1.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "a-done",
+        "b-done"
+      ],
+      "running": [
+        {
+          "action": "job-b",
+          "started": 3.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "job-a",
+          "started": 4.0,
+          "due": 6.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "a-done",
+        "b-done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 9,
+      "time_before": 4.0,
+      "time_after": 5.0,
+      "choice": "wait",
+      "search_seconds": 0.02911854200000008,
+      "statistics": {
+        "iterations": 1000,
+        "root_visits": 1000,
+        "values": {
+          "wait": {
+            "visits": 1000,
+            "mean": 1.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "a-done",
+        "b-done"
+      ],
+      "running": [
+        {
+          "action": "job-b",
+          "started": 3.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "job-a",
+          "started": 4.0,
+          "due": 6.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "a-done",
+        "b-done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 10,
+      "time_before": 5.0,
+      "time_after": 6.0,
+      "choice": "wait",
+      "search_seconds": 0.016630042000000067,
+      "statistics": {
+        "iterations": 1000,
+        "root_visits": 1000,
+        "values": {
+          "wait": {
+            "visits": 1000,
+            "mean": 1.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "a-done",
+        "b-done"
+      ],
+      "running": [],
+      "goals": [
+        "a-done",
+        "b-done"
+      ],
+      "failure": ""
+    }
+  ],
+  "facts": [
+    "a-done",
+    "b-done"
+  ],
+  "goals": [
+    {
+      "name": "a-done",
+      "conditions": [
+        [
+          "a-done",
+          true
+        ]
+      ],
+      "deadline": 6.0
+    },
+    {
+      "name": "b-done",
+      "conditions": [
+        [
+          "b-done",
+          true
+        ]
+      ],
+      "deadline": 6.0
+    }
+  ],
+  "adaptation": true,
+  "clock": "search time measured but not charged to simulated time",
+  "baseline": "onplan",
+  "wall_seconds": 0.678194458
+}

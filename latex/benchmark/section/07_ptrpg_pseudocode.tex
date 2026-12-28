@@ -1,0 +1,101 @@
+\subsection{PTRPG Pseudocode}
+
+Algorithm~\ref{alg:ptrpg} describes the PTRPG leaf evaluation used by the C++ implementation,
+following the literal expansion and temporal propagation introduced in TP-MCTS\cite{tpmcts2025}.
+The notation and sampling operator are defined below.
+
+Let $\mathcal M=(\mathcal P,\mathcal A,G)$ be the planning model, where
+$\mathcal P$ is the set of modeled propositions, $\mathcal A$ is the set of compiled events,
+and $G$ is the set of goal literals. A durative action is represented by a start event
+$a\in\mathcal A_s$ and its corresponding end event $\bar a\in\mathcal A_e$.
+Both events carry the original action duration $d_a$.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{3.3cm}Y@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} \\
+\midrule
+$s$, $\operatorname{Lit}(s)$ & Current complete state and its literal encoding:
+$\operatorname{Lit}(s)=s\cup\{\neg p\mid p\in\mathcal P\setminus s\}$. \\
+$\mathcal T$, $\ell_{\mathcal T}(v)$ & Current STN and the earliest feasible time of event $v$. \\
+$v_{\mathrm{cur}}$, $\mathcal E(s)$ & Current STN event and the set of pending end events. The initial root time is 0. \\
+$\operatorname{pre}(a)$, $E_a$ & Preconditions and deterministic effect literals of event $a$. \\
+$P_{a,k}(\cdot\mid L^+)$ & Conditional outcome distribution of stochastic effect group $k$ of $a$; $k=1,\ldots,m_a$. \\
+$L$, $L^+$ & Accumulated literals and their positive projection $L^+=\{p\in\mathcal P\mid p\in L\}$. \\
+$\theta_a$ & Earliest application time of an end event $a$. \\
+$U$, $R$ & Unexpanded events and events retained for stochastic resampling. \\
+$D$, $\Phi_D(t)$ & Evaluation horizon and $\Phi_D(t):=H(t;D)$ from Eq.~\ref{eq:ptrpg-score}. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+For each stochastic effect group, one outcome is sampled from its conditional distribution:
+\begin{equation}
+ \operatorname{Sample}(a,L)
+ =\bigcup_{k=1}^{m_a} B_k,
+ \qquad B_k\sim P_{a,k}(\cdot\mid L^+).
+ \label{eq:ptrpg-sample}
+\end{equation}
+Each outcome $B_k$ is a set of effect literals.
+For $m_a=0$, $\operatorname{Sample}(a,L)=\varnothing$.
+A conditional distribution with positive and negative context sets $(C^+,C^-)$ is selected when
+$C^+\subseteq L^+$ and $C^-\cap L^+=\varnothing$, as in the C++ model.
+All effect updates use set union: adding $\neg p$ preserves any existing $p$ in $L$.
+We use the convention $\min\varnothing=\infty$.
+
+\begin{algorithm}[H]
+\caption{Probabilistic Temporal Relaxed Planning Graph (PTRPG)}
+\label{alg:ptrpg}
+\small
+\begin{algorithmic}[1]
+\Require $\mathcal M=(\mathcal P,\mathcal A,G),\ s,\ \mathcal T,\ D$
+\Ensure $v\in[0,1]$
+\State $L\gets\operatorname{Lit}(s)$; $U\gets\mathcal A$; $R\gets\varnothing$
+\State $t\gets\ell_{\mathcal T}(v_{\mathrm{cur}})$
+\State $\theta_a\gets\infty$ for all $a\in\mathcal A_e$
+\State $\theta_a\gets\ell_{\mathcal T}(a)$ for all $a\in\mathcal E(s)$
+\While{$t\le D$ \textbf{and} $G\nsubseteq L$}
+  \State $L'\gets L$
+  \For{$a\in R$}
+    \If{$a\in\mathcal A_e$ \textbf{and} $\theta_a>t$}
+      \State \textbf{continue}
+    \EndIf
+    \If{$a\in\mathcal A_e$}
+      \State $\theta_a\gets t+d_a$
+    \EndIf
+    \State $L'\gets L'\cup\operatorname{Sample}(a,L')$
+  \EndFor
+  \For{$a\in U$}
+    \If{$\operatorname{pre}(a)\nsubseteq L$ \textbf{or} $(a\in\mathcal A_e\ \textbf{and}\ \theta_a>t)$}
+      \State \textbf{continue}
+    \EndIf
+    \If{$a\in\mathcal A_s$}
+      \State $\theta_{\bar a}\gets\min\{\theta_{\bar a},t+d_a\}$
+    \EndIf
+    \State $L'\gets L'\cup E_a$
+    \State $L'\gets L'\cup\operatorname{Sample}(a,L')$
+    \State $U\gets U\setminus\{a\}$
+    \If{$m_a>0$}
+      \State $R\gets R\cup\{a\}$
+      \If{$a\in\mathcal A_e$}
+        \State $\theta_a\gets t+d_a$
+      \EndIf
+    \EndIf
+  \EndFor
+  \If{$L'\ne L$}
+    \State $L\gets L'$
+  \Else
+    \State $B\gets\{a\in U\cap\mathcal A_e\mid\operatorname{pre}(a)\subseteq L\}\cup(R\cap\mathcal A_e)$
+    \State $t\gets\min_{a\in B}\theta_a$
+  \EndIf
+\EndWhile
+\State $v\gets\Phi_D(t)$
+\State \Return $v$
+\end{algorithmic}
+\end{algorithm}
+
+The expansion and time updates correspond to
+\path{code/01_TP_MCTS_CPP/src/heuristic.cc}, lines 12–86.
+The sampling operator corresponds to
+\path{code/01_TP_MCTS_CPP/src/model.cc}, lines 136–154.

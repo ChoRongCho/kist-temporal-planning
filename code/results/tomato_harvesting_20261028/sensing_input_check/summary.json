@@ -1,0 +1,206 @@
+{
+  "instance": "benchmarks/tomato_harvesting",
+  "inputs": {
+    "domain": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/benchmarks/tomato_harvesting/domain.pddl",
+    "problem": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/benchmarks/tomato_harvesting/problem.pddl",
+    "config": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/benchmarks/tomato_harvesting/config.json"
+  },
+  "input_sha256": {
+    "domain": "c8c1ae08967bebea4b5e7cda1386a36b552b622b8844563be6c8810ad7747ab8",
+    "problem": "c6e8ca851b31a6fb68d85cabc78b9644aca8e71a8331d784ca834732986232a0",
+    "config": "4541ebd90edf6f353178e4337914ece8b1ff516776b691481a6b8e17f64ffdf7"
+  },
+  "search_time": 1.0,
+  "iterations": 1000,
+  "depth": 60,
+  "check_input_only": true,
+  "status_counts": {
+    "unsupported": 6,
+    "unimplemented": 1
+  },
+  "runs": [
+    {
+      "baseline": "tp_mcts",
+      "algorithm": "TP-MCTS",
+      "scenario": "tomato-harvesting-observation-basic",
+      "seed": 0,
+      "status": "unsupported",
+      "support": "unsupported",
+      "reasons": [
+        "Current baseline adapter does not implement observation branches/belief handling for temporal-sensing-1"
+      ],
+      "success": null,
+      "failure": "",
+      "time": null,
+      "decisions": 0,
+      "interruptions": 0,
+      "search_seconds": 0.0,
+      "wall_seconds": null,
+      "execution_model": "input-validation-only",
+      "input_sha256": {
+        "domain": "c8c1ae08967bebea4b5e7cda1386a36b552b622b8844563be6c8810ad7747ab8",
+        "problem": "c6e8ca851b31a6fb68d85cabc78b9644aca8e71a8331d784ca834732986232a0",
+        "config": "4541ebd90edf6f353178e4337914ece8b1ff516776b691481a6b8e17f64ffdf7"
+      },
+      "adaptation": null,
+      "implementation": null
+    },
+    {
+      "baseline": "hops",
+      "algorithm": "HOPS-temporal-adaptation",
+      "scenario": "tomato-harvesting-observation-basic",
+      "seed": 0,
+      "status": "unsupported",
+      "support": "unsupported",
+      "reasons": [
+        "Current baseline adapter does not implement observation branches/belief handling for temporal-sensing-1"
+      ],
+      "success": null,
+      "failure": "",
+      "time": null,
+      "decisions": 0,
+      "interruptions": 0,
+      "search_seconds": 0.0,
+      "wall_seconds": null,
+      "execution_model": "input-validation-only",
+      "input_sha256": {
+        "domain": "c8c1ae08967bebea4b5e7cda1386a36b552b622b8844563be6c8810ad7747ab8",
+        "problem": "c6e8ca851b31a6fb68d85cabc78b9644aca8e71a8331d784ca834732986232a0",
+        "config": "4541ebd90edf6f353178e4337914ece8b1ff516776b691481a6b8e17f64ffdf7"
+      },
+      "adaptation": null,
+      "implementation": null
+    },
+    {
+      "baseline": "onplan",
+      "algorithm": "OnPlan-temporal-adaptation",
+      "scenario": "tomato-harvesting-observation-basic",
+      "seed": 0,
+      "status": "unsupported",
+      "support": "unsupported",
+      "reasons": [
+        "Current baseline adapter does not implement observation branches/belief handling for temporal-sensing-1"
+      ],
+      "success": null,
+      "failure": "",
+      "time": null,
+      "decisions": 0,
+      "interruptions": 0,
+      "search_seconds": 0.0,
+      "wall_seconds": null,
+      "execution_model": "input-validation-only",
+      "input_sha256": {
+        "domain": "c8c1ae08967bebea4b5e7cda1386a36b552b622b8844563be6c8810ad7747ab8",
+        "problem": "c6e8ca851b31a6fb68d85cabc78b9644aca8e71a8331d784ca834732986232a0",
+        "config": "4541ebd90edf6f353178e4337914ece8b1ff516776b691481a6b8e17f64ffdf7"
+      },
+      "adaptation": null,
+      "implementation": null
+    },
+    {
+      "baseline": "rae_upom",
+      "algorithm": "RAE-UPOM-temporal-adaptation",
+      "scenario": "tomato-harvesting-observation-basic",
+      "seed": 0,
+      "status": "unsupported",
+      "support": "unsupported",
+      "reasons": [
+        "Current baseline adapter does not implement observation branches/belief handling for temporal-sensing-1"
+      ],
+      "success": null,
+      "failure": "",
+      "time": null,
+      "decisions": 0,
+      "interruptions": 0,
+      "search_seconds": 0.0,
+      "wall_seconds": null,
+      "execution_model": "input-validation-only",
+      "input_sha256": {
+        "domain": "c8c1ae08967bebea4b5e7cda1386a36b552b622b8844563be6c8810ad7747ab8",
+        "problem": "c6e8ca851b31a6fb68d85cabc78b9644aca8e71a8331d784ca834732986232a0",
+        "config": "4541ebd90edf6f353178e4337914ece8b1ff516776b691481a6b8e17f64ffdf7"
+      },
+      "adaptation": null,
+      "implementation": null
+    },
+    {
+      "baseline": "mrta",
+      "algorithm": "MRTA-Python-common-input",
+      "scenario": "tomato-harvesting-observation-basic",
+      "seed": 0,
+      "status": "unsupported",
+      "support": "unsupported",
+      "reasons": [
+        "Current baseline adapter does not implement observation branches/belief handling for temporal-sensing-1"
+      ],
+      "success": null,
+      "failure": "",
+      "time": null,
+      "decisions": 0,
+      "interruptions": 0,
+      "search_seconds": 0.0,
+      "wall_seconds": null,
+      "execution_model": "input-validation-only",
+      "input_sha256": {
+        "domain": "c8c1ae08967bebea4b5e7cda1386a36b552b622b8844563be6c8810ad7747ab8",
+        "problem": "c6e8ca851b31a6fb68d85cabc78b9644aca8e71a8331d784ca834732986232a0",
+        "config": "4541ebd90edf6f353178e4337914ece8b1ff516776b691481a6b8e17f64ffdf7"
+      },
+      "adaptation": null,
+      "implementation": null
+    },
+    {
+      "baseline": "pdts_ipdts",
+      "algorithm": "PDTS-state-graph-adaptation",
+      "scenario": "tomato-harvesting-observation-basic",
+      "seed": 0,
+      "status": "unsupported",
+      "support": "unsupported",
+      "reasons": [
+        "Current baseline adapter does not implement observation branches/belief handling for temporal-sensing-1"
+      ],
+      "success": null,
+      "failure": "",
+      "time": null,
+      "decisions": 0,
+      "interruptions": 0,
+      "search_seconds": 0.0,
+      "wall_seconds": null,
+      "execution_model": "input-validation-only",
+      "input_sha256": {
+        "domain": "c8c1ae08967bebea4b5e7cda1386a36b552b622b8844563be6c8810ad7747ab8",
+        "problem": "c6e8ca851b31a6fb68d85cabc78b9644aca8e71a8331d784ca834732986232a0",
+        "config": "4541ebd90edf6f353178e4337914ece8b1ff516776b691481a6b8e17f64ffdf7"
+      },
+      "adaptation": null,
+      "implementation": null
+    },
+    {
+      "baseline": "modular_printers",
+      "algorithm": "Modular-Printers-unimplemented",
+      "scenario": "tomato-harvesting-observation-basic",
+      "seed": 0,
+      "status": "unimplemented",
+      "support": "unimplemented",
+      "reasons": [
+        "Held under the prior instruction: no verified original GitHub implementation"
+      ],
+      "success": null,
+      "failure": "",
+      "time": null,
+      "decisions": 0,
+      "interruptions": 0,
+      "search_seconds": 0.0,
+      "wall_seconds": null,
+      "execution_model": "input-validation-only",
+      "input_sha256": {
+        "domain": "c8c1ae08967bebea4b5e7cda1386a36b552b622b8844563be6c8810ad7747ab8",
+        "problem": "c6e8ca851b31a6fb68d85cabc78b9644aca8e71a8331d784ca834732986232a0",
+        "config": "4541ebd90edf6f353178e4337914ece8b1ff516776b691481a6b8e17f64ffdf7"
+      },
+      "adaptation": null,
+      "implementation": null
+    }
+  ],
+  "comparison_note": "Unsupported/unimplemented/runtime-unavailable rows are not planning failures. Search wall time is measured separately from simulated mission time; different execution models/adaptations require separate interpretation."
+}

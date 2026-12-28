@@ -1,0 +1,30 @@
+{
+  "algorithm": "PDTS-state-graph-adaptation",
+  "scenario": "tomato-harvesting-stem-observation",
+  "input_sha256": {
+    "domain": "795e60637dd4677e21322cfc660533c2eacb37d5fde686bc5ca134d204f52400",
+    "problem": "3e34269213b3e444796188826b5c953b5e9c6ed281c5f278b6094bfd5aec5c09",
+    "config": "99273e99c3c69572b996b63f221c9134958b4489e60e0a63f26fce52365e581e"
+  },
+  "inputs": {
+    "domain": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/benchmarks/tomato_harvesting/domain.pddl",
+    "problem": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/benchmarks/tomato_harvesting/problem.pddl",
+    "config": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/benchmarks/tomato_harvesting/config.json"
+  },
+  "support": "unsupported",
+  "reasons": [
+    "Current baseline adapter does not implement observation branches/belief handling for temporal-sensing-1"
+  ],
+  "status": "unsupported",
+  "success": null,
+  "failure": "",
+  "time": null,
+  "decisions": 0,
+  "interruptions": 0,
+  "search_seconds": 0.0,
+  "execution_model": "input-validation-only",
+  "observation_model": "partial-fixed-state-perfect-sensing",
+  "duration_model": "fixed",
+  "seed": 0,
+  "baseline": "pdts_ipdts"
+}

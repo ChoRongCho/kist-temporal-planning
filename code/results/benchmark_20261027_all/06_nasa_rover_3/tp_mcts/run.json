@@ -1,0 +1,52 @@
+{
+  "instance": "06_nasa_rover_3",
+  "baseline": "tp_mcts",
+  "wall_seconds": 15.119396548999987,
+  "returncode": 1,
+  "input_sha256_expected": {
+    "domain": "28717ace1f1741349a4b104d5951ae4189bf0a669f82c11316e1c143384f9895",
+    "problem": "0d4acce6eafefed54787395c1c567251471356d77ffa112f5811305c452b525d",
+    "config": "42cea4aba20d4a5397a465fa403ece50f035d4a0c701cc2a19928645b8e43361"
+  },
+  "command": [
+    "/usr/local/bin/python3",
+    "-u",
+    "/code/benchmark_domains.py",
+    "--worker",
+    "tp_mcts",
+    "--instance",
+    "06_nasa_rover_3",
+    "--run-dir",
+    "/results/06_nasa_rover_3/tp_mcts",
+    "--search-time",
+    "0.1",
+    "--iterations",
+    "200",
+    "--depth",
+    "30",
+    "--max-decisions",
+    "200",
+    "--run-timeout",
+    "20.0",
+    "--seed",
+    "0"
+  ],
+  "algorithm": "TP-MCTS-reference",
+  "scenario": "06_nasa_rover_3",
+  "seed": 0,
+  "success": false,
+  "time": null,
+  "failure": "reference_plan_finished",
+  "decisions": 117,
+  "interruptions": 0,
+  "search_seconds": 13.663301844999921,
+  "execution_model": "native-STN",
+  "log_dir": "/results/06_nasa_rover_3/tp_mcts/native/20261027_083118_06_nasa_rover_3_f14a08ae",
+  "input_sha256": {
+    "domain": "28717ace1f1741349a4b104d5951ae4189bf0a669f82c11316e1c143384f9895",
+    "problem": "0d4acce6eafefed54787395c1c567251471356d77ffa112f5811305c452b525d",
+    "config": "42cea4aba20d4a5397a465fa403ece50f035d4a0c701cc2a19928645b8e43361"
+  },
+  "input_hash_verified": true,
+  "status": "plan_failed"
+}

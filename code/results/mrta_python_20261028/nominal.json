@@ -1,0 +1,490 @@
+{
+  "algorithm": "MRTA-Python-v9",
+  "source_repository": "https://github.com/multirobot-use/mrta_heuristic_planner",
+  "source_commit": "c69509e8d2370f55824519dda0a13252e1817415",
+  "implementation": "Python interpretation of pinned MATLAB source",
+  "runtime": "Python standard library",
+  "execution_model": "mrta-python-allocation",
+  "adaptation": false,
+  "upstream_numerical_equivalence_verified": false,
+  "stochastic_effects_supported": false,
+  "valid": true,
+  "violations": [],
+  "schedule": [
+    {
+      "robot": "robot_1",
+      "robot_index": 1,
+      "slot": 1,
+      "task": "cooperative_job",
+      "task_index": 4,
+      "start": 2.0,
+      "end": 6.0,
+      "travel": 0.0,
+      "waiting": 2.0,
+      "duration": 4.0,
+      "delay": 0,
+      "battery_used": 6.0
+    },
+    {
+      "robot": "robot_1",
+      "robot_index": 1,
+      "slot": 2,
+      "task": "inspect",
+      "task_index": 2,
+      "start": 6.0,
+      "end": 14.0,
+      "travel": 0.0,
+      "waiting": 0.0,
+      "duration": 8.0,
+      "delay": 0,
+      "battery_used": 14.0
+    },
+    {
+      "robot": "robot_2",
+      "robot_index": 2,
+      "slot": 1,
+      "task": "collect",
+      "task_index": 3,
+      "start": 0.0,
+      "end": 2.0,
+      "travel": 0.0,
+      "waiting": 0.0,
+      "duration": 2.0,
+      "delay": 0,
+      "battery_used": 2.0
+    },
+    {
+      "robot": "robot_2",
+      "robot_index": 2,
+      "slot": 2,
+      "task": "cooperative_job",
+      "task_index": 4,
+      "start": 2.0,
+      "end": 6.0,
+      "travel": 0.0,
+      "waiting": 0.0,
+      "duration": 4.0,
+      "delay": 0,
+      "battery_used": 6.0
+    }
+  ],
+  "makespan": 14.0,
+  "status": "success",
+  "success": true,
+  "native": {
+    "agents": [
+      {
+        "name": "robot_1",
+        "type": 1,
+        "Ft": 100,
+        "Ft_0": 0,
+        "ts": 1,
+        "P0": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "Ft_saf": 0.0,
+        "queue": [
+          0,
+          4,
+          2
+        ],
+        "Td_s": [
+          0.0,
+          0.0
+        ],
+        "Tw_s": [
+          2.0,
+          0.0
+        ],
+        "Te_s": [
+          4.0,
+          8.0
+        ],
+        "tfin_s": [
+          0.0,
+          6.0,
+          14.0
+        ],
+        "ac_Ft_s": [
+          0,
+          6.0,
+          14.0
+        ],
+        "coordination_point": 0
+      },
+      {
+        "name": "robot_2",
+        "type": 2,
+        "Ft": 100,
+        "Ft_0": 0,
+        "ts": 1,
+        "P0": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "Ft_saf": 0.0,
+        "queue": [
+          0,
+          3,
+          4
+        ],
+        "Td_s": [
+          0.0,
+          0.0
+        ],
+        "Tw_s": [
+          0.0,
+          0.0
+        ],
+        "Te_s": [
+          2.0,
+          4.0
+        ],
+        "tfin_s": [
+          0.0,
+          2.0,
+          6.0
+        ],
+        "ac_Ft_s": [
+          0,
+          2.0,
+          6.0
+        ],
+        "coordination_point": 0
+      }
+    ],
+    "tasks": [
+      {
+        "name": "t_R",
+        "Hr": [
+          1,
+          2
+        ],
+        "Te": 5,
+        "tmax": 0,
+        "N": 0,
+        "N_hardness": 0,
+        "Relayability": 0,
+        "Fragmentability": 0,
+        "Fl": 0,
+        "wp": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "nr": 0,
+        "nc": 2,
+        "ex": 2,
+        "cf": 1,
+        "nf": 1,
+        "f": 0,
+        "na": 0
+      },
+      {
+        "name": "inspect",
+        "Hr": [
+          1
+        ],
+        "Te": 8,
+        "tmax": 60,
+        "N": 1,
+        "N_hardness": 1,
+        "Relayability": 0,
+        "Fragmentability": 0,
+        "Fl": 0,
+        "wp": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "nr": 1,
+        "na": 1,
+        "nc": 1,
+        "ex": 0,
+        "cf": 1,
+        "nf": 1,
+        "f": 11
+      },
+      {
+        "name": "collect",
+        "Hr": [
+          2
+        ],
+        "Te": 2,
+        "tmax": 60,
+        "N": 1,
+        "N_hardness": 1,
+        "Relayability": 0,
+        "Fragmentability": 0,
+        "Fl": 0,
+        "wp": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "nr": 1,
+        "na": 1,
+        "nc": 1,
+        "ex": 0,
+        "cf": 1,
+        "nf": 1,
+        "f": 47
+      },
+      {
+        "name": "cooperative_job",
+        "Hr": [
+          1,
+          2
+        ],
+        "Te": 4,
+        "tmax": 60,
+        "N": 2,
+        "N_hardness": 1,
+        "Relayability": 0,
+        "Fragmentability": 0,
+        "Fl": 0,
+        "wp": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "nr": 2,
+        "na": 2,
+        "nc": 2,
+        "ex": 0,
+        "cf": 1,
+        "nf": 1,
+        "f": 23
+      }
+    ],
+    "synchronizations": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "relays": [],
+    "allocation_order": [
+      3,
+      4,
+      2
+    ],
+    "status": "planned",
+    "runtime": "Python standard library",
+    "implementation": "Source-interpreted Python MRTA; not MATLAB execution",
+    "planning_seconds": 0.0004537079999999971,
+    "initial_agents": [
+      {
+        "name": "robot_1",
+        "type": 1,
+        "Ft": 100,
+        "Ft_0": 0,
+        "ts": 1,
+        "P0": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "Ft_saf": 0.0,
+        "queue": [
+          0,
+          4,
+          2
+        ],
+        "Td_s": [
+          0.0,
+          0.0
+        ],
+        "Tw_s": [
+          2.0,
+          0.0
+        ],
+        "Te_s": [
+          4.0,
+          8.0
+        ],
+        "tfin_s": [
+          0.0,
+          6.0,
+          14.0
+        ],
+        "ac_Ft_s": [
+          0,
+          6.0,
+          14.0
+        ],
+        "coordination_point": 0
+      },
+      {
+        "name": "robot_2",
+        "type": 2,
+        "Ft": 100,
+        "Ft_0": 0,
+        "ts": 1,
+        "P0": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "Ft_saf": 0.0,
+        "queue": [
+          0,
+          3,
+          4
+        ],
+        "Td_s": [
+          0.0,
+          0.0
+        ],
+        "Tw_s": [
+          0.0,
+          0.0
+        ],
+        "Te_s": [
+          2.0,
+          4.0
+        ],
+        "tfin_s": [
+          0.0,
+          2.0,
+          6.0
+        ],
+        "ac_Ft_s": [
+          0,
+          2.0,
+          6.0
+        ],
+        "coordination_point": 0
+      }
+    ],
+    "initial_tasks": [
+      {
+        "name": "t_R",
+        "Hr": [
+          1,
+          2
+        ],
+        "Te": 5,
+        "tmax": 0,
+        "N": 0,
+        "N_hardness": 0,
+        "Relayability": 0,
+        "Fragmentability": 0,
+        "Fl": 0,
+        "wp": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "nr": 0,
+        "nc": 2,
+        "ex": 2,
+        "cf": 1,
+        "nf": 1,
+        "f": 0,
+        "na": 0
+      },
+      {
+        "name": "inspect",
+        "Hr": [
+          1
+        ],
+        "Te": 8,
+        "tmax": 60,
+        "N": 1,
+        "N_hardness": 1,
+        "Relayability": 0,
+        "Fragmentability": 0,
+        "Fl": 0,
+        "wp": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "nr": 1,
+        "na": 1,
+        "nc": 1,
+        "ex": 0,
+        "cf": 1,
+        "nf": 1,
+        "f": 11
+      },
+      {
+        "name": "collect",
+        "Hr": [
+          2
+        ],
+        "Te": 2,
+        "tmax": 60,
+        "N": 1,
+        "N_hardness": 1,
+        "Relayability": 0,
+        "Fragmentability": 0,
+        "Fl": 0,
+        "wp": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "nr": 1,
+        "na": 1,
+        "nc": 1,
+        "ex": 0,
+        "cf": 1,
+        "nf": 1,
+        "f": 47
+      },
+      {
+        "name": "cooperative_job",
+        "Hr": [
+          1,
+          2
+        ],
+        "Te": 4,
+        "tmax": 60,
+        "N": 2,
+        "N_hardness": 1,
+        "Relayability": 0,
+        "Fragmentability": 0,
+        "Fl": 0,
+        "wp": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "nr": 2,
+        "na": 2,
+        "nc": 2,
+        "ex": 0,
+        "cf": 1,
+        "nf": 1,
+        "f": 23
+      }
+    ],
+    "repairs": []
+  },
+  "failure": "",
+  "time": 14.0,
+  "decisions": 4,
+  "interruptions": 0,
+  "repairs": [],
+  "search_seconds": 0.005793541999999999,
+  "input": "code/data/baselines/mrta/repair_delay.json",
+  "input_sha256": "fcc6e818f129854248e099183a9e7f2953f249eb0afb7069cfbfcb3b8bad5d64",
+  "seed": 0
+}

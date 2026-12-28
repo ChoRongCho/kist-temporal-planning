@@ -1,0 +1,16 @@
+Number of literals: 23
+Constructing lookup tables: [10%] [20%] [30%] [40%] [50%] [60%] [70%]A problem has been encountered, and the planner has to terminate.
+-----------------------------------------------------------------
+Unfortunately, at present, the planner does not fully support ADL
+unless in the rules for derived predicates.  Only two aspects of
+ADL can be used in action definitions:
+- forall conditions, containing a simple conjunct of propositional and
+  numeric facts;
+- Conditional (when... ) effects, and then only with numeric conditions
+  and numeric consequences on values which do not appear in the
+  preconditions of actions.
+
+To use this planner with your problem, you will have to reformulate it to
+avoid ADL.  Alternatively, if you have a particularly compelling case
+for them, please contact the authors to discuss it with them, who may be able to
+extend the planner to meet your needs.

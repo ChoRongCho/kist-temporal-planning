@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "run_id": "20261027_083438_21_prob_match_cellar_1_debee2d7",
+  "started_at": "2026-10-27T08:34:38.334445+09:00",
+  "status": "succeeded",
+  "success": true,
+  "makespan": 2,
+  "search_decisions": 3,
+  "executed_events": 3,
+  "search_totals": {
+    "iterations": 3368,
+    "simulated_transitions": 6693,
+    "heuristic_evaluations": 23,
+    "heuristic_seconds": 0.0028386650000697955,
+    "heuristic_values_recorded": 23,
+    "heuristic_value_sum": 9.327150987213994,
+    "state_nodes_created": 26,
+    "action_nodes_created": 26,
+    "stn_checks": 26,
+    "temporal_prunes": 3,
+    "search_seconds": 0.30017087400000264,
+    "heuristic_value_mean": 0.4055283037919128
+  },
+  "max_search_depth": 6,
+  "wall_seconds": 0.3329524569999762,
+  "final_state": {
+    "plan_time": 2,
+    "state_true": [
+      "handfree(m0)",
+      "inExecution(start-light_match_m0)",
+      "light(m0)",
+      "mended(f0)"
+    ],
+    "goals_satisfied": [
+      "mended(f0)"
+    ],
+    "goals_remaining": [],
+    "pending_ends": {
+      "end_light_match_m0": 5
+    },
+    "stn_nodes": 6,
+    "stn_constraints": "END PLAN - START PLAN <= 10\nSTART PLAN - END ACTION end_mend_fuse_m0_f0 <= -2\nSTART PLAN - START ACTION start_mend_fuse_m0_f0 <= 0\nSTART PLAN - START ACTION start_light_match_m0 <= 0\nSTART ACTION start_light_match_m0 - START ACTION start_mend_fuse_m0_f0 <= 0\nSTART ACTION start_light_match_m0 - END ACTION end_light_match_m0 <= -5\nSTART ACTION start_light_match_m0 - START PLAN <= 0\nEND ACTION end_light_match_m0 - START ACTION start_light_match_m0 <= 5\nSTART ACTION start_mend_fuse_m0_f0 - START PLAN <= 0\nSTART ACTION start_mend_fuse_m0_f0 - END ACTION end_mend_fuse_m0_f0 <= -2\nSTART ACTION start_mend_fuse_m0_f0 - END ACTION end_light_match_m0 <= 0\nSTART ACTION start_mend_fuse_m0_f0 - END PLAN <= 0\nEND ACTION end_mend_fuse_m0_f0 - START PLAN <= 2\nEND ACTION end_mend_fuse_m0_f0 - END ACTION end_light_match_m0 <= 0\nEND ACTION end_mend_fuse_m0_f0 - END PLAN <= 0\nEND ACTION end_mend_fuse_m0_f0 - START ACTION start_mend_fuse_m0_f0 <= 2"
+  },
+  "reason": "goal_reached",
+  "finished_at": "2026-10-27T08:34:38.667467+09:00"
+}

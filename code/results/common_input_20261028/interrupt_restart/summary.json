@@ -1,0 +1,191 @@
+{
+  "instance": null,
+  "inputs": {
+    "scenario": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/baselines/interrupt_restart.json"
+  },
+  "input_sha256": {
+    "scenario": "c11df10111a152b9609051d74e0419e7210e52a1885aec79dbae7cf2caaa8429"
+  },
+  "search_time": 0.2,
+  "iterations": 3000,
+  "depth": 60,
+  "check_input_only": false,
+  "status_counts": {
+    "unsupported": 2,
+    "success": 4,
+    "unimplemented": 1
+  },
+  "runs": [
+    {
+      "baseline": "tp_mcts",
+      "algorithm": "TP-MCTS",
+      "scenario": "interrupt_restart",
+      "seed": 0,
+      "status": "unsupported",
+      "support": "unsupported",
+      "reasons": [
+        "Original TP-MCTS entry accepts the PDDL/config bundle, not runtime event/cleanup scenarios"
+      ],
+      "success": null,
+      "failure": "",
+      "time": null,
+      "decisions": 0,
+      "interruptions": 0,
+      "search_seconds": 0.0,
+      "wall_seconds": null,
+      "execution_model": "input-validation-only",
+      "input_sha256": {
+        "scenario": "c11df10111a152b9609051d74e0419e7210e52a1885aec79dbae7cf2caaa8429"
+      },
+      "adaptation": null,
+      "implementation": null
+    },
+    {
+      "baseline": "hops",
+      "algorithm": "HOPS-temporal-adaptation",
+      "scenario": "interrupt_restart",
+      "seed": 0,
+      "status": "success",
+      "support": "supported",
+      "reasons": [],
+      "success": true,
+      "failure": "",
+      "time": 14.0,
+      "decisions": 19,
+      "interruptions": 1,
+      "search_seconds": 0.003357793000000008,
+      "wall_seconds": 0.047177666,
+      "execution_model": "explicit-event",
+      "input_sha256": {
+        "scenario": "c11df10111a152b9609051d74e0419e7210e52a1885aec79dbae7cf2caaa8429"
+      },
+      "adaptation": true,
+      "implementation": null
+    },
+    {
+      "baseline": "onplan",
+      "algorithm": "OnPlan-UCT-temporal-adaptation",
+      "scenario": "interrupt_restart",
+      "seed": 0,
+      "status": "success",
+      "support": "supported",
+      "reasons": [],
+      "success": true,
+      "failure": "",
+      "time": 14.0,
+      "decisions": 19,
+      "interruptions": 1,
+      "search_seconds": 3.6680134150000003,
+      "wall_seconds": 3.71183825,
+      "execution_model": "explicit-event",
+      "input_sha256": {
+        "scenario": "c11df10111a152b9609051d74e0419e7210e52a1885aec79dbae7cf2caaa8429"
+      },
+      "adaptation": true,
+      "implementation": null
+    },
+    {
+      "baseline": "rae_upom",
+      "algorithm": "RAE-UPOM-temporal-adaptation",
+      "scenario": "interrupt_restart",
+      "seed": 0,
+      "status": "success",
+      "support": "supported",
+      "reasons": [],
+      "success": true,
+      "failure": "",
+      "time": 14.0,
+      "decisions": 19,
+      "interruptions": 1,
+      "search_seconds": 0.20027229199999996,
+      "wall_seconds": 0.2479090829999997,
+      "execution_model": "explicit-event",
+      "input_sha256": {
+        "scenario": "c11df10111a152b9609051d74e0419e7210e52a1885aec79dbae7cf2caaa8429"
+      },
+      "adaptation": true,
+      "implementation": null
+    },
+    {
+      "baseline": "mrta",
+      "algorithm": "MRTA-native-common-input",
+      "scenario": "interrupt_restart",
+      "seed": 0,
+      "status": "unsupported",
+      "support": "unsupported",
+      "reasons": [
+        "MRTA adapter does not encode exogenous events or whole-shift monitoring",
+        "cook: requires positive duration, end-only effects, no interrupt/release",
+        "cook: dynamic or initially-unsatisfied conditions require symbolic planning",
+        "cook: requires positive end effects and a mandatory goal contribution",
+        "place_knife: requires positive duration, end-only effects, no interrupt/release",
+        "place_knife: dynamic or initially-unsatisfied conditions require symbolic planning",
+        "place_knife: requires positive end effects and a mandatory goal contribution",
+        "serve: requires positive duration, end-only effects, no interrupt/release",
+        "serve: dynamic or initially-unsatisfied conditions require symbolic planning",
+        "serve: requires positive end effects and a mandatory goal contribution",
+        "MRTA adapter supports either no resources or one shared exclusive resource"
+      ],
+      "success": null,
+      "failure": "",
+      "time": null,
+      "decisions": 0,
+      "interruptions": 0,
+      "search_seconds": 0.0,
+      "wall_seconds": null,
+      "execution_model": "input-validation-only",
+      "input_sha256": {
+        "scenario": "c11df10111a152b9609051d74e0419e7210e52a1885aec79dbae7cf2caaa8429"
+      },
+      "adaptation": null,
+      "implementation": null
+    },
+    {
+      "baseline": "pdts_ipdts",
+      "algorithm": "PDTS-state-graph-adaptation",
+      "scenario": "interrupt_restart",
+      "seed": 0,
+      "status": "success",
+      "support": "supported",
+      "reasons": [],
+      "success": true,
+      "failure": "",
+      "time": 14.0,
+      "decisions": 19,
+      "interruptions": 1,
+      "search_seconds": 0.076854335,
+      "wall_seconds": 0.13145491700000012,
+      "execution_model": "explicit-event",
+      "input_sha256": {
+        "scenario": "c11df10111a152b9609051d74e0419e7210e52a1885aec79dbae7cf2caaa8429"
+      },
+      "adaptation": true,
+      "implementation": "Deterministic bounded temporal-state compilation + existing paper-based PDTS; virtual clocks preserve absolute makespan; compiler cost included; events cause PDTS recompilation from observed state; IPDTS is native-JSON only"
+    },
+    {
+      "baseline": "modular_printers",
+      "algorithm": "Modular-Printers-unimplemented",
+      "scenario": "interrupt_restart",
+      "seed": 0,
+      "status": "unimplemented",
+      "support": "unimplemented",
+      "reasons": [
+        "Held under the prior instruction: no verified original GitHub implementation"
+      ],
+      "success": null,
+      "failure": "",
+      "time": null,
+      "decisions": 0,
+      "interruptions": 0,
+      "search_seconds": 0.0,
+      "wall_seconds": null,
+      "execution_model": "input-validation-only",
+      "input_sha256": {
+        "scenario": "c11df10111a152b9609051d74e0419e7210e52a1885aec79dbae7cf2caaa8429"
+      },
+      "adaptation": null,
+      "implementation": null
+    }
+  ],
+  "comparison_note": "Unsupported/unimplemented/runtime-unavailable rows are not planning failures. Search wall time is measured separately from simulated mission time; different execution models/adaptations require separate interpretation."
+}

@@ -1,0 +1,95 @@
+{
+  "instance": "baselines/common_independent",
+  "inputs": {
+    "domain": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/baselines/common_independent/domain.pddl",
+    "problem": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/baselines/common_independent/problem.pddl",
+    "config": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/baselines/common_independent/config.json"
+  },
+  "input_sha256": {
+    "domain": "269be06c42e904806d84b5ac0397caf52f4f53d6cbd957f50c0aa69576538747",
+    "problem": "044dba5b27688bce6d98ed4366ad7f3d424b5ddb7e3269acf690b6a026371c7b",
+    "config": "e96bf6f71bfc4decb7dcfee55404acb36ecd5dac338b3c98ed20eb02ad49b085"
+  },
+  "search_time": 0.2,
+  "iterations": 1000,
+  "depth": 60,
+  "check_input_only": false,
+  "status_counts": {
+    "success": 3
+  },
+  "runs": [
+    {
+      "baseline": "mrta",
+      "algorithm": "MRTA-Python-v9",
+      "scenario": "common-independent-two-jobs",
+      "seed": 0,
+      "status": "success",
+      "support": "supported",
+      "reasons": [],
+      "success": true,
+      "failure": "",
+      "time": 3.0,
+      "decisions": 2,
+      "interruptions": 0,
+      "search_seconds": 0.005941874999999999,
+      "wall_seconds": 0.062284791,
+      "execution_model": "mrta-python-independent-jobs",
+      "input_sha256": {
+        "domain": "269be06c42e904806d84b5ac0397caf52f4f53d6cbd957f50c0aa69576538747",
+        "problem": "044dba5b27688bce6d98ed4366ad7f3d424b5ddb7e3269acf690b6a026371c7b",
+        "config": "e96bf6f71bfc4decb7dcfee55404acb36ecd5dac338b3c98ed20eb02ad49b085"
+      },
+      "adaptation": true,
+      "implementation": "Python interpretation of pinned MATLAB source"
+    },
+    {
+      "baseline": "hops",
+      "algorithm": "HOPS-temporal-adaptation",
+      "scenario": "common-independent-two-jobs",
+      "seed": 0,
+      "status": "success",
+      "support": "supported",
+      "reasons": [],
+      "success": true,
+      "failure": "",
+      "time": 3.0,
+      "decisions": 5,
+      "interruptions": 0,
+      "search_seconds": 0.0002812489999999973,
+      "wall_seconds": 0.04977941699999999,
+      "execution_model": "explicit-event",
+      "input_sha256": {
+        "domain": "269be06c42e904806d84b5ac0397caf52f4f53d6cbd957f50c0aa69576538747",
+        "problem": "044dba5b27688bce6d98ed4366ad7f3d424b5ddb7e3269acf690b6a026371c7b",
+        "config": "e96bf6f71bfc4decb7dcfee55404acb36ecd5dac338b3c98ed20eb02ad49b085"
+      },
+      "adaptation": true,
+      "implementation": null
+    },
+    {
+      "baseline": "pdts_ipdts",
+      "algorithm": "PDTS-state-graph-adaptation",
+      "scenario": "common-independent-two-jobs",
+      "seed": 0,
+      "status": "success",
+      "support": "supported",
+      "reasons": [],
+      "success": true,
+      "failure": "",
+      "time": 3.0,
+      "decisions": 5,
+      "interruptions": 0,
+      "search_seconds": 0.013460334000000004,
+      "wall_seconds": 0.069452083,
+      "execution_model": "explicit-event",
+      "input_sha256": {
+        "domain": "269be06c42e904806d84b5ac0397caf52f4f53d6cbd957f50c0aa69576538747",
+        "problem": "044dba5b27688bce6d98ed4366ad7f3d424b5ddb7e3269acf690b6a026371c7b",
+        "config": "e96bf6f71bfc4decb7dcfee55404acb36ecd5dac338b3c98ed20eb02ad49b085"
+      },
+      "adaptation": true,
+      "implementation": "Deterministic bounded temporal-state compilation + existing paper-based PDTS; virtual clocks preserve absolute makespan; compiler cost included; events cause PDTS recompilation from observed state; IPDTS is native-JSON only"
+    }
+  ],
+  "comparison_note": "Unsupported/unimplemented/runtime-unavailable rows are not planning failures. Search wall time is measured separately from simulated mission time; different execution models/adaptations require separate interpretation."
+}

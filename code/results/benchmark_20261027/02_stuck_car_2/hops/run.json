@@ -1,0 +1,36 @@
+{
+  "instance": "02_stuck_car_2",
+  "baseline": "hops",
+  "wall_seconds": 0.17116958300000107,
+  "returncode": 1,
+  "input_sha256_expected": {
+    "domain": "57dc03d31d87cb1ffe77d20f0d55a0cda60c06a22f527021bc7e7fe4a1560080",
+    "problem": "4013541dff20a10282a2a19018b27257d89491f5f6221d74c98f3a587eb69927",
+    "config": "37878860d64c7d46d577bd429e31802d152454539f718d0a1f713d0c55ebae43"
+  },
+  "command": [
+    "/usr/local/bin/python3",
+    "-u",
+    "/code/benchmark_domains.py",
+    "--worker",
+    "hops",
+    "--instance",
+    "02_stuck_car_2",
+    "--run-dir",
+    "/results/02_stuck_car_2/hops",
+    "--search-time",
+    "0.1",
+    "--iterations",
+    "200",
+    "--depth",
+    "30",
+    "--max-decisions",
+    "200",
+    "--run-timeout",
+    "20.0",
+    "--seed",
+    "0"
+  ],
+  "input_hash_verified": false,
+  "status": "error"
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "run_id": "20261027_083303_11_simple_11_75082940",
+  "started_at": "2026-10-27T08:33:03.519220+09:00",
+  "status": "succeeded",
+  "success": true,
+  "makespan": 4,
+  "search_decisions": 22,
+  "executed_events": 22,
+  "search_totals": {
+    "iterations": 1541,
+    "simulated_transitions": 3128,
+    "heuristic_evaluations": 936,
+    "heuristic_seconds": 0.4242121250001105,
+    "heuristic_values_recorded": 936,
+    "heuristic_value_sum": 749.3367415086082,
+    "state_nodes_created": 958,
+    "action_nodes_created": 7974,
+    "stn_checks": 7974,
+    "temporal_prunes": 112,
+    "search_seconds": 2.2282705419999616,
+    "heuristic_value_mean": 0.8005734417827011
+  },
+  "max_search_depth": 3,
+  "wall_seconds": 2.4187132509999856,
+  "final_state": {
+    "plan_time": 4,
+    "state_true": [
+      "got(obj-0)",
+      "got(obj-1)",
+      "got(obj-10)",
+      "got(obj-2)",
+      "got(obj-3)",
+      "got(obj-4)",
+      "got(obj-5)",
+      "got(obj-6)",
+      "got(obj-7)",
+      "got(obj-8)",
+      "got(obj-9)"
+    ],
+    "goals_satisfied": [
+      "got(obj-0)",
+      "got(obj-1)",
+      "got(obj-10)",
+      "got(obj-2)",
+      "got(obj-3)",
+      "got(obj-4)",
+      "got(obj-5)",
+      "got(obj-6)",
+      "got(obj-7)",
+      "got(obj-8)",
+      "got(obj-9)"
+    ],
+    "goals_remaining": [],
+    "pending_ends": {},
+    "stn_nodes": 24,
+    "stn_constraints": "END PLAN - START PLAN <= 15\nSTART PLAN - END ACTION end_action_10 <= -4\nSTART PLAN - END ACTION end_action_8 <= -4\nSTART PLAN - END ACTION end_action_5 <= -4\nSTART PLAN - END ACTION end_action_2 <= -4\nSTART PLAN - END ACTION end_action_9 <= -4\nSTART PLAN - END ACTION end_action_7 <= -4\nSTART PLAN - END ACTION end_action_4 <= -4\nSTART PLAN - END ACTION end_action_6 <= -4\nSTART PLAN - END ACTION end_action_0 <= -4\nSTART PLAN - END ACTION end_action_1 <= -4\nSTART PLAN - END ACTION end_action_3 <= -4\nSTART PLAN - START ACTION start_action_1 <= 0\nSTART PLAN - START ACTION start_action_2 <= 0\nSTART PLAN - START ACTION start_action_0 <= 0\nSTART PLAN - START ACTION start_action_8 <= 0\nSTART PLAN - START ACTION start_action_6 <= 0\nSTART PLAN - START ACTION start_action_3 <= 0\nSTART PLAN - START ACTION start_action_5 <= 0\nSTART PLAN - START ACTION start_action_4 <= 0\nSTART PLAN - START ACTION start_action_10 <= 0\nSTART PLAN - START ACTION start_action_9 <= 0\nSTART PLAN - START ACTION start_action_7 <= 0\nSTART ACTION start_action_7 - START ACTION start_action_9 <= 0\nSTART ACTION start_action_7 - END ACTION end_action_7 <= -4\nSTART ACTION start_action_7 - START PLAN <= 0\nEND ACTION end_action_7 - START ACTION start_action_7 <= 4\nEND ACTION end_action_7 - END ACTION end_action_9 <= 0\nEND ACTION end_action_7 - END ACTION end_action_10 <= 0\nEND ACTION end_action_7 - END ACTION end_action_5 <= 0\nEND ACTION end_action_7 - END ACTION end_action_8 <= 0\nEND ACTION end_action_7 - END ACTION end_action_2 <= 0\nEND ACTION end_action_7 - START PLAN <= 4\nSTART ACTION start_action_9 - START ACTION start_action_10 <= 0\nSTART ACTION start_action_9 - END ACTION end_action_7 <= 0\nSTART ACTION start_action_9 - END ACTION end_action_9 <= -4\nSTART ACTION start_action_9 - START PLAN <= 0\nEND ACTION end_action_9 - START ACTION start_action_9 <= 4\nEND ACTION end_action_9 - END ACTION end_action_10 <= 0\nEND ACTION end_action_9 - END ACTION end_action_5 <= 0\nEND ACTION end_action_9 - END ACTION end_action_8 <= 0\nEND ACTION end_action_9 - END ACTION end_action_2 <= 0\nEND ACTION end_action_9 - START PLAN <= 4\nSTART ACTION start_action_10 - START ACTION start_action_4 <= 0\nSTART ACTION start_action_10 - END ACTION end_action_7 <= 0\nSTART ACTION start_action_10 - END ACTION end_action_9 <= 0\nSTART ACTION start_action_10 - END ACTION end_action_10 <= -4\nSTART ACTION start_action_10 - START PLAN <= 0\nEND ACTION end_action_10 - START PLAN <= 4\nEND ACTION end_action_10 - END PLAN <= 0\nEND ACTION end_action_10 - START ACTION start_action_10 <= 4\nSTART ACTION start_action_4 - START ACTION start_action_5 <= 0\nSTART ACTION start_action_4 - END ACTION end_action_7 <= 0\nSTART ACTION start_action_4 - END ACTION end_action_9 <= 0\nSTART ACTION start_action_4 - END ACTION end_action_10 <= 0\nSTART ACTION start_action_4 - END ACTION end_action_4 <= -4\nSTART ACTION start_action_4 - START PLAN <= 0\nEND ACTION end_action_4 - START ACTION start_action_4 <= 4\nEND ACTION end_action_4 - END ACTION end_action_7 <= 0\nEND ACTION end_action_4 - END ACTION end_action_9 <= 0\nEND ACTION end_action_4 - END ACTION end_action_10 <= 0\nEND ACTION end_action_4 - END ACTION end_action_5 <= 0\nEND ACTION end_action_4 - END ACTION end_action_8 <= 0\nEND ACTION end_action_4 - END ACTION end_action_2 <= 0\nEND ACTION end_action_4 - START PLAN <= 4\nSTART ACTION start_action_5 - START ACTION start_action_3 <= 0\nSTART ACTION start_action_5 - END ACTION end_action_7 <= 0\nSTART ACTION start_action_5 - END ACTION end_action_9 <= 0\nSTART ACTION start_action_5 - END ACTION end_action_10 <= 0\nSTART ACTION start_action_5 - END ACTION end_action_4 <= 0\nSTART ACTION start_action_5 - END ACTION end_action_5 <= -4\nSTART ACTION start_action_5 - START PLAN <= 0\nEND ACTION end_action_5 - START ACTION start_action_5 <= 4\nEND ACTION end_action_5 - END ACTION end_action_10 <= 0\nEND ACTION end_action_5 - END ACTION end_action_8 <= 0\nEND ACTION end_action_5 - START PLAN <= 4\nSTART ACTION start_action_3 - START ACTION start_action_6 <= 0\nSTART ACTION start_action_3 - END ACTION end_action_7 <= 0\nSTART ACTION start_action_3 - END ACTION end_action_9 <= 0\nSTART ACTION start_action_3 - END ACTION end_action_10 <= 0\nSTART ACTION start_action_3 - END ACTION end_action_4 <= 0\nSTART ACTION start_action_3 - END ACTION end_action_5 <= 0\nSTART ACTION start_action_3 - END ACTION end_action_3 <= -4\nSTART ACTION start_action_3 - START PLAN <= 0\nEND ACTION end_action_3 - START ACTION start_action_3 <= 4\nEND ACTION end_action_3 - END ACTION end_action_7 <= 0\nEND ACTION end_action_3 - END ACTION end_action_9 <= 0\nEND ACTION end_action_3 - END ACTION end_action_10 <= 0\nEND ACTION end_action_3 - END ACTION end_action_4 <= 0\nEND ACTION end_action_3 - END ACTION end_action_5 <= 0\nEND ACTION end_action_3 - END ACTION end_action_6 <= 0\nEND ACTION end_action_3 - END ACTION end_action_8 <= 0\nEND ACTION end_action_3 - END ACTION end_action_0 <= 0\nEND ACTION end_action_3 - END ACTION end_action_2 <= 0\nEND ACTION end_action_3 - END ACTION end_action_1 <= 0\nEND ACTION end_action_3 - START PLAN <= 4\nSTART ACTION start_action_6 - START ACTION start_action_8 <= 0\nSTART ACTION start_action_6 - END ACTION end_action_7 <= 0\nSTART ACTION start_action_6 - END ACTION end_action_9 <= 0\nSTART ACTION start_action_6 - END ACTION end_action_10 <= 0\nSTART ACTION start_action_6 - END ACTION end_action_4 <= 0\nSTART ACTION start_action_6 - END ACTION end_action_5 <= 0\nSTART ACTION start_action_6 - END ACTION end_action_3 <= 0\nSTART ACTION start_action_6 - END ACTION end_action_6 <= -4\nSTART ACTION start_action_6 - START PLAN <= 0\nEND ACTION end_action_6 - START ACTION start_action_6 <= 4\nEND ACTION end_action_6 - END ACTION end_action_7 <= 0\nEND ACTION end_action_6 - END ACTION end_action_9 <= 0\nEND ACTION end_action_6 - END ACTION end_action_10 <= 0\nEND ACTION end_action_6 - END ACTION end_action_4 <= 0\nEND ACTION end_action_6 - END ACTION end_action_5 <= 0\nEND ACTION end_action_6 - END ACTION end_action_8 <= 0\nEND ACTION end_action_6 - END ACTION end_action_2 <= 0\nEND ACTION end_action_6 - START PLAN <= 4\nSTART ACTION start_action_8 - START ACTION start_action_0 <= 0\nSTART ACTION start_action_8 - END ACTION end_action_7 <= 0\nSTART ACTION start_action_8 - END ACTION end_action_9 <= 0\nSTART ACTION start_action_8 - END ACTION end_action_10 <= 0\nSTART ACTION start_action_8 - END ACTION end_action_4 <= 0\nSTART ACTION start_action_8 - END ACTION end_action_5 <= 0\nSTART ACTION start_action_8 - END ACTION end_action_3 <= 0\nSTART ACTION start_action_8 - END ACTION end_action_6 <= 0\nSTART ACTION start_action_8 - END ACTION end_action_8 <= -4\nSTART ACTION start_action_8 - START PLAN <= 0\nEND ACTION end_action_8 - START ACTION start_action_8 <= 4\nEND ACTION end_action_8 - END ACTION end_action_10 <= 0\nEND ACTION end_action_8 - START PLAN <= 4\nSTART ACTION start_action_0 - START ACTION start_action_2 <= 0\nSTART ACTION start_action_0 - END ACTION end_action_7 <= 0\nSTART ACTION start_action_0 - END ACTION end_action_9 <= 0\nSTART ACTION start_action_0 - END ACTION end_action_10 <= 0\nSTART ACTION start_action_0 - END ACTION end_action_4 <= 0\nSTART ACTION start_action_0 - END ACTION end_action_5 <= 0\nSTART ACTION start_action_0 - END ACTION end_action_3 <= 0\nSTART ACTION start_action_0 - END ACTION end_action_6 <= 0\nSTART ACTION start_action_0 - END ACTION end_action_8 <= 0\nSTART ACTION start_action_0 - END ACTION end_action_0 <= -4\nSTART ACTION start_action_0 - START PLAN <= 0\nEND ACTION end_action_0 - START ACTION start_action_0 <= 4\nEND ACTION end_action_0 - END ACTION end_action_7 <= 0\nEND ACTION end_action_0 - END ACTION end_action_9 <= 0\nEND ACTION end_action_0 - END ACTION end_action_10 <= 0\nEND ACTION end_action_0 - END ACTION end_action_4 <= 0\nEND ACTION end_action_0 - END ACTION end_action_5 <= 0\nEND ACTION end_action_0 - END ACTION end_action_6 <= 0\nEND ACTION end_action_0 - END ACTION end_action_8 <= 0\nEND ACTION end_action_0 - END ACTION end_action_2 <= 0\nEND ACTION end_action_0 - START PLAN <= 4\nSTART ACTION start_action_2 - START ACTION start_action_1 <= 0\nSTART ACTION start_action_2 - END ACTION end_action_7 <= 0\nSTART ACTION start_action_2 - END ACTION end_action_9 <= 0\nSTART ACTION start_action_2 - END ACTION end_action_10 <= 0\nSTART ACTION start_action_2 - END ACTION end_action_4 <= 0\nSTART ACTION start_action_2 - END ACTION end_action_5 <= 0\nSTART ACTION start_action_2 - END ACTION end_action_3 <= 0\nSTART ACTION start_action_2 - END ACTION end_action_6 <= 0\nSTART ACTION start_action_2 - END ACTION end_action_8 <= 0\nSTART ACTION start_action_2 - END ACTION end_action_0 <= 0\nSTART ACTION start_action_2 - END ACTION end_action_2 <= -4\nSTART ACTION start_action_2 - START PLAN <= 0\nEND ACTION end_action_2 - START ACTION start_action_2 <= 4\nEND ACTION end_action_2 - END ACTION end_action_10 <= 0\nEND ACTION end_action_2 - END ACTION end_action_5 <= 0\nEND ACTION end_action_2 - END ACTION end_action_8 <= 0\nEND ACTION end_action_2 - START PLAN <= 4\nSTART ACTION start_action_1 - END ACTION end_action_7 <= 0\nSTART ACTION start_action_1 - END ACTION end_action_9 <= 0\nSTART ACTION start_action_1 - END ACTION end_action_10 <= 0\nSTART ACTION start_action_1 - END ACTION end_action_4 <= 0\nSTART ACTION start_action_1 - END ACTION end_action_5 <= 0\nSTART ACTION start_action_1 - END ACTION end_action_3 <= 0\nSTART ACTION start_action_1 - END ACTION end_action_6 <= 0\nSTART ACTION start_action_1 - END ACTION end_action_8 <= 0\nSTART ACTION start_action_1 - END ACTION end_action_0 <= 0\nSTART ACTION start_action_1 - END ACTION end_action_2 <= 0\nSTART ACTION start_action_1 - END ACTION end_action_1 <= -4\nSTART ACTION start_action_1 - START PLAN <= 0\nEND ACTION end_action_1 - START ACTION start_action_1 <= 4\nEND ACTION end_action_1 - END ACTION end_action_7 <= 0\nEND ACTION end_action_1 - END ACTION end_action_9 <= 0\nEND ACTION end_action_1 - END ACTION end_action_10 <= 0\nEND ACTION end_action_1 - END ACTION end_action_4 <= 0\nEND ACTION end_action_1 - END ACTION end_action_5 <= 0\nEND ACTION end_action_1 - END ACTION end_action_6 <= 0\nEND ACTION end_action_1 - END ACTION end_action_8 <= 0\nEND ACTION end_action_1 - END ACTION end_action_0 <= 0\nEND ACTION end_action_1 - END ACTION end_action_2 <= 0\nEND ACTION end_action_1 - START PLAN <= 4"
+  },
+  "reason": "goal_reached",
+  "finished_at": "2026-10-27T08:33:05.937937+09:00"
+}

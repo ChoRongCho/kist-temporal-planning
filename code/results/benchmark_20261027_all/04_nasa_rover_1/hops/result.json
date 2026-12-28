@@ -1,0 +1,1795 @@
+{
+  "algorithm": "HOPS-temporal-adaptation",
+  "scenario": "instance-04_nasa_rover_1",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "28717ace1f1741349a4b104d5951ae4189bf0a669f82c11316e1c143384f9895",
+    "problem": "fe09a07b51ca4c8105aefa0b44949834295b5c313a0166f40f68e2458724e6ef",
+    "config": "4b68fcefbb08d2f294a0b44c53956f257706cc736c91f096918a7a5c8245ac63"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": false,
+  "time": 22.0,
+  "failure": "invariant_violation:sample_rock_good_r0_s1_x0_h0",
+  "goals": [
+    {
+      "name": "communicated_image_data o0",
+      "conditions": [
+        [
+          "communicated_image_data o0",
+          true
+        ]
+      ],
+      "deadline": 35.0
+    },
+    {
+      "name": "communicated_rock_data x0",
+      "conditions": [
+        [
+          "communicated_rock_data x0",
+          true
+        ]
+      ],
+      "deadline": 35.0
+    },
+    {
+      "name": "communicated_rock_data x1",
+      "conditions": [
+        [
+          "communicated_rock_data x1",
+          true
+        ]
+      ],
+      "deadline": 35.0
+    }
+  ],
+  "facts": [
+    "calibrated c0 o0",
+    "free_c c0",
+    "free_h h0",
+    "free_h h1",
+    "free_s s0",
+    "full s0",
+    "good h0",
+    "hand_of h0 r0",
+    "hand_of h1 r0",
+    "have_rock_analysis r0 x0",
+    "on_board c0 r0",
+    "store_of s0 r0",
+    "store_of s1 r0"
+  ],
+  "decisions": 37,
+  "interruptions": 0,
+  "search_seconds": 1.089454121999978,
+  "trace": [
+    {
+      "step": 0,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:calibrate_c0_o0",
+      "search_seconds": 0.0002130839999949785,
+      "statistics": {
+        "replans": 1,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "calibrate_c0_o0",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 1,
+      "time_before": 0.0,
+      "time_after": 1.0,
+      "choice": "wait",
+      "search_seconds": 0.00019900000000916407,
+      "statistics": {
+        "replans": 2,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "calibrate_c0_o0",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 2,
+      "time_before": 1.0,
+      "time_after": 1.0,
+      "choice": "start:turn_on_dropping_s0",
+      "search_seconds": 0.05434295800000655,
+      "statistics": {
+        "replans": 3,
+        "expanded": 200,
+        "cache_hit": false,
+        "compiled_groups": 24,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "calibrate_c0_o0",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "turn_on_dropping_s0",
+          "started": 1.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 3,
+      "time_before": 1.0,
+      "time_after": 2.0,
+      "choice": "wait",
+      "search_seconds": 0.00022400000000288856,
+      "statistics": {
+        "replans": 4,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready_to_drop s0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "calibrate_c0_o0",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 4,
+      "time_before": 2.0,
+      "time_after": 3.0,
+      "choice": "wait",
+      "search_seconds": 0.00020779100000822837,
+      "statistics": {
+        "replans": 5,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready_to_drop s0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "calibrate_c0_o0",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 5,
+      "time_before": 3.0,
+      "time_after": 4.0,
+      "choice": "wait",
+      "search_seconds": 0.00020162500000253658,
+      "statistics": {
+        "replans": 6,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready_to_drop s0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 6,
+      "time_before": 4.0,
+      "time_after": 4.0,
+      "choice": "start:drop_s0",
+      "search_seconds": 0.10037854100001198,
+      "statistics": {
+        "replans": 7,
+        "expanded": 107,
+        "cache_hit": false,
+        "compiled_groups": 24,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready_to_drop s0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "drop_s0",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 7,
+      "time_before": 4.0,
+      "time_after": 4.0,
+      "choice": "start:calibrate_c0_o0",
+      "search_seconds": 0.10040029199998912,
+      "statistics": {
+        "replans": 8,
+        "expanded": 162,
+        "cache_hit": false,
+        "compiled_groups": 24,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready_to_drop s0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "drop_s0",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "calibrate_c0_o0",
+          "started": 4.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 8,
+      "time_before": 4.0,
+      "time_after": 5.0,
+      "choice": "wait",
+      "search_seconds": 0.00023000000000195087,
+      "statistics": {
+        "replans": 9,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready_to_drop s0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "drop_s0",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "calibrate_c0_o0",
+          "started": 4.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 9,
+      "time_before": 5.0,
+      "time_after": 5.0,
+      "choice": "start:turn_on_dropping_s0",
+      "search_seconds": 0.07566958300000692,
+      "statistics": {
+        "replans": 10,
+        "expanded": 200,
+        "cache_hit": false,
+        "compiled_groups": 24,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready_to_drop s0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "drop_s0",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "calibrate_c0_o0",
+          "started": 4.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "turn_on_dropping_s0",
+          "started": 5.0,
+          "due": 6.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 10,
+      "time_before": 5.0,
+      "time_after": 6.0,
+      "choice": "wait",
+      "search_seconds": 0.00021095799999670817,
+      "statistics": {
+        "replans": 11,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready_to_drop s0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "drop_s0",
+          "started": 4.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "calibrate_c0_o0",
+          "started": 4.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 11,
+      "time_before": 6.0,
+      "time_after": 7.0,
+      "choice": "wait",
+      "search_seconds": 0.00021075000000791988,
+      "statistics": {
+        "replans": 12,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "calibrate_c0_o0",
+          "started": 4.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 12,
+      "time_before": 7.0,
+      "time_after": 7.0,
+      "choice": "start:turn_on_dropping_s0",
+      "search_seconds": 0.09294062499999711,
+      "statistics": {
+        "replans": 13,
+        "expanded": 200,
+        "cache_hit": false,
+        "compiled_groups": 24,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "calibrate_c0_o0",
+          "started": 4.0,
+          "due": 8.0,
+          "phase": "execute"
+        },
+        {
+          "action": "turn_on_dropping_s0",
+          "started": 7.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 13,
+      "time_before": 7.0,
+      "time_after": 8.0,
+      "choice": "wait",
+      "search_seconds": 0.0001980830000007927,
+      "statistics": {
+        "replans": 14,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready_to_drop s0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 14,
+      "time_before": 8.0,
+      "time_after": 8.0,
+      "choice": "start:drop_s0",
+      "search_seconds": 0.00018787499999461943,
+      "statistics": {
+        "replans": 15,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready_to_drop s0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "drop_s0",
+          "started": 8.0,
+          "due": 11.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 15,
+      "time_before": 8.0,
+      "time_after": 9.0,
+      "choice": "wait",
+      "search_seconds": 0.0002586659999934682,
+      "statistics": {
+        "replans": 16,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready_to_drop s0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "drop_s0",
+          "started": 8.0,
+          "due": 11.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 16,
+      "time_before": 9.0,
+      "time_after": 10.0,
+      "choice": "wait",
+      "search_seconds": 0.00017858299999318206,
+      "statistics": {
+        "replans": 17,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready_to_drop s0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "drop_s0",
+          "started": 8.0,
+          "due": 11.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 17,
+      "time_before": 10.0,
+      "time_after": 10.0,
+      "choice": "start:calibrate_c0_o0",
+      "search_seconds": 0.10036637499999301,
+      "statistics": {
+        "replans": 18,
+        "expanded": 171,
+        "cache_hit": false,
+        "compiled_groups": 24,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready_to_drop s0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "drop_s0",
+          "started": 8.0,
+          "due": 11.0,
+          "phase": "execute"
+        },
+        {
+          "action": "calibrate_c0_o0",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 18,
+      "time_before": 10.0,
+      "time_after": 11.0,
+      "choice": "wait",
+      "search_seconds": 0.00020087500000443015,
+      "statistics": {
+        "replans": 19,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "calibrate_c0_o0",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 19,
+      "time_before": 11.0,
+      "time_after": 12.0,
+      "choice": "wait",
+      "search_seconds": 0.00019166599999209666,
+      "statistics": {
+        "replans": 20,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "calibrate_c0_o0",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 20,
+      "time_before": 12.0,
+      "time_after": 12.0,
+      "choice": "start:turn_on_dropping_s0",
+      "search_seconds": 0.07253049999999917,
+      "statistics": {
+        "replans": 21,
+        "expanded": 200,
+        "cache_hit": false,
+        "compiled_groups": 24,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "calibrate_c0_o0",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        },
+        {
+          "action": "turn_on_dropping_s0",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 21,
+      "time_before": 12.0,
+      "time_after": 12.0,
+      "choice": "start:turn_on_dropping_s1",
+      "search_seconds": 0.10048799999999858,
+      "statistics": {
+        "replans": 22,
+        "expanded": 147,
+        "cache_hit": false,
+        "compiled_groups": 24,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "calibrate_c0_o0",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        },
+        {
+          "action": "turn_on_dropping_s0",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "turn_on_dropping_s1",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 22,
+      "time_before": 12.0,
+      "time_after": 12.0,
+      "choice": "start:turn_on_good_hand_h0_x0",
+      "search_seconds": 0.10104850000000454,
+      "statistics": {
+        "replans": 23,
+        "expanded": 143,
+        "cache_hit": false,
+        "compiled_groups": 24,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "calibrate_c0_o0",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        },
+        {
+          "action": "turn_on_dropping_s0",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "turn_on_dropping_s1",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        },
+        {
+          "action": "turn_on_good_hand_h0_x0",
+          "started": 12.0,
+          "due": 13.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 23,
+      "time_before": 12.0,
+      "time_after": 13.0,
+      "choice": "wait",
+      "search_seconds": 0.00023824999999533247,
+      "statistics": {
+        "replans": 24,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready h0 x0",
+        "ready_to_drop s0",
+        "ready_to_drop s1",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "calibrate_c0_o0",
+          "started": 10.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 24,
+      "time_before": 13.0,
+      "time_after": 14.0,
+      "choice": "wait",
+      "search_seconds": 0.00024141599999438768,
+      "statistics": {
+        "replans": 25,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready h0 x0",
+        "ready_to_drop s0",
+        "ready_to_drop s1",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 25,
+      "time_before": 14.0,
+      "time_after": 14.0,
+      "choice": "start:drop_s0",
+      "search_seconds": 0.10114537499998733,
+      "statistics": {
+        "replans": 26,
+        "expanded": 136,
+        "cache_hit": false,
+        "compiled_groups": 24,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready h0 x0",
+        "ready_to_drop s0",
+        "ready_to_drop s1",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "drop_s0",
+          "started": 14.0,
+          "due": 17.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 26,
+      "time_before": 14.0,
+      "time_after": 14.0,
+      "choice": "start:drop_s1",
+      "search_seconds": 0.0874653340000009,
+      "statistics": {
+        "replans": 27,
+        "expanded": 200,
+        "cache_hit": false,
+        "compiled_groups": 24,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready h0 x0",
+        "ready_to_drop s0",
+        "ready_to_drop s1",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "drop_s0",
+          "started": 14.0,
+          "due": 17.0,
+          "phase": "execute"
+        },
+        {
+          "action": "drop_s1",
+          "started": 14.0,
+          "due": 17.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 27,
+      "time_before": 14.0,
+      "time_after": 15.0,
+      "choice": "wait",
+      "search_seconds": 0.0003750409999980775,
+      "statistics": {
+        "replans": 28,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready h0 x0",
+        "ready_to_drop s0",
+        "ready_to_drop s1",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "drop_s0",
+          "started": 14.0,
+          "due": 17.0,
+          "phase": "execute"
+        },
+        {
+          "action": "drop_s1",
+          "started": 14.0,
+          "due": 17.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 28,
+      "time_before": 15.0,
+      "time_after": 16.0,
+      "choice": "wait",
+      "search_seconds": 0.0002257919999948399,
+      "statistics": {
+        "replans": 29,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready h0 x0",
+        "ready_to_drop s0",
+        "ready_to_drop s1",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "drop_s0",
+          "started": 14.0,
+          "due": 17.0,
+          "phase": "execute"
+        },
+        {
+          "action": "drop_s1",
+          "started": 14.0,
+          "due": 17.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 29,
+      "time_before": 16.0,
+      "time_after": 17.0,
+      "choice": "wait",
+      "search_seconds": 0.0003178750000074615,
+      "statistics": {
+        "replans": 30,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h1",
+        "free_s s0",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready h0 x0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 30,
+      "time_before": 17.0,
+      "time_after": 17.0,
+      "choice": "start:sample_rock_good_r0_s0_x0_h0",
+      "search_seconds": 0.00023762499999691045,
+      "statistics": {
+        "replans": 31,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h1",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready h0 x0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "sample_rock_good_r0_s0_x0_h0",
+          "started": 17.0,
+          "due": 22.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 31,
+      "time_before": 17.0,
+      "time_after": 18.0,
+      "choice": "wait",
+      "search_seconds": 0.00022099999999625197,
+      "statistics": {
+        "replans": 32,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h1",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready h0 x0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "sample_rock_good_r0_s0_x0_h0",
+          "started": 17.0,
+          "due": 22.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 32,
+      "time_before": 18.0,
+      "time_after": 19.0,
+      "choice": "wait",
+      "search_seconds": 0.00018249999999397915,
+      "statistics": {
+        "replans": 33,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h1",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready h0 x0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "sample_rock_good_r0_s0_x0_h0",
+          "started": 17.0,
+          "due": 22.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 33,
+      "time_before": 19.0,
+      "time_after": 20.0,
+      "choice": "wait",
+      "search_seconds": 0.0002844579999958796,
+      "statistics": {
+        "replans": 34,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h1",
+        "free_s s1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready h0 x0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "sample_rock_good_r0_s0_x0_h0",
+          "started": 17.0,
+          "due": 22.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 34,
+      "time_before": 20.0,
+      "time_after": 20.0,
+      "choice": "start:sample_rock_good_r0_s1_x0_h0",
+      "search_seconds": 0.09690062500000352,
+      "statistics": {
+        "replans": 35,
+        "expanded": 200,
+        "cache_hit": false,
+        "compiled_groups": 24,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready h0 x0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "sample_rock_good_r0_s0_x0_h0",
+          "started": 17.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "sample_rock_good_r0_s1_x0_h0",
+          "started": 20.0,
+          "due": 25.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 35,
+      "time_before": 20.0,
+      "time_after": 21.0,
+      "choice": "wait",
+      "search_seconds": 0.00023916700000370383,
+      "statistics": {
+        "replans": 36,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h1",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "on_board c0 r0",
+        "ready h0 x0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "sample_rock_good_r0_s0_x0_h0",
+          "started": 17.0,
+          "due": 22.0,
+          "phase": "execute"
+        },
+        {
+          "action": "sample_rock_good_r0_s1_x0_h0",
+          "started": 20.0,
+          "due": 25.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 36,
+      "time_before": 21.0,
+      "time_after": 22.0,
+      "choice": "wait",
+      "search_seconds": 0.00030133399999954236,
+      "statistics": {
+        "replans": 37,
+        "expanded": 0,
+        "cache_hit": false,
+        "compiled_dead_end": true,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "sample_rock_good_r0_s0_x0_h0",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 3
+        }
+      ],
+      "facts": [
+        "calibrated c0 o0",
+        "free_c c0",
+        "free_h h0",
+        "free_h h1",
+        "free_s s0",
+        "full s0",
+        "good h0",
+        "hand_of h0 r0",
+        "hand_of h1 r0",
+        "have_rock_analysis r0 x0",
+        "on_board c0 r0",
+        "store_of s0 r0",
+        "store_of s1 r0"
+      ],
+      "running": [
+        {
+          "action": "sample_rock_good_r0_s1_x0_h0",
+          "started": 20.0,
+          "due": 25.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "communicated_image_data o0",
+        "communicated_rock_data x0",
+        "communicated_rock_data x1"
+      ],
+      "failure": "invariant_violation:sample_rock_good_r0_s1_x0_h0"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+(define (problem instance-05_nasa_rover_2)
+  (:domain nasa_rover)
+  (:objects r0 - type-rover r1 - type-rover s0 - type-store s1 - type-store s2 - type-store s3 - type-store c0 - type-camera c1 - type-camera o0 - type-objective o1 - type-objective x0 - type-rock x1 - type-rock x2 - type-rock x3 - type-rock h0 - type-hand h1 - type-hand h2 - type-hand h3 - type-hand)
+  (:init (free_c c0) (free_c c1) (free_h h0) (free_h h1) (free_h h2) (free_h h3) (free_s s0) (free_s s1) (free_s s2) (free_s s3) (good h0) (good h2) (hand_of h0 r0) (hand_of h1 r0) (hand_of h2 r1) (hand_of h3 r1) (on_board c0 r0) (on_board c1 r1) (store_of s0 r0) (store_of s1 r0) (store_of s2 r1) (store_of s3 r1))
+  (:goal (and (communicated_image_data o0) (communicated_image_data o1) (communicated_rock_data x0) (communicated_rock_data x1) (communicated_rock_data x2) (communicated_rock_data x3))))

@@ -1,0 +1,168 @@
+{
+  "instance": "03_hosting_1",
+  "label": "Hosting-1",
+  "backend": "cpp",
+  "seed": 0,
+  "selection": "rootInterval",
+  "depth": 30,
+  "seconds_per_search": 0.2,
+  "probe_every": 0,
+  "upstream_commit": "b47cf68e2bc1a4ca5a2761f985a9fbfe3630f239",
+  "generator_parameters": {
+    "id": "03_hosting_1",
+    "label": "Hosting-1",
+    "domain": "hosting",
+    "object_amount": 1,
+    "garbage_amount": 1,
+    "deadline": 10,
+    "paper_actions": 2,
+    "paper_propositions": 3,
+    "source_actions": 2,
+    "source_propositions": 3,
+    "instantaneous_actions": 0,
+    "probability_groups": 0,
+    "files": {
+      "config.json": "ff69156f1da54e4c8825a72a3588d796ffc1ee31157fa44d4882b2c3cbbf23eb",
+      "domain.pddl": "48df5e7d7b71655f48fbf3c1ac9d9c5fec027d35c1a47dc067a4b6c4af802f69",
+      "problem.pddl": "afd22742f16b0b2c126224b93c363b1f10c3036c1102991d197ad31b87eab3c1"
+    }
+  },
+  "input": {
+    "ground_actions": 2,
+    "ground_propositions": 3,
+    "snap_actions": 4,
+    "probability_groups": 0,
+    "instantaneous_actions": 0,
+    "structural_sha256": "f5b1f29081496a6ac8abebfe30269ee872ded14db13a28a91e8c4fae934a220b",
+    "generator_sha256": "54062d66d9d5787e10fd27042cdc2b94b60a32643ae48d16904132a7dfd93b1a",
+    "callbacks_preserved": true
+  },
+  "compilation_seconds": 0.16952745799997615,
+  "status": "solved",
+  "native_build": {
+    "binary": "/workspace/code/01_TP_MCTS_CPP/build/portable/tp_mcts",
+    "binary_sha256": "8bf3d1aa3f390940f4f457f74f2222c6e8a99802d8d9eaf007d0394091d7da56",
+    "protocol": "TPMCTS_PROCESS1",
+    "execution": "persistent subprocess"
+  },
+  "makespan": 10,
+  "decisions": [
+    {
+      "action": 2,
+      "iterations": 100906,
+      "root_visits": 100906,
+      "decision_s": 0.200013459,
+      "state_nodes": 8,
+      "heuristic_evaluations": 7,
+      "actions": [
+        {
+          "id": 0,
+          "visits": 50450,
+          "value": 0,
+          "lower": 0,
+          "upper": 10,
+          "outcome_states": [
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "id": 2,
+          "visits": 50456,
+          "value": 0.4287463113718739,
+          "lower": 0,
+          "upper": 0,
+          "outcome_states": [
+            [
+              1,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "action": 0,
+      "iterations": 81312,
+      "root_visits": 81312,
+      "decision_s": 0.200006583,
+      "state_nodes": 5,
+      "heuristic_evaluations": 4,
+      "actions": [
+        {
+          "id": 0,
+          "visits": 40661,
+          "value": 0.9024766684531629,
+          "lower": 5,
+          "upper": 5,
+          "outcome_states": [
+            [
+              1,
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "id": 3,
+          "visits": 40651,
+          "value": 0,
+          "lower": 10,
+          "upper": 10,
+          "outcome_states": [
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "action": 3,
+      "iterations": 105963,
+      "root_visits": 105963,
+      "decision_s": 0.200003625,
+      "state_nodes": 2,
+      "heuristic_evaluations": 1,
+      "actions": [
+        {
+          "id": 3,
+          "visits": 105963,
+          "value": 0.9499951788474463,
+          "lower": 10,
+          "upper": 10,
+          "outcome_states": [
+            [
+              0,
+              1,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "action": 1,
+      "iterations": 106209,
+      "root_visits": 106209,
+      "decision_s": 0.200004584,
+      "state_nodes": 1,
+      "heuristic_evaluations": 0,
+      "actions": [
+        {
+          "id": 1,
+          "visits": 106209,
+          "value": 1,
+          "lower": 10,
+          "upper": 10,
+          "outcome_states": []
+        }
+      ]
+    }
+  ],
+  "search_wall_seconds": 0.8168964170000095,
+  "elapsed_seconds": 0.9869310419999806
+}

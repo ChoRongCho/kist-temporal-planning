@@ -1,0 +1,47 @@
+[
+  {
+    "name": "stn_numeric",
+    "returncode": 0,
+    "seconds": 0.034,
+    "command": [
+      "asset/cache/tp_mcts_cpp/build-tools/cmake/data/bin/ctest",
+      "--test-dir",
+      "code/01_TP_MCTS_CPP/build/portable",
+      "--output-on-failure"
+    ]
+  },
+  {
+    "name": "upstream_alignment",
+    "returncode": 0,
+    "seconds": 8.73,
+    "command": [
+      "/usr/local/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "code/01_TP_MCTS_CPP/tests",
+      "-p",
+      "test_upstream_alignment.py",
+      "-v"
+    ]
+  },
+  {
+    "name": "fraction_and_stochastic",
+    "returncode": 0,
+    "seconds": 15.329,
+    "command": [
+      "/usr/local/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "code/01_TP_MCTS_CPP/tests",
+      "-p",
+      "test_*migration.py",
+      "-v"
+    ]
+  }
+]

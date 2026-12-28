@@ -1,0 +1,2595 @@
+{
+  "algorithm": "OnPlan-UCT-temporal-adaptation",
+  "scenario": "instance-02_stuck_car_2",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "57dc03d31d87cb1ffe77d20f0d55a0cda60c06a22f527021bc7e7fe4a1560080",
+    "problem": "4013541dff20a10282a2a19018b27257d89491f5f6221d74c98f3a587eb69927",
+    "config": "37878860d64c7d46d577bd429e31802d152454539f718d0a1f713d0c55ebae43"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": false,
+  "time": 20.0,
+  "failure": "goal_deadline:car_out c0",
+  "goals": [
+    {
+      "name": "car_out c0",
+      "conditions": [
+        [
+          "car_out c0",
+          true
+        ]
+      ],
+      "deadline": 20.0
+    },
+    {
+      "name": "car_out c1",
+      "conditions": [
+        [
+          "car_out c1",
+          true
+        ]
+      ],
+      "deadline": 20.0
+    }
+  ],
+  "facts": [
+    "car_out c1",
+    "free r0 hands",
+    "free r0 legs",
+    "free r1 hands",
+    "free r1 legs",
+    "rock_under_car c0 good",
+    "rock_under_car c1 good"
+  ],
+  "decisions": 40,
+  "interruptions": 0,
+  "search_seconds": 3.4110546279999383,
+  "trace": [
+    {
+      "step": 0,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:push_car_r0_c0",
+      "search_seconds": 0.10103141600000498,
+      "statistics": {
+        "iterations": 78,
+        "root_visits": 78,
+        "values": {
+          "start:push_car_r1_c0": {
+            "visits": 4,
+            "mean": 0.2
+          },
+          "start:push_car_gas_r0_c1": {
+            "visits": 6,
+            "mean": 0.4333333333333334
+          },
+          "start:push_gas_r1_c1": {
+            "visits": 4,
+            "mean": 0.1
+          },
+          "start:push_car_r0_c1": {
+            "visits": 4,
+            "mean": 0.15000000000000002
+          },
+          "start:search_r0": {
+            "visits": 5,
+            "mean": 0.36
+          },
+          "start:rest_r0": {
+            "visits": 4,
+            "mean": 0.25
+          },
+          "wait": {
+            "visits": 4,
+            "mean": 0.15000000000000002
+          },
+          "start:search_r1": {
+            "visits": 3,
+            "mean": 0.06666666666666667
+          },
+          "start:push_car_r0_c0": {
+            "visits": 7,
+            "mean": 0.5142857142857143
+          },
+          "start:rest_r1": {
+            "visits": 5,
+            "mean": 0.24
+          },
+          "start:push_car_r1_c1": {
+            "visits": 4,
+            "mean": 0.2
+          },
+          "start:push_gas_r0_c0": {
+            "visits": 5,
+            "mean": 0.31999999999999995
+          },
+          "start:push_car_gas_r1_c1": {
+            "visits": 4,
+            "mean": 0.2
+          },
+          "start:push_gas_r1_c0": {
+            "visits": 4,
+            "mean": 0.1
+          },
+          "start:push_gas_r0_c1": {
+            "visits": 5,
+            "mean": 0.31999999999999995
+          },
+          "start:push_car_gas_r1_c0": {
+            "visits": 6,
+            "mean": 0.43333333333333335
+          },
+          "start:push_car_gas_r0_c0": {
+            "visits": 4,
+            "mean": 0.2
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs"
+      ],
+      "running": [
+        {
+          "action": "push_car_r0_c0",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 1,
+      "time_before": 0.0,
+      "time_after": 1.0,
+      "choice": "wait",
+      "search_seconds": 0.1000744580000017,
+      "statistics": {
+        "iterations": 82,
+        "root_visits": 82,
+        "values": {
+          "start:push_car_gas_r1_c1": {
+            "visits": 8,
+            "mean": 0.325
+          },
+          "start:search_r1": {
+            "visits": 8,
+            "mean": 0.325
+          },
+          "start:rest_r1": {
+            "visits": 8,
+            "mean": 0.325
+          },
+          "start:push_car_r1_c0": {
+            "visits": 9,
+            "mean": 0.4
+          },
+          "start:push_gas_r1_c1": {
+            "visits": 7,
+            "mean": 0.2857142857142857
+          },
+          "start:push_gas_r1_c0": {
+            "visits": 8,
+            "mean": 0.375
+          },
+          "start:push_gas_r0_c0": {
+            "visits": 5,
+            "mean": 0.04
+          },
+          "start:push_car_gas_r1_c0": {
+            "visits": 6,
+            "mean": 0.13333333333333333
+          },
+          "start:push_gas_r0_c1": {
+            "visits": 6,
+            "mean": 0.16666666666666666
+          },
+          "start:push_car_r1_c1": {
+            "visits": 8,
+            "mean": 0.30000000000000004
+          },
+          "wait": {
+            "visits": 9,
+            "mean": 0.4444444444444444
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs"
+      ],
+      "running": [
+        {
+          "action": "push_car_r0_c0",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 2,
+      "time_before": 1.0,
+      "time_after": 1.0,
+      "choice": "start:search_r1",
+      "search_seconds": 0.10023383299999722,
+      "statistics": {
+        "iterations": 82,
+        "root_visits": 82,
+        "values": {
+          "start:push_gas_r1_c0": {
+            "visits": 9,
+            "mean": 0.35555555555555557
+          },
+          "start:push_gas_r0_c1": {
+            "visits": 6,
+            "mean": 0.10000000000000002
+          },
+          "start:push_car_r1_c1": {
+            "visits": 9,
+            "mean": 0.3333333333333334
+          },
+          "wait": {
+            "visits": 7,
+            "mean": 0.19999999999999998
+          },
+          "start:push_car_r1_c0": {
+            "visits": 6,
+            "mean": 0.13333333333333333
+          },
+          "start:push_car_gas_r1_c0": {
+            "visits": 6,
+            "mean": 0.16666666666666666
+          },
+          "start:rest_r1": {
+            "visits": 8,
+            "mean": 0.3
+          },
+          "start:push_gas_r0_c0": {
+            "visits": 6,
+            "mean": 0.16666666666666666
+          },
+          "start:push_car_gas_r1_c1": {
+            "visits": 5,
+            "mean": 0.0
+          },
+          "start:push_gas_r1_c1": {
+            "visits": 8,
+            "mean": 0.275
+          },
+          "start:search_r1": {
+            "visits": 12,
+            "mean": 0.5
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 legs",
+        "free r1 legs"
+      ],
+      "running": [
+        {
+          "action": "push_car_r0_c0",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "search_r1",
+          "started": 1.0,
+          "due": 3.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 3,
+      "time_before": 1.0,
+      "time_after": 1.0,
+      "choice": "start:push_gas_r0_c0",
+      "search_seconds": 0.10084058400000373,
+      "statistics": {
+        "iterations": 83,
+        "root_visits": 83,
+        "values": {
+          "start:push_gas_r1_c0": {
+            "visits": 15,
+            "mean": 0.25333333333333335
+          },
+          "wait": {
+            "visits": 17,
+            "mean": 0.31764705882352945
+          },
+          "start:push_gas_r0_c0": {
+            "visits": 20,
+            "mean": 0.35000000000000014
+          },
+          "start:push_gas_r1_c1": {
+            "visits": 17,
+            "mean": 0.3176470588235295
+          },
+          "start:push_gas_r0_c1": {
+            "visits": 14,
+            "mean": 0.21428571428571433
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r1 legs"
+      ],
+      "running": [
+        {
+          "action": "push_car_r0_c0",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "search_r1",
+          "started": 1.0,
+          "due": 3.0,
+          "phase": "execute"
+        },
+        {
+          "action": "push_gas_r0_c0",
+          "started": 1.0,
+          "due": 3.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 4,
+      "time_before": 1.0,
+      "time_after": 1.0,
+      "choice": "start:push_gas_r1_c1",
+      "search_seconds": 0.1002883749999981,
+      "statistics": {
+        "iterations": 88,
+        "root_visits": 88,
+        "values": {
+          "wait": {
+            "visits": 22,
+            "mean": 0.29090909090909095
+          },
+          "start:push_gas_r1_c1": {
+            "visits": 37,
+            "mean": 0.44324324324324293
+          },
+          "start:push_gas_r1_c0": {
+            "visits": 29,
+            "mean": 0.3793103448275862
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "push_car_r0_c0",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "search_r1",
+          "started": 1.0,
+          "due": 3.0,
+          "phase": "execute"
+        },
+        {
+          "action": "push_gas_r0_c0",
+          "started": 1.0,
+          "due": 3.0,
+          "phase": "execute"
+        },
+        {
+          "action": "push_gas_r1_c1",
+          "started": 1.0,
+          "due": 3.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 5,
+      "time_before": 1.0,
+      "time_after": 2.0,
+      "choice": "wait",
+      "search_seconds": 0.10127141699999953,
+      "statistics": {
+        "iterations": 84,
+        "root_visits": 84,
+        "values": {
+          "wait": {
+            "visits": 84,
+            "mean": 0.3595238095238093
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "push_car_r0_c0",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        },
+        {
+          "action": "push_car_r0_c0",
+          "phase": "end",
+          "group": 1,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "free r0 hands"
+      ],
+      "running": [
+        {
+          "action": "search_r1",
+          "started": 1.0,
+          "due": 3.0,
+          "phase": "execute"
+        },
+        {
+          "action": "push_gas_r0_c0",
+          "started": 1.0,
+          "due": 3.0,
+          "phase": "execute"
+        },
+        {
+          "action": "push_gas_r1_c1",
+          "started": 1.0,
+          "due": 3.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 6,
+      "time_before": 2.0,
+      "time_after": 3.0,
+      "choice": "wait",
+      "search_seconds": 0.10071262499999989,
+      "statistics": {
+        "iterations": 87,
+        "root_visits": 87,
+        "values": {
+          "start:search_r0": {
+            "visits": 21,
+            "mean": 0.4190476190476189
+          },
+          "start:push_car_r0_c0": {
+            "visits": 20,
+            "mean": 0.38000000000000006
+          },
+          "start:push_car_r0_c1": {
+            "visits": 21,
+            "mean": 0.41904761904761906
+          },
+          "wait": {
+            "visits": 25,
+            "mean": 0.46399999999999997
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "push_gas_r0_c0",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        },
+        {
+          "action": "push_gas_r1_c1",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        },
+        {
+          "action": "search_r1",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs",
+        "got_rock r1 good"
+      ],
+      "running": [],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 7,
+      "time_before": 3.0,
+      "time_after": 3.0,
+      "choice": "start:push_car_gas_r0_c1",
+      "search_seconds": 0.10057299999999714,
+      "statistics": {
+        "iterations": 83,
+        "root_visits": 83,
+        "values": {
+          "start:push_gas_r0_c0": {
+            "visits": 4,
+            "mean": 0.39999999999999997
+          },
+          "start:place_rock_r1_c0_good": {
+            "visits": 4,
+            "mean": 0.2
+          },
+          "start:push_car_r0_c0": {
+            "visits": 4,
+            "mean": 0.2
+          },
+          "start:push_car_r1_c1": {
+            "visits": 3,
+            "mean": 0.20000000000000004
+          },
+          "wait": {
+            "visits": 3,
+            "mean": 0.13333333333333333
+          },
+          "start:place_rock_r1_c1_good": {
+            "visits": 4,
+            "mean": 0.35
+          },
+          "start:rest_r0": {
+            "visits": 6,
+            "mean": 0.5333333333333333
+          },
+          "start:push_car_gas_r1_c0": {
+            "visits": 5,
+            "mean": 0.48
+          },
+          "start:push_car_r0_c1": {
+            "visits": 5,
+            "mean": 0.52
+          },
+          "start:search_r0": {
+            "visits": 5,
+            "mean": 0.4800000000000001
+          },
+          "start:push_gas_r1_c0": {
+            "visits": 4,
+            "mean": 0.39999999999999997
+          },
+          "start:push_car_gas_r0_c0": {
+            "visits": 4,
+            "mean": 0.39999999999999997
+          },
+          "start:push_gas_r0_c1": {
+            "visits": 4,
+            "mean": 0.35
+          },
+          "start:push_car_gas_r1_c1": {
+            "visits": 4,
+            "mean": 0.39999999999999997
+          },
+          "start:push_car_r1_c0": {
+            "visits": 4,
+            "mean": 0.25
+          },
+          "start:rest_r1": {
+            "visits": 5,
+            "mean": 0.44000000000000006
+          },
+          "start:search_r1": {
+            "visits": 4,
+            "mean": 0.39999999999999997
+          },
+          "start:push_car_gas_r0_c1": {
+            "visits": 7,
+            "mean": 0.6571428571428573
+          },
+          "start:push_gas_r1_c1": {
+            "visits": 4,
+            "mean": 0.39999999999999997
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r1 hands",
+        "free r1 legs",
+        "got_rock r1 good"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r0_c1",
+          "started": 3.0,
+          "due": 7.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 8,
+      "time_before": 3.0,
+      "time_after": 3.0,
+      "choice": "start:place_rock_r1_c0_good",
+      "search_seconds": 0.10059133299999701,
+      "statistics": {
+        "iterations": 86,
+        "root_visits": 86,
+        "values": {
+          "start:push_gas_r1_c0": {
+            "visits": 5,
+            "mean": 0.16
+          },
+          "start:push_car_gas_r1_c1": {
+            "visits": 6,
+            "mean": 0.16666666666666666
+          },
+          "start:push_car_r1_c1": {
+            "visits": 9,
+            "mean": 0.4444444444444444
+          },
+          "start:push_car_r1_c0": {
+            "visits": 8,
+            "mean": 0.35
+          },
+          "start:place_rock_r1_c0_good": {
+            "visits": 12,
+            "mean": 0.5833333333333334
+          },
+          "start:rest_r1": {
+            "visits": 11,
+            "mean": 0.5454545454545454
+          },
+          "start:push_car_gas_r1_c0": {
+            "visits": 6,
+            "mean": 0.26666666666666666
+          },
+          "start:push_gas_r1_c1": {
+            "visits": 8,
+            "mean": 0.47500000000000003
+          },
+          "start:search_r1": {
+            "visits": 5,
+            "mean": 0.16
+          },
+          "wait": {
+            "visits": 9,
+            "mean": 0.5111111111111112
+          },
+          "start:place_rock_r1_c1_good": {
+            "visits": 7,
+            "mean": 0.3142857142857142
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got_rock r1 good"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r0_c1",
+          "started": 3.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "place_rock_r1_c0_good",
+          "started": 3.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 9,
+      "time_before": 3.0,
+      "time_after": 4.0,
+      "choice": "wait",
+      "search_seconds": 0.1010955839999994,
+      "statistics": {
+        "iterations": 93,
+        "root_visits": 93,
+        "values": {
+          "wait": {
+            "visits": 93,
+            "mean": 0.48172043010752724
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got_rock r1 good"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r0_c1",
+          "started": 3.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "place_rock_r1_c0_good",
+          "started": 3.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 10,
+      "time_before": 4.0,
+      "time_after": 5.0,
+      "choice": "wait",
+      "search_seconds": 0.10037087500000297,
+      "statistics": {
+        "iterations": 98,
+        "root_visits": 98,
+        "values": {
+          "wait": {
+            "visits": 98,
+            "mean": 0.5755102040816329
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "place_rock_r1_c0_good",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "free r1 hands",
+        "free r1 legs",
+        "rock_under_car c0 good"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r0_c1",
+          "started": 3.0,
+          "due": 7.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 11,
+      "time_before": 5.0,
+      "time_after": 5.0,
+      "choice": "start:push_car_r1_c1",
+      "search_seconds": 0.10114908399999933,
+      "statistics": {
+        "iterations": 96,
+        "root_visits": 96,
+        "values": {
+          "start:push_car_gas_r1_c0": {
+            "visits": 7,
+            "mean": 0.31428571428571433
+          },
+          "start:push_car_r1_c1": {
+            "visits": 15,
+            "mean": 0.6533333333333334
+          },
+          "start:push_car_gas_r1_c1": {
+            "visits": 12,
+            "mean": 0.5166666666666667
+          },
+          "start:push_gas_r1_c1": {
+            "visits": 10,
+            "mean": 0.44000000000000006
+          },
+          "start:push_car_r1_c0": {
+            "visits": 10,
+            "mean": 0.4800000000000001
+          },
+          "wait": {
+            "visits": 10,
+            "mean": 0.4600000000000001
+          },
+          "start:push_gas_r1_c0": {
+            "visits": 11,
+            "mean": 0.5090909090909091
+          },
+          "start:rest_r1": {
+            "visits": 10,
+            "mean": 0.5000000000000001
+          },
+          "start:search_r1": {
+            "visits": 11,
+            "mean": 0.5272727272727273
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r1 legs",
+        "rock_under_car c0 good"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r0_c1",
+          "started": 3.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "push_car_r1_c1",
+          "started": 5.0,
+          "due": 7.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 12,
+      "time_before": 5.0,
+      "time_after": 6.0,
+      "choice": "wait",
+      "search_seconds": 0.1005864579999951,
+      "statistics": {
+        "iterations": 104,
+        "root_visits": 104,
+        "values": {
+          "start:push_gas_r1_c1": {
+            "visits": 32,
+            "mean": 0.5437499999999998
+          },
+          "start:push_gas_r1_c0": {
+            "visits": 22,
+            "mean": 0.43636363636363634
+          },
+          "wait": {
+            "visits": 50,
+            "mean": 0.664
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r1 legs",
+        "rock_under_car c0 good"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r0_c1",
+          "started": 3.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "push_car_r1_c1",
+          "started": 5.0,
+          "due": 7.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 13,
+      "time_before": 6.0,
+      "time_after": 6.0,
+      "choice": "start:push_gas_r1_c0",
+      "search_seconds": 0.10005437499999204,
+      "statistics": {
+        "iterations": 105,
+        "root_visits": 105,
+        "values": {
+          "wait": {
+            "visits": 32,
+            "mean": 0.6125
+          },
+          "start:push_gas_r1_c0": {
+            "visits": 49,
+            "mean": 0.6979591836734694
+          },
+          "start:push_gas_r1_c1": {
+            "visits": 24,
+            "mean": 0.49166666666666664
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "rock_under_car c0 good"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r0_c1",
+          "started": 3.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "push_car_r1_c1",
+          "started": 5.0,
+          "due": 7.0,
+          "phase": "execute"
+        },
+        {
+          "action": "push_gas_r1_c0",
+          "started": 6.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 14,
+      "time_before": 6.0,
+      "time_after": 7.0,
+      "choice": "wait",
+      "search_seconds": 0.10070054199999845,
+      "statistics": {
+        "iterations": 115,
+        "root_visits": 115,
+        "values": {
+          "wait": {
+            "visits": 115,
+            "mean": 0.5965217391304348
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "push_car_gas_r0_c1",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        },
+        {
+          "action": "push_car_gas_r0_c1",
+          "phase": "end",
+          "group": 1,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        },
+        {
+          "action": "push_car_r1_c1",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        },
+        {
+          "action": "push_car_r1_c1",
+          "phase": "end",
+          "group": 1,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "free r1 hands",
+        "rock_under_car c0 good",
+        "tired r0"
+      ],
+      "running": [
+        {
+          "action": "push_gas_r1_c0",
+          "started": 6.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 15,
+      "time_before": 7.0,
+      "time_after": 8.0,
+      "choice": "wait",
+      "search_seconds": 0.10111208400000748,
+      "statistics": {
+        "iterations": 98,
+        "root_visits": 98,
+        "values": {
+          "start:search_r1": {
+            "visits": 18,
+            "mean": 0.41111111111111115
+          },
+          "start:push_car_r1_c1": {
+            "visits": 17,
+            "mean": 0.3647058823529412
+          },
+          "start:push_car_r1_c0": {
+            "visits": 13,
+            "mean": 0.24615384615384617
+          },
+          "wait": {
+            "visits": 29,
+            "mean": 0.5586206896551724
+          },
+          "start:rest_r0": {
+            "visits": 21,
+            "mean": 0.4666666666666667
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "push_gas_r1_c0",
+          "phase": "end",
+          "group": 0,
+          "case": 1,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs",
+        "rock_under_car c0 good",
+        "tired r0"
+      ],
+      "running": [],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 16,
+      "time_before": 8.0,
+      "time_after": 8.0,
+      "choice": "start:rest_r0",
+      "search_seconds": 0.10076920899999209,
+      "statistics": {
+        "iterations": 99,
+        "root_visits": 99,
+        "values": {
+          "start:push_car_gas_r1_c1": {
+            "visits": 11,
+            "mean": 0.45454545454545453
+          },
+          "start:push_gas_r1_c0": {
+            "visits": 10,
+            "mean": 0.4
+          },
+          "start:push_car_r1_c0": {
+            "visits": 9,
+            "mean": 0.3777777777777778
+          },
+          "start:rest_r1": {
+            "visits": 13,
+            "mean": 0.5538461538461539
+          },
+          "start:rest_r0": {
+            "visits": 13,
+            "mean": 0.5846153846153846
+          },
+          "start:push_gas_r1_c1": {
+            "visits": 12,
+            "mean": 0.5
+          },
+          "start:push_car_gas_r1_c0": {
+            "visits": 5,
+            "mean": 0.0
+          },
+          "wait": {
+            "visits": 7,
+            "mean": 0.2857142857142857
+          },
+          "start:search_r1": {
+            "visits": 8,
+            "mean": 0.30000000000000004
+          },
+          "start:push_car_r1_c1": {
+            "visits": 11,
+            "mean": 0.45454545454545453
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs",
+        "rock_under_car c0 good",
+        "tired r0"
+      ],
+      "running": [
+        {
+          "action": "rest_r0",
+          "started": 8.0,
+          "due": 9.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 17,
+      "time_before": 8.0,
+      "time_after": 8.0,
+      "choice": "start:push_car_r1_c1",
+      "search_seconds": 0.10055708399998764,
+      "statistics": {
+        "iterations": 104,
+        "root_visits": 104,
+        "values": {
+          "start:search_r1": {
+            "visits": 10,
+            "mean": 0.4
+          },
+          "start:push_car_r1_c0": {
+            "visits": 9,
+            "mean": 0.35555555555555557
+          },
+          "start:push_car_gas_r1_c1": {
+            "visits": 8,
+            "mean": 0.25
+          },
+          "start:push_gas_r1_c0": {
+            "visits": 9,
+            "mean": 0.3333333333333333
+          },
+          "wait": {
+            "visits": 12,
+            "mean": 0.5
+          },
+          "start:push_car_r1_c1": {
+            "visits": 21,
+            "mean": 0.6761904761904761
+          },
+          "start:push_car_gas_r1_c0": {
+            "visits": 11,
+            "mean": 0.45454545454545453
+          },
+          "start:push_gas_r1_c1": {
+            "visits": 9,
+            "mean": 0.3333333333333333
+          },
+          "start:rest_r1": {
+            "visits": 15,
+            "mean": 0.5466666666666666
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "free r1 legs",
+        "rock_under_car c0 good",
+        "tired r0"
+      ],
+      "running": [
+        {
+          "action": "rest_r0",
+          "started": 8.0,
+          "due": 9.0,
+          "phase": "execute"
+        },
+        {
+          "action": "push_car_r1_c1",
+          "started": 8.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 18,
+      "time_before": 8.0,
+      "time_after": 8.0,
+      "choice": "start:push_gas_r1_c1",
+      "search_seconds": 0.10110370799999657,
+      "statistics": {
+        "iterations": 104,
+        "root_visits": 104,
+        "values": {
+          "start:push_gas_r1_c0": {
+            "visits": 32,
+            "mean": 0.34375
+          },
+          "wait": {
+            "visits": 35,
+            "mean": 0.38285714285714284
+          },
+          "start:push_gas_r1_c1": {
+            "visits": 37,
+            "mean": 0.38378378378378375
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "rock_under_car c0 good",
+        "tired r0"
+      ],
+      "running": [
+        {
+          "action": "rest_r0",
+          "started": 8.0,
+          "due": 9.0,
+          "phase": "execute"
+        },
+        {
+          "action": "push_car_r1_c1",
+          "started": 8.0,
+          "due": 10.0,
+          "phase": "execute"
+        },
+        {
+          "action": "push_gas_r1_c1",
+          "started": 8.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 19,
+      "time_before": 8.0,
+      "time_after": 9.0,
+      "choice": "wait",
+      "search_seconds": 0.10086229200000218,
+      "statistics": {
+        "iterations": 111,
+        "root_visits": 111,
+        "values": {
+          "wait": {
+            "visits": 111,
+            "mean": 0.43243243243243246
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "rock_under_car c0 good"
+      ],
+      "running": [
+        {
+          "action": "push_car_r1_c1",
+          "started": 8.0,
+          "due": 10.0,
+          "phase": "execute"
+        },
+        {
+          "action": "push_gas_r1_c1",
+          "started": 8.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 20,
+      "time_before": 9.0,
+      "time_after": 10.0,
+      "choice": "wait",
+      "search_seconds": 0.1010030420000021,
+      "statistics": {
+        "iterations": 115,
+        "root_visits": 115,
+        "values": {
+          "wait": {
+            "visits": 17,
+            "mean": 0.6470588235294118
+          },
+          "start:push_car_r0_c1": {
+            "visits": 15,
+            "mean": 0.5333333333333333
+          },
+          "start:push_car_gas_r0_c0": {
+            "visits": 10,
+            "mean": 0.4
+          },
+          "start:rest_r0": {
+            "visits": 11,
+            "mean": 0.45454545454545453
+          },
+          "start:push_car_r0_c0": {
+            "visits": 15,
+            "mean": 0.5466666666666666
+          },
+          "start:push_car_gas_r0_c1": {
+            "visits": 14,
+            "mean": 0.5714285714285714
+          },
+          "start:push_gas_r0_c0": {
+            "visits": 9,
+            "mean": 0.3333333333333333
+          },
+          "start:push_gas_r0_c1": {
+            "visits": 15,
+            "mean": 0.5466666666666666
+          },
+          "start:search_r0": {
+            "visits": 9,
+            "mean": 0.3333333333333333
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "push_car_r1_c1",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        },
+        {
+          "action": "push_car_r1_c1",
+          "phase": "end",
+          "group": 1,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        },
+        {
+          "action": "push_gas_r1_c1",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs",
+        "rock_under_car c0 good",
+        "tired r1"
+      ],
+      "running": [],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 21,
+      "time_before": 10.0,
+      "time_after": 10.0,
+      "choice": "start:rest_r1",
+      "search_seconds": 0.10060670800000082,
+      "statistics": {
+        "iterations": 117,
+        "root_visits": 117,
+        "values": {
+          "start:push_car_r0_c1": {
+            "visits": 13,
+            "mean": 0.38461538461538464
+          },
+          "wait": {
+            "visits": 9,
+            "mean": 0.2222222222222222
+          },
+          "start:push_car_gas_r0_c1": {
+            "visits": 11,
+            "mean": 0.2727272727272727
+          },
+          "start:rest_r1": {
+            "visits": 17,
+            "mean": 0.47058823529411764
+          },
+          "start:push_gas_r0_c1": {
+            "visits": 16,
+            "mean": 0.4375
+          },
+          "start:rest_r0": {
+            "visits": 11,
+            "mean": 0.2727272727272727
+          },
+          "start:push_gas_r0_c0": {
+            "visits": 10,
+            "mean": 0.2
+          },
+          "start:search_r0": {
+            "visits": 13,
+            "mean": 0.38461538461538464
+          },
+          "start:push_car_r0_c0": {
+            "visits": 8,
+            "mean": 0.125
+          },
+          "start:push_car_gas_r0_c0": {
+            "visits": 9,
+            "mean": 0.2222222222222222
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs",
+        "rock_under_car c0 good",
+        "tired r1"
+      ],
+      "running": [
+        {
+          "action": "rest_r1",
+          "started": 10.0,
+          "due": 11.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 22,
+      "time_before": 10.0,
+      "time_after": 10.0,
+      "choice": "start:push_gas_r0_c1",
+      "search_seconds": 0.10066437500000802,
+      "statistics": {
+        "iterations": 114,
+        "root_visits": 114,
+        "values": {
+          "start:push_gas_r0_c1": {
+            "visits": 19,
+            "mean": 0.5263157894736842
+          },
+          "start:push_car_r0_c1": {
+            "visits": 14,
+            "mean": 0.42857142857142855
+          },
+          "start:rest_r0": {
+            "visits": 15,
+            "mean": 0.4666666666666667
+          },
+          "start:push_car_gas_r0_c1": {
+            "visits": 9,
+            "mean": 0.2222222222222222
+          },
+          "start:push_car_r0_c0": {
+            "visits": 13,
+            "mean": 0.38461538461538464
+          },
+          "start:search_r0": {
+            "visits": 9,
+            "mean": 0.2222222222222222
+          },
+          "start:push_gas_r0_c0": {
+            "visits": 9,
+            "mean": 0.2222222222222222
+          },
+          "wait": {
+            "visits": 14,
+            "mean": 0.42857142857142855
+          },
+          "start:push_car_gas_r0_c0": {
+            "visits": 12,
+            "mean": 0.3333333333333333
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r0 hands",
+        "free r1 hands",
+        "free r1 legs",
+        "rock_under_car c0 good",
+        "tired r1"
+      ],
+      "running": [
+        {
+          "action": "rest_r1",
+          "started": 10.0,
+          "due": 11.0,
+          "phase": "execute"
+        },
+        {
+          "action": "push_gas_r0_c1",
+          "started": 10.0,
+          "due": 12.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 23,
+      "time_before": 10.0,
+      "time_after": 10.0,
+      "choice": "start:search_r0",
+      "search_seconds": 0.10037108299999886,
+      "statistics": {
+        "iterations": 124,
+        "root_visits": 124,
+        "values": {
+          "start:push_car_r0_c1": {
+            "visits": 26,
+            "mean": 0.3076923076923077
+          },
+          "start:push_car_r0_c0": {
+            "visits": 32,
+            "mean": 0.40625
+          },
+          "start:search_r0": {
+            "visits": 46,
+            "mean": 0.45652173913043476
+          },
+          "wait": {
+            "visits": 20,
+            "mean": 0.2
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r1 hands",
+        "free r1 legs",
+        "rock_under_car c0 good",
+        "tired r1"
+      ],
+      "running": [
+        {
+          "action": "rest_r1",
+          "started": 10.0,
+          "due": 11.0,
+          "phase": "execute"
+        },
+        {
+          "action": "push_gas_r0_c1",
+          "started": 10.0,
+          "due": 12.0,
+          "phase": "execute"
+        },
+        {
+          "action": "search_r0",
+          "started": 10.0,
+          "due": 12.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 24,
+      "time_before": 10.0,
+      "time_after": 11.0,
+      "choice": "wait",
+      "search_seconds": 0.10029995899999733,
+      "statistics": {
+        "iterations": 122,
+        "root_visits": 122,
+        "values": {
+          "wait": {
+            "visits": 122,
+            "mean": 0.4426229508196721
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "free r1 hands",
+        "free r1 legs",
+        "rock_under_car c0 good"
+      ],
+      "running": [
+        {
+          "action": "push_gas_r0_c1",
+          "started": 10.0,
+          "due": 12.0,
+          "phase": "execute"
+        },
+        {
+          "action": "search_r0",
+          "started": 10.0,
+          "due": 12.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 25,
+      "time_before": 11.0,
+      "time_after": 11.0,
+      "choice": "start:push_car_gas_r1_c1",
+      "search_seconds": 0.1008507920000028,
+      "statistics": {
+        "iterations": 134,
+        "root_visits": 134,
+        "values": {
+          "start:rest_r1": {
+            "visits": 15,
+            "mean": 0.4666666666666667
+          },
+          "start:push_gas_r1_c1": {
+            "visits": 19,
+            "mean": 0.5789473684210527
+          },
+          "start:push_gas_r1_c0": {
+            "visits": 11,
+            "mean": 0.36363636363636365
+          },
+          "start:push_car_gas_r1_c0": {
+            "visits": 10,
+            "mean": 0.3
+          },
+          "start:search_r1": {
+            "visits": 10,
+            "mean": 0.3
+          },
+          "start:push_car_r1_c0": {
+            "visits": 17,
+            "mean": 0.5294117647058824
+          },
+          "wait": {
+            "visits": 14,
+            "mean": 0.42857142857142855
+          },
+          "start:push_car_gas_r1_c1": {
+            "visits": 20,
+            "mean": 0.6
+          },
+          "start:push_car_r1_c1": {
+            "visits": 18,
+            "mean": 0.5555555555555556
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "rock_under_car c0 good"
+      ],
+      "running": [
+        {
+          "action": "push_gas_r0_c1",
+          "started": 10.0,
+          "due": 12.0,
+          "phase": "execute"
+        },
+        {
+          "action": "search_r0",
+          "started": 10.0,
+          "due": 12.0,
+          "phase": "execute"
+        },
+        {
+          "action": "push_car_gas_r1_c1",
+          "started": 11.0,
+          "due": 15.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 26,
+      "time_before": 11.0,
+      "time_after": 12.0,
+      "choice": "wait",
+      "search_seconds": 0.10028958299999147,
+      "statistics": {
+        "iterations": 156,
+        "root_visits": 156,
+        "values": {
+          "wait": {
+            "visits": 156,
+            "mean": 0.4423076923076923
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "push_gas_r0_c1",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        },
+        {
+          "action": "search_r0",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "got_rock r0 good",
+        "rock_under_car c0 good"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r1_c1",
+          "started": 11.0,
+          "due": 15.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 27,
+      "time_before": 12.0,
+      "time_after": 12.0,
+      "choice": "start:place_rock_r0_c1_good",
+      "search_seconds": 0.10035662499998921,
+      "statistics": {
+        "iterations": 162,
+        "root_visits": 162,
+        "values": {
+          "start:rest_r0": {
+            "visits": 11,
+            "mean": 0.2727272727272727
+          },
+          "start:search_r0": {
+            "visits": 13,
+            "mean": 0.3076923076923077
+          },
+          "start:push_gas_r0_c0": {
+            "visits": 14,
+            "mean": 0.35714285714285715
+          },
+          "start:push_car_r0_c0": {
+            "visits": 7,
+            "mean": 0.0
+          },
+          "start:place_rock_r0_c0_good": {
+            "visits": 9,
+            "mean": 0.1111111111111111
+          },
+          "wait": {
+            "visits": 14,
+            "mean": 0.35714285714285715
+          },
+          "start:push_gas_r0_c1": {
+            "visits": 16,
+            "mean": 0.4375
+          },
+          "start:push_car_gas_r0_c1": {
+            "visits": 16,
+            "mean": 0.4375
+          },
+          "start:place_rock_r0_c1_good": {
+            "visits": 29,
+            "mean": 0.6551724137931034
+          },
+          "start:push_car_gas_r0_c0": {
+            "visits": 13,
+            "mean": 0.3076923076923077
+          },
+          "start:push_car_r0_c1": {
+            "visits": 20,
+            "mean": 0.5
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got_rock r0 good",
+        "rock_under_car c0 good"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r1_c1",
+          "started": 11.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "place_rock_r0_c1_good",
+          "started": 12.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 28,
+      "time_before": 12.0,
+      "time_after": 13.0,
+      "choice": "wait",
+      "search_seconds": 0.10022712500000353,
+      "statistics": {
+        "iterations": 180,
+        "root_visits": 180,
+        "values": {
+          "wait": {
+            "visits": 180,
+            "mean": 0.6111111111111112
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got_rock r0 good",
+        "rock_under_car c0 good"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r1_c1",
+          "started": 11.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "place_rock_r0_c1_good",
+          "started": 12.0,
+          "due": 14.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 29,
+      "time_before": 13.0,
+      "time_after": 14.0,
+      "choice": "wait",
+      "search_seconds": 0.10078554199999701,
+      "statistics": {
+        "iterations": 198,
+        "root_visits": 198,
+        "values": {
+          "wait": {
+            "visits": 198,
+            "mean": 0.6565656565656566
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "place_rock_r0_c1_good",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "rock_under_car c0 good",
+        "rock_under_car c1 good"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r1_c1",
+          "started": 11.0,
+          "due": 15.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 30,
+      "time_before": 14.0,
+      "time_after": 14.0,
+      "choice": "start:push_car_gas_r0_c0",
+      "search_seconds": 0.09470212499999775,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:rest_r0": {
+            "visits": 21,
+            "mean": 0.6190476190476191
+          },
+          "start:search_r0": {
+            "visits": 20,
+            "mean": 0.6
+          },
+          "start:push_car_gas_r0_c0": {
+            "visits": 37,
+            "mean": 0.8378378378378378
+          },
+          "start:push_gas_r0_c1": {
+            "visits": 16,
+            "mean": 0.5625
+          },
+          "start:push_car_r0_c1": {
+            "visits": 23,
+            "mean": 0.6521739130434783
+          },
+          "start:push_gas_r0_c0": {
+            "visits": 31,
+            "mean": 0.7741935483870968
+          },
+          "wait": {
+            "visits": 12,
+            "mean": 0.4166666666666667
+          },
+          "start:push_car_r0_c0": {
+            "visits": 31,
+            "mean": 0.7741935483870968
+          },
+          "start:push_car_gas_r0_c1": {
+            "visits": 9,
+            "mean": 0.2222222222222222
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "rock_under_car c0 good",
+        "rock_under_car c1 good"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r1_c1",
+          "started": 11.0,
+          "due": 15.0,
+          "phase": "execute"
+        },
+        {
+          "action": "push_car_gas_r0_c0",
+          "started": 14.0,
+          "due": 18.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 31,
+      "time_before": 14.0,
+      "time_after": 15.0,
+      "choice": "wait",
+      "search_seconds": 0.06669791699999905,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 200,
+            "mean": 0.865
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "push_car_gas_r1_c1",
+          "phase": "end",
+          "group": 0,
+          "case": 1,
+          "index": 1,
+          "size": 2
+        },
+        {
+          "action": "push_car_gas_r1_c1",
+          "phase": "end",
+          "group": 1,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "free r1 hands",
+        "free r1 legs",
+        "rock_under_car c0 good",
+        "rock_under_car c1 good"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r0_c0",
+          "started": 14.0,
+          "due": 18.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 32,
+      "time_before": 15.0,
+      "time_after": 15.0,
+      "choice": "start:push_car_gas_r1_c1",
+      "search_seconds": 0.06880825000000357,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:push_car_gas_r1_c1": {
+            "visits": 55,
+            "mean": 0.8
+          },
+          "start:rest_r1": {
+            "visits": 17,
+            "mean": 0.4117647058823529
+          },
+          "start:push_car_r1_c1": {
+            "visits": 39,
+            "mean": 0.717948717948718
+          },
+          "wait": {
+            "visits": 14,
+            "mean": 0.35714285714285715
+          },
+          "start:search_r1": {
+            "visits": 10,
+            "mean": 0.2
+          },
+          "start:push_gas_r1_c1": {
+            "visits": 32,
+            "mean": 0.65625
+          },
+          "start:push_car_gas_r1_c0": {
+            "visits": 7,
+            "mean": 0.0
+          },
+          "start:push_car_r1_c0": {
+            "visits": 13,
+            "mean": 0.3076923076923077
+          },
+          "start:push_gas_r1_c0": {
+            "visits": 13,
+            "mean": 0.3076923076923077
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "rock_under_car c0 good",
+        "rock_under_car c1 good"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r0_c0",
+          "started": 14.0,
+          "due": 18.0,
+          "phase": "execute"
+        },
+        {
+          "action": "push_car_gas_r1_c1",
+          "started": 15.0,
+          "due": 19.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 33,
+      "time_before": 15.0,
+      "time_after": 16.0,
+      "choice": "wait",
+      "search_seconds": 0.04541312499999606,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 200,
+            "mean": 0.865
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "rock_under_car c0 good",
+        "rock_under_car c1 good"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r0_c0",
+          "started": 14.0,
+          "due": 18.0,
+          "phase": "execute"
+        },
+        {
+          "action": "push_car_gas_r1_c1",
+          "started": 15.0,
+          "due": 19.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 34,
+      "time_before": 16.0,
+      "time_after": 17.0,
+      "choice": "wait",
+      "search_seconds": 0.04037033299999848,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 200,
+            "mean": 0.87
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "rock_under_car c0 good",
+        "rock_under_car c1 good"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r0_c0",
+          "started": 14.0,
+          "due": 18.0,
+          "phase": "execute"
+        },
+        {
+          "action": "push_car_gas_r1_c1",
+          "started": 15.0,
+          "due": 19.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 35,
+      "time_before": 17.0,
+      "time_after": 18.0,
+      "choice": "wait",
+      "search_seconds": 0.031091290999995636,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 200,
+            "mean": 0.81
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "push_car_gas_r0_c0",
+          "phase": "end",
+          "group": 0,
+          "case": 1,
+          "index": 1,
+          "size": 2
+        },
+        {
+          "action": "push_car_gas_r0_c0",
+          "phase": "end",
+          "group": 1,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "free r0 hands",
+        "free r0 legs",
+        "rock_under_car c0 good",
+        "rock_under_car c1 good",
+        "tired r0"
+      ],
+      "running": [
+        {
+          "action": "push_car_gas_r1_c1",
+          "started": 15.0,
+          "due": 19.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 36,
+      "time_before": 18.0,
+      "time_after": 19.0,
+      "choice": "wait",
+      "search_seconds": 0.022042833000000428,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 100,
+            "mean": 0.0
+          },
+          "start:rest_r0": {
+            "visits": 100,
+            "mean": 0.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "push_car_gas_r1_c1",
+          "phase": "end",
+          "group": 0,
+          "case": 1,
+          "index": 0,
+          "size": 2
+        },
+        {
+          "action": "push_car_gas_r1_c1",
+          "phase": "end",
+          "group": 1,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "car_out c1",
+        "free r0 hands",
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs",
+        "rock_under_car c0 good",
+        "rock_under_car c1 good",
+        "tired r0"
+      ],
+      "running": [],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 37,
+      "time_before": 19.0,
+      "time_after": 19.0,
+      "choice": "start:rest_r1",
+      "search_seconds": 0.01068416699999375,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:rest_r1": {
+            "visits": 67,
+            "mean": 0.0
+          },
+          "wait": {
+            "visits": 66,
+            "mean": 0.0
+          },
+          "start:rest_r0": {
+            "visits": 67,
+            "mean": 0.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "car_out c1",
+        "free r0 hands",
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs",
+        "rock_under_car c0 good",
+        "rock_under_car c1 good",
+        "tired r0"
+      ],
+      "running": [
+        {
+          "action": "rest_r1",
+          "started": 19.0,
+          "due": 20.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 38,
+      "time_before": 19.0,
+      "time_after": 19.0,
+      "choice": "start:rest_r0",
+      "search_seconds": 0.007294874999999479,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:rest_r0": {
+            "visits": 100,
+            "mean": 0.0
+          },
+          "wait": {
+            "visits": 100,
+            "mean": 0.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "car_out c1",
+        "free r0 hands",
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs",
+        "rock_under_car c0 good",
+        "rock_under_car c1 good",
+        "tired r0"
+      ],
+      "running": [
+        {
+          "action": "rest_r1",
+          "started": 19.0,
+          "due": 20.0,
+          "phase": "execute"
+        },
+        {
+          "action": "rest_r0",
+          "started": 19.0,
+          "due": 20.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 39,
+      "time_before": 19.0,
+      "time_after": 20.0,
+      "choice": "wait",
+      "search_seconds": 0.004516541999990409,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 200,
+            "mean": 0.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "car_out c1",
+        "free r0 hands",
+        "free r0 legs",
+        "free r1 hands",
+        "free r1 legs",
+        "rock_under_car c0 good",
+        "rock_under_car c1 good"
+      ],
+      "running": [],
+      "goals": [
+        "car_out c0",
+        "car_out c1"
+      ],
+      "failure": "goal_deadline:car_out c0"
+    }
+  ]
+}

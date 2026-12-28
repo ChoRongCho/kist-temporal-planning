@@ -1,0 +1,20 @@
+(define (domain prob_match_cellar)
+  (:requirements :strips :typing :durative-actions :negative-preconditions :equality)
+  (:types type-match type-fuse)
+  (:predicates
+    (unused ?m - type-match)
+    (light ?m - type-match)
+    (mended ?f - type-fuse)
+    (handfree ?m - type-match)
+  )
+  (:durative-action light_match
+    :parameters (?match - type-match)
+    :duration (= ?duration 5)
+    :condition (and (at start (unused ?match)))
+    :effect (and (at start (not (unused ?match))) (at start (light ?match)) (at end (not (light ?match)))))
+  (:durative-action mend_fuse
+    :parameters (?match - type-match ?fuse - type-fuse)
+    :duration (= ?duration 2)
+    :condition (and (at start (handfree ?match)) (over all (light ?match)))
+    :effect (and (at start (not (handfree ?match))) (at end (handfree ?match))))
+)

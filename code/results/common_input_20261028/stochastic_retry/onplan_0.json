@@ -1,0 +1,266 @@
+{
+  "algorithm": "OnPlan-UCT-temporal-adaptation",
+  "scenario": "stochastic_retry",
+  "input_sha256": {
+    "scenario": "15801c5f569c987b2234d103ef25429c1e2b85d3f3d522d9061f153aa6f83b91"
+  },
+  "inputs": {
+    "scenario": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/baselines/stochastic_retry.json"
+  },
+  "support": "supported",
+  "reasons": [],
+  "status": "success",
+  "success": true,
+  "failure": "",
+  "time": 4.0,
+  "decisions": 6,
+  "interruptions": 0,
+  "search_seconds": 0.3368254570000001,
+  "execution_model": "explicit-event",
+  "observation_model": "fully-observed",
+  "duration_model": "fixed",
+  "seed": 0,
+  "trace": [
+    {
+      "step": 0,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:work",
+      "search_seconds": 0.08122525,
+      "statistics": {
+        "iterations": 1000,
+        "root_visits": 1000,
+        "values": {
+          "start:work": {
+            "visits": 953,
+            "mean": 0.8898216159496327
+          },
+          "wait": {
+            "visits": 47,
+            "mean": 0.46808510638297873
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "work",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 1,
+      "time_before": 0.0,
+      "time_after": 1.0,
+      "choice": "wait",
+      "search_seconds": 0.06059775000000002,
+      "statistics": {
+        "iterations": 1000,
+        "root_visits": 1000,
+        "values": {
+          "interrupt:work": {
+            "visits": 85,
+            "mean": 0.6235294117647059
+          },
+          "wait": {
+            "visits": 915,
+            "mean": 0.9114754098360656
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "work",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 2,
+      "time_before": 1.0,
+      "time_after": 2.0,
+      "choice": "wait",
+      "search_seconds": 0.046386541,
+      "statistics": {
+        "iterations": 1000,
+        "root_visits": 1000,
+        "values": {
+          "wait": {
+            "visits": 910,
+            "mean": 0.9494505494505494
+          },
+          "interrupt:work": {
+            "visits": 90,
+            "mean": 0.6777777777777778
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "work",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [],
+      "running": [],
+      "goals": [
+        "done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 3,
+      "time_before": 2.0,
+      "time_after": 2.0,
+      "choice": "start:work",
+      "search_seconds": 0.066272166,
+      "statistics": {
+        "iterations": 1000,
+        "root_visits": 1000,
+        "values": {
+          "start:work": {
+            "visits": 970,
+            "mean": 0.9030927835051547
+          },
+          "wait": {
+            "visits": 30,
+            "mean": 0.3333333333333333
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "work",
+          "started": 2.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 4,
+      "time_before": 2.0,
+      "time_after": 3.0,
+      "choice": "wait",
+      "search_seconds": 0.049849584,
+      "statistics": {
+        "iterations": 1000,
+        "root_visits": 1000,
+        "values": {
+          "interrupt:work": {
+            "visits": 75,
+            "mean": 0.6133333333333333
+          },
+          "wait": {
+            "visits": 925,
+            "mean": 0.9264864864864865
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "work",
+          "started": 2.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "done"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 5,
+      "time_before": 3.0,
+      "time_after": 4.0,
+      "choice": "wait",
+      "search_seconds": 0.032494166000000047,
+      "statistics": {
+        "iterations": 1000,
+        "root_visits": 1000,
+        "values": {
+          "wait": {
+            "visits": 966,
+            "mean": 0.937888198757764
+          },
+          "interrupt:work": {
+            "visits": 34,
+            "mean": 0.4117647058823529
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "work",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "done"
+      ],
+      "running": [],
+      "goals": [
+        "done"
+      ],
+      "failure": ""
+    }
+  ],
+  "facts": [
+    "done"
+  ],
+  "goals": [
+    {
+      "name": "done",
+      "conditions": [
+        [
+          "done",
+          true
+        ]
+      ],
+      "deadline": 8.0
+    }
+  ],
+  "adaptation": true,
+  "clock": "search time measured but not charged to simulated time",
+  "baseline": "onplan",
+  "wall_seconds": 0.384081708
+}

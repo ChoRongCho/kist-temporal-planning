@@ -1,0 +1,22 @@
+Number of literals: 37
+Constructing lookup tables: [10%] [20%] [30%] [40%] [50%] [60%] [70%] [80%] [90%] [100%] [110%]
+Post filtering unreachable actions:  [10%] [20%] [30%] [40%] [50%] [60%] [70%] [80%] [90%] [100%] [110%]
+[01;34mNo analytic limits found, not considering limit effects of goal-only operators[00m
+[i] Not abstracting out TIL (trace-dispatch-ready)
+9% of the ground temporal actions in this problem are compression-safe
+Initial heuristic = 22.000, admissible cost estimate 0.000
+b (21.000 | 0.001)b (20.000 | 1.002)b (19.000 | 31.003)b (18.000 | 31.003)b (17.000 | 31.003)b (16.000 | 31.003)b (15.000 | 31.003)b (14.000 | 31.003)b (13.000 | 31.003)b (12.000 | 31.003)b (11.000 | 31.003)b (10.000 | 31.003)b (9.000 | 31.003)b (8.000 | 31.003)b (7.000 | 31.003)b (6.000 | 31.003)b (5.000 | 31.003)b (4.000 | 31.003)b (3.000 | 31.003)b (2.000 | 31.003)b (1.000 | 33.004)(G);;;; Solution Found
+; States evaluated: 23
+; Cost: 33.004
+; Time 0.09
+0.002: (setup)  [1.000]
+1.003: (cook)  [30.000]
+1.004: (inspect-trace-g3-r3)  [2.000]
+3.005: (clean r3)  [4.000]
+7.006: (inspect-trace-g2-r2)  [2.000]
+9.007: (clean r2)  [4.000]
+13.008: (inspect-trace-g1-r1)  [2.000]
+15.009: (clean r1)  [4.000]
+19.010: (inspect-trace-g0-r0)  [2.000]
+27.003: (clean r0)  [4.000]
+31.004: (serve)  [2.000]

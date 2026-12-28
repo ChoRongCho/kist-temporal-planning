@@ -1,0 +1,84 @@
+{
+  "settings": {
+    "worker": false,
+    "instance": null,
+    "backend": null,
+    "selection": "rootInterval",
+    "search_time": 0.2,
+    "depth": 30,
+    "seed": 0,
+    "iterations": 16,
+    "parity_steps": 500,
+    "probe_every": 0,
+    "parity_only": false,
+    "execution_only": true,
+    "modes": [
+      "rootInterval",
+      "avg",
+      "max"
+    ],
+    "wall_limit": 30.0,
+    "instances": [
+      "03_hosting_1",
+      "16_prob_conc_7"
+    ],
+    "output": "code/results/tp_mcts_cpp_check_20261111_76u3lsqh/upstream",
+    "resume": false
+  },
+  "scope": "Single-seed execution audit, not a 100-trial paper replication",
+  "upstream_commit": "b47cf68e2bc1a4ca5a2761f985a9fbfe3630f239",
+  "runs": [
+    {
+      "instance": "03_hosting_1",
+      "label": "Hosting-1",
+      "backend": "cpp",
+      "selection": "rootInterval",
+      "status": "solved",
+      "makespan": 10,
+      "elapsed_seconds": 0.9869310419999806,
+      "matched_decisions": null,
+      "reason": null,
+      "result": "code/results/tp_mcts_cpp_check_20261111_76u3lsqh/upstream/03_hosting_1_cpp_rootInterval.json",
+      "log": "code/results/tp_mcts_cpp_check_20261111_76u3lsqh/upstream/03_hosting_1_cpp_rootInterval.log"
+    },
+    {
+      "instance": "03_hosting_1",
+      "label": "Hosting-1",
+      "backend": "python",
+      "selection": "rootInterval",
+      "status": "solved",
+      "makespan": 10.0,
+      "elapsed_seconds": 1.0050380839999775,
+      "matched_decisions": null,
+      "reason": null,
+      "result": "code/results/tp_mcts_cpp_check_20261111_76u3lsqh/upstream/03_hosting_1_python_rootInterval.json",
+      "log": "code/results/tp_mcts_cpp_check_20261111_76u3lsqh/upstream/03_hosting_1_python_rootInterval.log"
+    },
+    {
+      "instance": "16_prob_conc_7",
+      "label": "Prob Conc+7",
+      "backend": "cpp",
+      "selection": "rootInterval",
+      "status": "solved",
+      "makespan": 15,
+      "elapsed_seconds": 8.212772420000022,
+      "matched_decisions": null,
+      "reason": null,
+      "result": "code/results/tp_mcts_cpp_check_20261111_76u3lsqh/upstream/16_prob_conc_7_cpp_rootInterval.json",
+      "log": "code/results/tp_mcts_cpp_check_20261111_76u3lsqh/upstream/16_prob_conc_7_cpp_rootInterval.log"
+    },
+    {
+      "instance": "16_prob_conc_7",
+      "label": "Prob Conc+7",
+      "backend": "python",
+      "selection": "rootInterval",
+      "status": "solved",
+      "makespan": 14.0,
+      "elapsed_seconds": 7.043677586000001,
+      "matched_decisions": null,
+      "reason": null,
+      "result": "code/results/tp_mcts_cpp_check_20261111_76u3lsqh/upstream/16_prob_conc_7_python_rootInterval.json",
+      "log": "code/results/tp_mcts_cpp_check_20261111_76u3lsqh/upstream/16_prob_conc_7_python_rootInterval.log"
+    }
+  ]
+}

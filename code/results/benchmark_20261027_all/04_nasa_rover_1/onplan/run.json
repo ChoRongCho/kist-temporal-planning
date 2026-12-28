@@ -1,0 +1,107 @@
+{
+  "instance": "04_nasa_rover_1",
+  "baseline": "onplan",
+  "wall_seconds": 9.814492587000004,
+  "returncode": 0,
+  "input_sha256_expected": {
+    "domain": "28717ace1f1741349a4b104d5951ae4189bf0a669f82c11316e1c143384f9895",
+    "problem": "fe09a07b51ca4c8105aefa0b44949834295b5c313a0166f40f68e2458724e6ef",
+    "config": "4b68fcefbb08d2f294a0b44c53956f257706cc736c91f096918a7a5c8245ac63"
+  },
+  "command": [
+    "/usr/local/bin/python3",
+    "-u",
+    "/code/benchmark_domains.py",
+    "--worker",
+    "onplan",
+    "--instance",
+    "04_nasa_rover_1",
+    "--run-dir",
+    "/results/04_nasa_rover_1/onplan",
+    "--search-time",
+    "0.1",
+    "--iterations",
+    "200",
+    "--depth",
+    "30",
+    "--max-decisions",
+    "200",
+    "--run-timeout",
+    "20.0",
+    "--seed",
+    "0"
+  ],
+  "algorithm": "OnPlan-UCT-temporal-adaptation",
+  "scenario": "instance-04_nasa_rover_1",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "28717ace1f1741349a4b104d5951ae4189bf0a669f82c11316e1c143384f9895",
+    "problem": "fe09a07b51ca4c8105aefa0b44949834295b5c313a0166f40f68e2458724e6ef",
+    "config": "4b68fcefbb08d2f294a0b44c53956f257706cc736c91f096918a7a5c8245ac63"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": true,
+  "time": 35.0,
+  "failure": "",
+  "goals": [
+    {
+      "name": "communicated_image_data o0",
+      "conditions": [
+        [
+          "communicated_image_data o0",
+          true
+        ]
+      ],
+      "deadline": 35.0
+    },
+    {
+      "name": "communicated_rock_data x0",
+      "conditions": [
+        [
+          "communicated_rock_data x0",
+          true
+        ]
+      ],
+      "deadline": 35.0
+    },
+    {
+      "name": "communicated_rock_data x1",
+      "conditions": [
+        [
+          "communicated_rock_data x1",
+          true
+        ]
+      ],
+      "deadline": 35.0
+    }
+  ],
+  "facts": [
+    "calibrated c0 o0",
+    "communicated_image_data o0",
+    "communicated_rock_data x0",
+    "communicated_rock_data x1",
+    "free_c c0",
+    "free_s s0",
+    "free_s s1",
+    "good h0",
+    "hand_of h0 r0",
+    "hand_of h1 r0",
+    "have_image r0 o0",
+    "have_rock_analysis r0 x0",
+    "have_rock_analysis r0 x1",
+    "on_board c0 r0",
+    "ready h0 x0",
+    "ready h1 x1",
+    "ready_to_drop s0",
+    "ready_to_drop s1",
+    "store_of s0 r0",
+    "store_of s1 r0"
+  ],
+  "decisions": 99,
+  "interruptions": 0,
+  "search_seconds": 9.616766340999902,
+  "input_hash_verified": true,
+  "status": "success"
+}

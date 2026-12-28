@@ -1,0 +1,525 @@
+{
+  "algorithm": "OnPlan-UCT-temporal-adaptation",
+  "scenario": "instance-03_hosting_1",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "48df5e7d7b71655f48fbf3c1ac9d9c5fec027d35c1a47dc067a4b6c4af802f69",
+    "problem": "afd22742f16b0b2c126224b93c363b1f10c3036c1102991d197ad31b87eab3c1",
+    "config": "ff69156f1da54e4c8825a72a3588d796ffc1ee31157fa44d4882b2c3cbbf23eb"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": true,
+  "time": 10.0,
+  "failure": "",
+  "goals": [
+    {
+      "name": "foodready",
+      "conditions": [
+        [
+          "foodready",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    },
+    {
+      "name": "houseclean",
+      "conditions": [
+        [
+          "houseclean",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    }
+  ],
+  "facts": [
+    "foodready",
+    "found_broom",
+    "houseclean"
+  ],
+  "decisions": 12,
+  "interruptions": 0,
+  "search_seconds": 0.1596357079999997,
+  "trace": [
+    {
+      "step": 0,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:cook",
+      "search_seconds": 0.023716625000000047,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:clean": {
+            "visits": 40,
+            "mean": 0.0
+          },
+          "wait": {
+            "visits": 40,
+            "mean": 0.0
+          },
+          "start:cook": {
+            "visits": 120,
+            "mean": 0.48333333333333334
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "found_broom"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "foodready",
+        "houseclean"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 1,
+      "time_before": 0.0,
+      "time_after": 1.0,
+      "choice": "wait",
+      "search_seconds": 0.020098916000000244,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 153,
+            "mean": 0.6078431372549019
+          },
+          "start:clean": {
+            "visits": 47,
+            "mean": 0.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "found_broom"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "foodready",
+        "houseclean"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 2,
+      "time_before": 1.0,
+      "time_after": 2.0,
+      "choice": "wait",
+      "search_seconds": 0.021189667000000245,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:clean": {
+            "visits": 13,
+            "mean": 0.0
+          },
+          "wait": {
+            "visits": 187,
+            "mean": 0.8181818181818182
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "found_broom"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "foodready",
+        "houseclean"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 3,
+      "time_before": 2.0,
+      "time_after": 3.0,
+      "choice": "wait",
+      "search_seconds": 0.019410249999999962,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:clean": {
+            "visits": 9,
+            "mean": 0.0
+          },
+          "wait": {
+            "visits": 191,
+            "mean": 0.8691099476439791
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "found_broom"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "foodready",
+        "houseclean"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 4,
+      "time_before": 3.0,
+      "time_after": 4.0,
+      "choice": "wait",
+      "search_seconds": 0.01687616599999986,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 192,
+            "mean": 0.9166666666666666
+          },
+          "start:clean": {
+            "visits": 8,
+            "mean": 0.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "found_broom"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "foodready",
+        "houseclean"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 5,
+      "time_before": 4.0,
+      "time_after": 5.0,
+      "choice": "wait",
+      "search_seconds": 0.01478299999999999,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 192,
+            "mean": 0.9583333333333334
+          },
+          "start:clean": {
+            "visits": 8,
+            "mean": 0.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "found_broom"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "foodready",
+        "houseclean"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 6,
+      "time_before": 5.0,
+      "time_after": 5.0,
+      "choice": "start:clean",
+      "search_seconds": 0.012544457999999814,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 7,
+            "mean": 0.0
+          },
+          "start:clean": {
+            "visits": 193,
+            "mean": 1.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "found_broom"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 10.0,
+          "phase": "execute"
+        },
+        {
+          "action": "clean",
+          "started": 5.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "foodready",
+        "houseclean"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 7,
+      "time_before": 5.0,
+      "time_after": 6.0,
+      "choice": "wait",
+      "search_seconds": 0.009805083999999908,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 200,
+            "mean": 1.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "found_broom"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 10.0,
+          "phase": "execute"
+        },
+        {
+          "action": "clean",
+          "started": 5.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "foodready",
+        "houseclean"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 8,
+      "time_before": 6.0,
+      "time_after": 7.0,
+      "choice": "wait",
+      "search_seconds": 0.008027124999999913,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 200,
+            "mean": 1.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "found_broom"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 10.0,
+          "phase": "execute"
+        },
+        {
+          "action": "clean",
+          "started": 5.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "foodready",
+        "houseclean"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 9,
+      "time_before": 7.0,
+      "time_after": 8.0,
+      "choice": "wait",
+      "search_seconds": 0.006178792000000044,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 200,
+            "mean": 1.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "found_broom"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 10.0,
+          "phase": "execute"
+        },
+        {
+          "action": "clean",
+          "started": 5.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "foodready",
+        "houseclean"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 10,
+      "time_before": 8.0,
+      "time_after": 9.0,
+      "choice": "wait",
+      "search_seconds": 0.004426624999999795,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 200,
+            "mean": 1.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "found_broom"
+      ],
+      "running": [
+        {
+          "action": "cook",
+          "started": 0.0,
+          "due": 10.0,
+          "phase": "execute"
+        },
+        {
+          "action": "clean",
+          "started": 5.0,
+          "due": 10.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "foodready",
+        "houseclean"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 11,
+      "time_before": 9.0,
+      "time_after": 10.0,
+      "choice": "wait",
+      "search_seconds": 0.002578999999999887,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 200,
+            "mean": 1.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "foodready",
+        "found_broom",
+        "houseclean"
+      ],
+      "running": [],
+      "goals": [
+        "foodready",
+        "houseclean"
+      ],
+      "failure": ""
+    }
+  ]
+}

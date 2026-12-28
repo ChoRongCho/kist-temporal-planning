@@ -1,0 +1,33 @@
+{
+  "name": "grounder_instance-03_hosting_1",
+  "events": 4,
+  "initial_true": [
+    "found_broom"
+  ],
+  "goals": [
+    "foodready",
+    "houseclean"
+  ],
+  "deadline": 10,
+  "initial_stn": "END PLAN - START PLAN <= 10\nSTART PLAN - END PLAN <= 0",
+  "log_dir": "/work/logs/20261023_150834_03_hosting_1_fa0cb634"
+}
+started step 0
+Current state is state: found_broom ; 
+The chosen action is start_cook
+The time of the plan so far: 0
+started step 1
+Current state is state: found_broom ; inExecution(start-cook) ; 
+The chosen action is start_clean
+The time of the plan so far: 5
+started step 2
+Current state is state: inExecution(start-clean) ; found_broom ; inExecution(start-cook) ; 
+The chosen action is end_cook
+The time of the plan so far: 10
+started step 3
+Current state is state: foodready ; inExecution(start-clean) ; found_broom ; 
+The chosen action is end_clean
+The time of the plan so far: 10
+Current state is state: foodready ; found_broom ; houseclean ; 
+The amount of time the plan took: 10
+{"success": 1, "makespan": 10, "log_dir": "/work/logs/20261023_150834_03_hosting_1_fa0cb634"}

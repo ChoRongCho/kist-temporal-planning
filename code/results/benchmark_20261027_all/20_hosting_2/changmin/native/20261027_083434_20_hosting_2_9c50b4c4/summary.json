@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "run_id": "20261027_083434_20_hosting_2_9c50b4c4",
+  "started_at": "2026-10-27T08:34:34.804397+09:00",
+  "status": "succeeded",
+  "success": true,
+  "makespan": 10,
+  "search_decisions": 10,
+  "executed_events": 10,
+  "search_totals": {
+    "iterations": 3998,
+    "simulated_transitions": 16676,
+    "heuristic_evaluations": 690,
+    "heuristic_seconds": 0.09014696900038643,
+    "heuristic_values_recorded": 690,
+    "heuristic_value_sum": 54.083114803068064,
+    "state_nodes_created": 700,
+    "action_nodes_created": 1497,
+    "stn_checks": 1497,
+    "temporal_prunes": 623,
+    "search_seconds": 1.0009497509999505,
+    "heuristic_value_mean": 0.07838132580154791
+  },
+  "max_search_depth": 8,
+  "wall_seconds": 1.056762166999988,
+  "final_state": {
+    "plan_time": 10,
+    "state_true": [
+      "foodready",
+      "found_broom",
+      "houseclean"
+    ],
+    "goals_satisfied": [
+      "foodready",
+      "houseclean"
+    ],
+    "goals_remaining": [],
+    "pending_ends": {},
+    "stn_nodes": 12,
+    "stn_constraints": "END PLAN - START PLAN <= 10\nSTART PLAN - END ACTION end_clean <= -10\nSTART PLAN - END ACTION end_cook <= -10\nSTART PLAN - END ACTION end_turn_on_light <= -8\nSTART PLAN - START ACTION start_clean <= -5\nSTART PLAN - END ACTION end_find_broom <= -4\nSTART PLAN - START ACTION start_find_broom <= -2\nSTART PLAN - END ACTION end_find_broom <= -2\nSTART PLAN - START ACTION start_find_broom <= 0\nSTART PLAN - START ACTION start_cook <= 0\nSTART PLAN - START ACTION start_turn_on_light <= 0\nSTART ACTION start_turn_on_light - START ACTION start_cook <= 0\nSTART ACTION start_turn_on_light - END ACTION end_turn_on_light <= -8\nSTART ACTION start_turn_on_light - START PLAN <= 0\nEND ACTION end_turn_on_light - START ACTION start_turn_on_light <= 8\nEND ACTION end_turn_on_light - END ACTION end_cook <= 0\nEND ACTION end_turn_on_light - END ACTION end_clean <= 0\nEND ACTION end_turn_on_light - START PLAN <= 8\nSTART ACTION start_cook - START ACTION start_find_broom <= 0\nSTART ACTION start_cook - END ACTION end_turn_on_light <= 0\nSTART ACTION start_cook - END ACTION end_cook <= -10\nSTART ACTION start_cook - START PLAN <= 0\nEND ACTION end_cook - START ACTION start_cook <= 10\nEND ACTION end_cook - END ACTION end_clean <= 0\nEND ACTION end_cook - START PLAN <= 10\nSTART ACTION start_find_broom - START PLAN <= 0\nSTART ACTION start_find_broom - END ACTION end_find_broom <= -2\nSTART ACTION start_find_broom - END ACTION end_cook <= 0\nSTART ACTION start_find_broom - END ACTION end_turn_on_light <= 0\nSTART ACTION start_find_broom - END PLAN <= 0\nEND ACTION end_find_broom - START ACTION start_find_broom <= 0\nEND ACTION end_find_broom - START ACTION start_find_broom <= 2\nEND ACTION end_find_broom - END ACTION end_turn_on_light <= 0\nEND ACTION end_find_broom - END ACTION end_cook <= 0\nEND ACTION end_find_broom - START PLAN <= 2\nSTART ACTION start_find_broom - START PLAN <= 2\nSTART ACTION start_find_broom - END ACTION end_find_broom <= -2\nSTART ACTION start_find_broom - END ACTION end_cook <= 0\nSTART ACTION start_find_broom - END ACTION end_turn_on_light <= 0\nSTART ACTION start_find_broom - END PLAN <= 0\nEND ACTION end_find_broom - START ACTION start_clean <= 0\nEND ACTION end_find_broom - START ACTION start_find_broom <= 2\nEND ACTION end_find_broom - END ACTION end_turn_on_light <= 0\nEND ACTION end_find_broom - END ACTION end_cook <= 0\nEND ACTION end_find_broom - START PLAN <= 4\nSTART ACTION start_clean - END ACTION end_turn_on_light <= 0\nSTART ACTION start_clean - END ACTION end_cook <= 0\nSTART ACTION start_clean - END ACTION end_clean <= -5\nSTART ACTION start_clean - START PLAN <= 5\nEND ACTION end_clean - START PLAN <= 10\nEND ACTION end_clean - END PLAN <= 0\nEND ACTION end_clean - START ACTION start_clean <= 5"
+  },
+  "reason": "goal_reached",
+  "finished_at": "2026-10-27T08:34:35.861162+09:00"
+}

@@ -1,0 +1,951 @@
+{
+  "algorithm": "RAE-UPOM-temporal-adaptation",
+  "scenario": "instance-14_simple_15",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "c04039d728ba8a21217b98efd097c133065ce3d269c45a81e1d32128a25bda77",
+    "problem": "7f3f9f509bb5e1d7965ef3a2b32e3dea8f2ab45b4bd626aee0657e4af60cc03c",
+    "config": "cb0622a9c6364bf7b59306f4e8011e2947b07a047e4e3b911f4c2e4ce92582ae"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": false,
+  "time": 15.0,
+  "failure": "goal_deadline:got obj-9",
+  "goals": [
+    {
+      "name": "got obj-0",
+      "conditions": [
+        [
+          "got obj-0",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-1",
+      "conditions": [
+        [
+          "got obj-1",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-10",
+      "conditions": [
+        [
+          "got obj-10",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-11",
+      "conditions": [
+        [
+          "got obj-11",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-12",
+      "conditions": [
+        [
+          "got obj-12",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-13",
+      "conditions": [
+        [
+          "got obj-13",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-14",
+      "conditions": [
+        [
+          "got obj-14",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-2",
+      "conditions": [
+        [
+          "got obj-2",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-3",
+      "conditions": [
+        [
+          "got obj-3",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-4",
+      "conditions": [
+        [
+          "got obj-4",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-5",
+      "conditions": [
+        [
+          "got obj-5",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-6",
+      "conditions": [
+        [
+          "got obj-6",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-7",
+      "conditions": [
+        [
+          "got obj-7",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-8",
+      "conditions": [
+        [
+          "got obj-8",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-9",
+      "conditions": [
+        [
+          "got obj-9",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    }
+  ],
+  "facts": [
+    "got obj-0",
+    "got obj-1",
+    "got obj-10"
+  ],
+  "decisions": 18,
+  "interruptions": 0,
+  "search_seconds": 0.000356169999975009,
+  "trace": [
+    {
+      "step": 0,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:action_0",
+      "search_seconds": 6.937500000958607e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 0,
+        "last_method": "auto:goal:got obj-0:action_0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "action_0",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-13",
+        "got obj-14",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 1,
+      "time_before": 0.0,
+      "time_after": 1.0,
+      "choice": "wait",
+      "search_seconds": 3.0830000241621747e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:got obj-0:action_0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "action_0",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-13",
+        "got obj-14",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 2,
+      "time_before": 1.0,
+      "time_after": 2.0,
+      "choice": "wait",
+      "search_seconds": 2.791999975215731e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:got obj-0:action_0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "action_0",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-13",
+        "got obj-14",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 3,
+      "time_before": 2.0,
+      "time_after": 3.0,
+      "choice": "wait",
+      "search_seconds": 1.8339999883210112e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:got obj-0:action_0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "action_0",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-13",
+        "got obj-14",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 4,
+      "time_before": 3.0,
+      "time_after": 4.0,
+      "choice": "wait",
+      "search_seconds": 2.124999980424036e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:got obj-0:action_0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got obj-0"
+      ],
+      "running": [],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-13",
+        "got obj-14",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 5,
+      "time_before": 4.0,
+      "time_after": 4.0,
+      "choice": "start:action_1",
+      "search_seconds": 6.620900001053087e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 1,
+        "retries": 0,
+        "last_method": "auto:goal:got obj-1:action_1",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got obj-0"
+      ],
+      "running": [
+        {
+          "action": "action_1",
+          "started": 4.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-13",
+        "got obj-14",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 6,
+      "time_before": 4.0,
+      "time_after": 5.0,
+      "choice": "wait",
+      "search_seconds": 2.166999991004559e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:got obj-1:action_1",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got obj-0"
+      ],
+      "running": [
+        {
+          "action": "action_1",
+          "started": 4.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-13",
+        "got obj-14",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 7,
+      "time_before": 5.0,
+      "time_after": 6.0,
+      "choice": "wait",
+      "search_seconds": 1.9999999949504854e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:got obj-1:action_1",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got obj-0"
+      ],
+      "running": [
+        {
+          "action": "action_1",
+          "started": 4.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-13",
+        "got obj-14",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 8,
+      "time_before": 6.0,
+      "time_after": 7.0,
+      "choice": "wait",
+      "search_seconds": 2.458999972532183e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:got obj-1:action_1",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got obj-0"
+      ],
+      "running": [
+        {
+          "action": "action_1",
+          "started": 4.0,
+          "due": 8.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-13",
+        "got obj-14",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 9,
+      "time_before": 7.0,
+      "time_after": 8.0,
+      "choice": "wait",
+      "search_seconds": 2.2080000121604826e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:got obj-1:action_1",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got obj-0",
+        "got obj-1"
+      ],
+      "running": [],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-13",
+        "got obj-14",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 10,
+      "time_before": 8.0,
+      "time_after": 8.0,
+      "choice": "start:action_10",
+      "search_seconds": 4.6292000035919045e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 1,
+        "retries": 0,
+        "last_method": "auto:goal:got obj-10:action_10",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got obj-0",
+        "got obj-1"
+      ],
+      "running": [
+        {
+          "action": "action_10",
+          "started": 8.0,
+          "due": 12.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-13",
+        "got obj-14",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 11,
+      "time_before": 8.0,
+      "time_after": 9.0,
+      "choice": "wait",
+      "search_seconds": 1.9590000306379807e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:got obj-10:action_10",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got obj-0",
+        "got obj-1"
+      ],
+      "running": [
+        {
+          "action": "action_10",
+          "started": 8.0,
+          "due": 12.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-13",
+        "got obj-14",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 12,
+      "time_before": 9.0,
+      "time_after": 10.0,
+      "choice": "wait",
+      "search_seconds": 1.9999999949504854e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:got obj-10:action_10",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got obj-0",
+        "got obj-1"
+      ],
+      "running": [
+        {
+          "action": "action_10",
+          "started": 8.0,
+          "due": 12.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-13",
+        "got obj-14",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 13,
+      "time_before": 10.0,
+      "time_after": 11.0,
+      "choice": "wait",
+      "search_seconds": 2.0840000161115313e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:got obj-10:action_10",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got obj-0",
+        "got obj-1"
+      ],
+      "running": [
+        {
+          "action": "action_10",
+          "started": 8.0,
+          "due": 12.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-13",
+        "got obj-14",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 14,
+      "time_before": 11.0,
+      "time_after": 12.0,
+      "choice": "wait",
+      "search_seconds": 2.083000026686932e-06,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:got obj-10:action_10",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10"
+      ],
+      "running": [],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-13",
+        "got obj-14",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 15,
+      "time_before": 12.0,
+      "time_after": 13.0,
+      "choice": "wait",
+      "search_seconds": 5.4374999990614015e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 1,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10"
+      ],
+      "running": [],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-13",
+        "got obj-14",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 16,
+      "time_before": 13.0,
+      "time_after": 14.0,
+      "choice": "wait",
+      "search_seconds": 4.7249999965970346e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 2,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10"
+      ],
+      "running": [],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-13",
+        "got obj-14",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 17,
+      "time_before": 14.0,
+      "time_after": 15.0,
+      "choice": "wait",
+      "search_seconds": 4.587499995523103e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 2,
+        "retries": 3,
+        "last_method": "auto:mission",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10"
+      ],
+      "running": [],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-13",
+        "got obj-14",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": "goal_deadline:got obj-9"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+(define (problem instance-11_simple_11)
+  (:domain simple)
+  (:objects )
+  (:init )
+  (:goal (and (got obj-0) (got obj-1) (got obj-10) (got obj-2) (got obj-3) (got obj-4) (got obj-5) (got obj-6) (got obj-7) (got obj-8) (got obj-9))))

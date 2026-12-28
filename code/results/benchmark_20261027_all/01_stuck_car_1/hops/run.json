@@ -1,0 +1,69 @@
+{
+  "instance": "01_stuck_car_1",
+  "baseline": "hops",
+  "wall_seconds": 0.16683162500000037,
+  "returncode": 1,
+  "input_sha256_expected": {
+    "domain": "4778a782da4029c3e775b078b12010289ccad469413e41aeccc4ea3834630cb2",
+    "problem": "f1d8710883c7cbc0028f371acd989999321978a07f1a6494f48ff02b5e2bfdd1",
+    "config": "eecb769477be010c8524e1a6986f5a3d4c159abde95d05fae9edc2e2e3d4a414"
+  },
+  "command": [
+    "/usr/local/bin/python3",
+    "-u",
+    "/code/benchmark_domains.py",
+    "--worker",
+    "hops",
+    "--instance",
+    "01_stuck_car_1",
+    "--run-dir",
+    "/results/01_stuck_car_1/hops",
+    "--search-time",
+    "0.1",
+    "--iterations",
+    "200",
+    "--depth",
+    "30",
+    "--max-decisions",
+    "200",
+    "--run-timeout",
+    "20.0",
+    "--seed",
+    "0"
+  ],
+  "algorithm": "HOPS-temporal-adaptation",
+  "scenario": "instance-01_stuck_car_1",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "4778a782da4029c3e775b078b12010289ccad469413e41aeccc4ea3834630cb2",
+    "problem": "f1d8710883c7cbc0028f371acd989999321978a07f1a6494f48ff02b5e2bfdd1",
+    "config": "eecb769477be010c8524e1a6986f5a3d4c159abde95d05fae9edc2e2e3d4a414"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": false,
+  "time": 15.0,
+  "failure": "goal_deadline:car_out",
+  "goals": [
+    {
+      "name": "car_out",
+      "conditions": [
+        [
+          "car_out",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    }
+  ],
+  "facts": [
+    "free hands",
+    "free legs"
+  ],
+  "decisions": 23,
+  "interruptions": 0,
+  "search_seconds": 0.004051501000006397,
+  "input_hash_verified": true,
+  "status": "plan_failed"
+}

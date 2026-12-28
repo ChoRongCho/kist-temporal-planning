@@ -1,0 +1,1 @@
+(define (knowledge valve_manipulation) (:problem vm_00) (:unknown-literals (state_on v1) (state_on v2)) (:knowledge-updates (oneof (state_on v1) (and (not (state_on v1)) (valve_closed wp32))) (oneof (state_on v2) (and (not (state_on v2)) (valve_closed wp34)))))

@@ -1,0 +1,232 @@
+{
+  "settings": {
+    "worker": false,
+    "oracle": "python",
+    "instance": null,
+    "instances": [
+      "06_nasa_rover_3",
+      "09_machine_shop_4"
+    ],
+    "selection": "rootInterval",
+    "modes": [
+      "rootInterval",
+      "avg",
+      "max"
+    ],
+    "iterations": 8,
+    "depth": 20,
+    "seed": 0,
+    "max_steps": 10,
+    "wall_limit": 60.0,
+    "output": "code/results/tp_mcts_pddl_python_prefix_20261111"
+  },
+  "counts": {
+    "matched_goal": 0,
+    "matched_search_failure": 0,
+    "matched_prefix": 6,
+    "timeout": 0,
+    "error": 0
+  },
+  "runs": [
+    {
+      "instance": "06_nasa_rover_3",
+      "selection": "rootInterval",
+      "seed": 0,
+      "iterations": 8,
+      "depth": 20,
+      "oracle": "python",
+      "status": "matched_prefix",
+      "model": {
+        "structural_sha256": "e7720ca057b4559e29c5675b42ab9d32b01616a51861196aebf27cf0c9fc0017",
+        "semantic_sha256": "40a77a57d4cbb405fb14955acd6a47b255ac978c46a3a26a714103c35866ab99",
+        "probability_checks": 288,
+        "native_fact_count": 246,
+        "compiled_actions": 186,
+        "input_sha256": {
+          "domain.pddl": "28717ace1f1741349a4b104d5951ae4189bf0a669f82c11316e1c143384f9895",
+          "problem.pddl": "0d4acce6eafefed54787395c1c567251471356d77ffa112f5811305c452b525d",
+          "config.json": "42cea4aba20d4a5397a465fa403ece50f035d4a0c701cc2a19928645b8e43361"
+        },
+        "ground_actions": 99,
+        "ground_propositions": 159,
+        "probability_groups": 72,
+        "instantaneous_actions": 12
+      },
+      "matched_transitions": 10,
+      "elapsed_s": 4.005271210999993,
+      "native_build": {
+        "binary": "/workspace/code/01_TP_MCTS_CPP/build/portable/tp_mcts",
+        "binary_sha256": "8bf3d1aa3f390940f4f457f74f2222c6e8a99802d8d9eaf007d0394091d7da56",
+        "protocol": "TPMCTS_PROCESS1",
+        "execution": "persistent subprocess"
+      }
+    },
+    {
+      "instance": "06_nasa_rover_3",
+      "selection": "avg",
+      "seed": 0,
+      "iterations": 8,
+      "depth": 20,
+      "oracle": "python",
+      "status": "matched_prefix",
+      "model": {
+        "structural_sha256": "e7720ca057b4559e29c5675b42ab9d32b01616a51861196aebf27cf0c9fc0017",
+        "semantic_sha256": "40a77a57d4cbb405fb14955acd6a47b255ac978c46a3a26a714103c35866ab99",
+        "probability_checks": 288,
+        "native_fact_count": 246,
+        "compiled_actions": 186,
+        "input_sha256": {
+          "domain.pddl": "28717ace1f1741349a4b104d5951ae4189bf0a669f82c11316e1c143384f9895",
+          "problem.pddl": "0d4acce6eafefed54787395c1c567251471356d77ffa112f5811305c452b525d",
+          "config.json": "42cea4aba20d4a5397a465fa403ece50f035d4a0c701cc2a19928645b8e43361"
+        },
+        "ground_actions": 99,
+        "ground_propositions": 159,
+        "probability_groups": 72,
+        "instantaneous_actions": 12
+      },
+      "matched_transitions": 10,
+      "elapsed_s": 4.022388877000012,
+      "native_build": {
+        "binary": "/workspace/code/01_TP_MCTS_CPP/build/portable/tp_mcts",
+        "binary_sha256": "8bf3d1aa3f390940f4f457f74f2222c6e8a99802d8d9eaf007d0394091d7da56",
+        "protocol": "TPMCTS_PROCESS1",
+        "execution": "persistent subprocess"
+      }
+    },
+    {
+      "instance": "06_nasa_rover_3",
+      "selection": "max",
+      "seed": 0,
+      "iterations": 8,
+      "depth": 20,
+      "oracle": "python",
+      "status": "matched_prefix",
+      "model": {
+        "structural_sha256": "e7720ca057b4559e29c5675b42ab9d32b01616a51861196aebf27cf0c9fc0017",
+        "semantic_sha256": "40a77a57d4cbb405fb14955acd6a47b255ac978c46a3a26a714103c35866ab99",
+        "probability_checks": 288,
+        "native_fact_count": 246,
+        "compiled_actions": 186,
+        "input_sha256": {
+          "domain.pddl": "28717ace1f1741349a4b104d5951ae4189bf0a669f82c11316e1c143384f9895",
+          "problem.pddl": "0d4acce6eafefed54787395c1c567251471356d77ffa112f5811305c452b525d",
+          "config.json": "42cea4aba20d4a5397a465fa403ece50f035d4a0c701cc2a19928645b8e43361"
+        },
+        "ground_actions": 99,
+        "ground_propositions": 159,
+        "probability_groups": 72,
+        "instantaneous_actions": 12
+      },
+      "matched_transitions": 10,
+      "elapsed_s": 32.60044164,
+      "native_build": {
+        "binary": "/workspace/code/01_TP_MCTS_CPP/build/portable/tp_mcts",
+        "binary_sha256": "8bf3d1aa3f390940f4f457f74f2222c6e8a99802d8d9eaf007d0394091d7da56",
+        "protocol": "TPMCTS_PROCESS1",
+        "execution": "persistent subprocess"
+      }
+    },
+    {
+      "instance": "09_machine_shop_4",
+      "selection": "rootInterval",
+      "seed": 0,
+      "iterations": 8,
+      "depth": 20,
+      "oracle": "python",
+      "status": "matched_prefix",
+      "model": {
+        "structural_sha256": "bdaca3217bfbabe00c1977218f608c03cb2b67ee75527eb8a043d3da10c312c5",
+        "semantic_sha256": "67f8560b9bdc192caa4254cbdbbfca7d34ab3f601e88e88ab4e25d6d6efffdb4",
+        "probability_checks": 704,
+        "native_fact_count": 216,
+        "compiled_actions": 296,
+        "input_sha256": {
+          "domain.pddl": "904730b1c6dc6a03705b215f4ed0ae96f96aebe75442a0fd1dea20a2fd1f972c",
+          "problem.pddl": "d944eca827db95d7e3ae930dc128b34ca4ea0b7cd5bff6c2f2b5c976fcc752fa",
+          "config.json": "ded284a9ae4119f60e596fdc2b04cd11af14ffb7d509d88b3906cd6764f9aebe"
+        },
+        "ground_actions": 148,
+        "ground_propositions": 68,
+        "probability_groups": 128,
+        "instantaneous_actions": 0
+      },
+      "matched_transitions": 10,
+      "elapsed_s": 7.673626294000002,
+      "native_build": {
+        "binary": "/workspace/code/01_TP_MCTS_CPP/build/portable/tp_mcts",
+        "binary_sha256": "8bf3d1aa3f390940f4f457f74f2222c6e8a99802d8d9eaf007d0394091d7da56",
+        "protocol": "TPMCTS_PROCESS1",
+        "execution": "persistent subprocess"
+      }
+    },
+    {
+      "instance": "09_machine_shop_4",
+      "selection": "avg",
+      "seed": 0,
+      "iterations": 8,
+      "depth": 20,
+      "oracle": "python",
+      "status": "matched_prefix",
+      "model": {
+        "structural_sha256": "bdaca3217bfbabe00c1977218f608c03cb2b67ee75527eb8a043d3da10c312c5",
+        "semantic_sha256": "67f8560b9bdc192caa4254cbdbbfca7d34ab3f601e88e88ab4e25d6d6efffdb4",
+        "probability_checks": 704,
+        "native_fact_count": 216,
+        "compiled_actions": 296,
+        "input_sha256": {
+          "domain.pddl": "904730b1c6dc6a03705b215f4ed0ae96f96aebe75442a0fd1dea20a2fd1f972c",
+          "problem.pddl": "d944eca827db95d7e3ae930dc128b34ca4ea0b7cd5bff6c2f2b5c976fcc752fa",
+          "config.json": "ded284a9ae4119f60e596fdc2b04cd11af14ffb7d509d88b3906cd6764f9aebe"
+        },
+        "ground_actions": 148,
+        "ground_propositions": 68,
+        "probability_groups": 128,
+        "instantaneous_actions": 0
+      },
+      "matched_transitions": 10,
+      "elapsed_s": 7.674773294999994,
+      "native_build": {
+        "binary": "/workspace/code/01_TP_MCTS_CPP/build/portable/tp_mcts",
+        "binary_sha256": "8bf3d1aa3f390940f4f457f74f2222c6e8a99802d8d9eaf007d0394091d7da56",
+        "protocol": "TPMCTS_PROCESS1",
+        "execution": "persistent subprocess"
+      }
+    },
+    {
+      "instance": "09_machine_shop_4",
+      "selection": "max",
+      "seed": 0,
+      "iterations": 8,
+      "depth": 20,
+      "oracle": "python",
+      "status": "matched_prefix",
+      "model": {
+        "structural_sha256": "bdaca3217bfbabe00c1977218f608c03cb2b67ee75527eb8a043d3da10c312c5",
+        "semantic_sha256": "67f8560b9bdc192caa4254cbdbbfca7d34ab3f601e88e88ab4e25d6d6efffdb4",
+        "probability_checks": 704,
+        "native_fact_count": 216,
+        "compiled_actions": 296,
+        "input_sha256": {
+          "domain.pddl": "904730b1c6dc6a03705b215f4ed0ae96f96aebe75442a0fd1dea20a2fd1f972c",
+          "problem.pddl": "d944eca827db95d7e3ae930dc128b34ca4ea0b7cd5bff6c2f2b5c976fcc752fa",
+          "config.json": "ded284a9ae4119f60e596fdc2b04cd11af14ffb7d509d88b3906cd6764f9aebe"
+        },
+        "ground_actions": 148,
+        "ground_propositions": 68,
+        "probability_groups": 128,
+        "instantaneous_actions": 0
+      },
+      "matched_transitions": 10,
+      "elapsed_s": 51.39195293999998,
+      "native_build": {
+        "binary": "/workspace/code/01_TP_MCTS_CPP/build/portable/tp_mcts",
+        "binary_sha256": "8bf3d1aa3f390940f4f457f74f2222c6e8a99802d8d9eaf007d0394091d7da56",
+        "protocol": "TPMCTS_PROCESS1",
+        "execution": "persistent subprocess"
+      }
+    }
+  ],
+  "matched_transitions": 60,
+  "upstream_commit": "b47cf68e2bc1a4ca5a2761f985a9fbfe3630f239"
+}

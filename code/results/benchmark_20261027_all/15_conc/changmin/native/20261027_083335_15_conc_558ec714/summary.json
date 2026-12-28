@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "run_id": "20261027_083335_15_conc_558ec714",
+  "started_at": "2026-10-27T08:33:35.816258+09:00",
+  "status": "succeeded",
+  "success": true,
+  "makespan": 15,
+  "search_decisions": 32,
+  "executed_events": 32,
+  "search_totals": {
+    "iterations": 3739,
+    "simulated_transitions": 15807,
+    "heuristic_evaluations": 2669,
+    "heuristic_seconds": 1.0579665299998737,
+    "heuristic_values_recorded": 2669,
+    "heuristic_value_sum": 1224.410641088409,
+    "state_nodes_created": 2701,
+    "action_nodes_created": 6815,
+    "stn_checks": 6815,
+    "temporal_prunes": 1324,
+    "search_seconds": 3.2158659189998957,
+    "heuristic_value_mean": 0.45875258189899176
+  },
+  "max_search_depth": 9,
+  "wall_seconds": 3.3705677089999995,
+  "final_state": {
+    "plan_time": 15,
+    "state_true": [
+      "got(a)",
+      "got(b)",
+      "got(c)",
+      "got(d)",
+      "got(e)",
+      "got(f)",
+      "got(g)",
+      "got(h)",
+      "got(i)"
+    ],
+    "goals_satisfied": [
+      "got(a)",
+      "got(b)",
+      "got(c)",
+      "got(d)",
+      "got(e)",
+      "got(f)",
+      "got(g)",
+      "got(h)",
+      "got(i)"
+    ],
+    "goals_remaining": [],
+    "pending_ends": {},
+    "stn_nodes": 34,
+    "stn_constraints": "END PLAN - START PLAN <= 15\nSTART PLAN - END ACTION end_one4 <= -15\nSTART PLAN - END ACTION end_two2 <= -15\nSTART PLAN - END ACTION end_four1 <= -14\nSTART PLAN - START ACTION start_one4 <= -14\nSTART PLAN - END ACTION end_one3 <= -14\nSTART PLAN - START ACTION start_two2 <= -13\nSTART PLAN - START ACTION start_one3 <= -13\nSTART PLAN - END ACTION end_one2 <= -12\nSTART PLAN - END ACTION end_two1 <= -12\nSTART PLAN - START ACTION start_one2 <= -11\nSTART PLAN - END ACTION end_one1 <= -11\nSTART PLAN - START ACTION start_four1 <= -10\nSTART PLAN - START ACTION start_two1 <= -10\nSTART PLAN - START ACTION start_one1 <= -10\nSTART PLAN - END ACTION end_one5 <= -10\nSTART PLAN - END ACTION end_nine <= -9\nSTART PLAN - START ACTION start_one5 <= -9\nSTART PLAN - END ACTION end_two2 <= -9\nSTART PLAN - END ACTION end_one4 <= -9\nSTART PLAN - START ACTION start_one4 <= -8\nSTART PLAN - START ACTION start_two2 <= -7\nSTART PLAN - END ACTION end_four1 <= -5\nSTART PLAN - END ACTION end_one3 <= -5\nSTART PLAN - START ACTION start_one3 <= -4\nSTART PLAN - END ACTION end_one2 <= -2\nSTART PLAN - END ACTION end_two1 <= -2\nSTART PLAN - START ACTION start_four1 <= -1\nSTART PLAN - START ACTION start_one2 <= -1\nSTART PLAN - END ACTION end_one1 <= -1\nSTART PLAN - START ACTION start_nine <= 0\nSTART PLAN - START ACTION start_two1 <= 0\nSTART PLAN - START ACTION start_one1 <= 0\nSTART ACTION start_one1 - START ACTION start_two1 <= 0\nSTART ACTION start_one1 - END ACTION end_one1 <= -1\nSTART ACTION start_one1 - START PLAN <= 0\nEND ACTION end_one1 - START ACTION start_one2 <= 0\nEND ACTION end_one1 - START ACTION start_one1 <= 1\nEND ACTION end_one1 - END ACTION end_two1 <= 0\nEND ACTION end_one1 - END ACTION end_nine <= 0\nEND ACTION end_one1 - START PLAN <= 1\nSTART ACTION start_two1 - START ACTION start_nine <= 0\nSTART ACTION start_two1 - END ACTION end_one1 <= 0\nSTART ACTION start_two1 - END ACTION end_two1 <= -2\nSTART ACTION start_two1 - START PLAN <= 0\nEND ACTION end_two1 - START ACTION start_two1 <= 2\nEND ACTION end_two1 - END ACTION end_nine <= 0\nEND ACTION end_two1 - END ACTION end_one2 <= 0\nEND ACTION end_two1 - END ACTION end_four1 <= 0\nEND ACTION end_two1 - START PLAN <= 2\nSTART ACTION start_nine - END ACTION end_one1 <= 0\nSTART ACTION start_nine - END ACTION end_two1 <= 0\nSTART ACTION start_nine - END ACTION end_nine <= -9\nSTART ACTION start_nine - START PLAN <= 0\nEND ACTION end_nine - START ACTION start_nine <= 9\nEND ACTION end_nine - END ACTION end_one5 <= 0\nEND ACTION end_nine - START PLAN <= 9\nSTART ACTION start_one2 - START ACTION start_four1 <= 0\nSTART ACTION start_one2 - END ACTION end_two1 <= 0\nSTART ACTION start_one2 - END ACTION end_nine <= 0\nSTART ACTION start_one2 - END ACTION end_one2 <= -1\nSTART ACTION start_one2 - START PLAN <= 1\nEND ACTION end_one2 - START ACTION start_one3 <= 0\nEND ACTION end_one2 - START ACTION start_one2 <= 1\nEND ACTION end_one2 - END ACTION end_nine <= 0\nEND ACTION end_one2 - END ACTION end_four1 <= 0\nEND ACTION end_one2 - START PLAN <= 2\nSTART ACTION start_four1 - END ACTION end_two1 <= 0\nSTART ACTION start_four1 - END ACTION end_nine <= 0\nSTART ACTION start_four1 - END ACTION end_one2 <= 0\nSTART ACTION start_four1 - END ACTION end_four1 <= -4\nSTART ACTION start_four1 - START PLAN <= 1\nEND ACTION end_four1 - START ACTION start_two2 <= 0\nEND ACTION end_four1 - START ACTION start_four1 <= 4\nEND ACTION end_four1 - END ACTION end_nine <= 0\nEND ACTION end_four1 - START PLAN <= 5\nSTART ACTION start_one3 - START PLAN <= 4\nSTART ACTION start_one3 - END ACTION end_one3 <= -1\nSTART ACTION start_one3 - END ACTION end_four1 <= 0\nSTART ACTION start_one3 - END ACTION end_nine <= 0\nSTART ACTION start_one3 - END PLAN <= 0\nEND ACTION end_one3 - START ACTION start_one3 <= 1\nEND ACTION end_one3 - END ACTION end_nine <= 0\nEND ACTION end_one3 - END ACTION end_four1 <= 0\nEND ACTION end_one3 - START PLAN <= 5\nSTART ACTION start_two2 - START ACTION start_one4 <= 0\nSTART ACTION start_two2 - END ACTION end_nine <= 0\nSTART ACTION start_two2 - END ACTION end_two2 <= -2\nSTART ACTION start_two2 - START PLAN <= 7\nEND ACTION end_two2 - START ACTION start_one5 <= 0\nEND ACTION end_two2 - START ACTION start_two2 <= 2\nEND ACTION end_two2 - END ACTION end_nine <= 0\nEND ACTION end_two2 - START PLAN <= 9\nSTART ACTION start_one4 - START PLAN <= 8\nSTART ACTION start_one4 - END ACTION end_one4 <= -1\nSTART ACTION start_one4 - END ACTION end_two2 <= 0\nSTART ACTION start_one4 - END ACTION end_nine <= 0\nSTART ACTION start_one4 - END PLAN <= 0\nEND ACTION end_one4 - START ACTION start_one4 <= 1\nEND ACTION end_one4 - END ACTION end_nine <= 0\nEND ACTION end_one4 - END ACTION end_two2 <= 0\nEND ACTION end_one4 - START PLAN <= 9\nSTART ACTION start_one5 - END ACTION end_nine <= 0\nSTART ACTION start_one5 - END ACTION end_one5 <= -1\nSTART ACTION start_one5 - START PLAN <= 9\nEND ACTION end_one5 - START ACTION start_one1 <= 0\nEND ACTION end_one5 - START ACTION start_one5 <= 1\nEND ACTION end_one5 - START PLAN <= 10\nSTART ACTION start_one1 - START ACTION start_two1 <= 0\nSTART ACTION start_one1 - END ACTION end_one1 <= -1\nSTART ACTION start_one1 - START PLAN <= 10\nEND ACTION end_one1 - START ACTION start_one2 <= 0\nEND ACTION end_one1 - START ACTION start_one1 <= 1\nEND ACTION end_one1 - END ACTION end_two1 <= 0\nEND ACTION end_one1 - END ACTION end_four1 <= 0\nEND ACTION end_one1 - START PLAN <= 11\nSTART ACTION start_two1 - START ACTION start_four1 <= 0\nSTART ACTION start_two1 - END ACTION end_one1 <= 0\nSTART ACTION start_two1 - END ACTION end_two1 <= -2\nSTART ACTION start_two1 - START PLAN <= 10\nEND ACTION end_two1 - START ACTION start_two1 <= 2\nEND ACTION end_two1 - END ACTION end_four1 <= 0\nEND ACTION end_two1 - END ACTION end_one2 <= 0\nEND ACTION end_two1 - START PLAN <= 12\nSTART ACTION start_four1 - END ACTION end_one1 <= 0\nSTART ACTION start_four1 - END ACTION end_two1 <= 0\nSTART ACTION start_four1 - END ACTION end_four1 <= -4\nSTART ACTION start_four1 - START PLAN <= 10\nEND ACTION end_four1 - START ACTION start_four1 <= 4\nEND ACTION end_four1 - END ACTION end_two2 <= 0\nEND ACTION end_four1 - END ACTION end_one4 <= 0\nEND ACTION end_four1 - START PLAN <= 14\nSTART ACTION start_one2 - END ACTION end_two1 <= 0\nSTART ACTION start_one2 - END ACTION end_four1 <= 0\nSTART ACTION start_one2 - END ACTION end_one2 <= -1\nSTART ACTION start_one2 - START PLAN <= 11\nEND ACTION end_one2 - START ACTION start_one3 <= 0\nEND ACTION end_one2 - START ACTION start_one2 <= 1\nEND ACTION end_one2 - END ACTION end_four1 <= 0\nEND ACTION end_one2 - START PLAN <= 12\nSTART ACTION start_one3 - START ACTION start_two2 <= 0\nSTART ACTION start_one3 - END ACTION end_four1 <= 0\nSTART ACTION start_one3 - END ACTION end_one3 <= -1\nSTART ACTION start_one3 - START PLAN <= 13\nEND ACTION end_one3 - START ACTION start_one4 <= 0\nEND ACTION end_one3 - START ACTION start_one3 <= 1\nEND ACTION end_one3 - END ACTION end_four1 <= 0\nEND ACTION end_one3 - END ACTION end_two2 <= 0\nEND ACTION end_one3 - START PLAN <= 14\nSTART ACTION start_two2 - END ACTION end_four1 <= 0\nSTART ACTION start_two2 - END ACTION end_one3 <= 0\nSTART ACTION start_two2 - END ACTION end_two2 <= -2\nSTART ACTION start_two2 - START PLAN <= 13\nEND ACTION end_two2 - START ACTION start_two2 <= 2\nEND ACTION end_two2 - END ACTION end_one4 <= 0\nEND ACTION end_two2 - START PLAN <= 15\nSTART ACTION start_one4 - END ACTION end_four1 <= 0\nSTART ACTION start_one4 - END ACTION end_two2 <= 0\nSTART ACTION start_one4 - END ACTION end_one4 <= -1\nSTART ACTION start_one4 - START PLAN <= 14\nEND ACTION end_one4 - START PLAN <= 15\nEND ACTION end_one4 - END PLAN <= 0\nEND ACTION end_one4 - START ACTION start_one4 <= 1"
+  },
+  "reason": "goal_reached",
+  "finished_at": "2026-10-27T08:33:39.186775+09:00"
+}

@@ -1,0 +1,110 @@
+{
+  "name": "grounder_instance-19_prob_conc_10",
+  "events": 28,
+  "initial_true": [],
+  "goals": [
+    "got(a)",
+    "got(b)",
+    "got(c)",
+    "got(d)"
+  ],
+  "deadline": 15,
+  "initial_stn": "END PLAN - START PLAN <= 15\nSTART PLAN - END PLAN <= 0",
+  "log_dir": "/results/19_prob_conc_10/tp_mcts/native/20261027_083427_19_prob_conc_10_a7edc0b0"
+}
+started step 0
+Current state is state: 
+The chosen action is start_garbage4
+The time of the plan so far: 0
+started step 1
+Current state is state: inExecution(start-garbage4) ; 
+The chosen action is start_garbage2
+The time of the plan so far: 0
+started step 2
+Current state is state: inExecution(start-garbage4) ; inExecution(start-garbage2) ; 
+The chosen action is start_eight
+The time of the plan so far: 0
+started step 3
+Current state is state: inExecution(start-eight) ; inExecution(start-garbage4) ; inExecution(start-garbage2) ; 
+The chosen action is start_two
+The time of the plan so far: 0
+started step 4
+Current state is state: inExecution(start-eight) ; inExecution(start-garbage4) ; inExecution(start-two) ; inExecution(start-garbage2) ; 
+The chosen action is start_garbage3
+The time of the plan so far: 0
+started step 5
+Current state is state: inExecution(start-garbage3) ; inExecution(start-eight) ; inExecution(start-garbage4) ; inExecution(start-two) ; inExecution(start-garbage2) ; 
+The chosen action is start_garbage8
+The time of the plan so far: 0
+started step 6
+Current state is state: inExecution(start-garbage3) ; inExecution(start-eight) ; inExecution(start-garbage4) ; inExecution(start-two) ; inExecution(start-garbage8) ; inExecution(start-garbage2) ; 
+The chosen action is start_garbage7
+The time of the plan so far: 0
+started step 7
+Current state is state: inExecution(start-garbage3) ; inExecution(start-eight) ; inExecution(start-garbage4) ; inExecution(start-two) ; inExecution(start-garbage7) ; inExecution(start-garbage8) ; inExecution(start-garbage2) ; 
+The chosen action is end_garbage8
+The time of the plan so far: 1
+started step 8
+Current state is state: inExecution(start-garbage3) ; got(e) ; inExecution(start-eight) ; inExecution(start-garbage4) ; inExecution(start-two) ; inExecution(start-garbage7) ; inExecution(start-garbage2) ; 
+The chosen action is end_garbage7
+The time of the plan so far: 1
+started step 9
+Current state is state: inExecution(start-garbage3) ; got(e) ; inExecution(start-eight) ; inExecution(start-garbage4) ; inExecution(start-two) ; inExecution(start-garbage2) ; 
+The chosen action is start_four
+The time of the plan so far: 1
+started step 10
+Current state is state: inExecution(start-garbage3) ; got(e) ; inExecution(start-eight) ; inExecution(start-garbage4) ; inExecution(start-four) ; inExecution(start-two) ; inExecution(start-garbage2) ; 
+The chosen action is start_one
+The time of the plan so far: 1
+started step 11
+Current state is state: inExecution(start-garbage3) ; got(e) ; inExecution(start-eight) ; inExecution(start-garbage4) ; inExecution(start-four) ; inExecution(start-two) ; inExecution(start-one) ; inExecution(start-garbage2) ; 
+The chosen action is end_garbage2
+The time of the plan so far: 1
+started step 12
+Current state is state: inExecution(start-garbage3) ; inExecution(start-garbage4) ; got(e) ; inExecution(start-eight) ; inExecution(start-four) ; inExecution(start-two) ; inExecution(start-one) ; 
+The chosen action is end_garbage4
+The time of the plan so far: 1
+started step 13
+Current state is state: inExecution(start-garbage3) ; got(e) ; inExecution(start-eight) ; inExecution(start-four) ; inExecution(start-two) ; inExecution(start-one) ; 
+The chosen action is end_garbage3
+The time of the plan so far: 1
+started step 14
+Current state is state: got(e) ; inExecution(start-eight) ; inExecution(start-four) ; inExecution(start-two) ; inExecution(start-one) ; 
+The chosen action is end_one
+The time of the plan so far: 2
+started step 15
+Current state is state: got(e) ; inExecution(start-eight) ; inExecution(start-four) ; inExecution(start-two) ; got(d) ; 
+The chosen action is end_two
+The time of the plan so far: 2
+started step 16
+Current state is state: got(e) ; inExecution(start-eight) ; inExecution(start-four) ; got(c) ; got(d) ; 
+The chosen action is end_four
+The time of the plan so far: 5
+started step 17
+Current state is state: got(e) ; inExecution(start-eight) ; got(c) ; got(d) ; 
+The chosen action is start_four
+The time of the plan so far: 5
+started step 18
+Current state is state: got(e) ; inExecution(start-eight) ; inExecution(start-four) ; got(c) ; got(d) ; 
+The chosen action is end_eight
+The time of the plan so far: 8
+started step 19
+Current state is state: got(e) ; inExecution(start-four) ; got(a) ; got(c) ; got(d) ; 
+The chosen action is end_four
+The time of the plan so far: 9
+started step 20
+Current state is state: got(e) ; got(a) ; got(c) ; got(d) ; 
+The chosen action is start_four
+The time of the plan so far: 9
+started step 21
+Current state is state: got(e) ; inExecution(start-four) ; got(a) ; got(c) ; got(d) ; 
+The chosen action is end_four
+The time of the plan so far: 13
+started step 22
+Current state is state: got(e) ; got(a) ; got(c) ; got(d) ; 
+The chosen action is start_four
+The time of the plan so far: 13
+started step 23
+4
+A valid plan is not found
+{"algorithm": "TP-MCTS-reference", "scenario": "19_prob_conc_10", "seed": 0, "success": false, "time": null, "failure": "reference_plan_finished", "decisions": 24, "interruptions": 0, "search_seconds": 2.423747459999902, "execution_model": "native-STN", "log_dir": "/results/19_prob_conc_10/tp_mcts/native/20261027_083427_19_prob_conc_10_a7edc0b0", "input_sha256": {"domain": "021d9f48bcf33b3c8217e8d2afe93673b7b8f51ad333900e1931641c707bbea4", "problem": "2a97333f58edc4496ba2346bd3e6713b5846aba775168b2029be89d3497eef61", "config": "f8c9347af4f0dd6d3afc6cf2a5e3f6a878bb0334a0bcc33f28e6b56a590c6a73"}, "makespan": null}

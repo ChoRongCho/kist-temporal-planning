@@ -1,0 +1,222 @@
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/share/cmake-3.31/Modules/CMakeDetermineSystem.cmake:205 (message)"
+      - "CMakeLists.txt:12 (project)"
+    message: |
+      The system is: Linux - 7.0.14-linuxkit - aarch64
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/share/cmake-3.31/Modules/CMakeDetermineCXXCompiler.cmake:126 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:12 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler: /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/zig c++
+      Build flags: -target;aarch64-linux-musl
+      Id flags:  
+      
+      The output was:
+      0
+      In file included from /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/musl/crt/rcrt1.c:3:
+      /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/musl/crt/../ldso/dlstart.c:146:20: warning: a function declaration without a prototype is deprecated in all versions of C and is treated as a zero-parameter prototype in C23, conflicting with a subsequent definition [-Wdeprecated-non-prototype]
+        146 |         GETFUNCSYM(&dls2, __dls2, base+dyn[DT_PLTGOT]);
+            |                           ^
+      /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/musl/crt/rcrt1.c:11:13: note: conflicting prototype is here
+         11 | hidden void __dls2(unsigned char *base, size_t *sp)
+            |             ^
+      1 warning generated.
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
+      
+      The CXX compiler identification is Clang, found in:
+        /workspace/code/01_TP_MCTS_CPP/build/portable/CMakeFiles/3.31.6/CompilerIdCXX/a.out
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:74 (try_compile)"
+      - "/workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/share/cmake-3.31/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:12 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "/workspace/code/01_TP_MCTS_CPP/build/portable/CMakeFiles/CMakeScratch/TryCompile-TQUXgo"
+      binary: "/workspace/code/01_TP_MCTS_CPP/build/portable/CMakeFiles/CMakeScratch/TryCompile-TQUXgo"
+    cmakeVariables:
+      CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS: "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS-NOTFOUND"
+      CMAKE_CXX_FLAGS: "-target aarch64-linux-musl"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_CXX_SCAN_FOR_MODULES: "OFF"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_USER_MAKE_RULES_OVERRIDE_CXX: "/workspace/code/01_TP_MCTS_CPP/cmake/zig-overrides.cmake"
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: '/workspace/code/01_TP_MCTS_CPP/build/portable/CMakeFiles/CMakeScratch/TryCompile-TQUXgo'
+        
+        Run Build Command(s): /workspace/asset/cache/tp_mcts_cpp/build-tools/bin/ninja -v cmTC_6ef51
+        [1/2] /workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/bin/cmake -E env ZIG_GLOBAL_CACHE_DIR=/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global ZIG_LOCAL_CACHE_DIR=/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-local /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/zig c++   -target aarch64-linux-musl    -v -MD -MT CMakeFiles/cmTC_6ef51.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_6ef51.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_6ef51.dir/CMakeCXXCompilerABI.cpp.o -c /workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp
+        clang version 18.1.6 (https://github.com/ziglang/zig-bootstrap 98bc6bf4fc4009888d33941daf6b600d20a42a56)
+        Target: aarch64-unknown-linux-musl
+        Thread model: posix
+        InstalledDir: /workspace/code/01_TP_MCTS_CPP/build/portable/CMakeFiles/CMakeScratch/TryCompile-TQUXgo
+         (in-process)
+         "/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/zig" -cc1 -triple aarch64-unknown-linux-musl -emit-obj -mrelax-all -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=non-leaf -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu generic -target-feature +v8a -target-feature +fp-armv8 -target-feature +neon -target-abi aapcs -debug-info-kind=constructor -dwarf-version=4 -debugger-tuning=gdb -gdwarf32 -fdebug-compilation-dir=/workspace/code/01_TP_MCTS_CPP/build/portable/CMakeFiles/CMakeScratch/TryCompile-TQUXgo -v -fcoverage-compilation-dir=/workspace/code/01_TP_MCTS_CPP/build/portable/CMakeFiles/CMakeScratch/TryCompile-TQUXgo -nostdsysteminc -nobuiltininc -resource-dir /workspace/asset/cache/tp_mcts_cpp/build-tools/lib/clang/18 -dependency-file CMakeFiles/cmTC_6ef51.dir/CMakeCXXCompilerABI.cpp.o.d -MT CMakeFiles/cmTC_6ef51.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -isystem /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libcxx/include -isystem /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libcxxabi/include -isystem /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libunwind/include -isystem /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/include -isystem /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/aarch64-linux-musl -isystem /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/generic-musl -isystem /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/aarch64-linux-any -isystem /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/any-linux-any -D _LIBCPP_HAS_MUSL_LIBC -D _LIBCPP_DISABLE_VISIBILITY_ANNOTATIONS -D _LIBCXXABI_DISABLE_VISIBILITY_ANNOTATIONS -D _LIBCPP_HAS_NO_VENDOR_AVAILABILITY_ANNOTATIONS -D _LIBCPP_PSTL_CPU_BACKEND_SERIAL -D _LIBCPP_ABI_VERSION=1 -D _LIBCPP_ABI_NAMESPACE=__1 -D _LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -D _DEBUG -O0 -fdeprecated-macro -ferror-limit 19 -fsanitize=alignment,array-bounds,bool,builtin,enum,float-cast-overflow,integer-divide-by-zero,nonnull-attribute,null,pointer-overflow,return,returns-nonnull-attribute,shift-base,shift-exponent,signed-integer-overflow,unreachable,vla-bound -fsanitize-trap=alignment,array-bounds,bool,builtin,enum,float-cast-overflow,integer-divide-by-zero,nonnull-attribute,null,pointer-overflow,return,returns-nonnull-attribute,shift-base,shift-exponent,signed-integer-overflow,unreachable,vla-bound -fno-sanitize-memory-param-retval -fno-sanitize-address-use-odr-indicator -stack-protector 2 -stack-protector-buffer-size 4 -fno-signed-char -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -fno-spell-checking -target-cpu generic -target-feature -a510 -target-feature -a520 -target-feature -a65 -target-feature -a710 -target-feature -a720 -target-feature -a76 -target-feature -a78 -target-feature -a78c -target-feature -addr-lsl-fast -target-feature -aes -target-feature -aggressive-fma -target-feature -alternate-sextload-cvt-f32-pattern -target-feature -altnzcv -target-feature -alu-lsl-fast -target-feature -am -target-feature -amvs -target-feature -arith-bcc-fusion -target-feature -arith-cbz-fusion -target-feature -ascend-store-address -target-feature -b16b16 -target-feature -balance-fp-ops -target-feature -bf16 -target-feature -brbe -target-feature -bti -target-feature -call-saved-x10 -target-feature -call-saved-x11 -target-feature -call-saved-x12 -target-feature -call-saved-x13 -target-feature -call-saved-x14 -target-feature -call-saved-x15 -target-feature -call-saved-x18 -target-feature -call-saved-x8 -target-feature -call-saved-x9 -target-feature -ccdp -target-feature -ccidx -target-feature -ccpp -target-feature -chk -target-feature -clrbhb -target-feature -cmp-bcc-fusion -target-feature -complxnum -target-feature -CONTEXTIDREL2 -target-feature -cortex-r82 -target-feature -cpa -target-feature -crc -target-feature -crypto -target-feature -cssc -target-feature -d128 -target-feature -disable-latency-sched-heuristic -target-feature -disable-ldp -target-feature -disable-stp -target-feature -dit -target-feature -dotprod -target-feature -ecv -target-feature -el2vmsa -target-feature -el3 -target-feature +enable-select-opt -target-feature +ete -target-feature -exynos-cheap-as-move -target-feature -f32mm -target-feature -f64mm -target-feature -faminmax -target-feature -fgt -target-feature -fix-cortex-a53-835769 -target-feature -flagm -target-feature -fmv -target-feature -force-32bit-jump-tables -target-feature -fp16fml -target-feature -fp8 -target-feature -fp8dot2 -target-feature -fp8dot4 -target-feature -fp8fma -target-feature +fp-armv8 -target-feature -fpmr -target-feature -fptoint -target-feature -fullfp16 -target-feature -fuse-address -target-feature -fuse-addsub-2reg-const1 -target-feature +fuse-adrp-add -target-feature +fuse-aes -target-feature -fuse-arith-logic -target-feature -fuse-crypto-eor -target-feature -fuse-csel -target-feature -fuse-literals -target-feature -gcs -target-feature -harden-sls-blr -target-feature -harden-sls-nocomdat -target-feature -harden-sls-retbr -target-feature -hbc -target-feature -hcx -target-feature -i8mm -target-feature -ite -target-feature -jsconv -target-feature -ldp-aligned-only -target-feature -lor -target-feature -ls64 -target-feature -lse -target-feature -lse128 -target-feature -lse2 -target-feature -lut -target-feature -mec -target-feature -mops -target-feature -mpam -target-feature -mte -target-feature +neon -target-feature -nmi -target-feature -no-bti-at-return-twice -target-feature -no-neg-immediates -target-feature -no-sve-fp-ld1r -target-feature -no-zcz-fp -target-feature -nv -target-feature -outline-atomics -target-feature -pan -target-feature -pan-rwv -target-feature -pauth -target-feature -pauth-lr -target-feature -perfmon -target-feature -predictable-select-expensive -target-feature -predres -target-feature -prfm-slc-target -target-feature -rand -target-feature -ras -target-feature -rasv2 -target-feature -rcpc -target-feature -rcpc3 -target-feature -rcpc-immo -target-feature -rdm -target-feature -reserve-x1 -target-feature -reserve-x10 -target-feature -reserve-x11 -target-feature -reserve-x12 -target-feature -reserve-x13 -target-feature -reserve-x14 -target-feature -reserve-x15 -target-feature -reserve-x18 -target-feature -reserve-x2 -target-feature -reserve-x20 -target-feature -reserve-x21 -target-feature -reserve-x22 -target-feature -reserve-x23 -target-feature -reserve-x24 -target-feature -reserve-x25 -target-feature -reserve-x26 -target-feature -reserve-x27 -target-feature -reserve-x28 -target-feature -reserve-x3 -target-feature -reserve-x30 -target-feature -reserve-x4 -target-feature -reserve-x5 -target-feature -reserve-x6 -target-feature -reserve-x7 -target-feature -reserve-x9 -target-feature -rme -target-feature -sb -target-feature -sel2 -target-feature -sha2 -target-feature -sha3 -target-feature -slow-misaligned-128store -target-feature -slow-paired-128 -target-feature -slow-strqro-store -target-feature -sm4 -target-feature -sme -target-feature -sme2 -target-feature -sme2p1 -target-feature -sme-f16f16 -target-feature -sme-f64f64 -target-feature -sme-f8f16 -target-feature -sme-f8f32 -target-feature -sme-fa64 -target-feature -sme-i16i64 -target-feature -sme-lutv2 -target-feature -spe -target-feature -spe-eef -target-feature -specres2 -target-feature -specrestrict -target-feature -ssbs -target-feature -ssve-fp8dot2 -target-feature -ssve-fp8dot4 -target-feature -ssve-fp8fma -target-feature -store-pair-suppress -target-feature -stp-aligned-only -target-feature -strict-align -target-feature -sve -target-feature -sve2 -target-feature -sve2-aes -target-feature -sve2-bitperm -target-feature -sve2-sha3 -target-feature -sve2-sm4 -target-feature -sve2p1 -target-feature -tagged-globals -target-feature -the -target-feature -tlb-rmi -target-feature -tlbiw -target-feature -tme -target-feature -tpidr-el1 -target-feature -tpidr-el2 -target-feature -tpidr-el3 -target-feature -tpidrro-el0 -target-feature -tracev8.4 -target-feature +trbe -target-feature -uaops -target-feature -use-experimental-zeroing-pseudos -target-feature +use-postra-scheduler -target-feature -use-reciprocal-square-root -target-feature -use-scalar-inc-vl -target-feature -v8.1a -target-feature -v8.2a -target-feature -v8.3a -target-feature -v8.4a -target-feature -v8.5a -target-feature -v8.6a -target-feature -v8.7a -target-feature -v8.8a -target-feature -v8.9a -target-feature -v8a -target-feature -v8r -target-feature -v9.1a -target-feature -v9.2a -target-feature -v9.3a -target-feature -v9.4a -target-feature -v9.5a -target-feature -v9a -target-feature -vh -target-feature -wfxt -target-feature -xs -target-feature -zcm -target-feature -zcz -target-feature -zcz-fp-workaround -target-feature -zcz-gp -target-feature -fmv -faddrsig -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_6ef51.dir/CMakeCXXCompilerABI.cpp.o -x c++ /workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp
+        clang -cc1 version 18.1.6 based upon LLVM 18.1.6 default target aarch64-linux-musl
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libcxx/include
+         /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libcxxabi/include
+         /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libunwind/include
+         /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/include
+         /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/aarch64-linux-musl
+         /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/generic-musl
+         /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/aarch64-linux-any
+         /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/any-linux-any
+        End of search list.
+        [2/2] : && /workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/bin/cmake -E env ZIG_GLOBAL_CACHE_DIR=/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global ZIG_LOCAL_CACHE_DIR=/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-local /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/zig c++ -target aarch64-linux-musl -v CMakeFiles/cmTC_6ef51.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_6ef51   && :
+        ld.lld --error-limit=0 --entry _start -z stack-size=16777216 --image-base=16777216 --eh-frame-hdr -znow -m aarch64linux -static -o cmTC_6ef51 /workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/331d07bd671f4fa46912b2b2d61819fd/crt1.o /workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/c545c32e01084cf24e6ee3b9cf3cbfa1/crti.o CMakeFiles/cmTC_6ef51.dir/CMakeCXXCompilerABI.cpp.o --as-needed /workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/73c374ac7dc874cff3e61348d57fcd0b/libc++abi.a /workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/e0eb5bd933ef09726b25ea757b756830/libc++.a /workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/e04dc6aa0b5db8f7c06b3b5cedeafe5b/libunwind.a /workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/c9f7ca56f6f7edcf475b208ece09b5a9/libc.a /workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/c569698d77fc39a4ed4dd11e806935cd/libcompiler_rt.a /workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/d49fe965a289b229f18e5b9826ae4d4d/crtn.o --allow-shlib-undefined
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:182 (message)"
+      - "/workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/share/cmake-3.31/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:12 (project)"
+    message: |
+      Parsed CXX implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libcxx/include]
+          add: [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libcxxabi/include]
+          add: [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libunwind/include]
+          add: [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/include]
+          add: [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/aarch64-linux-musl]
+          add: [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/generic-musl]
+          add: [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/aarch64-linux-any]
+          add: [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/any-linux-any]
+        end of search list found
+        collapse include dir [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libcxx/include] ==> [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libcxx/include]
+        collapse include dir [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libcxxabi/include] ==> [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libcxxabi/include]
+        collapse include dir [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libunwind/include] ==> [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libunwind/include]
+        collapse include dir [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/include] ==> [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/include]
+        collapse include dir [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/aarch64-linux-musl] ==> [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/aarch64-linux-musl]
+        collapse include dir [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/generic-musl] ==> [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/generic-musl]
+        collapse include dir [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/aarch64-linux-any] ==> [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/aarch64-linux-any]
+        collapse include dir [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/any-linux-any] ==> [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/any-linux-any]
+        implicit include dirs: [/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libcxx/include;/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libcxxabi/include;/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libunwind/include;/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/include;/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/aarch64-linux-musl;/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/generic-musl;/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/aarch64-linux-any;/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/any-linux-any]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:218 (message)"
+      - "/workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/share/cmake-3.31/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:12 (project)"
+    message: |
+      Parsed CXX implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(\\.[a-z]+)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|")?[ 	]*(([^"]*[/\\])?(ld[0-9]*(\\.[a-z]+)?))("|,| |$)]
+        ignore line: [Change Dir: '/workspace/code/01_TP_MCTS_CPP/build/portable/CMakeFiles/CMakeScratch/TryCompile-TQUXgo']
+        ignore line: []
+        ignore line: [Run Build Command(s): /workspace/asset/cache/tp_mcts_cpp/build-tools/bin/ninja -v cmTC_6ef51]
+        ignore line: [[1/2] /workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/bin/cmake -E env ZIG_GLOBAL_CACHE_DIR=/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global ZIG_LOCAL_CACHE_DIR=/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-local /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/zig c++   -target aarch64-linux-musl    -v -MD -MT CMakeFiles/cmTC_6ef51.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_6ef51.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_6ef51.dir/CMakeCXXCompilerABI.cpp.o -c /workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [clang version 18.1.6 (https://github.com/ziglang/zig-bootstrap 98bc6bf4fc4009888d33941daf6b600d20a42a56)]
+        ignore line: [Target: aarch64-unknown-linux-musl]
+        ignore line: [Thread model: posix]
+        ignore line: [InstalledDir: /workspace/code/01_TP_MCTS_CPP/build/portable/CMakeFiles/CMakeScratch/TryCompile-TQUXgo]
+        ignore line: [ (in-process)]
+        ignore line: [ "/workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/zig" -cc1 -triple aarch64-unknown-linux-musl -emit-obj -mrelax-all -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=non-leaf -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu generic -target-feature +v8a -target-feature +fp-armv8 -target-feature +neon -target-abi aapcs -debug-info-kind=constructor -dwarf-version=4 -debugger-tuning=gdb -gdwarf32 -fdebug-compilation-dir=/workspace/code/01_TP_MCTS_CPP/build/portable/CMakeFiles/CMakeScratch/TryCompile-TQUXgo -v -fcoverage-compilation-dir=/workspace/code/01_TP_MCTS_CPP/build/portable/CMakeFiles/CMakeScratch/TryCompile-TQUXgo -nostdsysteminc -nobuiltininc -resource-dir /workspace/asset/cache/tp_mcts_cpp/build-tools/lib/clang/18 -dependency-file CMakeFiles/cmTC_6ef51.dir/CMakeCXXCompilerABI.cpp.o.d -MT CMakeFiles/cmTC_6ef51.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -isystem /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libcxx/include -isystem /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libcxxabi/include -isystem /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libunwind/include -isystem /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/include -isystem /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/aarch64-linux-musl -isystem /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/generic-musl -isystem /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/aarch64-linux-any -isystem /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/any-linux-any -D _LIBCPP_HAS_MUSL_LIBC -D _LIBCPP_DISABLE_VISIBILITY_ANNOTATIONS -D _LIBCXXABI_DISABLE_VISIBILITY_ANNOTATIONS -D _LIBCPP_HAS_NO_VENDOR_AVAILABILITY_ANNOTATIONS -D _LIBCPP_PSTL_CPU_BACKEND_SERIAL -D _LIBCPP_ABI_VERSION=1 -D _LIBCPP_ABI_NAMESPACE=__1 -D _LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG -D _DEBUG -O0 -fdeprecated-macro -ferror-limit 19 -fsanitize=alignment,array-bounds,bool,builtin,enum,float-cast-overflow,integer-divide-by-zero,nonnull-attribute,null,pointer-overflow,return,returns-nonnull-attribute,shift-base,shift-exponent,signed-integer-overflow,unreachable,vla-bound -fsanitize-trap=alignment,array-bounds,bool,builtin,enum,float-cast-overflow,integer-divide-by-zero,nonnull-attribute,null,pointer-overflow,return,returns-nonnull-attribute,shift-base,shift-exponent,signed-integer-overflow,unreachable,vla-bound -fno-sanitize-memory-param-retval -fno-sanitize-address-use-odr-indicator -stack-protector 2 -stack-protector-buffer-size 4 -fno-signed-char -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -fno-spell-checking -target-cpu generic -target-feature -a510 -target-feature -a520 -target-feature -a65 -target-feature -a710 -target-feature -a720 -target-feature -a76 -target-feature -a78 -target-feature -a78c -target-feature -addr-lsl-fast -target-feature -aes -target-feature -aggressive-fma -target-feature -alternate-sextload-cvt-f32-pattern -target-feature -altnzcv -target-feature -alu-lsl-fast -target-feature -am -target-feature -amvs -target-feature -arith-bcc-fusion -target-feature -arith-cbz-fusion -target-feature -ascend-store-address -target-feature -b16b16 -target-feature -balance-fp-ops -target-feature -bf16 -target-feature -brbe -target-feature -bti -target-feature -call-saved-x10 -target-feature -call-saved-x11 -target-feature -call-saved-x12 -target-feature -call-saved-x13 -target-feature -call-saved-x14 -target-feature -call-saved-x15 -target-feature -call-saved-x18 -target-feature -call-saved-x8 -target-feature -call-saved-x9 -target-feature -ccdp -target-feature -ccidx -target-feature -ccpp -target-feature -chk -target-feature -clrbhb -target-feature -cmp-bcc-fusion -target-feature -complxnum -target-feature -CONTEXTIDREL2 -target-feature -cortex-r82 -target-feature -cpa -target-feature -crc -target-feature -crypto -target-feature -cssc -target-feature -d128 -target-feature -disable-latency-sched-heuristic -target-feature -disable-ldp -target-feature -disable-stp -target-feature -dit -target-feature -dotprod -target-feature -ecv -target-feature -el2vmsa -target-feature -el3 -target-feature +enable-select-opt -target-feature +ete -target-feature -exynos-cheap-as-move -target-feature -f32mm -target-feature -f64mm -target-feature -faminmax -target-feature -fgt -target-feature -fix-cortex-a53-835769 -target-feature -flagm -target-feature -fmv -target-feature -force-32bit-jump-tables -target-feature -fp16fml -target-feature -fp8 -target-feature -fp8dot2 -target-feature -fp8dot4 -target-feature -fp8fma -target-feature +fp-armv8 -target-feature -fpmr -target-feature -fptoint -target-feature -fullfp16 -target-feature -fuse-address -target-feature -fuse-addsub-2reg-const1 -target-feature +fuse-adrp-add -target-feature +fuse-aes -target-feature -fuse-arith-logic -target-feature -fuse-crypto-eor -target-feature -fuse-csel -target-feature -fuse-literals -target-feature -gcs -target-feature -harden-sls-blr -target-feature -harden-sls-nocomdat -target-feature -harden-sls-retbr -target-feature -hbc -target-feature -hcx -target-feature -i8mm -target-feature -ite -target-feature -jsconv -target-feature -ldp-aligned-only -target-feature -lor -target-feature -ls64 -target-feature -lse -target-feature -lse128 -target-feature -lse2 -target-feature -lut -target-feature -mec -target-feature -mops -target-feature -mpam -target-feature -mte -target-feature +neon -target-feature -nmi -target-feature -no-bti-at-return-twice -target-feature -no-neg-immediates -target-feature -no-sve-fp-ld1r -target-feature -no-zcz-fp -target-feature -nv -target-feature -outline-atomics -target-feature -pan -target-feature -pan-rwv -target-feature -pauth -target-feature -pauth-lr -target-feature -perfmon -target-feature -predictable-select-expensive -target-feature -predres -target-feature -prfm-slc-target -target-feature -rand -target-feature -ras -target-feature -rasv2 -target-feature -rcpc -target-feature -rcpc3 -target-feature -rcpc-immo -target-feature -rdm -target-feature -reserve-x1 -target-feature -reserve-x10 -target-feature -reserve-x11 -target-feature -reserve-x12 -target-feature -reserve-x13 -target-feature -reserve-x14 -target-feature -reserve-x15 -target-feature -reserve-x18 -target-feature -reserve-x2 -target-feature -reserve-x20 -target-feature -reserve-x21 -target-feature -reserve-x22 -target-feature -reserve-x23 -target-feature -reserve-x24 -target-feature -reserve-x25 -target-feature -reserve-x26 -target-feature -reserve-x27 -target-feature -reserve-x28 -target-feature -reserve-x3 -target-feature -reserve-x30 -target-feature -reserve-x4 -target-feature -reserve-x5 -target-feature -reserve-x6 -target-feature -reserve-x7 -target-feature -reserve-x9 -target-feature -rme -target-feature -sb -target-feature -sel2 -target-feature -sha2 -target-feature -sha3 -target-feature -slow-misaligned-128store -target-feature -slow-paired-128 -target-feature -slow-strqro-store -target-feature -sm4 -target-feature -sme -target-feature -sme2 -target-feature -sme2p1 -target-feature -sme-f16f16 -target-feature -sme-f64f64 -target-feature -sme-f8f16 -target-feature -sme-f8f32 -target-feature -sme-fa64 -target-feature -sme-i16i64 -target-feature -sme-lutv2 -target-feature -spe -target-feature -spe-eef -target-feature -specres2 -target-feature -specrestrict -target-feature -ssbs -target-feature -ssve-fp8dot2 -target-feature -ssve-fp8dot4 -target-feature -ssve-fp8fma -target-feature -store-pair-suppress -target-feature -stp-aligned-only -target-feature -strict-align -target-feature -sve -target-feature -sve2 -target-feature -sve2-aes -target-feature -sve2-bitperm -target-feature -sve2-sha3 -target-feature -sve2-sm4 -target-feature -sve2p1 -target-feature -tagged-globals -target-feature -the -target-feature -tlb-rmi -target-feature -tlbiw -target-feature -tme -target-feature -tpidr-el1 -target-feature -tpidr-el2 -target-feature -tpidr-el3 -target-feature -tpidrro-el0 -target-feature -tracev8.4 -target-feature +trbe -target-feature -uaops -target-feature -use-experimental-zeroing-pseudos -target-feature +use-postra-scheduler -target-feature -use-reciprocal-square-root -target-feature -use-scalar-inc-vl -target-feature -v8.1a -target-feature -v8.2a -target-feature -v8.3a -target-feature -v8.4a -target-feature -v8.5a -target-feature -v8.6a -target-feature -v8.7a -target-feature -v8.8a -target-feature -v8.9a -target-feature -v8a -target-feature -v8r -target-feature -v9.1a -target-feature -v9.2a -target-feature -v9.3a -target-feature -v9.4a -target-feature -v9.5a -target-feature -v9a -target-feature -vh -target-feature -wfxt -target-feature -xs -target-feature -zcm -target-feature -zcz -target-feature -zcz-fp-workaround -target-feature -zcz-gp -target-feature -fmv -faddrsig -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_6ef51.dir/CMakeCXXCompilerABI.cpp.o -x c++ /workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [clang -cc1 version 18.1.6 based upon LLVM 18.1.6 default target aarch64-linux-musl]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libcxx/include]
+        ignore line: [ /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libcxxabi/include]
+        ignore line: [ /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libunwind/include]
+        ignore line: [ /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/include]
+        ignore line: [ /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/aarch64-linux-musl]
+        ignore line: [ /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/generic-musl]
+        ignore line: [ /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/aarch64-linux-any]
+        ignore line: [ /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/lib/libc/include/any-linux-any]
+        ignore line: [End of search list.]
+        ignore line: [[2/2] : && /workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/bin/cmake -E env ZIG_GLOBAL_CACHE_DIR=/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global ZIG_LOCAL_CACHE_DIR=/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-local /workspace/asset/cache/tp_mcts_cpp/build-tools/ziglang/zig c++ -target aarch64-linux-musl -v CMakeFiles/cmTC_6ef51.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_6ef51   && :]
+        link line: [ld.lld --error-limit=0 --entry _start -z stack-size=16777216 --image-base=16777216 --eh-frame-hdr -znow -m aarch64linux -static -o cmTC_6ef51 /workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/331d07bd671f4fa46912b2b2d61819fd/crt1.o /workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/c545c32e01084cf24e6ee3b9cf3cbfa1/crti.o CMakeFiles/cmTC_6ef51.dir/CMakeCXXCompilerABI.cpp.o --as-needed /workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/73c374ac7dc874cff3e61348d57fcd0b/libc++abi.a /workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/e0eb5bd933ef09726b25ea757b756830/libc++.a /workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/e04dc6aa0b5db8f7c06b3b5cedeafe5b/libunwind.a /workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/c9f7ca56f6f7edcf475b208ece09b5a9/libc.a /workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/c569698d77fc39a4ed4dd11e806935cd/libcompiler_rt.a /workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/d49fe965a289b229f18e5b9826ae4d4d/crtn.o --allow-shlib-undefined]
+          arg [ld.lld] ==> ignore
+          arg [--error-limit=0] ==> ignore
+          arg [--entry] ==> ignore
+          arg [_start] ==> ignore
+          arg [-zstack-size=16777216] ==> ignore
+          arg [--image-base=16777216] ==> ignore
+          arg [--eh-frame-hdr] ==> ignore
+          arg [-znow] ==> ignore
+          arg [-m] ==> ignore
+          arg [aarch64linux] ==> ignore
+          arg [-static] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_6ef51] ==> ignore
+          arg [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/331d07bd671f4fa46912b2b2d61819fd/crt1.o] ==> obj [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/331d07bd671f4fa46912b2b2d61819fd/crt1.o]
+          arg [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/c545c32e01084cf24e6ee3b9cf3cbfa1/crti.o] ==> obj [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/c545c32e01084cf24e6ee3b9cf3cbfa1/crti.o]
+          arg [CMakeFiles/cmTC_6ef51.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [--as-needed] ==> ignore
+          arg [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/73c374ac7dc874cff3e61348d57fcd0b/libc++abi.a] ==> lib [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/73c374ac7dc874cff3e61348d57fcd0b/libc++abi.a]
+          arg [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/e0eb5bd933ef09726b25ea757b756830/libc++.a] ==> lib [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/e0eb5bd933ef09726b25ea757b756830/libc++.a]
+          arg [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/e04dc6aa0b5db8f7c06b3b5cedeafe5b/libunwind.a] ==> lib [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/e04dc6aa0b5db8f7c06b3b5cedeafe5b/libunwind.a]
+          arg [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/c9f7ca56f6f7edcf475b208ece09b5a9/libc.a] ==> lib [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/c9f7ca56f6f7edcf475b208ece09b5a9/libc.a]
+          arg [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/c569698d77fc39a4ed4dd11e806935cd/libcompiler_rt.a] ==> lib [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/c569698d77fc39a4ed4dd11e806935cd/libcompiler_rt.a]
+          arg [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/d49fe965a289b229f18e5b9826ae4d4d/crtn.o] ==> obj [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/d49fe965a289b229f18e5b9826ae4d4d/crtn.o]
+          arg [--allow-shlib-undefined] ==> ignore
+        linker tool for 'CXX': ld.lld
+        collapse lib [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/73c374ac7dc874cff3e61348d57fcd0b/libc++abi.a] ==> [/workspace/asset/cache/tp_mcts_cpp/zig-global/o/73c374ac7dc874cff3e61348d57fcd0b/libc++abi.a]
+        collapse lib [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/e0eb5bd933ef09726b25ea757b756830/libc++.a] ==> [/workspace/asset/cache/tp_mcts_cpp/zig-global/o/e0eb5bd933ef09726b25ea757b756830/libc++.a]
+        collapse lib [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/e04dc6aa0b5db8f7c06b3b5cedeafe5b/libunwind.a] ==> [/workspace/asset/cache/tp_mcts_cpp/zig-global/o/e04dc6aa0b5db8f7c06b3b5cedeafe5b/libunwind.a]
+        collapse lib [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/c9f7ca56f6f7edcf475b208ece09b5a9/libc.a] ==> [/workspace/asset/cache/tp_mcts_cpp/zig-global/o/c9f7ca56f6f7edcf475b208ece09b5a9/libc.a]
+        collapse lib [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/c569698d77fc39a4ed4dd11e806935cd/libcompiler_rt.a] ==> [/workspace/asset/cache/tp_mcts_cpp/zig-global/o/c569698d77fc39a4ed4dd11e806935cd/libcompiler_rt.a]
+        collapse obj [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/331d07bd671f4fa46912b2b2d61819fd/crt1.o] ==> [/workspace/asset/cache/tp_mcts_cpp/zig-global/o/331d07bd671f4fa46912b2b2d61819fd/crt1.o]
+        collapse obj [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/c545c32e01084cf24e6ee3b9cf3cbfa1/crti.o] ==> [/workspace/asset/cache/tp_mcts_cpp/zig-global/o/c545c32e01084cf24e6ee3b9cf3cbfa1/crti.o]
+        collapse obj [/workspace/code/01_TP_MCTS_CPP/cmake/../../../asset/cache/tp_mcts_cpp/zig-global/o/d49fe965a289b229f18e5b9826ae4d4d/crtn.o] ==> [/workspace/asset/cache/tp_mcts_cpp/zig-global/o/d49fe965a289b229f18e5b9826ae4d4d/crtn.o]
+        implicit libs: [/workspace/asset/cache/tp_mcts_cpp/zig-global/o/73c374ac7dc874cff3e61348d57fcd0b/libc++abi.a;/workspace/asset/cache/tp_mcts_cpp/zig-global/o/e0eb5bd933ef09726b25ea757b756830/libc++.a;/workspace/asset/cache/tp_mcts_cpp/zig-global/o/e04dc6aa0b5db8f7c06b3b5cedeafe5b/libunwind.a;/workspace/asset/cache/tp_mcts_cpp/zig-global/o/c9f7ca56f6f7edcf475b208ece09b5a9/libc.a;/workspace/asset/cache/tp_mcts_cpp/zig-global/o/c569698d77fc39a4ed4dd11e806935cd/libcompiler_rt.a]
+        implicit objs: [/workspace/asset/cache/tp_mcts_cpp/zig-global/o/331d07bd671f4fa46912b2b2d61819fd/crt1.o;/workspace/asset/cache/tp_mcts_cpp/zig-global/o/c545c32e01084cf24e6ee3b9cf3cbfa1/crti.o;/workspace/asset/cache/tp_mcts_cpp/zig-global/o/d49fe965a289b229f18e5b9826ae4d4d/crtn.o]
+        implicit dirs: []
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/share/cmake-3.31/Modules/Internal/CMakeDetermineLinkerId.cmake:40 (message)"
+      - "/workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:255 (cmake_determine_linker_id)"
+      - "/workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/share/cmake-3.31/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:12 (project)"
+    message: |
+      Running the CXX compiler's linker: "ld.lld" "-v"
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/share/cmake-3.31/Modules/Internal/CMakeDetermineLinkerId.cmake:40 (message)"
+      - "/workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:255 (cmake_determine_linker_id)"
+      - "/workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/share/cmake-3.31/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:12 (project)"
+    message: |
+      Running the CXX compiler's linker: "ld.lld" "-V"
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/share/cmake-3.31/Modules/Internal/CMakeDetermineLinkerId.cmake:40 (message)"
+      - "/workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:255 (cmake_determine_linker_id)"
+      - "/workspace/asset/cache/tp_mcts_cpp/build-tools/cmake/data/share/cmake-3.31/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:12 (project)"
+    message: |
+      Running the CXX compiler's linker: "ld.lld" "--version"
+      
+...

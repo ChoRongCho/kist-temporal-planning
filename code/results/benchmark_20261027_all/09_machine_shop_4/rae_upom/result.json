@@ -1,0 +1,1455 @@
+{
+  "algorithm": "RAE-UPOM-temporal-adaptation",
+  "scenario": "instance-09_machine_shop_4",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "904730b1c6dc6a03705b215f4ed0ae96f96aebe75442a0fd1dea20a2fd1f972c",
+    "problem": "d944eca827db95d7e3ae930dc128b34ca4ea0b7cd5bff6c2f2b5c976fcc752fa",
+    "config": "ded284a9ae4119f60e596fdc2b04cd11af14ffb7d509d88b3906cd6764f9aebe"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": false,
+  "time": 27.0,
+  "failure": "goal_deadline:smooth x2",
+  "goals": [
+    {
+      "name": "free m0",
+      "conditions": [
+        [
+          "free m0",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "free m1",
+      "conditions": [
+        [
+          "free m1",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "free m2",
+      "conditions": [
+        [
+          "free m2",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "free m3",
+      "conditions": [
+        [
+          "free m3",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "painted x1",
+      "conditions": [
+        [
+          "painted x1",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "painted x3",
+      "conditions": [
+        [
+          "painted x3",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "polished x1",
+      "conditions": [
+        [
+          "polished x1",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "polished x3",
+      "conditions": [
+        [
+          "polished x3",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "shaped x0",
+      "conditions": [
+        [
+          "shaped x0",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "shaped x2",
+      "conditions": [
+        [
+          "shaped x2",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "smooth x0",
+      "conditions": [
+        [
+          "smooth x0",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    },
+    {
+      "name": "smooth x2",
+      "conditions": [
+        [
+          "smooth x2",
+          true
+        ]
+      ],
+      "deadline": 27.0
+    }
+  ],
+  "facts": [
+    "at x0 m0",
+    "at x1 m0",
+    "at x2 m2",
+    "at x3 m2",
+    "cangrind m0",
+    "cangrind m2",
+    "canlatroll m0",
+    "canlatroll m2",
+    "canpolpaint m1",
+    "canpolpaint m3",
+    "free m0",
+    "free m1",
+    "free m2",
+    "free m3"
+  ],
+  "decisions": 27,
+  "interruptions": 0,
+  "search_seconds": 0.10443579100001443,
+  "trace": [
+    {
+      "step": 0,
+      "time_before": 0.0,
+      "time_after": 1.0,
+      "choice": "wait",
+      "search_seconds": 0.10194616600000472,
+      "statistics": {
+        "iterations": 128,
+        "refinements": 2,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 159
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 1,
+      "time_before": 1.0,
+      "time_after": 2.0,
+      "choice": "wait",
+      "search_seconds": 0.00012325000000146247,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 2,
+      "time_before": 2.0,
+      "time_after": 3.0,
+      "choice": "wait",
+      "search_seconds": 9.770899998784444e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 3,
+      "time_before": 3.0,
+      "time_after": 4.0,
+      "choice": "wait",
+      "search_seconds": 8.745799999587689e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 4,
+      "time_before": 4.0,
+      "time_after": 5.0,
+      "choice": "wait",
+      "search_seconds": 9.574999995720646e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 5,
+      "time_before": 5.0,
+      "time_after": 6.0,
+      "choice": "wait",
+      "search_seconds": 8.933399999477842e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 6,
+      "time_before": 6.0,
+      "time_after": 7.0,
+      "choice": "wait",
+      "search_seconds": 9.487500000204818e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 7,
+      "time_before": 7.0,
+      "time_after": 8.0,
+      "choice": "wait",
+      "search_seconds": 9.33329999952548e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 8,
+      "time_before": 8.0,
+      "time_after": 9.0,
+      "choice": "wait",
+      "search_seconds": 0.0001014590000067983,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 9,
+      "time_before": 9.0,
+      "time_after": 10.0,
+      "choice": "wait",
+      "search_seconds": 0.00010370799998327129,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 10,
+      "time_before": 10.0,
+      "time_after": 11.0,
+      "choice": "wait",
+      "search_seconds": 8.704200001830031e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 11,
+      "time_before": 11.0,
+      "time_after": 12.0,
+      "choice": "wait",
+      "search_seconds": 8.83750000184591e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 12,
+      "time_before": 12.0,
+      "time_after": 13.0,
+      "choice": "wait",
+      "search_seconds": 8.966600000803737e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 13,
+      "time_before": 13.0,
+      "time_after": 14.0,
+      "choice": "wait",
+      "search_seconds": 0.00010100000002921661,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 14,
+      "time_before": 14.0,
+      "time_after": 15.0,
+      "choice": "wait",
+      "search_seconds": 9.699999998247222e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 15,
+      "time_before": 15.0,
+      "time_after": 16.0,
+      "choice": "wait",
+      "search_seconds": 9.116699999367484e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 16,
+      "time_before": 16.0,
+      "time_after": 17.0,
+      "choice": "wait",
+      "search_seconds": 9.53750000007858e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 17,
+      "time_before": 17.0,
+      "time_after": 18.0,
+      "choice": "wait",
+      "search_seconds": 9.454199999936463e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 18,
+      "time_before": 18.0,
+      "time_after": 19.0,
+      "choice": "wait",
+      "search_seconds": 9.416599999667596e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 19,
+      "time_before": 19.0,
+      "time_after": 20.0,
+      "choice": "wait",
+      "search_seconds": 9.641700000884157e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 20,
+      "time_before": 20.0,
+      "time_after": 21.0,
+      "choice": "wait",
+      "search_seconds": 9.312500003488822e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 21,
+      "time_before": 21.0,
+      "time_after": 22.0,
+      "choice": "wait",
+      "search_seconds": 0.00010441599999921891,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 22,
+      "time_before": 22.0,
+      "time_after": 23.0,
+      "choice": "wait",
+      "search_seconds": 9.524999995846883e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 23,
+      "time_before": 23.0,
+      "time_after": 24.0,
+      "choice": "wait",
+      "search_seconds": 9.395800003630939e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 24,
+      "time_before": 24.0,
+      "time_after": 25.0,
+      "choice": "wait",
+      "search_seconds": 9.420800000725649e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 25,
+      "time_before": 25.0,
+      "time_after": 26.0,
+      "choice": "wait",
+      "search_seconds": 9.279200003220467e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 26,
+      "time_before": 26.0,
+      "time_after": 27.0,
+      "choice": "wait",
+      "search_seconds": 9.424999996099359e-05,
+      "statistics": {
+        "iterations": 0,
+        "refinements": 0,
+        "retries": 0,
+        "last_method": "auto:goal:painted x1:spraypaint_x1_m0",
+        "method_contexts": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "at x0 m0",
+        "at x1 m0",
+        "at x2 m2",
+        "at x3 m2",
+        "cangrind m0",
+        "cangrind m2",
+        "canlatroll m0",
+        "canlatroll m2",
+        "canpolpaint m1",
+        "canpolpaint m3",
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3"
+      ],
+      "running": [],
+      "goals": [
+        "free m0",
+        "free m1",
+        "free m2",
+        "free m3",
+        "painted x1",
+        "painted x3",
+        "polished x1",
+        "polished x3",
+        "shaped x0",
+        "shaped x2",
+        "smooth x0",
+        "smooth x2"
+      ],
+      "failure": "goal_deadline:smooth x2"
+    }
+  ]
+}

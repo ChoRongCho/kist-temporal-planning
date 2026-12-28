@@ -1,0 +1,115 @@
+{
+  "backend": "C++ reference TP-MCTS: snap actions, STN, PTRPG, root-interval",
+  "observability": "full",
+  "unexpected_events": false,
+  "durations": "fixed",
+  "settings": {
+    "benchmarks": [
+      "01_tomato_fo",
+      "02_butler_fo"
+    ],
+    "instances": [
+      "p1"
+    ],
+    "search_time": 0.2,
+    "search_iterations": 0,
+    "search_depth": 30,
+    "decision_limit": 5,
+    "cpu_cores": 2,
+    "memory_gb": 12,
+    "time_limit": 20.0,
+    "max_steps": 200,
+    "seed": 0,
+    "results_dir": "code/results/tp_mcts_cpp_check_20261111_76u3lsqh/fo"
+  },
+  "runs": [
+    {
+      "benchmark": "01_tomato_fo",
+      "instance": "p1",
+      "status": "episode_time_limit",
+      "returncode": 2,
+      "elapsed_seconds": 22.79217967599999,
+      "decisions": 96,
+      "max_decision_seconds": 0.2449843759999908,
+      "makespan": null,
+      "output": "code/results/tp_mcts_cpp_check_20261111_76u3lsqh/fo/fo_online_5cdpuw_f/01_tomato_fo/p1",
+      "command": [
+        "/usr/local/bin/python3",
+        "-B",
+        "/workspace/code/01_TP_MCTS_CPP/main.py",
+        "--online",
+        "--domain",
+        "/workspace/code/data/benchmarks/01_tomato_fo/domain.pddl",
+        "--problem",
+        "/workspace/code/data/benchmarks/01_tomato_fo/instance/p1.pddl",
+        "--output",
+        "/workspace/code/results/tp_mcts_cpp_check_20261111_76u3lsqh/fo/fo_online_5cdpuw_f/01_tomato_fo/p1",
+        "--search-time",
+        "0.2",
+        "--search-depth",
+        "30",
+        "--decision-limit",
+        "5",
+        "--cpu-cores",
+        "2",
+        "--memory-gb",
+        "12",
+        "--time-limit",
+        "20.0",
+        "--max-steps",
+        "200",
+        "--seed",
+        "0"
+      ],
+      "source_sha256": {
+        "code/data/benchmarks/01_tomato_fo/domain.pddl": "92dcad0cfb2e774112e05b9ebb6a73fd48ac2d95d0a10962e9ac04d7e04cd640",
+        "code/data/benchmarks/01_tomato_fo/instance/p1.pddl": "92bcca2097c8aa8498125528e87571802a40e056767700e863a3cbbb8b92d50f"
+      },
+      "reason": "Episode wall-time budget exhausted"
+    },
+    {
+      "benchmark": "02_butler_fo",
+      "instance": "p1",
+      "status": "episode_time_limit",
+      "returncode": 2,
+      "elapsed_seconds": 20.97359676000002,
+      "decisions": 92,
+      "max_decision_seconds": 0.22641212499996755,
+      "makespan": null,
+      "output": "code/results/tp_mcts_cpp_check_20261111_76u3lsqh/fo/fo_online_5cdpuw_f/02_butler_fo/p1",
+      "command": [
+        "/usr/local/bin/python3",
+        "-B",
+        "/workspace/code/01_TP_MCTS_CPP/main.py",
+        "--online",
+        "--domain",
+        "/workspace/code/data/benchmarks/02_butler_fo/domain.pddl",
+        "--problem",
+        "/workspace/code/data/benchmarks/02_butler_fo/instance/p1.pddl",
+        "--output",
+        "/workspace/code/results/tp_mcts_cpp_check_20261111_76u3lsqh/fo/fo_online_5cdpuw_f/02_butler_fo/p1",
+        "--search-time",
+        "0.2",
+        "--search-depth",
+        "30",
+        "--decision-limit",
+        "5",
+        "--cpu-cores",
+        "2",
+        "--memory-gb",
+        "12",
+        "--time-limit",
+        "20.0",
+        "--max-steps",
+        "200",
+        "--seed",
+        "0"
+      ],
+      "source_sha256": {
+        "code/data/benchmarks/02_butler_fo/domain.pddl": "2cbeaf74c22f4a88a9c6c1be4e710eea6b9060b98e37c736cab925e27fd5e3c3",
+        "code/data/benchmarks/02_butler_fo/instance/p1.pddl": "2d066eaf0bba5cd069160cc94641e6b9da2ff411cbf07ecdb93128bde4d0535f"
+      },
+      "reason": "Episode wall-time budget exhausted"
+    }
+  ]
+}

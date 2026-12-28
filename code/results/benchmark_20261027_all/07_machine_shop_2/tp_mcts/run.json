@@ -1,0 +1,52 @@
+{
+  "instance": "07_machine_shop_2",
+  "baseline": "tp_mcts",
+  "wall_seconds": 3.5404533770000057,
+  "returncode": 0,
+  "input_sha256_expected": {
+    "domain": "904730b1c6dc6a03705b215f4ed0ae96f96aebe75442a0fd1dea20a2fd1f972c",
+    "problem": "d7813f8f92533020a6d0fbaddaa8164cd3cafe80cab413e40c07749166f397c0",
+    "config": "b8c30cad8412d898d4f8a8711a941768c69428b0dcd811d24c71a615a53d0820"
+  },
+  "command": [
+    "/usr/local/bin/python3",
+    "-u",
+    "/code/benchmark_domains.py",
+    "--worker",
+    "tp_mcts",
+    "--instance",
+    "07_machine_shop_2",
+    "--run-dir",
+    "/results/07_machine_shop_2/tp_mcts",
+    "--search-time",
+    "0.1",
+    "--iterations",
+    "200",
+    "--depth",
+    "30",
+    "--max-decisions",
+    "200",
+    "--run-timeout",
+    "20.0",
+    "--seed",
+    "0"
+  ],
+  "algorithm": "TP-MCTS-reference",
+  "scenario": "07_machine_shop_2",
+  "seed": 0,
+  "success": true,
+  "time": 25,
+  "failure": "",
+  "decisions": 30,
+  "interruptions": 0,
+  "search_seconds": 3.059021584999954,
+  "execution_model": "native-STN",
+  "log_dir": "/results/07_machine_shop_2/tp_mcts/native/20261027_083158_07_machine_shop_2_6e94348a",
+  "input_sha256": {
+    "domain": "904730b1c6dc6a03705b215f4ed0ae96f96aebe75442a0fd1dea20a2fd1f972c",
+    "problem": "d7813f8f92533020a6d0fbaddaa8164cd3cafe80cab413e40c07749166f397c0",
+    "config": "b8c30cad8412d898d4f8a8711a941768c69428b0dcd811d24c71a615a53d0820"
+  },
+  "input_hash_verified": true,
+  "status": "success"
+}

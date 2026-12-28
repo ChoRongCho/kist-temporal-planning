@@ -1,0 +1,311 @@
+{
+  "backend": "native C++ TP-MCTS C_MCTS",
+  "input_format": "tp-mcts-extensions-2",
+  "execution_semantics": "upstream: goal may terminate with active actions; no final retiming",
+  "objective": "goal reachability within model deadline; no optimality claim",
+  "events": [
+    {
+      "action": "start_four",
+      "kind": "InstantaneousStartAction",
+      "native_time": 0,
+      "terminal": false,
+      "active": 1
+    },
+    {
+      "action": "start_eight",
+      "kind": "InstantaneousStartAction",
+      "native_time": 0,
+      "terminal": false,
+      "active": 2
+    },
+    {
+      "action": "end_four",
+      "kind": "InstantaneousEndAction",
+      "native_time": 4,
+      "terminal": false,
+      "active": 1
+    },
+    {
+      "action": "start_garbage0",
+      "kind": "InstantaneousStartAction",
+      "native_time": 4,
+      "terminal": false,
+      "active": 2
+    },
+    {
+      "action": "start_two",
+      "kind": "InstantaneousStartAction",
+      "native_time": 4,
+      "terminal": false,
+      "active": 3
+    },
+    {
+      "action": "end_garbage0",
+      "kind": "InstantaneousEndAction",
+      "native_time": 5,
+      "terminal": false,
+      "active": 2
+    },
+    {
+      "action": "end_two",
+      "kind": "InstantaneousEndAction",
+      "native_time": 6,
+      "terminal": false,
+      "active": 1
+    },
+    {
+      "action": "start_one",
+      "kind": "InstantaneousStartAction",
+      "native_time": 7,
+      "terminal": false,
+      "active": 2
+    },
+    {
+      "action": "end_eight",
+      "kind": "InstantaneousEndAction",
+      "native_time": 8,
+      "terminal": false,
+      "active": 1
+    },
+    {
+      "action": "end_one",
+      "kind": "InstantaneousEndAction",
+      "native_time": 8,
+      "terminal": false,
+      "active": 0
+    },
+    {
+      "action": "start_one",
+      "kind": "InstantaneousStartAction",
+      "native_time": 8,
+      "terminal": false,
+      "active": 1
+    },
+    {
+      "action": "end_one",
+      "kind": "InstantaneousEndAction",
+      "native_time": 9,
+      "terminal": false,
+      "active": 0
+    },
+    {
+      "action": "start_one",
+      "kind": "InstantaneousStartAction",
+      "native_time": 9,
+      "terminal": false,
+      "active": 1
+    },
+    {
+      "action": "end_one",
+      "kind": "InstantaneousEndAction",
+      "native_time": 10,
+      "terminal": false,
+      "active": 0
+    },
+    {
+      "action": "start_one",
+      "kind": "InstantaneousStartAction",
+      "native_time": 10,
+      "terminal": false,
+      "active": 1
+    },
+    {
+      "action": "end_one",
+      "kind": "InstantaneousEndAction",
+      "native_time": 11,
+      "terminal": true,
+      "active": 0
+    }
+  ],
+  "decisions": [
+    {
+      "action": 2,
+      "iterations": 8,
+      "root_visits": 8,
+      "decision_s": 0.000528208,
+      "state_nodes": 9,
+      "heuristic_evaluations": 8
+    },
+    {
+      "action": 0,
+      "iterations": 8,
+      "root_visits": 8,
+      "decision_s": 0.000260708,
+      "state_nodes": 9,
+      "heuristic_evaluations": 8
+    },
+    {
+      "action": 3,
+      "iterations": 8,
+      "root_visits": 8,
+      "decision_s": 0.000409583,
+      "state_nodes": 9,
+      "heuristic_evaluations": 8
+    },
+    {
+      "action": 8,
+      "iterations": 8,
+      "root_visits": 8,
+      "decision_s": 0.000376458,
+      "state_nodes": 9,
+      "heuristic_evaluations": 8
+    },
+    {
+      "action": 4,
+      "iterations": 8,
+      "root_visits": 8,
+      "decision_s": 0.000329083,
+      "state_nodes": 9,
+      "heuristic_evaluations": 8
+    },
+    {
+      "action": 9,
+      "iterations": 8,
+      "root_visits": 8,
+      "decision_s": 0.000406917,
+      "state_nodes": 9,
+      "heuristic_evaluations": 8
+    },
+    {
+      "action": 5,
+      "iterations": 8,
+      "root_visits": 8,
+      "decision_s": 0.000143791,
+      "state_nodes": 9,
+      "heuristic_evaluations": 8
+    },
+    {
+      "action": 6,
+      "iterations": 8,
+      "root_visits": 8,
+      "decision_s": 0.000115042,
+      "state_nodes": 9,
+      "heuristic_evaluations": 8
+    },
+    {
+      "action": 1,
+      "iterations": 8,
+      "root_visits": 8,
+      "decision_s": 0.000108708,
+      "state_nodes": 8,
+      "heuristic_evaluations": 7
+    },
+    {
+      "action": 7,
+      "iterations": 8,
+      "root_visits": 8,
+      "decision_s": 5.6542e-05,
+      "state_nodes": 5,
+      "heuristic_evaluations": 4
+    },
+    {
+      "action": 6,
+      "iterations": 8,
+      "root_visits": 8,
+      "decision_s": 9e-05,
+      "state_nodes": 5,
+      "heuristic_evaluations": 4
+    },
+    {
+      "action": 7,
+      "iterations": 8,
+      "root_visits": 8,
+      "decision_s": 9.5583e-05,
+      "state_nodes": 4,
+      "heuristic_evaluations": 3
+    },
+    {
+      "action": 6,
+      "iterations": 8,
+      "root_visits": 8,
+      "decision_s": 0.000126875,
+      "state_nodes": 6,
+      "heuristic_evaluations": 5
+    },
+    {
+      "action": 7,
+      "iterations": 8,
+      "root_visits": 8,
+      "decision_s": 8.6917e-05,
+      "state_nodes": 4,
+      "heuristic_evaluations": 3
+    },
+    {
+      "action": 6,
+      "iterations": 8,
+      "root_visits": 8,
+      "decision_s": 0.000140125,
+      "state_nodes": 6,
+      "heuristic_evaluations": 5
+    },
+    {
+      "action": 7,
+      "iterations": 8,
+      "root_visits": 8,
+      "decision_s": 0.00017875,
+      "state_nodes": 7,
+      "heuristic_evaluations": 6
+    }
+  ],
+  "settings": {
+    "problem": "/workspace/code/data/paper/16_prob_conc_7/problem.pddl",
+    "domain": "/workspace/code/data/paper/16_prob_conc_7/domain.pddl",
+    "config": "/workspace/code/data/paper/16_prob_conc_7/config.json",
+    "deadline": 15,
+    "search_time": 1,
+    "search_depth": 30,
+    "selection_type": "rootInterval",
+    "backend": "cpp",
+    "search_iterations": 8,
+    "trace_search": false,
+    "exploration_constant": 10,
+    "seed": 0,
+    "max_steps": 200,
+    "time_limit": 60,
+    "max_groundings": 200000,
+    "check_input": false,
+    "online": false,
+    "experimental_online": false,
+    "decision_limit": 5,
+    "memory_gb": 12,
+    "cpu_cores": 2,
+    "output": "code/results/tp_mcts_pddl_check_20261111/prob_conc"
+  },
+  "source_sha256": {
+    "/workspace/code/data/paper/16_prob_conc_7/domain.pddl": "7c8f67b906458e97e4a2b97223ae1b8c3b515c7399d52ab4a0f67d76d57196d6",
+    "/workspace/code/data/paper/16_prob_conc_7/problem.pddl": "596f1e909bff2343e5607ccbf6e739cc6d7fc6d3e38c3358518cd8acab1e7ebd",
+    "/workspace/code/data/paper/16_prob_conc_7/config.json": "8e5b077c6bed48f0dc0c678ef9d25270552ce4947a6603a0a6a212be871f4f9d"
+  },
+  "domain": "prob_conc",
+  "problem": "instance-16_prob_conc_7",
+  "ground_actions": 11,
+  "ground_propositions": 5,
+  "compiled_actions": 22,
+  "probability_groups": 3,
+  "instantaneous_actions": 0,
+  "native_build": {
+    "binary": "/workspace/code/01_TP_MCTS_CPP/build/portable/tp_mcts",
+    "binary_sha256": "8bf3d1aa3f390940f4f457f74f2222c6e8a99802d8d9eaf007d0394091d7da56",
+    "protocol": "TPMCTS_PROCESS1",
+    "execution": "persistent subprocess"
+  },
+  "preparation_s": 0.45896158399999987,
+  "status": "solved",
+  "final_state": {
+    "state": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "terminal": true,
+    "active": 0,
+    "end_time": 11,
+    "mdp_legal": []
+  },
+  "makespan": 11,
+  "solver_s": 0.004705334000000061,
+  "total_iterations": 128,
+  "elapsed_wall_clock_s": 0.476473959
+}

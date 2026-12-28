@@ -1,0 +1,113 @@
+{
+  "implementation": "independent paper-based prototype, not author TraCE",
+  "status": "solved",
+  "validation": {
+    "status": "all_policy_leaves_replayed",
+    "leaves": 2,
+    "worst_makespan": 33.002,
+    "concurrent_actions_present": true,
+    "ongoing_actions_at_branch_points": 1,
+    "checks": [
+      "all outcome edges",
+      "identical committed pre-observation segment",
+      "unknown is neither true nor false knowledge",
+      "start/end conditions",
+      "over-all invariants at happenings",
+      "durations",
+      "original absolute TILs",
+      "all final goals"
+    ],
+    "limitations": [
+      "custom replay, not VAL certification",
+      "no general PDDL no-moving-target/numeric interference certification",
+      "unobserved worlds represented symbolically; no explicit world enumeration"
+    ]
+  },
+  "input_repairs": [],
+  "wall_seconds": 0.407488,
+  "calls": [
+    {
+      "call": 0,
+      "base_time": 0,
+      "active_actions": 0,
+      "assumptions": [
+        0
+      ],
+      "command": [
+        "/workspace/planners/optic-cplex",
+        "-N",
+        "/workspace/code/results/trace/20261111_dual/serving_1/call_00000/domain.pddl",
+        "/workspace/code/results/trace/20261111_dual/serving_1/call_00000/problem.pddl"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.11657,
+      "status": "solved",
+      "action_count": 5
+    },
+    {
+      "call": 1,
+      "base_time": 0,
+      "active_actions": 0,
+      "assumptions": [
+        1
+      ],
+      "command": [
+        "/workspace/planners/optic-cplex",
+        "-N",
+        "/workspace/code/results/trace/20261111_dual/serving_1/call_00001/domain.pddl",
+        "/workspace/code/results/trace/20261111_dual/serving_1/call_00001/problem.pddl"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.101711,
+      "status": "solved",
+      "action_count": 4
+    },
+    {
+      "call": 2,
+      "base_time": 3.002,
+      "active_actions": 1,
+      "assumptions": [
+        0
+      ],
+      "command": [
+        "/workspace/planners/optic-cplex",
+        "-N",
+        "/workspace/code/results/trace/20261111_dual/serving_1/call_00002/domain.pddl",
+        "/workspace/code/results/trace/20261111_dual/serving_1/call_00002/problem.pddl"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.09033,
+      "status": "solved",
+      "action_count": 1
+    },
+    {
+      "call": 3,
+      "base_time": 3.002,
+      "active_actions": 1,
+      "assumptions": [
+        1
+      ],
+      "command": [
+        "/workspace/planners/optic-cplex",
+        "-N",
+        "/workspace/code/results/trace/20261111_dual/serving_1/call_00003/domain.pddl",
+        "/workspace/code/results/trace/20261111_dual/serving_1/call_00003/problem.pddl"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.090619,
+      "status": "solved",
+      "action_count": 1
+    }
+  ],
+  "policy_nodes": 3,
+  "input_sha256": {
+    "/workspace/code/results/trace/20261111_dual/inputs/serving_1/domain.pddl": "efaafb36a95424b2a63b94faa949946b09f6febdd37a060c4931b36c3af8a8c0",
+    "/workspace/code/results/trace/20261111_dual/inputs/serving_1/problem.pddl": "23b55ac04166788535ff9cb2ef1f57909cefc0677230865fac6aea0088c67236",
+    "/workspace/code/results/trace/20261111_dual/inputs/serving_1/knowledge.pddl": "74e5e4bf8ed2f28d814f6dd7630197ca02d5504ba7fb135c33fcc3991127d9df"
+  },
+  "limits": {
+    "total_seconds": 30.0,
+    "call_seconds": 10,
+    "nodes": 4096
+  }
+}

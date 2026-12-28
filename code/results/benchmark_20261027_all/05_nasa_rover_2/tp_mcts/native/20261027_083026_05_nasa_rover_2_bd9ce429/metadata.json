@@ -1,0 +1,593 @@
+{
+  "schema_version": 1,
+  "run_id": "20261027_083026_05_nasa_rover_2_bd9ce429",
+  "timezone": "Asia/Seoul",
+  "started_at": "2026-10-27T08:30:26.824380+09:00",
+  "cli": {
+    "domain": "/code/data/paper/05_nasa_rover_2/domain.pddl",
+    "problem": "/code/data/paper/05_nasa_rover_2/problem.pddl",
+    "config": "/code/data/paper/05_nasa_rover_2/config.json",
+    "instance": "paper/05_nasa_rover_2",
+    "output": "/results/05_nasa_rover_2/tp_mcts/result.json",
+    "solve": true,
+    "search_time": 0.1,
+    "search_depth": 30,
+    "exploration_constant": null,
+    "selection_type": "rootInterval",
+    "seed": 0,
+    "log_dir": "/results/05_nasa_rover_2/tp_mcts/native"
+  },
+  "command": [
+    "/code/01_TP_MCTS/main.py",
+    "--instance",
+    "paper/05_nasa_rover_2",
+    "--seed",
+    "0",
+    "--search-time",
+    "0.1",
+    "--output",
+    "/results/05_nasa_rover_2/tp_mcts/result.json",
+    "--solve",
+    "--search-depth",
+    "30",
+    "--log-dir",
+    "/results/05_nasa_rover_2/tp_mcts/native"
+  ],
+  "working_directory": "/code",
+  "mode": "solve",
+  "runtime": {
+    "python": "3.10.22 (main, Oct  6 2026, 02:10:18) [GCC 12.2.0]",
+    "python_executable": "/usr/local/bin/python3",
+    "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.36",
+    "machine": "aarch64",
+    "cpu_count": 14,
+    "dependencies": {
+      "numpy": "1.26.4",
+      "networkx": "2.8.8",
+      "dill": "0.3.8"
+    },
+    "python_hash_seed": "0",
+    "code": {
+      "git_revision": null,
+      "git_dirty": null,
+      "sha256": {
+        "main.py": "bfa0dbcb1b14b1035dbdc931ebdb46ee815bda58835a6c9ac89e0b32288ee612",
+        "requirements.txt": "92c3fce79e1f68ac26147896c0428ac521c9b509f53da59329a749eb255bd19b",
+        "vendor/source_sha256.json": "0d9506af5d97f96bf7ab8d5cb369bdbfe2774dbc802732670fbed50efb3b9e7c",
+        "scripts/__init__.py": "11c1a03bb88ebfe780ab08fc33fc975750db7c389fc7779ce2d702996f3425f2",
+        "scripts/_bootstrap.py": "16a4d256f5676e2be58808088a623499c2be7ed951ae9b61290e44216e347229",
+        "scripts/execution/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "scripts/execution/environment.py": "6d49b648a82e2a38b6d7c9df22a5fe20afbedffe3a19bf395c4487e45dbe56ba",
+        "scripts/execution/planner.py": "82a20926c6d9693dab52820013c8c339f7e5d5ab7250eeb1341f6b5ffa27c8e6",
+        "scripts/execution/recorder.py": "97e80e97849255ebe0ab99095ed07c3a6af1b6da3cb1a8f8b72815c55fcb13af",
+        "scripts/input/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "scripts/input/builder.py": "c2c225318498e4d8c200c6c48e8b8113ff44b4a2e542d33a61e2a82e11d630fd",
+        "scripts/input/config.py": "6a1f2c4a0be9f5f9f45c17ababa74491cb19c0bd1c1fc8af1f601153d2c83c2c",
+        "scripts/input/loader.py": "5e6ff25d9f53686ca19397087af56ffd59e2fe5135fc0daaf1f0eba8e953fe85",
+        "scripts/input/pddl.py": "df23c94494ce1eb1333dc63bbb69de8b8146d311f984122559f498f06ac93e25",
+        "scripts/model/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "scripts/model/action.py": "ebbf93d7a9f736a816bc72c0ab309fe5deac8780257cd65e28707ad0962c1288",
+        "scripts/model/compiler.py": "396af8d2d615c967e01f1d8059cf747d9ff0eb3a8cf08423287b8d5412365fdc",
+        "scripts/model/mdp.py": "cf94f7fc9c119171bfe6993d432d7d6c72a631477fec4e4b4b2ed6ea1214bb2f",
+        "scripts/model/state.py": "c508116ecfdd44a99e9359c3af1fbf0e7176c8671ac432960d18b53c9cea2feb",
+        "scripts/search/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "scripts/search/backup.py": "855eaa3ad420620b994f1ae961886268d03cdb843948cbcc8f69a1c13a0df080",
+        "scripts/search/intervals.py": "85d21ccbd3688d71a7d76fa088a7f3a890e09a3060467889895cd0256f2247e8",
+        "scripts/search/mcts.py": "b84d09d4b90649921621c35355baaa3b824b2292d82299ec693992521afeea43",
+        "scripts/search/node.py": "b68b5c65c1b37e981b9e2b696ddc5214369bbe1e17134e5c048a4289c580f49a",
+        "scripts/search/ptrpg.py": "82dcf0ce0943d8430dd97d18796b595f5d33880991467abde6d720bd28d3176f",
+        "scripts/search/reporting.py": "12d325449e229a63db40d1611b7ea4b9b8ba15fe41a4e97515ff75a4b98a56d1",
+        "scripts/search/statistics.py": "9eab4328cafc76b7a5aed76181e11c1df3ef840fbc9738d24f3ce971891efbe1",
+        "scripts/temporal/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "scripts/temporal/constraints.py": "f38e52c1ac9ba854018069d272cd1ab79628243b91222af627e3c90e9f0e1fff",
+        "scripts/temporal/inspection.py": "3762e3f01d3c0aa570804b329e356da173263e50f0e47dbd1c43bb83d1291d47",
+        "scripts/temporal/stn.py": "2d0a2108e4cde01d19efe5a4e7992549351c40a74b11ac861db572be6a87c29d",
+        "scripts/tools/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "scripts/tools/export_instances.py": "3f147aba7ca674419ac9ac998aeb9d7ff24cf977e411fed14577f54ca8e88615",
+        "scripts/tools/paper_instances.py": "f511987dc67901598f2718b5d51a5b63dd8d6070379a777c5b97d3054fd114ec",
+        "scripts/tools/verify_instances.py": "70c24ca97dbae156e1938f5d53a777eb82ada9110ec3c936732f58420c8c7687"
+      }
+    }
+  },
+  "inputs": {
+    "domain": {
+      "source": "/code/data/paper/05_nasa_rover_2/domain.pddl",
+      "snapshot": "inputs/domain.pddl",
+      "sha256": "28717ace1f1741349a4b104d5951ae4189bf0a669f82c11316e1c143384f9895"
+    },
+    "problem": {
+      "source": "/code/data/paper/05_nasa_rover_2/problem.pddl",
+      "snapshot": "inputs/problem.pddl",
+      "sha256": "733138140b8b3d6628fb607e8d6d662f347b6179cf1b31bc352c43bab68c6be1"
+    },
+    "config": {
+      "source": "/code/data/paper/05_nasa_rover_2/config.json",
+      "snapshot": "inputs/config.json",
+      "sha256": "04daaa27c187387c87189350a3eebf61b1e798086439d884eb8430080971587d"
+    }
+  },
+  "backend": "reference",
+  "data_root": "/code/data",
+  "problem": {
+    "name": "grounder_instance-05_nasa_rover_2",
+    "events": 124,
+    "initial_true": [
+      "free_c(c0)",
+      "free_c(c1)",
+      "free_h(h0)",
+      "free_h(h1)",
+      "free_h(h2)",
+      "free_h(h3)",
+      "free_s(s0)",
+      "free_s(s1)",
+      "free_s(s2)",
+      "free_s(s3)",
+      "good(h0)",
+      "good(h2)",
+      "hand_of(h0, r0)",
+      "hand_of(h1, r0)",
+      "hand_of(h2, r1)",
+      "hand_of(h3, r1)",
+      "on_board(c0, r0)",
+      "on_board(c1, r1)",
+      "store_of(s0, r0)",
+      "store_of(s1, r0)",
+      "store_of(s2, r1)",
+      "store_of(s3, r1)"
+    ],
+    "goals": [
+      "communicated_image_data(o0)",
+      "communicated_image_data(o1)",
+      "communicated_rock_data(x0)",
+      "communicated_rock_data(x1)",
+      "communicated_rock_data(x2)",
+      "communicated_rock_data(x3)"
+    ],
+    "deadline": 35,
+    "initial_stn": "END PLAN - START PLAN <= 35\nSTART PLAN - END PLAN <= 0"
+  },
+  "planner": {
+    "selection_type": "rootInterval",
+    "search_time_seconds": 0.1,
+    "search_depth": 30,
+    "exploration_constant": 10,
+    "k": 10,
+    "discount_factor": 0.95,
+    "numpy_seed": 0,
+    "python_random_seed": 0
+  },
+  "reference_searches": [
+    {
+      "decision_seconds": 0.10287799999998981,
+      "event": "start_turn_on_dropping_s3"
+    },
+    {
+      "decision_seconds": 0.10015687499999615,
+      "event": "start_calibrate_c1_o1"
+    },
+    {
+      "decision_seconds": 0.11080566699999395,
+      "event": "start_calibrate_c0_o0"
+    },
+    {
+      "decision_seconds": 0.11370854199999769,
+      "event": "start_turn_on_good_hand_h0_x0"
+    },
+    {
+      "decision_seconds": 0.10109154200000603,
+      "event": "start_turn_on_dropping_s0"
+    },
+    {
+      "decision_seconds": 0.1056006249999939,
+      "event": "start_turn_on_good_hand_h2_x2"
+    },
+    {
+      "decision_seconds": 0.10152416699999378,
+      "event": "end_turn_on_dropping_s3"
+    },
+    {
+      "decision_seconds": 0.10904620800000941,
+      "event": "start_drop_s3"
+    },
+    {
+      "decision_seconds": 0.10770337499999982,
+      "event": "end_turn_on_good_hand_h2_x2"
+    },
+    {
+      "decision_seconds": 0.1127781250000055,
+      "event": "end_turn_on_dropping_s0"
+    },
+    {
+      "decision_seconds": 0.11507537499998932,
+      "event": "start_turn_on_dropping_s2"
+    },
+    {
+      "decision_seconds": 0.11338820800000349,
+      "event": "turn_on_hand_h1_x0"
+    },
+    {
+      "decision_seconds": 0.11700141699999733,
+      "event": "start_turn_on_dropping_s1"
+    },
+    {
+      "decision_seconds": 0.10946545899999194,
+      "event": "turn_on_hand_h1_x1"
+    },
+    {
+      "decision_seconds": 0.11561916700000552,
+      "event": "end_turn_on_good_hand_h0_x0"
+    },
+    {
+      "decision_seconds": 0.12078862500000298,
+      "event": "end_turn_on_dropping_s2"
+    },
+    {
+      "decision_seconds": 0.11202191699999275,
+      "event": "turn_on_hand_h3_x2"
+    },
+    {
+      "decision_seconds": 0.11496862500000304,
+      "event": "turn_on_hand_h3_x3"
+    },
+    {
+      "decision_seconds": 0.10988708399999325,
+      "event": "start_drop_s2"
+    },
+    {
+      "decision_seconds": 0.11505920800000524,
+      "event": "end_turn_on_dropping_s1"
+    },
+    {
+      "decision_seconds": 0.11411924999998746,
+      "event": "start_drop_s1"
+    },
+    {
+      "decision_seconds": 0.11515508300000477,
+      "event": "end_calibrate_c1_o1"
+    },
+    {
+      "decision_seconds": 0.10793537499999672,
+      "event": "end_calibrate_c0_o0"
+    },
+    {
+      "decision_seconds": 0.11950820799999917,
+      "event": "start_take_image_r1_o1_c1"
+    },
+    {
+      "decision_seconds": 0.10579370800000731,
+      "event": "start_drop_s0"
+    },
+    {
+      "decision_seconds": 0.10077608299999952,
+      "event": "end_drop_s3"
+    },
+    {
+      "decision_seconds": 0.11325245799999095,
+      "event": "end_drop_s2"
+    },
+    {
+      "decision_seconds": 0.11038304199999516,
+      "event": "end_drop_s1"
+    },
+    {
+      "decision_seconds": 0.11538066700001082,
+      "event": "start_sample_rock_r0_s1_x1_h1"
+    },
+    {
+      "decision_seconds": 0.10179091700000242,
+      "event": "start_sample_rock_good_r1_s2_x2_h2"
+    },
+    {
+      "decision_seconds": 0.10229691700000387,
+      "event": "start_take_image_r0_o0_c0"
+    },
+    {
+      "decision_seconds": 0.11955191600000603,
+      "event": "start_turn_on_dropping_s3"
+    },
+    {
+      "decision_seconds": 0.10100737499999468,
+      "event": "end_drop_s0"
+    },
+    {
+      "decision_seconds": 0.11312724999999091,
+      "event": "start_sample_rock_good_r0_s0_x0_h0"
+    },
+    {
+      "decision_seconds": 0.10501120799999342,
+      "event": "end_turn_on_dropping_s3"
+    },
+    {
+      "decision_seconds": 0.1169735830000036,
+      "event": "start_drop_s3"
+    },
+    {
+      "decision_seconds": 0.11596862500000782,
+      "event": "end_drop_s3"
+    },
+    {
+      "decision_seconds": 0.11667366599999696,
+      "event": "end_sample_rock_good_r1_s2_x2_h2"
+    },
+    {
+      "decision_seconds": 0.11037249999999688,
+      "event": "start_turn_on_dropping_s2"
+    },
+    {
+      "decision_seconds": 0.10215579200000491,
+      "event": "end_take_image_r1_o1_c1"
+    },
+    {
+      "decision_seconds": 0.10802354199999797,
+      "event": "start_calibrate_c1_o1"
+    },
+    {
+      "decision_seconds": 0.10855687499999078,
+      "event": "start_turn_on_dropping_s3"
+    },
+    {
+      "decision_seconds": 0.10775637499999391,
+      "event": "end_turn_on_dropping_s2"
+    },
+    {
+      "decision_seconds": 0.11389549999999815,
+      "event": "start_drop_s2"
+    },
+    {
+      "decision_seconds": 0.11949920900001132,
+      "event": "start_communicate_rock_data_r1_x2"
+    },
+    {
+      "decision_seconds": 0.10650479199999552,
+      "event": "start_communicate_image_data_r1_o1"
+    },
+    {
+      "decision_seconds": 0.11235895800000151,
+      "event": "start_turn_on_good_hand_h2_x3"
+    },
+    {
+      "decision_seconds": 0.11834108300000423,
+      "event": "end_turn_on_dropping_s3"
+    },
+    {
+      "decision_seconds": 0.10860941600000729,
+      "event": "end_take_image_r0_o0_c0"
+    },
+    {
+      "decision_seconds": 0.10864558299999771,
+      "event": "start_calibrate_c0_o0"
+    },
+    {
+      "decision_seconds": 0.10831020800000601,
+      "event": "start_communicate_image_data_r0_o0"
+    },
+    {
+      "decision_seconds": 0.11028395900000021,
+      "event": "end_turn_on_good_hand_h2_x3"
+    },
+    {
+      "decision_seconds": 0.10971983299999977,
+      "event": "start_drop_s3"
+    },
+    {
+      "decision_seconds": 0.10971633399999803,
+      "event": "end_sample_rock_good_r0_s0_x0_h0"
+    },
+    {
+      "decision_seconds": 0.10647033299999009,
+      "event": "start_turn_on_dropping_s0"
+    },
+    {
+      "decision_seconds": 0.10193062500000849,
+      "event": "start_turn_on_good_hand_h0_x0"
+    },
+    {
+      "decision_seconds": 0.10310970900000882,
+      "event": "end_turn_on_dropping_s0"
+    },
+    {
+      "decision_seconds": 0.1169640410000028,
+      "event": "start_communicate_rock_data_r0_x0"
+    },
+    {
+      "decision_seconds": 0.12010091700000203,
+      "event": "start_drop_s0"
+    },
+    {
+      "decision_seconds": 0.10525437499998702,
+      "event": "end_turn_on_good_hand_h0_x0"
+    },
+    {
+      "decision_seconds": 0.12194308399999443,
+      "event": "end_communicate_rock_data_r1_x2"
+    },
+    {
+      "decision_seconds": 0.12254412500000456,
+      "event": "end_communicate_image_data_r1_o1"
+    },
+    {
+      "decision_seconds": 0.12339812499999425,
+      "event": "start_communicate_rock_data_r1_x2"
+    },
+    {
+      "decision_seconds": 0.12731924999999933,
+      "event": "end_communicate_image_data_r0_o0"
+    },
+    {
+      "decision_seconds": 0.12616366700000015,
+      "event": "start_communicate_image_data_r0_o0"
+    },
+    {
+      "decision_seconds": 0.11924445799999717,
+      "event": "end_calibrate_c1_o1"
+    },
+    {
+      "decision_seconds": 0.11888791699999501,
+      "event": "end_drop_s2"
+    },
+    {
+      "decision_seconds": 0.1046110839999983,
+      "event": "start_sample_rock_good_r1_s2_x3_h2"
+    },
+    {
+      "decision_seconds": 0.10340750000000298,
+      "event": "end_calibrate_c0_o0"
+    },
+    {
+      "decision_seconds": 0.11387891700000807,
+      "event": "end_communicate_rock_data_r1_x2"
+    },
+    {
+      "decision_seconds": 0.11857162499998708,
+      "event": "end_communicate_rock_data_r0_x0"
+    },
+    {
+      "decision_seconds": 0.1193574580000103,
+      "event": "start_communicate_rock_data_r1_x2"
+    },
+    {
+      "decision_seconds": 0.10156783300000427,
+      "event": "end_drop_s3"
+    },
+    {
+      "decision_seconds": 0.11324104099999488,
+      "event": "start_turn_on_dropping_s3"
+    },
+    {
+      "decision_seconds": 0.10357987500000831,
+      "event": "end_communicate_image_data_r0_o0"
+    },
+    {
+      "decision_seconds": 0.11318700000001058,
+      "event": "end_sample_rock_r0_s1_x1_h1"
+    },
+    {
+      "decision_seconds": 0.11608766700000217,
+      "event": "start_communicate_rock_data_r0_x1"
+    },
+    {
+      "decision_seconds": 0.10149149999999452,
+      "event": "turn_on_hand_h1_x0"
+    },
+    {
+      "decision_seconds": 0.11815766600000188,
+      "event": "end_turn_on_dropping_s3"
+    },
+    {
+      "decision_seconds": 0.12180579200000352,
+      "event": "start_turn_on_dropping_s1"
+    },
+    {
+      "decision_seconds": 0.10469279199999448,
+      "event": "turn_on_hand_h1_x0"
+    },
+    {
+      "decision_seconds": 0.10355433300000527,
+      "event": "start_drop_s3"
+    },
+    {
+      "decision_seconds": 0.10033420899999612,
+      "event": "end_drop_s0"
+    },
+    {
+      "decision_seconds": 0.11628591699999902,
+      "event": "start_sample_rock_r0_s0_x0_h1"
+    },
+    {
+      "decision_seconds": 0.11514925000000176,
+      "event": "end_communicate_rock_data_r1_x2"
+    },
+    {
+      "decision_seconds": 0.1134469160000009,
+      "event": "start_communicate_rock_data_r1_x2"
+    },
+    {
+      "decision_seconds": 0.11156283299999359,
+      "event": "end_turn_on_dropping_s1"
+    },
+    {
+      "decision_seconds": 0.11072850000000756,
+      "event": "start_drop_s1"
+    },
+    {
+      "decision_seconds": 0.10526025000000061,
+      "event": "end_communicate_rock_data_r0_x1"
+    },
+    {
+      "decision_seconds": 0.11571195800000567,
+      "event": "start_communicate_rock_data_r0_x1"
+    },
+    {
+      "decision_seconds": 0.10351574999999968,
+      "event": "end_drop_s3"
+    },
+    {
+      "decision_seconds": 0.10374658300000306,
+      "event": "end_communicate_rock_data_r0_x1"
+    },
+    {
+      "decision_seconds": 0.11141495800001167,
+      "event": "end_communicate_rock_data_r1_x2"
+    },
+    {
+      "decision_seconds": 0.10446491699998717,
+      "event": "start_turn_on_dropping_s3"
+    },
+    {
+      "decision_seconds": 0.10436099999999726,
+      "event": "end_sample_rock_good_r1_s2_x3_h2"
+    },
+    {
+      "decision_seconds": 0.10695641599998851,
+      "event": "start_communicate_rock_data_r1_x3"
+    },
+    {
+      "decision_seconds": 0.10387337499999205,
+      "event": "start_turn_on_good_hand_h2_x2"
+    },
+    {
+      "decision_seconds": 0.10957341600000348,
+      "event": "start_turn_on_dropping_s2"
+    },
+    {
+      "decision_seconds": 0.11520112499999868,
+      "event": "end_turn_on_dropping_s2"
+    },
+    {
+      "decision_seconds": 0.10364337400000068,
+      "event": "end_drop_s1"
+    },
+    {
+      "decision_seconds": 0.11157870799999614,
+      "event": "end_turn_on_good_hand_h2_x2"
+    },
+    {
+      "decision_seconds": 0.10307412500000623,
+      "event": "start_turn_on_dropping_s1"
+    },
+    {
+      "decision_seconds": 0.11135570900000857,
+      "event": "end_turn_on_dropping_s3"
+    },
+    {
+      "decision_seconds": 0.10124895799999933,
+      "event": "end_communicate_rock_data_r1_x3"
+    },
+    {
+      "decision_seconds": 0.11304604199999346,
+      "event": "start_drop_s2"
+    },
+    {
+      "decision_seconds": 0.11936866700000337,
+      "event": "start_communicate_rock_data_r1_x3"
+    },
+    {
+      "decision_seconds": 0.10828012499999318,
+      "event": "end_turn_on_dropping_s1"
+    },
+    {
+      "decision_seconds": 0.10017483299999697,
+      "event": "end_communicate_rock_data_r1_x3"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "time": 0,
+  "observation_time": 3.002,
+  "group": 0,
+  "segment": [
+    {
+      "name": "setup",
+      "args": [],
+      "start": 0.0,
+      "end": 1.0,
+      "duration": 1.0,
+      "group": null,
+      "outcome": null
+    },
+    {
+      "name": "cook",
+      "args": [],
+      "start": 1.001,
+      "end": 31.001,
+      "duration": 30.0,
+      "group": null,
+      "outcome": null
+    },
+    {
+      "name": "inspect",
+      "args": [
+        "r0"
+      ],
+      "start": 1.002,
+      "end": 3.002,
+      "duration": 2.0,
+      "group": 0,
+      "outcome": 0
+    }
+  ],
+  "children": {
+    "0": {
+      "time": 3.002,
+      "goal": true,
+      "segment": [
+        {
+          "name": "clean",
+          "args": [
+            "r0"
+          ],
+          "start": 27.001,
+          "end": 31.001,
+          "duration": 4.0,
+          "group": null,
+          "outcome": null
+        },
+        {
+          "name": "serve",
+          "args": [],
+          "start": 31.002,
+          "end": 33.002,
+          "duration": 2.0,
+          "group": null,
+          "outcome": null
+        }
+      ],
+      "children": {}
+    },
+    "1": {
+      "time": 3.002,
+      "goal": true,
+      "segment": [
+        {
+          "name": "serve",
+          "args": [],
+          "start": 31.002,
+          "end": 33.002,
+          "duration": 2.0,
+          "group": null,
+          "outcome": null
+        }
+      ],
+      "children": {}
+    }
+  }
+}

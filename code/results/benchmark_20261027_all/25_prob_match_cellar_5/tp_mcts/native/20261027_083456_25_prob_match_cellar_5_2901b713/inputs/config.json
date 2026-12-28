@@ -1,0 +1,1187 @@
+{
+  "format": "tp-mcts-extensions-2",
+  "deadline": 10,
+  "experiment": {
+    "search_times": [
+      1,
+      10
+    ],
+    "search_depth": 30,
+    "runs": 100,
+    "exploration_constant": 10
+  },
+  "groundings": [
+    {
+      "action": "light_match",
+      "arguments": [
+        "m0"
+      ],
+      "name": "light_match_m0"
+    },
+    {
+      "action": "light_match",
+      "arguments": [
+        "m1"
+      ],
+      "name": "light_match_m1"
+    },
+    {
+      "action": "light_match",
+      "arguments": [
+        "m2"
+      ],
+      "name": "light_match_m2"
+    },
+    {
+      "action": "light_match",
+      "arguments": [
+        "m3"
+      ],
+      "name": "light_match_m3"
+    },
+    {
+      "action": "light_match",
+      "arguments": [
+        "m4"
+      ],
+      "name": "light_match_m4"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m0",
+        "f0"
+      ],
+      "name": "mend_fuse_m0_f0"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m0",
+        "f1"
+      ],
+      "name": "mend_fuse_m0_f1"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m0",
+        "f2"
+      ],
+      "name": "mend_fuse_m0_f2"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m0",
+        "f3"
+      ],
+      "name": "mend_fuse_m0_f3"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m0",
+        "f4"
+      ],
+      "name": "mend_fuse_m0_f4"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m1",
+        "f0"
+      ],
+      "name": "mend_fuse_m1_f0"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m1",
+        "f1"
+      ],
+      "name": "mend_fuse_m1_f1"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m1",
+        "f2"
+      ],
+      "name": "mend_fuse_m1_f2"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m1",
+        "f3"
+      ],
+      "name": "mend_fuse_m1_f3"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m1",
+        "f4"
+      ],
+      "name": "mend_fuse_m1_f4"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m2",
+        "f0"
+      ],
+      "name": "mend_fuse_m2_f0"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m2",
+        "f1"
+      ],
+      "name": "mend_fuse_m2_f1"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m2",
+        "f2"
+      ],
+      "name": "mend_fuse_m2_f2"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m2",
+        "f3"
+      ],
+      "name": "mend_fuse_m2_f3"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m2",
+        "f4"
+      ],
+      "name": "mend_fuse_m2_f4"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m3",
+        "f0"
+      ],
+      "name": "mend_fuse_m3_f0"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m3",
+        "f1"
+      ],
+      "name": "mend_fuse_m3_f1"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m3",
+        "f2"
+      ],
+      "name": "mend_fuse_m3_f2"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m3",
+        "f3"
+      ],
+      "name": "mend_fuse_m3_f3"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m3",
+        "f4"
+      ],
+      "name": "mend_fuse_m3_f4"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m4",
+        "f0"
+      ],
+      "name": "mend_fuse_m4_f0"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m4",
+        "f1"
+      ],
+      "name": "mend_fuse_m4_f1"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m4",
+        "f2"
+      ],
+      "name": "mend_fuse_m4_f2"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m4",
+        "f3"
+      ],
+      "name": "mend_fuse_m4_f3"
+    },
+    {
+      "action": "mend_fuse",
+      "arguments": [
+        "m4",
+        "f4"
+      ],
+      "name": "mend_fuse_m4_f4"
+    }
+  ],
+  "actions": {
+    "mend_fuse_m0_f0": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f0"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f0"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m0_f1": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f1"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f1"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m0_f2": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f2"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f2"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m0_f3": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f3"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f3"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m0_f4": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f4"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f4"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m1_f0": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f0"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f0"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m1_f1": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f1"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f1"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m1_f2": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f2"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f2"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m1_f3": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f3"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f3"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m1_f4": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f4"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f4"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m2_f0": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f0"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f0"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m2_f1": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f1"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f1"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m2_f2": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f2"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f2"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m2_f3": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f3"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f3"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m2_f4": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f4"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f4"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m3_f0": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f0"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f0"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m3_f1": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f1"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f1"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m3_f2": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f2"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f2"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m3_f3": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f3"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f3"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m3_f4": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f4"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f4"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m4_f0": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f0"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f0"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m4_f1": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f1"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f1"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m4_f2": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f2"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f2"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m4_f3": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f3"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f3"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mend_fuse_m4_f4": {
+      "probabilistic_effects": [
+        {
+          "fluents": [
+            [
+              "mended",
+              "f4"
+            ]
+          ],
+          "cases": [
+            {
+              "when": [],
+              "outcomes": [
+                {
+                  "probability": 0.7,
+                  "effects": [
+                    {
+                      "atom": [
+                        "mended",
+                        "f4"
+                      ],
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "probability": 0.3,
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "symbols": {
+    "types": {
+      "match": "type-match",
+      "fuse": "type-fuse"
+    },
+    "objects": {
+      "m0": "m0",
+      "m1": "m1",
+      "m2": "m2",
+      "m3": "m3",
+      "m4": "m4",
+      "f0": "f0",
+      "f1": "f1",
+      "f2": "f2",
+      "f3": "f3",
+      "f4": "f4"
+    },
+    "fluents": {
+      "unused": "unused",
+      "light": "light",
+      "mended": "mended",
+      "handFree": "handfree"
+    },
+    "templates": {
+      "light_match": "light_match",
+      "mend_fuse": "mend_fuse"
+    },
+    "actions": {
+      "light_match_m0": "light_match_m0",
+      "light_match_m1": "light_match_m1",
+      "light_match_m2": "light_match_m2",
+      "light_match_m3": "light_match_m3",
+      "light_match_m4": "light_match_m4",
+      "mend_fuse_m0_f0": "mend_fuse_m0_f0",
+      "mend_fuse_m0_f1": "mend_fuse_m0_f1",
+      "mend_fuse_m0_f2": "mend_fuse_m0_f2",
+      "mend_fuse_m0_f3": "mend_fuse_m0_f3",
+      "mend_fuse_m0_f4": "mend_fuse_m0_f4",
+      "mend_fuse_m1_f0": "mend_fuse_m1_f0",
+      "mend_fuse_m1_f1": "mend_fuse_m1_f1",
+      "mend_fuse_m1_f2": "mend_fuse_m1_f2",
+      "mend_fuse_m1_f3": "mend_fuse_m1_f3",
+      "mend_fuse_m1_f4": "mend_fuse_m1_f4",
+      "mend_fuse_m2_f0": "mend_fuse_m2_f0",
+      "mend_fuse_m2_f1": "mend_fuse_m2_f1",
+      "mend_fuse_m2_f2": "mend_fuse_m2_f2",
+      "mend_fuse_m2_f3": "mend_fuse_m2_f3",
+      "mend_fuse_m2_f4": "mend_fuse_m2_f4",
+      "mend_fuse_m3_f0": "mend_fuse_m3_f0",
+      "mend_fuse_m3_f1": "mend_fuse_m3_f1",
+      "mend_fuse_m3_f2": "mend_fuse_m3_f2",
+      "mend_fuse_m3_f3": "mend_fuse_m3_f3",
+      "mend_fuse_m3_f4": "mend_fuse_m3_f4",
+      "mend_fuse_m4_f0": "mend_fuse_m4_f0",
+      "mend_fuse_m4_f1": "mend_fuse_m4_f1",
+      "mend_fuse_m4_f2": "mend_fuse_m4_f2",
+      "mend_fuse_m4_f3": "mend_fuse_m4_f3",
+      "mend_fuse_m4_f4": "mend_fuse_m4_f4"
+    }
+  }
+}

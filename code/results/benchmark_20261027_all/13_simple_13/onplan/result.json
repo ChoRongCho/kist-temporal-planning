@@ -1,0 +1,1971 @@
+{
+  "algorithm": "OnPlan-UCT-temporal-adaptation",
+  "scenario": "instance-13_simple_13",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "081bd9d288bdcbcae3ef767eb2476a2ee71d448935f8ef483cd2faa71d4d879e",
+    "problem": "2fac522f225a0f8744331fd937ea5254f9a11e2f9f7df3b5d36fa08a5f5a48c7",
+    "config": "ba12ccfc9db0bcdaf5435170f276c8ea9cd9b674461ffa4014bfce2993fcdc1f"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": true,
+  "time": 4.0,
+  "failure": "",
+  "goals": [
+    {
+      "name": "got obj-0",
+      "conditions": [
+        [
+          "got obj-0",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-1",
+      "conditions": [
+        [
+          "got obj-1",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-10",
+      "conditions": [
+        [
+          "got obj-10",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-11",
+      "conditions": [
+        [
+          "got obj-11",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-12",
+      "conditions": [
+        [
+          "got obj-12",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-2",
+      "conditions": [
+        [
+          "got obj-2",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-3",
+      "conditions": [
+        [
+          "got obj-3",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-4",
+      "conditions": [
+        [
+          "got obj-4",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-5",
+      "conditions": [
+        [
+          "got obj-5",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-6",
+      "conditions": [
+        [
+          "got obj-6",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-7",
+      "conditions": [
+        [
+          "got obj-7",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-8",
+      "conditions": [
+        [
+          "got obj-8",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    },
+    {
+      "name": "got obj-9",
+      "conditions": [
+        [
+          "got obj-9",
+          true
+        ]
+      ],
+      "deadline": 15.0
+    }
+  ],
+  "facts": [
+    "got obj-0",
+    "got obj-1",
+    "got obj-10",
+    "got obj-11",
+    "got obj-12",
+    "got obj-2",
+    "got obj-3",
+    "got obj-4",
+    "got obj-5",
+    "got obj-6",
+    "got obj-7",
+    "got obj-8",
+    "got obj-9"
+  ],
+  "decisions": 17,
+  "interruptions": 0,
+  "search_seconds": 1.2824354170001016,
+  "trace": [
+    {
+      "step": 0,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:action_10",
+      "search_seconds": 0.10054762599997957,
+      "statistics": {
+        "iterations": 93,
+        "root_visits": 93,
+        "values": {
+          "start:action_3": {
+            "visits": 6,
+            "mean": 0.38974358974358975
+          },
+          "start:action_10": {
+            "visits": 8,
+            "mean": 0.6173076923076923
+          },
+          "start:action_1": {
+            "visits": 6,
+            "mean": 0.36410256410256414
+          },
+          "start:action_5": {
+            "visits": 6,
+            "mean": 0.3846153846153846
+          },
+          "start:action_0": {
+            "visits": 6,
+            "mean": 0.39999999999999997
+          },
+          "start:action_9": {
+            "visits": 7,
+            "mean": 0.4769230769230769
+          },
+          "start:action_7": {
+            "visits": 6,
+            "mean": 0.36923076923076925
+          },
+          "start:action_11": {
+            "visits": 8,
+            "mean": 0.5423076923076923
+          },
+          "start:action_4": {
+            "visits": 7,
+            "mean": 0.5626373626373626
+          },
+          "wait": {
+            "visits": 7,
+            "mean": 0.454945054945055
+          },
+          "start:action_12": {
+            "visits": 6,
+            "mean": 0.3897435897435897
+          },
+          "start:action_2": {
+            "visits": 7,
+            "mean": 0.48131868131868133
+          },
+          "start:action_6": {
+            "visits": 6,
+            "mean": 0.38461538461538464
+          },
+          "start:action_8": {
+            "visits": 7,
+            "mean": 0.4769230769230769
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "action_10",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 1,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:action_8",
+      "search_seconds": 0.10027383299996018,
+      "statistics": {
+        "iterations": 95,
+        "root_visits": 95,
+        "values": {
+          "start:action_2": {
+            "visits": 8,
+            "mean": 0.5269230769230768
+          },
+          "start:action_7": {
+            "visits": 6,
+            "mean": 0.3794871794871795
+          },
+          "wait": {
+            "visits": 7,
+            "mean": 0.3912087912087912
+          },
+          "start:action_1": {
+            "visits": 8,
+            "mean": 0.47115384615384615
+          },
+          "start:action_6": {
+            "visits": 7,
+            "mean": 0.3912087912087912
+          },
+          "start:action_3": {
+            "visits": 8,
+            "mean": 0.4596153846153846
+          },
+          "start:action_0": {
+            "visits": 8,
+            "mean": 0.4634615384615384
+          },
+          "start:action_8": {
+            "visits": 9,
+            "mean": 0.5931623931623933
+          },
+          "start:action_12": {
+            "visits": 8,
+            "mean": 0.5423076923076924
+          },
+          "start:action_9": {
+            "visits": 7,
+            "mean": 0.3956043956043956
+          },
+          "start:action_11": {
+            "visits": 6,
+            "mean": 0.3846153846153846
+          },
+          "start:action_5": {
+            "visits": 6,
+            "mean": 0.36923076923076925
+          },
+          "start:action_4": {
+            "visits": 7,
+            "mean": 0.4725274725274725
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "action_10",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_8",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 2,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:action_11",
+      "search_seconds": 0.10027316700001165,
+      "statistics": {
+        "iterations": 94,
+        "root_visits": 94,
+        "values": {
+          "start:action_2": {
+            "visits": 10,
+            "mean": 0.5646153846153845
+          },
+          "start:action_6": {
+            "visits": 7,
+            "mean": 0.39999999999999997
+          },
+          "start:action_1": {
+            "visits": 8,
+            "mean": 0.46730769230769226
+          },
+          "start:action_3": {
+            "visits": 7,
+            "mean": 0.37802197802197807
+          },
+          "start:action_7": {
+            "visits": 7,
+            "mean": 0.38241758241758245
+          },
+          "start:action_5": {
+            "visits": 8,
+            "mean": 0.46730769230769226
+          },
+          "wait": {
+            "visits": 7,
+            "mean": 0.39999999999999997
+          },
+          "start:action_9": {
+            "visits": 8,
+            "mean": 0.4634615384615385
+          },
+          "start:action_11": {
+            "visits": 10,
+            "mean": 0.576923076923077
+          },
+          "start:action_12": {
+            "visits": 7,
+            "mean": 0.3912087912087912
+          },
+          "start:action_0": {
+            "visits": 7,
+            "mean": 0.39999999999999997
+          },
+          "start:action_4": {
+            "visits": 8,
+            "mean": 0.4596153846153846
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "action_10",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_8",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_11",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 3,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:action_5",
+      "search_seconds": 0.10058541700004753,
+      "statistics": {
+        "iterations": 99,
+        "root_visits": 99,
+        "values": {
+          "start:action_3": {
+            "visits": 9,
+            "mean": 0.45982905982905986
+          },
+          "start:action_12": {
+            "visits": 8,
+            "mean": 0.4596153846153846
+          },
+          "start:action_6": {
+            "visits": 9,
+            "mean": 0.5264957264957266
+          },
+          "start:action_7": {
+            "visits": 8,
+            "mean": 0.39615384615384613
+          },
+          "start:action_2": {
+            "visits": 10,
+            "mean": 0.5169230769230769
+          },
+          "start:action_4": {
+            "visits": 9,
+            "mean": 0.5264957264957265
+          },
+          "wait": {
+            "visits": 8,
+            "mean": 0.39615384615384613
+          },
+          "start:action_1": {
+            "visits": 9,
+            "mean": 0.46324786324786316
+          },
+          "start:action_9": {
+            "visits": 10,
+            "mean": 0.5676923076923078
+          },
+          "start:action_0": {
+            "visits": 9,
+            "mean": 0.45982905982905986
+          },
+          "start:action_5": {
+            "visits": 10,
+            "mean": 0.5707692307692307
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "action_10",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_8",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_11",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_5",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 4,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:action_1",
+      "search_seconds": 0.10098433300004217,
+      "statistics": {
+        "iterations": 99,
+        "root_visits": 99,
+        "values": {
+          "start:action_3": {
+            "visits": 11,
+            "mean": 0.5062937062937063
+          },
+          "start:action_0": {
+            "visits": 11,
+            "mean": 0.5062937062937064
+          },
+          "start:action_1": {
+            "visits": 11,
+            "mean": 0.5090909090909091
+          },
+          "wait": {
+            "visits": 8,
+            "mean": 0.3846153846153846
+          },
+          "start:action_9": {
+            "visits": 11,
+            "mean": 0.5090909090909091
+          },
+          "start:action_12": {
+            "visits": 10,
+            "mean": 0.4569230769230769
+          },
+          "start:action_6": {
+            "visits": 8,
+            "mean": 0.3923076923076923
+          },
+          "start:action_7": {
+            "visits": 10,
+            "mean": 0.4600000000000001
+          },
+          "start:action_2": {
+            "visits": 10,
+            "mean": 0.45384615384615384
+          },
+          "start:action_4": {
+            "visits": 9,
+            "mean": 0.38974358974358975
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "action_10",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_8",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_11",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_5",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_1",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 5,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:action_3",
+      "search_seconds": 0.10060779200000525,
+      "statistics": {
+        "iterations": 101,
+        "root_visits": 101,
+        "values": {
+          "wait": {
+            "visits": 11,
+            "mean": 0.4517482517482518
+          },
+          "start:action_9": {
+            "visits": 11,
+            "mean": 0.45454545454545464
+          },
+          "start:action_0": {
+            "visits": 10,
+            "mean": 0.45384615384615384
+          },
+          "start:action_12": {
+            "visits": 9,
+            "mean": 0.39316239316239315
+          },
+          "start:action_3": {
+            "visits": 13,
+            "mean": 0.5384615384615385
+          },
+          "start:action_6": {
+            "visits": 12,
+            "mean": 0.5000000000000001
+          },
+          "start:action_7": {
+            "visits": 11,
+            "mean": 0.497902097902098
+          },
+          "start:action_4": {
+            "visits": 13,
+            "mean": 0.5337278106508876
+          },
+          "start:action_2": {
+            "visits": 11,
+            "mean": 0.45454545454545453
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "action_10",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_8",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_11",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_5",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_1",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_3",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 6,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:action_9",
+      "search_seconds": 0.10009529199999179,
+      "statistics": {
+        "iterations": 108,
+        "root_visits": 108,
+        "values": {
+          "start:action_0": {
+            "visits": 13,
+            "mean": 0.5313609467455621
+          },
+          "start:action_7": {
+            "visits": 15,
+            "mean": 0.5897435897435899
+          },
+          "start:action_2": {
+            "visits": 11,
+            "mean": 0.45454545454545453
+          },
+          "start:action_6": {
+            "visits": 15,
+            "mean": 0.557948717948718
+          },
+          "start:action_12": {
+            "visits": 13,
+            "mean": 0.5360946745562131
+          },
+          "start:action_9": {
+            "visits": 17,
+            "mean": 0.6099547511312219
+          },
+          "start:action_4": {
+            "visits": 14,
+            "mean": 0.5285714285714286
+          },
+          "wait": {
+            "visits": 10,
+            "mean": 0.39076923076923076
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "action_10",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_8",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_11",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_5",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_1",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_3",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_9",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 7,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:action_6",
+      "search_seconds": 0.10044237500000008,
+      "statistics": {
+        "iterations": 111,
+        "root_visits": 111,
+        "values": {
+          "start:action_4": {
+            "visits": 12,
+            "mean": 0.39999999999999997
+          },
+          "start:action_6": {
+            "visits": 20,
+            "mean": 0.6084615384615386
+          },
+          "wait": {
+            "visits": 14,
+            "mean": 0.4813186813186814
+          },
+          "start:action_12": {
+            "visits": 18,
+            "mean": 0.5982905982905984
+          },
+          "start:action_2": {
+            "visits": 14,
+            "mean": 0.4791208791208792
+          },
+          "start:action_0": {
+            "visits": 17,
+            "mean": 0.5728506787330317
+          },
+          "start:action_7": {
+            "visits": 16,
+            "mean": 0.5461538461538462
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "action_10",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_8",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_11",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_5",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_1",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_3",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_9",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_6",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 8,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:action_2",
+      "search_seconds": 0.10099033299997018,
+      "statistics": {
+        "iterations": 109,
+        "root_visits": 109,
+        "values": {
+          "start:action_2": {
+            "visits": 21,
+            "mean": 0.5684981684981687
+          },
+          "start:action_7": {
+            "visits": 17,
+            "mean": 0.47058823529411775
+          },
+          "start:action_4": {
+            "visits": 19,
+            "mean": 0.5263157894736843
+          },
+          "start:action_12": {
+            "visits": 20,
+            "mean": 0.5500000000000002
+          },
+          "start:action_0": {
+            "visits": 15,
+            "mean": 0.44000000000000017
+          },
+          "wait": {
+            "visits": 17,
+            "mean": 0.46877828054298654
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "action_10",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_8",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_11",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_5",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_1",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_3",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_9",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_6",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_2",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 9,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:action_12",
+      "search_seconds": 0.10043283300001349,
+      "statistics": {
+        "iterations": 124,
+        "root_visits": 124,
+        "values": {
+          "start:action_12": {
+            "visits": 34,
+            "mean": 0.6823529411764704
+          },
+          "wait": {
+            "visits": 15,
+            "mean": 0.397948717948718
+          },
+          "start:action_0": {
+            "visits": 26,
+            "mean": 0.6065088757396452
+          },
+          "start:action_4": {
+            "visits": 17,
+            "mean": 0.46877828054298654
+          },
+          "start:action_7": {
+            "visits": 32,
+            "mean": 0.6624999999999999
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "action_10",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_8",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_11",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_5",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_1",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_3",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_9",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_6",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_2",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_12",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 10,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:action_4",
+      "search_seconds": 0.10058037499999273,
+      "statistics": {
+        "iterations": 175,
+        "root_visits": 175,
+        "values": {
+          "start:action_4": {
+            "visits": 55,
+            "mean": 0.7910489510489508
+          },
+          "start:action_7": {
+            "visits": 54,
+            "mean": 0.7888888888888886
+          },
+          "start:action_0": {
+            "visits": 51,
+            "mean": 0.7764705882352939
+          },
+          "wait": {
+            "visits": 15,
+            "mean": 0.4000000000000001
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "action_10",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_8",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_11",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_5",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_1",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_3",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_9",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_6",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_2",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_12",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_4",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 11,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:action_0",
+      "search_seconds": 0.06889129099999991,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:action_7": {
+            "visits": 92,
+            "mean": 0.9282608695652175
+          },
+          "start:action_0": {
+            "visits": 93,
+            "mean": 0.9290322580645162
+          },
+          "wait": {
+            "visits": 15,
+            "mean": 0.4000000000000001
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "action_10",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_8",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_11",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_5",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_1",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_3",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_9",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_6",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_2",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_12",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_4",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_0",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 12,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:action_7",
+      "search_seconds": 0.04374808300002542,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "start:action_7": {
+            "visits": 181,
+            "mean": 1.0
+          },
+          "wait": {
+            "visits": 19,
+            "mean": 0.49473684210526336
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "action_10",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_8",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_11",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_5",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_1",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_3",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_9",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_6",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_2",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_12",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_4",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_0",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_7",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 13,
+      "time_before": 0.0,
+      "time_after": 1.0,
+      "choice": "wait",
+      "search_seconds": 0.021938500000032946,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 200,
+            "mean": 1.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "action_10",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_8",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_11",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_5",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_1",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_3",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_9",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_6",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_2",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_12",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_4",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_0",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_7",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 14,
+      "time_before": 1.0,
+      "time_after": 2.0,
+      "choice": "wait",
+      "search_seconds": 0.018021334000025035,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 200,
+            "mean": 1.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "action_10",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_8",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_11",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_5",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_1",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_3",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_9",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_6",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_2",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_12",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_4",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_0",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_7",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 15,
+      "time_before": 2.0,
+      "time_after": 3.0,
+      "choice": "wait",
+      "search_seconds": 0.015326582999989569,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 200,
+            "mean": 1.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [],
+      "running": [
+        {
+          "action": "action_10",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_8",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_11",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_5",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_1",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_3",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_9",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_6",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_2",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_12",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_4",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_0",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "action_7",
+          "started": 0.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 16,
+      "time_before": 3.0,
+      "time_after": 4.0,
+      "choice": "wait",
+      "search_seconds": 0.00869625000001406,
+      "statistics": {
+        "iterations": 200,
+        "root_visits": 200,
+        "values": {
+          "wait": {
+            "visits": 200,
+            "mean": 1.0
+          }
+        }
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "running": [],
+      "goals": [
+        "got obj-0",
+        "got obj-1",
+        "got obj-10",
+        "got obj-11",
+        "got obj-12",
+        "got obj-2",
+        "got obj-3",
+        "got obj-4",
+        "got obj-5",
+        "got obj-6",
+        "got obj-7",
+        "got obj-8",
+        "got obj-9"
+      ],
+      "failure": ""
+    }
+  ]
+}

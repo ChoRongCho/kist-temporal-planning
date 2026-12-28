@@ -1,0 +1,5 @@
+(define (problem instance-20_hosting_2)
+  (:domain hosting)
+  (:objects b0 - type-broom)
+  (:init )
+  (:goal (and (foodready) (houseclean))))

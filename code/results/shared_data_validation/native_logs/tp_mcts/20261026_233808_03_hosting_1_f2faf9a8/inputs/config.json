@@ -1,0 +1,47 @@
+{
+  "format": "tp-mcts-extensions-2",
+  "deadline": 10,
+  "experiment": {
+    "search_times": [
+      1,
+      10
+    ],
+    "search_depth": 30,
+    "runs": 100,
+    "exploration_constant": 10
+  },
+  "groundings": [
+    {
+      "action": "clean",
+      "arguments": [],
+      "name": "clean"
+    },
+    {
+      "action": "cook",
+      "arguments": [],
+      "name": "cook"
+    }
+  ],
+  "actions": {},
+  "symbols": {
+    "types": {
+      "Broom": "type-broom"
+    },
+    "objects": {
+      "b0": "b0"
+    },
+    "fluents": {
+      "found_broom": "found_broom",
+      "houseClean": "houseclean",
+      "foodReady": "foodready"
+    },
+    "templates": {
+      "clean": "clean",
+      "cook": "cook"
+    },
+    "actions": {
+      "clean": "clean",
+      "cook": "cook"
+    }
+  }
+}

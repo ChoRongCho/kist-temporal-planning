@@ -1,0 +1,1704 @@
+{
+  "algorithm": "HOPS-temporal-adaptation",
+  "scenario": "instance-25_prob_match_cellar_5",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+    "problem": "82c74594e64207b562e0f569e8193ac2cd8de23685f2f08d93870d303e88ade7",
+    "config": "af765510778a47f88ee54c6a5da0fab32e654d8fce66bc4c5af24140c8273fa3"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": false,
+  "time": 5.0,
+  "failure": "invariant_violation:mend_fuse_m1_f4",
+  "goals": [
+    {
+      "name": "mended f0",
+      "conditions": [
+        [
+          "mended f0",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    },
+    {
+      "name": "mended f1",
+      "conditions": [
+        [
+          "mended f1",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    },
+    {
+      "name": "mended f2",
+      "conditions": [
+        [
+          "mended f2",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    },
+    {
+      "name": "mended f3",
+      "conditions": [
+        [
+          "mended f3",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    },
+    {
+      "name": "mended f4",
+      "conditions": [
+        [
+          "mended f4",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    }
+  ],
+  "facts": [
+    "light m4",
+    "mended f0",
+    "mended f1",
+    "mended f2",
+    "mended f3"
+  ],
+  "decisions": 22,
+  "interruptions": 0,
+  "search_seconds": 0.6165564609999024,
+  "trace": [
+    {
+      "step": 0,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:light_match_m0",
+      "search_seconds": 0.10150349999997843,
+      "statistics": {
+        "replans": 1,
+        "expanded": 80,
+        "cache_hit": false,
+        "compiled_groups": 25,
+        "plan_length": 11
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m0",
+        "handfree m1",
+        "handfree m2",
+        "handfree m3",
+        "handfree m4",
+        "light m0",
+        "unused m1",
+        "unused m2",
+        "unused m3",
+        "unused m4"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "mended f4"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 1,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:mend_fuse_m0_f1",
+      "search_seconds": 8.845899998277673e-05,
+      "statistics": {
+        "replans": 1,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m1",
+        "handfree m2",
+        "handfree m3",
+        "handfree m4",
+        "light m0",
+        "unused m1",
+        "unused m2",
+        "unused m3",
+        "unused m4"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f1",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "mended f4"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 2,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:light_match_m1",
+      "search_seconds": 6.94589999739037e-05,
+      "statistics": {
+        "replans": 1,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m1",
+        "handfree m2",
+        "handfree m3",
+        "handfree m4",
+        "light m0",
+        "light m1",
+        "unused m2",
+        "unused m3",
+        "unused m4"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f1",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "mended f4"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 3,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:mend_fuse_m1_f0",
+      "search_seconds": 7.970799998702205e-05,
+      "statistics": {
+        "replans": 1,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m2",
+        "handfree m3",
+        "handfree m4",
+        "light m0",
+        "light m1",
+        "unused m2",
+        "unused m3",
+        "unused m4"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f1",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m1_f0",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "mended f4"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 4,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:light_match_m2",
+      "search_seconds": 5.866700001888603e-05,
+      "statistics": {
+        "replans": 1,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m2",
+        "handfree m3",
+        "handfree m4",
+        "light m0",
+        "light m1",
+        "light m2",
+        "unused m3",
+        "unused m4"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f1",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m1_f0",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m2",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "mended f4"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 5,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:mend_fuse_m2_f3",
+      "search_seconds": 6.766699999616321e-05,
+      "statistics": {
+        "replans": 1,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m3",
+        "handfree m4",
+        "light m0",
+        "light m1",
+        "light m2",
+        "unused m3",
+        "unused m4"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f1",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m1_f0",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m2",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m2_f3",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "mended f4"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 6,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:light_match_m3",
+      "search_seconds": 4.7750000021551386e-05,
+      "statistics": {
+        "replans": 1,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m3",
+        "handfree m4",
+        "light m0",
+        "light m1",
+        "light m2",
+        "light m3",
+        "unused m4"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f1",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m1_f0",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m2",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m2_f3",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m3",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "mended f4"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 7,
+      "time_before": 0.0,
+      "time_after": 0.0,
+      "choice": "start:mend_fuse_m3_f2",
+      "search_seconds": 6.162500000073123e-05,
+      "statistics": {
+        "replans": 1,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m4",
+        "light m0",
+        "light m1",
+        "light m2",
+        "light m3",
+        "unused m4"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f1",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m1_f0",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m2",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m2_f3",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m3",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m3_f2",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "mended f4"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 8,
+      "time_before": 0.0,
+      "time_after": 1.0,
+      "choice": "wait",
+      "search_seconds": 5.241700000624405e-05,
+      "statistics": {
+        "replans": 1,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m4",
+        "light m0",
+        "light m1",
+        "light m2",
+        "light m3",
+        "unused m4"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f1",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m1_f0",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m2",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m2_f3",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m3",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m3_f2",
+          "started": 0.0,
+          "due": 2.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "mended f4"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 9,
+      "time_before": 1.0,
+      "time_after": 2.0,
+      "choice": "wait",
+      "search_seconds": 6.587500001842272e-05,
+      "statistics": {
+        "replans": 1,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "mend_fuse_m0_f1",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        },
+        {
+          "action": "mend_fuse_m1_f0",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        },
+        {
+          "action": "mend_fuse_m2_f3",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        },
+        {
+          "action": "mend_fuse_m3_f2",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "handfree m0",
+        "handfree m1",
+        "handfree m2",
+        "handfree m3",
+        "handfree m4",
+        "light m0",
+        "light m1",
+        "light m2",
+        "light m3",
+        "mended f2",
+        "mended f3",
+        "unused m4"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m2",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m3",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "mended f4"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 10,
+      "time_before": 2.0,
+      "time_after": 2.0,
+      "choice": "start:mend_fuse_m0_f0",
+      "search_seconds": 0.1002872499999512,
+      "statistics": {
+        "replans": 2,
+        "expanded": 132,
+        "cache_hit": false,
+        "compiled_groups": 25,
+        "plan_length": 6
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m1",
+        "handfree m2",
+        "handfree m3",
+        "handfree m4",
+        "light m0",
+        "light m1",
+        "light m2",
+        "light m3",
+        "mended f2",
+        "mended f3",
+        "unused m4"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m2",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m3",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f0",
+          "started": 2.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "mended f4"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 11,
+      "time_before": 2.0,
+      "time_after": 2.0,
+      "choice": "start:mend_fuse_m1_f1",
+      "search_seconds": 9.92089999840573e-05,
+      "statistics": {
+        "replans": 2,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m2",
+        "handfree m3",
+        "handfree m4",
+        "light m0",
+        "light m1",
+        "light m2",
+        "light m3",
+        "mended f2",
+        "mended f3",
+        "unused m4"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m2",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m3",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f0",
+          "started": 2.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m1_f1",
+          "started": 2.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "mended f4"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 12,
+      "time_before": 2.0,
+      "time_after": 2.0,
+      "choice": "start:mend_fuse_m2_f4",
+      "search_seconds": 8.491699998103286e-05,
+      "statistics": {
+        "replans": 2,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m3",
+        "handfree m4",
+        "light m0",
+        "light m1",
+        "light m2",
+        "light m3",
+        "mended f2",
+        "mended f3",
+        "unused m4"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m2",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m3",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f0",
+          "started": 2.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m1_f1",
+          "started": 2.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m2_f4",
+          "started": 2.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "mended f4"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 13,
+      "time_before": 2.0,
+      "time_after": 3.0,
+      "choice": "wait",
+      "search_seconds": 7.066699998858894e-05,
+      "statistics": {
+        "replans": 2,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m3",
+        "handfree m4",
+        "light m0",
+        "light m1",
+        "light m2",
+        "light m3",
+        "mended f2",
+        "mended f3",
+        "unused m4"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m2",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m3",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f0",
+          "started": 2.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m1_f1",
+          "started": 2.0,
+          "due": 4.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m2_f4",
+          "started": 2.0,
+          "due": 4.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "mended f4"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 14,
+      "time_before": 3.0,
+      "time_after": 4.0,
+      "choice": "wait",
+      "search_seconds": 8.199999996350016e-05,
+      "statistics": {
+        "replans": 2,
+        "expanded": 0,
+        "cache_hit": true
+      },
+      "events": [],
+      "outcomes": [
+        {
+          "action": "mend_fuse_m0_f0",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        },
+        {
+          "action": "mend_fuse_m1_f1",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 0,
+          "size": 2
+        },
+        {
+          "action": "mend_fuse_m2_f4",
+          "phase": "end",
+          "group": 0,
+          "case": 0,
+          "index": 1,
+          "size": 2
+        }
+      ],
+      "facts": [
+        "handfree m0",
+        "handfree m1",
+        "handfree m2",
+        "handfree m3",
+        "handfree m4",
+        "light m0",
+        "light m1",
+        "light m2",
+        "light m3",
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "unused m4"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m2",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m3",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "mended f4"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 15,
+      "time_before": 4.0,
+      "time_after": 4.0,
+      "choice": "start:mend_fuse_m1_f4",
+      "search_seconds": 0.10126950000000079,
+      "statistics": {
+        "replans": 3,
+        "expanded": 55,
+        "cache_hit": false,
+        "compiled_groups": 25,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m0",
+        "handfree m2",
+        "handfree m3",
+        "handfree m4",
+        "light m0",
+        "light m1",
+        "light m2",
+        "light m3",
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "unused m4"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m2",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m3",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m1_f4",
+          "started": 4.0,
+          "due": 6.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "mended f4"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 16,
+      "time_before": 4.0,
+      "time_after": 4.0,
+      "choice": "start:light_match_m4",
+      "search_seconds": 0.10076241600000913,
+      "statistics": {
+        "replans": 4,
+        "expanded": 72,
+        "cache_hit": false,
+        "compiled_groups": 25,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m0",
+        "handfree m2",
+        "handfree m3",
+        "handfree m4",
+        "light m0",
+        "light m1",
+        "light m2",
+        "light m3",
+        "light m4",
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m2",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m3",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m1_f4",
+          "started": 4.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m4",
+          "started": 4.0,
+          "due": 9.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "mended f4"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 17,
+      "time_before": 4.0,
+      "time_after": 4.0,
+      "choice": "start:mend_fuse_m4_f4",
+      "search_seconds": 0.1004343330000097,
+      "statistics": {
+        "replans": 5,
+        "expanded": 140,
+        "cache_hit": false,
+        "compiled_groups": 25,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m0",
+        "handfree m2",
+        "handfree m3",
+        "light m0",
+        "light m1",
+        "light m2",
+        "light m3",
+        "light m4",
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m2",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m3",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m1_f4",
+          "started": 4.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m4",
+          "started": 4.0,
+          "due": 9.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m4_f4",
+          "started": 4.0,
+          "due": 6.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "mended f4"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 18,
+      "time_before": 4.0,
+      "time_after": 4.0,
+      "choice": "start:mend_fuse_m0_f0",
+      "search_seconds": 0.10059037500002432,
+      "statistics": {
+        "replans": 6,
+        "expanded": 143,
+        "cache_hit": false,
+        "compiled_groups": 25,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m2",
+        "handfree m3",
+        "light m0",
+        "light m1",
+        "light m2",
+        "light m3",
+        "light m4",
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m2",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m3",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m1_f4",
+          "started": 4.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m4",
+          "started": 4.0,
+          "due": 9.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m4_f4",
+          "started": 4.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f0",
+          "started": 4.0,
+          "due": 6.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "mended f4"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 19,
+      "time_before": 4.0,
+      "time_after": 4.0,
+      "choice": "start:mend_fuse_m2_f0",
+      "search_seconds": 0.009630291999997098,
+      "statistics": {
+        "replans": 7,
+        "expanded": 61,
+        "cache_hit": false,
+        "compiled_groups": 25,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "handfree m3",
+        "light m0",
+        "light m1",
+        "light m2",
+        "light m3",
+        "light m4",
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m2",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m3",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m1_f4",
+          "started": 4.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m4",
+          "started": 4.0,
+          "due": 9.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m4_f4",
+          "started": 4.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f0",
+          "started": 4.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m2_f0",
+          "started": 4.0,
+          "due": 6.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "mended f4"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 20,
+      "time_before": 4.0,
+      "time_after": 4.0,
+      "choice": "start:mend_fuse_m3_f0",
+      "search_seconds": 0.0009424579999972593,
+      "statistics": {
+        "replans": 8,
+        "expanded": 6,
+        "cache_hit": false,
+        "compiled_groups": 25,
+        "plan_length": 1
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "light m0",
+        "light m1",
+        "light m2",
+        "light m3",
+        "light m4",
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3"
+      ],
+      "running": [
+        {
+          "action": "light_match_m0",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m1",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m2",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m3",
+          "started": 0.0,
+          "due": 5.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m1_f4",
+          "started": 4.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m4",
+          "started": 4.0,
+          "due": 9.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m4_f4",
+          "started": 4.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f0",
+          "started": 4.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m2_f0",
+          "started": 4.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m3_f0",
+          "started": 4.0,
+          "due": 6.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "mended f4"
+      ],
+      "failure": ""
+    },
+    {
+      "step": 21,
+      "time_before": 4.0,
+      "time_after": 5.0,
+      "choice": "wait",
+      "search_seconds": 0.00020791700001154823,
+      "statistics": {
+        "replans": 9,
+        "expanded": 1,
+        "cache_hit": false,
+        "compiled_groups": 25,
+        "plan_length": 0
+      },
+      "events": [],
+      "outcomes": [],
+      "facts": [
+        "light m4",
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3"
+      ],
+      "running": [
+        {
+          "action": "mend_fuse_m1_f4",
+          "started": 4.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "light_match_m4",
+          "started": 4.0,
+          "due": 9.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m4_f4",
+          "started": 4.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m0_f0",
+          "started": 4.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m2_f0",
+          "started": 4.0,
+          "due": 6.0,
+          "phase": "execute"
+        },
+        {
+          "action": "mend_fuse_m3_f0",
+          "started": 4.0,
+          "due": 6.0,
+          "phase": "execute"
+        }
+      ],
+      "goals": [
+        "mended f0",
+        "mended f1",
+        "mended f2",
+        "mended f3",
+        "mended f4"
+      ],
+      "failure": "invariant_violation:mend_fuse_m1_f4"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+(define (problem trace-subproblem) (:domain serving-po) (:init (idle) (not-started) (trace-unknown-dirty r0) (trace-unknown-done r0) (window) (at 5.000000 (not (window)))) (:goal (and (served) (and (done r0) (not (trace-unknown-done r0))))) (:metric minimize (total-time)))

@@ -1,0 +1,52 @@
+{
+  "instance": "21_prob_match_cellar_1",
+  "baseline": "tp_mcts",
+  "wall_seconds": 0.9215303330000211,
+  "returncode": 0,
+  "input_sha256_expected": {
+    "domain": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+    "problem": "cc06d6c6250c8ed1b4da501232448a439d8374a4841c3d48ca55d74cd7f7c380",
+    "config": "8417c8b0593e2186f66309786f85c58932231660aef6bc6d55c8a989176f4604"
+  },
+  "command": [
+    "/usr/local/bin/python3",
+    "-u",
+    "/code/benchmark_domains.py",
+    "--worker",
+    "tp_mcts",
+    "--instance",
+    "21_prob_match_cellar_1",
+    "--run-dir",
+    "/results/21_prob_match_cellar_1/tp_mcts",
+    "--search-time",
+    "0.1",
+    "--iterations",
+    "200",
+    "--depth",
+    "30",
+    "--max-decisions",
+    "200",
+    "--run-timeout",
+    "20.0",
+    "--seed",
+    "0"
+  ],
+  "algorithm": "TP-MCTS-reference",
+  "scenario": "21_prob_match_cellar_1",
+  "seed": 0,
+  "success": true,
+  "time": 4,
+  "failure": "",
+  "decisions": 5,
+  "interruptions": 0,
+  "search_seconds": 0.5002351660000386,
+  "execution_model": "native-STN",
+  "log_dir": "/results/21_prob_match_cellar_1/tp_mcts/native/20261027_083439_21_prob_match_cellar_1_4c4ea82f",
+  "input_sha256": {
+    "domain": "06c6de4bcd7687f4e1fe1d4e2f611465ca5f65cb7022b8aa3cbba676efa9e5ff",
+    "problem": "cc06d6c6250c8ed1b4da501232448a439d8374a4841c3d48ca55d74cd7f7c380",
+    "config": "8417c8b0593e2186f66309786f85c58932231660aef6bc6d55c8a989176f4604"
+  },
+  "input_hash_verified": true,
+  "status": "success"
+}

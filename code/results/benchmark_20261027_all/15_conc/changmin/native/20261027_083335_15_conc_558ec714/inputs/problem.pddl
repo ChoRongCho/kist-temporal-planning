@@ -1,0 +1,5 @@
+(define (problem instance-15_conc)
+  (:domain conc)
+  (:objects )
+  (:init )
+  (:goal (and (got a) (got b) (got c) (got d) (got e) (got f) (got g) (got h) (got i))))

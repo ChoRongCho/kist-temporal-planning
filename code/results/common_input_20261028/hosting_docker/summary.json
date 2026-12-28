@@ -1,0 +1,198 @@
+{
+  "instance": "paper/03_hosting_1",
+  "inputs": {
+    "domain": "/code/data/paper/03_hosting_1/domain.pddl",
+    "problem": "/code/data/paper/03_hosting_1/problem.pddl",
+    "config": "/code/data/paper/03_hosting_1/config.json"
+  },
+  "input_sha256": {
+    "domain": "48df5e7d7b71655f48fbf3c1ac9d9c5fec027d35c1a47dc067a4b6c4af802f69",
+    "problem": "afd22742f16b0b2c126224b93c363b1f10c3036c1102991d197ad31b87eab3c1",
+    "config": "ff69156f1da54e4c8825a72a3588d796ffc1ee31157fa44d4882b2c3cbbf23eb"
+  },
+  "search_time": 0.1,
+  "iterations": 1000,
+  "depth": 30,
+  "check_input_only": false,
+  "status_counts": {
+    "success": 4,
+    "plan_failed": 1,
+    "unsupported": 1,
+    "unimplemented": 1
+  },
+  "runs": [
+    {
+      "baseline": "tp_mcts",
+      "algorithm": "TP-MCTS-reference",
+      "scenario": "03_hosting_1",
+      "seed": 0,
+      "status": "success",
+      "support": null,
+      "reasons": null,
+      "success": true,
+      "failure": "",
+      "time": 10,
+      "decisions": 4,
+      "interruptions": 0,
+      "search_seconds": 0.40011849900110974,
+      "wall_seconds": 1.0702702089984086,
+      "execution_model": "native-STN",
+      "input_sha256": {
+        "domain": "48df5e7d7b71655f48fbf3c1ac9d9c5fec027d35c1a47dc067a4b6c4af802f69",
+        "problem": "afd22742f16b0b2c126224b93c363b1f10c3036c1102991d197ad31b87eab3c1",
+        "config": "ff69156f1da54e4c8825a72a3588d796ffc1ee31157fa44d4882b2c3cbbf23eb"
+      },
+      "adaptation": null,
+      "implementation": null
+    },
+    {
+      "baseline": "hops",
+      "algorithm": "HOPS-temporal-adaptation",
+      "scenario": "instance-03_hosting_1",
+      "seed": 0,
+      "status": "success",
+      "support": "supported",
+      "reasons": [],
+      "success": true,
+      "failure": "",
+      "time": 10.0,
+      "decisions": 12,
+      "interruptions": 0,
+      "search_seconds": 0.006172373992740177,
+      "wall_seconds": 0.2195563339992077,
+      "execution_model": "explicit-event",
+      "input_sha256": {
+        "domain": "48df5e7d7b71655f48fbf3c1ac9d9c5fec027d35c1a47dc067a4b6c4af802f69",
+        "problem": "afd22742f16b0b2c126224b93c363b1f10c3036c1102991d197ad31b87eab3c1",
+        "config": "ff69156f1da54e4c8825a72a3588d796ffc1ee31157fa44d4882b2c3cbbf23eb"
+      },
+      "adaptation": true,
+      "implementation": null
+    },
+    {
+      "baseline": "onplan",
+      "algorithm": "OnPlan-UCT-temporal-adaptation",
+      "scenario": "instance-03_hosting_1",
+      "seed": 0,
+      "status": "success",
+      "support": "supported",
+      "reasons": [],
+      "success": true,
+      "failure": "",
+      "time": 10.0,
+      "decisions": 12,
+      "interruptions": 0,
+      "search_seconds": 0.8318939170094382,
+      "wall_seconds": 0.9666152499994496,
+      "execution_model": "explicit-event",
+      "input_sha256": {
+        "domain": "48df5e7d7b71655f48fbf3c1ac9d9c5fec027d35c1a47dc067a4b6c4af802f69",
+        "problem": "afd22742f16b0b2c126224b93c363b1f10c3036c1102991d197ad31b87eab3c1",
+        "config": "ff69156f1da54e4c8825a72a3588d796ffc1ee31157fa44d4882b2c3cbbf23eb"
+      },
+      "adaptation": true,
+      "implementation": null
+    },
+    {
+      "baseline": "rae_upom",
+      "algorithm": "RAE-UPOM-temporal-adaptation",
+      "scenario": "instance-03_hosting_1",
+      "seed": 0,
+      "status": "plan_failed",
+      "support": "supported",
+      "reasons": [],
+      "success": false,
+      "failure": "goal_deadline:houseclean",
+      "time": 10.0,
+      "decisions": 11,
+      "interruptions": 0,
+      "search_seconds": 7.062599615892395e-05,
+      "wall_seconds": 0.1303988749968994,
+      "execution_model": "explicit-event",
+      "input_sha256": {
+        "domain": "48df5e7d7b71655f48fbf3c1ac9d9c5fec027d35c1a47dc067a4b6c4af802f69",
+        "problem": "afd22742f16b0b2c126224b93c363b1f10c3036c1102991d197ad31b87eab3c1",
+        "config": "ff69156f1da54e4c8825a72a3588d796ffc1ee31157fa44d4882b2c3cbbf23eb"
+      },
+      "adaptation": true,
+      "implementation": null
+    },
+    {
+      "baseline": "mrta",
+      "algorithm": "MRTA-native-common-input",
+      "scenario": "instance-03_hosting_1",
+      "seed": 0,
+      "status": "unsupported",
+      "support": "unsupported",
+      "reasons": [
+        "cook: dynamic or initially-unsatisfied conditions require symbolic planning"
+      ],
+      "success": null,
+      "failure": "",
+      "time": null,
+      "decisions": 0,
+      "interruptions": 0,
+      "search_seconds": 0.0,
+      "wall_seconds": null,
+      "execution_model": "input-validation-only",
+      "input_sha256": {
+        "domain": "48df5e7d7b71655f48fbf3c1ac9d9c5fec027d35c1a47dc067a4b6c4af802f69",
+        "problem": "afd22742f16b0b2c126224b93c363b1f10c3036c1102991d197ad31b87eab3c1",
+        "config": "ff69156f1da54e4c8825a72a3588d796ffc1ee31157fa44d4882b2c3cbbf23eb"
+      },
+      "adaptation": null,
+      "implementation": null
+    },
+    {
+      "baseline": "pdts_ipdts",
+      "algorithm": "PDTS-state-graph-adaptation",
+      "scenario": "instance-03_hosting_1",
+      "seed": 0,
+      "status": "success",
+      "support": "supported",
+      "reasons": [],
+      "success": true,
+      "failure": "",
+      "time": 10.0,
+      "decisions": 12,
+      "interruptions": 0,
+      "search_seconds": 0.005846834003023105,
+      "wall_seconds": 0.1486425840012089,
+      "execution_model": "explicit-event",
+      "input_sha256": {
+        "domain": "48df5e7d7b71655f48fbf3c1ac9d9c5fec027d35c1a47dc067a4b6c4af802f69",
+        "problem": "afd22742f16b0b2c126224b93c363b1f10c3036c1102991d197ad31b87eab3c1",
+        "config": "ff69156f1da54e4c8825a72a3588d796ffc1ee31157fa44d4882b2c3cbbf23eb"
+      },
+      "adaptation": true,
+      "implementation": "Deterministic bounded temporal-state compilation + existing paper-based PDTS; virtual clocks preserve absolute makespan; compiler cost included; events cause PDTS recompilation from observed state; IPDTS is native-JSON only"
+    },
+    {
+      "baseline": "modular_printers",
+      "algorithm": "Modular-Printers-unimplemented",
+      "scenario": "instance-03_hosting_1",
+      "seed": 0,
+      "status": "unimplemented",
+      "support": "unimplemented",
+      "reasons": [
+        "Held under the prior instruction: no verified original GitHub implementation"
+      ],
+      "success": null,
+      "failure": "",
+      "time": null,
+      "decisions": 0,
+      "interruptions": 0,
+      "search_seconds": 0.0,
+      "wall_seconds": null,
+      "execution_model": "input-validation-only",
+      "input_sha256": {
+        "domain": "48df5e7d7b71655f48fbf3c1ac9d9c5fec027d35c1a47dc067a4b6c4af802f69",
+        "problem": "afd22742f16b0b2c126224b93c363b1f10c3036c1102991d197ad31b87eab3c1",
+        "config": "ff69156f1da54e4c8825a72a3588d796ffc1ee31157fa44d4882b2c3cbbf23eb"
+      },
+      "adaptation": null,
+      "implementation": null
+    }
+  ],
+  "comparison_note": "Unsupported/unimplemented/runtime-unavailable rows are not planning failures. Search wall time is measured separately from simulated mission time; different execution models/adaptations require separate interpretation."
+}

@@ -1,0 +1,79 @@
+{
+  "instance": "20_hosting_2",
+  "baseline": "hops",
+  "wall_seconds": 0.16662904200001094,
+  "returncode": 1,
+  "input_sha256_expected": {
+    "domain": "5ba2508f82026be1c7f9cf23c2e449cf9196baf1e390f4fd0ea39d22ee5e98ac",
+    "problem": "21640758cec1362bff963d60039095c67c3f747cda6ff50cf81142107dc2689c",
+    "config": "b4df52994c816d67d4487e62bc49a23ca2dbacc81b7f2e87f54f1a3f3cfd2887"
+  },
+  "command": [
+    "/usr/local/bin/python3",
+    "-u",
+    "/code/benchmark_domains.py",
+    "--worker",
+    "hops",
+    "--instance",
+    "20_hosting_2",
+    "--run-dir",
+    "/results/20_hosting_2/hops",
+    "--search-time",
+    "0.1",
+    "--iterations",
+    "200",
+    "--depth",
+    "30",
+    "--max-decisions",
+    "200",
+    "--run-timeout",
+    "20.0",
+    "--seed",
+    "0"
+  ],
+  "algorithm": "HOPS-temporal-adaptation",
+  "scenario": "instance-20_hosting_2",
+  "seed": 0,
+  "adaptation": true,
+  "execution_model": "explicit-event",
+  "input_sha256": {
+    "domain": "5ba2508f82026be1c7f9cf23c2e449cf9196baf1e390f4fd0ea39d22ee5e98ac",
+    "problem": "21640758cec1362bff963d60039095c67c3f747cda6ff50cf81142107dc2689c",
+    "config": "b4df52994c816d67d4487e62bc49a23ca2dbacc81b7f2e87f54f1a3f3cfd2887"
+  },
+  "clock": "search time measured but not charged to simulated time",
+  "success": false,
+  "time": 10.0,
+  "failure": "goal_deadline:houseclean",
+  "goals": [
+    {
+      "name": "foodready",
+      "conditions": [
+        [
+          "foodready",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    },
+    {
+      "name": "houseclean",
+      "conditions": [
+        [
+          "houseclean",
+          true
+        ]
+      ],
+      "deadline": 10.0
+    }
+  ],
+  "facts": [
+    "foodready",
+    "found_broom"
+  ],
+  "decisions": 16,
+  "interruptions": 0,
+  "search_seconds": 0.004674457999840342,
+  "input_hash_verified": true,
+  "status": "plan_failed"
+}

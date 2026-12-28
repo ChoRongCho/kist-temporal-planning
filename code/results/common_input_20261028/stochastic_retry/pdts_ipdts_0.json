@@ -1,0 +1,26 @@
+{
+  "algorithm": "PDTS-state-graph-adaptation",
+  "scenario": "stochastic_retry",
+  "input_sha256": {
+    "scenario": "15801c5f569c987b2234d103ef25429c1e2b85d3f3d522d9061f153aa6f83b91"
+  },
+  "inputs": {
+    "scenario": "/Users/changmin/Desktop/박창민/05_Project/19_KIST_temporal/code/data/baselines/stochastic_retry.json"
+  },
+  "support": "unsupported",
+  "reasons": [
+    "PDTS state-graph adapter requires deterministic effects; no outcome determinization is applied"
+  ],
+  "status": "unsupported",
+  "success": null,
+  "failure": "",
+  "time": null,
+  "decisions": 0,
+  "interruptions": 0,
+  "search_seconds": 0.0,
+  "execution_model": "input-validation-only",
+  "observation_model": "fully-observed",
+  "duration_model": "fixed",
+  "seed": 0,
+  "baseline": "pdts_ipdts"
+}
