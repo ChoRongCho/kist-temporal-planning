@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | [01_tp_mcts](01_tp_mcts/README.md) | 완전관측 확률적 시간 계획 | [run_mdp.sh](../run/run_mdp.sh) |
 | [02_pomcp](02_pomcp/README.md) | 부분관측 시간 계획 및 환경 재생 | [run_pomdp.sh](../run/run_pomdp.sh) |
+| [heuristic_example](heuristic_example/README.md) | Python으로 potential과 남은 서빙 기회 계산 연습 | `python3 code/heuristic_example/01_potential.py` |
 | [tools](tools/) | 벤치마크 경로, 배치 실행, 계획 검증, 결과 분석 | |
 | [tests](tests/) | 프로젝트 실행기와 입력의 통합 테스트 | |
 | [reference](reference/README.md) | 논문 원본 구현과 이전 비교 실행 | |
