@@ -18,6 +18,7 @@
 
 | 날짜 | 주요 내용 |
 |---|---|
+| [12월 29일](20261229.md) | Temporal MDP의 최종 실패 비용과 시간에 따른 성공 확률, Barman에서 서빙과 내려놓기의 가치 비교 |
 | [12월 21일](20261221.md) | [Potential Heuristics 40편 리뷰](../03_review/11_Potential_Heuristics_40편_리뷰.md)와 Barman p1의 남은 시도 횟수별 성공 확률 |
 | [12월 17일](20261217.md) | 확률적 temporal MDP의 전체 목표 달성 실험 |
 | [12월 16일](20261216.md) | Leaf score에 경과 시간을 반영한 실험 |
